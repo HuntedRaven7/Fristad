@@ -51,9 +51,6 @@
           "id": "omarchy.keyboard-layout"
         },
         {
-          "id": "omarchy.agents"
-        },
-        {
           "id": "omarchy.bluetooth"
         },
         {
@@ -81,7 +78,6 @@
       "folio",
       "omarchy-browser",
       "omarchy-terminal",
-      "omarchy-agent",
       "omacalc",
       "omawrite",
       "cliamp",

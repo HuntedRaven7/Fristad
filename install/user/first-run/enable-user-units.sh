@@ -23,7 +23,6 @@ units=(
   omarchy-migrate-notify.service
   omarchy-boot-notify.service
   omarchy-fcitx5.service
-  omarchy-crash-watch.service
   omarchy-clock-resync.timer
 )
 

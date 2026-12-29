@@ -166,20 +166,6 @@ assert_output_contains "prefix --help includes bg set" "$output" "omarchy theme 
 output=$("$CLI" theme bg -h)
 assert_output_contains "prefix -h renders matching commands" "$output" "omarchy theme bg next"
 
-# omarchy-agent takes only flags, so a word after it names the account
-# commands rather than reaching the agent launcher.
-output=$("$CLI" agent account)
-assert_output_contains "a family under a flags-only command renders its commands" "$output" "omarchy agent account use"
-output=$("$CLI" agent account --help)
-assert_output_contains "a family under a flags-only command renders its help" "$output" "omarchy agent account add"
-output=$("$CLI" agent --help)
-assert_output_contains "the flags-only command keeps its own help" "$output" "omarchy agent [--inline] [--pick]"
-
-status=0
-output=$("$CLI" agent look theme "$ROOT/themes/tokyo-night" --out 2>&1) || status=$?
-(( status == 2 )) || fail "theme preview with a missing output filename exits 2"
-assert_output_contains "theme preview with a missing output filename prints usage" "$output" "Usage: omarchy agent look theme"
-
 output=$("$CLI" menu --help)
 assert_output_contains "menu group includes share fallback route" "$output" "omarchy menu share"
 
@@ -662,50 +648,6 @@ awk '
 ' "$NEXT_THEME/shell.toml" || fail "theme shell section override is merged"
 pass "theme shell section override is merged"
 
-jq -e '.name == "omarchy-system" and .vars.panel == "#0f0f0f" and .vars.border == "#4d4d4d" and .colors.accent == "accent"' "$NEXT_THEME/pi.json" >/dev/null
-pass "pi theme template is generated from standard themed templates"
-cp "$NEXT_THEME/pi.json" "$CURRENT_THEME/pi.json"
-
-echo '{"name":"omarchy-system","vars":{"custom":"yes"}}' >"$NEXT_THEME/pi.json"
-OMARCHY_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-templates"
-jq -e '.name == "omarchy-system" and .vars.custom == "yes"' "$NEXT_THEME/pi.json" >/dev/null
-pass "theme-specific pi.json overrides the default template"
-
-HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-pi"
-[[ ! -d $PI_TMPDIR/.pi ]] || fail "pi theme sync skips missing Pi agent when not activating"
-pass "pi theme sync skips missing Pi agent when not activating"
-
-HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-pi" --activate
-[[ -f $PI_TMPDIR/.pi/agent/themes/omarchy-system.json ]] || fail "pi theme file is synced"
-pass "pi theme file is synced"
-[[ -f $PI_TMPDIR/.pi/agent/settings.json ]] || fail "pi settings file is generated"
-pass "pi settings file is generated"
-jq -e '.name == "omarchy-system" and .vars.panel == "#0f0f0f"' "$PI_TMPDIR/.pi/agent/themes/omarchy-system.json" >/dev/null
-pass "pi synced theme JSON is valid"
-jq -e '.theme == "omarchy-system"' "$PI_TMPDIR/.pi/agent/settings.json" >/dev/null
-pass "pi generated theme is activated"
-
-jq '.model = "keep-me"' "$PI_TMPDIR/.pi/agent/settings.json" >"$PI_TMPDIR/settings.json.tmp"
-mv "$PI_TMPDIR/settings.json.tmp" "$PI_TMPDIR/.pi/agent/settings.json"
-HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-pi" --activate
-jq -e '.theme == "omarchy-system" and .model == "keep-me"' "$PI_TMPDIR/.pi/agent/settings.json" >/dev/null
-pass "pi theme activation preserves existing settings"
-
-jq -e '.name == "Omarchy" and .base == "light" and .overrides.text == "#ffffff" and .overrides.composerSidebarBackground == "#0d0d0d"' "$NEXT_THEME/claude.json" >/dev/null
-pass "claude theme template is generated from standard themed templates"
-cp "$NEXT_THEME/claude.json" "$CURRENT_THEME/claude.json"
-
-CLAUDE_TEST_CONFIG="$PI_TMPDIR/.claude-work"
-mkdir -p "$CLAUDE_TEST_CONFIG"
-HOME="$PI_TMPDIR" CLAUDE_CONFIG_DIR="$CLAUDE_TEST_CONFIG" "$ROOT/bin/omarchy-theme-set-claude"
-[[ -f $CLAUDE_TEST_CONFIG/themes/omarchy.json ]] || fail "claude theme is synced to the configured directory"
-[[ ! -d $PI_TMPDIR/.claude ]] || fail "claude theme sync avoids the default directory when configured"
-pass "claude theme sync respects CLAUDE_CONFIG_DIR"
-
-echo '{"model":"keep-me"}' >"$CLAUDE_TEST_CONFIG/settings.json"
-HOME="$PI_TMPDIR" CLAUDE_CONFIG_DIR="$CLAUDE_TEST_CONFIG" "$ROOT/bin/omarchy-theme-set-claude" --activate
-jq -e '.theme == "custom:omarchy" and .model == "keep-me"' "$CLAUDE_TEST_CONFIG/settings.json" >/dev/null
-pass "claude theme activation preserves configured settings"
 
 make_tmpdir THEME_TMPDIR
 # A dev-linked checkout has no stills: omarchy-themes-backgrounds installs them.
@@ -1211,8 +1153,8 @@ pass "an alias dispatch costs a fraction of loading the whole command table (${a
 # working directory or treat glob metacharacters in arguments as wildcards.
 make_tmpdir GLOB_PWD
 : >"$GLOB_PWD/i"
-output=$(cd "$GLOB_PWD" && "$ROOT/bin/omarchy" agent account --help)
-assert_output_contains "flag-only parent metadata does not glob against files in PWD" "$output" "agent account commands:"
+output=$(cd "$GLOB_PWD" && "$ROOT/bin/omarchy" hw --help)
+assert_output_contains "prefix help does not glob against files in PWD" "$output" "omarchy hw asus rog"
 
 if output=$("$ROOT/bin/omarchy" '*' 2>&1); then
   fail "wildcard input must not match prefix help"

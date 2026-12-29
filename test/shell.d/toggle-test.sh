@@ -208,7 +208,6 @@ assert_toggle_rejected() {
 }
 
 for cmd in \
-  omarchy-toggle-crash-capture \
   omarchy-toggle-notification-silencing \
   omarchy-toggle-screensaver \
   omarchy-toggle-suspend \
