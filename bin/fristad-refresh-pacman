@@ -1,48 +1,44 @@
 #!/bin/bash
 
-# fristad:summary=Overwrite the package configuration for /etc/pacman with the Fristad default of using its dedicated mirrors and repositories, then update all packages.
+# fristad:summary=Overwrite /etc/pacman with public Arch mirrors and the Gems channel, then update all packages.
 # fristad:requires-sudo=true
 
 set -e
 
 if (( $# > 1 )); then
-  echo "Usage: fristad refresh pacman [stable|rc|edge]" >&2
+  echo "Usage: fristad refresh pacman [stable|testing]" >&2
   exit 2
 fi
 
 channel="${1:-}"
-if [[ -n $channel && $channel != "stable" && $channel != "rc" && $channel != "edge" ]]; then
+if [[ -n $channel && $channel != "stable" && $channel != "testing" ]]; then
   echo "Invalid channel: $channel" >&2
   exit 2
 fi
 
 source "$FRISTAD_PATH/install/helpers/pacman.sh"
-if ! platform=$(fristad-hw-platform); then
-  echo "Cannot tell this machine's platform. No repository configuration changed." >&2
-  exit 1
-fi
-templates=$(fristad_pacman_templates "$platform") || exit 1
+templates=$(fristad_pacman_templates)
 if [[ -z $channel ]]; then
   channel=$(fristad-channel-current) || exit 1
   case "$channel" in
-    stable | rc | edge) ;;
-    # A linked checkout uses the edge packages, just like channel-set dev.
-    dev) channel=edge ;;
-    unknown) channel=$(fristad_pacman_default_channel "$platform") || exit 1 ;;
+    stable | testing) ;;
+    # A linked checkout follows the default channel until the dev channel is reworked.
+    dev) channel=$(fristad_pacman_default_channel) ;;
+    unknown) channel=$(fristad_pacman_default_channel) ;;
     *)
       echo "Cannot tell this machine's channel. No repository configuration changed." >&2
       exit 1
       ;;
   esac
 fi
-if [[ ! -f $templates/pacman-$channel.conf || ! -f $templates/mirrorlist-$channel ]]; then
-  echo "Fristad has no $channel channel for $platform. No repository configuration changed." >&2
+if [[ ! -f $templates/pacman-$channel.conf || ! -f $templates/mirrorlist ]]; then
+  echo "Fristad has no $channel channel. No repository configuration changed." >&2
   exit 1
 fi
 
-# Render the channel templates plus this machine's regional additions as the
-# caller, so root only copies finished files. The scratch directory goes on
-# every exit, including a failed render, a refused sudo prompt, or a signal.
+# Render the channel templates as the caller, so root only copies finished
+# files. The scratch directory goes on every exit, including a failed render,
+# a refused sudo prompt, or a signal.
 rendered=$(mktemp -d)
 trap 'rm -rf "$rendered"' EXIT
 "$FRISTAD_PATH/bin/fristad-apply-pacman" --render "$channel" "$rendered"
@@ -55,19 +51,8 @@ sudo cp -f "$rendered/mirrorlist" /etc/pacman.d/mirrorlist
 rm -rf "$rendered"
 
 # Allow user customization of /etc/pacman.conf before the upgrade runs, so
-# custom repositories and IgnorePkg entries shape the downgrade-capable
-# transaction below.
+# custom repositories and IgnorePkg entries shape the transaction below.
 fristad-hook pre-refresh-pacman
 
-# Stable and rc publish fristad and fristad-settings; the -dev pair is edge's.
-# A stable or rc repository can still list an old -dev build (stable's listed
-# 4.0.0.r1832 from August to October 2026), and -uu would move an edge machine
-# onto it here, before fristad-channel-set swaps the pair, and leave the
-# machine on that old build. The -dev pair is left to the swap.
-ignore=()
-if [[ $channel == "stable" || $channel == "rc" ]]; then
-  ignore=(--ignore fristad-dev,fristad-settings-dev)
-fi
-
 # Reset all package DBs and then update
-fristad-update-pacman -Syyuu --noconfirm "${ignore[@]}"
+fristad-update-pacman -Syyuu --noconfirm

@@ -4,17 +4,17 @@ Revision 1, 2026-12-29. This is the authoritative scope record for Fristad v1, m
 
 ## Goal
 
-Turn Fristad, an independent import of Omarchy v4.6.3 (`quattro`) taken on 2026-12-29 at baseline commit `891f976`, into Edward's own public Arch distribution: mutable Arch + pacman, signed Fristad packages, migrations, Snapper rollback. It is the Omarchy model under Fristad's name, keys, and hosting, with a trimmed scope: ship a good set of what Omarchy provides, not their whole app suite. Desktop and packages first; ISO/installer later.
+Turn Fristad, an independent import of Fristad v4.6.3 (`quattro`) taken on 2026-12-29 at baseline commit `891f976`, into Edward's own public Arch distribution: mutable Arch + pacman, signed Fristad packages, migrations, Snapper rollback. It is the Fristad model under Fristad's name, keys, and hosting, with a trimmed scope: ship a good set of what Fristad provides, not their whole app suite. Desktop and packages first; ISO/installer later.
 
-Route A is a true hardfork, not bootc (Fluorite/Debbie stay separate) and not a clean-room rewrite. Base stays pinned at v4.6.3; diverge and cherry-pick upstream manually via weekly drift detection (#12), with no automatic sync. Public distribution begins at v1, so the asset/trademark audit and signing rigor are v1-blocking (#5, #13). MIT attribution is preserved; no Omarchy branding, endpoints, or keys in the shipped tree.
+Route A is a true hardfork, not bootc (Fluorite/Debbie stay separate) and not a clean-room rewrite. Base stays pinned at v4.6.3; diverge and cherry-pick upstream manually via weekly drift detection (#12), with no automatic sync. Public distribution begins at v1, so the asset/trademark audit and signing rigor are v1-blocking (#5, #13). MIT attribution is preserved; no Fristad branding, endpoints, or keys in the shipped tree.
 
 ## Settled decisions
 
-All decisions below are settled 2026-12-29 and recorded authoritatively in [#13](https://github.com/HuntedRaven7/Fristad/issues/13) (full walk log in the local `workspace/omarchy-hardfork/DECISIONS.md`).
+All decisions below are settled 2026-12-29 and recorded authoritatively in [#13](https://github.com/HuntedRaven7/Fristad/issues/13) (full walk log in the local `workspace/fristad-hardfork/DECISIONS.md`).
 
 | Decision | Settled position | Detail |
 |---|---|---|
-| Product name | **Fristad**; full `omarchy-*` → `fristad-*` rename pre-v1 | #5 |
+| Product name | **Fristad**; full `fristad-*` → `fristad-*` rename pre-v1 | #5 |
 | Package factory | **Gems grows** into the factory; reuse existing Gems signing key; stable/testing channels | #6, #7 |
 | Mirror | **None** — public Arch mirrors + Gems, kept separate | #7 |
 | Kernel | **Stock Arch `linux`**; NVIDIA supported day one | #6 |
@@ -24,7 +24,7 @@ All decisions below are settled 2026-12-29 and recorded authoritatively in [#13]
 | Update path | **`ujust update`**; ujust recipes wrap Fristad scripts; raw pacman warns only, never blocks | #9 |
 | Plugin system | **None** — wanted features built into the bar/shell | #10 |
 | Themes | **Bundled only**, no catalogs; retro themes cut from defaults | #10, #13 |
-| Excised subsystems | Agent layer (local AI), China edition, ARM/Apple Silicon/Snapdragon, i18n (English only), geo/logs/speed/radio/ntp endpoints, try-omarchy front-ends, aether theming GUI | #13 |
+| Excised subsystems | Agent layer (local AI), China edition, ARM/Apple Silicon/Snapdragon, i18n (English only), geo/logs/speed/radio/ntp endpoints, try-fristad front-ends, aether theming GUI | #13 |
 | Deferred past v1 | Secure Boot (own CA/shim), ISO/installer (Gunner fork) | #8, #13 |
 | Kept from upstream | x86_64 hardware-fixup subset (~130 scripts), single-owner centre without breaking multi-user | #13 |
 | Docs | **No manual** — README-level docs only | #11 |
@@ -36,8 +36,8 @@ All decisions below are settled 2026-12-29 and recorded authoritatively in [#13]
 | Repo | Role | Source |
 |---|---|---|
 | Fristad (this repo) | Core: CLI, shell, themes, defaults, migrations, ujust recipes | Forked already |
-| Gems (existing) | Package factory: PKGBUILD CI, signed pacman repo, stable/testing channels | `omarchy-pkgs` model, adapted (#6, #7) |
-| fristad-iso (later) | Installer ISO ("Gunner" fork) | `omarchy-iso`, deferred (#8) |
+| Gems (existing) | Package factory: PKGBUILD CI, signed pacman repo, stable/testing channels | `fristad-pkgs` model, adapted (#6, #7) |
+| fristad-iso (later) | Installer ISO ("Gunner" fork) | `fristad-iso`, deferred (#8) |
 | huntedraven7.github.io | Gems hosting (`quinn.tarxz.zip`) | Own |
 | ~~fristad-mirror~~ | **Not built** — public Arch mirrors instead (#7) | — |
 | ~~catalog repos~~ | **Not built** — no plugin/theme catalogs (#10) | — |
@@ -61,14 +61,14 @@ The core repo contains `bin/` (`fristad-*` commands and `ujust` recipes), `shell
 
 - [ ] Installs on x86_64 (incl. NVIDIA) to a working Hyprland/Quickshell desktop, LUKS + btrfs + greetd autologin (ISO proof comes with #8; v1 install path documented in README)
 - [ ] `ujust update` pulls signed Fristad packages from Gems stable + Arch packages from public mirrors, runs migrations, Snapper snapshot + rollback proven
-- [ ] No Omarchy branding, no `omarchy-*` commands/paths, no omarchy.org endpoints, no upstream keys
+- [ ] No Fristad branding, no `fristad-*` commands/paths, no fristad.org endpoints, no upstream keys
 - [ ] Bundled theme set works; bar features built in, no plugin loader
 - [ ] Chrome/Gradia/Discord Flatpaks, paru, Plymouth all wired as defaults
 - [ ] Asset/trademark audit passed; MIT attribution intact
 
 ## Existing documents in `plans/`
 
-`plans/backup.md`, `plans/dots.md`, and `plans/server.md` are inherited upstream Omarchy design proposals, not v1 commitments: the backup panel, dots sync flow, and separate server edition assume infrastructure and a manual outside Fristad's settled scope. They are left untouched here; README-level docs only (#11).
+`plans/backup.md`, `plans/dots.md`, and `plans/server.md` are inherited upstream Fristad design proposals, not v1 commitments: the backup panel, dots sync flow, and separate server edition assume infrastructure and a manual outside Fristad's settled scope. They are left untouched here; README-level docs only (#11).
 
 ## Related issues
 
@@ -93,5 +93,5 @@ None from the decision walk. Remaining unknowns live in the topical issues: patc
 
 ## References
 
-- https://github.com/omacom/omarchy (v4.6.3) · omarchy-iso · omarchy-pkgs
-- Research report + decisions log: `workspace/omarchy-hardfork/REPORT.md`, `DECISIONS.md` (local)
+- https://github.com/omacom/fristad (v4.6.3) · fristad-iso · fristad-pkgs
+- Research report + decisions log: `workspace/fristad-hardfork/REPORT.md`, `DECISIONS.md` (local)

@@ -17,7 +17,7 @@ yet** and needs the user's decision before final assets can be created.
 | Asset | Current placeholder | Needed |
 |---|---|---|
 | Logo / icon | none | Fristad mark, SVG + PNG at launcher sizes |
-| Icon font | inherited `default/fonts/fristad/fristad.ttf` | redesign or replace glyph-by-glyph; upstream "Omarchy" glyph and unlicensed third-party brand marks must go |
+| Icon font | inherited `default/fonts/fristad/fristad.ttf` | redesign or replace glyph-by-glyph; upstream "Fristad" glyph and unlicensed third-party brand marks must go |
 | Plymouth splash / greeter | inherited themes | Fristad-branded splash and lock/greeter art |
 | Wallpapers / backgrounds | inherited `themes/*/backgrounds/` | Fristad-owned or freely licensed wallpapers; retro themes cut under #13 |
 | Web-app icons | inherited `icons/*/` and `applications/icons/` | audit third-party brand marks and drop trademarked launchers (#4) |
