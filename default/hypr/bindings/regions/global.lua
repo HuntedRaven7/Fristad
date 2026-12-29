@@ -1,5 +1,4 @@
--- Hotkeys for the preinstalled apps and web apps whose services depend on the
--- region, everywhere without a region file of its own (docs/regions.md).
+-- Hotkeys for the preinstalled apps and web apps.
 o.bind("SUPER + SHIFT + M", "Music", { omarchy = "spotify" })
 o.bind("SUPER + SHIFT + G", "Signal", { omarchy = "signal" })
 o.bind("SUPER + SHIFT + A", "ChatGPT", { webapp = "https://chatgpt.com" })

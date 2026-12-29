@@ -152,7 +152,7 @@ mkdir -p "$refresh_bin"
 printf '#!/bin/bash\nexit 0\n' >"$refresh_bin/update-desktop-database"
 printf '#!/bin/bash\nexit 1\n' >"$refresh_bin/omarchy-cmd-present"
 chmod +x "$refresh_bin"/*
-echo cn >"$test_tmp/region"
+echo global >"$test_tmp/region"
 region_home="$test_tmp/region-home"
 launchers="$region_home/.local/share/applications"
 mkdir -p "$launchers"
@@ -161,12 +161,12 @@ refresh_region() {
   HOME="$region_home" PATH="$refresh_bin:$PATH" OMARCHY_PATH="$ROOT" OMARCHY_REGION_FILE="$test_tmp/region" "$ROOT/bin/omarchy-refresh-applications" "$@"
 }
 refresh_region
-[[ -f "$launchers/Bilibili.desktop" && -f "$launchers/Zoom.desktop" ]] || fail "a region installs the launchers on its list"
-for missing in X "Google Maps" Spotify HEY; do
-  [[ ! -e "$launchers/$missing.desktop" ]] || fail "a region installs no launcher its list leaves off" "$missing"
+[[ -f "$launchers/Zoom.desktop" && -f "$launchers/Spotify.desktop" ]] || fail "the global list installs the launchers on its list"
+for missing in Bilibili Amap Weibo DingTalk; do
+  [[ ! -e "$launchers/$missing.desktop" ]] || fail "a launcher list installs no launcher it leaves off" "$missing"
 done
-[[ -f "$launchers/YouTube.desktop" ]] || fail "a region refresh keeps launchers an existing home already has"
-pass "a region installs exactly the launchers on its list"
+[[ -f "$launchers/YouTube.desktop" ]] || fail "a launcher refresh keeps launchers an existing home already has"
+pass "the global launcher list installs exactly the launchers on its list"
 
 # Every shipped launcher is on some region's list, and every list names only
 # shipped launchers, so a new launcher can't silently never install.

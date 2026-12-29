@@ -154,26 +154,9 @@ function o.preinstalled_bindings_enabled()
   return not file_exists((os.getenv("HOME") or "") .. "/.local/state/omarchy/preinstalls-removed")
 end
 
--- The region this machine was installed for (docs/regions.md).
+-- Fristad ships a single edition; there is no region marker.
 function o.region()
-  local path = os.getenv("OMARCHY_REGION_FILE")
-  if not path or path == "" then
-    path = "/etc/omarchy/region"
-  end
-
-  local file = io.open(path, "r")
-  if not file then
-    return "global"
-  end
-
-  local region = file:read("*l")
-  file:close()
-
-  if not region or region == "" then
-    return "global"
-  end
-
-  return region
+  return "global"
 end
 
 function o.bind(keys, description, dispatcher, options)

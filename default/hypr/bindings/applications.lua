@@ -23,7 +23,6 @@ if o.preinstalled_bindings_enabled() then
   o.bind("SUPER + SHIFT + W", "Omawrite", { launch = "omawrite" })
   o.bind("SUPER + SHIFT + " .. keyboard.key("SLASH"), "Passwords", { omarchy = "1password" })
 
-  -- Hotkeys for apps and web apps whose services depend on the region
-  -- (docs/regions.md).
+  -- Hotkeys for preinstalled apps and web apps.
   require("default.hypr.require_optional").module("default.hypr.bindings.regions." .. o.region())
 end

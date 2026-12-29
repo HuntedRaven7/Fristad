@@ -18,7 +18,7 @@ for hardware in "$OMARCHY_PATH"/themes/*/hardware; do
 done
 
 if [[ -z $default_theme ]]; then
-  default_theme=$(<"$OMARCHY_PATH/default/regions/$(omarchy-region)/theme")
+  default_theme=$(<"$OMARCHY_PATH/default/regions/global/theme")
 fi
 
 echo "$default_theme"
