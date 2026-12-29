@@ -1,13 +1,15 @@
 # Fristad
 
-Fristad is an independent Arch Linux desktop distribution: a curated Hyprland and Quickshell desktop on top of mutable Arch Linux with pacman, signed Fristad packages, Snapper snapshots, and system migrations. It is a hardfork of [Fristad](https://github.com/omacom/fristad) v4.6.3 (`quattro`), imported as an independent baseline with no shared git history.
+![Fristad](assets/fristad-logo.png)
 
-Fristad is a personal project made public. It is not affiliated with, endorsed by, or supported by Omacom or the Fristad project.
+Fristad is an independent Arch Linux desktop distribution: a curated Hyprland and Quickshell desktop on top of mutable Arch Linux with pacman, signed Fristad packages, Snapper snapshots, and system migrations. It is a hardfork of [Omarchy](https://github.com/omacom/omarchy) v4.6.3 (`quattro`), imported as an independent baseline with no shared git history.
+
+Fristad is a personal project made public. It is not affiliated with, endorsed by, or supported by Omacom or the Omarchy project.
 
 ## What Fristad ships
 
 - **x86_64 only**, UEFI boot, and the stock Arch `linux` kernel (no custom kernel builds).
-- **Hyprland + Quickshell desktop** with bundled themes, bar features built into the shell, and an English-only interface. There is no plugin system, no theme or plugin catalog, and no first-party Fristad utility apps.
+- **Hyprland + Quickshell desktop** with bundled themes, bar features built into the shell, and an English-only interface. There is no plugin system, no theme or plugin catalog, and no first-party Omarchy utility apps.
 - **Mutable Arch Linux + pacman**, with Fristad's own signed packages from Gems, `just`/`ujust` recipes, Snapper pre-update snapshots, and rollback.
 - **NVIDIA supported day one** through Arch's NVIDIA driver packages and x86_64 hardware fixups, enabled during system setup when a compatible GPU is detected.
 - **Flatpak defaults**: Google Chrome (default browser), Gradia (screenshots), and Discord (chat), with the Flathub remote configured. `paru` is the AUR helper.
@@ -15,13 +17,13 @@ Fristad is a personal project made public. It is not affiliated with, endorsed b
 
 ## Attribution and license
 
-The imported Fristad code is MIT-licensed; see `LICENSE` (copyright David Heinemeier Hansson). Fristad preserves that copyright and license notice, and distributes its own changes under the same MIT terms. "Fristad" is a trademark of its respective owners; the reference above is nominative attribution of the fork's origin, not a claim of affiliation.
+The imported Omarchy code is MIT-licensed; see `LICENSE` (copyright David Heinemeier Hansson). Fristad preserves that copyright and license notice, and distributes its own changes under the same MIT terms. "Omarchy" is a trademark of its respective owners; the reference above is nominative attribution of the fork's origin, not a claim of affiliation.
 
 ## Requirements and limitations
 
 - x86_64 UEFI machine with an internet connection.
 - Secure Boot must be disabled: Fristad v1 ships unsigned boot components, and Secure Boot support is deferred past v1.
-- Fresh install only. There is no in-place conversion of an existing Fristad installation; reinstall Fristad instead.
+- Fresh install only. There is no in-place conversion of an existing Omarchy installation; reinstall Fristad instead.
 - A current Arch Linux base installed on a btrfs root filesystem, with an EFI system partition and a non-root owner user.
 
 ## Install (pre-ISO)

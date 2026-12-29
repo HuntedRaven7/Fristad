@@ -33,14 +33,22 @@ name by `scripts/generate-theme-wallpapers.py`, replacing upstream's Omarchy
 screenshots (which showed `omarchy-theme-set` output, omarchy paths and the
 upstream username). Regenerate them after any palette change.
 
-## Other bundled raster assets (still to audit before public v1)
+## Brand, Plymouth and icon-font assets (resolved)
 
-- `default/plymouth/*.png` — boot splash, lock, entry, progress bar, shutdown
-  icon and bullet; imported from upstream with no per-file license note.
-- `icons/*/preview.png` — previews for the bundled icon sets; no per-file
-  license note.
-- `applications/icons/*.png` — third-party brand artwork imported from
-  upstream; not verified here.
+- `assets/fristad-logo.png`, `assets/fristad-mark.png`, `assets/fristad-mark-white.png`,
+  `assets/fristad-mark.svg` and `assets/icons/fristad-*.png`: Ewdard's original
+  pixel-art Fristad mark (purple `#8C42FB`, blue `#2F9FFB`), bundled under MIT.
+- `default/plymouth/*.png`: all boot, lock, entry, progress and shutdown images
+  regenerated from the Fristad mark; no upstream splash art remains.
+- `default/fonts/fristad/fristad.ttf`: rebuilt from the Fristad mark only
+  (`U+E900`) via `scripts/build-fristad-icon-font.py`; the inherited upstream
+  font's third-party brand glyphs were removed.
 
-These are outside the theme wallpaper composite but remain part of the public
-v1 asset audit and should be replaced or documented with their licenses.
+## Remaining third-party artwork
+
+- `icons/*/preview.png` — icon-set preview images; no per-file license note.
+- `applications/icons/*.png` — nominative brand icons for third-party apps the
+  user may install (not Fristad brand assets), imported from upstream.
+
+These are outside Fristad's own branding; verify or replace them before a
+public v1 release if redistribution of those previews/icons is desired.

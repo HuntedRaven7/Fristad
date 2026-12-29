@@ -116,13 +116,16 @@ def write_preview(target, colors, theme_name):
     font = subprocess.check_output(["fc-match", "-f", "%{file}", "sans-serif"], text=True).strip()
     hex_fg = "%02x%02x%02x" % fg
     hex_accent = "%02x%02x%02x" % accent
+    mark = ROOT / "assets/fristad-mark.png"
     subprocess.run([
         "magick", "-size", f"{OUT_WIDTH}x{OUT_HEIGHT}", f"xc:#{hex_fg}",
         "-fill", f"#{('%02x%02x%02x' % bg)}", "-draw",
         f"roundrectangle 180,220 2380,1220 48,48",
+        "(", str(mark), "-resize", "240x190", ")",
+        "-gravity", "center", "-geometry", "+0-190", "-composite",
         "-font", font, "-pointsize", "140", "-fill", f"#{hex_accent}",
-        "-gravity", "center", "-annotate", "+0-60", "Fristad",
-        "-pointsize", "64", "-fill", f"#{hex_fg}", "-annotate", "+0+110", theme_name,
+        "-gravity", "center", "-annotate", "+0+60", "Fristad",
+        "-pointsize", "64", "-fill", f"#{hex_fg}", "-annotate", "+0+220", theme_name,
         str(target),
     ], check=True)
 
