@@ -1,30 +1,17 @@
 #!/bin/bash
 
-# omarchy:summary=Print the active Omarchy mirror and package channel
+# omarchy:summary=Print the active Gems package channel
 
-# Arch Linux ARM's mirrors are the same hosts with an arm- prefix.
-if grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://(arm-)?stable-mirror\.omarchy\.org/' /etc/pacman.d/mirrorlist; then
-  mirror="stable"
-elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://(arm-)?rc-mirror\.omarchy\.org/' /etc/pacman.d/mirrorlist; then
-  mirror="rc"
-elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://(arm-)?mirror\.omarchy\.org/' /etc/pacman.d/mirrorlist; then
-  mirror="edge"
-else
-  mirror="unknown"
-fi
+set -euo pipefail
 
-if grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://pkgs\.omarchy\.org/stable/' /etc/pacman.conf; then
-  pkgs="stable"
-elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://pkgs\.omarchy\.org/rc/' /etc/pacman.conf; then
-  pkgs="rc"
-elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://pkgs\.omarchy\.org/edge/' /etc/pacman.conf; then
-  pkgs="edge"
-else
-  pkgs="unknown"
-fi
+pacman_conf=${OMARCHY_PACMAN_CONF:-/etc/pacman.conf}
 
-if [[ $mirror == $pkgs ]]; then
-  echo $mirror
+# Fristad packages come from Gems; Arch packages come from public Arch mirrors
+# and have no channel of their own.
+if grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://quinn\.tarxz\.zip/gems/(arch/)?stable/' "$pacman_conf"; then
+  echo stable
+elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://quinn\.tarxz\.zip/gems/(arch/)?testing/' "$pacman_conf"; then
+  echo testing
 else
-  echo "$mirror / $pkgs"
+  echo unknown
 fi

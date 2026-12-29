@@ -1,17 +1,17 @@
 #!/bin/bash
 
-# omarchy:summary=Overwrite the package configuration for /etc/pacman with the Omarchy default of using its dedicated mirrors and repositories, then update all packages.
+# omarchy:summary=Write public Arch mirrors and the selected Gems channel, then update all packages.
 # omarchy:requires-sudo=true
 
 set -e
 
 if (( $# > 1 )); then
-  echo "Usage: omarchy refresh pacman [stable|rc|edge]" >&2
+  echo "Usage: omarchy refresh pacman [stable|testing]" >&2
   exit 2
 fi
 
 channel="${1:-}"
-if [[ -n $channel && $channel != "stable" && $channel != "rc" && $channel != "edge" ]]; then
+if [[ -n $channel && $channel != "stable" && $channel != "testing" ]]; then
   echo "Invalid channel: $channel" >&2
   exit 2
 fi
@@ -25,9 +25,7 @@ templates=$(omarchy_pacman_templates "$platform") || exit 1
 if [[ -z $channel ]]; then
   channel=$(omarchy-channel-current) || exit 1
   case "$channel" in
-    stable | rc | edge) ;;
-    # A linked checkout uses the edge packages, just like channel-set dev.
-    dev) channel=edge ;;
+    stable | testing) ;;
     unknown) channel=$(omarchy_pacman_default_channel "$platform") || exit 1 ;;
     *)
       echo "Cannot tell this machine's channel. No repository configuration changed." >&2
@@ -36,7 +34,7 @@ if [[ -z $channel ]]; then
   esac
 fi
 if [[ ! -f $templates/pacman-$channel.conf || ! -f $templates/mirrorlist-$channel ]]; then
-  echo "Omarchy has no $channel channel for $platform. No repository configuration changed." >&2
+  echo "Fristad has no $channel channel for $platform. No repository configuration changed." >&2
   exit 1
 fi
 
@@ -59,15 +57,6 @@ rm -rf "$rendered"
 # transaction below.
 omarchy-hook pre-refresh-pacman
 
-# Stable and rc publish omarchy and omarchy-settings; the -dev pair is edge's.
-# A stable or rc repository can still list an old -dev build (stable's listed
-# 4.0.0.r1832 from August to October 2026), and -uu would move an edge machine
-# onto it here, before omarchy-channel-set swaps the pair, and leave the
-# machine on that old build. The -dev pair is left to the swap.
-ignore=()
-if [[ $channel == "stable" || $channel == "rc" ]]; then
-  ignore=(--ignore omarchy-dev,omarchy-settings-dev)
-fi
-
-# Reset all package DBs and then update
-omarchy-update-pacman -Syyuu --noconfirm "${ignore[@]}"
+# -Syyuu resets all package DBs and allows downgrades when switching from
+# testing back to stable. Arch packages are rolling; Gems is the only channel.
+omarchy-update-pacman -Syyuu --noconfirm
