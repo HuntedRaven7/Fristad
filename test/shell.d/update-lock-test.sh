@@ -61,11 +61,9 @@ for command in \
   pkexec \
   systemd-inhibit \
   omarchy-update-pkg-prune \
-  omarchy-update-dev \
-  omarchy-update-legacy-mac-check \
   omarchy-update-keyring \
   omarchy-update-system-pkgs \
-  omarchy-update-apple-graphics \
+  omarchy-update-flatpaks \
   omarchy-migrate \
   omarchy-update-aur-pkgs \
   omarchy-restart-browser \

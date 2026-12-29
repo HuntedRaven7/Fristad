@@ -10,7 +10,7 @@ copy_boundary_file bin/omarchy-apply-pacman
 # Replace the step symlink, preserving the real fixture dispatcher.
 rm "$SUDO_TEST_ROOT/bin/omarchy-update-aur-pkgs"
 copy_boundary_file bin/omarchy-update-aur-pkgs
-# Model a locally built AUR package so the real omarchy-update-aur-pkgs reaches yay.
+# Model a locally built AUR package so the real omarchy-update-aur-pkgs reaches paru.
 rm "$SUDO_TEST_ROOT/bin/pacman"
 cat >"$SUDO_TEST_ROOT/bin/pacman" <<'STUB'
 #!/bin/bash
@@ -49,26 +49,27 @@ auth=s.index('sudo true')
 assert auth < prune, s
 assert [l for l in s[:prune] if l.startswith('sudo ')]==['sudo true'], s
 assert 'sudo -v' not in s, s
-positions=[next(i for i,line in enumerate(s) if line.startswith(prefix)) for prefix in ['step:omarchy-update-system-pkgs','step:omarchy-migrate','step:omarchy-update-restart --services-only','step:omarchy-hook post-update','step:omarchy-update-mise','step:yay','step:omarchy-update-stay-awake stop','step:omarchy-update-restart --reboot-only']]
+positions=[next(i for i,line in enumerate(s) if line.startswith(prefix)) for prefix in ['step:omarchy-update-system-pkgs','step:paru','step:omarchy-migrate','step:omarchy-update-restart --services-only','step:omarchy-hook post-update','step:omarchy-update-mise','step:omarchy-update-stay-awake stop','step:omarchy-update-restart --reboot-only']]
 assert positions==sorted(positions), s
-yay=positions[5]
+paru=positions[1]
 # Everything through AUR shares the one authorization (the stand-in exits 94
-# if the hook, mise or yay found it gone), and nothing revokes it.
+# if the hook, mise or paru found it gone), and nothing revokes it.
 assert 'sudo -k' not in s, s
-# Nothing after AUR authorizes again, and a healthy run never dismisses an auth alert.
-assert not any(line.startswith('sudo ') for line in s[yay:]), s
+# Nothing after AUR prompts for authorization again, and a healthy run never
+# dismisses an auth alert.
+assert 'sudo true' not in s[paru:], s
 assert not any(line.startswith('step:omarchy-notification-dismiss') for line in s), s
 PY
   pass "update $args authorizes once for everything, AUR included"
 done
 
 reset_boundary
-export SUDO_TEST_FAIL_STEP=yay
+export SUDO_TEST_FAIL_STEP=paru
 run_update -y || fail "an AUR failure must not fail the update" "$(<"$boundary_tmp/output")"
 grep -q '^step:omarchy-update-boot' "$SUDO_TEST_LOG" || fail "a failed AUR update skipped boot verification" "$(<"$SUDO_TEST_LOG")"
 grep -Fxq 'step:omarchy-update-stay-awake stop' "$SUDO_TEST_LOG" || fail "a failed AUR update left the sleep inhibitor" "$(<"$SUDO_TEST_LOG")"
 grep -q '^step:omarchy-update-restart --reboot-only' "$SUDO_TEST_LOG" || fail "a failed AUR update offered no reboot" "$(<"$SUDO_TEST_LOG")"
-pass "update still verifies boot and offers a reboot after yay fails"
+pass "update still verifies boot and offers a reboot after paru fails"
 
 for step in omarchy-update-system-pkgs omarchy-hook; do
   reset_boundary
@@ -172,14 +173,14 @@ python3 - "$SUDO_TEST_LOG" <<'PY'
 import sys
 s = open(sys.argv[1]).read().splitlines()
 pkgs = s.index('step:omarchy-update-system-pkgs ')
-apple = s.index('step:omarchy-update-apple-graphics ')
+apple = s.index('step:omarchy-migrate ')
 between = s[pkgs + 1:apple]
 assert 'sudo -n true' in between, between
 assert 'sudo true' in between, between
 assert 'step:omarchy-notification-dismiss Update needs your password' in between, between
 assert between.index('sudo true') < between.index('step:omarchy-notification-dismiss Update needs your password'), between
 PY
-pass "keepalive loss notifies, re-authenticates before apple-graphics, and dismisses the sticky notification"
+pass "keepalive loss notifies, re-authenticates before migrate, and dismisses the sticky notification"
 
 # 2. If re-authentication fails after keepalive loss, the update stops cleanly
 # at the step boundary instead of entering migrations without sudo.
@@ -190,7 +191,7 @@ if SUDO_TEST_DROP_CACHE=1 SUDO_TEST_WAIT_NOTIFY=1 SUDO_TEST_FAIL_REAUTH=1 run_up
   fail "update must fail when re-authentication fails after keepalive loss"
 fi
 grep -q "Update needs your password" "$notify_log" || fail "failed re-auth did not send a desktop notification" "$(<"$notify_log")"
-if grep -qE '^step:(omarchy-update-apple-graphics|omarchy-migrate)' "$SUDO_TEST_LOG"; then
+if grep -qE '^step:omarchy-migrate' "$SUDO_TEST_LOG"; then
   fail "failed re-auth still entered post-package steps" "$(<"$SUDO_TEST_LOG")"
 fi
 grep -Fxq 'step:omarchy-notification-dismiss Update needs your password' "$SUDO_TEST_LOG" || fail "failed re-auth left the sticky notification" "$(<"$SUDO_TEST_LOG")"
@@ -212,13 +213,13 @@ python3 - "$SUDO_TEST_LOG" <<'PY'
 import sys
 s = open(sys.argv[1]).read().splitlines()
 pkgs = s.index('step:omarchy-update-system-pkgs ')
-apple = s.index('step:omarchy-update-apple-graphics ')
+apple = s.index('step:omarchy-migrate ')
 between = s[pkgs + 1:apple]
 assert 'sudo -n true' in between, between
 assert 'sudo true' in between, between
 assert 'step:omarchy-notification-dismiss Update needs your password' in between, between
 PY
-pass "sudo expiration between keepalive ticks is caught, re-authenticated before apple-graphics, and dismissed"
+pass "sudo expiration between keepalive ticks is caught, re-authenticated before migrate, and dismissed"
 
 # 4. When a platform registers a boot verifier (for example Apple Silicon),
 # between-tick expiration during AUR still notifies and re-authenticates before
@@ -260,8 +261,8 @@ PY
 pass "boot verifier path catches between-tick sudo loss before omarchy-update-boot"
 
 # 5. When no platform boot verifier is registered (e.g. x86), losing the
-# keepalive during AUR must not prompt unnecessarily before omarchy-update-boot,
-# and end_update_authorization must still dismiss the sticky alert.
+# keepalive during AUR is caught at the next privileged step boundary before
+# migrations, and end_update_authorization must still dismiss the sticky alert.
 cat >"$SUDO_TEST_ROOT/bin/omarchy-lifecycle-dispatch" <<'STUB'
 #!/bin/bash
 exit 0
@@ -297,14 +298,16 @@ import sys
 s = open(sys.argv[1]).read().splitlines()
 aur = s.index('step:omarchy-update-aur-pkgs ')
 boot = s.index('step:omarchy-update-boot ')
-assert 'sudo true' not in s[aur + 1:boot], s[aur + 1:boot]
-assert 'step:omarchy-notification-dismiss Update needs your password' in s[boot + 1:], s[boot + 1:]
+between = s[aur + 1:boot]
+assert 'sudo true' in between, between
+assert 'step:omarchy-notification-dismiss Update needs your password' in between, between
+assert 'sudo true' not in s[boot:], s[boot:]
 PY
-pass "without a boot verifier, AUR keepalive loss does not prompt before boot and still dismisses the alert"
+pass "without a boot verifier, AUR keepalive loss re-authenticates before migrations and still dismisses the alert"
 
-# Authorization can expire in mise before the optional AUR phase. With no
-# foreign packages there is no work to authorize. If the user declines AUR
-# authorization, the update still verifies boot and offers a reboot on x86.
+# Authorization can expire in mise after the optional AUR phase. No privileged
+# work remains except boot verification on platforms that register one, so the
+# update still verifies boot and offers a reboot on x86.
 rm "$SUDO_TEST_ROOT/bin/sleep" "$SUDO_TEST_ROOT/bin/omarchy-update-mise" "$SUDO_TEST_ROOT/bin/pacman"
 copy_boundary_file bin/omarchy-update-aur-pkgs
 cat >"$SUDO_TEST_ROOT/bin/omarchy-update-mise" <<STUB
@@ -348,12 +351,8 @@ for mode in none repo aur; do
     fail "optional AUR authorization ($mode) aborted the update" "$(<"$boundary_tmp/output")"
   grep -Fxq 'step:omarchy-update-boot ' "$SUDO_TEST_LOG" || fail "optional AUR authorization ($mode) skipped boot verification"
   grep -Fxq 'step:omarchy-update-restart --reboot-only' "$SUDO_TEST_LOG" || fail "optional AUR authorization ($mode) skipped the reboot offer"
-  expected_prompts=1
-  if [[ $mode == "aur" ]]; then
-    expected_prompts=2
-  fi
-  [[ $(grep -Fxc 'sudo true' "$SUDO_TEST_LOG") == "$expected_prompts" ]] ||
-    fail "AUR authorization ($mode) prompt count mismatch" "$(<"$SUDO_TEST_LOG")"
+  [[ $(grep -Fxc 'sudo true' "$SUDO_TEST_LOG") == 1 ]] ||
+    fail "mise authorization ($mode) prompted unnecessarily (got $(grep -Fxc 'sudo true' "$SUDO_TEST_LOG"))" "$(<"$SUDO_TEST_LOG")"
   if [[ $mode != "aur" ]] && grep -Fq "Some AUR packages could not be updated" "$boundary_tmp/output"; then
     fail "AUR authorization ($mode) emitted a failure warning with no eligible AUR work" "$(<"$boundary_tmp/output")"
   fi
@@ -364,7 +363,7 @@ done
 pass "optional AUR authorization neither prompts without eligible work nor blocks boot checks when declined"
 
 # Foreign-package provenance filtering in omarchy-update-aur-pkgs: exclude
-# repository-validated and distro-packaged entries from yay -Sua while keeping
+# repository-validated and distro-packaged entries from paru -Sua while keeping
 # locally built AUR packages working.
 aur_tmp="$boundary_tmp/aur-pkgs"
 aur_bin="$aur_tmp/bin"
@@ -396,9 +395,9 @@ printf 'omarchy-pkg-aur-accessible\n' >>"$AUR_TEST_LOG"
 exit "${TEST_AUR_ACCESSIBLE_RC:-0}"
 STUB
 
-cat >"$aur_bin/yay" <<'STUB'
+cat >"$aur_bin/paru" <<'STUB'
 #!/bin/bash
-printf 'yay %s\n' "$*" >>"$AUR_TEST_LOG"
+printf 'paru %s\n' "$*" >>"$AUR_TEST_LOG"
 exit "${TEST_YAY_RC:-0}"
 STUB
 
@@ -421,15 +420,15 @@ aur_stanza() {
 qmi_signed=$(aur_stanza "repo-kernel" "Unknown Packager" "Explicitly installed" "Signature")
 run_aur_update env TEST_QEM_OUT="repo-kernel 1.0.0-1" TEST_QMI_OUT="$qmi_signed" ||
   fail "repo-validated foreign package run exits 0" "$(<"$aur_tmp/err")"
-if grep -Fq "yay " "$aur_tmp/log"; then
-  fail "repo-validated foreign package must not invoke yay" "$(<"$aur_tmp/log")"
+if grep -Fq "paru " "$aur_tmp/log"; then
+  fail "repo-validated foreign package must not invoke paru" "$(<"$aur_tmp/log")"
 fi
 if grep -Fq "omarchy-pkg-aur-accessible" "$aur_tmp/log"; then
   fail "repo-validated foreign package must not probe AUR" "$(<"$aur_tmp/log")"
 fi
 grep -Fq "repo-kernel" "$aur_tmp/out" ||
   fail "skipped repo-origin foreign package is reported" "$(<"$aur_tmp/out")"
-pass "signed former-repository foreign package is skipped without invoking yay"
+pass "signed former-repository foreign package is skipped without invoking paru"
 
 qmi_distro=$({
   aur_stanza "repo-hash" "Unknown Packager" "Explicitly installed" "SHA-256 Sum"
@@ -439,8 +438,8 @@ qmi_distro=$({
 })
 run_aur_update env TEST_QEM_OUT="repo-hash 1.0.0-1" TEST_QMI_OUT="$qmi_distro" ||
   fail "checksum and distro-packaged foreign packages exit 0" "$(<"$aur_tmp/err")"
-if grep -Fq "yay " "$aur_tmp/log"; then
-  fail "checksum and distro-packaged foreign packages must not invoke yay" "$(<"$aur_tmp/log")"
+if grep -Fq "paru " "$aur_tmp/log"; then
+  fail "checksum and distro-packaged foreign packages must not invoke paru" "$(<"$aur_tmp/log")"
 fi
 for pkg in repo-hash omarchy-local arch-local alarm-local; do
   grep -Fq "$pkg" "$aur_tmp/out" || fail "notice includes $pkg" "$(<"$aur_tmp/out")"
@@ -454,8 +453,8 @@ qmi_mixed=$({
 })
 run_aur_update env TEST_QEM_OUT="local-app 1.0.0-1" TEST_QMI_OUT="$qmi_mixed" ||
   fail "mixed foreign packages run exits 0" "$(<"$aur_tmp/err")"
-grep -Fxq "yay -Sua --noconfirm --cleanafter --ignore gcc14,gcc14-libs,repo-kernel,repo-dep" "$aur_tmp/log" ||
-  fail "yay ignores repo-origin explicit and dependency foreign packages" "$(<"$aur_tmp/log")"
+grep -Fxq "paru -Sua --noconfirm --cleanafter --ignore gcc14,gcc14-libs,repo-kernel,repo-dep" "$aur_tmp/log" ||
+  fail "paru ignores repo-origin explicit and dependency foreign packages" "$(<"$aur_tmp/log")"
 grep -Fq "repo-kernel" "$aur_tmp/out" ||
   fail "mixed run reports skipped repo-kernel" "$(<"$aur_tmp/out")"
 grep -Fq "repo-dep" "$aur_tmp/out" ||
@@ -465,17 +464,17 @@ pass "mixed foreign packages update locally built AUR packages while ignoring re
 qmi_local=$(aur_stanza "local-app" "Unknown Packager" "Explicitly installed" "None")
 run_aur_update env TEST_QEM_OUT="local-app 1.0.0-1" TEST_QMI_OUT="$qmi_local" ||
   fail "pure local AUR package run exits 0" "$(<"$aur_tmp/err")"
-grep -Fxq "yay -Sua --noconfirm --cleanafter --ignore gcc14,gcc14-libs" "$aur_tmp/log" ||
+grep -Fxq "paru -Sua --noconfirm --cleanafter --ignore gcc14,gcc14-libs" "$aur_tmp/log" ||
   fail "pure local AUR package keeps default ignore list" "$(<"$aur_tmp/log")"
 if grep -Fq "Skipping" "$aur_tmp/out"; then
   fail "pure local AUR package must not print skip notice" "$(<"$aur_tmp/out")"
 fi
-pass "locally built AUR packages keep default yay upgrade behavior"
+pass "locally built AUR packages keep default paru upgrade behavior"
 
 run_aur_update env TEST_QEM_RC=1 TEST_QMI_RC=1 ||
   fail "empty foreign package list exits 0" "$(<"$aur_tmp/err")"
-if grep -Fq "yay " "$aur_tmp/log" || grep -Fq "omarchy-pkg-aur-accessible" "$aur_tmp/log"; then
-  fail "empty foreign package list must not call yay or probe AUR" "$(<"$aur_tmp/log")"
+if grep -Fq "paru " "$aur_tmp/log" || grep -Fq "omarchy-pkg-aur-accessible" "$aur_tmp/log"; then
+  fail "empty foreign package list must not call paru or probe AUR" "$(<"$aur_tmp/log")"
 fi
 pass "empty foreign package list exits cleanly"
 
@@ -484,16 +483,16 @@ if run_aur_update env TEST_QMI_RC=1 TEST_QMI_ERR="error: failed to initialize al
 fi
 grep -Fq "failed to initialize alpm library" "$aur_tmp/err" ||
   fail "pacman query error is preserved on stderr" "$(<"$aur_tmp/err")"
-if grep -Fq "yay " "$aur_tmp/log"; then
-  fail "pacman query failure must not call yay" "$(<"$aur_tmp/log")"
+if grep -Fq "paru " "$aur_tmp/log"; then
+  fail "pacman query failure must not call paru" "$(<"$aur_tmp/log")"
 fi
-pass "pacman query error fails without invoking yay"
+pass "pacman query error fails without invoking paru"
 
 qmi_missing_val=$(printf 'Name            : partial-pkg\nPackager        : Unknown Packager\nInstall Reason  : Explicitly installed\n\n')
 run_aur_update env TEST_QEM_OUT="partial-pkg 1.0.0-1" TEST_QMI_OUT="$qmi_missing_val" ||
   fail "stanza missing Validated By exits 0" "$(<"$aur_tmp/err")"
-if grep -Fq "yay " "$aur_tmp/log"; then
-  fail "stanza missing Validated By must not invoke yay" "$(<"$aur_tmp/log")"
+if grep -Fq "paru " "$aur_tmp/log"; then
+  fail "stanza missing Validated By must not invoke paru" "$(<"$aur_tmp/log")"
 fi
 pass "incomplete package metadata fails closed"
 
@@ -503,10 +502,10 @@ qmi_dep_only=$({
 })
 run_aur_update env TEST_QEM_OUT="repo-kernel 1.0.0-1" TEST_QMI_OUT="$qmi_dep_only" ||
   fail "local dependency with repo explicit exits 0" "$(<"$aur_tmp/err")"
-if grep -Fq "yay " "$aur_tmp/log"; then
-  fail "dependency-only local foreign package must not trigger yay" "$(<"$aur_tmp/log")"
+if grep -Fq "paru " "$aur_tmp/log"; then
+  fail "dependency-only local foreign package must not trigger paru" "$(<"$aur_tmp/log")"
 fi
-pass "dependency-only local foreign package does not trigger yay"
+pass "dependency-only local foreign package does not trigger paru"
 
 run_aur_update env COLUMNS=35 TEST_QMI_RC=1 TEST_QMI_ERR="warning: config file /etc/pacman.conf, line 12: directive 'foo' not recognized." ||
   fail "warning-only empty foreign list exits 0" "$(<"$aur_tmp/err")"
@@ -514,8 +513,8 @@ grep -Fq "warning: config file /etc/pacman.conf" "$aur_tmp/err" ||
   fail "pacman warning is preserved on stderr" "$(<"$aur_tmp/err")"
 grep -Fq "pacman COLUMNS=0 -Qmi" "$aur_tmp/log" ||
   fail "pacman -Qmi disables terminal line wrapping with COLUMNS=0" "$(<"$aur_tmp/log")"
-if grep -Fq "yay " "$aur_tmp/log"; then
-  fail "warning-only empty foreign list must not call yay" "$(<"$aur_tmp/log")"
+if grep -Fq "paru " "$aur_tmp/log"; then
+  fail "warning-only empty foreign list must not call paru" "$(<"$aur_tmp/log")"
 fi
 pass "benign pacman warnings on empty foreign list exit 0 and query uses COLUMNS=0"
 

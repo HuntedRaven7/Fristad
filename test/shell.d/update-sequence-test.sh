@@ -25,16 +25,14 @@ steps=(
   omarchy-update-pkg-prune
   omarchy-snapshot
   omarchy-update-stay-awake
-  omarchy-update-dev
-  omarchy-update-legacy-mac-check
   omarchy-update-boot
   omarchy-update-keyring
   omarchy-update-system-pkgs
-  omarchy-update-apple-graphics
+  omarchy-update-flatpaks
+  omarchy-update-aur-pkgs
   omarchy-migrate
   omarchy-restart-shell
   omarchy-hook
-  omarchy-update-aur-pkgs
   omarchy-restart-browser
   omarchy-update-mise
   omarchy-update-orphan-pkgs
@@ -96,11 +94,11 @@ expected_steps() {
     omarchy-update-pkg-prune \
     omarchy-snapshot \
     omarchy-update-stay-awake \
-    omarchy-update-dev \
-    omarchy-update-legacy-mac-check \
     omarchy-update-keyring \
     omarchy-update-system-pkgs \
-    omarchy-update-apple-graphics \
+    omarchy-update-flatpaks \
+    omarchy-update-aur-pkgs:--pending \
+    omarchy-update-aur-pkgs \
     omarchy-migrate:--pending \
     ${2-omarchy-restart-shell} \
     omarchy-migrate \
@@ -111,8 +109,6 @@ expected_steps() {
     omarchy-update-restart \
     omarchy-hook \
     omarchy-update-mise \
-    omarchy-update-aur-pkgs:--pending \
-    omarchy-update-aur-pkgs \
     omarchy-restart-browser \
     omarchy-update-boot \
     omarchy-update-stay-awake \
@@ -193,13 +189,13 @@ pass "a blocked package upgrade stops the update before it migrates"
 FAILING_STEP=omarchy-update-mise run_update -y || fail "a failed mise update prevents system update completion"
 diff <(expected_steps) <(steps_run) >"$test_tmp/order" ||
   fail "a failed mise update skips later update steps" "$(cat "$test_tmp/order")"
-grep -q "omarchy update mise" "$test_tmp/err" || fail "the tool update failure has no retry guidance"
+grep -q "ujust update" "$test_tmp/err" || fail "the tool update failure has no retry guidance"
 pass "a mise failure still finishes the update, offers a reboot and explains how to retry"
 
 FAILING_STEP=omarchy-update-aur-pkgs run_update -y || fail "a failed AUR update prevents system update completion"
 diff <(expected_steps) <(steps_run) >"$test_tmp/order" ||
   fail "a failed AUR update skips later update steps" "$(cat "$test_tmp/order")"
-grep -q "omarchy update aur pkgs" "$test_tmp/err" || fail "the AUR update failure has no retry guidance"
+grep -q "ujust update" "$test_tmp/err" || fail "the AUR update failure has no retry guidance"
 pass "an AUR failure still finishes the update, offers a reboot and explains how to retry"
 
 # Multiple Hyprland PIDs must not break the deleted-executable reboot check.
