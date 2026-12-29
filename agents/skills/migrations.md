@@ -2,7 +2,7 @@
 
 Read [`docs/migrations.md`](../../docs/migrations.md) for the full Fristad migration authoring guide, including skel marker seeding and fresh-install rules.
 
-Fristad migrations are one-time repair scripts for existing Fristad installs. All upstream Fristad migrations were removed; existing Fristad installs are not converted in place. They are
+Fristad migrations are one-time repair scripts for existing Fristad installs. All upstream Omarchy migrations were removed; existing Omarchy installs are not converted in place. They are
 used when a package update needs to change state that pacman cannot safely own by
 itself.
 

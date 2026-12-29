@@ -4,9 +4,9 @@ Revision 1, 2026-12-29. This is the authoritative scope record for Fristad v1, m
 
 ## Goal
 
-Turn Fristad, an independent import of Fristad v4.6.3 (`quattro`) taken on 2026-12-29 at baseline commit `891f976`, into Edward's own public Arch distribution: mutable Arch + pacman, signed Fristad packages, migrations, Snapper rollback. It is the Fristad model under Fristad's name, keys, and hosting, with a trimmed scope: ship a good set of what Fristad provides, not their whole app suite. Desktop and packages first; ISO/installer later.
+Turn Fristad, an independent import of Omarchy v4.6.3 (`quattro`) taken on 2026-12-29 at baseline commit `891f976`, into Edward's own public Arch distribution: mutable Arch + pacman, signed Fristad packages, migrations, Snapper rollback. It is the Omarchy model under Fristad's name, keys, and hosting, with a trimmed scope: ship a good set of what Omarchy provides, not their whole app suite. Desktop and packages first; ISO/installer later.
 
-Route A is a true hardfork, not bootc (Fluorite/Debbie stay separate) and not a clean-room rewrite. Base stays pinned at v4.6.3; diverge and cherry-pick upstream manually via weekly drift detection (#12), with no automatic sync. Public distribution begins at v1, so the asset/trademark audit and signing rigor are v1-blocking (#5, #13). MIT attribution is preserved; no Fristad branding, endpoints, or keys in the shipped tree.
+Route A is a true hardfork, not bootc (Fluorite/Debbie stay separate) and not a clean-room rewrite. Base stays pinned at v4.6.3; diverge and cherry-pick upstream manually via weekly drift detection (#12), with no automatic sync. Public distribution begins at v1, so the asset/trademark audit and signing rigor are v1-blocking (#5, #13). MIT attribution is preserved; no Omarchy branding, endpoints, or keys in the shipped tree.
 
 ## Settled decisions
 
@@ -68,7 +68,7 @@ The core repo contains `bin/` (`fristad-*` commands and `ujust` recipes), `shell
 
 ## Existing documents in `plans/`
 
-`plans/backup.md`, `plans/dots.md`, and `plans/server.md` are inherited upstream Fristad design proposals, not v1 commitments: the backup panel, dots sync flow, and separate server edition assume infrastructure and a manual outside Fristad's settled scope. They are left untouched here; README-level docs only (#11).
+`plans/backup.md`, `plans/dots.md`, and `plans/server.md` are inherited upstream Omarchy design proposals, not v1 commitments: the backup panel, dots sync flow, and separate server edition assume infrastructure and a manual outside Fristad's settled scope. They are left untouched here; README-level docs only (#11).
 
 ## Related issues
 
