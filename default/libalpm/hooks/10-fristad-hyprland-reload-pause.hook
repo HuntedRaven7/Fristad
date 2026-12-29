@@ -1,0 +1,12 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = fristad-settings
+Target = fristad-settings-dev
+
+[Action]
+Description = Pausing Hyprland config auto-reload for Fristad settings update...
+When = PreTransaction
+Depends = fristad
+Exec = /usr/bin/fristad-hyprland-reload-guard pause

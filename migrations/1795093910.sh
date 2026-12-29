@@ -1,6 +1,6 @@
-echo "Relink agent skills for the omarchy-make-* and omarchy-contribute skills"
+echo "Relink agent skills for the fristad-make-* and fristad-contribute skills"
 
-# web-game and omarchy-app became omarchy-make-game and omarchy-make-app, and
-# omarchy-make-theme, omarchy-make-plugin and omarchy-contribute are new.
+# web-game and fristad-app became fristad-make-game and fristad-make-app, and
+# fristad-make-theme, fristad-make-plugin and fristad-contribute are new.
 # Relinking drops the links to the old names and adds the new ones.
-"$OMARCHY_PATH/bin/omarchy-agent-skills-link"
+"$FRISTAD_PATH/bin/fristad-agent-skills-link"

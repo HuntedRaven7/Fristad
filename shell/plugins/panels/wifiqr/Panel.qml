@@ -11,14 +11,14 @@ import "Model.js" as Model
 // heavy scrim. Esc or the scrim dismiss it.
 //
 // Standalone panel plugin: each summon regenerates the code via
-// omarchy-network-qr, which emits the interface, security, and SSID it
+// fristad-network-qr, which emits the interface, security, and SSID it
 // shared ahead of the module matrix — so a bare summon self-detects the
 // connection. The payload may pin the interface and pre-title the card:
 // {"iface": "wlan0", "ssid": "MyWifi"}.
 Item {
   id: root
 
-  property string omarchyPath: Quickshell.env("OMARCHY_PATH")
+  property string fristadPath: Quickshell.env("FRISTAD_PATH")
   property var shell: null
 
   property bool opened: false
@@ -96,7 +96,7 @@ Item {
 
   function dismiss() {
     if (root.shell && typeof root.shell.hide === "function")
-      root.shell.hide("omarchy.wifiqr")
+      root.shell.hide("fristad.wifiqr")
     else close()
   }
 
@@ -139,8 +139,8 @@ Item {
       return
     }
     qrProc.command = validIface
-      ? ["omarchy-network-qr", "--meta", validIface]
-      : ["omarchy-network-qr", "--meta"]
+      ? ["fristad-network-qr", "--meta", validIface]
+      : ["fristad-network-qr", "--meta"]
     qrProc.running = true
   }
 
@@ -165,7 +165,7 @@ Item {
     // Only a deliberate new lookup lowers the canceled-fetch guard, right as
     // it launches -- see the pwProc comment.
     pwExpectedStop = false
-    pwProc.command = ["omarchy-network-password", validIface]
+    pwProc.command = ["fristad-network-password", validIface]
     pwProc.running = true
   }
 
@@ -227,7 +227,7 @@ Item {
 
   OverlayWindow {
     shown: root.opened
-    WlrLayershell.namespace: "omarchy-network-qr"
+    WlrLayershell.namespace: "fristad-network-qr"
 
     // Deep scrim: the floating code needs the backdrop to carry the contrast
     // on any wallpaper.

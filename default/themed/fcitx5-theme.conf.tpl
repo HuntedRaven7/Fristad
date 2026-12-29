@@ -1,8 +1,8 @@
 [Metadata]
-Name=Omarchy
+Name=Fristad
 Version=1
-Author=Omarchy
-Description=Generated from the current Omarchy theme
+Author=Fristad
+Description=Generated from the current Fristad theme
 ScaleWithDPI=True
 
 [InputPanel]

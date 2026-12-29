@@ -19,17 +19,17 @@
 #    With these wakeup rules, closed-lid deep sleep reaches ~99.5-99.9% APSS,
 #    CXSD, AOSD and DDR collapse (~0.35 W / 0.57%/hr across an 8h 43m overnight
 #    test) with clean Wi-Fi, Bluetooth, audio and webcam resume; reliable
-#    open-lid deep sleep additionally requires linux-omarchy-dtbs >= 7.3-125
-#    (omacom/omarchy-pkgs#4689, drops wakeup-event-action from switch-lid).
+#    open-lid deep sleep additionally requires linux-fristad-dtbs >= 7.3-125
+#    (HuntedRaven7/gems#4689, drops wakeup-event-action from switch-lid).
 
-dmi_dir=${OMARCHY_HP_OMNIBOOK_5_DMI_DIR:-/sys/class/dmi/id}
-udev_rules_dir=${OMARCHY_HP_OMNIBOOK_5_UDEV_RULES_DIR:-/etc/udev/rules.d}
-run_udev_dir=${OMARCHY_HP_OMNIBOOK_5_RUN_UDEV_DIR:-/run/udev}
-platform_devices_dir=${OMARCHY_HP_OMNIBOOK_5_PLATFORM_DEVICES_DIR:-/sys/bus/platform/devices}
-pci_devices_dir=${OMARCHY_HP_OMNIBOOK_5_PCI_DEVICES_DIR:-/sys/bus/pci/devices}
+dmi_dir=${FRISTAD_HP_OMNIBOOK_5_DMI_DIR:-/sys/class/dmi/id}
+udev_rules_dir=${FRISTAD_HP_OMNIBOOK_5_UDEV_RULES_DIR:-/etc/udev/rules.d}
+run_udev_dir=${FRISTAD_HP_OMNIBOOK_5_RUN_UDEV_DIR:-/run/udev}
+platform_devices_dir=${FRISTAD_HP_OMNIBOOK_5_PLATFORM_DEVICES_DIR:-/sys/bus/platform/devices}
+pci_devices_dir=${FRISTAD_HP_OMNIBOOK_5_PCI_DEVICES_DIR:-/sys/bus/pci/devices}
 
-if omarchy-hw-aarch64-qualcomm &&
-  omarchy-hw-match "OmniBook 5 Laptop 14-he0" &&
+if fristad-hw-aarch64-qualcomm &&
+  fristad-hw-match "OmniBook 5 Laptop 14-he0" &&
   [[ -r $dmi_dir/sys_vendor && $(<"$dmi_dir/sys_vendor") == "HP" ]] &&
   [[ -r $dmi_dir/board_name && $(<"$dmi_dir/board_name") == "8E33" ]]; then
   mkdir -p "$udev_rules_dir"
@@ -67,9 +67,9 @@ LABEL="hp_omnibook_5_power_end"
 RULES
 
   # Apply the rules immediately on a live booted system (first-boot setup,
-  # omarchy-apply-hardware, and upgrades), skipping install chroots where
+  # fristad-apply-hardware, and upgrades), skipping install chroots where
   # /run/udev is bind-mounted from the live ISO.
-  if [[ ($udev_rules_dir == "/etc/udev/rules.d" || -n ${OMARCHY_HP_OMNIBOOK_5_RUN_UDEV_DIR:-}) && -d $run_udev_dir ]] &&
+  if [[ ($udev_rules_dir == "/etc/udev/rules.d" || -n ${FRISTAD_HP_OMNIBOOK_5_RUN_UDEV_DIR:-}) && -d $run_udev_dir ]] &&
     ! systemd-detect-virt --chroot -q 2>/dev/null &&
     command -v udevadm >/dev/null 2>&1; then
     udevadm control --reload >/dev/null 2>&1 || true

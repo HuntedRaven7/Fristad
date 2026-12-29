@@ -52,7 +52,7 @@ QtObject {
 
   // The tray section is drawn inside the tray, so the tray cannot go there.
   function isTray(id) {
-    return Util.canonicalWidgetId(String(id || "")) === "omarchy.tray"
+    return Util.canonicalWidgetId(String(id || "")) === "fristad.tray"
   }
 
   function barTarget(config, placement, fallbackSection, id) {
@@ -81,7 +81,7 @@ QtObject {
 
     // A section without an anchor (the tray's drawer, for one) takes a widget
     // put there at its end.
-    var anchors = { left: "omarchy.workspaces", centerEnd: "omarchy.weather", right: "omarchy.tray" }
+    var anchors = { left: "fristad.workspaces", centerEnd: "fristad.weather", right: "fristad.tray" }
     if (!anchors[section]) return { section: section, index: config.bar.layout[section].length }
     var anchor = findBarLocation(config, anchors[section], section)
     return {

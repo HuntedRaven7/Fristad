@@ -28,7 +28,7 @@ Item {
   // turned on and may show its shelf, so whatever wrote shell.json, the shell
   // brings it along, from its first start onwards.
   readonly property bool blurred: background !== "none" && visibility !== "off"
-  onBlurredChanged: Util.execDetached("omarchy-dock sync-glass")
+  onBlurredChanged: Util.execDetached("fristad-dock sync-glass")
 
   // A dock being dragged by its apps button: the screen it is on, the edge it
   // would land on, and its size, for the outline that previews the move.
@@ -298,7 +298,7 @@ Item {
   }
 
   function openApps() {
-    if (root.shell) root.shell.hide("omarchy.menu")
+    if (root.shell) root.shell.hide("fristad.menu")
     appGrid.open()
   }
 
@@ -327,7 +327,7 @@ Item {
   // A reorder shows at once; the saved config catches up after.
   function savePins(pins) {
     root.pendingPins = pins
-    Util.execDetached("omarchy-dock pinned " + pins.map(function(id) { return Util.shellQuote(id) }).join(" "))
+    Util.execDetached("fristad-dock pinned " + pins.map(function(id) { return Util.shellQuote(id) }).join(" "))
   }
 
   function moveItem(fromIndex, toIndex) {
@@ -348,7 +348,7 @@ Item {
       root.placeAt(key, root.shownKeys().length)
     } else {
       root.pendingPins = root.pinnedKeys.filter(function(other) { return other !== key })
-      Util.execDetached("omarchy-dock unpin " + Util.shellQuote(key))
+      Util.execDetached("fristad-dock unpin " + Util.shellQuote(key))
     }
   }
 
@@ -379,7 +379,7 @@ Item {
     if (modeProc.running || root.pendingModes.length === 0) return
     root.modeProcWorkspace = root.pendingModes.shift()
     root.modeProcGeneration = root.modeGeneration
-    modeProc.command = ["omarchy-hyprland-workspace-layout-current", String(root.modeProcWorkspace)]
+    modeProc.command = ["fristad-hyprland-workspace-layout-current", String(root.modeProcWorkspace)]
     modeProc.running = true
   }
 
@@ -400,7 +400,7 @@ Item {
   Component.onCompleted: {
     refresh()
     syncItemModel()
-    Util.execDetached("omarchy-dock sync-glass")
+    Util.execDetached("fristad-dock sync-glass")
   }
 
   Process {
@@ -439,7 +439,7 @@ Item {
   }
 
   ShellIpc {
-    target: "omarchy.dock"
+    target: "fristad.dock"
 
     // The layout commands call this after changing a workspace's mode.
     function refresh(): void { root.refresh() }

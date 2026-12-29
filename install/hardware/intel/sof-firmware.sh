@@ -2,6 +2,6 @@
 # driver family requires this firmware; without it PipeWire exposes only a
 # Dummy Output sink.
 
-if omarchy-hw-intel-sof; then
-  OMARCHY_PKG_DEFER=1 omarchy-pkg-add sof-firmware
+if fristad-hw-intel-sof; then
+  FRISTAD_PKG_DEFER=1 fristad-pkg-add sof-firmware
 fi

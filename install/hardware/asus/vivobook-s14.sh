@@ -1,9 +1,9 @@
 # ASUS Vivobook S 14 S3407QA (Snapdragon X Plus X1P-42-100) board setup:
 # the LCD and OLED models.
 
-uki_config=${OMARCHY_VIVOBOOK_S14_UKI_CONFIG:-/etc/kernel/uki.conf}
-drm_root=${OMARCHY_VIVOBOOK_S14_DRM_ROOT:-/sys/class/drm}
-dtb_root=${OMARCHY_QUALCOMM_DTB_ROOT:-/boot/dtbs}
+uki_config=${FRISTAD_VIVOBOOK_S14_UKI_CONFIG:-/etc/kernel/uki.conf}
+drm_root=${FRISTAD_VIVOBOOK_S14_DRM_ROOT:-/sys/class/drm}
+dtb_root=${FRISTAD_QUALCOMM_DTB_ROOT:-/boot/dtbs}
 
 # The OLED and LCD models share their SMBIOS identity (empty product SKU, same
 # product and board names), so if UEFI does not expose EDID to systemd-stub,
@@ -12,8 +12,8 @@ dtb_root=${OMARCHY_QUALCOMM_DTB_ROOT:-/boot/dtbs}
 # so brightness never changes. Match the LCD panel by its EDID manufacturer and
 # product code (bytes 8 to 11) and pin the LCD tree in uki.conf:
 # - 38706100: BOE NE140QDM-N61 (NCP0061), 2560x1600 IPS LCD
-if omarchy-hw-aarch64-qualcomm &&
-  omarchy-hw-match-device-tree asus,vivobook-s14-s3407qa; then
+if fristad-hw-aarch64-qualcomm &&
+  fristad-hw-match-device-tree asus,vivobook-s14-s3407qa; then
   echo "Detected ASUS Vivobook S 14 S3407QA, applying board-specific support..."
 
   vivobook_s14_lcd=0
@@ -30,8 +30,8 @@ if omarchy-hw-aarch64-qualcomm &&
     # Embed the LCD tree instead of the list dtb-uki.sh writes, found the way
     # dtb-uki.sh finds it; without it the list stays and an earlier pin goes.
     vivobook_s14_dtb=""
-    for dtb in "$dtb_root"/linux-omarchy/qcom/x1p42100-asus-vivobook-s14-lcd.dtb \
-      "$dtb_root"/linux-omarchy*/qcom/x1p42100-asus-vivobook-s14-lcd.dtb; do
+    for dtb in "$dtb_root"/linux-fristad/qcom/x1p42100-asus-vivobook-s14-lcd.dtb \
+      "$dtb_root"/linux-fristad*/qcom/x1p42100-asus-vivobook-s14-lcd.dtb; do
       if [[ -f $dtb ]]; then
         vivobook_s14_dtb=$dtb
         break
@@ -45,8 +45,8 @@ if omarchy-hw-aarch64-qualcomm &&
       if [[ -f $uki_config ]]; then
         cp -p "$uki_config" "$uki_tmp"
         awk -v pinned="${vivobook_s14_dtb:+1}" '
-          $0 == "# BEGIN OMARCHY VIVOBOOK S14 DEVICE TREE" || (pinned && $0 == "# BEGIN OMARCHY QUALCOMM DEVICE TREES") { managed = 1; next }
-          managed && ($0 == "# END OMARCHY VIVOBOOK S14 DEVICE TREE" || $0 == "# END OMARCHY QUALCOMM DEVICE TREES") { managed = 0; next }
+          $0 == "# BEGIN FRISTAD VIVOBOOK S14 DEVICE TREE" || (pinned && $0 == "# BEGIN FRISTAD QUALCOMM DEVICE TREES") { managed = 1; next }
+          managed && ($0 == "# END FRISTAD VIVOBOOK S14 DEVICE TREE" || $0 == "# END FRISTAD QUALCOMM DEVICE TREES") { managed = 0; next }
           !managed { print }
         ' "$uki_config" >"$uki_tmp"
       else
@@ -55,10 +55,10 @@ if omarchy-hw-aarch64-qualcomm &&
 
       if [[ -n $vivobook_s14_dtb ]]; then
         {
-          echo "# BEGIN OMARCHY VIVOBOOK S14 DEVICE TREE"
+          echo "# BEGIN FRISTAD VIVOBOOK S14 DEVICE TREE"
           echo "[UKI]"
           echo "DeviceTree=$vivobook_s14_dtb"
-          echo "# END OMARCHY VIVOBOOK S14 DEVICE TREE"
+          echo "# END FRISTAD VIVOBOOK S14 DEVICE TREE"
         } >>"$uki_tmp"
       fi
 
@@ -68,8 +68,8 @@ if omarchy-hw-aarch64-qualcomm &&
         mv -f "$uki_tmp" "$uki_config"
         # As in dtb-uki.sh: an image's first boot rebuilds after its last step,
         # but does not watch this file.
-        if [[ -n ${OMARCHY_IMAGE_BOOT_REBUILD:-} ]]; then
-          : >"$OMARCHY_IMAGE_BOOT_REBUILD"
+        if [[ -n ${FRISTAD_IMAGE_BOOT_REBUILD:-} ]]; then
+          : >"$FRISTAD_IMAGE_BOOT_REBUILD"
         fi
       fi
     fi

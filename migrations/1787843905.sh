@@ -1,7 +1,7 @@
-echo "Link Omarchy agent skills into Hermes skill directories"
+echo "Link Fristad agent skills into Hermes skill directories"
 
-OMARCHY_PATH="${OMARCHY_PATH:-/usr/share/omarchy}"
-skills_source="$OMARCHY_PATH/default/agents/skills"
+FRISTAD_PATH="${FRISTAD_PATH:-/usr/share/fristad}"
+skills_source="$FRISTAD_PATH/default/agents/skills"
 
 [[ -d $skills_source ]] || exit 0
 

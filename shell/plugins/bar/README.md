@@ -1,21 +1,21 @@
-# Omarchy bar
+# Fristad bar
 
-This is the Quickshell implementation of the Omarchy status bar. It is
-shipped as a built-in component of [`omarchy-shell`](../../README.md), the
+This is the Quickshell implementation of the Fristad status bar. It is
+shipped as a built-in component of [`fristad-shell`](../../README.md), the
 long-running shell host. The bar is mounted at startup and lives inside
 the shell for its whole session.
 
-- `Bar.qml` is Omarchy-owned bar engine code, loaded by the omarchy-shell host. Users should not edit it directly.
+- `Bar.qml` is Fristad-owned bar engine code, loaded by the fristad-shell host. Users should not edit it directly.
 - `widgets/` holds simple built-in bar widgets.
 - Feature components such as `../panels/audio/`, `../panels/network/`, `../panels/power/`, and `../agents/` provide richer popup bar widgets.
-- The bar receives its config from the host shell as a `barConfig` property; the host loads it from `~/.config/omarchy/shell.json` (or `config/omarchy/shell.json` when the user has no file).
-- `omarchy bar position` updates only the user shell.json file.
+- The bar receives its config from the host shell as a `barConfig` property; the host loads it from `~/.config/fristad/shell.json` (or `config/fristad/shell.json` when the user has no file).
+- `fristad bar position` updates only the user shell.json file.
 
 ## Customizing
 
-The bar config lives under the `bar:` key of [`~/.config/omarchy/shell.json`](../../../docs/omarchy-shell.md#shelljson). Out of the box the shell uses [`config/omarchy/shell.json`](../../../config/omarchy/shell.json). Once you customize anything via the bar gestures, `omarchy bar ...`, or by editing shell.json directly, your file is canonical — there is no deep-merge.
+The bar config lives under the `bar:` key of [`~/.config/fristad/shell.json`](../../../docs/fristad-shell.md#shelljson). Out of the box the shell uses [`config/fristad/shell.json`](../../../config/fristad/shell.json). Once you customize anything via the bar gestures, `fristad bar ...`, or by editing shell.json directly, your file is canonical — there is no deep-merge.
 
-The bar is configured directly on the bar itself: drag empty bar space (or click-and-hold) to move the bar to another screen edge, double-left-click empty center-bar space to cycle the bar background from clear to glassy to opaque, and drag widgets to reorder them. The `omarchy bar position`, `omarchy bar background`, `omarchy bar move`, and `omarchy bar set` commands do the same from scripts. Add, move or remove widgets with `omarchy bar put`, `omarchy bar move`, and `omarchy bar remove`.
+The bar is configured directly on the bar itself: drag empty bar space (or click-and-hold) to move the bar to another screen edge, double-left-click empty center-bar space to cycle the bar background from clear to glassy to opaque, and drag widgets to reorder them. The `fristad bar position`, `fristad bar background`, `fristad bar move`, and `fristad bar set` commands do the same from scripts. Add, move or remove widgets with `fristad bar put`, `fristad bar move`, and `fristad bar remove`.
 
 Example `shell.json` (bar subtree only shown):
 
@@ -27,20 +27,20 @@ Example `shell.json` (bar subtree only shown):
     "background": "none",
     "layout": {
       "left": [
-        { "id": "omarchy.menu" },
-        { "id": "omarchy.spacer", "size": 12 },
-        { "id": "omarchy.workspaces" }
+        { "id": "fristad.menu" },
+        { "id": "fristad.spacer", "size": 12 },
+        { "id": "fristad.workspaces" }
       ],
       "centerBegin": [
-        { "id": "omarchy.media" }
+        { "id": "fristad.media" }
       ],
       "center": [
-        { "id": "omarchy.clock", "format": "HH:mm" }
+        { "id": "fristad.clock", "format": "HH:mm" }
       ],
       "centerEnd": [],
       "right": [
-        { "id": "omarchy.audio" },
-        { "id": "omarchy.power" }
+        { "id": "fristad.audio" },
+        { "id": "fristad.power" }
       ]
     }
   }
@@ -55,26 +55,26 @@ Example `shell.json` (bar subtree only shown):
 
 | Name | What it does | Interactions |
 |---|---|---|
-| `omarchy.menu` | Omarchy menu launcher | left = menu · right = terminal |
-| `omarchy.workspaces` | Hyprland workspace switcher; the focused workspace shows its layout | left = focus workspace, or cycle the focused one's layout |
-| `omarchy.clock` | Date/time label + popup with a month grid, ISO week numbers, and month stepping | left = popup · right = cycle label format · middle = timezone selector |
-| `omarchy.media` | MPRIS now-playing — scrolling track + artist, cover-art popup | left = play/pause · middle = next · scroll = prev/next · right = popup |
-| `omarchy.indicators` | Manual state indicators | left = indicator action |
-| `omarchy.system-update` | Available update indicator | left = update |
-| `omarchy.tray` | System tray | hover = reveal drawer · right on chevron = manage |
-| `omarchy.weather` | Weather icon + popup with forecast | left = popup · right = full notification |
-| `omarchy.microphone` | Mic icon + scroll volume | left = mute toggle · middle = audio panel · scroll = source volume |
+| `fristad.menu` | Fristad menu launcher | left = menu · right = terminal |
+| `fristad.workspaces` | Hyprland workspace switcher; the focused workspace shows its layout | left = focus workspace, or cycle the focused one's layout |
+| `fristad.clock` | Date/time label + popup with a month grid, ISO week numbers, and month stepping | left = popup · right = cycle label format · middle = timezone selector |
+| `fristad.media` | MPRIS now-playing — scrolling track + artist, cover-art popup | left = play/pause · middle = next · scroll = prev/next · right = popup |
+| `fristad.indicators` | Manual state indicators | left = indicator action |
+| `fristad.system-update` | Available update indicator | left = update |
+| `fristad.tray` | System tray | hover = reveal drawer · right on chevron = manage |
+| `fristad.weather` | Weather icon + popup with forecast | left = popup · right = full notification |
+| `fristad.microphone` | Mic icon + scroll volume | left = mute toggle · middle = audio panel · scroll = source volume |
 
-| `omarchy.audio` | Volume icon + popup with master slider, output-device picker, per-app mixer | left = popup · right = mute · middle = popup · scroll = volume |
-| `omarchy.mv7plus` | Shure MV7+ onboard DSP panel (auto-shown when connected): gain, tone, HPF, denoiser, popper stopper, limiter, compressor, reverb, monitor mix | left = popup · right/middle = hardware mute |
-| `omarchy.network` | Wi-Fi/Ethernet icon + popup with Wi-Fi scan, signal, connect, DNS provider selection | left = popup |
-| `omarchy.tailscale` | Tailscale status, connection switcher, machine browser, and copy actions | left = popup · right = toggle · middle = refresh |
-| `omarchy.agents` | AI coding agent limits with pace, today, last week, and all-time model breakdown | left = panel · right = launch agent · middle = next subscription |
-| `omarchy.power` | Battery/AC icon + popup with battery stats, power profiles, and system info | left = popup · right = toggle percentage |
-| `omarchy.bluetooth` | Bluetooth icon + popup with device list, connect/disconnect, battery | left = popup · right = toggle radio |
-| `omarchy.monitor` | Brightness and laptop display controls | left = popup |
+| `fristad.audio` | Volume icon + popup with master slider, output-device picker, per-app mixer | left = popup · right = mute · middle = popup · scroll = volume |
+| `fristad.mv7plus` | Shure MV7+ onboard DSP panel (auto-shown when connected): gain, tone, HPF, denoiser, popper stopper, limiter, compressor, reverb, monitor mix | left = popup · right/middle = hardware mute |
+| `fristad.network` | Wi-Fi/Ethernet icon + popup with Wi-Fi scan, signal, connect, DNS provider selection | left = popup |
+| `fristad.tailscale` | Tailscale status, connection switcher, machine browser, and copy actions | left = popup · right = toggle · middle = refresh |
+| `fristad.agents` | AI coding agent limits with pace, today, last week, and all-time model breakdown | left = panel · right = launch agent · middle = next subscription |
+| `fristad.power` | Battery/AC icon + popup with battery stats, power profiles, and system info | left = popup · right = toggle percentage |
+| `fristad.bluetooth` | Bluetooth icon + popup with device list, connect/disconnect, battery | left = popup · right = toggle radio |
+| `fristad.monitor` | Brightness and laptop display controls | left = popup |
 
-The `omarchy.indicators` widget loads individual bar indicators from `indicators/`. Omit `items` (or set it to an empty array) to show all indicators in the default order, or set `items` to a subset such as `["Dnd", "Reminder", "NightLight"]`. Set `alwaysShow` to `true` to keep inactive indicators visible instead of revealing them only on hover. Multiple `omarchy.indicators` instances are allowed, so different sections can show different subsets.
+The `fristad.indicators` widget loads individual bar indicators from `indicators/`. Omit `items` (or set it to an empty array) to show all indicators in the default order, or set `items` to a subset such as `["Dnd", "Reminder", "NightLight"]`. Set `alwaysShow` to `true` to keep inactive indicators visible instead of revealing them only on hover. Multiple `fristad.indicators` instances are allowed, so different sections can show different subsets.
 
 ## Orientation
 
@@ -104,9 +104,9 @@ Command module:
   "bar": {
     "layout": {
       "right": [
-        { "id": "omarchy.tray" },
-        { "id": "vpn", "type": "command", "exec": "~/.config/omarchy/bar/scripts/vpn-status", "interval": 5, "tooltip": "VPN", "onClick": "nm-connection-editor" },
-        { "id": "omarchy.audio" }
+        { "id": "fristad.tray" },
+        { "id": "vpn", "type": "command", "exec": "~/.config/fristad/bar/scripts/vpn-status", "interval": 5, "tooltip": "VPN", "onClick": "nm-connection-editor" },
+        { "id": "fristad.audio" }
       ]
     }
   }
@@ -128,14 +128,14 @@ QML module:
     "layout": {
       "right": [
         { "id": "gpu", "type": "qml" },
-        { "id": "omarchy.audio" }
+        { "id": "fristad.audio" }
       ]
     }
   }
 }
 ```
 
-Then create `~/.config/omarchy/bar/modules/gpu.qml`. If you want to store it elsewhere, add a `source` path.
+Then create `~/.config/fristad/bar/modules/gpu.qml`. If you want to store it elsewhere, add a `source` path.
 
 Custom QML modules should be an `Item` with `implicitWidth` and `implicitHeight`. They may optionally define these properties, which the bar fills after loading:
 
@@ -160,7 +160,7 @@ Item {
 
   MouseArea {
     anchors.fill: parent
-    onClicked: if (bar) bar.run("omarchy-launch-or-focus-tui btop")
+    onClicked: if (bar) bar.run("fristad-launch-or-focus-tui btop")
   }
 }
 ```
@@ -182,5 +182,5 @@ All bar widgets are built-in components listed in
 [`shell/services/ShellComponents.qml`](../../services/ShellComponents.qml).
 Simple widgets live in `widgets/`; richer popup widgets live in feature
 directories such as `../panels/audio/`, `../panels/network/`, and `../agents/`.
-Bar layout ids are namespaced, e.g. `omarchy.audio`, `omarchy.network`, and
-`omarchy.clock`. Place them with `omarchy bar put` and `omarchy bar move`.
+Bar layout ids are namespaced, e.g. `fristad.audio`, `fristad.network`, and
+`fristad.clock`. Place them with `fristad bar put` and `fristad bar move`.

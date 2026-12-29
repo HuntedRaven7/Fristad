@@ -1,11 +1,11 @@
 echo "Grant active desktop user access to Qualcomm Hexagon NPU"
 
-if omarchy-hw-aarch64-qualcomm; then
-  rule_source="$OMARCHY_PATH/default/udev/qualcomm-hexagon-npu.rules"
+if fristad-hw-aarch64-qualcomm; then
+  rule_source="$FRISTAD_PATH/default/udev/qualcomm-hexagon-npu.rules"
   rule_target=/etc/udev/rules.d/70-qualcomm-hexagon-npu.rules
 
   if [[ ! -r $rule_source ]]; then
-    echo "Waiting for omarchy to ship the Qualcomm Hexagon NPU udev rule"
+    echo "Waiting for fristad to ship the Qualcomm Hexagon NPU udev rule"
     exit 75
   fi
 

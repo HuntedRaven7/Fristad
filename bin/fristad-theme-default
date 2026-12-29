@@ -1,0 +1,7 @@
+#!/bin/bash
+
+# fristad:summary=Print the theme a new user starts on
+# fristad:hidden=true
+
+# New users start on the region's default theme (docs/regions.md).
+cat "$FRISTAD_PATH/default/regions/$(fristad-region)/theme"

@@ -6,6 +6,6 @@
 # package installs both. It runs before qualcomm/firmware.sh, which keeps the DSP
 # driver off unless that image is already there.
 
-if omarchy-hw-aarch64-qualcomm && omarchy-hw-match "UX3607OA"; then
-  omarchy-pkg-add asus-zenbook-a16-firmware
+if fristad-hw-aarch64-qualcomm && fristad-hw-match "UX3607OA"; then
+  fristad-pkg-add asus-zenbook-a16-firmware
 fi

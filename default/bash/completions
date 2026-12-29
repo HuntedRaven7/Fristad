@@ -1,13 +1,13 @@
-_omarchy_complete() {
+_fristad_complete() {
   COMPREPLY=()
   local cur="${COMP_WORDS[COMP_CWORD]}"
 
-  local omarchy_path bin_dir
-  omarchy_path=$(command -v omarchy 2>/dev/null) || return 0
-  bin_dir=$(dirname -- "$(readlink -f -- "$omarchy_path" 2>/dev/null || printf '%s' "$omarchy_path")")
+  local fristad_path bin_dir
+  fristad_path=$(command -v fristad 2>/dev/null) || return 0
+  bin_dir=$(dirname -- "$(readlink -f -- "$fristad_path" 2>/dev/null || printf '%s' "$fristad_path")")
   [[ -d $bin_dir ]] || return 0
 
-  local prefix="omarchy"
+  local prefix="fristad"
   local i part
   for ((i = 1; i < COMP_CWORD; i++)); do
     part="${COMP_WORDS[i]}"
@@ -23,13 +23,13 @@ _omarchy_complete() {
   local -a alias_files=() alias_lines=()
   local metadata
   while IFS= read -r -d '' file && IFS= read -r metadata; do
-    if [[ $metadata == "# omarchy:hidden=true" ]]; then
+    if [[ $metadata == "# fristad:hidden=true" ]]; then
       hidden_files["$file"]=1
     else
       alias_files+=("$file")
       alias_lines+=("$metadata")
     fi
-  done < <(grep -HZ -E '^# omarchy:(alias(es)?=|hidden=true$)' -- "$bin_dir"/omarchy* 2>/dev/null)
+  done < <(grep -HZ -E '^# fristad:(alias(es)?=|hidden=true$)' -- "$bin_dir"/fristad* 2>/dev/null)
 
   local has_nested=0
   local had_nullglob=0
@@ -53,17 +53,17 @@ _omarchy_complete() {
     candidates+=("commands")
   fi
 
-  # Alias routes (# omarchy:aliases=omarchy reboot | ..., or alias= for one)
+  # Alias routes (# fristad:aliases=fristad reboot | ..., or alias= for one)
   # have no binary of their own to be found by name, so offer the next word of
   # each one that matches what is typed so far.
   local a alias_line route
   local -a route_words
   for ((a = 0; a < ${#alias_lines[@]}; a++)); do
     [[ -z ${hidden_files[${alias_files[a]}]:-} ]] || continue
-    alias_line="${alias_lines[a]#*omarchy:alias*=}"
+    alias_line="${alias_lines[a]#*fristad:alias*=}"
     while IFS= read -r route; do
       read -r -a route_words <<<"$route"
-      [[ ${route_words[0]:-} == omarchy ]] || continue
+      [[ ${route_words[0]:-} == fristad ]] || continue
       for ((i = 1; i < COMP_CWORD; i++)); do
         [[ ${route_words[i]:-} == "${COMP_WORDS[i]}" ]] || continue 2
       done
@@ -80,11 +80,11 @@ _omarchy_complete() {
   fi
 
   # A command's own arguments are offered beside any subcommands named after
-  # it: omarchy system takes logout, reboot and shutdown as well as having
-  # omarchy-system-lock and the rest as siblings.
+  # it: fristad system takes logout, reboot and shutdown as well as having
+  # fristad-system-lock and the rest as siblings.
   local command_prefix command_path first_arg_index n j
   for ((n = COMP_CWORD - 1; n >= 0; n--)); do
-    command_prefix="omarchy"
+    command_prefix="fristad"
     for ((j = 1; j <= n; j++)); do
       part="${COMP_WORDS[j]}"
       [[ -z $part || $part == -* ]] && continue
@@ -102,10 +102,10 @@ _omarchy_complete() {
   if [[ -n ${command_path:-} && -x $command_path ]] && (( COMP_CWORD == first_arg_index || (has_nested == 0 && ${#candidates[@]} == 0) )); then
     local args spec alt token actual alts unbracketed value match current_arg_index
     local -a literal_choices
-    args=$(grep -m 1 '^# omarchy:args=' "$command_path" 2>/dev/null) || true
-    args="${args#*omarchy:args=}"
+    args=$(grep -m 1 '^# fristad:args=' "$command_path" 2>/dev/null) || true
+    args="${args#*fristad:args=}"
     if [[ -z $args ]]; then
-      args=$(awk -F ' — ' '/^# omarchy:subcommand=/ && NF >= 2 { sub(/^# omarchy:subcommand=/, "", $1); print $1 }' "$command_path" 2>/dev/null) || true
+      args=$(awk -F ' — ' '/^# fristad:subcommand=/ && NF >= 2 { sub(/^# fristad:subcommand=/, "", $1); print $1 }' "$command_path" 2>/dev/null) || true
     fi
     current_arg_index=$((COMP_CWORD - first_arg_index))
 
@@ -173,8 +173,8 @@ _omarchy_complete() {
   fi
 }
 
-complete -o default -F _omarchy_complete omarchy
+complete -o default -F _fristad_complete fristad
 
-# Hide individual omarchy-* binaries from initial-word command completion;
-# the unified `omarchy` dispatcher is the user-facing entry point.
-complete -I -A command -X 'omarchy-*'
+# Hide individual fristad-* binaries from initial-word command completion;
+# the unified `fristad` dispatcher is the user-facing entry point.
+complete -I -A command -X 'fristad-*'

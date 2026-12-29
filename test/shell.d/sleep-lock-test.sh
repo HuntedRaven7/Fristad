@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-sleep_lock="$ROOT/bin/omarchy-system-sleep-lock"
+sleep_lock="$ROOT/bin/fristad-system-sleep-lock"
 tmpdir=$(mktemp -d)
 clock_dir=""
 trap 'rm -rf "$tmpdir" ${clock_dir:+"$clock_dir"}' EXIT
@@ -29,21 +29,21 @@ setup_scenario() {
 
   # Capture the desktop warning instead of firing a real one at whoever is
   # running the suite.
-  cat >"$mock_bin/omarchy-notification-send" <<SH
+  cat >"$mock_bin/fristad-notification-send" <<SH
 #!/bin/bash
 
 printf '%s\n' "\$*" >>"$notify_log"
 SH
-  chmod +x "$mock_bin/omarchy-notification-send"
+  chmod +x "$mock_bin/fristad-notification-send"
 }
 
 mock_passwordless_login() {
-  cat >"$mock_bin/omarchy-setup-security-passwordless-login" <<SH
+  cat >"$mock_bin/fristad-setup-security-passwordless-login" <<SH
 #!/bin/bash
 
 exit $1
 SH
-  chmod +x "$mock_bin/omarchy-setup-security-passwordless-login"
+  chmod +x "$mock_bin/fristad-setup-security-passwordless-login"
 }
 
 mock_logind_window() {
@@ -56,14 +56,14 @@ SH
 }
 
 mock_clamshell() {
-  cat >"$mock_bin/omarchy-hyprland-monitor-clamshell" <<SH
+  cat >"$mock_bin/fristad-hyprland-monitor-clamshell" <<SH
 #!/bin/bash
 
 echo clamshell >>"\$CALL_LOG"
 sleep ${1:-0}
 touch "\$CALL_LOG.clamshell-done"
 SH
-  chmod +x "$mock_bin/omarchy-hyprland-monitor-clamshell"
+  chmod +x "$mock_bin/fristad-hyprland-monitor-clamshell"
 }
 
 # Called with no budget to exercise the value derived from logind's window.
@@ -86,7 +86,7 @@ run_sleep_lock() {
 
 # A responsive shell locks immediately, even when the clamshell sync stalls.
 setup_scenario responsive
-cat >"$mock_bin/omarchy-shell" <<'SH'
+cat >"$mock_bin/fristad-shell" <<'SH'
 #!/bin/bash
 
 printf 'shell %s\n' "$*" >>"$CALL_LOG"
@@ -96,7 +96,7 @@ elif [[ $* == "lock status" ]]; then
   printf '{"secure":true}\n'
 fi
 SH
-chmod +x "$mock_bin/omarchy-shell"
+chmod +x "$mock_bin/fristad-shell"
 mock_clamshell 2
 
 run_sleep_lock 4000
@@ -128,7 +128,7 @@ if command -v cc >/dev/null 2>&1; then
   # glibc splits LD_PRELOAD on spaces and colons; prefer $tmpdir unless it contains one.
   clock_step_build=""
   if [[ $tmpdir == *[[:space:]:]* ]]; then
-    if clock_dir=$(mktemp -d /tmp/omarchy-clock-step.XXXXXX 2>/dev/null); then
+    if clock_dir=$(mktemp -d /tmp/fristad-clock-step.XXXXXX 2>/dev/null); then
       clock_step_build="$clock_dir"
     fi
   else
@@ -161,7 +161,7 @@ else
   skip "cc not installed; skipping wall-clock jump injection"
 fi
 
-cat >"$mock_bin/omarchy-shell" <<'SH'
+cat >"$mock_bin/fristad-shell" <<'SH'
 #!/bin/bash
 
 printf 'shell %s\n' "$*" >>"$CALL_LOG"
@@ -179,7 +179,7 @@ elif [[ $* == "lock status" ]]; then
   printf '{"secure":false}\n'
 fi
 SH
-chmod +x "$mock_bin/omarchy-shell"
+chmod +x "$mock_bin/fristad-shell"
 mock_clamshell
 
 if [[ -n $clock_step_so ]]; then
@@ -218,7 +218,7 @@ pass "sleep lock keeps polling until the deadline"
 # A lock request that times out may never have landed, so the wait retries it
 # instead of suspending an unlocked session over one slow IPC call.
 setup_scenario retry_lock
-cat >"$mock_bin/omarchy-shell" <<'SH'
+cat >"$mock_bin/fristad-shell" <<'SH'
 #!/bin/bash
 
 printf 'shell %s\n' "$*" >>"$CALL_LOG"
@@ -241,7 +241,7 @@ if [[ $* == "lock status" ]]; then
   fi
 fi
 SH
-chmod +x "$mock_bin/omarchy-shell"
+chmod +x "$mock_bin/fristad-shell"
 mock_clamshell
 
 run_sleep_lock 4000
@@ -262,7 +262,7 @@ pass "sleep lock stops requesting once the lock lands"
 # that Quickshell is already securing the session, so do not spend the remaining
 # inhibitor budget sending the same request again.
 setup_scenario pending_lock
-cat >"$mock_bin/omarchy-shell" <<'SH'
+cat >"$mock_bin/fristad-shell" <<'SH'
 #!/bin/bash
 
 printf 'shell %s\n' "$*" >>"$CALL_LOG"
@@ -280,7 +280,7 @@ if [[ $* == "lock status" ]]; then
   fi
 fi
 SH
-chmod +x "$mock_bin/omarchy-shell"
+chmod +x "$mock_bin/fristad-shell"
 mock_clamshell
 
 run_sleep_lock 4000
@@ -300,7 +300,7 @@ pass "sleep lock does not retry an observed pending lock"
 # The shell reports a refusal on stdout with a zero exit, so a lock it can never
 # perform has to end the wait instead of burning the rest of the window on it.
 setup_scenario missing_pam
-cat >"$mock_bin/omarchy-shell" <<'SH'
+cat >"$mock_bin/fristad-shell" <<'SH'
 #!/bin/bash
 
 printf 'shell %s\n' "$*" >>"$CALL_LOG"
@@ -309,7 +309,7 @@ if [[ $* == "lock lock" ]]; then
 fi
 exit 0
 SH
-chmod +x "$mock_bin/omarchy-shell"
+chmod +x "$mock_bin/fristad-shell"
 mock_clamshell
 
 run_sleep_lock 4000
@@ -338,7 +338,7 @@ pass "sleep lock records the unlocked suspend in the journal"
 # A never-securing shell is the scenario that runs out the whole budget, so it
 # is also the one that shows which budget was derived.
 never_secures() {
-  cat >"$mock_bin/omarchy-shell" <<'SH'
+  cat >"$mock_bin/fristad-shell" <<'SH'
 #!/bin/bash
 
 printf 'shell %s\n' "$*" >>"$CALL_LOG"
@@ -348,7 +348,7 @@ elif [[ $* == "lock status" ]]; then
   printf '{"secure":false,"requested":true,"pending":true,"sessionLocked":false}\n'
 fi
 SH
-  chmod +x "$mock_bin/omarchy-shell"
+  chmod +x "$mock_bin/fristad-shell"
   mock_clamshell
 }
 
@@ -428,12 +428,12 @@ pass "sleep lock cap stays inside the shipped logind inhibitor window"
 # skip locking, still reconcile clamshell displays, and exit cleanly.
 setup_scenario passwordless_login
 mock_passwordless_login 0
-cat >"$mock_bin/omarchy-shell" <<'SH'
+cat >"$mock_bin/fristad-shell" <<'SH'
 #!/bin/bash
 
 printf 'shell %s\n' "$*" >>"$CALL_LOG"
 SH
-chmod +x "$mock_bin/omarchy-shell"
+chmod +x "$mock_bin/fristad-shell"
 mock_clamshell
 
 run_sleep_lock 4000

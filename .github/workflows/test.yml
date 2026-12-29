@@ -1,6 +1,6 @@
 name: Tests
 
-# Runs ./test/all on a real Omarchy install: the VM image of the current
+# Runs ./test/all on a real Fristad install: the VM image of the current
 # release, booted fresh for each shard, with this checkout's code copied in.
 # The package recipes are checked out beside it, because some tests hold this
 # repository's scripts against them. Pushes to main and pull requests all run
@@ -36,17 +36,17 @@ jobs:
           - shard: exclusive
             args: --no-cli --group=exclusive
     env:
-      SITE: https://nightly.omarchy.org
+      SITE: https://github.com/HuntedRaven7/Fristad
       PREBUILT_QEMU_IMAGE: ghcr.io/huntedraven7/fristad-ci-qemu:latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          path: src/omarchy
+          path: src/fristad
           persist-credentials: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: omacom/omarchy-pkgs
-          path: src/omarchy-pkgs
+          repository: HuntedRaven7/gems
+          path: src/fristad-pkgs
           persist-credentials: false
 
       # Fetch the current release VM image and pull the prebuilt QEMU container
@@ -62,7 +62,7 @@ jobs:
           pull_pid=$!
 
           curl -fsS --retry 3 -o /tmp/latest.json "$SITE/stable/latest.json"
-          jq -r '"Image: Omarchy \(.omarchy_version), kernel \(.kernel)"' /tmp/latest.json | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -r '"Image: Fristad \(.fristad_version), kernel \(.kernel)"' /tmp/latest.json | tee -a "$GITHUB_STEP_SUMMARY"
           sha=$(jq -r .vm.sha256 /tmp/latest.json)
           unpacked=$(jq -r .vm.unpacked /tmp/latest.json)
           url=$(jq -r .vm.url /tmp/latest.json)
@@ -89,7 +89,7 @@ jobs:
           }
 
           if [[ -n ${NSC_CACHE_PATH:-} && -d $NSC_CACHE_PATH && -w $NSC_CACHE_PATH ]]; then
-            cache_root="$NSC_CACHE_PATH/omarchy-vm"
+            cache_root="$NSC_CACHE_PATH/fristad-vm"
             cache_dir="$cache_root/$sha"
             if [[ -f $cache_dir/.ready ]]; then
               echo "Image cache hit ($sha)" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -156,19 +156,19 @@ jobs:
             -v "$PWD:/w" -v "$IMAGE_DIR:/image:ro" -w /w \
             -e VM_STATE_DIR=/tmp -e SMP="$smp" -e MEM="$mem" \
             -e CI_VM_TIMEOUT=900 \
-            -e OMARCHY_TEST_COMP_JOBS="$comp_jobs" \
+            -e FRISTAD_TEST_COMP_JOBS="$comp_jobs" \
             -e QEMU_PREBUILT="$QEMU_PREBUILT" \
             "$QEMU_IMAGE" bash -euo pipefail -c '
               if [[ $QEMU_PREBUILT != "1" ]]; then
                 # pacman 7 fails every sync on a kernel without Landlock, which
-                # these runners have; omarchy-iso does the same.
+                # these runners have; fristad-iso does the same.
                 if ! grep -qw landlock /sys/kernel/security/lsm 2>/dev/null; then
                   printf "#!/bin/sh\nexec /usr/bin/pacman --disable-sandbox \"\$@\"\n" >/usr/local/bin/pacman
                   chmod 0755 /usr/local/bin/pacman
                 fi
                 # Our own Arch mirror first, the public ones after it; a mirror
                 # that drops one file must not fail the run: try again.
-                sed -i "1i Server = https://mirror.omarchy.org/\$repo/os/\$arch" /etc/pacman.d/mirrorlist
+                sed -i "1i Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch" /etc/pacman.d/mirrorlist
                 for attempt in 1 2 3; do
                   if pacman -Syu --noconfirm --needed qemu-system-x86 qemu-hw-display-virtio-gpu qemu-hw-display-virtio-vga qemu-img openssh >/dev/null; then
                     break
@@ -182,7 +182,7 @@ jobs:
                 done
               fi
               qemu-system-x86_64 --version | head -n 1
-              src/omarchy/test/ci-vm /image src out "$@"
+              src/fristad/test/ci-vm /image src out "$@"
             ' _ $SHARD_ARGS
 
       # The container ran as root: its output belongs to root until here.

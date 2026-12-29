@@ -7,12 +7,12 @@ license or attribution in this checkout.
 ## Wallpapers, backgrounds, intros, loops
 
 No still wallpapers, looping videos, or intro videos ship in this repository.
-Upstream Omarchy ships them in three separate packages —
-`omarchy-themes-backgrounds`, `omarchy-themes-intros`, and
-`omarchy-themes-loops` — into `/usr/share/omarchy/themes/<name>/backgrounds/`.
+Upstream Fristad ships them in three separate packages —
+`fristad-themes-backgrounds`, `fristad-themes-intros`, and
+`fristad-themes-loops` — into `/usr/share/fristad/themes/<name>/backgrounds/`.
 Their individual asset licenses are not documented here, so those packages are
-not in `install/omarchy-base.packages`. The theme engine still works without
-them: `omarchy-theme-bg-generate` draws a gradient background with the mark in
+not in `install/fristad-base.packages`. The theme engine still works without
+them: `fristad-theme-bg-generate` draws a gradient background with the mark in
 the theme's `accent` color for any theme that has no backgrounds.
 
 **Uncertain / to replace:** all upstream background stills, intro clips, and

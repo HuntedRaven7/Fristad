@@ -18,7 +18,7 @@ Item {
   // The service stays loaded when the widget is removed from the bar; stop
   // background polling unless the widget is placed on the bar.
   readonly property bool widgetActive: !!shell && !!shell.shellConfig
-    && (!shell.barLayout || shell.barLayout.inBar("omarchy.system-update"))
+    && (!shell.barLayout || shell.barLayout.inBar("fristad.system-update"))
 
   function needsRefresh() {
     if (lastCheckedMs === 0) return true
@@ -48,7 +48,7 @@ Item {
   }
 
   ShellIpc {
-    target: "omarchy.system-update"
+    target: "fristad.system-update"
 
     function refresh(): void {
       root.refresh()
@@ -61,7 +61,7 @@ Item {
 
   Process {
     id: updateProc
-    command: ["omarchy-update-available"]
+    command: ["fristad-update-available"]
     onExited: function(exitCode) {
       var current = !root.checkInvalidated
       root.checkInvalidated = false

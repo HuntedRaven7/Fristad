@@ -12,9 +12,9 @@ log_file="$test_tmp/keyring.log"
 mkdir -p "$stub_bin"
 
 # Behavior is driven by env vars so each case can pick its failure point:
-# KEYRING_TEST_PKG_MISSING     exit status of omarchy-pkg-missing (default 1: installed)
+# KEYRING_TEST_PKG_MISSING     exit status of fristad-pkg-missing (default 1: installed)
 # KEYRING_TEST_LIST_FAIL_ON    which --list-keys call fails, counted per run (default: none)
-# KEYRING_TEST_WKD_STATUS      exit status of the WKD lookup of Omarchy's key (default 0)
+# KEYRING_TEST_GPG_EXPORT_STATUS exit status of the local key export (default 0)
 # KEYRING_TEST_REINSTALL_STATUS exit status of the archlinux-keyring refresh (default 0)
 # KEYRING_TEST_WARN=1          pacman prints --needed's notice and another warning
 # KEYRING_TEST_ARCH_TRUST     starting validity of the second Arch master key (default f)
@@ -22,11 +22,11 @@ mkdir -p "$stub_bin"
 #                              - (imported by pacman's prompt, untrusted) or empty (absent)
 # KEYRING_TEST_ALARM_FIX       validity populate/lsign leave behind (default f)
 # KEYRING_TEST_ALARM_ADD_STATUS exit status of adding the shipped Arch Linux ARM key (default 0)
-# KEYRING_TEST_OMARCHY_TRUST   starting validity of Omarchy's key: f (trusted), - (untrusted) or empty
-# KEYRING_TEST_OMARCHY_FIX     validity lsign leaves behind (default f)
+# KEYRING_TEST_FRISTAD_TRUST   starting validity of Fristad's key: f (trusted), - (untrusted) or empty
+# KEYRING_TEST_FRISTAD_FIX     validity lsign leaves behind (default f)
 # KEYRING_TEST_MASTER_TRUST    validity of the default keyring's master key when pubring.kbx exists (u or empty)
-omarchy_key=40DFB630FF42BCFFB047046CF0134EE680CAC571
-omarchy_key2=0C370F6E842C95CE724A651F8421F6BC798B6132
+fristad_key=40DFB630FF42BCFFB047046CF0134EE680CAC571
+fristad_key2=0C370F6E842C95CE724A651F8421F6BC798B6132
 alarm_key=68B3537F39A313B3E574D06777193F152BDBE6A6
 gnupg_dir="$test_tmp/gnupg"
 keyrings_dir="$test_tmp/keyrings"
@@ -42,15 +42,15 @@ done
 printf '\n' >>"$KEYRING_TEST_LOG"
 [[ $1 != "-n" ]] || shift
 
-omarchy_key=40DFB630FF42BCFFB047046CF0134EE680CAC571
-omarchy_key2=0C370F6E842C95CE724A651F8421F6BC798B6132
+fristad_key=40DFB630FF42BCFFB047046CF0134EE680CAC571
+fristad_key2=0C370F6E842C95CE724A651F8421F6BC798B6132
 alarm_key=68B3537F39A313B3E574D06777193F152BDBE6A6
 trust_file="$KEYRING_TEST_DIR/alarm-trust"
-omarchy_trust_file="$KEYRING_TEST_DIR/omarchy-trust"
+fristad_trust_file="$KEYRING_TEST_DIR/fristad-trust"
 arch_trust_file="$KEYRING_TEST_DIR/arch-trust"
 arch_ownertrust_file="$KEYRING_TEST_DIR/arch-ownertrust"
-omarchy2_trust_file="$KEYRING_TEST_DIR/omarchy2-trust"
-omarchy2_ownertrust_file="$KEYRING_TEST_DIR/omarchy2-ownertrust"
+fristad2_trust_file="$KEYRING_TEST_DIR/fristad2-trust"
+fristad2_ownertrust_file="$KEYRING_TEST_DIR/fristad2-ownertrust"
 master_key_file="$KEYRING_TEST_DIR/master-key"
 gnupg_dir="$KEYRING_TEST_DIR/gnupg"
 
@@ -84,15 +84,15 @@ fi
 if [[ $1 == "gpg" && " $* " == *" --export-ownertrust"* ]]; then
   printf '%s\n' 'CB2B5565F797D4ECAC1D22A6F2E4E7414F16F8EE:6:' '1111111111111111111111111111111111111111:4:'
   printf '2222222222222222222222222222222222222222:%s:\n' "$(<"$arch_ownertrust_file")"
-  printf '%s:4:\n%s:%s:\n' "$omarchy_key" "$omarchy_key2" "$(<"$omarchy2_ownertrust_file")"
+  printf '%s:4:\n%s:%s:\n' "$fristad_key" "$fristad_key2" "$(<"$fristad2_ownertrust_file")"
   exit 0
 fi
 
 if [[ $1 == "gpg" && " $* " == *" --import-ownertrust"* ]]; then
   if [[ ${*: -1} == */archlinux-trusted ]]; then
     printf '4\n' >"$arch_ownertrust_file"
-  elif [[ ${*: -1} == */omarchy-trusted ]]; then
-    printf '4\n' >"$omarchy2_ownertrust_file"
+  elif [[ ${*: -1} == */fristad-trusted ]]; then
+    printf '4\n' >"$fristad2_ownertrust_file"
   fi
   trustdb_arg=""
   args=("$@")
@@ -124,14 +124,14 @@ if [[ $1 == "gpg" && ${*: -1} == "--list-keys" ]]; then
   exit 0
 fi
 
-if [[ $1 == "gpg" && ${*: -1} == "$omarchy_key" ]]; then
+if [[ $1 == "gpg" && ${*: -1} == "$fristad_key" ]]; then
   calls_file="$KEYRING_TEST_DIR/list-calls"
   calls=$(( $(cat "$calls_file" 2>/dev/null || echo 0) + 1 ))
   echo "$calls" >"$calls_file"
   if [[ -n ${KEYRING_TEST_LIST_FAIL_ON:-} ]] && (( calls >= KEYRING_TEST_LIST_FAIL_ON )); then
     exit 2
   fi
-  trust=$(cat "$omarchy_trust_file" 2>/dev/null)
+  trust=$(cat "$fristad_trust_file" 2>/dev/null)
   [[ -n $trust ]] || exit 2
   printf 'tru::1:0:0:3:1:5\npub:%s:255:22:F0134EE680CAC571:1756376098:::-:::scESC:::::ed25519:::0:\n' "$trust"
   exit 0
@@ -156,8 +156,8 @@ if [[ $1 == "gpg" && ${*: -1} == "2222222222222222222222222222222222222222" ]]; 
   exit 0
 fi
 
-if [[ $1 == "gpg" && ${*: -1} == "$omarchy_key2" ]]; then
-  trust=$(cat "$omarchy2_trust_file")
+if [[ $1 == "gpg" && ${*: -1} == "$fristad_key2" ]]; then
+  trust=$(cat "$fristad2_trust_file")
   [[ -n $trust ]] || exit 2
   printf 'pub:%s:\n' "$trust"
   exit 0
@@ -167,7 +167,7 @@ if [[ $1 == "mktemp" || $1 == "mv" || $1 == "rm" || $1 == "chmod" || $1 == "test
   "$@"
   rc=$?
   if [[ $1 == "mv" && ${*: -1} == "$gnupg_dir/trustdb.gpg" ]] && (( rc == 0 )); then
-    echo "f" >"$omarchy_trust_file"
+    echo "f" >"$fristad_trust_file"
   fi
   exit "$rc"
 fi
@@ -198,13 +198,13 @@ if [[ $1 == "pacman-key" && $2 == "--populate" && $3 == "archlinux" ]]; then
   exit 0
 fi
 
-if [[ $1 == "pacman-key" && $2 == "--populate" && $3 == "omarchy" ]]; then
-  if [[ $(<"$omarchy_trust_file") != "f" ]]; then
-    printf '%s\n' "${KEYRING_TEST_OMARCHY_FIX:-f}" >"$omarchy_trust_file"
+if [[ $1 == "pacman-key" && $2 == "--populate" && $3 == "fristad" ]]; then
+  if [[ $(<"$fristad_trust_file") != "f" ]]; then
+    printf '%s\n' "${KEYRING_TEST_FRISTAD_FIX:-f}" >"$fristad_trust_file"
   fi
-  if [[ $(<"$omarchy2_trust_file") != "f" ]]; then
-    printf 'f\n' >"$omarchy2_trust_file"
-    printf '4\n' >"$omarchy2_ownertrust_file"
+  if [[ $(<"$fristad2_trust_file") != "f" ]]; then
+    printf 'f\n' >"$fristad2_trust_file"
+    printf '4\n' >"$fristad2_ownertrust_file"
   fi
   exit 0
 fi
@@ -227,8 +227,8 @@ if [[ $1 == "pacman-key" && $2 == "--lsign-key" && $3 == "$alarm_key" ]]; then
   exit 0
 fi
 
-if [[ $1 == "pacman-key" && $2 == "--lsign-key" && $3 == "$omarchy_key" ]]; then
-  echo "${KEYRING_TEST_OMARCHY_FIX:-f}" >"$omarchy_trust_file"
+if [[ $1 == "pacman-key" && $2 == "--lsign-key" && $3 == "$fristad_key" ]]; then
+  echo "${KEYRING_TEST_FRISTAD_FIX:-f}" >"$fristad_trust_file"
   exit 0
 fi
 
@@ -258,7 +258,7 @@ if [[ $1 == "pacman" && $* == *archlinux-keyring* ]]; then
   # warning that must still reach the person running the update.
   if [[ ${KEYRING_TEST_WARN:-0} == 1 ]]; then
     echo "warning: archlinux-keyring-20260909-1 is up to date -- skipping" >&2
-    echo "warning: omarchy-keyring-20251027-1 is up to date -- skipping" >&2
+    echo "warning: fristad-keyring-20251027-1 is up to date -- skipping" >&2
     echo "warning: some other warning" >&2
     echo " there is nothing to do"
   fi
@@ -269,21 +269,21 @@ exit 0
 SH
 chmod +x "$stub_bin/sudo"
 
-cat >"$stub_bin/omarchy-pkg-missing" <<'SH'
+cat >"$stub_bin/fristad-pkg-missing" <<'SH'
 #!/bin/bash
 
 exit "${KEYRING_TEST_PKG_MISSING:-1}"
 SH
-chmod +x "$stub_bin/omarchy-pkg-missing"
+chmod +x "$stub_bin/fristad-pkg-missing"
 
 # KEYRING_TEST_ARM=1: Arch Linux ARM's keyring is installed.
 # KEYRING_TEST_PLATFORM: the platform (default x86).
-cat >"$stub_bin/omarchy-pkg-present" <<'SH'
+cat >"$stub_bin/fristad-pkg-present" <<'SH'
 #!/bin/bash
 
 [[ ($* == "archlinuxarm-keyring" && ${KEYRING_TEST_ARM:-0} == 1) || " ${KEYRING_TEST_INSTALLED:-} " == *" $* "* ]]
 SH
-chmod +x "$stub_bin/omarchy-pkg-present"
+chmod +x "$stub_bin/fristad-pkg-present"
 
 # KEYRING_TEST_SYNC: the keyrings the sync databases carry once synced (default:
 # the installed ones). Before a sync there are no databases to carry anything.
@@ -301,30 +301,29 @@ fi
 SH
 chmod +x "$stub_bin/pacman"
 
-cat >"$stub_bin/omarchy-hw-aarch64" <<'SH'
+cat >"$stub_bin/fristad-hw-aarch64" <<'SH'
 #!/bin/bash
 
 [[ ${KEYRING_TEST_PLATFORM:-x86} == aarch64* ]]
 SH
-chmod +x "$stub_bin/omarchy-hw-aarch64"
+chmod +x "$stub_bin/fristad-hw-aarch64"
 
-cat >"$stub_bin/omarchy-pkg-add" <<'SH'
+cat >"$stub_bin/fristad-pkg-add" <<'SH'
 #!/bin/bash
 
 printf 'pkg-add\t%s\n' "$1" >>"$KEYRING_TEST_LOG"
 exit 0
 SH
-chmod +x "$stub_bin/omarchy-pkg-add"
+chmod +x "$stub_bin/fristad-pkg-add"
 
-# Omarchy's key comes from its WKD, looked up by an unprivileged gpg.
+# Fristad's key is exported from the local keyring by an unprivileged gpg.
 cat >"$stub_bin/gpg" <<'SH'
 #!/bin/bash
 
-if [[ " $* " == *" --locate-external-keys "* ]]; then
-  printf 'wkd\t%s\n' "${*: -1}" >>"$KEYRING_TEST_LOG"
-  exit "${KEYRING_TEST_WKD_STATUS:-0}"
+if [[ " $* " == *" --export "* ]]; then
+  echo "key"
+  exit "${KEYRING_TEST_GPG_EXPORT_STATUS:-0}"
 fi
-[[ " $* " != *" --export "* ]] || echo "key"
 exit 0
 SH
 printf '#!/bin/bash\nexit "${KEYRING_TEST_GPGCONF_STATUS:-0}"\n' >"$stub_bin/gpgconf"
@@ -381,22 +380,22 @@ chmod +x "$stub_bin/systemctl" "$stub_bin/sleep"
 platform_keyrings="$test_tmp/platform-keyrings"
 mkdir -p "$test_tmp/run/systemd/system"
 sed \
-  -e "s|/usr/share/omarchy-platform/keyrings|$platform_keyrings|" \
+  -e "s|/usr/share/fristad-platform/keyrings|$platform_keyrings|" \
   -e "s|/etc/pacman.d/gnupg|$gnupg_dir|g" \
   -e "s|/usr/share/pacman/keyrings|$keyrings_dir|g" \
-  "$ROOT/bin/omarchy-update-keyring" >"$test_tmp/omarchy-update-keyring"
-chmod +x "$test_tmp/omarchy-update-keyring"
+  "$ROOT/bin/fristad-update-keyring" >"$test_tmp/fristad-update-keyring"
+chmod +x "$test_tmp/fristad-update-keyring"
 sed "s|/run/systemd/system|$test_tmp/run/systemd/system|g" \
-  "$ROOT/bin/omarchy-update-keyring-wkd-sync" >"$test_tmp/omarchy-update-keyring-wkd-sync"
-chmod +x "$test_tmp/omarchy-update-keyring-wkd-sync"
+  "$ROOT/bin/fristad-update-keyring-wkd-sync" >"$test_tmp/fristad-update-keyring-wkd-sync"
+chmod +x "$test_tmp/fristad-update-keyring-wkd-sync"
 
 run_keyring() {
   printf '%s\n' "${KEYRING_TEST_ALARM_TRUST-f}" >"$test_tmp/alarm-trust"
-  printf '%s\n' "${KEYRING_TEST_OMARCHY_TRUST-f}" >"$test_tmp/omarchy-trust"
+  printf '%s\n' "${KEYRING_TEST_FRISTAD_TRUST-f}" >"$test_tmp/fristad-trust"
   printf '%s\n' "${KEYRING_TEST_ARCH_TRUST-f}" >"$test_tmp/arch-trust"
   printf '%s\n' "${KEYRING_TEST_ARCH_OWNERTRUST-4}" >"$test_tmp/arch-ownertrust"
-  printf '%s\n' "${KEYRING_TEST_OMARCHY2_TRUST-f}" >"$test_tmp/omarchy2-trust"
-  printf '%s\n' "${KEYRING_TEST_OMARCHY2_OWNERTRUST-4}" >"$test_tmp/omarchy2-ownertrust"
+  printf '%s\n' "${KEYRING_TEST_FRISTAD2_TRUST-f}" >"$test_tmp/fristad2-trust"
+  printf '%s\n' "${KEYRING_TEST_FRISTAD2_OWNERTRUST-4}" >"$test_tmp/fristad2-ownertrust"
   if [[ ${KEYRING_TEST_NO_MASTER_KEY:-0} == 1 ]]; then
     rm -f "$test_tmp/master-key"
   else
@@ -407,14 +406,14 @@ run_keyring() {
   rm -f "$test_tmp/synced" "$test_tmp/wkd-polls"
   KEYRING_TEST_LOG="$log_file" \
     KEYRING_TEST_DIR="$test_tmp" \
-    OMARCHY_PATH="$ROOT" \
+    FRISTAD_PATH="$ROOT" \
     PATH="$stub_bin:$PATH" \
-    "$test_tmp/omarchy-update-keyring" "$@"
+    "$test_tmp/fristad-update-keyring" "$@"
 }
 
 printf '%s\n' '# Arch master keys' '' '1111111111111111111111111111111111111111:4:' >"$keyrings_dir/archlinux-trusted"
 printf '%s' '2222222222222222222222222222222222222222:4:' >>"$keyrings_dir/archlinux-trusted"
-printf '%s:4:\n%s:4:\n' "$omarchy_key" "$omarchy_key2" >"$keyrings_dir/omarchy-trusted"
+printf '%s:4:\n%s:4:\n' "$fristad_key" "$fristad_key2" >"$keyrings_dir/fristad-trusted"
 
 # Everything healthy: the key and package are present, the reinstall works.
 : >"$log_file"
@@ -427,11 +426,11 @@ grep -F "Keys are correct" "$test_tmp/ok.out" >/dev/null ||
   fail "update-keyring reports success when the keyring is healthy" "$(cat "$test_tmp/ok.out")"
 pass "update-keyring reports success when the keyring is healthy"
 
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring$' "$log_file" ||
-  fail "update-keyring refreshes the Arch and Omarchy keyrings, installing only newer ones" "$(cat "$log_file")"
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring$' "$log_file" ||
+  fail "update-keyring refreshes the Arch and Fristad keyrings, installing only newer ones" "$(cat "$log_file")"
 ! grep -Eq $'^(sudo\tpacman\t-Sy(\t--noconfirm)?$|pacman\t)' "$log_file" ||
   fail "update-keyring syncs and looks up nothing more without platform keyrings" "$(cat "$log_file")"
-pass "update-keyring refreshes the Arch and Omarchy keyrings, installing only newer ones"
+pass "update-keyring refreshes the Arch and Fristad keyrings, installing only newer ones"
 
 if grep -F "is up to date" "$test_tmp/ok.err" >/dev/null || ! grep -Fx "warning: some other warning" "$test_tmp/ok.err" >/dev/null; then
   fail "update-keyring hides only the up-to-date notice of a current keyring" "$(cat "$test_tmp/ok.err")"
@@ -447,7 +446,7 @@ pass "update-keyring does not repopulate a trusted Arch keyring"
 : >"$log_file"
 KEYRING_TEST_INSTALLED=archlinux-keyring KEYRING_TEST_ARCH_TRUST=- run_keyring >"$test_tmp/arch-populate.out"
 populate_line=$(grep -nE $'^sudo\tpacman-key\t--populate\tarchlinux$' "$log_file" | cut -d: -f1 || true)
-refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring$' "$log_file" | cut -d: -f1 || true)
+refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring$' "$log_file" | cut -d: -f1 || true)
 [[ -n $populate_line && -n $refresh_line ]] && (( populate_line < refresh_line )) ||
   fail "update-keyring repopulates an installed Arch keyring with an untrusted key before the refresh" "$(cat "$log_file")"
 keys_correct=$(jq -r '."update.keysCorrect"' "$ROOT/default/i18n/en/cli.json")
@@ -466,22 +465,22 @@ pass "update-keyring restores ownertrust and updates trustdb for an already loca
 : >"$log_file"
 KEYRING_TEST_INSTALLED=archlinux-keyring KEYRING_TEST_ARCH_TRUST=- KEYRING_TEST_ARCH_STALE=1 run_keyring >"$test_tmp/arch-stale.out"
 populate_after_refresh=$(grep -nE $'^sudo\tpacman-key\t--populate\tarchlinux$' "$log_file" | cut -d: -f1 | tail -1)
-refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring$' "$log_file" | cut -d: -f1)
+refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring$' "$log_file" | cut -d: -f1)
 (( populate_after_refresh > refresh_line )) && grep -Fq "$keys_correct" "$test_tmp/arch-stale.out" ||
   fail "update-keyring refreshes and retries when the old Arch keyring fails to populate" "$(cat "$log_file")"
 pass "update-keyring refreshes and retries when the old Arch keyring fails to populate"
 
 : >"$log_file"
-KEYRING_TEST_INSTALLED=omarchy-keyring KEYRING_TEST_OMARCHY2_TRUST= KEYRING_TEST_OMARCHY2_OWNERTRUST=2 run_keyring >"$test_tmp/omarchy2.out"
-grep -Fq $'pacman-key\t--populate\tomarchy' "$log_file" &&
-  grep -Fq $'\t--import-ownertrust\t'"$keyrings_dir/omarchy-trusted" "$log_file" &&
-  grep -Fq "$keys_correct" "$test_tmp/omarchy2.out" ||
-  fail "update-keyring repopulates omarchy-trusted when a second Omarchy key is missing or untrusted" "$(cat "$log_file")"
-pass "update-keyring repopulates omarchy-trusted when a second Omarchy key is missing or untrusted"
+KEYRING_TEST_INSTALLED=fristad-keyring KEYRING_TEST_FRISTAD2_TRUST= KEYRING_TEST_FRISTAD2_OWNERTRUST=2 run_keyring >"$test_tmp/fristad2.out"
+grep -Fq $'pacman-key\t--populate\tfristad' "$log_file" &&
+  grep -Fq $'\t--import-ownertrust\t'"$keyrings_dir/fristad-trusted" "$log_file" &&
+  grep -Fq "$keys_correct" "$test_tmp/fristad2.out" ||
+  fail "update-keyring repopulates fristad-trusted when a second Fristad key is missing or untrusted" "$(cat "$log_file")"
+pass "update-keyring repopulates fristad-trusted when a second Fristad key is missing or untrusted"
 
 rm -rf "$gnupg_dir"
 : >"$log_file"
-KEYRING_TEST_NO_MASTER_KEY=1 KEYRING_TEST_INSTALLED="archlinux-keyring omarchy-keyring" run_keyring >"$test_tmp/init-missing.out"
+KEYRING_TEST_NO_MASTER_KEY=1 KEYRING_TEST_INSTALLED="archlinux-keyring fristad-keyring" run_keyring >"$test_tmp/init-missing.out"
 init_line=$(grep -nE $'^sudo\tpacman-key\t--init$' "$log_file" | cut -d: -f1 | head -1 || true)
 first_gpg_line=$(grep -nE $'^sudo\tgpg\t' "$log_file" | cut -d: -f1 | head -1 || true)
 [[ -n $init_line && -n $first_gpg_line ]] && (( init_line < first_gpg_line )) ||
@@ -495,13 +494,13 @@ for platform in aarch64-apple aarch64; do
   : >"$log_file"
   rm -f "$test_tmp/list-calls"
   KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=$platform run_keyring >"$test_tmp/arm.out"
-  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tarchlinuxarm-keyring$' "$log_file" ||
+  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring\tarchlinuxarm-keyring$' "$log_file" ||
     fail "update-keyring also refreshes Arch Linux ARM's keyring on $platform" "$(cat "$log_file")"
 done
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_ARM=1 run_keyring >"$test_tmp/x86.out"
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring$' "$log_file" ||
+grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring$' "$log_file" ||
   fail "x86 refreshes only Arch's keyring, even with Arch Linux ARM's installed" "$(cat "$log_file")"
 pass "aarch64 machines also refresh Arch Linux ARM's keyring where it is installed, x86 never"
 
@@ -512,7 +511,7 @@ printf 'final-keyring' >>"$platform_keyrings"
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64-apple KEYRING_TEST_INSTALLED="example-keyring final-keyring" KEYRING_TEST_SYNC="example-keyring final-keyring other-keyring archlinuxarm-keyring" run_keyring >"$test_tmp/platform.out"
-grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tarchlinuxarm-keyring\texample-keyring\tfinal-keyring$' "$log_file" ||
+grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring\tarchlinuxarm-keyring\texample-keyring\tfinal-keyring$' "$log_file" ||
   fail "update-keyring refreshes the installed keyrings the platform names, once each" "$(cat "$log_file")"
 pass "update-keyring refreshes the installed keyrings the platform names, once each"
 
@@ -524,7 +523,7 @@ for listed in 'example-keyring;reboot' '../example-keyring' 'example' '-Syu-keyr
     fail "update-keyring carries on past a platform list line naming $listed" "$(cat "$test_tmp/invalid.out")"
   grep -qF "skipping $listed" "$test_tmp/invalid.out" ||
     fail "update-keyring warns about $listed" "$(cat "$test_tmp/invalid.out")"
-  grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\texample-keyring$' "$log_file" ||
+  grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring\texample-keyring$' "$log_file" ||
     fail "update-keyring skips $listed and still refreshes the valid keyrings, and nothing else" "$(cat "$log_file")"
 done
 pass "update-keyring skips a platform list line naming anything but a keyring package, with a warning"
@@ -538,7 +537,7 @@ KEYRING_TEST_INSTALLED="example-keyring retired-keyring" KEYRING_TEST_SYNC=examp
   fail "update-keyring carries on past an installed keyring no repository carries" "$(cat "$test_tmp/retired.out")"
 grep -qF "Warning: skipping retired-keyring in $platform_keyrings: no configured repository carries it" "$test_tmp/retired.out" ||
   fail "update-keyring warns about a keyring no repository carries" "$(cat "$test_tmp/retired.out")"
-grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\texample-keyring$' "$log_file" ||
+grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring\texample-keyring$' "$log_file" ||
   fail "update-keyring refreshes only the platform keyrings a repository carries" "$(cat "$log_file")"
 sync_line=$(grep -m1 -n $'^sudo\tpacman\t-Sy\t--noconfirm$' "$log_file" | cut -d: -f1 || true)
 lookup_line=$(grep -m1 -n $'^pacman\t-Si' "$log_file" | cut -d: -f1 || true)
@@ -547,13 +546,13 @@ lookup_line=$(grep -m1 -n $'^pacman\t-Si' "$log_file" | cut -d: -f1 || true)
 (( $(grep -c $'^sudo\tpacman\t-Sy' "$log_file" || true) == 1 )) ||
   fail "update-keyring syncs the databases once when platform keyrings are checked" "$(cat "$log_file")"
 
-# Every platform keyring retired: only Arch's and Omarchy's are refreshed.
+# Every platform keyring retired: only Arch's and Fristad's are refreshed.
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_INSTALLED="example-keyring retired-keyring" KEYRING_TEST_SYNC="" run_keyring >"$test_tmp/retired-all.out" 2>&1 ||
   fail "update-keyring carries on when no repository carries any platform keyring" "$(cat "$test_tmp/retired-all.out")"
-grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring$' "$log_file" ||
-  fail "update-keyring refreshes Arch's and Omarchy's keyrings when every platform keyring is retired" "$(cat "$log_file")"
+grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring$' "$log_file" ||
+  fail "update-keyring refreshes Arch's and Fristad's keyrings when every platform keyring is retired" "$(cat "$log_file")"
 
 # A failed pre-sync stops before any platform keyring lookup or install.
 : >"$log_file"
@@ -581,28 +580,28 @@ KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_GPGCONF_STATUS=1 run_keyring >"$test_tmp
 
 grep -F "Keys are correct" "$test_tmp/populate.out" >/dev/null ||
   fail "update-keyring populates a missing keyring and reports success" "$(cat "$test_tmp/populate.out")"
-for expected in $'^wkd\tpkgs@omarchy.org$' $'pacman-key\t--add' 'lsign-key' $'pkg-add\tomarchy-keyring'; do
+for expected in $'pacman-key\t--add' 'lsign-key' $'pkg-add\tfristad-keyring'; do
   grep -Eq "$expected" "$log_file" ||
     fail "update-keyring populates a missing keyring and reports success" "$(cat "$log_file")"
 done
 pass "update-keyring populates a missing keyring and reports success"
 
-# A failed WKD lookup must stop the script, not end in "Keys are correct".
+# A failed local key export must stop the script, not end in "Keys are correct".
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 mkdir -p "$test_tmp/scratch"
-if KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_WKD_STATUS=1 KEYRING_TEST_GPGCONF_STATUS=1 TMPDIR="$test_tmp/scratch" run_keyring >"$test_tmp/recv.out" 2>&1; then
-  fail "update-keyring fails when the WKD lookup fails"
+if KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_GPG_EXPORT_STATUS=1 KEYRING_TEST_GPGCONF_STATUS=1 TMPDIR="$test_tmp/scratch" run_keyring >"$test_tmp/recv.out" 2>&1; then
+  fail "update-keyring fails when the local key export fails"
 fi
 [[ -z $(ls -A "$test_tmp/scratch") ]] ||
-  fail "update-keyring removes its temporary keyring when the WKD lookup fails" "$(ls -A "$test_tmp/scratch")"
+  fail "update-keyring removes its temporary keyring when the local key export fails" "$(ls -A "$test_tmp/scratch")"
 if grep -F "Keys are correct" "$test_tmp/recv.out" >/dev/null; then
-  fail "update-keyring fails when the WKD lookup fails" "$(cat "$test_tmp/recv.out")"
+  fail "update-keyring fails when the local key export fails" "$(cat "$test_tmp/recv.out")"
 fi
 if grep -q 'lsign-key' "$log_file"; then
-  fail "update-keyring stops at the failed lookup instead of signing anyway" "$(cat "$log_file")"
+  fail "update-keyring stops at the failed export instead of signing anyway" "$(cat "$log_file")"
 fi
-pass "update-keyring fails when the WKD lookup fails"
+pass "update-keyring fails when the local key export fails"
 
 # A failed archlinux-keyring reinstall must not end in success either.
 : >"$log_file"
@@ -653,13 +652,13 @@ KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64 KEYRING_TEST_ALARM_TRUST= run_k
 grep -F "Keys are correct" "$test_tmp/arm-populate.out" >/dev/null ||
   fail "update-keyring populates an installed Arch Linux ARM keyring" "$(cat "$test_tmp/arm-populate.out")"
 populate_line=$(grep -nE $'^sudo\tpacman-key\t--populate\tarchlinuxarm$' "$log_file" | cut -d: -f1 || true)
-refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tarchlinuxarm-keyring$' "$log_file" | cut -d: -f1 || true)
+refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring\tarchlinuxarm-keyring$' "$log_file" | cut -d: -f1 || true)
 [[ -n $populate_line && -n $refresh_line ]] && (( populate_line < refresh_line )) ||
   fail "update-keyring populates an installed Arch Linux ARM keyring before the refresh" "$(cat "$log_file")"
 pass "update-keyring populates an installed Arch Linux ARM keyring before the refresh"
 
 # aarch64, package missing and the key only imported by pacman's prompt: add
-# the copy Omarchy ships, sign it, then install the package with the refresh.
+# the copy Fristad ships, sign it, then install the package with the refresh.
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 KEYRING_TEST_PLATFORM=aarch64 KEYRING_TEST_ALARM_TRUST=- run_keyring >"$test_tmp/arm-recv.out"
@@ -667,7 +666,7 @@ grep -F "Keys are correct" "$test_tmp/arm-recv.out" >/dev/null ||
   fail "update-keyring bootstraps a missing Arch Linux ARM keyring" "$(cat "$test_tmp/arm-recv.out")"
 for expected in $'^sudo\tpacman-key\t--add\t'"$ROOT/default/pacman/keys/$alarm_key"'\.asc$' \
   $'^sudo\tpacman-key\t--lsign-key\t'"$alarm_key"'$' \
-  $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tarchlinuxarm-keyring$'; do
+  $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tfristad-keyring\tarchlinuxarm-keyring$'; do
   grep -Eq "$expected" "$log_file" ||
     fail "update-keyring bootstraps a missing Arch Linux ARM keyring" "$(cat "$log_file")"
 done
@@ -702,16 +701,16 @@ pass "update-keyring fails while the Arch Linux ARM key is untrusted"
 [[ ! -s $test_tmp/unexpected ]] || fail "update-keyring calls pacman only to look up a platform keyring" "$(cat "$test_tmp/unexpected")"
 pass "update-keyring calls pacman only to look up a platform keyring, after a sync"
 
-# An untrusted Omarchy key (present as pub:-) must not pass as "Keys are correct".
+# An untrusted Fristad key (present as pub:-) must not pass as "Keys are correct".
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_OMARCHY_TRUST=- KEYRING_TEST_OMARCHY_FIX=- run_keyring >"$test_tmp/omarchy-untrusted.out" 2>&1; then
-  fail "update-keyring fails while Omarchy's key is untrusted"
+if KEYRING_TEST_FRISTAD_TRUST=- KEYRING_TEST_FRISTAD_FIX=- run_keyring >"$test_tmp/fristad-untrusted.out" 2>&1; then
+  fail "update-keyring fails while Fristad's key is untrusted"
 fi
-if grep -F "Keys are correct" "$test_tmp/omarchy-untrusted.out" >/dev/null; then
-  fail "update-keyring does not report success while Omarchy's key is untrusted" "$(cat "$test_tmp/omarchy-untrusted.out")"
+if grep -F "Keys are correct" "$test_tmp/fristad-untrusted.out" >/dev/null; then
+  fail "update-keyring does not report success while Fristad's key is untrusted" "$(cat "$test_tmp/fristad-untrusted.out")"
 fi
-pass "update-keyring fails while Omarchy's key is untrusted"
+pass "update-keyring fails while Fristad's key is untrusted"
 
 # A stray pubring.kbx created alongside non-empty pubring.gpg drops the master
 # key (no pub:u:) and breaks pacman with unknown trust. If staging the new
@@ -720,10 +719,10 @@ pass "update-keyring fails while Omarchy's key is untrusted"
 printf 'legacy keyring\n' >"$gnupg_dir/pubring.gpg"
 printf 'stray keybox\n' >"$gnupg_dir/pubring.kbx"
 printf 'original trustdb\n' >"$gnupg_dir/trustdb.gpg"
-printf '%s:4:\n' "$omarchy_key" >"$keyrings_dir/omarchy-trusted"
+printf '%s:4:\n' "$fristad_key" >"$keyrings_dir/fristad-trusted"
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_OMARCHY_TRUST=- KEYRING_TEST_REBUILD_STATUS=1 run_keyring >"$test_tmp/repair-fail.out" 2>&1; then
+if KEYRING_TEST_FRISTAD_TRUST=- KEYRING_TEST_REBUILD_STATUS=1 run_keyring >"$test_tmp/repair-fail.out" 2>&1; then
   fail "update-keyring fails when staged trustdb rebuild fails"
 fi
 [[ -f $gnupg_dir/pubring.kbx && $(cat "$gnupg_dir/trustdb.gpg") == "original trustdb" ]] ||
@@ -736,7 +735,7 @@ pass "update-keyring preserves trustdb.gpg and pubring.kbx if staged rebuild fai
 # pubring.kbx must remain intact so custom keys in the keybox are never lost.
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_OMARCHY_TRUST=- KEYRING_TEST_EXPORT_STATUS=2 run_keyring >"$test_tmp/repair-export-fail.out" 2>&1; then
+if KEYRING_TEST_FRISTAD_TRUST=- KEYRING_TEST_EXPORT_STATUS=2 run_keyring >"$test_tmp/repair-export-fail.out" 2>&1; then
   fail "update-keyring fails when exporting stray pubring.kbx fails"
 fi
 [[ -f $gnupg_dir/pubring.kbx && $(cat "$gnupg_dir/trustdb.gpg") == "original trustdb" ]] ||
@@ -745,7 +744,7 @@ pass "update-keyring preserves trustdb.gpg and pubring.kbx if keybox export fail
 
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_OMARCHY_TRUST=- KEYRING_TEST_KBX_KEYS=1 KEYRING_TEST_IMPORT_STATUS=2 run_keyring >"$test_tmp/repair-import-fail.out" 2>&1; then
+if KEYRING_TEST_FRISTAD_TRUST=- KEYRING_TEST_KBX_KEYS=1 KEYRING_TEST_IMPORT_STATUS=2 run_keyring >"$test_tmp/repair-import-fail.out" 2>&1; then
   fail "update-keyring fails when importing exported keybox keys fails"
 fi
 [[ -f $gnupg_dir/pubring.kbx && $(cat "$gnupg_dir/trustdb.gpg") == "original trustdb" ]] ||
@@ -757,7 +756,7 @@ pass "update-keyring preserves trustdb.gpg and pubring.kbx if keybox import fail
 # mode 644, removes the stray keybox, and repopulates installed keyrings.
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-KEYRING_TEST_OMARCHY_TRUST=- KEYRING_TEST_KBX_KEYS=1 run_keyring >"$test_tmp/repair.out" 2>&1 ||
+KEYRING_TEST_FRISTAD_TRUST=- KEYRING_TEST_KBX_KEYS=1 run_keyring >"$test_tmp/repair.out" 2>&1 ||
   fail "update-keyring repairs a stray pubring.kbx shadowing pubring.gpg" "$(cat "$test_tmp/repair.out")"
 [[ ! -e $gnupg_dir/pubring.kbx ]] || fail "repair removes stray pubring.kbx"
 [[ -s $gnupg_dir/pubring.gpg ]] || fail "repair keeps pubring.gpg intact"
@@ -769,7 +768,7 @@ import_line=$(grep -m1 -nE $'^sudo\tgpg\t.*--no-default-keyring\t--keyring\t'"$g
 rm_kbx_line=$(grep -m1 -nE $'^sudo\trm\t-f\t'"$gnupg_dir"$'/pubring\.kbx\t' "$log_file" | cut -d: -f1 || true)
 [[ -n $import_line && -n $rm_kbx_line ]] && (( import_line < rm_kbx_line )) ||
   fail "repair imports keybox-only keys into pubring.gpg before removing pubring.kbx" "$(cat "$log_file")"
-grep -Eq $'^sudo\tgpg\t.*--import-ownertrust\t'"$keyrings_dir"'/omarchy-trusted$' "$log_file" ||
+grep -Eq $'^sudo\tgpg\t.*--import-ownertrust\t'"$keyrings_dir"'/fristad-trusted$' "$log_file" ||
   fail "repair re-imports installed *-trusted ownertrust files" "$(cat "$log_file")"
 grep -Eq $'^sudo\tgpg\t.*--check-trustdb$' "$log_file" ||
   fail "repair validates the staged trustdb before replacing trustdb.gpg" "$(cat "$log_file")"
@@ -789,7 +788,7 @@ KEYRING_TEST_MASTER_TRUST=u run_keyring >"$test_tmp/keep-kbx.out" 2>&1 ||
 [[ -f $gnupg_dir/pubring.kbx ]] || fail "update-keyring must not delete a pubring.kbx with a trusted master key"
 ! grep -Eq $'^sudo\tgpg\t.*--check-trustdb$' "$log_file" ||
   fail "update-keyring must not rebuild trustdb when pubring.kbx is healthy" "$(cat "$log_file")"
-rm -f "$gnupg_dir/pubring.gpg" "$gnupg_dir/pubring.kbx" "$gnupg_dir/trustdb.gpg" "$keyrings_dir/omarchy-trusted"
+rm -f "$gnupg_dir/pubring.gpg" "$gnupg_dir/pubring.kbx" "$gnupg_dir/trustdb.gpg" "$keyrings_dir/fristad-trusted"
 pass "update-keyring leaves a healthy pubring.kbx with an ultimately trusted master key alone"
 
 # If pacman-key --populate fails after pubring.kbx has been removed, the pending
@@ -797,14 +796,14 @@ pass "update-keyring leaves a healthy pubring.kbx with an ultimately trusted mas
 printf 'real keyring\n' >"$gnupg_dir/pubring.gpg"
 printf 'stray keybox\n' >"$gnupg_dir/pubring.kbx"
 printf 'original trustdb\n' >"$gnupg_dir/trustdb.gpg"
-printf '40DFB630FF42BCFFB047046CF0134EE680CAC571:4:\n' >"$keyrings_dir/omarchy-trusted"
+printf '40DFB630FF42BCFFB047046CF0134EE680CAC571:4:\n' >"$keyrings_dir/fristad-trusted"
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_OMARCHY_TRUST=- KEYRING_TEST_POPULATE_STATUS=1 run_keyring >"$test_tmp/repair-pop-fail.out" 2>&1; then
+if KEYRING_TEST_FRISTAD_TRUST=- KEYRING_TEST_POPULATE_STATUS=1 run_keyring >"$test_tmp/repair-pop-fail.out" 2>&1; then
   fail "update-keyring fails when pacman-key --populate fails during repair"
 fi
-[[ ! -e $gnupg_dir/pubring.kbx && -f $gnupg_dir/.omarchy-populate-pending ]] ||
-  fail "failed --populate leaves .omarchy-populate-pending behind for retry"
+[[ ! -e $gnupg_dir/pubring.kbx && -f $gnupg_dir/.fristad-populate-pending ]] ||
+  fail "failed --populate leaves .fristad-populate-pending behind for retry"
 
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
@@ -812,19 +811,19 @@ run_keyring >"$test_tmp/repair-pop-retry.out" 2>&1 ||
   fail "retry finishes pending pacman-key --populate after pubring.kbx is gone" "$(cat "$test_tmp/repair-pop-retry.out")"
 grep -Eq $'^sudo\tpacman-key\t--populate$' "$log_file" ||
   fail "retry did not rerun pacman-key --populate" "$(cat "$log_file")"
-[[ ! -e $gnupg_dir/.omarchy-populate-pending ]] ||
-  fail "successful retry did not clear .omarchy-populate-pending"
-rm -f "$gnupg_dir/pubring.gpg" "$gnupg_dir/trustdb.gpg" "$keyrings_dir/omarchy-trusted"
+[[ ! -e $gnupg_dir/.fristad-populate-pending ]] ||
+  fail "successful retry did not clear .fristad-populate-pending"
+rm -f "$gnupg_dir/pubring.gpg" "$gnupg_dir/trustdb.gpg" "$keyrings_dir/fristad-trusted"
 pass "update-keyring retries interrupted pacman-key --populate on the next run"
 
-# Offline --local mode repairs installed untrusted Arch and Omarchy keyrings
+# Offline --local mode repairs installed untrusted Arch and Fristad keyrings
 # without touching WKD or pacman -Sy, and is a no-op when already trusted.
 printf '# Arch master keys\n\n1111111111111111111111111111111111111111:4:\n2222222222222222222222222222222222222222:4:' >"$keyrings_dir/archlinux-trusted"
-printf '%s:4:\n%s:4:\n' "$omarchy_key" "$omarchy_key2" >"$keyrings_dir/omarchy-trusted"
+printf '%s:4:\n%s:4:\n' "$fristad_key" "$fristad_key2" >"$keyrings_dir/fristad-trusted"
 
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-KEYRING_TEST_INSTALLED="archlinux-keyring omarchy-keyring" run_keyring --local >"$test_tmp/local-ok.out" 2>&1 ||
+KEYRING_TEST_INSTALLED="archlinux-keyring fristad-keyring" run_keyring --local >"$test_tmp/local-ok.out" 2>&1 ||
   fail "update-keyring --local succeeds when installed keyrings are already trusted" "$(cat "$test_tmp/local-ok.out")"
 ! grep -Eq $'^(wkd\t|sudo\t(-n\t)?(pacman\t|pacman-key\t--populate))' "$log_file" ||
   fail "update-keyring --local does not repopulate or hit network when already trusted" "$(cat "$log_file")"
@@ -834,15 +833,15 @@ pass "update-keyring --local is a quiet offline no-op when installed keyrings ar
 
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-KEYRING_TEST_INSTALLED="archlinux-keyring omarchy-keyring" KEYRING_TEST_ARCH_TRUST=- KEYRING_TEST_OMARCHY2_TRUST=- run_keyring --local >"$test_tmp/local-repair.out" 2>&1 ||
-  fail "update-keyring --local repairs untrusted Arch and Omarchy keyrings" "$(cat "$test_tmp/local-repair.out")"
+KEYRING_TEST_INSTALLED="archlinux-keyring fristad-keyring" KEYRING_TEST_ARCH_TRUST=- KEYRING_TEST_FRISTAD2_TRUST=- run_keyring --local >"$test_tmp/local-repair.out" 2>&1 ||
+  fail "update-keyring --local repairs untrusted Arch and Fristad keyrings" "$(cat "$test_tmp/local-repair.out")"
 grep -Fq $'sudo\t-n\tpacman-key\t--populate\tarchlinux' "$log_file" ||
   fail "update-keyring --local repopulates untrusted archlinux keyring" "$(cat "$log_file")"
-grep -Fq $'sudo\t-n\tpacman-key\t--populate\tomarchy' "$log_file" ||
-  fail "update-keyring --local repopulates untrusted omarchy keyring" "$(cat "$log_file")"
+grep -Fq $'sudo\t-n\tpacman-key\t--populate\tfristad' "$log_file" ||
+  fail "update-keyring --local repopulates untrusted fristad keyring" "$(cat "$log_file")"
 ! grep -Eq $'^(wkd\t|sudo\t(-n\t)?pacman\t)' "$log_file" ||
   fail "update-keyring --local never runs WKD or pacman sync" "$(cat "$log_file")"
-pass "update-keyring --local repairs untrusted Arch and Omarchy keyrings offline"
+pass "update-keyring --local repairs untrusted Arch and Fristad keyrings offline"
 
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
@@ -870,11 +869,11 @@ run_keyring --bogus >"$test_tmp/bogus.out" 2>&1 || status=$?
 [[ ! -s $log_file ]] || fail "update-keyring rejects unknown options before running sudo or systemctl" "$(cat "$log_file")"
 pass "update-keyring rejects unknown options with exit 2 before running sudo or systemctl"
 
-# Standalone runs (including --local from standalone omarchy-migrate) pause an
+# Standalone runs (including --local from standalone fristad-migrate) pause an
 # active wkd-sync timer, wait for an in-flight oneshot run, and restore it on exit.
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-KEYRING_TEST_INSTALLED="archlinux-keyring omarchy-keyring" KEYRING_TEST_ARCH_TRUST=- KEYRING_TEST_WKD_TIMER_ACTIVE=1 KEYRING_TEST_WKD_SERVICE_MODE=oneshot-then-done run_keyring --local >"$test_tmp/wkd-local.out" 2>&1 ||
+KEYRING_TEST_INSTALLED="archlinux-keyring fristad-keyring" KEYRING_TEST_ARCH_TRUST=- KEYRING_TEST_WKD_TIMER_ACTIVE=1 KEYRING_TEST_WKD_SERVICE_MODE=oneshot-then-done run_keyring --local >"$test_tmp/wkd-local.out" 2>&1 ||
   fail "update-keyring --local succeeds after waiting for wkd-sync oneshot" "$(cat "$test_tmp/wkd-local.out")"
 stop_line=$(grep -m1 -nFx $'sudo\t-n\tsystemctl\tstop\tarchlinux-keyring-wkd-sync.timer' "$log_file" | cut -d: -f1 || true)
 populate_line=$(grep -m1 -nFx $'sudo\t-n\tpacman-key\t--populate\tarchlinux' "$log_file" | cut -d: -f1 || true)
@@ -888,11 +887,11 @@ start_line=$(grep -m1 -nFx $'sudo\t-n\tsystemctl\tstart\tarchlinux-keyring-wkd-s
   fail "update-keyring polled wkd-sync until activating oneshot and queued job finished" "polls=$(<"$test_tmp/wkd-polls")"
 pass "update-keyring --local pauses active wkd-sync timer, waits for oneshot, and restores timer"
 
-# When omarchy-update already paused the timer, omarchy-update-keyring cancels
+# When fristad-update already paused the timer, fristad-update-keyring cancels
 # any queued auto-restart and leaves the inactive timer stopped on exit.
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-KEYRING_TEST_INSTALLED="archlinux-keyring omarchy-keyring" KEYRING_TEST_WKD_TIMER_ACTIVE=0 KEYRING_TEST_WKD_SERVICE_MODE=auto-restart run_keyring --local >"$test_tmp/wkd-autorestart.out" 2>&1 ||
+KEYRING_TEST_INSTALLED="archlinux-keyring fristad-keyring" KEYRING_TEST_WKD_TIMER_ACTIVE=0 KEYRING_TEST_WKD_SERVICE_MODE=auto-restart run_keyring --local >"$test_tmp/wkd-autorestart.out" 2>&1 ||
   fail "update-keyring --local cancels queued wkd-sync auto-restart" "$(cat "$test_tmp/wkd-autorestart.out")"
 grep -Fq $'sudo\t-n\tsystemctl\tstop\tarchlinux-keyring-wkd-sync.service' "$log_file" ||
   fail "update-keyring stops queued wkd-sync auto-restart" "$(cat "$log_file")"

@@ -1,7 +1,0 @@
-#!/bin/bash
-
-# omarchy:summary=Print the theme a new user starts on
-# omarchy:hidden=true
-
-# New users start on the region's default theme (docs/regions.md).
-cat "$OMARCHY_PATH/default/regions/$(omarchy-region)/theme"

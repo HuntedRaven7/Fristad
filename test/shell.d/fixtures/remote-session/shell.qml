@@ -10,9 +10,9 @@ import Quickshell.Io
 ShellRoot {
   id: root
 
-  property string resultPath: Quickshell.env("OMARCHY_QML_TEST_RESULT")
-  property string stubBin: Quickshell.env("OMARCHY_QML_TEST_STUB_BIN") || "gliff-server"
-  property string stubPidFile: Quickshell.env("OMARCHY_QML_TEST_STUB_PID")
+  property string resultPath: Quickshell.env("FRISTAD_QML_TEST_RESULT")
+  property string stubBin: Quickshell.env("FRISTAD_QML_TEST_STUB_BIN") || "gliff-server"
+  property string stubPidFile: Quickshell.env("FRISTAD_QML_TEST_STUB_PID")
   property var failures: []
   property var service: null
   property var afterRuleCheck: null
@@ -22,9 +22,9 @@ ShellRoot {
   function checkCaptureOverride(enabled, next, closedOwner) {
     afterRuleCheck = next
     ruleCheckAttempts = 0
-    var closedCheck = closedOwner ? "assert(omarchy_closed_capture_owners[" + JSON.stringify(closedOwner) + "]); " : ""
-    var ownerCheck = enabled ? "assert(omarchy_capture_owner == " + JSON.stringify(root.service.captureOwner) + "); " : ""
-    ruleCheck.command = ["hyprctl", "eval", closedCheck + ownerCheck + "assert(omarchy_test_capture_rule:is_enabled() == " + (enabled ? "true" : "false") + ")"]
+    var closedCheck = closedOwner ? "assert(fristad_closed_capture_owners[" + JSON.stringify(closedOwner) + "]); " : ""
+    var ownerCheck = enabled ? "assert(fristad_capture_owner == " + JSON.stringify(root.service.captureOwner) + "); " : ""
+    ruleCheck.command = ["hyprctl", "eval", closedCheck + ownerCheck + "assert(fristad_test_capture_rule:is_enabled() == " + (enabled ? "true" : "false") + ")"]
     root.startRuleCheck()
   }
 
@@ -90,7 +90,7 @@ ShellRoot {
   function captureFrame() {
     var screen = Quickshell.screens[0]
     var at = screen ? screen.x + "," + screen.y : "0,0"
-    Quickshell.execDetached(["grim", "-g", at + " 1x1", Quickshell.env("OMARCHY_QML_TEST_FRAME")])
+    Quickshell.execDetached(["grim", "-g", at + " 1x1", Quickshell.env("FRISTAD_QML_TEST_FRAME")])
   }
 
   // Polls `condition` every 100 ms for up to `timeout` ms, then continues with
@@ -112,7 +112,7 @@ ShellRoot {
   }
 
   Component.onCompleted: {
-    var component = Qt.createComponent("file://" + Quickshell.env("OMARCHY_PATH") + "/shell/plugins/services/remote-session/Service.qml")
+    var component = Qt.createComponent("file://" + Quickshell.env("FRISTAD_PATH") + "/shell/plugins/services/remote-session/Service.qml")
     if (component.status !== Component.Ready) {
       fail("remote session service failed to load: " + component.errorString())
       writeResult()

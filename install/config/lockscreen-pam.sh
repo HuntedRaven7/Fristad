@@ -1,1 +1,1 @@
-omarchy-apply-lock
+fristad-apply-lock

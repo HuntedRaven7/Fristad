@@ -1,4 +1,4 @@
-//@ pragma OmarchyLoadPatch
+//@ pragma FristadLoadPatch
 import QtQuick
 import QtQml.Models
 import Quickshell
@@ -33,12 +33,12 @@ ShellRoot {
   property ShutdownCover shutdownCover: ShutdownCover { }
 
   property string home: Quickshell.env("HOME")
-  // OMARCHY_PATH is provided by the uwsm session environment and is the single
+  // FRISTAD_PATH is provided by the uwsm session environment and is the single
   // source of truth for this checkout.
-  property string omarchyPath: Quickshell.env("OMARCHY_PATH")
-  readonly property string shellPath: omarchyPath + "/shell"
-  readonly property string defaultsPath: omarchyPath + "/config/omarchy/shell.json"
-  readonly property string userConfigPath: home + "/.config/omarchy/shell.json"
+  property string fristadPath: Quickshell.env("FRISTAD_PATH")
+  readonly property string shellPath: fristadPath + "/shell"
+  readonly property string defaultsPath: fristadPath + "/config/fristad/shell.json"
+  readonly property string userConfigPath: home + "/.config/fristad/shell.json"
 
   // Bundled fallback so the shell can start even when the default shell.json is
   // missing or unreadable. The bar config here mirrors the on-disk defaults
@@ -53,11 +53,11 @@ ShellRoot {
       position: "top",
       background: "none",
       layout: {
-        left: [{ id: "omarchy.menu" }, { id: "omarchy.workspaces" }],
-        centerBegin: [{ id: "omarchy.indicators" }],
-        center: [{ id: "omarchy.clock", format: "dddd HH:mm" }],
+        left: [{ id: "fristad.menu" }, { id: "fristad.workspaces" }],
+        centerBegin: [{ id: "fristad.indicators" }],
+        center: [{ id: "fristad.clock", format: "dddd HH:mm" }],
         centerEnd: [],
-        right: [{ id: "omarchy.audio" }]
+        right: [{ id: "fristad.audio" }]
       }
     }
   })
@@ -169,7 +169,7 @@ ShellRoot {
     active: true
     sourceComponent: builtinBarComponent
     onLoaded: {
-      item.omarchyPath = shell.omarchyPath
+      item.fristadPath = shell.fristadPath
       item.barWidgetRegistry = shell.barWidgetRegistry
       item.barConfig = shell.barConfig
       item.shell = shell
@@ -179,7 +179,7 @@ ShellRoot {
   }
 
   property var bar: null
-  readonly property string defaultBarId: "omarchy.bar"
+  readonly property string defaultBarId: "fristad.bar"
   readonly property string activeBarId: shell.defaultBarId
 
   // ------------------------------------------------------------- services
@@ -215,14 +215,14 @@ ShellRoot {
         comp.destroy()
         continue
       }
-      var props = { shell: shell, omarchyPath: shell.omarchyPath }
-      if (id === "omarchy.lock") {
+      var props = { shell: shell, fristadPath: shell.fristadPath }
+      if (id === "fristad.lock") {
         props.publishSessionLocked = function(locked) {
           shell._sessionLockPublisherId = id
           shell.sessionLocked = !!locked
         }
       }
-      var inst = comp.createObject(id === "omarchy.lock" || id === "omarchy.polkit" ? null : serviceHost, props)
+      var inst = comp.createObject(id === "fristad.lock" || id === "fristad.polkit" ? null : serviceHost, props)
       comp.destroy()
       if (!inst) {
         console.warn("built-in service " + id + " could not be instantiated")
@@ -238,7 +238,7 @@ ShellRoot {
   // ------------------------------------------------------- on-demand panels
 
   // Components that carry both a bar-widget entry and a menu, overlay or panel
-  // surface (omarchy.menu, omarchy.media, omarchy.system-update) are owned by
+  // surface (fristad.menu, fristad.media, fristad.system-update) are owned by
   // the on-demand panel loader, not by bar.summonBarWidget.
   function isBarWidgetPanel(id) {
     return components.isWidget(id)
@@ -253,8 +253,8 @@ ShellRoot {
       console.warn("summon: unknown component", id)
       return false
     }
-    if (id === "omarchy.menu") {
-      var dock = firstPartyServiceFor("omarchy.dock")
+    if (id === "fristad.menu") {
+      var dock = firstPartyServiceFor("fristad.dock")
       if (dock && typeof dock.closeApps === "function") dock.closeApps()
     }
     if (isBarWidgetPanel(id)) {
@@ -326,7 +326,7 @@ ShellRoot {
         }
       }
     }
-    var dock = firstPartyServiceFor("omarchy.dock")
+    var dock = firstPartyServiceFor("fristad.dock")
     if (dock && typeof dock.closeApps === "function") dock.closeApps()
   }
 
@@ -441,7 +441,7 @@ ShellRoot {
         asynchronous: true
         onLoaded: {
           if (!item) return
-          if ("omarchyPath" in item) item.omarchyPath = shell.omarchyPath
+          if ("fristadPath" in item) item.fristadPath = shell.fristadPath
           if ("shell" in item) item.shell = shell
           var service = shell.firstPartyServiceFor(panelEntry.componentId)
           if ("service" in item && service) item.service = service
@@ -553,11 +553,11 @@ ShellRoot {
     return entries
   }
 
-  readonly property var ipcShortcutServices: ({ media: "omarchy.media", notifications: "omarchy.notifications" })
+  readonly property var ipcShortcutServices: ({ media: "fristad.media", notifications: "fristad.notifications" })
 
   function runShortcut(entry) {
     if (entry.kind === "menu") {
-      shell.toggle("omarchy.menu", JSON.stringify({ menu: entry.target }))
+      shell.toggle("fristad.menu", JSON.stringify({ menu: entry.target }))
     } else if (entry.kind === "ipc") {
       var dot = entry.target.lastIndexOf(".")
       var target = entry.target.slice(0, dot)
@@ -565,11 +565,11 @@ ShellRoot {
       var service = shell.serviceFor(shell.ipcShortcutServices[target] || "")
       if (service && service.runShortcut(method)) {
         if (target === "notifications" && method === "toggleDnd")
-          IpcRegistry.call("omarchy.indicators", "refresh", [])
+          IpcRegistry.call("fristad.indicators", "refresh", [])
         return
       }
       if (IpcRegistry.call(target, method, []).ran) return
-      Util.execArgv(["omarchy-shell", target, method])
+      Util.execArgv(["fristad-shell", target, method])
     } else if (entry.kind === "panelAt") {
       var colon = entry.target.indexOf(":")
       var section = colon >= 0 ? entry.target.slice(0, colon) : "right"
@@ -580,11 +580,11 @@ ShellRoot {
       if (id) shell.toggle(id, "{}")
     } else if (entry.kind === "brightness") {
       if (!shell.brightnessKeys.handle(entry.target))
-        Util.execArgv(["omarchy-brightness-display", entry.target === "raise" ? "+5%" : "5%-"])
+        Util.execArgv(["fristad-brightness-display", entry.target === "raise" ? "+5%" : "5%-"])
     } else if (entry.kind === "audio") {
-      var media = shell.serviceFor("omarchy.media")
+      var media = shell.serviceFor("fristad.media")
       if (!media || !media.handleVolumeKey(entry.target))
-        Util.execArgv(["omarchy-audio-output-volume", entry.target])
+        Util.execArgv(["fristad-audio-output-volume", entry.target])
     } else {
       shell.toggle(entry.target, "{}")
     }
@@ -592,7 +592,7 @@ ShellRoot {
 
   FileView {
     id: shortcutsFile
-    path: shell.omarchyPath + "/default/omarchy/shortcuts"
+    path: shell.fristadPath + "/default/fristad/shortcuts"
     watchChanges: true
     onFileChanged: reload()
   }
@@ -604,7 +604,7 @@ ShellRoot {
     GlobalShortcut {
       required property var modelData
 
-      appid: "omarchy"
+      appid: "fristad"
       name: modelData.name
       description: modelData.kind === "audio" || modelData.kind === "brightness" ? (modelData.kind === "audio" ? "Volume " : "Brightness ") + modelData.target : (modelData.kind === "ipc" ? "Run " + modelData.target : "Toggle the " + modelData.target + " " + modelData.kind)
       onPressed: shell.runShortcut(modelData)
@@ -614,11 +614,11 @@ ShellRoot {
 
   // ------------------------------------------------------------ IPC socket
 
-  readonly property string ipcSocketPath: Quickshell.env("XDG_RUNTIME_DIR") + "/omarchy-shell-"
-    + Qt.md5(shell.omarchyPath + "/shell\n" + Quickshell.env("WAYLAND_DISPLAY")).slice(0, 16) + ".sock"
+  readonly property string ipcSocketPath: Quickshell.env("XDG_RUNTIME_DIR") + "/fristad-shell-"
+    + Qt.md5(shell.fristadPath + "/shell\n" + Quickshell.env("WAYLAND_DISPLAY")).slice(0, 16) + ".sock"
 
   SocketServer {
-    active: shell.omarchyPath !== ""
+    active: shell.fristadPath !== ""
     path: shell.ipcSocketPath
 
     handler: Socket {
@@ -640,7 +640,7 @@ ShellRoot {
   // --------------------------------------------------- image selector IPC
 
   function imagePickerItem() {
-    var loader = panelLoaders["omarchy.image-picker"]
+    var loader = panelLoaders["fristad.image-picker"]
     return loader && loader.item ? loader.item : null
   }
 
@@ -663,7 +663,7 @@ ShellRoot {
         showLabels: showLabels,
         filterable: filterable
       })
-      return shell.summon("omarchy.image-picker", payload) ? "ok" : "unknown"
+      return shell.summon("fristad.image-picker", payload) ? "ok" : "unknown"
     }
 
     function preload(imageRowsB64: string,
@@ -683,7 +683,7 @@ ShellRoot {
       if (picker && typeof picker.closeSelector === "function") {
         picker.closeSelector(doneFile || "")
       } else {
-        shell.hide("omarchy.image-picker")
+        shell.hide("fristad.image-picker")
       }
       return "ok"
     }
@@ -744,7 +744,7 @@ ShellRoot {
 
     function applyTheme(colorsB64: string, shellB64: string): string {
       if (shell.bootIntro) shell.bootIntro.cancelTheme()
-      var background = shell.firstPartyServiceFor("omarchy.background")
+      var background = shell.firstPartyServiceFor("fristad.background")
       if (background && typeof background.setPendingTheme === "function" && typeof background.applyPendingTheme === "function") {
         background.setPendingTheme(colorsB64, shellB64)
         background.applyPendingTheme()
@@ -850,8 +850,8 @@ ShellRoot {
   }
 
   Component.onCompleted: {
-    console.log("omarchy-shell paths",
-      "omarchyPath=" + shell.omarchyPath,
+    console.log("fristad-shell paths",
+      "fristadPath=" + shell.fristadPath,
       "shellDir=" + Quickshell.shellDir,
       "defaultsPath=" + shell.defaultsPath,
       "userConfigPath=" + shell.userConfigPath)

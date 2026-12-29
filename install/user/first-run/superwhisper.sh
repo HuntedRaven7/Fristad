@@ -7,6 +7,6 @@
 
 set -e
 
-if omarchy-pkg-present superwhisper-bin && [[ $(omarchy-default-dictation 2>/dev/null) == "superwhisper" ]]; then
-  omarchy-install-dictation-superwhisper --background
+if fristad-pkg-present superwhisper-bin && [[ $(fristad-default-dictation 2>/dev/null) == "superwhisper" ]]; then
+  fristad-install-dictation-superwhisper --background
 fi

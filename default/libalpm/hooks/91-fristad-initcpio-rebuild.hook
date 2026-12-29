@@ -1,0 +1,12 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = fristad-settings
+Target = fristad-settings-dev
+
+[Action]
+Description = Checking Fristad initramfs inputs...
+When = PostTransaction
+Depends = fristad
+Exec = /usr/bin/fristad-boot-sync-initcpio --pacman-hook

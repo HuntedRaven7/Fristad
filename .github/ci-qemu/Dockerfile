@@ -7,7 +7,7 @@ RUN set -euo pipefail; \
       printf '#!/bin/sh\nexec /usr/bin/pacman --disable-sandbox "$@"\n' >/usr/local/bin/pacman; \
       chmod 0755 /usr/local/bin/pacman; \
     fi; \
-    sed -i '1i Server = https://mirror.omarchy.org/$repo/os/$arch' /etc/pacman.d/mirrorlist; \
+    sed -i '1i Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch' /etc/pacman.d/mirrorlist; \
     pacman -Syu --noconfirm --needed \
       qemu-system-x86 \
       qemu-hw-display-virtio-gpu \

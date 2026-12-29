@@ -3,6 +3,6 @@
 # points the card at the ThinkPad T14s profile, as alsa-ucm-conf does for the
 # Zenbook A14.
 
-if omarchy-hw-aarch64-qualcomm && omarchy-hw-match "UX3480QA"; then
-  OMARCHY_PKG_DEFER=1 omarchy-pkg-add asus-zenbook-14-ux3480qa-audio
+if fristad-hw-aarch64-qualcomm && fristad-hw-match "UX3480QA"; then
+  FRISTAD_PKG_DEFER=1 fristad-pkg-add asus-zenbook-14-ux3480qa-audio
 fi

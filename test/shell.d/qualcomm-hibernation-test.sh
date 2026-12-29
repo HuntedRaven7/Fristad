@@ -79,9 +79,9 @@ SH
 chmod +x "$tmp/bin/modprobe"
 
 helper() {
-  PATH="$tmp/bin:$PATH" TMP=$tmp SYS=$sys OMARCHY_QUALCOMM_SYS_ROOT=$sys OMARCHY_QUALCOMM_ASOUND_ROOT=$tmp/asound \
-    OMARCHY_QUALCOMM_PM_ASYNC=$tmp/pm_async OMARCHY_QUALCOMM_HIBERNATE_STATE=$tmp/state \
-    OMARCHY_QUALCOMM_WATCHDOG=$tmp/no-watchdog OMARCHY_QUALCOMM_HIBERNATE_TICK=0 \
+  PATH="$tmp/bin:$PATH" TMP=$tmp SYS=$sys FRISTAD_QUALCOMM_SYS_ROOT=$sys FRISTAD_QUALCOMM_ASOUND_ROOT=$tmp/asound \
+    FRISTAD_QUALCOMM_PM_ASYNC=$tmp/pm_async FRISTAD_QUALCOMM_HIBERNATE_STATE=$tmp/state \
+    FRISTAD_QUALCOMM_WATCHDOG=$tmp/no-watchdog FRISTAD_QUALCOMM_HIBERNATE_TICK=0 \
     bash "$helper" "$@" >"$tmp/out" 2>&1
 }
 

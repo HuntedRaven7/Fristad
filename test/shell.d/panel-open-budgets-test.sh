@@ -13,8 +13,8 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 require_quickshell "panel open budgets"
 require_comparable_speed "panel open budgets"
 
-FIRST_BUDGET_MS=$(( ${OMARCHY_PANEL_FIRST_OPEN_BUDGET_MS:-400} * SPEED_PERCENT / 100 ))
-REOPEN_BUDGET_MS=$(( ${OMARCHY_PANEL_REOPEN_BUDGET_MS:-150} * SPEED_PERCENT / 100 ))
+FIRST_BUDGET_MS=$(( ${FRISTAD_PANEL_FIRST_OPEN_BUDGET_MS:-400} * SPEED_PERCENT / 100 ))
+REOPEN_BUDGET_MS=$(( ${FRISTAD_PANEL_REOPEN_BUDGET_MS:-150} * SPEED_PERCENT / 100 ))
 
 setup_scratch_shell
 start_scratch_shell
@@ -29,13 +29,13 @@ for _ in {1..80}; do
   sleep 0.1
 done
 
-panels=(omarchy.audio omarchy.bluetooth omarchy.monitor omarchy.network)
+panels=(fristad.audio fristad.bluetooth fristad.monitor fristad.network)
 # The power panel hides itself without a battery, so it can only be
 # timed where one exists.
-if "$ROOT/bin/omarchy-battery-present" >/dev/null 2>&1; then
-  panels+=(omarchy.power)
+if "$ROOT/bin/fristad-battery-present" >/dev/null 2>&1; then
+  panels+=(fristad.power)
 else
-  skip "panel omarchy.power first open and reopen (no battery)"
+  skip "panel fristad.power first open and reopen (no battery)"
 fi
 
 # A running shell does not guarantee the widget components have compiled:
@@ -55,14 +55,14 @@ open_ms() { # panel-id -> ms on stdout, fails when it never maps
   local id="$1" start end
   start=$EPOCHREALTIME
   scratch_ipc_quiet "$id" open >/dev/null 2>&1 || true
-  wait_scratch_layer omarchy-keyboard-panel mapped || return 1
+  wait_scratch_layer fristad-keyboard-panel mapped || return 1
   end=$EPOCHREALTIME
   echo $(( (${end/[.,]/} - ${start/[.,]/}) / 1000 ))
 }
 
 close_panel() {
   scratch_ipc_quiet "$1" close >/dev/null 2>&1 || true
-  wait_scratch_layer omarchy-keyboard-panel absent || return 1
+  wait_scratch_layer fristad-keyboard-panel absent || return 1
 }
 
 for panel in "${panels[@]}"; do

@@ -1,6 +1,6 @@
 notify_wifi() {
-  omarchy-notification-send -u critical -g 󰖩 "$(omarchy-i18n firstRun.wifiTitle)" "$(omarchy-i18n firstRun.wifiBody)" \
-    --exec omarchy-shell shell toggle omarchy.network
+  fristad-notification-send -u critical -g 󰖩 "$(fristad-i18n firstRun.wifiTitle)" "$(fristad-i18n firstRun.wifiBody)" \
+    --exec fristad-shell shell toggle fristad.network
 }
 
 announce_network() {
@@ -27,8 +27,8 @@ announce_network() {
 
   # Both setups install packages, so they wait for the link. Each invites only
   # once, and only when there is something to set up.
-  bash "$OMARCHY_PATH/install/user/first-run/setup-agent.hook"
-  bash "$OMARCHY_PATH/install/user/first-run/setup-fingerprint.hook"
+  bash "$FRISTAD_PATH/install/user/first-run/setup-agent.hook"
+  bash "$FRISTAD_PATH/install/user/first-run/setup-fingerprint.hook"
 }
 
 # Detached, so a slow or absent connection never holds up the rest of first run.

@@ -1,3 +1,3 @@
-if omarchy-hw-framework16; then
-  OMARCHY_PKG_DEFER=1 omarchy-pkg-add qmk-hid
+if fristad-hw-framework16; then
+  FRISTAD_PKG_DEFER=1 fristad-pkg-add qmk-hid
 fi

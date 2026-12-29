@@ -4,10 +4,10 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-drive-unlock against a fake LUKS partition: lsblk names it, udisksctl
-# accepts or refuses a keyfile, and omarchy-shell records being asked.
+# fristad-drive-unlock against a fake LUKS partition: lsblk names it, udisksctl
+# accepts or refuses a keyfile, and fristad-shell records being asked.
 
-unlock="$ROOT/bin/omarchy-drive-unlock"
+unlock="$ROOT/bin/fristad-drive-unlock"
 
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
@@ -30,9 +30,9 @@ printf 'udisksctl %s\n' "$*" >>"$TEST_LOG"
 [[ -z ${TEST_REFUSE_KEY:-} ]]
 STUB
 
-cat >"$fake_bin/omarchy-shell" <<'STUB'
+cat >"$fake_bin/fristad-shell" <<'STUB'
 #!/bin/bash
-printf 'omarchy-shell %s\n' "$*" >>"$TEST_LOG"
+printf 'fristad-shell %s\n' "$*" >>"$TEST_LOG"
 STUB
 chmod +x "$fake_bin"/*
 
@@ -43,11 +43,11 @@ run_unlock() {
 
 run_unlock
 ! grep -q '^udisksctl' "$test_tmp/calls.log" || fail "a drive with no keyfile is not unlocked behind the user's back"
-grep -qFx 'omarchy-shell -q omarchy.polkit unlockDrive /dev/sdz1 Backup · 1.8T' "$test_tmp/calls.log" ||
+grep -qFx 'fristad-shell -q fristad.polkit unlockDrive /dev/sdz1 Backup · 1.8T' "$test_tmp/calls.log" ||
   fail "a drive with no keyfile asks for its password" "$(cat "$test_tmp/calls.log")"
 pass "a drive with no keyfile asks for its password"
 
-keyfile="$test_tmp/home/.config/omarchy/drive-keys/5d1e-0f00"
+keyfile="$test_tmp/home/.config/fristad/drive-keys/5d1e-0f00"
 mkdir -p "${keyfile%/*}"
 echo secret >"$test_tmp/backup.keyfile"
 ln -s "$test_tmp/backup.keyfile" "$keyfile"
@@ -55,11 +55,11 @@ ln -s "$test_tmp/backup.keyfile" "$keyfile"
 run_unlock
 grep -qFx "udisksctl unlock --no-user-interaction --block-device /dev/sdz1 --key-file $keyfile" "$test_tmp/calls.log" ||
   fail "a drive with a keyfile is unlocked with it" "$(cat "$test_tmp/calls.log")"
-! grep -q '^omarchy-shell' "$test_tmp/calls.log" || fail "a drive its keyfile unlocks does not ask for a password"
+! grep -q '^fristad-shell' "$test_tmp/calls.log" || fail "a drive its keyfile unlocks does not ask for a password"
 pass "a drive with a keyfile unlocks without asking"
 
 TEST_REFUSE_KEY=1 run_unlock
-grep -q '^omarchy-shell .* unlockDrive /dev/sdz1 ' "$test_tmp/calls.log" ||
+grep -q '^fristad-shell .* unlockDrive /dev/sdz1 ' "$test_tmp/calls.log" ||
   fail "a refused keyfile falls back to asking for the password" "$(cat "$test_tmp/calls.log")"
 pass "a refused keyfile falls back to asking for the password"
 
@@ -117,7 +117,7 @@ chmod +x "$fake_bin/gdbus" "$fake_bin/busctl"
 
 : >"$test_tmp/calls.log"
 TEST_LOG="$test_tmp/calls.log" TEST_OBJECT="/org/freedesktop/UDisks2/block_devices/${test_device##*/}" PATH="$fake_bin:$PATH" \
-  timeout 8 bash "$ROOT/bin/omarchy-drive-automount" &&
+  timeout 8 bash "$ROOT/bin/fristad-drive-automount" &&
   (( $(grep -cFx "mount --no-user-interaction -b $test_device" "$test_tmp/calls.log") == 3 )) ||
   fail "a freshly unlocked drive is mounted once UDisks2 allows it" "$(cat "$test_tmp/calls.log")"
 pass "a freshly unlocked drive is mounted once UDisks2 allows it"

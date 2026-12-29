@@ -9,7 +9,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[4]
-HELPER = ROOT / "bin" / "omarchy-network-captive-dns"
+HELPER = ROOT / "bin" / "fristad-network-captive-dns"
 loader = importlib.machinery.SourceFileLoader("captive_dns", str(HELPER))
 spec = importlib.util.spec_from_loader("captive_dns", loader)
 mod = importlib.util.module_from_spec(spec)
@@ -26,7 +26,7 @@ class CaptiveDnsTests(unittest.TestCase):
   def setUp(self):
     self.tmp = tempfile.TemporaryDirectory()
     self.root = Path(self.tmp.name)
-    self.conf = self.root / "20-omarchy-dns.conf"
+    self.conf = self.root / "20-fristad-dns.conf"
     self.state = self.root / "state"
     self.conf.write_text("[global-dns]\n\n[global-dns-domain-*]\nservers=1.1.1.1,2606:4700:4700::1111\n")
     mod.NM_DNS_CONF = self.conf
@@ -44,7 +44,7 @@ class CaptiveDnsTests(unittest.TestCase):
     self.assertEqual(got, ["guest.test", "~corp.local"])
 
   def test_dns_response_ok_rejects_servfail_refused_and_empty_answers(self):
-    query = mod.build_dns_query("ping.omacom.io")
+    query = mod.build_dns_query("ping.archlinux.org")
     self.assertFalse(mod.dns_response_ok(query, make_dns_reply(query, rcode=2, ancount=0)))
     self.assertFalse(mod.dns_response_ok(query, make_dns_reply(query, rcode=5, ancount=0)))
     self.assertFalse(mod.dns_response_ok(query, make_dns_reply(query, rcode=0, ancount=0)))
@@ -52,7 +52,7 @@ class CaptiveDnsTests(unittest.TestCase):
     self.assertTrue(mod.dns_response_ok(query, make_dns_reply(query, rcode=0, ancount=1)))
 
   def test_probe_pinned_servers_binds_socket_to_target_device(self):
-    query = mod.build_dns_query("ping.omacom.io")
+    query = mod.build_dns_query("ping.archlinux.org")
     reply = make_dns_reply(query, rcode=0, ancount=1)
     fake_sock = mock.MagicMock()
     fake_sock.__enter__.return_value = fake_sock
