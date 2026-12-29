@@ -32,6 +32,7 @@ o.bind("SUPER + CTRL + comma", "Control notifications with the keyboard", { ipc 
 o.bind("SUPER + ALT + comma", "Dismiss last notification", { ipc = "notifications.dismissOne" })
 o.bind("SUPER + SHIFT + ALT + comma", "Open notification history", { ipc = "notifications.showHistory" })
 o.bind("SUPER + CTRL + ALT + comma", "Toggle silencing notifications", { ipc = "notifications.toggleDnd" })
+o.bind("SUPER + SHIFT + CTRL + F", "Toggle focus mode", "fristad-focus-mode toggle")
 
 o.bind_toggle("SUPER + CTRL + I", "Toggle locking on idle", "idle")
 o.bind("SUPER + CTRL + Delete", "Toggle laptop display", "fristad-hyprland-monitor-internal toggle")
