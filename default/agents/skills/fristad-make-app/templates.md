@@ -1,6 +1,6 @@
 # Fristad App Templates
 
-Read this when starting an app from the fristad-make-app skill. Replace `<name>` with the app's name and `<Name>` with its display name. These come from Omacut, Monologue, and the other Fristad apps (MIT, David Heinemeier Hansson); keep that attribution in the LICENSE of any app that copies them.
+Read this when starting an app from the fristad-make-app skill. Replace `<name>` with the app's name and `<Name>` with its display name. These come from the Fristad app templates (MIT, David Heinemeier Hansson); keep that attribution in the LICENSE of any app that copies them.
 
 The files marked **shared** are identical in every Fristad app, byte for byte: copy them as they are, with nothing to replace, and put what is particular to the app in `CMakeLists.txt` and its recipe in fristad-pkgs instead. A fix to one goes here first, then to every app.
 
@@ -111,7 +111,7 @@ jobs:
       - name: Install the package's dependencies
         # The package lives in fristad-pkgs, so its PKGBUILD is the one list of what the app needs and CI reads it rather than keeping a copy.
         run: |
-          curl -fsSL "https://raw.githubusercontent.com/HuntedRaven7/gems/master/pkgbuilds/${{ github.event.repository.name }}/PKGBUILD" -o "$RUNNER_TEMP/PKGBUILD"
+          curl -fsSL "https://raw.githubusercontent.com/omacom/fristad-pkgs/master/pkgbuilds/${{ github.event.repository.name }}/PKGBUILD" -o "$RUNNER_TEMP/PKGBUILD"
           source "$RUNNER_TEMP/PKGBUILD"
           deps=("${depends[@]}" "${makedepends[@]}" "${checkdepends[@]}")
           pacman -S --noconfirm --needed base-devel cmake dbus "${deps[@]%%[<>=]*}"
@@ -287,7 +287,7 @@ private:
 ```
 
 ```cpp
-// Theme watching follows Omacut (MIT, David Heinemeier Hansson).
+// Theme watching follows the Fristad app templates (MIT, David Heinemeier Hansson).
 #include "theme.h"
 
 #include <QDir>
@@ -1390,7 +1390,7 @@ The MIT license, with the user's name and the year, keeping the attribution abov
 
 ## The recipe in fristad-pkgs: `pkgbuilds/<name>/PKGBUILD`
 
-This lives in `HuntedRaven7/gems`, not in the app, and is added once the app has a release (the skill's *README and release*). It builds from the release tarball, runs the tests, and installs through the same rules as `cmake --install`. Add `ffmpeg`, `qt6-multimedia`, or other packages to `depends` when the app uses them, and whatever only the tests need (fonts, codecs, tools) to `checkdepends`. Run `updpkgsums` to fill the checksum.
+This lives in `omacom/fristad-pkgs`, not in the app, and is added once the app has a release (the skill's *README and release*). It builds from the release tarball, runs the tests, and installs through the same rules as `cmake --install`. Add `ffmpeg`, `qt6-multimedia`, or other packages to `depends` when the app uses them, and whatever only the tests need (fonts, codecs, tools) to `checkdepends`. Run `updpkgsums` to fill the checksum.
 
 ```bash
 pkgname=<name>

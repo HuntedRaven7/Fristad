@@ -8,7 +8,7 @@ Always build and test tunings directly through `fristad-audio-tuning` rather tha
 
 - Standalone `filter-chain.conf.d/` fragments and WirePlumber smart filters appear as a second output in Quickshell's audio panel alongside the raw hardware sink, and bypass `fristad-audio-sink-availability` and `fristad-audio-output-sink`.
 - Each laptop tuning lives in `default/audio/tunings/<vendor>-<model>/` with two files: `tuning.conf` (metadata, hardware match, provenance, and electrical metrics) and `filter-chain.conf` (the PipeWire graph with `@SPEAKER_SINK@` as its target placeholder).
-- Install `lsp-plugins-lv2` and `fristad-audio-tuner` with `fristad-pkg-add lsp-plugins-lv2 fristad-audio-tuner` before testing or verifying.
+- Install `lsp-plugins-lv2` with `fristad-pkg-add lsp-plugins-lv2` before testing or verifying.
 - Apply and iterate locally with `fristad-audio-tuning on --force`, then verify `fristad-audio-tuning status` and confirm `fristad-audio-sink-availability` reports the physical speaker sink as `0` (hidden) and `fristad_speaker_tuning` as `1`.
 
 ## Required Graph Contract
@@ -24,16 +24,16 @@ When designing a tuning acoustically (no Windows reference curve to copy):
 
 - **Neutralize USB microphone onboard DSP first.** Microphones like the Shure MV7+ (`14ed:1019`) ship with onboard DSP (Auto Level, Denoiser, Popper Stopper, HPF, Compressor, Limiter, Reverb, Tone) and hardware mute that are invisible to ALSA and PipeWire and will silently corrupt measurements. Grant `hidraw` access with a udev rule (`SUBSYSTEM=="hidraw", ATTRS{idVendor}=="14ed", ATTRS{idProduct}=="1019", MODE="0660", TAG+="uaccess"`), back up the user's current state, and switch to Manual mode with all DSP disabled and `Tone = 0` before sweeping.
 - **Self-check deconvolution and capture THD alongside frequency response.** Farina exponential sine sweeps (ESS) with impulse windowing capture room-rejected frequency response and 2nd/3rd harmonic THD in one pass; always assert that the inverse filter deconvolves the raw digital sweep flat (`0.00 ± 0.05 dB`) before trusting acoustic data. Measure Left, Right, and Stereo separately and power-average L+R so slight mic offset does not create stereo comb-filtering artifacts.
-- **Protect the mechanical excursion knee.** Use the bass THD curve (from ESS or `fristad-audio-tuner mic-sweep`) to locate where distortion takes off and place a 4th-order high-pass filter right above it rather than boosting frequencies the drivers cannot reproduce cleanly.
+- **Protect the mechanical excursion knee.** Use the bass THD curve from an ESS sweep to locate where distortion takes off and place a 4th-order high-pass filter right above it rather than boosting frequencies the drivers cannot reproduce cleanly.
 - **Account for uncalibrated dynamic vocal mic coloration.** A cardioid vocal mic like the MV7+ has a mild upper-mid presence lift (~3–5 kHz) and tapers above ~10–12 kHz; never blindly chase top-octave mic roll-off with extreme treble boost. Cut sharp cabinet/grille resonances narrow, keep positive boosts wide (`Q <= 2.2`) so the tuning holds across head movement, and re-measure acoustically after applying the EQ to confirm both target tracking and clean bass THD.
-- **Pass `--from` explicitly on classic HDA laptops.** `fristad-audio-tuner capture`'s default monitor auto-detection regex only matches SoundWire/UCM sinks (`sof_sdw`/`HiFi`), so on HDA sinks like `alsa_output.pci-0000_00_1f.3.analog-stereo` pass `--from <sink>.monitor`.
+- **Name the monitor source explicitly on classic HDA laptops.** On sinks like `alsa_output.pci-0000_00_1f.3.analog-stereo`, capture from `alsa_output.pci-0000_00_1f.3.analog-stereo.monitor`.
 
 ## Silent Electrical Verification
 
 Every `tuning.conf` must record four measured electrical metrics before review: `magnitude_rms_db`, `bass_group_delay_swing_ms`, `limiter_headroom_db`, and `dynamic_range_delta_lu`.
 
 - Measure silently and independently of speaker volume by loading a 48 kHz `module-null-sink` and running a temporary copy of `default/audio/filter-chain-host.conf` + your `filter-chain.conf` with `@SPEAKER_SINK@` replaced by the null sink name.
-- Run `fristad-audio-tuner capture --from <null-sink>.monitor` on both the null sink and the temporary tuning sink, then `analyse` and `delta` to measure the live graph's electrical transfer function. Verify as a sanity check that the graph matches its own analytical RBJ biquad design (~0.00 dB RMS), and report `magnitude_rms_db` against the intended reference or target curve (for a reference-fitted tuning, the deviation from that reference; for a ground-up voicing, document the target/design comparison clearly in `tuning.conf`).
+- Capture the null sink and the temporary tuning sink with `ffmpeg -f pulse -i <null-sink>.monitor` and compute the live graph's electrical transfer function with the ESS sweep analysis. Verify as a sanity check that the graph matches its own analytical RBJ biquad design (~0.00 dB RMS), and report `magnitude_rms_db` against the intended reference or target curve (for a reference-fitted tuning, the deviation from that reference; for a ground-up voicing, document the target/design comparison clearly in `tuning.conf`).
 - Compute `bass_group_delay_swing_ms` (max minus min group delay across 30–300 Hz) from the biquad coefficients.
 - Feed a synthetic hot master (pink noise soft-clipped to `-0.1 dBFS` peaks) through the temporary tuning sink into the null sink and measure `limiter_headroom_db` (worst-case peak vs `-1.0 dBFS` threshold) and `dynamic_range_delta_lu` (LRA delta) with `ffmpeg -af volumedetect,ebur128`.
 

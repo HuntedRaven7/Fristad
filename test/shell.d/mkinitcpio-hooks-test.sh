@@ -20,7 +20,7 @@ printf '%s\0' apple,j416c qcom,x1e80100 >"$test_tmp/platforms/contradiction/proc
 
 etc="$test_tmp/etc"
 
-fristad_hooks="base udev keyboard autodetect fristad-splash microcode modconf kms keymap consolefont block encrypt filesystems fsck fristad-snapshot-overlay fristad-restore"
+fristad_hooks="base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt filesystems fsck fristad-snapshot-overlay fristad-restore"
 fristad_hooks_nvidia=${fristad_hooks/ kms / fristad-kms }
 apple_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck"
 nvidia_modules="nvidia nvidia_modeset nvidia_uvm nvidia_drm"
@@ -128,7 +128,7 @@ assert_hooks "plain aarch64 starts from the Fristad baseline" aarch64 "$fristad_
 assert_hooks "x86 starts from the Fristad baseline" x86 "$fristad_hooks"
 assert_hooks "without the detector the Fristad baseline stays" no-detector "$fristad_hooks"
 rm "$test_tmp/platforms/x86/bin/seatd-launch"
-assert_hooks "without the splash's runtime yet, Plymouth draws the prompt" x86 "${fristad_hooks/fristad-splash/plymouth}"
+assert_hooks "Plymouth draws the prompt on x86" x86 "$fristad_hooks"
 cp "$test_tmp/platforms/x86/bin/sway" "$test_tmp/platforms/x86/bin/seatd-launch"
 
 if composed=$(compose contradiction 2>"$test_tmp/contradiction.err"); then
@@ -169,7 +169,7 @@ new_etc
 sed -i "s/^HOOKS=.*/HOOKS=(base udev autodetect modconf kms keyboard keymap consolefont block filesystems fsck)/" "$etc/mkinitcpio.conf"
 assert_hooks "a Mac with a stock busybox line and no asahi hook gets the systemd baseline" aarch64-apple "$apple_hooks"
 
-# A platform fragment sorts after the baseline and before p-fristad-hooks.conf,
+# A platform fragment sorts after the baseline and before fristad_hooks.conf,
 # as fristad-mac-boot's 90- drop-ins do. Its hooks must reach the image.
 new_etc
 drop_in 90-platform-fragment.conf <<'CONF'
@@ -184,14 +184,14 @@ CONF
 assert_hooks "a platform fragment's hooks survive on Apple Silicon" aarch64-apple \
   "base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block platform-firmware filesystems fsck platform-late"
 assert_hooks "a platform fragment's hooks survive on plain aarch64" aarch64 \
-  "base udev keyboard autodetect fristad-splash microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
 assert_hooks "a platform fragment's hooks survive on x86" x86 \
-  "base udev keyboard autodetect fristad-splash microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
 
 # The NVIDIA filter still runs after the fragment and swaps only kms for fristad-kms.
 drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
 assert_hooks "the NVIDIA filter keeps a platform fragment's hooks" x86 \
-  "base udev keyboard autodetect fristad-splash microcode modconf fristad-kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf fristad-kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
 
 # Existing x86 configurations build the image they built before the baseline
 # moved: the same HOOKS, MODULES and FILES.
@@ -277,7 +277,7 @@ KERNEL_MODULES="" KERNEL_BUILTINS=thunderbolt assert_composed "a kernel with thu
 # Apple Silicon's boot package ships mkinitcpio drop-ins 90- to 94- that sort
 # after the HOOKS baseline and add the Asahi firmware and systemd unlock hooks
 # to it. The fixtures match fristad-mac-boot/files/etc/mkinitcpio.conf.d in
-# HuntedRaven7/fristad-mac-pkgs (MIT): 91- to 94- from 4399105 and 90-fristad-mac.conf
+# omacom/fristad-mac-pkgs (MIT): 91- to 94- from 4399105 and 90-fristad-mac.conf
 # from 072fae3. The encryption drop-in leaves a line carrying busybox encrypt
 # alone, since that is a Mac unlocked through cryptdevice=, so the baseline must
 # give a Mac the systemd line. No kernel modules here: the HID drop-in adds
@@ -326,7 +326,7 @@ mac_etc "$legacy_encrypted_no_asahi"
 KERNEL_MODULES="" assert_hooks "a busybox encrypt Mac without asahi still gains asahi and fristad-vendorfw before filesystems" aarch64-apple \
   "${legacy_encrypted_no_asahi/ filesystems / asahi fristad-vendorfw filesystems }"
 
-# An Asahi Arch Linux ARM install (HuntedRaven7/fristad-mac-pkgs#65) carries early
+# An Asahi Arch Linux ARM install (omacom/fristad-mac-pkgs#65) carries early
 # asahi without busybox encrypt; 90-fristad-mac.conf still pairs asahi with
 # fristad-vendorfw once before encryption/filesystems, and late/existing hooks
 # normalize to the same layout. 00-fristad-hooks.conf preserves an asahi line,

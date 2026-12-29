@@ -126,8 +126,7 @@ CONF
   # is first written: its DPCD brightness registers read zero and nvidia_0
   # reports 100 regardless. systemd-backlight only writes it once the root
   # filesystem is unlocked, so the LUKS prompt is nearly black. An initramfs
-  # hook right after the boot splash's (fristad-splash, or plymouth) writes it
-  # first.
+  # hook right after plymouth writes it first.
   mkdir -p /etc/initcpio/install /etc/initcpio/hooks
   cat > /etc/initcpio/install/fristad-n1x-boot-brightness <<'HOOK'
 #!/bin/bash
@@ -157,11 +156,11 @@ run_hook() {
 HOOK
   cat > /etc/mkinitcpio.conf.d/zz-fristad-n1x-boot-brightness.conf <<'CONF'
 # N1x: light the panel for the LUKS prompt; see install/hardware/n1x.sh.
-# Sorts after p-fristad-hooks.conf so HOOKS is already set.
+# Sorts after fristad_hooks.conf so HOOKS is already set.
 _fristad_n1x_hooks=()
 for _fristad_n1x_hook in "${HOOKS[@]}"; do
   _fristad_n1x_hooks+=("$_fristad_n1x_hook")
-  [[ $_fristad_n1x_hook == fristad-splash || $_fristad_n1x_hook == plymouth ]] &&
+  [[ $_fristad_n1x_hook == plymouth ]] &&
     _fristad_n1x_hooks+=(fristad-n1x-boot-brightness)
 done
 HOOKS=("${_fristad_n1x_hooks[@]}")

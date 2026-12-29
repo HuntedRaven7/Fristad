@@ -263,31 +263,27 @@ grep -F "Web apps need a Chromium-based browser" "$notify_log" >/dev/null ||
   fail "web app launcher asks for a Chromium-based browser" "$(cat "$notify_log" 2>/dev/null)"
 pass "web app launcher fails visibly instead of handing uwsm-app an empty command"
 
-# Installs from before Chrome became the default may only have Chromium, and
-# their web apps have to keep opening there. Chrome wins once both are present.
+# Chrome Flatpak is the web app browser; its launch goes through flatpak run.
 launch_webapp() {
   rm -f "$launch_log"
   HOME="$test_home" PATH="$mock_bin:$ROOT/bin:$PATH" FRISTAD_PATH="$ROOT" \
     FRISTAD_TEST_BROWSER_LAUNCH="$launch_log" FRISTAD_TEST_BROWSER_NOTIFY="$notify_log" \
     bash "$ROOT/bin/fristad-launch-webapp" "https://example.test/app" 2>/dev/null || true
 }
-cat >"$XDG_DATA_DIRS/applications/chromium.desktop" <<'EOF'
+cat >"$XDG_DATA_DIRS/applications/com.google.Chrome.desktop" <<'EOF'
 [Desktop Entry]
-Exec=chromium %U
+Exec=flatpak run com.google.Chrome %U
 EOF
-launch_webapp
-grep -F -- '-- chromium --app=https://example.test/app' "$launch_log" >/dev/null ||
-  fail "a web app falls back to Chromium without Chrome" "$(cat "$launch_log" 2>/dev/null)"
-
-cat >"$XDG_DATA_DIRS/applications/google-chrome.desktop" <<'EOF'
-[Desktop Entry]
-Exec=google-chrome-stable %U
+cat >"$test_home/.config/mimeapps.list" <<'EOF'
+[Default Applications]
+x-scheme-handler/http=com.google.Chrome.desktop
 EOF
-cp "$mock_bin/chromium" "$mock_bin/google-chrome-stable"
+printf '#!/bin/bash\nexit 0\n' >"$mock_bin/flatpak"
+chmod +x "$mock_bin/flatpak"
 launch_webapp
-grep -F -- '-- google-chrome-stable --app=https://example.test/app' "$launch_log" >/dev/null ||
-  fail "a web app falls back to Chrome over Chromium" "$(cat "$launch_log" 2>/dev/null)"
-pass "web app launcher falls back to Chrome, then Chromium, when the default is not Chromium-based"
+grep -F -- '-- flatpak run com.google.Chrome --app=https://example.test/app' "$launch_log" >/dev/null ||
+  fail "a web app launches in the Chrome Flatpak" "$(cat "$launch_log" 2>/dev/null)"
+pass "web app launcher targets the Chrome Flatpak"
 
 # An update restarts the hidden browser only while none of its windows, web
 # apps included, are open, and leaves it alone when they can't be listed.

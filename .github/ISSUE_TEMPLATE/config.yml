@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Suggestion
-    url: https://github.com/HuntedRaven7/Fristad/discussions/categories/suggestions
-    about: Suggest a new feature, change to existing feature, or other ideas in Discussions.
-  - name: Support
+  - name: Suggestions and Q&A
     url: https://github.com/HuntedRaven7/Fristad/discussions
-    about: Need help? Start a discussion here. GitHub issues should be used for verified bugs only.
+    about: Share ideas, ask questions, and discuss Fristad in Discussions. GitHub issues are for verified bugs and release planning only.

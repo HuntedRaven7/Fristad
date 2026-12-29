@@ -1,27 +1,48 @@
 #!/bin/bash
 
-# fristad:summary=Take a screenshot
+# fristad:summary=Take a screenshot with Gradia
 # fristad:group=capture
-# fristad:args=[smart|region|windows|fullscreen|scroll] [copy|save]
+# fristad:args=[smart|region|windows|fullscreen] [copy|save]
 # fristad:examples=fristad screenshot | fristad capture screenshot region
 # fristad:aliases=fristad screenshot
 
-if [[ -n ${FRISTAD_SCREENSHOT_DIR:-} && -z ${OMASNAP_SCREENSHOT_DIR:-} ]]; then
-  export OMASNAP_SCREENSHOT_DIR="$FRISTAD_SCREENSHOT_DIR"
-fi
+set -euo pipefail
 
-# --notify announces saved shots with Open and Edit buttons instead of a
-# preview. Omasnap reads that toast's text from this catalog itself:
-#   fristad-i18n capture.screenshotSaved, fristad-i18n capture.screenshotSavedCopied,
-#   fristad-i18n capture.screenshotOpen, fristad-i18n capture.screenshotEdit
-omasnap_args=(--notify)
+mode=smart
+destination=edit
 for arg in "$@"; do
   case "$arg" in
-    copy) omasnap_args+=(--copy) ;;
-    save) omasnap_args+=(--save) ;;
-    slurp) ;;
-    *) omasnap_args+=("$arg") ;;
+    copy | save) destination=$arg ;;
+    smart | region | windows | fullscreen | scroll | slurp) mode=$arg ;;
   esac
 done
 
-exec omasnap "${omasnap_args[@]}"
+# Gradia's Flatpak only has --filesystem=xdg-pictures, so captures must land
+# under Pictures for its editor to open them.
+screenshot_dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
+mkdir -p "$screenshot_dir"
+screenshot="$screenshot_dir/$(date '+%Y-%m-%d-%H-%M-%S').png"
+
+case "$mode" in
+fullscreen)
+  grim "$screenshot"
+  ;;
+*)
+  # Gradia has no scrolling capture; scroll falls back to a region pick.
+  [[ $mode == scroll ]] && mode=region
+  geometry=$(fristad-capture-region "$mode") || exit 0
+  grim -g "$geometry" "$screenshot"
+  ;;
+esac
+
+case "$destination" in
+copy)
+  wl-copy --type image/png <"$screenshot"
+  ;;
+save)
+  ;;
+*)
+  wl-copy --type image/png <"$screenshot"
+  exec flatpak run be.alexandervanhee.gradia --screenshot-file="$screenshot"
+  ;;
+esac

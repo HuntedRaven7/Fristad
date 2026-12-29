@@ -6,15 +6,14 @@ the screen, or sharing files with other machines.
 ## Screenshots
 
 ```bash
-fristad screenshot                            # Interactive smart-region flow
+fristad screenshot                            # Interactive smart-region flow, opens Gradia
 fristad capture screenshot region             # Select a region
 fristad capture screenshot windows            # Pick a window
 fristad capture screenshot fullscreen save    # Full screen, straight to disk (no editor)
-fristad capture screenshot scroll             # Capture and stitch a scrolling region
-fristad screenshot --editor=overlay           # Opt into annotation before output
+fristad capture screenshot fullscreen copy    # Full screen, straight to clipboard
 ```
 
-The first argument picks the Omasnap mode (`smart|region|windows|fullscreen|scroll`). By default, a capture saves to disk, copies to the clipboard, and shows a notification with the shot's thumbnail and Open and Edit buttons. Use its Edit button to annotate, or pass `--editor=overlay` or `--editor=window` to edit before output. A second argument of `copy` or `save` sends the screenshot straight to that destination. Saved screenshots land in `~/Pictures/Screenshots` by default (override with `OMASNAP_SCREENSHOT_DIR`; the legacy `FRISTAD_SCREENSHOT_DIR` is also honored by the Fristad command). Set `[output] autosave = false` in `~/.config/omasnap/omasnap.conf` to disable automatic saving; captures are then only copied and shown in a 10-second preview.
+The first argument picks the capture mode (`smart|region|windows|fullscreen`); `scroll` falls back to a region pick. By default, `fristad-capture-screenshot` grabs the screen with `grim`, copies it to the clipboard, and opens the image in the Gradia Flatpak (`be.alexandervanhee.gradia`) for annotation. A second argument of `copy` or `save` sends the screenshot straight to that destination without opening Gradia. Saved screenshots land in `$XDG_PICTURES_DIR/Screenshots` (default `~/Pictures/Screenshots`), the directory Gradia's Flatpak can read.
 
 ## Screen Recording
 

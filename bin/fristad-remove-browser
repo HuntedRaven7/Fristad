@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # fristad:summary=Remove a supported browser and clean up Fristad browser defaults
-# fristad:args=<chrome|chromium|brave|brave-origin|edge|firefox|zen|ladybird>
+# fristad:args=<chrome|brave|brave-origin|edge|firefox|zen|ladybird>
 # fristad:examples=fristad remove browser firefox | fristad remove browser brave
 # fristad:requires-sudo=true
 
@@ -13,28 +13,17 @@ set_fallback_default_browser() {
     return
   fi
 
-  # Hand links to whichever of the two Chromium-family defaults stays behind.
-  if [[ $1 != "google-chrome.desktop" ]] && fristad-cmd-present google-chrome-stable; then
-    env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings set default-web-browser google-chrome.desktop || true
-  elif [[ $1 != "chromium.desktop" ]] && fristad-cmd-present chromium; then
-    env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings set default-web-browser chromium.desktop || true
+  # Hand links to the other Chromium-family default if one stays behind.
+  if [[ $1 != "com.google.Chrome.desktop" ]] && flatpak info com.google.Chrome >/dev/null 2>&1; then
+    env -u BROWSER XDG_CURRENT_DESKTOP= xdg-settings set default-web-browser com.google.Chrome.desktop || true
   fi
 }
 
 case $1 in
 chrome)
   echo "Removing Chrome..."
-  set_fallback_default_browser google-chrome.desktop
-  fristad-pkg-drop google-chrome
-  rm -f ~/.config/chrome-flags.conf
-  sudo rm -f /etc/opt/chrome/policies/managed/color.json /etc/opt/chrome/policies/managed/fristad.json /etc/opt/chrome/policies/recommended/fristad.json /etc/opt/chrome/policies/managed/fristad-extensions.json
-  ;;
-chromium)
-  echo "Removing Chromium..."
-  set_fallback_default_browser chromium.desktop
-  fristad-pkg-drop chromium
-  rm -f ~/.config/chromium-flags.conf
-  sudo rm -f /etc/chromium/policies/managed/color.json /etc/chromium/policies/managed/fristad.json /etc/chromium/policies/recommended/fristad.json
+  set_fallback_default_browser com.google.Chrome.desktop
+  flatpak uninstall -y --delete-data com.google.Chrome
   ;;
 edge)
   echo "Removing Edge..."
@@ -79,7 +68,7 @@ ladybird)
   fristad-pkg-drop ladybird-bin
   ;;
 *)
-  echo "Usage: fristad-remove-browser <chrome|chromium|brave|brave-origin|edge|firefox|zen|ladybird>"
+  echo "Usage: fristad-remove-browser <chrome|brave|brave-origin|edge|firefox|zen|ladybird>"
   exit 1
   ;;
 esac

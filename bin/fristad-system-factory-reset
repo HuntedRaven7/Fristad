@@ -10,8 +10,8 @@
 #
 # The running root (@) is swapped for a fresh writable clone of the @factory
 # snapshot, so user-installed packages and /etc drift are gone too. That
-# snapshot is taken by the Fristad installer, so only machines
-# installed from that ISO can be reset; a machine upgraded to Fristad from an
+# snapshot is taken by the Fristad Quattro installer, so only machines
+# installed from that ISO can be reset; a machine upgraded to Quattro from an
 # earlier version has no baseline to return to and is turned away.
 #
 # The heavy lifting happens on the next boot via fristad-system-factory-reset-finish, staged
@@ -1024,7 +1024,7 @@ stage_full_reset() {
 }
 
 # A reset is a clone of @factory, so a machine without one has nothing to
-# return to. Only the Fristad installer takes that snapshot.
+# return to. Only the Quattro installer takes that snapshot.
 require_factory_snapshot() {
   [[ -d $TOP_MNT/@factory ]] && return 0
 
@@ -1054,7 +1054,7 @@ main() {
     fail "$(fristad-i18n reset.restorePending)"
   fi
   if [[ $(boot_state secure_boot) == "enabled" ]]; then
-    fail "Fristad Secure Boot is enabled. Disable Secure Boot in firmware and run fristad-boot-secure disable before factory resetting."
+    fail "Secure Boot is enabled. Disable it in firmware before factory resetting."
   fi
 
   fristad-cmd-present btrfs || { echo "Error: btrfs-progs is required" >&2; exit 1; }
