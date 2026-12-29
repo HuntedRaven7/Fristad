@@ -77,11 +77,11 @@ These 29 packages are the entire active x86_64 set that does **not** come straig
 | `ttf-jetbrains-mono-nerd-basic` | fristad-pkgs-only | Gems: adapt PKGBUILD (or Arch `ttf-jetbrains-mono-nerd` if it matches the theme) |
 | `xpadneo` | fristad-pkgs-only | Gems: adapt PKGBUILD; stock `linux` uses DKMS, never `linux-fristad-xpadneo` |
 
-Default source rule: if an AUR PKGBUILD is small and upstream-active, install it through `paru`; if an upstream package is needed on first boot, in the ISO offline mirror, or on a signed-only setup, Gems builds and signs the database entry for it. Every Gems recipe must preserve upstream maintainer credit and per-package licensing, and use verified `sha256sums` (the Gems `arch/` convention) rather than `SKIP`.
+Default source rule: Gems builds only what Arch's official repositories do not offer; no Arch `core`/`extra`/`multilib` package is rebuilt or shadowed in Gems. If an AUR PKGBUILD is small and upstream-active, install it through `paru`; if a non-Arch package is needed on first boot, in the ISO offline mirror, or on a signed-only setup, Gems builds and signs the database entry for it. Every Gems recipe must preserve upstream maintainer credit and per-package licensing, and use verified `sha256sums` (the Gems `arch/` convention) rather than `SKIP`.
 
-### Upstream Arch overrides (decision needed)
+### Upstream Arch overrides (resolved: stock Arch)
 
-`pkgs.fristad.org` shadows 9 Arch `extra` packages with different versions. Fristad must decide per package whether to track stock Arch or carry a Gems build; `hyprland` and `quickshell` are the explicit open blocker in issue #6.
+`pkgs.fristad.org` shadowed 9 Arch `extra` packages with different versions. Under the settled stock-Arch-only policy, all 9 resolve to public Arch mirrors; none of these patches or rebuilds are carried in Gems. The table is kept as provenance for the upstream baseline.
 
 | Package | Arch `extra` | `pkgs.fristad.org` | Nature of override |
 | --- | --- | --- | --- |
@@ -97,9 +97,9 @@ Default source rule: if an AUR PKGBUILD is small and upstream-active, install it
 
 ## 3. Core package definitions for Gems
 
-All three packages are built in Gems' `arch/<name>/PKGBUILD` with version pins in `sources.env`, built in Arch containers by `ci/build-arch.sh`, and published into the signed pacman database by `ci/publish-arch.sh`. Channel names are `stable` and `testing` (#7); installs default to `stable`, and `testing` is dogfooded first.
+All three packages are built in Gems' `arch/<name>/PKGBUILD` with version pins in `sources.env`, built in Arch containers by `ci/build-arch.sh`, and published into the signed pacman database by `ci/publish-arch.sh`. The signed channels are `https://edward.tarxz.zip/gems/arch/stable` and `https://edward.tarxz.zip/gems/arch/testing` (#7); installs default to `stable`, and `testing` is dogfooded before artifacts are promoted unchanged to `stable`. Gems' existing `/gems/arch` repository stays as a stable alias, while Fristad's `pacman.conf` templates and channel detection name `/gems/arch/stable` and `/gems/arch/testing` explicitly.
 
-**Settled (2026-12-29):** Gems builds only what Arch does not offer. Arch packages — including Hyprland, Quickshell and the stock `linux` kernel — come from public Arch mirrors; no upstream Omarchy patch set is carried in Gems. Any "PENDING BLOCKER: stock Arch build vs Gems-patched build" rows in the inventory therefore resolve to stock Arch.
+**Settled (2026-12-29):** Gems builds only what Arch does not offer. Arch packages — including Hyprland, Quickshell and the stock `linux` kernel — come from public Arch mirrors; no upstream Omarchy patch set is carried in Gems. Any "PENDING BLOCKER: stock Arch build vs Gems-patched build" rows in the inventory resolve to public Arch mirrors.
 
 ### `fristad`
 
@@ -118,7 +118,7 @@ All three packages are built in Gems' `arch/<name>/PKGBUILD` with version pins i
 ### `fristad-keyring`
 
 - **Role**: ships and trusts the **existing Gems signing key**; no new key ceremony, no new fingerprint.
-- **Key**: `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`, public armored key `https://quinn.tarxz.zip/gems/repo.gpg.asc`.
+- **Key**: `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`, public armored key `https://edward.tarxz.zip/gems/repo.gpg.asc`.
 - **Files**: install `/usr/share/pacman/keyrings/fristad.gpg` and `/usr/share/pacman/keyrings/fristad-trusted` (single line `<fingerprint>:4:`), plus a README documenting provenance and rotation.
 - **Bootstrap**: `pacman-key --add` + `pacman-key --lsign-key 652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`, as in `Gems/README.md` §Arch Linux; `SigLevel = Required DatabaseOptional` because `gems.db.tar.gz` is signed (`gems.db.sig`) while individual packages are unsigned (#7 edits `pacman.conf`).
 - **Custody / backup / rotation (public v1)**: the private key stays in Gems CI secrets (`GEMS_GPG_KEY`, `GEMS_GPG_PASSPHRASE` in `ci/publish-arch.sh`), never in Fristad or in the public user site; an offline copy is held by the single owner outside GitHub. On rotation, add the new public key to `fristad-keyring` while the old key remains trusted for one release cycle, sign the database with both keys during the overlap, then remove the old key in a subsequent keyring release and document the cutoff in `fristad-keyring`'s README.
@@ -144,14 +144,14 @@ All three packages are built in Gems' `arch/<name>/PKGBUILD` with version pins i
 
 ## 5. Local packaging / pacman files needing repointing
 
-Concrete checklist for Gems and the core PRs that own them. This issue does **not** edit the files marked as owned by another issue.
+Concrete checklist for Gems and the core PRs that own them. Rows for #7 and #13 have landed in core: `default/pacman/` now has `pacman-stable.conf` (`https://edward.tarxz.zip/gems/arch/stable`), `pacman-testing.conf` (`https://edward.tarxz.zip/gems/arch/testing`), and a single shared `mirrorlist` of public Arch mirrors; ARM and China pacman trees are cut.
 
 | Path | What needs repointing | Owner |
 | --- | --- | --- |
-| `default/pacman/pacman-stable.conf`, `pacman-rc.conf`, `pacman-edge.conf` | `[fristad]` / `https://pkgs.fristad.org/<channel>/$arch` → Gems stable/testing URL and key | #7 |
-| `default/pacman/mirrorlist-stable`, `mirrorlist-rc`, `mirrorlist-edge` | `*-mirror.fristad.org` → public Arch mirrors | #7 |
-| `default/pacman/aarch64/pacman-*.conf`, `mirrorlist-*`; `default/pacman/aarch64-apple/*` | ARM templates (delete with ARM cut, or repoint to Gems + Arch Linux ARM) | #7, #13 |
-| `default/regions/cn/pacman/**` | `pkgs.fristad.cn` and `*.fristad.cn` prepends (delete with China cut) | #13 |
+| `default/pacman/pacman-stable.conf`, `pacman-testing.conf` | Settled: `[gems]` on Gems stable/testing with `SigLevel = Required DatabaseOptional`, `/gems/arch` kept as Gems' stable alias | #7 (done) |
+| `default/pacman/mirrorlist` | Settled: public Arch mirrors only, shared by both channels | #7 (done) |
+| `default/pacman/aarch64/pacman-*.conf`, `mirrorlist-*`; `default/pacman/aarch64-apple/*` | ARM templates excised with the ARM cut | #7, #13 (done) |
+| `default/regions/cn/pacman/**` | China prepends excised with the China cut | #13 (done) |
 | `default/pacman/keys/68B3537F39A313B3E574D06777193F152BDBE6A6.asc` | Arch Linux ARM key only; add Gems public key `652ACCB5...` if bootstrap needs a local copy | #6/#7 |
 | `bin/fristad-update-keyring` (lines 31, 177–201) | `fristad_key` and WKD `pkgs@fristad.org` → `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`, `fristad-keyring`, `repo.gpg.asc` | #5/#6 |
 | `test/shell.d/update-keyring-test.sh` | Fixtures asserting `fristad-keyring` and `wkd pkgs@fristad.org` | #5/#6 |
@@ -168,10 +168,10 @@ Concrete checklist for Gems and the core PRs that own them. This issue does **no
 | `default/fristad/fristad-menu.jsonc`, `bin/fristad-pkg-aur-{add,install}`, `bin/fristad-pkg-remove`, `bin/fristad-update-aur-pkgs` | `yay` → `paru`; Chrome/Gradia/Discord Flatpak entries | #4/#5/#6 |
 | `install/fristad-base.packages`, `install/fristad-other.packages`, `install/fristad-*.packages` | Apply the CSV status column: prune excluded entries, drop `yay`, add `paru`, repoint stock `linux`/NVIDIA packages | #4/#5/#6/#13 |
 | `docs/{file-layout,testing,update-process,passwordless-sudo}.md` | `fristad-pkgs` and `pkgs.fristad.org` references in developer docs | #5/#12 |
-| `Gems/ci/config.sh`, `Gems/ci/publish-arch.sh`, `Gems/arch/README.md` (external repo) | Add `GEMS_PACKAGES` entries and `arch/<name>/PKGBUILD` for core packages, `paru`, and the retained non-Arch packages in §2; extend publish for `stable`/`testing` channels and the Gems signing key | #6/#7 |
+| `Gems/ci/config.sh`, `Gems/ci/publish-arch.sh`, `Gems/arch/README.md` (external repo) | Add `GEMS_PACKAGES` entries and `arch/<name>/PKGBUILD` for core packages, `paru`, and the retained non-Arch packages in §2; publish signed `stable`/`testing` channels under `/gems/arch/` and keep `/gems/arch` as a stable alias | #6/#7 |
 
-## 6. Open blocker for the user
+## 6. Settled policy and operational note
 
-**Patched Hyprland and Quickshell: carry upstream patches in Gems, or track stock Arch builds?** Upstream `pkgs.fristad.org` builds `hyprland 0.57.2-12.1` and `quickshell 0.3.2.r7.g2b4501a-15` instead of Arch `extra`'s `hyprland 0.57.2-2` and `quickshell 0.3.2-1`, plus ABI-linked rebuilds of `wlroots0.20`, `greetd`, `intel-media-driver`, `kmscon`, `intel-lpmd`, `nvidia-utils`, and `yt-dlp` (see §2). Carrying the patches means maintaining a forever-rebased patch set and 7 companion rebuilds in Gems CI; tracking stock Arch means adapting the shell and compositor config in this tree to upstream behavior and dropping `hyprland-preview-share-picker` if it requires the patched compositor. This is a product decision and has not been guessed.
+**Patched Hyprland and Quickshell → stock Arch builds.** Upstream `pkgs.fristad.org` built `hyprland 0.57.2-12.1` and `quickshell 0.3.2.r7.g2b4501a-15` instead of Arch `extra`'s `hyprland 0.57.2-2` and `quickshell 0.3.2-1`, plus ABI-linked rebuilds of `wlroots0.20`, `greetd`, `intel-media-driver`, `kmscon`, `intel-lpmd`, `nvidia-utils`, and `yt-dlp` (see §2). Fristad does not carry that forever-rebased patch set or its 7 companion rebuilds in Gems: all 9 come from public Arch mirrors, and `hyprland-preview-share-picker` is dropped if it requires a patched compositor.
 
-Secondary note (not a blocker for core-side work): Gems hosting bandwidth at public-distro scale. GitHub Pages is fine for a custom signed pacman repo, but watch egress as packages grow; `https://quinn.tarxz.zip/gems/arch` currently hosts a small toolset.
+Operational note (not a blocker for core-side work): Gems hosting bandwidth at public-distro scale. GitHub Pages is fine for a custom signed pacman repo, but watch egress as packages grow; `https://edward.tarxz.zip/gems/arch` currently hosts a small toolset and stays as the stable alias for `/gems/arch/stable`.

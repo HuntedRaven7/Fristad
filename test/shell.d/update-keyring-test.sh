@@ -564,7 +564,7 @@ KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_GPGCONF_STATUS=1 run_keyring >"$test_tmp
 
 grep -F "Keys are correct" "$test_tmp/populate.out" >/dev/null ||
   fail "update-keyring populates a missing keyring and reports success" "$(cat "$test_tmp/populate.out")"
-for expected in $'^wkd\tpkgs@quinn.tarxz.zip$' $'pacman-key\t--add' 'lsign-key' $'pkg-add\tfristad-keyring'; do
+for expected in $'^wkd\tpkgs@edward.tarxz.zip$' $'pacman-key\t--add' 'lsign-key' $'pkg-add\tfristad-keyring'; do
   grep -Eq "$expected" "$log_file" ||
     fail "update-keyring populates a missing keyring and reports success" "$(cat "$log_file")"
 done

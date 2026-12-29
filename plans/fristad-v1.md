@@ -38,7 +38,7 @@ All decisions below are settled 2026-12-29 and recorded authoritatively in [#13]
 | Fristad (this repo) | Core: CLI, shell, themes, defaults, migrations, ujust recipes | Forked already |
 | Gems (existing) | Package factory: PKGBUILD CI, signed pacman repo, stable/testing channels | `fristad-pkgs` model, adapted (#6, #7) |
 | fristad-iso (later) | Installer ISO ("Gunner" fork) | `fristad-iso`, deferred (#8) |
-| huntedraven7.github.io | Gems hosting (`quinn.tarxz.zip`) | Own |
+| huntedraven7.github.io | Gems hosting (`edward.tarxz.zip`) | Own |
 | ~~fristad-mirror~~ | **Not built** — public Arch mirrors instead (#7) | — |
 | ~~catalog repos~~ | **Not built** — no plugin/theme catalogs (#10) | — |
 | ~~manual/site repo~~ | **Not built** — no manual (#11) | — |
