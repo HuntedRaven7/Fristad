@@ -3,10 +3,11 @@
 # fristad:summary=Print the active Gems package channel
 
 # Arch packages come from public mirrors on both channels; only the [gems]
-# server in pacman.conf distinguishes stable from testing.
-if grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://quinn\.tarxz\.zip/gems/arch/stable/?' /etc/pacman.conf; then
+# server in pacman.conf distinguishes stable from testing. Gems' bare
+# /gems/arch repository is an alias for stable.
+if grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://edward\.tarxz\.zip/gems/arch(/stable)?/?([[:space:]]|$)' /etc/pacman.conf; then
   echo stable
-elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://quinn\.tarxz\.zip/gems/arch/testing/?' /etc/pacman.conf; then
+elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://edward\.tarxz\.zip/gems/arch/testing/?' /etc/pacman.conf; then
   echo testing
 else
   echo unknown

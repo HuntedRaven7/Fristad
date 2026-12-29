@@ -30,7 +30,7 @@ for channel in $channels; do
   [[ -f $templates/pacman-$channel.conf ]] || fail "$channel has a pacman.conf"
   [[ $(repos "$channel") == "gems core extra multilib " ]] || fail "$channel: repository order" "$(repos "$channel")"
   server=$(sed -n '/^\[gems\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
-  [[ $server == "https://quinn.tarxz.zip/gems/arch/$channel" ]] ||
+  [[ $server == "https://edward.tarxz.zip/gems/arch/$channel" ]] ||
     fail "$channel: Gems repository" "$server"
 done
 pass "stable and testing point [gems] at their Gems channel, followed by Arch repositories"
@@ -53,9 +53,11 @@ for channel in $channels; do
   said=$(bash "$work/version-channel")
   [[ $said == "$channel" ]] || fail "fristad-version-channel names $channel" "$said"
 done
-printf '[gems]\n# Server = https://quinn.tarxz.zip/gems/arch/stable\nServer = https://quinn.tarxz.zip/gems/arch/testing\n' >"$work/pacman.conf"
+printf '[gems]\n# Server = https://edward.tarxz.zip/gems/arch/stable\nServer = https://edward.tarxz.zip/gems/arch/testing\n' >"$work/pacman.conf"
 [[ $(bash "$work/version-channel") == "testing" ]] || fail "fristad-version-channel ignores commented-out servers"
-pass "fristad-version-channel detects the Gems channel and ignores commented-out servers"
+printf '[gems]\nServer = https://edward.tarxz.zip/gems/arch\n' >"$work/pacman.conf"
+[[ $(bash "$work/version-channel") == "stable" ]] || fail "fristad-version-channel names the /gems/arch stable alias" "$(bash "$work/version-channel")"
+pass "fristad-version-channel detects the Gems channel, its stable alias, and ignores commented-out servers"
 
 # ── install finalization ─────────────────────────────────────────────────────
 
