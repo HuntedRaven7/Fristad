@@ -10,6 +10,8 @@ hl.on("hyprland.start", function()
   -- out of the way of the first frame.
   hl.exec_cmd("dbus-update-activation-environment --systemd --all; fristad-provision-next-boot; sleep 2; systemctl --user start fristad-browser-prewarm.service")
   hl.exec_cmd("fristad-powerprofiles-init")
+  hl.exec_cmd("fristad-nightlight-schedule apply")
+  hl.exec_cmd("fristad-reduced-motion apply")
   hl.exec_cmd("fristad-hyprland-software-rendering")
   hl.exec_cmd(o.launch("fristad-hyprland-monitor-watch"))
 
