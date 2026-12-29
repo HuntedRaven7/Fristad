@@ -1,6 +1,61 @@
 # Fristad
-My Dotfiles safe from others opinions.
 
-This repo is a hardfork of [Omarchy](https://github.com/omacom/omarchy), imported at branch `v4-6-3` / tag `v4.6.3` (commit `470ba00c2fc246eaa5903863d9a81c48225687e1`) as an independent baseline for my own dotfiles. Git history is not shared with upstream; `origin` is this repo and `upstream` is kept for reference.
+Fristad is an independent Arch Linux desktop distribution: a curated Hyprland and Quickshell desktop on top of mutable Arch Linux with pacman, signed Fristad packages, Snapper snapshots, and system migrations. It is a hardfork of [Omarchy](https://github.com/omacom/omarchy) v4.6.3 (`quattro`), imported as an independent baseline with no shared git history.
 
-The imported Omarchy code is MIT-licensed (see `LICENSE`, copyright David Heinemeier Hansson). Its manual is still in `manual/`.
+Fristad is a personal project made public. It is not affiliated with, endorsed by, or supported by Omacom or the Omarchy project.
+
+## What Fristad ships
+
+- **x86_64 only**, UEFI boot, and the stock Arch `linux` kernel (no custom kernel builds).
+- **Hyprland + Quickshell desktop** with bundled themes, bar features built into the shell, and an English-only interface. There is no plugin system, no theme or plugin catalog, and no first-party Omarchy utility apps.
+- **Mutable Arch Linux + pacman**, with Fristad's own signed packages from Gems, `just`/`ujust` recipes, Snapper pre-update snapshots, and rollback.
+- **NVIDIA supported day one** through Arch's NVIDIA driver packages and x86_64 hardware fixups, enabled during system setup when a compatible GPU is detected.
+- **Flatpak defaults**: Google Chrome (default browser), Gradia (screenshots), and Discord (chat), with the Flathub remote configured. `paru` is the AUR helper.
+- **No manual and no website.** README-level documentation lives here; `docs/` and `agents/skills/` are contributor and architecture references, not end-user guides.
+
+## Attribution and license
+
+The imported Omarchy code is MIT-licensed; see `LICENSE` (copyright David Heinemeier Hansson). Fristad preserves that copyright and license notice, and distributes its own changes under the same MIT terms. "Omarchy" is a trademark of its respective owners; the reference above is nominative attribution of the fork's origin, not a claim of affiliation.
+
+## Requirements and limitations
+
+- x86_64 UEFI machine with an internet connection.
+- Secure Boot must be disabled: Fristad v1 ships unsigned boot components, and Secure Boot support is deferred past v1.
+- Fresh install only. There is no in-place conversion of an existing Omarchy installation; reinstall Fristad instead.
+- A current Arch Linux base installed on a btrfs root filesystem, with an EFI system partition and a non-root owner user.
+
+## Install (pre-ISO)
+
+An official Fristad installer ISO does not exist yet; it comes in a later phase. Until then, the supported v1 install path is a manual install on top of a fresh Arch Linux base:
+
+1. Boot a current Arch Linux live medium and install a minimal Arch base on a btrfs root with an EFI system partition. Set up LUKS encryption if you want it, create your non-root owner user (with `sudo` access), and boot into the installed system with network access.
+2. Configure `/etc/pacman.d/mirrorlist` from the [public Arch mirrors](https://archlinux.org/mirrors/). Import the published Gems signing key with `pacman-key`, add the Gems `stable` repository to `/etc/pacman.conf`, and install `fristad-keyring` so pacman trusts Fristad packages on future updates. Fristad does not operate its own Arch mirror.
+3. Install the Fristad core packages from Gems stable: `fristad`, `fristad-settings`, and `fristad-keyring`. The `fristad` package provides the desktop tree under `/usr/share/fristad` and sets `FRISTAD_PATH`.
+4. Run the root system setup for your owner user:
+
+   ```bash
+   sudo fristad apply system --install-user <your-user> --first-install
+   ```
+
+   This applies system configuration, hardware fixups (including NVIDIA when detected), greetd autologin, Snapper snapshots, and the default package set including the Chrome, Gradia, and Discord Flatpaks.
+5. Reboot and log in to the Hyprland desktop.
+
+## Updating
+
+`ujust update` is the intended update path. It creates a Snapper snapshot, updates Arch packages from the public mirrors and Fristad packages from Gems, updates Flatpaks and AUR packages via `paru`, runs pending migrations, and prompts for a reboot when needed.
+
+Raw `pacman` prints a warning pointing at `ujust update` but is never blocked. If an update breaks the system, boot a previous Snapper snapshot from the boot menu and roll back.
+
+## Packages and channels
+
+- **Arch packages** come from public Arch mirrors and follow rolling Arch Linux. Fristad does not freeze or mirror Arch packages, so Arch-side breakage is possible; Snapper snapshots and rollback are the safety net.
+- **Fristad packages** come from Gems, signed with the Gems key: `stable` is the default channel, and `testing` is opt-in for dogfooding new builds before they are promoted unchanged to stable. You can switch channels with the `ujust` channel recipe. If Gems is unavailable, Fristad package updates fail while Arch package updates continue to work; retry when the repository is back.
+- **AUR and Flatpak**: `paru` handles AUR packages; Flatpak is a first-class default with Chrome, Gradia, and Discord preinstalled.
+
+## Security
+
+Please report suspected vulnerabilities privately rather than in public issues. See [`.github/SECURITY.md`](.github/SECURITY.md) for what qualifies and how to disclose it.
+
+## Contributing and tests
+
+Contributor guides live in `agents/skills/` and architecture references in `docs/`. Run the automated suites with `./test/cli` and `./test/shell` (or `./test/all` for both).
