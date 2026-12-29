@@ -7,7 +7,7 @@
 # Runs on tty1 via omarchy-provision-owner.service when /var/lib/omarchy/provisioning/pending
 # exists — the state a deferred-provisioning ISO install or omarchy-system-factory-reset leaves
 # behind. Asks what the installer asks, in its order and on its screens (the
-# language, the keyboard, then the account), then for the OEM's agreement where
+# keyboard, then the account), then for the OEM's agreement where
 # the install laid one down (install/provisioning/oem.sh), creates the user
 # with the groups system setup recorded, finalizes it offline, re-keys LUKS from
 # the throwaway install passphrase to the user's password, and hands off to the
@@ -66,7 +66,6 @@ KMSCON_RELAUNCH=75
 FINISHED_ICON=$KMSCON_STATE/finished-icon
 FINISHED_ICON_GO=$KMSCON_STATE/finished-icon-go
 # kmscon's fonts draw what the console's cannot.
-[[ ${OMARCHY_KMSCON:-} != 1 ]] || OMARCHY_FORM_CONSOLE_LANGUAGES+=" ja ko zh-CN zh-TW"
 
 # What the OEM that prepared this machine left for its owner, if one did.
 source "$OMARCHY_PATH/install/provisioning/oem.sh"
@@ -102,11 +101,6 @@ if [[ -n $OMARCHY_OEM_COLOR ]]; then
   BRAND_SHIMMER=(9 9 15 9)
 fi
 
-# The language setup is in: what an attempt picked, for the retry that follows a
-# failed one, and the preset the installed system reads its language from.
-LANGUAGE_FILE=/run/omarchy-provision-owner.language
-LANGUAGE_MARKER=/etc/omarchy/language
-
 # The installer's font at the installer's size (console-font.sh), so first boot
 # reads as the screen the install left. A system without Terminus keeps the
 # font the kernel booted in, which is that size too but draws English only.
@@ -114,7 +108,7 @@ fit_console_font() {
   local tty
   tty=$(tty 2>/dev/null) || tty=""
   [[ $tty == /dev/tty[0-9]* ]] || return 0
-  omarchy_console_font "$tty" || OMARCHY_FORM_CONSOLE_LANGUAGES=en
+  omarchy_console_font "$tty"
 }
 
 # An OEM's logo may be drawn in braille dots, which the console font has none
@@ -130,7 +124,7 @@ brand_console_font() {
   [[ $tty == /dev/tty[0-9]* ]] || return 0
 
   omarchy_console_font "$tty" "$BRAND_LOGO_PATH" "${OMARCHY_OEM_DIR:-/etc/omarchy/oem}/oem.json" ${OMARCHY_OEM_EULA:+"$OMARCHY_OEM_EULA"} \
-    "$OMARCHY_PATH/default/i18n/en/cli.json" "$OMARCHY_PATH/default/i18n/${OMARCHY_FORM_LANGUAGE:-en}/cli.json" || brand_logo "$LOGO_PATH"
+    "$OMARCHY_PATH/default/i18n/en/cli.json" || brand_logo "$LOGO_PATH"
 }
 
 # Same Tokyo Night VT palette the ISO configurator sets, so the first-boot
@@ -146,16 +140,6 @@ set_tokyo_night_colors() {
   [[ -z $OMARCHY_OEM_COLOR ]] || echo -en "\e]P9${OMARCHY_OEM_COLOR#\#}"
   echo -en "\033[0m"
   clear
-}
-
-# Setup opens in the language an earlier attempt picked, else the one the
-# install media preset, else English.
-initial_language() {
-  local code=""
-  [[ -r $LANGUAGE_FILE ]] && { read -r code <"$LANGUAGE_FILE" || true; }
-  [[ -n $code || ! -r $LANGUAGE_MARKER ]] || read -r code <"$LANGUAGE_MARKER" || true
-  jq -e --arg code "$code" 'has($code)' "$OMARCHY_PATH/default/i18n/locales.json" >/dev/null 2>&1 || code=en
-  omarchy_form_use_language "$code"
 }
 
 measure_terminal() {
@@ -225,7 +209,7 @@ BRAND_LOGO_SGR="${CSI}$((BRAND_LOGO_COLOR < 8 ? 30 + BRAND_LOGO_COLOR : 82 + BRA
 STATE_FILE=/run/omarchy-provision-owner.state
 FINALIZE_WARNING_FLAG=/run/omarchy-provision-owner.finalize-warning
 
-# Read once the language is known; each key is spelled out so the catalog
+# Each key is spelled out so the catalog
 # check can see it is used.
 load_tips() {
   tips=(
@@ -608,26 +592,6 @@ greeter_screen() {
   fit_console_font
 }
 
-# The first screen, as in the installer: every Omarchy language, and the rest of
-# setup in the one picked where the console can draw it. Esc has nothing to go
-# back to, so it asks again. Ctrl+C is the way out of a screen the owner cannot
-# get past: see confirm_reboot.
-language_form() {
-  local status
-
-  while true; do
-    clear_logo
-    echo
-    say "$(omarchy_form_text setupForm.machineIntro)"
-    echo
-    omarchy_prompt_language && status=0 || status=$?
-    ((status == 0)) && break
-    ((status == OMARCHY_FORM_SIGNAL)) && confirm_reboot && exec systemctl reboot
-  done
-
-  printf '%s\n' "$language" >"$LANGUAGE_FILE"
-}
-
 # The keyboard step the ISO configurator runs — deferred to first boot for OEM
 # installs, so the machine's owner picks their own layout. Applied immediately
 # (live VT + persisted) so the password typed next, and the LUKS re-key below,
@@ -643,12 +607,6 @@ keyboard_form() {
     # Every step sits under the one heading, so the screen does not shift
     # from one to the next.
     step "$(omarchy_form_text setupForm.machineIntro)"
-    if ! omarchy_form_language_drawn "$language"; then
-      # English on purpose: the console cannot draw this language to say it in.
-      say --foreground 8 "Setup stays in English. Omarchy will be in $(omarchy_form_language_label "$language") once set up."
-      echo
-    fi
-
     omarchy_prompt_keyboard && status=0 || status=$?
     if ((status == 0)); then
       apply_keyboard "$keyboard" && break
@@ -661,12 +619,6 @@ keyboard_form() {
       continue
     fi
 
-    # Esc means "back", to the language picker.
-    if ((status == OMARCHY_FORM_BACK)); then
-      language_form
-      continue
-    fi
-
     # Rebooting is safe but not an escape from setup: this service runs again
     # at next boot, and encrypted machines still auto-unlock from the staged
     # keyfile until the re-key below. Confirm it so a stray Ctrl+C doesn't
@@ -676,13 +628,12 @@ keyboard_form() {
 
   omarchy_persist_input_selection
 
-  # The password ahead is typed under the layout just picked, and the language
-  # reads in its own Han forms: both need kmscon started again.
-  if [[ ${OMARCHY_KMSCON:-} == 1 ]] &&
-    [[ $(omarchy_keymap_xkb "$keyboard") != "$OMARCHY_KMSCON_XKB" || $(omarchy_kmscon_face "$language") != "$OMARCHY_KMSCON_FACE" ]]; then
+  # The password ahead is typed under the layout just picked, which needs
+  # kmscon started again.
+  if [[ ${OMARCHY_KMSCON:-} == 1 ]] && [[ $(omarchy_keymap_xkb "$keyboard") != "$OMARCHY_KMSCON_XKB" ]]; then
     (
       umask 077
-      declare -p language keyboard keyboard_label keyboard_input_method keyboard_xkb_layout 2>/dev/null >"$KMSCON_RESUME"
+      declare -p keyboard keyboard_label keyboard_input_method keyboard_xkb_layout 2>/dev/null >"$KMSCON_RESUME"
     )
     exit $KMSCON_RELAUNCH
   fi
@@ -960,46 +911,6 @@ UNIT
   ln -sf "../$unit" "/etc/systemd/system/graphical.target.wants/$unit"
 }
 
-# The owner's language becomes the machine's preset, the way install media
-# names one, once its locale exists; finalize_user then makes it the owner's
-# desktop language. English is the absence of a preset. An earlier attempt may
-# have seeded another language for the account, which nobody has logged in to
-# choose, so that goes first.
-configure_language() {
-  local home
-  home=$(getent passwd "$username" | cut -d: -f6)
-  [[ -z $home ]] || rm -f "$home/.config/omarchy/language" "$home/.config/uwsm/env.d/50-omarchy-language"
-  rm -f "$LANGUAGE_MARKER"
-  [[ ${language:-en} != "en" ]] || return 0
-
-  if "$OMARCHY_PATH/bin/omarchy-locale-generate" "$language" 2>&1; then
-    mkdir -p "${LANGUAGE_MARKER%/*}"
-    printf '%s\n' "$language" >"$LANGUAGE_MARKER"
-  else
-    log_step "could not generate the locale for $language; the desktop stays in English"
-  fi
-}
-
-# Apply the owner's hostname, deferred to first boot with the rest of the user
-# step, overwriting the placeholder the deferred install seeded.
-configure_hostname() {
-  [[ -n ${hostname:-} ]] || return 0
-  hostnamectl set-hostname "$hostname" 2>&1 ||
-    printf '%s\n' "$hostname" >/etc/hostname
-}
-
-# Apply the owner's timezone, deferred to first boot with the rest of the user
-# step, overwriting the placeholder (UTC) the deferred install seeded.
-configure_timezone() {
-  [[ -n ${timezone:-} ]] || return 0
-  if ! timedatectl set-timezone "$timezone" 2>&1; then
-    # Fallback only if the zone file exists, so a bad zone can't point
-    # /etc/localtime at nothing and break every localtime read afterward.
-    [[ -e /usr/share/zoneinfo/$timezone ]] &&
-      ln -sf "/usr/share/zoneinfo/$timezone" /etc/localtime 2>&1 || true
-  fi
-  configure_wireless_regdom
-}
 # The install's hardware step found only the UTC placeholder, which names no
 # country, so the wireless regulatory domain comes from the owner's timezone
 # here. No reboot follows setup, so the radios get it now the way udev applies
@@ -1279,9 +1190,6 @@ run_provisioning() {
   install_authorized_keys
   configure_login
 
-  log_step "setting language to ${language:-en}"
-  configure_language
-
   log_step "setting hostname to ${hostname:-omarchy}"
   configure_hostname
 
@@ -1352,10 +1260,8 @@ run_setup() {
     # shellcheck disable=SC1090
     source "$KMSCON_RESUME"
     rm -f "$KMSCON_RESUME"
-    omarchy_form_use_language "$language"
+    :
   else
-    initial_language
-    language_form
     keyboard_form || return 1
   fi
 
@@ -1371,9 +1277,8 @@ run_setup() {
       continue
     fi
 
-    # "No, change it" starts over from the language, as in the installer.
+    # "No, change it" starts over from the keyboard.
     if ! confirm_form; then
-      language_form
       keyboard_form || return 1
       continue
     fi
@@ -1595,7 +1500,6 @@ main() {
     mkdir -p "$KMSCON_STATE"
     while [[ -f $PROVISIONING_DIR/pending && ! -e $KMSCON_STATE/shell ]] &&
       [[ $(systemctl is-system-running 2>/dev/null) != stopping ]]; do
-      initial_language
       # The keymap the console is in: the image's, or the one setup just set.
       keymap=$(. /etc/vconsole.conf 2>/dev/null; printf '%s' "${KEYMAP:-us}")
       rm -f "$FINISHED_ICON" "$FINISHED_ICON_GO"
@@ -1619,8 +1523,6 @@ main() {
   while true; do
     "$0" --attempt && break || status=$?
     ((status == KMSCON_RELAUNCH)) && [[ -e $KMSCON_RESUME ]] && exit 0
-    # In the language the failed attempt was in.
-    initial_language
     clear_logo
     echo
     say --foreground 1 "$(omarchy_form_text ownerSetup.failed "$LOG_FILE")"

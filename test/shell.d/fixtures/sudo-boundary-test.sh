@@ -48,7 +48,6 @@ cp -r "$ROOT/default/pacman" "$SUDO_TEST_ROOT/default/"
 copy_boundary_file bin/omarchy-i18n
 mkdir -p "$SUDO_TEST_ROOT/default/i18n/en"
 cp "$ROOT/default/i18n/en/cli.json" "$SUDO_TEST_ROOT/default/i18n/en/"
-cp "$ROOT/default/i18n/plural.jq" "$ROOT/default/i18n/locales.json" "$SUDO_TEST_ROOT/default/i18n/"
 
 # Channel changes ask for the platform. x86 unless a test says otherwise, so no
 # test reads the host's hardware.

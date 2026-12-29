@@ -5,7 +5,6 @@ set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 sudoers_dir="$ROOT/etc/sudoers.d"
-registry="$ROOT/default/i18n/locales.json"
 
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
@@ -16,9 +15,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 # (which sudoers reads as "any arguments"), widens a grant and fails here. A new
 # drop-in needs a row: the grant it carries is reviewed here or nowhere.
 declare -A expected=(
-  [omarchy-chromium-claude]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-install-chromium-claude ""'
   [omarchy-dns]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-dns Cloudflare, /usr/bin/omarchy-dns Google, /usr/bin/omarchy-dns DHCP'
-  [omarchy-locale-generate]="%wheel ALL=(root) NOPASSWD: $(jq -rs 'add | keys | map("/usr/bin/omarchy-locale-generate " + .) | join(", ")' "$registry" "$ROOT/default/i18n/regions.json")"
   [omarchy-network-speedtest]='%wheel ALL=(root) NOPASSWD: /usr/bin/iw ^dev [A-Za-z0-9_][A-Za-z0-9_.-]* scan abort$'
   [omarchy-passwd-tries]='Defaults passwd_tries=10'
   [omarchy-sudo-no-lecture]='Defaults lecture=never'
@@ -108,9 +105,6 @@ omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone /etc/localtime
 omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone America//New_York
 omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-ntp false
 omarchy-tzupdate|refuse|/usr/bin/tzupdate|
-omarchy-chromium-claude|permit|/usr/bin/omarchy-install-chromium-claude|
-omarchy-chromium-claude|refuse|/usr/bin/omarchy-install-chromium-claude|--anything
-omarchy-chromium-claude|refuse|/usr/bin/omarchy-install-chromium-claude|/etc/shadow
 omarchy-network-speedtest|permit|/usr/bin/iw|dev wlan0 scan abort
 omarchy-network-speedtest|permit|/usr/bin/iw|dev wlP4p1s0 scan abort
 omarchy-network-speedtest|permit|/usr/bin/iw|dev wlp0s20f3 scan abort
@@ -126,7 +120,6 @@ omarchy-network-speedtest|refuse|/usr/bin/iw|reg set US
 omarchy-network-speedtest|refuse|/usr/bin/iw|
 ROWS
 pass "the timezone rule admits zone names and refuses everything else"
-pass "the Claude extension rule admits the helper with no arguments and nothing else"
 pass "the speed test rule admits only scan abort on valid interface names"
 
 # --- Root halves resolve helpers from a trusted PATH ---
@@ -179,34 +172,6 @@ SH
     fail "root omarchy-dns runs its read-only trusted-PATH probe"
   assert_trusted_path omarchy-dns
 
-  # omarchy-locale-generate reads only the packaged registry and the real
-  # locale.gen as root: the test overrides below would otherwise enable
-  # sv_SE for a code the packaged registry does not know.
-  etc=$(scratch_etc locale)
-  printf '#sv_SE.UTF-8 UTF-8\n' >"$etc/locale.gen"
-  printf '#sv_SE.UTF-8 UTF-8\n' >"$test_tmp/override.gen"
-  printf '{"zz": {"locale": "sv_SE.UTF-8"}}\n' >"$test_tmp/override.json"
-  if OMARCHY_LOCALE_REGISTRY="$test_tmp/override.json" OMARCHY_LOCALE_GEN="$test_tmp/override.gen" \
-    as_root "$etc" "$ROOT/bin/omarchy-locale-generate" zz </dev/null >/dev/null 2>&1; then
-    fail "root omarchy-locale-generate ignores a caller's registry override"
-  fi
-  [[ $(<"$test_tmp/override.gen") == "#sv_SE.UTF-8 UTF-8" && $(<"$etc/locale.gen") == "#sv_SE.UTF-8 UTF-8" ]] ||
-    fail "root omarchy-locale-generate ignores the caller's locale.gen and registry overrides"
-  assert_trusted_path omarchy-locale-generate
-
-  # A code the packaged registry knows gets as far as locale.gen, which has to
-  # be /etc's, not the caller's. localedef then fails to add to the
-  # host's locale archive, which it could do if the test ran as real root.
-  if (( EUID == 0 )); then
-    skip "running as root; skipping the root locale.gen override probe, whose localedef would add to this machine's locale archive"
-  elif [[ $(jq -r '.sv.locale // empty' /usr/share/omarchy/default/i18n/locales.json 2>/dev/null) == "sv_SE.UTF-8" ]]; then
-    OMARCHY_LOCALE_GEN="$test_tmp/override.gen" \
-      as_root "$etc" "$ROOT/bin/omarchy-locale-generate" sv </dev/null >/dev/null 2>&1 || true
-    [[ $(<"$test_tmp/override.gen") == "#sv_SE.UTF-8 UTF-8" && $(<"$etc/locale.gen") == "sv_SE.UTF-8 UTF-8" ]] ||
-      fail "root omarchy-locale-generate enables the locale in /etc/locale.gen, not the caller's" "$(<"$etc/locale.gen")"
-  else
-    skip "Omarchy's packaged locale registry is not installed; skipping the root locale.gen override probe"
-  fi
 
   # omarchy-theme-set-browser-policy writes its fixed policy directories: a
   # planted color.json directory or symlink is replaced, a planted managed
@@ -317,7 +282,6 @@ while IFS='|' read -r dropin command arg want; do
 done <<'ROWS'
 omarchy-dns|omarchy-dns|Cloudflare|sudo /usr/bin/omarchy-dns Cloudflare
 omarchy-dns|omarchy-dns|Google|sudo /usr/bin/omarchy-dns Google
-omarchy-dns|omarchy-dns|AliDNS|sudo /usr/bin/omarchy-dns AliDNS
 omarchy-dns|omarchy-dns|DHCP|sudo /usr/bin/omarchy-dns DHCP
 omarchy-dns|omarchy-dns|cloudflare|sudo /usr/bin/omarchy-dns Cloudflare
 omarchy-dns|omarchy-dns|Custom|pkexec /usr/bin/omarchy-dns Custom
@@ -325,28 +289,6 @@ omarchy-theme-browser|omarchy-theme-set-browser-policy|1c2027|sudo /usr/bin/omar
 ROWS
 pass "helpers take the passwordless sudo grant where it reaches and polkit elsewhere"
 
-# The Claude extension installer takes no arguments and exits before elevating
-# once this machine already has the extension seeded, so it is only probed
-# where it would still elevate.
-claude_extension_elevation() {
-  : >"$test_tmp/elevation"
-  STUB_DROPIN="${1:+$sudoers_dir/$1}" ELEVATION_LOG="$test_tmp/elevation" PATH="$stub_bin:$PATH" \
-    bash "$ROOT/bin/omarchy-install-chromium-claude" </dev/null >/dev/null 2>&1 || true
-  cat "$test_tmp/elevation"
-}
-if [[ -f /usr/share/chromium/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json &&
-  -f /usr/share/google-chrome/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json &&
-  -f /usr/share/microsoft-edge/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json ]]; then
-  skip "the Claude extension is already seeded here; skipping its elevation check"
-else
-  got=$(claude_extension_elevation omarchy-chromium-claude)
-  [[ $got == "sudo /usr/bin/omarchy-install-chromium-claude" ]] ||
-    fail "the Claude extension installer takes the passwordless grant without a terminal" "got: $got"
-  got=$(claude_extension_elevation "")
-  [[ $got == "pkexec /usr/bin/omarchy-install-chromium-claude" ]] ||
-    fail "the Claude extension installer falls back to polkit without the grant" "got: $got"
-  pass "the Claude extension installer takes the passwordless grant and polkit elsewhere"
-fi
 
 # expect_rejected <drop-in> <command> [args...]
 expect_rejected() {

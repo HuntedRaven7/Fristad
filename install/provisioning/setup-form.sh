@@ -1,5 +1,5 @@
 # The setup form: every question Omarchy asks a human to describe their machine
-# — language, keyboard, account, hostname, timezone — the table they are reviewed
+# — keyboard, account, hostname, timezone — the table they are reviewed
 # in, plus the rules those answers are checked against. Shared by the two places that ask them: the ISO
 # configurator's user step and this package's first-boot owner setup
 # (omarchy-provision-owner). Sourced by both, so the copies cannot drift the way
@@ -22,20 +22,15 @@
 # so it never reaches the shell as SIGINT. Act on the status, never on a trap.
 #
 # Callers supply `notice <message> <seconds>` for validation feedback, and set
-# the variables these prompts write: language, keyboard, keyboard_label,
+# the variables these prompts write: keyboard, keyboard_label,
 # keyboard_input_method, keyboard_xkb_layout, username,
 # password, password_confirmation, full_name, email_address, hostname, timezone.
 #
-# Callers may also set OMARCHY_FORM_LANGUAGE (a language registry code for the
-# form's text), OMARCHY_FORM_KEYBOARD_DEFAULT (a layout label to preselect),
-# OMARCHY_FORM_TIMEZONE_DEFAULT (a timezone that beats the network's guess) and
-# OMARCHY_FORM_TIMEZONE_FALLBACK (one used only when that guess fails).
-# omarchy_prompt_language sets the first and, from the language picked, the
-# second and fourth.
+# Callers may also set OMARCHY_FORM_KEYBOARD_DEFAULT (a layout label to
+# preselect), OMARCHY_FORM_TIMEZONE_DEFAULT (a timezone that beats the
+# network's guess) and OMARCHY_FORM_TIMEZONE_FALLBACK (one used only when that
+# guess fails).
 
-# The form is drawn on the Linux console, whose font (console-font.sh) covers
-# Latin, Cyrillic and Greek. These are the languages it can be read in there;
-# any other is listed under its English name and leaves the form in English.
 OMARCHY_FORM_CONSOLE_LANGUAGES='bg ca cs da de el en es-MX et fi fil fr ga hr hu id is it lt lv ms nl no pl pt pt-BR ro ru sk sl sr sv sw tr uk uz'
 
 OMARCHY_FORM_BACK=1
@@ -177,21 +172,16 @@ if [[ -r $omarchy_form_defaults ]]; then
   done <"$omarchy_form_defaults"
   unset omarchy_form_key omarchy_form_value
 fi
-# A layout the caller or the install media named: the one a language's own
-# layout does not replace.
+# A layout the caller or the install media named.
 omarchy_form_keyboard_preset=${OMARCHY_FORM_KEYBOARD_DEFAULT:-}
 
-# The form's strings live in Omarchy's CLI catalogs, which the live ISO carries
-# too. The caller names the language in OMARCHY_FORM_LANGUAGE; English fills in.
+# The form's strings live in the English CLI catalog.
 omarchy_form_i18n=${OMARCHY_PATH:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}/default/i18n
 
 # omarchy_form_text <key> [args...]: the string, %1.. filled from the arguments.
 omarchy_form_text() {
-  local language=${OMARCHY_FORM_LANGUAGE:-en} text key=$1 arg i=1
-  local -a catalogs=("$omarchy_form_i18n/en/cli.json")
-  [[ $language =~ ^[a-z]{2,3}(-[A-Z]{2})?$ && -r $omarchy_form_i18n/$language/cli.json ]] &&
-    catalogs=("$omarchy_form_i18n/$language/cli.json" "${catalogs[@]}")
-  text=$(jq -rn --arg key "$1" 'first(inputs | .[$key] // empty) // empty' "${catalogs[@]}" 2>/dev/null) || text=""
+  local text key=$1 arg i=1
+  text=$(jq -rn --arg key "$1" 'input | .[$key] // empty' "$omarchy_form_i18n/en/cli.json" 2>/dev/null) || text=""
   text=${text:-$key}
   shift
   for arg in "$@"; do
@@ -201,57 +191,10 @@ omarchy_form_text() {
   printf '%s' "$text"
 }
 
-# Beside this file in the runtime, and beside the copy the ISO vendors.
-omarchy_form_language_defaults=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/language-defaults.json
-
-omarchy_form_language_drawn() {
-  [[ " $OMARCHY_FORM_CONSOLE_LANGUAGES " == *" $1 "* ]]
-}
-
-omarchy_form_language_label() {
-  local field=englishName
-  omarchy_form_language_drawn "$1" && field=name
-  jq -r --arg code "$1" --arg field "$field" '.[$code][$field] // $code' "$omarchy_form_i18n/locales.json" 2>/dev/null || printf '%s' "$1"
-}
-
-# What follows from the language: the form's own text, the layout preselected
-# in the keyboard step and, for when the network cannot guess one, its
-# country's timezone. A layout the install media preset wins. A language with
-# no single country (English, Arabic, Swahili, Tamil) falls back to UTC: with
-# no fallback the timezone step opens on a search, where Enter takes the first
-# zone, Africa/Abidjan.
-omarchy_form_use_language() {
-  local defaults=$omarchy_form_language_defaults keyboard_default="" timezone_default=""
-  language=$1
-  OMARCHY_FORM_LANGUAGE=en
-  omarchy_form_language_drawn "$language" && OMARCHY_FORM_LANGUAGE=$language
-
-  if [[ -r $defaults ]]; then
-    keyboard_default=$(jq -r --arg code "$language" '.[$code].keyboard // empty' "$defaults" 2>/dev/null) || keyboard_default=""
-    timezone_default=$(jq -r --arg code "$language" '.[$code].timezone // empty' "$defaults" 2>/dev/null) || timezone_default=""
-  fi
-  OMARCHY_FORM_KEYBOARD_DEFAULT=${omarchy_form_keyboard_preset:-${keyboard_default:-English (US)}}
-  OMARCHY_FORM_TIMEZONE_FALLBACK=${timezone_default:-UTC}
-}
-
-# Every Omarchy language, English first and the rest alphabetical by what is
-# shown, with the current one selected.
-omarchy_prompt_language() {
-  local choice status drawn languages
-  drawn=$(jq -Rn --arg s "$OMARCHY_FORM_CONSOLE_LANGUAGES" '$s | split(" ")')
-  languages=$(jq -r --argjson drawn "$drawn" '
-      to_entries
-      | map({code: .key, label: (if (.key | IN($drawn[])) then .value.name else .value.englishName end)})
-      | sort_by(.code != "en", (.label | sub("^Í"; "I") | sub("^Č"; "C") | ascii_downcase))
-      | .[] | "\(.label)\t\(.code)"
-    ' "$omarchy_form_i18n/locales.json")
-  choice=$(gum choose --height 10 --label-delimiter $'\t' --selected "$(omarchy_form_language_label "${language:-en}")" \
-    --header "$(omarchy_form_text setupForm.languageHeader)" <<<"$languages") && status=0 || status=$?
-  ((status == 0)) || return $status
-  [[ -n $choice ]] || return 1
-
-  omarchy_form_use_language "$choice"
-}
+language=en
+OMARCHY_FORM_LANGUAGE=en
+OMARCHY_FORM_KEYBOARD_DEFAULT=${OMARCHY_FORM_KEYBOARD_DEFAULT:-${omarchy_form_keyboard_preset:-English (US)}}
+OMARCHY_FORM_TIMEZONE_FALLBACK=${OMARCHY_FORM_TIMEZONE_FALLBACK:-UTC}
 
 omarchy_prompt_keyboard() {
   local choice status layouts default=${OMARCHY_FORM_KEYBOARD_DEFAULT:-English (US)}
@@ -412,7 +355,7 @@ omarchy_prompt_timezone() {
   local guess status zones
   # A preset install media names its timezone; otherwise ask geo.omarchy.org,
   # Omarchy's own lookup of where this network is, and failing that take the
-  # caller's fallback, like the language's capital.
+  # caller's fallback.
   guess=${OMARCHY_FORM_TIMEZONE_DEFAULT:-}
   [[ -n $guess ]] || guess=$(curl -fsS --max-time 5 https://geo.omarchy.org/ 2>/dev/null | jq -r '.timezone // empty' 2>/dev/null) || guess=""
   [[ -n $guess ]] || guess=${OMARCHY_FORM_TIMEZONE_FALLBACK:-}
@@ -436,7 +379,6 @@ omarchy_form_review() {
   local indent=${1:-}
   printf '%s\t%s\n' \
     "$(omarchy_form_text setupForm.reviewField)" "$(omarchy_form_text setupForm.reviewValue)" \
-    "$(omarchy_form_text setupForm.reviewLanguage)" "$(omarchy_form_language_label "${language:-en}")" \
     "$(omarchy_form_text setupForm.reviewKeyboard)" "${keyboard_label:-$keyboard}" \
     "$(omarchy_form_text setupForm.reviewTimezone)" "$timezone" \
     "$(omarchy_form_text setupForm.reviewUsername)" "$username" \
