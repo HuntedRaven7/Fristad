@@ -118,7 +118,7 @@ All three packages are built in Gems' `arch/<name>/PKGBUILD` with version pins i
 ### `fristad-keyring`
 
 - **Role**: ships and trusts the **existing Gems signing key**; no new key ceremony, no new fingerprint.
-- **Key**: `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`, public armored key `https://quinn.tarxz.zip/gems/repo.gpg.asc`.
+- **Key**: `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`, public armored key `https://edward.tarxz.zip/gems/repo.gpg.asc`.
 - **Files**: install `/usr/share/pacman/keyrings/fristad.gpg` and `/usr/share/pacman/keyrings/fristad-trusted` (single line `<fingerprint>:4:`), plus a README documenting provenance and rotation.
 - **Bootstrap**: `pacman-key --add` + `pacman-key --lsign-key 652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`, as in `Gems/README.md` §Arch Linux; `SigLevel = Required DatabaseOptional` because `gems.db.tar.gz` is signed (`gems.db.sig`) while individual packages are unsigned (#7 edits `pacman.conf`).
 - **Custody / backup / rotation (public v1)**: the private key stays in Gems CI secrets (`GEMS_GPG_KEY`, `GEMS_GPG_PASSPHRASE` in `ci/publish-arch.sh`), never in Fristad or in the public user site; an offline copy is held by the single owner outside GitHub. On rotation, add the new public key to `fristad-keyring` while the old key remains trusted for one release cycle, sign the database with both keys during the overlap, then remove the old key in a subsequent keyring release and document the cutoff in `fristad-keyring`'s README.
@@ -174,4 +174,4 @@ Concrete checklist for Gems and the core PRs that own them. This issue does **no
 
 **Patched Hyprland and Quickshell: carry upstream patches in Gems, or track stock Arch builds?** Upstream `pkgs.fristad.org` builds `hyprland 0.57.2-12.1` and `quickshell 0.3.2.r7.g2b4501a-15` instead of Arch `extra`'s `hyprland 0.57.2-2` and `quickshell 0.3.2-1`, plus ABI-linked rebuilds of `wlroots0.20`, `greetd`, `intel-media-driver`, `kmscon`, `intel-lpmd`, `nvidia-utils`, and `yt-dlp` (see §2). Carrying the patches means maintaining a forever-rebased patch set and 7 companion rebuilds in Gems CI; tracking stock Arch means adapting the shell and compositor config in this tree to upstream behavior and dropping `hyprland-preview-share-picker` if it requires the patched compositor. This is a product decision and has not been guessed.
 
-Secondary note (not a blocker for core-side work): Gems hosting bandwidth at public-distro scale. GitHub Pages is fine for a custom signed pacman repo, but watch egress as packages grow; `https://quinn.tarxz.zip/gems/arch` currently hosts a small toolset.
+Secondary note (not a blocker for core-side work): Gems hosting bandwidth at public-distro scale. GitHub Pages is fine for a custom signed pacman repo, but watch egress as packages grow; `https://edward.tarxz.zip/gems/arch` currently hosts a small toolset.

@@ -3,7 +3,7 @@
 Fristad has no Arch mirror of its own. Packages come from two independent sources, and the split is deliberate:
 
 - **Arch packages** (`core`, `extra`, `multilib`) come from public Arch Linux mirrors, listed in `default/pacman/mirrorlist` and installed to `/etc/pacman.d/mirrorlist`.
-- **Fristad packages** come from [Gems](https://github.com/HuntedRaven7/Gems), the signed pacman repository hosted at `https://quinn.tarxz.zip/gems`.
+- **Fristad packages** come from [Gems](https://github.com/HuntedRaven7/Gems), the signed pacman repository hosted at `https://edward.tarxz.zip/gems`.
 
 There are no frozen Arch snapshots, no R2 mirror, and no Fristad-operated Arch mirror. The mirror question is settled: keep Arch rolling and operate only the Gems package repository.
 
@@ -13,8 +13,8 @@ Channels exist **only in Gems**, with two of them:
 
 | Channel | Gems pacman repo | Role |
 | --- | --- | --- |
-| `stable` | `https://quinn.tarxz.zip/gems/arch/stable` | Default for installs; the tested Fristad packages. |
-| `testing` | `https://quinn.tarxz.zip/gems/arch/testing` | Opt-in; new Fristad packages land here first and are dogfooded before promotion. |
+| `stable` | `https://edward.tarxz.zip/gems/arch/stable` | Default for installs; the tested Fristad packages. |
+| `testing` | `https://edward.tarxz.zip/gems/arch/testing` | Opt-in; new Fristad packages land here first and are dogfooded before promotion. |
 
 Each channel is a signed pacman database (`gems.db.tar.gz` plus its detached `.sig`) with the Gems signing key, key ID `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`, shipped by `fristad-keyring`. `pacman.conf` uses `SigLevel = Required DatabaseOptional`: the database signature is required, individual packages are unsigned. The repository section is `[gems]`, ahead of the Arch repositories, so Fristad's own builds win if a package name ever overlaps with Arch.
 

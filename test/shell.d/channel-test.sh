@@ -44,7 +44,7 @@ for channel in stable testing; do
 done
 cat >"$work/pacman.conf" <<'EOF'
 # [gems]
-# Server = https://quinn.tarxz.zip/gems/arch/stable/$arch
+# Server = https://edward.tarxz.zip/gems/arch/stable/$arch
 EOF
 [[ $(bash "$version_channel") == "unknown" ]] || fail "commented-out Gems server reports unknown" "$(bash "$version_channel")"
 pass "fristad-version-channel detects the Gems channel and ignores commented-out servers"
