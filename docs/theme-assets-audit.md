@@ -40,9 +40,11 @@ upstream username). Regenerate them after any palette change.
   pixel-art Fristad mark (purple `#8C42FB`, blue `#2F9FFB`), bundled under MIT.
 - `default/plymouth/*.png`: all boot, lock, entry, progress and shutdown images
   regenerated from the Fristad mark; no upstream splash art remains.
-- `default/fonts/fristad/fristad.ttf`: rebuilt from the Fristad mark only
-  (`U+E900`) via `scripts/build-fristad-icon-font.py`; the inherited upstream
-  font's third-party brand glyphs were removed.
+- `default/fonts/fristad/fristad.ttf`: family renamed to `Fristad`, `U+E900`
+  replaced by Fristad's pixel-art mark, and the upstream brand glyph range
+  (`U+E901`–`U+E923`) retained so restored AI/agent launcher icons render.
+  Per-glyph provenance is documented in `default/fonts/fristad/README.md`;
+  those brand marks belong to their respective owners.
 
 ## Remaining third-party artwork
 

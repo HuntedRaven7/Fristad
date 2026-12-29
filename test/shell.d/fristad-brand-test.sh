@@ -21,18 +21,19 @@ done
 pass "Plymouth splash, lock and shutdown art is present"
 
 [[ -s $ROOT/default/fonts/fristad/fristad.ttf ]] || fail "Fristad icon font ships"
-! [[ -e $ROOT/default/fonts/fristad/hermes.svg || -e $ROOT/default/fonts/fristad/ladybird.svg ]] ||
-  fail "upstream third-party glyph traces are removed"
+font_family=$(fc-query --format '%{family}' "$ROOT/default/fonts/fristad/fristad.ttf")
+[[ $font_family == "Fristad" ]] || fail "icon font family is Fristad" "$font_family"
+pass "Fristad icon font ships with family Fristad"
+
 if python3 -c 'import fontTools' >/dev/null 2>&1; then
-  python3 - "$ROOT/default/fonts/fristad/fristad.ttf" <<'PY' || fail "icon font contains only Fristad's own U+E900 glyph"
+  python3 - "$ROOT/default/fonts/fristad/fristad.ttf" <<'PY' || fail "icon font carries U+E900 and the agent launcher glyphs"
 import sys
 from fontTools.ttLib import TTFont
 font = TTFont(sys.argv[1])
 cmap = font.getBestCmap()
-assert set(cmap) == {0xE900}, cmap
-assert set(font.getGlyphOrder()) == {'.notdef', 'e900'}, font.getGlyphOrder()
+assert 0xE900 in cmap and 0xE923 in cmap, sorted(cmap)
 PY
-  pass "icon font contains only the Fristad mark at U+E900"
+  pass "icon font carries Fristad's U+E900 mark and the brand glyph set"
 else
   skip "fontTools not installed; skipping icon-font cmap inspection"
 fi
