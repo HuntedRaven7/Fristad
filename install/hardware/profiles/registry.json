@@ -1,0 +1,155 @@
+{
+  "version": 1,
+  "description": "Fristad x86_64 hardware profiles in detection precedence order. The first profile whose DMI and hardware predicates all match is applied; generic leaves in all.sh still run on every machine. Tier-1 means the profile has dedicated fixups and fixture detection/application tests; best-effort means recognition only or shared fixups that still need wider hardware confirmation.",
+  "profiles": [
+    {
+      "id": "framework-laptop-16",
+      "name": "Framework Laptop 16",
+      "tier": "tier-1",
+      "dmi": {
+        "sys_vendor": "^Framework$",
+        "product_name": "Laptop 16"
+      },
+      "fixups": [
+        "profiles/framework-laptop-16/qmk-hid-package.sh",
+        "profiles/framework-laptop-16/qmk-hid-udev.sh"
+      ]
+    },
+    {
+      "id": "asus-rog",
+      "name": "ASUS ROG laptops",
+      "tier": "tier-1",
+      "dmi": {
+        "sys_vendor": "^ASUSTeK COMPUTER INC\\.$",
+        "product_family": "ROG"
+      },
+      "fixups": [
+        "profiles/asus-rog/asusctl.sh",
+        "profiles/asus-rog/fix-z13-touchpad.sh"
+      ]
+    },
+    {
+      "id": "asus-expertbook-b9406",
+      "name": "ASUS ExpertBook B9406",
+      "tier": "tier-1",
+      "dmi": {
+        "sys_vendor": "^ASUSTeK COMPUTER INC\\.$",
+        "product_name": "B9406"
+      },
+      "fixups": [
+        "profiles/asus/fix-asus-ptl-display-backlight.sh",
+        "profiles/asus-expertbook-b9406/fix-display.sh",
+        "profiles/asus-expertbook-b9406/fix-touchpad.sh"
+      ]
+    },
+    {
+      "id": "asus-zenbook-ux5406aa",
+      "name": "ASUS Zenbook UX5406AA",
+      "tier": "best-effort",
+      "dmi": {
+        "sys_vendor": "^ASUSTeK COMPUTER INC\\.$",
+        "product_name": "UX5406AA"
+      },
+      "fixups": [
+        "profiles/asus/fix-asus-ptl-display-backlight.sh"
+      ]
+    },
+    {
+      "id": "dell-xps",
+      "name": "Dell XPS laptops",
+      "tier": "tier-1",
+      "dmi": {
+        "sys_vendor": "^Dell Inc\\.$",
+        "product_name": "XPS"
+      },
+      "fixups": [
+        "profiles/dell-xps/fix-touchpad-haptics.sh",
+        "profiles/dell-xps/fix-wifi7-eht.sh"
+      ]
+    },
+    {
+      "id": "hp-zbook-ultra-g3a",
+      "name": "HP ZBook Ultra G3a 16",
+      "tier": "tier-1",
+      "dmi": {
+        "sys_vendor": "^(HP|Hewlett-Packard)$",
+        "product_name": "ZBook Ultra G3a 16"
+      },
+      "fixups": [
+        "profiles/hp-zbook-ultra-g3a/fix-display.sh",
+        "profiles/hp-zbook-ultra-g3a/fix-sleep.sh"
+      ]
+    },
+    {
+      "id": "lenovo-yoga-pro7",
+      "name": "Lenovo Yoga Pro 7 14IAH10",
+      "tier": "tier-1",
+      "dmi": {
+        "sys_vendor": "^LENOVO$",
+        "product_name": "Yoga Pro 7 14IAH10"
+      },
+      "fixups": [
+        "profiles/lenovo-yoga-pro7/fix-bass-speakers.sh"
+      ]
+    },
+    {
+      "id": "razer",
+      "name": "Razer laptops",
+      "tier": "tier-1",
+      "dmi": {
+        "sys_vendor": "^Razer$"
+      },
+      "fixups": [
+        "profiles/razer/openrazer.sh"
+      ]
+    },
+    {
+      "id": "microsoft-surface",
+      "name": "Microsoft Surface devices",
+      "tier": "tier-1",
+      "dmi": {
+        "sys_vendor": "^Microsoft Corporation$",
+        "product_name": "Surface"
+      },
+      "fixups": [
+        "profiles/microsoft-surface/fix-keyboard.sh"
+      ]
+    },
+    {
+      "id": "thinkpad",
+      "name": "Lenovo ThinkPad laptops",
+      "tier": "best-effort",
+      "dmi": {
+        "sys_vendor": "^LENOVO$",
+        "product_family": "ThinkPad"
+      },
+      "fixups": []
+    },
+    {
+      "id": "nvidia-laptop",
+      "name": "NVIDIA hybrid-graphics laptops",
+      "tier": "tier-1",
+      "hardware": {
+        "nvidia_gpu": true,
+        "hybrid_gpu": true,
+        "battery": true
+      },
+      "fixups": [
+        "nvidia.sh",
+        "vulkan.sh"
+      ]
+    },
+    {
+      "id": "nvidia-desktop",
+      "name": "NVIDIA desktop and non-hybrid GPUs",
+      "tier": "best-effort",
+      "hardware": {
+        "nvidia_gpu": true
+      },
+      "fixups": [
+        "nvidia.sh",
+        "vulkan.sh"
+      ]
+    }
+  ]
+}
