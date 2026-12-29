@@ -43,9 +43,21 @@ o.bind("switch:off:Lid Switch", nil, "fristad-system-lid-open", { locked = true 
 o.bind("switch:on:cros_ec_buttons", nil, "fristad-system-lid-close", { locked = true })
 o.bind("switch:off:cros_ec_buttons", nil, "fristad-system-lid-open", { locked = true })
 
+-- Screenshots open in Gradia (Flatpak) and copy the PNG to the clipboard.
+-- PRINT keeps the smart picker; the explicit region/window/fullscreen chords
+-- skip the picker when the target is already known.
 o.bind("PRINT", "Screenshot", "fristad-capture-screenshot")
 o.bind("SUPER + CTRL + ALT + C", "Screenshot", "fristad-capture-screenshot")
+o.bind("ALT + SHIFT + PRINT", "Screenshot region", "fristad-capture-screenshot region")
+o.bind("SUPER + ALT + PRINT", "Screenshot window", "fristad-capture-screenshot windows")
+o.bind("SUPER + SHIFT + PRINT", "Screenshot fullscreen", "fristad-capture-screenshot fullscreen")
 o.bind("SUPER + SHIFT + CTRL + ALT + C", "Screenrecording with no audio", "fristad-capture-screenrecording")
+-- Screen recording uses gpu-screen-recorder with wf-recorder built in as its
+-- CPU fallback (#40), saving to ~/Videos. --toggle-audio persists the desktop
+-- audio choice for the next recording started without explicit audio flags.
+o.bind("SUPER + CTRL + ALT + PRINT", "Screenrecording fullscreen", "fristad-capture-screenrecording --fullscreen")
+o.bind("SUPER + SHIFT + ALT + PRINT", "Screenrecording with desktop audio", "fristad-capture-screenrecording --with-desktop-audio")
+o.bind("SUPER + SHIFT + CTRL + PRINT", "Toggle screenrecording audio", "fristad-capture-screenrecording --toggle-audio")
 o.bind("ALT + PRINT", "Screenrecording", "fristad-capture-screenrecording --stop-recording || fristad-menu toggle trigger.capture.screenrecord")
 o.bind("SUPER + ALT + code:34", "Make webcam overlay smaller", "fristad-capture-webcam-resize smaller")
 o.bind("SUPER + ALT + code:35", "Make webcam overlay larger", "fristad-capture-webcam-resize larger")

@@ -898,3 +898,125 @@ printf '[]\n' >"$sweep_hist"
 [[ ! -e $sweep_dir/kept.png && ! -e $sweep_dir/kept-kind.png ]] || fail "clipboard orphan sweep removes aged images after history is cleared"
 [[ $(<"$sweep_dir/recent.png") == "recent" ]] || fail "clipboard orphan sweep still preserves recent images on empty history"
 pass "clipboard orphan sweep cleans aged images when history is empty"
+
+# cliphist service and launcher integration (#40), kept alongside the shell's
+# clipboard panel. Sensitive/password-manager copies are never stored.
+cliphist_bin="$TMPDIR/cliphist-bin"
+mkdir -p "$cliphist_bin"
+
+cat >"$cliphist_bin/cliphist" <<'SH'
+#!/bin/bash
+case "$1" in
+list)
+  [[ -n ${CLIPHIST_LIST_OUT:-} ]] && cat "$CLIPHIST_LIST_OUT"
+  ;;
+decode)
+  printf 'decoded:%s' "${2:-}"
+  ;;
+store)
+  cat >"${CLIPHIST_STORE_OUT:-/dev/null}"
+  ;;
+wipe)
+  printf 'wiped\n' >"${CLIPHIST_WIPE_OUT:-/dev/null}"
+  ;;
+esac
+SH
+
+cat >"$cliphist_bin/wl-paste" <<'SH'
+#!/bin/bash
+if [[ $1 == --list-types ]]; then
+  printf '%b' "${WL_PASTE_TYPES:-text/plain\n}"
+  exit 0
+fi
+if [[ ${WATCH_LOG:-} != "" && $* == *--watch* ]]; then
+  printf '%s | %s\n' "$*" "${CLIPHIST_MAX_ITEMS:-}" >>"$WATCH_LOG"
+  exit 0
+fi
+SH
+
+cat >"$cliphist_bin/wl-copy" <<'SH'
+#!/bin/bash
+cat >"${WL_COPY_OUT:-/dev/null}"
+SH
+
+cat >"$cliphist_bin/fristad-menu-select" <<'SH'
+#!/bin/bash
+printf '%s\n' "$*" >"${MENU_SELECT_OPTIONS_OUT:-/dev/null}"
+[[ -n ${MENU_SELECT_REPLY:-} ]] || exit 1
+printf '%s\n' "$MENU_SELECT_REPLY"
+SH
+
+cat >"$cliphist_bin/fristad-notification-send" <<'SH'
+#!/bin/bash
+printf '%s\n' "$*" >>"${NOTIFY_LOG:-/dev/null}"
+SH
+
+chmod +x "$cliphist_bin"/*
+
+cliphist_env=(
+  "PATH=$cliphist_bin:$ROOT/bin:$PATH"
+  "HOME=$TMPDIR/home"
+  "XDG_STATE_HOME=$TMPDIR/state"
+  "CLIPHIST_STORE_OUT=$TMPDIR/cliphist-stored"
+)
+
+printf 'plain text' | env "${cliphist_env[@]}" CLIPBOARD_TYPE=text/plain \
+  "$ROOT/bin/fristad-clipboard-store"
+[[ $(<"$TMPDIR/cliphist-stored") == "plain text" ]] ||
+  fail "cliphist store records ordinary clipboard text"
+pass "cliphist store records ordinary clipboard text"
+
+printf 'secret' | env "${cliphist_env[@]}" CLIPBOARD_STATE=sensitive \
+  "$ROOT/bin/fristad-clipboard-store"
+[[ $(<"$TMPDIR/cliphist-stored") == "plain text" ]] ||
+  fail "cliphist store skips sensitive copies"
+printf 'secret' | env "${cliphist_env[@]}" CLIPBOARD_TYPE=x-kde-passwordManagerHint \
+  "$ROOT/bin/fristad-clipboard-store"
+[[ $(<"$TMPDIR/cliphist-stored") == "plain text" ]] ||
+  fail "cliphist store skips password-manager MIME hints"
+printf 'secret' | env "${cliphist_env[@]}" WL_PASTE_TYPES=$'text/plain\nx-kde-passwordManagerHint\n' \
+  "$ROOT/bin/fristad-clipboard-store"
+[[ $(<"$TMPDIR/cliphist-stored") == "plain text" ]] ||
+  fail "cliphist store skips copies advertising a password-manager hint"
+pass "cliphist store excludes password-manager and sensitive clipboard entries"
+
+: >"$TMPDIR/cliphist-watch"
+env "${cliphist_env[@]}" WATCH_LOG="$TMPDIR/cliphist-watch" \
+  "$ROOT/bin/fristad-clipboard-watch"
+grep -qF -- "--type text/plain --watch $ROOT/bin/fristad-clipboard-store | 500" "$TMPDIR/cliphist-watch" ||
+  fail "cliphist watcher stores text with a capped history" "$(<"$TMPDIR/cliphist-watch")"
+grep -qF -- "--type image --watch $ROOT/bin/fristad-clipboard-store | 500" "$TMPDIR/cliphist-watch" ||
+  fail "cliphist watcher stores images too" "$(<"$TMPDIR/cliphist-watch")"
+pass "cliphist watcher starts event-driven text and image watchers"
+
+printf '1\tfirst entry\n2\tsecond entry\n' >"$TMPDIR/cliphist-list"
+: >"$TMPDIR/notifications"
+env "${cliphist_env[@]}" CLIPHIST_LIST_OUT="$TMPDIR/cliphist-list" \
+  NOTIFY_LOG="$TMPDIR/notifications" \
+  WL_COPY_OUT="$TMPDIR/cliphist-copied" \
+  MENU_SELECT_OPTIONS_OUT="$TMPDIR/cliphist-options" \
+  MENU_SELECT_REPLY=$'second entry\t2' \
+  "$ROOT/bin/fristad-clipboard-history"
+[[ $(<"$TMPDIR/cliphist-copied") == "decoded:2" ]] ||
+  fail "cliphist history decodes the selected entry back to the clipboard"
+grep -qF '2' "$TMPDIR/cliphist-options" ||
+  fail "cliphist history passes entry ids to the launcher"
+pass "cliphist history searches in the launcher and restores the chosen entry"
+
+: >"$TMPDIR/cliphist-list"
+: >"$TMPDIR/notifications"
+env "${cliphist_env[@]}" CLIPHIST_LIST_OUT="$TMPDIR/cliphist-list" \
+  NOTIFY_LOG="$TMPDIR/notifications" \
+  MENU_SELECT_REPLY='should not be used' \
+  "$ROOT/bin/fristad-clipboard-history"
+grep -qi 'empty' "$TMPDIR/notifications" ||
+  fail "an empty cliphist history reports emptiness without opening a picker"
+pass "an empty cliphist history reports emptiness"
+
+: >"$TMPDIR/cliphist-wiped"
+env "${cliphist_env[@]}" CLIPHIST_WIPE_OUT="$TMPDIR/cliphist-wiped" \
+  NOTIFY_LOG="$TMPDIR/notifications" \
+  "$ROOT/bin/fristad-clipboard-history" --clear
+[[ $(<"$TMPDIR/cliphist-wiped") == "wiped" ]] ||
+  fail "clearing cliphist history wipes the database"
+pass "clearing cliphist history wipes the database"

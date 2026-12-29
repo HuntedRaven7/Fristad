@@ -1,3 +1,8 @@
+# Ghostty + bash is Fristad's default terminal and shell. Setting command
+# explicitly requires naming the shell for Ghostty's shell integration too.
+command = /bin/bash -l
+shell-integration-shell = bash
+
 background = {{ background }}
 foreground = {{ foreground }}
 cursor-color = {{ bright_foreground }}
