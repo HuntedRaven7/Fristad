@@ -15,7 +15,7 @@ if (( $# == 0 )); then
 fi
 
 exec docker run --rm \
-  --tmpfs "/tmp:rw,nosuid,nodev,size=2g" \
+  --tmpfs "/tmp:rw,exec,nosuid,nodev,size=2g" \
   -v "$PWD:/src" -w /src -e CI=1 \
   ghcr.io/archlinux/archlinux:latest \
   bash -euo pipefail -c '

@@ -7,27 +7,28 @@ license or attribution in this checkout.
 ## Wallpapers, backgrounds, intros, loops
 
 No still wallpapers, looping videos, or intro videos ship in this repository.
-Upstream Fristad ships them in three separate packages —
-`fristad-themes-backgrounds`, `fristad-themes-intros`, and
-`fristad-themes-loops` — into `/usr/share/fristad/themes/<name>/backgrounds/`.
+Upstream Omarchy ships them in three separate packages —
+`omarchy-themes-backgrounds`, `omarchy-themes-intros`, and
+`omarchy-themes-loops` — into `/usr/share/omarchy/themes/<name>/backgrounds/`.
 Their individual asset licenses are not documented here, so those packages are
-not in `install/fristad-base.packages`. The theme engine still works without
-them: `fristad-theme-bg-generate` draws a gradient background with the mark in
-the theme's `accent` color for any theme that has no backgrounds.
+not in `install/fristad-base.packages`. All 24 upstream theme palettes are
+bundled; the theme engine still works without wallpaper assets:
+`fristad-theme-bg-generate` draws a gradient background with the mark in the
+theme's `accent` color for any theme that has no backgrounds.
 
-**Uncertain / to replace:** all upstream background stills, intro clips, and
-loop clips, once the licensed or own replacements are chosen.
+**Settled (2026-12-29):** carry the full Omarchy theme set, no wallpapers or
+background/intro/loop asset packages.
 
 ## Theme previews
 
-Every bundled theme in `themes/` carries a `preview.png` (2560x1440 PNG). None
-of these files contain embedded author, copyright, or license metadata; they
-were imported with the upstream theme directories and have no per-asset
-license record.
+Every bundled theme in `themes/` carries a `preview.png` (2560x1440 PNG) from
+the upstream theme directories, including the 24 restored themes. None of these
+files contain embedded author, copyright, or license metadata, so they have no
+per-asset license record.
 
-**Uncertain / to replace:** `themes/*/preview.png` (14 files). Either regenerate
-them locally from each theme's `colors.toml` with our own tooling, or replace
-them with verified-license images.
+**Uncertain / to verify before public release:** `themes/*/preview.png` (24
+files). Either regenerate them locally from each theme's `colors.toml` with our
+own tooling, or verify their licenses.
 
 ## Other bundled raster assets
 
