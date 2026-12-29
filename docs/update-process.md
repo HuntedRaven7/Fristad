@@ -1,6 +1,6 @@
 # Fristad update process
 
-Fristad is a mutable Arch distribution: Arch packages come from public Arch mirrors and Fristad packages come from Gems on the active channel (`stable` by default, `testing` opt-in). There is no frozen Arch mirror and no upstream Fristad mirror. Rolling Arch breakage is handled by Snapper pre-update snapshots and rollback, not by pinning the Arch side.
+Fristad is a mutable Arch distribution: Arch packages come from public Arch mirrors and Fristad packages come from Gems on the active channel (`stable` by default, `testing` opt-in). There is no frozen Arch mirror and no upstream Omarchy mirror. Rolling Arch breakage is handled by Snapper pre-update snapshots and rollback, not by pinning the Arch side.
 
 The user-facing update path is `ujust update`, backed by `fristad-update` (`fristad-update` after the rename). Raw `pacman -Syu` warns only and never blocks.
 
@@ -93,7 +93,7 @@ Channels exist only in Gems. The Arch side is rolling public mirrors on every ch
 
 The `fristad.system-update` shell service runs `fristad-update-available` on startup, every six hours, and when NetworkManager reaches full connectivity if no check has succeeded recently. Clicking the indicator launches `ujust update`.
 
-`fristad-update-available` runs `checkupdates --nocolor` against all configured repositories (public Arch mirrors plus the active Gems channel). Any pending package lights the indicator — on a rolling Arch system, a kernel or Mesa update matters as much as a Fristad package update. Exit codes: `0` with the update list on stdout, `1` when up to date, `2` on a check failure so the shell keeps its previous indicator state. No upstream Fristad endpoints or dev-checkout fetches are consulted.
+`fristad-update-available` runs `checkupdates --nocolor` against all configured repositories (public Arch mirrors plus the active Gems channel). Any pending package lights the indicator — on a rolling Arch system, a kernel or Mesa update matters as much as a Fristad package update. Exit codes: `0` with the update list on stdout, `1` when up to date, `2` on a check failure so the shell keeps its previous indicator state. No upstream Omarchy endpoints or dev-checkout fetches are consulted.
 
 ## Open product questions
 

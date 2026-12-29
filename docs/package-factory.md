@@ -1,6 +1,6 @@
 # Package factory handoff: Fristad core → Gems
 
-This document is the core-side inventory and handoff for [issue #6](https://github.com/HuntedRaven7/Fristad/issues/6). It reflects the pre-rename Fristad v4.6.3 baseline (`891f976`); target package and repository names follow the settled Fristad decisions in #2 and #13. The Gems package factory itself lives in `HuntedRaven7/Gems` and is not modified here.
+This document is the core-side inventory and handoff for [issue #6](https://github.com/HuntedRaven7/Fristad/issues/6). It reflects the pre-rename Omarchy v4.6.3 baseline (`891f976`); target package and repository names follow the settled Fristad decisions in #2 and #13. The Gems package factory itself lives in `HuntedRaven7/Gems` and is not modified here.
 
 The machine-readable inventory is [`package-factory-inventory.csv`](package-factory-inventory.csv): one row per `(install/*.packages, package)` entry with its category, status, and source assignment.
 
@@ -21,7 +21,7 @@ Entries excluded by settled decisions carry an explicit `status` in the CSV inst
 | Scope | Unique packages | Arch repo | AUR | fristad-pkgs-only | Flatpak |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | All entries in `install/*.packages` | 272 | 178 | 27 | 66 | 1 |
-| Active x86_64 set (minus oma- apps, agent layer, China/i18n, upstream Fristad assets, custom kernels, ARM-only lists) | 187 | 159 | 14 | 13 | 1 |
+| Active x86_64 set (minus oma- apps, agent layer, China/i18n, upstream Omarchy assets, custom kernels, ARM-only lists) | 187 | 159 | 14 | 13 | 1 |
 
 The active x86_64 set is smaller than a literal "base list minus oma- apps" because #13 cuts the agent layer and China edition, #6 drops `linux-fristad*` in favour of stock `linux`, and #5/#10 replace Fristad-branded theme/screensaver assets. Rows for all of these remain in the CSV with their exclusion reason.
 
@@ -99,7 +99,7 @@ Default source rule: Gems builds only what Arch's official repositories do not o
 
 All three packages are built in Gems' `arch/<name>/PKGBUILD` with version pins in `sources.env`, built in Arch containers by `ci/build-arch.sh`, and published into the signed pacman database by `ci/publish-arch.sh`. The signed channels are `https://edward.tarxz.zip/gems/arch/stable` and `https://edward.tarxz.zip/gems/arch/testing` (#7); installs default to `stable`, and `testing` is dogfooded before artifacts are promoted unchanged to `stable`. Gems' existing `/gems/arch` repository stays as a stable alias, while Fristad's `pacman.conf` templates and channel detection name `/gems/arch/stable` and `/gems/arch/testing` explicitly.
 
-**Settled (2026-12-29):** Gems builds only what Arch does not offer. Arch packages — including Hyprland, Quickshell and the stock `linux` kernel — come from public Arch mirrors; no upstream Fristad patch set is carried in Gems. The former "PENDING BLOCKER: stock Arch build vs Gems-patched build" rows in the inventory resolve to public Arch mirrors.
+**Settled (2026-12-29):** Gems builds only what Arch does not offer. Arch packages — including Hyprland, Quickshell and the stock `linux` kernel — come from public Arch mirrors; no upstream Omarchy patch set is carried in Gems. Any "PENDING BLOCKER: stock Arch build vs Gems-patched build" rows in the inventory resolve to public Arch mirrors.
 
 ### `fristad`
 

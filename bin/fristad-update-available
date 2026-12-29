@@ -5,7 +5,7 @@
 set -euo pipefail
 
 # checkupdates reads every configured repository: public Arch mirrors and the
-# active Gems channel (stable or testing). There are no upstream Fristad
+# active Gems channel (stable or testing). There are no upstream Omarchy
 # endpoints or dev-checkout fetches to consult.
 check_status=0
 check_output=$(checkupdates --nocolor 2>/dev/null) || check_status=$?
