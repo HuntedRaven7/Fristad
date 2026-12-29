@@ -6,9 +6,9 @@
 # legacy PowerVR Poulsbo/Oaktrail/Cedarview/i740) are frozen since 2011;
 # Cedarview shares 0x0be0/0x0be1/0x0be5 with Ponte Vecchio (xe), so those three
 # are skipped by bound gma500 driver instead.
-_omarchy_has_intel_vulkan_gpu() (
+_fristad_has_intel_vulkan_gpu() (
   shopt -s nullglob
-  for device in "${OMARCHY_PCI_DEVICES_PATH:-/sys/bus/pci/devices}"/*; do
+  for device in "${FRISTAD_PCI_DEVICES_PATH:-/sys/bus/pci/devices}"/*; do
     [[ -r $device/vendor && -r $device/device && -r $device/class ]] || continue
     vendor=$(<"$device/vendor")
     class=$(<"$device/class")
@@ -39,13 +39,13 @@ _omarchy_has_intel_vulkan_gpu() (
 
 PACKAGES=()
 
-if _omarchy_has_intel_vulkan_gpu; then
+if _fristad_has_intel_vulkan_gpu; then
   PACKAGES+=(vulkan-intel)
 fi
-unset -f _omarchy_has_intel_vulkan_gpu
-if omarchy-hw-pci --class 03 1002:*; then
+unset -f _fristad_has_intel_vulkan_gpu
+if fristad-hw-pci --class 03 1002:*; then
   PACKAGES+=(vulkan-radeon)
 fi
 if (( ${#PACKAGES[@]} > 0 )); then
-  OMARCHY_PKG_DEFER=1 omarchy-pkg-add "${PACKAGES[@]}"
+  FRISTAD_PKG_DEFER=1 fristad-pkg-add "${PACKAGES[@]}"
 fi

@@ -1,7 +1,7 @@
 echo "Disable Superwhisper keepMicrophoneReady on laptops to allow audio DSP suspend"
 
-omarchy-battery-present || exit 0
-omarchy-pkg-present superwhisper-bin || exit 0
+fristad-battery-present || exit 0
+fristad-pkg-present superwhisper-bin || exit 0
 
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
 data_home="${XDG_DATA_HOME:-$HOME/.local/share}"

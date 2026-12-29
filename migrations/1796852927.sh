@@ -1,9 +1,9 @@
 echo "Guard the MediaTek MT7925 Bluetooth shutdown hook"
 
-service=omarchy-mt7925-bluetooth-shutdown.service
-source_unit="$OMARCHY_PATH/default/systemd/system/$service"
+service=fristad-mt7925-bluetooth-shutdown.service
+source_unit="$FRISTAD_PATH/default/systemd/system/$service"
 unit="/etc/systemd/system/$service"
-helper=/usr/bin/omarchy-hw-mt7925-bluetooth-shutdown
+helper=/usr/bin/fristad-hw-mt7925-bluetooth-shutdown
 
 [[ -f $unit && ! -L $unit ]] || exit 0
 

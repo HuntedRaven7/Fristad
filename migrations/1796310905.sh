@@ -1,6 +1,6 @@
 echo "Switch Wi-Fi power save to battery-only management for verified radios"
 
-sudo env PATH="$PATH" OMARCHY_PATH="$OMARCHY_PATH" bash -euo pipefail -c '
+sudo env PATH="$PATH" FRISTAD_PATH="$FRISTAD_PATH" bash -euo pipefail -c '
   removed=0
   for legacy in \
     /etc/NetworkManager/conf.d/zz-intel-ax211-wifi-powersave.conf \
@@ -20,9 +20,9 @@ sudo env PATH="$PATH" OMARCHY_PATH="$OMARCHY_PATH" bash -euo pipefail -c '
     udevadm control --reload >/dev/null 2>&1 || true
   fi
 
-  if [[ -x /usr/bin/omarchy-network-wifi-powersave ]]; then
-    /usr/bin/omarchy-network-wifi-powersave auto || true
-  elif [[ -x "$OMARCHY_PATH/bin/omarchy-network-wifi-powersave" ]]; then
-    "$OMARCHY_PATH/bin/omarchy-network-wifi-powersave" auto || true
+  if [[ -x /usr/bin/fristad-network-wifi-powersave ]]; then
+    /usr/bin/fristad-network-wifi-powersave auto || true
+  elif [[ -x "$FRISTAD_PATH/bin/fristad-network-wifi-powersave" ]]; then
+    "$FRISTAD_PATH/bin/fristad-network-wifi-powersave" auto || true
   fi
 '

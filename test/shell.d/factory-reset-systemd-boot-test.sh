@@ -16,7 +16,7 @@ awk '
   /^[a-z_]+\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-system-factory-reset" >"$test_tmp/functions"
+' "$ROOT/bin/fristad-system-factory-reset" >"$test_tmp/functions"
 
 PARTUUID=bd3f1a3e-749d-43f1-b47b-eb683c17b230
 mkdir -p "$test_tmp/bin"
@@ -92,17 +92,17 @@ new_machine() {
   echo 0003,0000 >"$nv/order"
   printf 'systemd-boot\n' >"$esp/EFI/systemd/systemd-bootx64.efi"
   printf 'systemd-boot\n' >"$esp/EFI/BOOT/BOOTX64.EFI"
-  printf 'default omarchy\n' >"$esp/loader/loader.conf"
-  printf 'old\n' >"$esp/EFI/Linux/omarchy-11111111-linux-omarchy-abc.efi"
+  printf 'default fristad\n' >"$esp/loader/loader.conf"
+  printf 'old\n' >"$esp/EFI/Linux/fristad-11111111-linux-fristad-abc.efi"
   printf 'other\n' >"$esp/EFI/Linux/other-os.efi"
   # What limine-update writes while systemd-boot is still on the ESP.
   cat >"$esp/limine.conf" <<'EOF'
 default_entry: 2
 
-/+Omarchy
+/+Fristad
 comment: machine-id=22222222222222222222222222222222 order-priority=50
-  //linux-omarchy
-  path: boot():/EFI/Linux/omarchy_linux-omarchy.efi#abc
+  //linux-fristad
+  path: boot():/EFI/Linux/fristad_linux-fristad.efi#abc
 
 /Systemd-boot
 comment: Systemd bootloader
@@ -123,7 +123,7 @@ EOF
 # Runs production functions in one shell, so state set by one reaches the next.
 run_reset() {
   env PATH="$test_tmp/bin:$PATH" NVRAM="$test_tmp/nvram" PARTUUID="$PARTUUID" \
-    ESP_MNT="$test_tmp/esp" OMARCHY_BOOT_STORE="$test_tmp/store" bash -c '
+    ESP_MNT="$test_tmp/esp" FRISTAD_BOOT_STORE="$test_tmp/store" bash -c '
     set -euo pipefail
     source "$1/functions"
     ESP_MNT=$1/esp
@@ -153,7 +153,7 @@ pass "the reset gives Limine a boot entry and leaves systemd-boot first"
 # was added: nothing else is mounted or staged, so only NVRAM is undone.
 new_machine
 run_reset 'prepare_limine_return /next
-  TOP_MNT=$1/no-top NEXT_NAME=@omarchy-reset-next reset_committed=0
+  TOP_MNT=$1/no-top NEXT_NAME=@fristad-reset-next reset_committed=0
   cleanup' || fail "the cleanup trap runs after a failed reset"
 ! grep -q Limine "$test_tmp/nvram/entries" && [[ $(order) == 0003,0000 ]] ||
   fail "a failed reset leaves NVRAM as it was" "$(cat "$test_tmp/nvram/entries"; order)"
@@ -165,10 +165,10 @@ run_reset 'prepare_limine_return /next; commit_systemd_boot_return' || fail "the
 ! grep -q systemd-boot "$test_tmp/nvram/entries" || fail "systemd-boot's boot entry is removed"
 [[ $(<"$test_tmp/esp/EFI/BOOT/BOOTX64.EFI") == limine ]] || fail "Limine is the fallback loader again"
 [[ ! -e $test_tmp/esp/EFI/systemd && ! -e $test_tmp/esp/loader/loader.conf ]] || fail "systemd-boot's files leave the ESP"
-[[ ! -e $test_tmp/esp/EFI/Linux/omarchy-11111111-linux-omarchy-abc.efi ]] || fail "the old system's boot images leave the ESP"
+[[ ! -e $test_tmp/esp/EFI/Linux/fristad-11111111-linux-fristad-abc.efi ]] || fail "the old system's boot images leave the ESP"
 [[ -f $test_tmp/esp/EFI/Linux/other-os.efi ]] || fail "another system's boot image stays"
 menu=$(grep '^/' "$test_tmp/esp/limine.conf" | paste -sd' ' -)
-[[ $menu == "/+Omarchy /Windows" ]] || fail "Limine's menu loses systemd-boot and the fallback that is Limine now" "$menu"
+[[ $menu == "/+Fristad /Windows" ]] || fail "Limine's menu loses systemd-boot and the fallback that is Limine now" "$menu"
 pass "once the factory root is in place, Limine boots it and systemd-boot is gone"
 
 # A fallback that is not systemd-boot's, such as another system's, stays.
@@ -213,13 +213,13 @@ grep -q $'^0003\tsystemd-boot' "$test_tmp/nvram/entries" || fail "the other inst
 rm -rf "$test_tmp/store"
 pass "the reset gives another installation back its systemd-boot"
 
-# Factory reset refuses when Omarchy Secure Boot is enabled, without blocking
+# Factory reset refuses when Fristad Secure Boot is enabled, without blocking
 # non-opted-in users who enrolled their own keys.
 run_reset_main() {
   (
     source "$test_tmp/functions"
     boot_store() { echo "$test_tmp/store"; }
-    omarchy-cmd-present() { return 1; }
+    fristad-cmd-present() { return 1; }
     gum() { printf "%s\n" "$*"; }
     export LOG_FILE="$test_tmp/reset.log"
     main
@@ -229,7 +229,7 @@ mkdir -p "$test_tmp/store"
 
 # Installed beside Windows, the factory root's fstab mounts Windows' ESP at
 # /efi and an XBOOTLDR partition at /boot. The reset reads them with the same
-# omarchy-boot-partitions a running system uses, mounts both apart, names them
+# fristad-boot-partitions a running system uses, mounts both apart, names them
 # to the install in the factory root, and stages its default on the ESP before
 # the root is activated. mount and chroot are recorded; the install writes
 # where the binds would have taken it.
@@ -246,18 +246,18 @@ new_split() {
   printf 'windows\n' >"$test_tmp/esp/EFI/Microsoft/Boot/bootmgfw.efi"
   printf 'windows\n' >"$test_tmp/esp/EFI/BOOT/BOOTX64.EFI"
   printf 'old\n' >"$test_tmp/esp/EFI/systemd/systemd-bootx64.efi"
-  printf 'timeout 0\ndefault omarchy-11111111-linux-omarchy-abc.efi\n' >"$test_tmp/esp/loader/loader.conf"
-  printf 'old\n' >"$test_tmp/xbootldr/EFI/Linux/omarchy-11111111-linux-omarchy-abc.efi"
+  printf 'timeout 0\ndefault fristad-11111111-linux-fristad-abc.efi\n' >"$test_tmp/esp/loader/loader.conf"
+  printf 'old\n' >"$test_tmp/xbootldr/EFI/Linux/fristad-11111111-linux-fristad-abc.efi"
   printf 'UUID=R / btrfs subvol=/@ 0 0\nUUID=B /boot vfat umask=0077 0 2\nUUID=E /efi vfat umask=0077 0 0\n' >"$test_tmp/next/etc/fstab"
-  : >"$test_tmp/next/usr/lib/snapper/plugins/20-omarchy-boot"
+  : >"$test_tmp/next/usr/lib/snapper/plugins/20-fristad-boot"
   echo 22222222222222222222222222222222 >"$test_tmp/next/etc/machine-id"
   : >"$test_tmp/mounts.log"
 }
 # rebuild_next_boot as the reset runs it, then $1.
 split_reset() {
-  PARTTYPE=${PARTTYPE-$xbootldr_type} OMARCHY_BOOT_DISK_BY="$test_tmp/disk" BIN="$ROOT/bin" run_reset '
+  PARTTYPE=${PARTTYPE-$xbootldr_type} FRISTAD_BOOT_DISK_BY="$test_tmp/disk" BIN="$ROOT/bin" run_reset '
     PATH=$BIN:$PATH T=$1
-    TOP_MNT=$1/top NEXT_NAME=@omarchy-reset-next XBOOTLDR_MNT=$1/xbootldr RESET_BOOT=efi
+    TOP_MNT=$1/top NEXT_NAME=@fristad-reset-next XBOOTLDR_MNT=$1/xbootldr RESET_BOOT=efi
     esp_old_id=11111111111111111111111111111111
     mount() { echo "mount $*" >>"$T/mounts.log"; }
     umount() { :; }; mountpoint() { return 1; }; swapoff() { :; }
@@ -265,10 +265,10 @@ split_reset() {
     cat() { [[ $1 == /etc/machine-id ]] && echo "$esp_old_id" || command cat "$@"; }
     chroot() {
       echo "chroot $*" >>"$T/mounts.log"
-      # What omarchy-boot-switch install writes through the binds.
+      # What fristad-boot-switch install writes through the binds.
       printf "new\n" >"$ESP_MNT/EFI/systemd/systemd-bootx64.efi"
-      printf "new\n" >"$xbootldr_mnt/EFI/Linux/omarchy-22222222-linux-omarchy-def.efi"
-      [[ -n ${NO_DEFAULT:-} ]] || echo omarchy-22222222-linux-omarchy-def.efi >"$TOP_MNT/@omarchy-boot-next/pending-default"
+      printf "new\n" >"$xbootldr_mnt/EFI/Linux/fristad-22222222-linux-fristad-def.efi"
+      [[ -n ${NO_DEFAULT:-} ]] || echo fristad-22222222-linux-fristad-def.efi >"$TOP_MNT/@fristad-boot-next/pending-default"
     }
     rebuild_next_boot "$1/next"
     '"$1"
@@ -281,14 +281,14 @@ grep -qx "mount $test_tmp/dev/esp $test_tmp/esp" "$test_tmp/mounts.log" &&
   grep -qx "mount --bind $test_tmp/esp $test_tmp/next/efi" "$test_tmp/mounts.log" &&
   grep -qx "mount --bind $test_tmp/xbootldr $test_tmp/next/boot" "$test_tmp/mounts.log" ||
   fail "the reset mounts Windows' ESP at /efi and the XBOOTLDR partition at /boot in the factory root" "$(cat "$test_tmp/mounts.log")"
-grep -q "chroot $test_tmp/next env .*OMARCHY_BOOT_ESP=/efi OMARCHY_BOOT_XBOOTLDR=/boot /usr/bin/omarchy-boot-switch install" "$test_tmp/mounts.log" ||
+grep -q "chroot $test_tmp/next env .*FRISTAD_BOOT_ESP=/efi FRISTAD_BOOT_XBOOTLDR=/boot /usr/bin/fristad-boot-switch install" "$test_tmp/mounts.log" ||
   fail "the install in the factory root is told both partitions" "$(cat "$test_tmp/mounts.log")"
-[[ $(sed -n 's/^default //p' "$test_tmp/esp/loader/loader.conf") == omarchy-22222222-linux-omarchy-def.efi && ! -e $test_tmp/esp/loader/loader.conf.omarchy-reset ]] ||
+[[ $(sed -n 's/^default //p' "$test_tmp/esp/loader/loader.conf") == fristad-22222222-linux-fristad-def.efi && ! -e $test_tmp/esp/loader/loader.conf.fristad-reset ]] ||
   fail "the factory system's staged default becomes the ESP's loader.conf" "$(cat "$test_tmp/esp/loader/loader.conf")"
 grep -qx 'timeout 0' "$test_tmp/esp/loader/loader.conf" || fail "the rest of loader.conf stays"
-[[ ! -e $test_tmp/xbootldr/EFI/Linux/omarchy-11111111-linux-omarchy-abc.efi && -f $test_tmp/xbootldr/EFI/Linux/omarchy-22222222-linux-omarchy-def.efi ]] ||
+[[ ! -e $test_tmp/xbootldr/EFI/Linux/fristad-11111111-linux-fristad-abc.efi && -f $test_tmp/xbootldr/EFI/Linux/fristad-22222222-linux-fristad-def.efi ]] ||
   fail "the old owner's images leave the XBOOTLDR partition" "$(ls "$test_tmp/xbootldr/EFI/Linux")"
-[[ ! -e $test_tmp/top/@omarchy-boot-next/pending-default ]] || fail "the pending default goes once loader.conf has it"
+[[ ! -e $test_tmp/top/@fristad-boot-next/pending-default ]] || fail "the pending default goes once loader.conf has it"
 [[ $(<"$test_tmp/esp/EFI/Microsoft/Boot/bootmgfw.efi") == windows && $(<"$test_tmp/esp/EFI/BOOT/BOOTX64.EFI") == windows ]] ||
   fail "Windows' files on its ESP are untouched"
 pass "a reset beside an XBOOTLDR partition mounts both, hands the factory system its images there and its default on the ESP"
@@ -313,18 +313,18 @@ status=0
 split_reset ':' 2>/dev/null || status=$?
 chmod 755 "$test_tmp/esp/loader"
 chmod -R u+w "$test_tmp/esp-backup" 2>/dev/null || true
-((status != 0)) && [[ -f $test_tmp/xbootldr/EFI/Linux/omarchy-11111111-linux-omarchy-abc.efi ]] ||
+((status != 0)) && [[ -f $test_tmp/xbootldr/EFI/Linux/fristad-11111111-linux-fristad-abc.efi ]] ||
   fail "a default that can't be staged fails the reset before activation"
 new_split
 status=0
 NO_DEFAULT=1 split_reset ':' 2>/dev/null || status=$?
-((status != 0)) && [[ ! -e $test_tmp/esp/loader/loader.conf.omarchy-reset ]] ||
+((status != 0)) && [[ ! -e $test_tmp/esp/loader/loader.conf.fristad-reset ]] ||
   fail "an install that left no default fails the reset before activation"
 chmod -R u+w "$test_tmp/esp-backup" 2>/dev/null || true
 new_split
 split_reset ':' || fail "staging runs"
-[[ -f $test_tmp/esp/loader/loader.conf.omarchy-reset && $(sed -n 's/^default //p' "$test_tmp/esp/loader/loader.conf") == omarchy-11111111-linux-omarchy-abc.efi &&
-  -f $test_tmp/xbootldr/EFI/Linux/omarchy-11111111-linux-omarchy-abc.efi ]] ||
+[[ -f $test_tmp/esp/loader/loader.conf.fristad-reset && $(sed -n 's/^default //p' "$test_tmp/esp/loader/loader.conf") == fristad-11111111-linux-fristad-abc.efi &&
+  -f $test_tmp/xbootldr/EFI/Linux/fristad-11111111-linux-fristad-abc.efi ]] ||
   fail "until activation, loader.conf and the images still boot this system"
 pass "the factory system's default is staged and read back before activation, or the reset fails"
 
@@ -334,9 +334,9 @@ new_split
 split_reset 'printf "updated\n" >"$ESP_MNT/EFI/BOOT/BOOTX64.EFI"
   mkdir -p "$TOP_MNT/$NEXT_NAME"; reset_committed=0
   cleanup' || fail "the cleanup trap runs beside an XBOOTLDR partition"
-[[ $(<"$test_tmp/esp/EFI/systemd/systemd-bootx64.efi") == old && ! -e $test_tmp/esp/loader/loader.conf.omarchy-reset ]] ||
+[[ $(<"$test_tmp/esp/EFI/systemd/systemd-bootx64.efi") == old && ! -e $test_tmp/esp/loader/loader.conf.fristad-reset ]] ||
   fail "this system's systemd-boot and loader.conf come back on the ESP" "$(find "$test_tmp/esp/loader")"
-[[ -f $test_tmp/xbootldr/EFI/Linux/omarchy-11111111-linux-omarchy-abc.efi && ! -e $test_tmp/xbootldr/EFI/Linux/omarchy-22222222-linux-omarchy-def.efi ]] ||
+[[ -f $test_tmp/xbootldr/EFI/Linux/fristad-11111111-linux-fristad-abc.efi && ! -e $test_tmp/xbootldr/EFI/Linux/fristad-22222222-linux-fristad-def.efi ]] ||
   fail "the XBOOTLDR partition gets this system's images back" "$(ls "$test_tmp/xbootldr/EFI/Linux")"
 [[ $(<"$test_tmp/esp/EFI/BOOT/BOOTX64.EFI") == updated ]] || fail "Windows' fallback loader isn't rewritten"
 pass "a reset that fails beside an XBOOTLDR partition restores both partitions and leaves Windows' files alone"

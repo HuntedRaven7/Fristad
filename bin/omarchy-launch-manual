@@ -1,5 +1,0 @@
-#!/bin/bash
-
-# omarchy:summary=Open the Omarchy manual in English
-
-exec omarchy-launch-webapp "https://omarchy.org/manual/"

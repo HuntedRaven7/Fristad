@@ -40,7 +40,7 @@ SH
 chmod +x "$stub_bin"/*
 
 connected() {
-  OMARCHY_NET_CLASS_PATH="$net_class" PATH="$stub_bin:$PATH" "$ROOT/bin/omarchy-network-wifi-connected"
+  FRISTAD_NET_CLASS_PATH="$net_class" PATH="$stub_bin:$PATH" "$ROOT/bin/fristad-network-wifi-connected"
 }
 
 ROUTE_DEV=wlan0 connected || fail "an activated Wi-Fi default route is connected Wi-Fi"
@@ -51,10 +51,10 @@ pass "an activated Wi-Fi default route is connected Wi-Fi"
 pass "Ethernet and no route at all are not Wi-Fi"
 
 # 70 is NM_DEVICE_STATE_IP_CONFIG: associated but not yet activated, which
-# omarchy-network-status reports as disconnected.
+# fristad-network-status reports as disconnected.
 ! ROUTE_DEV=wlan0 NM_STATE=70 connected || fail "a Wi-Fi device NetworkManager has not activated is not connected"
 ! ROUTE_DEV=wlan0 NM_DOWN=1 connected || fail "Wi-Fi NetworkManager cannot answer for is not connected"
-pass "Wi-Fi counts only once NetworkManager has it activated, as omarchy-network-status does"
+pass "Wi-Fi counts only once NetworkManager has it activated, as fristad-network-status does"
 
 # First-run Wi-Fi wait backs off when nm-online fails immediately (e.g. NM down)
 # and still runs both follow-up setup hooks once a link comes up.
@@ -84,11 +84,11 @@ cat >"$wifi_bin/sleep" <<'SH'
 #!/bin/bash
 printf 'sleep %s\n' "$*" >>"$WIFI_LOG"
 SH
-cat >"$wifi_bin/omarchy-notification-send" <<'SH'
+cat >"$wifi_bin/fristad-notification-send" <<'SH'
 #!/bin/bash
 printf 'notify\n' >>"$WIFI_LOG"
 SH
-cat >"$wifi_bin/omarchy-i18n" <<'SH'
+cat >"$wifi_bin/fristad-i18n" <<'SH'
 #!/bin/bash
 printf '%s\n' "$1"
 SH
@@ -97,7 +97,7 @@ printf 'printf "setup-agent\\n" >>"$WIFI_LOG"\n' >"$wifi_root/install/user/first
 printf 'printf "setup-fingerprint\\n" >>"$WIFI_LOG"\n' >"$wifi_root/install/user/first-run/setup-fingerprint.hook"
 
 (
-  export PATH="$wifi_bin:$PATH" OMARCHY_PATH="$wifi_root" WIFI_LOG="$wifi_log" WIFI_ATTEMPTS="$wifi_attempts"
+  export PATH="$wifi_bin:$PATH" FRISTAD_PATH="$wifi_root" WIFI_LOG="$wifi_log" WIFI_ATTEMPTS="$wifi_attempts"
   source "$ROOT/install/user/first-run/wifi.sh"
   wait
 )

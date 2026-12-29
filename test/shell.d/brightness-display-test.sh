@@ -12,12 +12,12 @@ call_log="$test_tmp/calls"
 runtime_dir="$test_tmp/runtime"
 mkdir -p "$mock_bin" "$runtime_dir"
 
-cat >"$mock_bin/omarchy-hyprland-monitor-focused" <<'SH'
+cat >"$mock_bin/fristad-hyprland-monitor-focused" <<'SH'
 #!/bin/bash
 printf '%s\n' "${FOCUSED_MONITOR:-eDP-1}"
 SH
 
-cat >"$mock_bin/omarchy-hw-display" <<'SH'
+cat >"$mock_bin/fristad-hw-display" <<'SH'
 #!/bin/bash
 printf 'mock_backlight\n'
 SH
@@ -53,10 +53,10 @@ chmod +x "$mock_bin"/*
 # installed) and its DRM connectors from a fixture directory.
 platform_root="$test_tmp/platform"
 mkdir -p "$platform_root" "$test_tmp/copy"
-brightness_display="$test_tmp/copy/omarchy-brightness-display"
-platform_root_copy "$ROOT/bin/omarchy-brightness-display" "$brightness_display" "$platform_root"
+brightness_display="$test_tmp/copy/fristad-brightness-display"
+platform_root_copy "$ROOT/bin/fristad-brightness-display" "$brightness_display" "$platform_root"
 sed -i "s|/sys/class/drm|$test_tmp/drm|g" "$brightness_display"
-grep -qF "$test_tmp/drm/card" "$brightness_display" || fail "omarchy-brightness-display reads DRM connectors from the fixture"
+grep -qF "$test_tmp/drm/card" "$brightness_display" || fail "fristad-brightness-display reads DRM connectors from the fixture"
 
 run_brightness() {
   CALL_LOG="$call_log" XDG_RUNTIME_DIR="$runtime_dir" \
@@ -106,7 +106,7 @@ fi
   fail "unsupported external monitor detection is temporarily cached"
 pass "unsupported external monitor has no brightness backend"
 
-rm -f "$runtime_dir/omarchy-brightness-display-ddc/DP-1.bus"
+rm -f "$runtime_dir/fristad-brightness-display-ddc/DP-1.bus"
 detect_count=$(grep -c ' detect --brief' "$call_log")
 get_count=$(grep -c ' getvcp 10 ' "$call_log")
 if DDC_READ_FAIL=1 run_brightness --monitor DP-1 >/dev/null 2>&1; then
@@ -121,7 +121,7 @@ fi
   fail "cached unreadable DDC brightness is not read again"
 pass "unreadable DDC brightness is temporarily cached"
 
-printf 'unavailable 0\n' >"$runtime_dir/omarchy-brightness-display-ddc/DP-1.bus"
+printf 'unavailable 0\n' >"$runtime_dir/fristad-brightness-display-ddc/DP-1.bus"
 brightness=$(run_brightness --monitor DP-1)
 [[ $brightness == "50" ]] || fail "expired unreadable DDC brightness is retried" "actual: $brightness"
 pass "expired unreadable DDC brightness is retried"
@@ -136,16 +136,16 @@ brightness=$(run_brightness --monitor DP-1)
   fail "transient DDC read failure on a known bus detects the bus again"
 pass "transient DDC read failure on a known bus is retried on the next invocation"
 
-printf '7\n' >"$runtime_dir/omarchy-brightness-display-ddc/DP-1.bus"
+printf '7\n' >"$runtime_dir/fristad-brightness-display-ddc/DP-1.bus"
 if DDC_READ_FAIL=1 run_brightness --monitor DP-1 >/dev/null 2>&1; then
   fail "unread DDC bus failure is reported"
 fi
-read -r cached_entry _ <"$runtime_dir/omarchy-brightness-display-ddc/DP-1.bus"
+read -r cached_entry _ <"$runtime_dir/fristad-brightness-display-ddc/DP-1.bus"
 [[ $cached_entry == "unavailable" ]] || fail "a bus never read successfully is temporarily cached" "actual: $cached_entry"
 pass "a bus never read successfully is temporarily cached"
-rm -f "$runtime_dir/omarchy-brightness-display-ddc/DP-1.bus"
+rm -f "$runtime_dir/fristad-brightness-display-ddc/DP-1.bus"
 
-printf '7 80 0\n' >"$runtime_dir/omarchy-brightness-display-ddc/DP-1.bus"
+printf '7 80 0\n' >"$runtime_dir/fristad-brightness-display-ddc/DP-1.bus"
 get_count=$(grep -c ' getvcp 10 ' "$call_log")
 DDC_MAXIMUM=100 run_brightness --no-osd --monitor DP-1 50%
 (( $(grep -c ' getvcp 10 ' "$call_log") == get_count + 1 )) || \
@@ -154,7 +154,7 @@ grep -F 'ddcutil --bus 7 --skip-ddc-checks --noverify setvcp 10 50' "$call_log" 
   fail "expired external brightness range uses the refreshed maximum"
 pass "expired external brightness range is refreshed"
 
-rm -f "$runtime_dir/omarchy-brightness-display-ddc/DP-1.bus"
+rm -f "$runtime_dir/fristad-brightness-display-ddc/DP-1.bus"
 DDC_CURRENT=4 DDC_MAXIMUM=100 run_brightness --no-osd --monitor DP-1 +5%
 grep -F 'ddcutil --bus 7 --skip-ddc-checks --noverify setvcp 10 5' "$call_log" >/dev/null || \
   fail "external low brightness writes the one-percent target"
@@ -183,17 +183,17 @@ brightness=$(run_brightness --monitor eDP-1)
 (( brightness == 40 )) || fail "the built-in panel still uses the kernel backlight" "actual: $brightness"
 pass "a platform without DDC channels skips DDC for a connector without one"
 
-rm -f "$runtime_dir/omarchy-brightness-display-ddc/"*
+rm -f "$runtime_dir/fristad-brightness-display-ddc/"*
 : >"$test_tmp/drm/card2-USB-1/ddc"
 brightness=$(DDC_CONNECTOR=USB-1 run_brightness --monitor USB-1)
 (( brightness == 50 )) || fail "an external monitor with a ddc node uses DDC" "actual: $brightness"
 pass "a platform without DDC channels still uses DDC where a connector has one"
 
 # Without the directive, every external monitor is probed, ddc node or not.
-rm -f "$runtime_dir/omarchy-brightness-display-ddc/"* "$test_tmp/drm/card2-USB-1/ddc"
+rm -f "$runtime_dir/fristad-brightness-display-ddc/"* "$test_tmp/drm/card2-USB-1/ddc"
 for conf in "" "ddc-require-connector-ddc extra" "ddc-future"; do
   printf '%s\n' "$conf" >"$platform_root/displays.conf"
-  rm -f "$runtime_dir/omarchy-brightness-display-ddc/"*
+  rm -f "$runtime_dir/fristad-brightness-display-ddc/"*
   brightness=$(DDC_CONNECTOR=USB-1 run_brightness --monitor USB-1)
   (( brightness == 50 )) || fail "an external monitor is probed without the directive" "conf: $conf, actual: $brightness"
 done

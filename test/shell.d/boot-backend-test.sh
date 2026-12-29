@@ -4,8 +4,8 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-boot-backend names the loader whose boot images Omarchy keeps: the
-# switch's phase once there is one, omarchy-boot-systemd on a machine installed
+# fristad-boot-backend names the loader whose boot images Fristad keeps: the
+# switch's phase once there is one, fristad-boot-systemd on a machine installed
 # with systemd-boot, and Limine's entry tool otherwise.
 
 tmp=$(mktemp -d)
@@ -15,10 +15,10 @@ mkdir -p "$tmp/bin" "$tmp/sys" "$tmp/store"
 for tool in bash cat sed tail; do
   ln -s "$(command -v "$tool")" "$tmp/sys/$tool"
 done
-ln -s "$ROOT/bin/omarchy-cmd-present" "$tmp/sys/omarchy-cmd-present"
+ln -s "$ROOT/bin/fristad-cmd-present" "$tmp/sys/fristad-cmd-present"
 backend() {
-  env PATH="$tmp/bin:$tmp/sys" OMARCHY_BOOT_STORE="$tmp/store" \
-    OMARCHY_BOOT_SYSTEMD_MARKER="$tmp/marker" "$ROOT/bin/omarchy-boot-backend" "$@" | paste -sd' ' -
+  env PATH="$tmp/bin:$tmp/sys" FRISTAD_BOOT_STORE="$tmp/store" \
+    FRISTAD_BOOT_SYSTEMD_MARKER="$tmp/marker" "$ROOT/bin/fristad-boot-backend" "$@" | paste -sd' ' -
 }
 
 [[ $(backend) == none ]] || fail "a machine with no boot tooling has none" "$(backend)"
@@ -43,9 +43,9 @@ rm "$tmp/store/state"
 rm "$tmp/bin/limine-entry-tool"
 touch "$tmp/marker"
 [[ $(backend) == systemd-boot ]] || fail "a machine installed with systemd-boot boots it, store or not" "$(backend)"
-pass "omarchy-boot-systemd marks a machine installed with systemd-boot"
+pass "fristad-boot-systemd marks a machine installed with systemd-boot"
 
-# omarchy-boot-partitions names the ESP systemd-boot starts from and where the
+# fristad-boot-partitions names the ESP systemd-boot starts from and where the
 # boot images go: an XBOOTLDR partition at /boot on the ESP's disk beside an ESP
 # at /efi. fstab and the live mounts must agree and both be mounted; anything
 # it can't be sure of is refused rather than collapsed into one ESP, which
@@ -90,8 +90,8 @@ partitions() {
   shift 2
   printf '%s\n' "${mounts//@/$tmp/dev/}" >"$tmp/mounts"
   printf '%s\n' "$fstab" >"$tmp/fstab"
-  env PATH="$tmp/bin:$tmp/sys" MOUNTS="$tmp/mounts" PARTS="$tmp/parts" OMARCHY_BOOT_FSTAB="$tmp/fstab" \
-    OMARCHY_BOOT_DISK_BY="$tmp/disk" "$ROOT/bin/omarchy-boot-partitions" "$@" 2>/dev/null | tr '\t' ' ' || echo refused
+  env PATH="$tmp/bin:$tmp/sys" MOUNTS="$tmp/mounts" PARTS="$tmp/parts" FRISTAD_BOOT_FSTAB="$tmp/fstab" \
+    FRISTAD_BOOT_DISK_BY="$tmp/disk" "$ROOT/bin/fristad-boot-partitions" "$@" 2>/dev/null | tr '\t' ' ' || echo refused
 }
 split_fstab=$'UUID=E /efi vfat umask=0077 0 0\nUUID=X /boot vfat umask=0077 0 2'
 split_mounts=$'/efi vfat @esp\n/boot vfat @xbootldr'
@@ -105,7 +105,7 @@ split_mounts=$'/efi vfat @esp\n/boot vfat @xbootldr'
 [[ $(partitions "$split_mounts" "$split_fstab" --expect /efi /boot) == "/efi /boot" ]] || fail "the layout an installer names, where it is that"
 [[ $(partitions '' "$split_fstab" --fstab "$tmp/fstab" --devices) == "/efi /boot $tmp/dev/esp $tmp/dev/xbootldr" ]] ||
   fail "another root's fstab alone names both partitions and their devices" "$(partitions '' "$split_fstab" --fstab "$tmp/fstab" --devices)"
-pass "omarchy-boot-partitions finds an XBOOTLDR partition beside the ESP on its disk"
+pass "fristad-boot-partitions finds an XBOOTLDR partition beside the ESP on its disk"
 
 # Cases are "mounts|fstab|what", with \n between lines.
 split_fstab_line='UUID=E /efi vfat umask=0077 0 0\nUUID=X /boot vfat umask=0077 0 2'
@@ -132,6 +132,6 @@ for case in \
   mounts=${mounts//\\n/$'\n'} fstab=${fstab//\\n/$'\n'}
   expect=()
   [[ $label != *--expect* ]] || expect=(--expect /boot /efi)
-  [[ $(partitions "$mounts" "$fstab" "${expect[@]}") == refused ]] || fail "omarchy-boot-partitions refuses $label" "$(partitions "$mounts" "$fstab" "${expect[@]}")"
+  [[ $(partitions "$mounts" "$fstab" "${expect[@]}") == refused ]] || fail "fristad-boot-partitions refuses $label" "$(partitions "$mounts" "$fstab" "${expect[@]}")"
 done
-pass "omarchy-boot-partitions refuses what it can't be sure of instead of collapsing it into one ESP"
+pass "fristad-boot-partitions refuses what it can't be sure of instead of collapsing it into one ESP"

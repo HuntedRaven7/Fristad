@@ -11,11 +11,11 @@ trap 'rm -rf "$test_tmp"' EXIT
 
 stub_bin="$test_tmp/bin"
 mkdir -p "$stub_bin"
-cat >"$stub_bin/omarchy-pkg-add" <<'SH'
+cat >"$stub_bin/fristad-pkg-add" <<'SH'
 #!/bin/bash
 printf '%s\n' "$*" >>"$CALL_LOG"
 SH
-cat >"$stub_bin/omarchy-hw-aarch64-qualcomm" <<'SH'
+cat >"$stub_bin/fristad-hw-aarch64-qualcomm" <<'SH'
 #!/bin/bash
 exit 1
 SH
@@ -36,7 +36,7 @@ assert_vulkan() {
   local desc=$1 pci_dir=$2 expected=$3
   local call_log="$test_tmp/calls.log"
   : >"$call_log"
-  CALL_LOG="$call_log" OMARCHY_PCI_DEVICES_PATH="$pci_dir" PATH="$stub_bin:$ROOT/bin:$PATH" \
+  CALL_LOG="$call_log" FRISTAD_PCI_DEVICES_PATH="$pci_dir" PATH="$stub_bin:$ROOT/bin:$PATH" \
     bash -c 'source "$1"' bash "$leaf" || fail "$desc" "vulkan.sh exited non-zero"
   local actual
   actual=$(cat "$call_log")

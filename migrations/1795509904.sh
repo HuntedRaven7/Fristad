@@ -1,9 +1,9 @@
 echo "Cap zram at 8 GiB with lzo-rle and prefer dropping page cache over swapping desktop apps"
 
-# Wait until omarchy-settings delivers the updated vendor drop-in and sysctl file.
-zram_dropin=/usr/lib/systemd/zram-generator.conf.d/90-omarchy.conf
+# Wait until fristad-settings delivers the updated vendor drop-in and sysctl file.
+zram_dropin=/usr/lib/systemd/zram-generator.conf.d/90-fristad.conf
 if [[ ! -f $zram_dropin ]] || ! grep -q '^compression-algorithm = lzo-rle$' "$zram_dropin"; then
-  echo "Waiting for the omarchy-settings package that ships the updated zram and reclaim tuning" >&2
+  echo "Waiting for the fristad-settings package that ships the updated zram and reclaim tuning" >&2
   exit 75
 fi
 
@@ -54,4 +54,4 @@ if sudo systemctl daemon-reload; then
   fi
 fi
 
-omarchy-state set reboot-required
+fristad-state set reboot-required

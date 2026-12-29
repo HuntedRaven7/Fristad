@@ -5,7 +5,7 @@ set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 # Browser and Steam installs, and Steam's removal, call the platform's own
-# hooks through the real dispatcher: a Mac fixture with omarchy-mac's
+# hooks through the real dispatcher: a Mac fixture with fristad-mac's
 # entrypoints, and x86.
 
 
@@ -17,28 +17,28 @@ fake_platform "$tmp/x86" x86
 # The hooks record what they were called with and which flags files the
 # browser install had written by then.
 lifecycle=$tmp/lifecycle
-mkdir -p "$lifecycle/usr/lib/omarchy/mac"
+mkdir -p "$lifecycle/usr/lib/fristad/mac"
 for operation in post-install pre-remove; do
-  cat >"$lifecycle/usr/lib/omarchy/mac/$operation" <<SH
+  cat >"$lifecycle/usr/lib/fristad/mac/$operation" <<SH
 #!/bin/bash
 printf '%s %s\n' "$operation" "\$*" >>"$tmp/calls"
 ls "\$HOME/.config" 2>/dev/null | grep -- '-flags.conf$' >"$tmp/flags-at-hook" || true
 [[ ! -e $tmp/fail ]]
 SH
-  chmod 755 "$lifecycle/usr/lib/omarchy/mac/$operation"
+  chmod 755 "$lifecycle/usr/lib/fristad/mac/$operation"
 done
 chmod -R go-w "$lifecycle"
 
 stub_bin=$tmp/bin
-omarchy_path=$tmp/omarchy
-mkdir -p "$stub_bin" "$omarchy_path/install/helpers" "$omarchy_path/config"
+fristad_path=$tmp/fristad
+mkdir -p "$stub_bin" "$fristad_path/install/helpers" "$fristad_path/config"
 printf 'browser_policy_setup_dir() { :; }\nbrowser_policy_setup_firefox_distribution() { :; }\nas_root() { "$@"; }\n' \
-  >"$omarchy_path/install/helpers/browser-policy.sh"
-cp "$ROOT/config/chromium-flags.conf" "$omarchy_path/config/"
-for command in omarchy-pkg-add omarchy-pkg-aur-add omarchy-pkg-drop omarchy-install-gaming-gpu-lib32; do
+  >"$fristad_path/install/helpers/browser-policy.sh"
+cp "$ROOT/config/chromium-flags.conf" "$fristad_path/config/"
+for command in fristad-pkg-add fristad-pkg-aur-add fristad-pkg-drop fristad-install-gaming-gpu-lib32; do
   printf '#!/bin/bash\nprintf "%%s %%s\\n" "%s" "$*" >>"%s"\n' "$command" "$tmp/calls" >"$stub_bin/$command"
 done
-for command in omarchy-install-chromium-copy-url omarchy-install-chromium-ytdlp omarchy-theme-set-browser setsid; do
+for command in fristad-install-chromium-copy-url fristad-install-chromium-ytdlp fristad-theme-set-browser setsid; do
   printf '#!/bin/bash\nexit 0\n' >"$stub_bin/$command"
 done
 printf '#!/bin/bash\n[[ -n ${STEAM_RUNNING:-} ]]\n' >"$stub_bin/pgrep"
@@ -57,8 +57,8 @@ run() {
   rm -f "$tmp/calls" "$tmp/flags-at-hook"
   rm -rf "$tmp/home"
   mkdir -p "$tmp/home"
-  HOME="$tmp/home" OMARCHY_PATH="$omarchy_path" OMARCHY_OPT_PATH="$tmp/opt" \
-    OMARCHY_PROC_ROOT="$tmp/$platform/proc" OMARCHY_LIFECYCLE_ROOT="$lifecycle" \
+  HOME="$tmp/home" FRISTAD_PATH="$fristad_path" FRISTAD_OPT_PATH="$tmp/opt" \
+    FRISTAD_PROC_ROOT="$tmp/$platform/proc" FRISTAD_LIFECYCLE_ROOT="$lifecycle" \
     PATH="$stub_bin:$tmp/$platform/bin:$ROOT/bin:$PATH" bash "$@" >"$tmp/output" 2>&1
 }
 
@@ -67,25 +67,25 @@ run() {
 # On x86 no platform post-install hooks are registered, so browser installs
 # keep the shipped flags.
 for browser in chromium chrome brave-origin zen; do
-  run x86 "$ROOT/bin/omarchy-install-browser" "$browser" || fail "x86: $browser installs" "$(cat "$tmp/output")"
+  run x86 "$ROOT/bin/fristad-install-browser" "$browser" || fail "x86: $browser installs" "$(cat "$tmp/output")"
   ! grep -q '^post-install' "$tmp/calls" || fail "x86: a $browser install runs no hook" "$(cat "$tmp/calls")"
 done
 pass "x86: browser installs run no hook and keep the shipped flags"
 
 # ── Steam ────────────────────────────────────────────────────────────────────
 
-run x86 "$ROOT/bin/omarchy-install-gaming-steam" || fail "x86: Steam installs" "$(cat "$tmp/output")"
-[[ $(cat "$tmp/calls") == $'omarchy-install-gaming-gpu-lib32 \nomarchy-pkg-add steam' ]] ||
+run x86 "$ROOT/bin/fristad-install-gaming-steam" || fail "x86: Steam installs" "$(cat "$tmp/output")"
+[[ $(cat "$tmp/calls") == $'fristad-install-gaming-gpu-lib32 \nfristad-pkg-add steam' ]] ||
   fail "x86: Steam installs as before" "$(cat "$tmp/calls")"
-run x86 "$ROOT/bin/omarchy-remove-gaming-steam" || fail "x86: Steam is removed" "$(cat "$tmp/output")"
-[[ $(cat "$tmp/calls") == "omarchy-pkg-drop steam" ]] || fail "x86: Steam is removed as before" "$(cat "$tmp/calls")"
+run x86 "$ROOT/bin/fristad-remove-gaming-steam" || fail "x86: Steam is removed" "$(cat "$tmp/output")"
+[[ $(cat "$tmp/calls") == "fristad-pkg-drop steam" ]] || fail "x86: Steam is removed as before" "$(cat "$tmp/calls")"
 
 # Running Steam is quit before dropping the package and removing its data.
 touch "$tmp/steam-running"
 printf '#!/bin/bash\n[[ -e %s ]]\n' "$tmp/steam-running" >"$stub_bin/pgrep"
-STEAM_STOP_FILE="$tmp/steam-running" run x86 "$ROOT/bin/omarchy-remove-gaming-steam" ||
+STEAM_STOP_FILE="$tmp/steam-running" run x86 "$ROOT/bin/fristad-remove-gaming-steam" ||
   fail "x86: running Steam is stopped and removed" "$(cat "$tmp/output")"
-[[ $(head -n 2 "$tmp/calls") == $'pkill -u '"$(id -u)"$' -x steam|steamwebhelper\nomarchy-pkg-drop steam' ]] ||
+[[ $(head -n 2 "$tmp/calls") == $'pkill -u '"$(id -u)"$' -x steam|steamwebhelper\nfristad-pkg-drop steam' ]] ||
   fail "x86: Steam is stopped before dropping the package" "$(cat "$tmp/calls")"
 printf '#!/bin/bash\n[[ -n ${STEAM_RUNNING:-} ]]\n' >"$stub_bin/pgrep"
 
@@ -97,7 +97,7 @@ run x86 -c '
   mkdir -p "$HOME/.local/share/Steam" "$HOME/.config/steam" "$HOME/.cache/steam" \
     "$XDG_DATA_HOME/Steam" "$XDG_CONFIG_HOME/steam" "$XDG_CACHE_HOME/steam"
   exec "$1"
-' _ "$ROOT/bin/omarchy-remove-gaming-steam" || fail "x86: Steam is removed with custom XDG directories" "$(cat "$tmp/output")"
+' _ "$ROOT/bin/fristad-remove-gaming-steam" || fail "x86: Steam is removed with custom XDG directories" "$(cat "$tmp/output")"
 for steam_dir in .local/share/Steam .config/steam .cache/steam custom-data/Steam custom-config/steam custom-cache/steam; do
   [[ ! -e $tmp/home/$steam_dir ]] || fail "x86: Steam data is removed from $steam_dir"
 done
@@ -110,11 +110,11 @@ pass "x86: Steam cleanup includes default and custom XDG directories"
 gpu_bin=$tmp/gpu-bin
 mkdir -p "$gpu_bin"
 printf '#!/bin/bash\necho "00:02.0 VGA compatible controller: %s"\n' '${GPU:-Apple Inc. AGX}' >"$gpu_bin/lspci"
-printf '#!/bin/bash\nexit "${ARCH_X86:-0}"\n' >"$gpu_bin/omarchy-hw-x86"
-printf '#!/bin/bash\nexit "${NVIDIA_GSP:-1}"\n' >"$gpu_bin/omarchy-hw-nvidia-gsp"
-printf '#!/bin/bash\nexit "${NVIDIA_WITHOUT_GSP:-1}"\n' >"$gpu_bin/omarchy-hw-nvidia-without-gsp"
-printf '#!/bin/bash\nexit "${HYBRID_GPU:-1}"\n' >"$gpu_bin/omarchy-hw-hybrid-gpu"
-cat >"$gpu_bin/omarchy-pkg-present" <<'SH'
+printf '#!/bin/bash\nexit "${ARCH_X86:-0}"\n' >"$gpu_bin/fristad-hw-x86"
+printf '#!/bin/bash\nexit "${NVIDIA_GSP:-1}"\n' >"$gpu_bin/fristad-hw-nvidia-gsp"
+printf '#!/bin/bash\nexit "${NVIDIA_WITHOUT_GSP:-1}"\n' >"$gpu_bin/fristad-hw-nvidia-without-gsp"
+printf '#!/bin/bash\nexit "${HYBRID_GPU:-1}"\n' >"$gpu_bin/fristad-hw-hybrid-gpu"
+cat >"$gpu_bin/fristad-pkg-present" <<'SH'
 #!/bin/bash
 for pkg in "$@"; do
   case " ${INSTALLED_PKGS:-} " in
@@ -126,27 +126,27 @@ for pkg in "$@"; do
   esac
 done
 SH
-printf '#!/bin/bash\necho "omarchy-pkg-add $*" >>"%s"\n' "$tmp/calls" >"$gpu_bin/omarchy-pkg-add"
+printf '#!/bin/bash\necho "fristad-pkg-add $*" >>"%s"\n' "$tmp/calls" >"$gpu_bin/fristad-pkg-add"
 chmod +x "$gpu_bin"/*
 rm -f "$tmp/calls"
-PATH="$gpu_bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >"$tmp/output" 2>&1 ||
+PATH="$gpu_bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >"$tmp/output" 2>&1 ||
   fail "no supported GPU is not a failure" "$(cat "$tmp/output")"
 [[ ! -e $tmp/calls ]] || fail "no supported GPU installs nothing" "$(cat "$tmp/calls")"
-GPU="Advanced Micro Devices, Inc. [AMD/ATI] Navi 31" PATH="$gpu_bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
+GPU="Advanced Micro Devices, Inc. [AMD/ATI] Navi 31" PATH="$gpu_bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
   fail "an AMD GPU installs its 32-bit driver"
-[[ $(cat "$tmp/calls") == "omarchy-pkg-add lib32-vulkan-radeon" ]] || fail "an AMD GPU gets lib32-vulkan-radeon" "$(cat "$tmp/calls")"
+[[ $(cat "$tmp/calls") == "fristad-pkg-add lib32-vulkan-radeon" ]] || fail "an AMD GPU gets lib32-vulkan-radeon" "$(cat "$tmp/calls")"
 pass "32-bit drivers: a machine with no supported GPU adds nothing without failing"
 
 # An active NVIDIA GPU adds its 32-bit driver and nvidia-prime for prime-run.
 rm -f "$tmp/calls"
-NVIDIA_GSP=0 PATH="$gpu_bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
+NVIDIA_GSP=0 PATH="$gpu_bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
   fail "an active GSP NVIDIA GPU installs its 32-bit driver and nvidia-prime"
-[[ $(cat "$tmp/calls") == "omarchy-pkg-add lib32-nvidia-utils nvidia-prime" ]] ||
+[[ $(cat "$tmp/calls") == "fristad-pkg-add lib32-nvidia-utils nvidia-prime" ]] ||
   fail "an active GSP NVIDIA GPU gets lib32-nvidia-utils and nvidia-prime" "$(cat "$tmp/calls")"
 rm -f "$tmp/calls"
-NVIDIA_WITHOUT_GSP=0 PATH="$gpu_bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
+NVIDIA_WITHOUT_GSP=0 PATH="$gpu_bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
   fail "an active non-GSP NVIDIA GPU installs its 32-bit driver and nvidia-prime"
-[[ $(cat "$tmp/calls") == "omarchy-pkg-add lib32-nvidia-580xx-utils nvidia-prime" ]] ||
+[[ $(cat "$tmp/calls") == "fristad-pkg-add lib32-nvidia-580xx-utils nvidia-prime" ]] ||
   fail "an active non-GSP NVIDIA GPU gets lib32-nvidia-580xx-utils and nvidia-prime" "$(cat "$tmp/calls")"
 pass "32-bit drivers: active NVIDIA GPUs add their matching lib32 driver and nvidia-prime"
 
@@ -155,15 +155,15 @@ pass "32-bit drivers: active NVIDIA GPUs add their matching lib32 driver and nvi
 # checking nvidia-580xx-utils before nvidia-utils (which 580xx provides).
 rm -f "$tmp/calls"
 GPU="Intel Corporation Raptor Lake-P" INSTALLED_PKGS="nvidia-utils" \
-  PATH="$gpu_bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
+  PATH="$gpu_bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
   fail "Integrated mode with nvidia-utils installs lib32-nvidia-utils and nvidia-prime"
-[[ $(cat "$tmp/calls") == "omarchy-pkg-add lib32-vulkan-intel lib32-nvidia-utils nvidia-prime" ]] ||
+[[ $(cat "$tmp/calls") == "fristad-pkg-add lib32-vulkan-intel lib32-nvidia-utils nvidia-prime" ]] ||
   fail "Integrated mode with nvidia-utils gets iGPU Vulkan, lib32-nvidia-utils, and nvidia-prime" "$(cat "$tmp/calls")"
 rm -f "$tmp/calls"
 GPU="Intel Corporation Raptor Lake-P" INSTALLED_PKGS="nvidia-580xx-utils" \
-  PATH="$gpu_bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
+  PATH="$gpu_bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
   fail "Integrated mode with nvidia-580xx-utils installs lib32-nvidia-580xx-utils and nvidia-prime"
-[[ $(cat "$tmp/calls") == "omarchy-pkg-add lib32-vulkan-intel lib32-nvidia-580xx-utils nvidia-prime" ]] ||
+[[ $(cat "$tmp/calls") == "fristad-pkg-add lib32-vulkan-intel lib32-nvidia-580xx-utils nvidia-prime" ]] ||
   fail "Integrated mode with nvidia-580xx-utils gets lib32-nvidia-580xx-utils rather than lib32-nvidia-utils" "$(cat "$tmp/calls")"
 pass "32-bit drivers: Integrated mode falls back to installed NVIDIA driver packages"
 
@@ -175,20 +175,20 @@ printf '{\n  "mode": "Hybrid"\n}\n' >"$tmp/supergfxd-hybrid.conf"
 # The shared lib32 driver step prints a hint once for all gaming installers
 # when Integrated mode is active on hybrid hardware, and stays quiet otherwise
 # (including when /etc/supergfxd.conf does not exist).
-HYBRID_GPU=0 OMARCHY_PATH="$ROOT" OMARCHY_LANGUAGE_FILE="$tmp/no-lang" OMARCHY_SUPERGFXD_CONF="$tmp/supergfxd-integrated.conf" \
-  PATH="$gpu_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >"$tmp/gpu-integrated.out" 2>&1 ||
+HYBRID_GPU=0 FRISTAD_PATH="$ROOT" FRISTAD_LANGUAGE_FILE="$tmp/no-lang" FRISTAD_SUPERGFXD_CONF="$tmp/supergfxd-integrated.conf" \
+  PATH="$gpu_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >"$tmp/gpu-integrated.out" 2>&1 ||
   fail "lib32 driver step succeeds in Integrated mode" "$(cat "$tmp/gpu-integrated.out")"
 grep -Fq "Trigger > Hardware > Switch to dGPU" "$tmp/gpu-integrated.out" ||
   fail "lib32 driver step hints about switching to dGPU in Integrated mode" "$(cat "$tmp/gpu-integrated.out")"
 
-HYBRID_GPU=0 OMARCHY_PATH="$ROOT" OMARCHY_LANGUAGE_FILE="$tmp/no-lang" OMARCHY_SUPERGFXD_CONF="$tmp/supergfxd-hybrid.conf" \
-  PATH="$gpu_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >"$tmp/gpu-hybrid.out" 2>&1 ||
+HYBRID_GPU=0 FRISTAD_PATH="$ROOT" FRISTAD_LANGUAGE_FILE="$tmp/no-lang" FRISTAD_SUPERGFXD_CONF="$tmp/supergfxd-hybrid.conf" \
+  PATH="$gpu_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >"$tmp/gpu-hybrid.out" 2>&1 ||
   fail "lib32 driver step succeeds in Hybrid mode" "$(cat "$tmp/gpu-hybrid.out")"
 ! grep -Fq "Switch to dGPU" "$tmp/gpu-hybrid.out" ||
   fail "lib32 driver step stays quiet about Integrated mode in Hybrid mode" "$(cat "$tmp/gpu-hybrid.out")"
 
-HYBRID_GPU=0 OMARCHY_PATH="$ROOT" OMARCHY_LANGUAGE_FILE="$tmp/no-lang" OMARCHY_SUPERGFXD_CONF="$tmp/no-supergfxd.conf" \
-  PATH="$gpu_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/omarchy-install-gaming-gpu-lib32" >"$tmp/gpu-noconf.out" 2>"$tmp/gpu-noconf.err" ||
+HYBRID_GPU=0 FRISTAD_PATH="$ROOT" FRISTAD_LANGUAGE_FILE="$tmp/no-lang" FRISTAD_SUPERGFXD_CONF="$tmp/no-supergfxd.conf" \
+  PATH="$gpu_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >"$tmp/gpu-noconf.out" 2>"$tmp/gpu-noconf.err" ||
   fail "lib32 driver step succeeds without supergfxd.conf" "$(cat "$tmp/gpu-noconf.out" "$tmp/gpu-noconf.err")"
 [[ ! -s $tmp/gpu-noconf.err ]] && ! grep -Fq "Switch to dGPU" "$tmp/gpu-noconf.out" ||
   fail "lib32 driver step stays quiet with no stderr when supergfxd.conf is absent" "$(cat "$tmp/gpu-noconf.out" "$tmp/gpu-noconf.err")"
@@ -197,8 +197,8 @@ pass "32-bit drivers: hints about Switch to dGPU only in Integrated mode"
 # Battle.net launch sends a transient notification in Integrated mode and still launches.
 hint_bin=$tmp/hint-bin
 mkdir -p "$hint_bin"
-printf '#!/bin/bash\nexit "${HYBRID_GPU:-0}"\n' >"$hint_bin/omarchy-hw-hybrid-gpu"
-printf '#!/bin/bash\nprintf "%%s\\n" "$@" >"%s"\n' "$tmp/notify" >"$hint_bin/omarchy-notification-send"
+printf '#!/bin/bash\nexit "${HYBRID_GPU:-0}"\n' >"$hint_bin/fristad-hw-hybrid-gpu"
+printf '#!/bin/bash\nprintf "%%s\\n" "$@" >"%s"\n' "$tmp/notify" >"$hint_bin/fristad-notification-send"
 printf '#!/bin/bash\nprintf "%%s\\n" "$*" >>"%s"\n' "$tmp/umu" >"$hint_bin/umu-run"
 printf '#!/bin/bash\nexit 1\n' >"$hint_bin/pgrep"
 printf '#!/bin/bash\necho "[]"\n' >"$hint_bin/hyprctl"
@@ -210,9 +210,9 @@ mkdir -p "$bnet_home/Games/battlenet/drive_c/Program Files (x86)/Battle.net"
 : >"$bnet_home/Games/battlenet/user.reg"
 
 rm -f "$tmp/notify" "$tmp/umu"
-HOME="$bnet_home" OMARCHY_PATH="$ROOT" OMARCHY_LANGUAGE_FILE="$tmp/no-lang" \
-  OMARCHY_SUPERGFXD_CONF="$tmp/supergfxd-integrated.conf" \
-  PATH="$hint_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/omarchy-launch-battlenet" >"$tmp/bnet.out" 2>&1 ||
+HOME="$bnet_home" FRISTAD_PATH="$ROOT" FRISTAD_LANGUAGE_FILE="$tmp/no-lang" \
+  FRISTAD_SUPERGFXD_CONF="$tmp/supergfxd-integrated.conf" \
+  PATH="$hint_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/fristad-launch-battlenet" >"$tmp/bnet.out" 2>&1 ||
   fail "Battle.net launches in Integrated mode" "$(cat "$tmp/bnet.out")"
 for _ in {1..40}; do [[ -s $tmp/notify ]] && break; sleep 0.05; done
 grep -Fxq -- "--transient" "$tmp/notify" &&
@@ -222,9 +222,9 @@ grep -Fxq -- "--transient" "$tmp/notify" &&
 [[ -s $tmp/umu ]] || fail "Battle.net still launches after sending the Integrated-mode hint"
 
 rm -f "$tmp/notify" "$tmp/umu"
-HOME="$bnet_home" OMARCHY_PATH="$ROOT" OMARCHY_LANGUAGE_FILE="$tmp/no-lang" \
-  OMARCHY_SUPERGFXD_CONF="$tmp/supergfxd-hybrid.conf" \
-  PATH="$hint_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/omarchy-launch-battlenet" >"$tmp/bnet.out" 2>&1 ||
+HOME="$bnet_home" FRISTAD_PATH="$ROOT" FRISTAD_LANGUAGE_FILE="$tmp/no-lang" \
+  FRISTAD_SUPERGFXD_CONF="$tmp/supergfxd-hybrid.conf" \
+  PATH="$hint_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/fristad-launch-battlenet" >"$tmp/bnet.out" 2>&1 ||
   fail "Battle.net launches in Hybrid mode" "$(cat "$tmp/bnet.out")"
 [[ ! -e $tmp/notify ]] || fail "Battle.net sends no Integrated-mode hint in Hybrid mode" "$(cat "$tmp/notify")"
 [[ -s $tmp/umu ]] || fail "Battle.net launches in Hybrid mode"

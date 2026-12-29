@@ -1,25 +1,25 @@
-if omarchy-hw-nvidia; then
+if fristad-hw-nvidia; then
   # No 32-bit libraries here. Only Steam and the other game launchers run
   # 32-bit code, and their installers add the driver's
-  # (omarchy-install-gaming-gpu-lib32). Installed with the driver, they and
+  # (fristad-install-gaming-gpu-lib32). Installed with the driver, they and
   # the multilib packages they pull in were 305 MB of the ISO's offline
   # mirror, for every machine.
   has_gsp=0
-  if omarchy-hw-nvidia-gsp; then
+  if fristad-hw-nvidia-gsp; then
     has_gsp=1
-    PACKAGES=(linux-omarchy-nvidia-open nvidia-utils libva-nvidia-driver)
-  elif omarchy-hw-nvidia-without-gsp; then
+    PACKAGES=(linux-fristad-nvidia-open nvidia-utils libva-nvidia-driver)
+  elif fristad-hw-nvidia-without-gsp; then
     installed_r580=()
-    for pkg in nvidia-580xx-dkms linux-omarchy-nvidia-580xx linux-omarchy-eevdf-nvidia-580xx linux-omarchy-muqss-nvidia-580xx; do
-      if omarchy-pkg-present "$pkg"; then
+    for pkg in nvidia-580xx-dkms linux-fristad-nvidia-580xx linux-fristad-eevdf-nvidia-580xx linux-fristad-muqss-nvidia-580xx; do
+      if fristad-pkg-present "$pkg"; then
         installed_r580+=("$pkg")
       fi
     done
     if (( ${#installed_r580[@]} )); then
       PACKAGES=("${installed_r580[@]}" nvidia-580xx-utils)
-    elif omarchy-pkg-present linux-omarchy &&
-      [[ $(cat /usr/lib/modules/*/pkgbase 2>/dev/null | sort -u) == "linux-omarchy" ]]; then
-      PACKAGES=(linux-omarchy-nvidia-580xx nvidia-580xx-utils)
+    elif fristad-pkg-present linux-fristad &&
+      [[ $(cat /usr/lib/modules/*/pkgbase 2>/dev/null | sort -u) == "linux-fristad" ]]; then
+      PACKAGES=(linux-fristad-nvidia-580xx nvidia-580xx-utils)
     else
       PACKAGES=(nvidia-580xx-dkms nvidia-580xx-utils)
     fi
@@ -32,15 +32,15 @@ if omarchy-hw-nvidia; then
   fi
 
 
-  OMARCHY_PKG_DEFER=1 omarchy-pkg-add "${PACKAGES[@]}"
+  FRISTAD_PKG_DEFER=1 fristad-pkg-add "${PACKAGES[@]}"
 
   # Dynamic Boost raises mobile RTX power ceilings above the firmware fallback
   # (e.g. 95 W -> 175 W); NVDA0820 is the ACPI NVPCF device it talks to, so
   # gating on it keeps nvidia-powerd off desktops and unsupported laptops.
-  if (( has_gsp )) && omarchy-battery-present &&
+  if (( has_gsp )) && fristad-battery-present &&
     compgen -G "/sys/bus/acpi/devices/NVDA0820:*" >/dev/null; then
-    if [[ -n ${OMARCHY_PKG_QUEUE_FILE:-} && -n ${OMARCHY_SERVICE_QUEUE_FILE:-} ]]; then
-      printf '%s\n' nvidia-powerd.service >>"$OMARCHY_SERVICE_QUEUE_FILE"
+    if [[ -n ${FRISTAD_PKG_QUEUE_FILE:-} && -n ${FRISTAD_SERVICE_QUEUE_FILE:-} ]]; then
+      printf '%s\n' nvidia-powerd.service >>"$FRISTAD_SERVICE_QUEUE_FILE"
     else
       systemctl enable nvidia-powerd.service
     fi

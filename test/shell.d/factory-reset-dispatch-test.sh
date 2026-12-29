@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# Factory reset's boot step through the real omarchy-lifecycle-dispatch. On an
+# Factory reset's boot step through the real fristad-lifecycle-dispatch. On an
 # x86 fixture the generic Limine UKI path runs and the boot-package entrypoints
 # on disk never do. On an Apple fixture a fake boot package owns the factory
 # root's boot chain: it prepares and verifies it before the throwaway slot is
@@ -23,12 +23,12 @@ awk '
   /^[a-z_]+\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-system-factory-reset" >"$tmp/functions"
+' "$ROOT/bin/fristad-system-factory-reset" >"$tmp/functions"
 
 # The fake boot package: each entrypoint records its call, reset-commit its
 # standard input, and reset-verify fails on request.
 lifecycle=$tmp/lifecycle
-mac_boot=$lifecycle/usr/lib/omarchy/mac-boot
+mac_boot=$lifecycle/usr/lib/fristad/mac-boot
 mkdir -p "$mac_boot"
 for operation in reset-prepare reset-verify reset-commit reset-rollback; do
   cat >"$mac_boot/$operation" <<SH
@@ -47,10 +47,10 @@ set -euo pipefail
 source "$TMP/functions"
 TOP_MNT=$TMP/top
 ESP_MNT=$TMP/esp-mount
-NEXT_NAME=@omarchy-reset-next
-PROVISIONING_DIR=/var/lib/omarchy/provisioning
+NEXT_NAME=@fristad-reset-next
+PROVISIONING_DIR=/var/lib/fristad/provisioning
 LOG_FILE=$TMP/reset.log
-DISPATCH=${TEST_DISPATCH:-$ROOT/bin/omarchy-lifecycle-dispatch}
+DISPATCH=${TEST_DISPATCH:-$ROOT/bin/fristad-lifecycle-dispatch}
 RESET_BOOT=""
 RESET_BOOT_ERROR=""
 swap_done=0
@@ -75,10 +75,10 @@ umount() { :; }
 chroot() {
   echo "chroot ${*:2}" >>"$TMP/calls"
   # A systemd-boot install's image and the default it defers to activation.
-  if [[ $* == *omarchy-boot-switch* ]]; then
+  if [[ $* == *fristad-boot-switch* ]]; then
     mkdir -p "$ESP_MNT/EFI/Linux" "$ESP_MNT/loader"
-    : >"$ESP_MNT/EFI/Linux/omarchy-new.efi"
-    echo omarchy-new.efi >"$TOP_MNT/@omarchy-boot-next/pending-default"
+    : >"$ESP_MNT/EFI/Linux/fristad-new.efi"
+    echo fristad-new.efi >"$TOP_MNT/@fristad-boot-next/pending-default"
   fi
 }
 reset_limine_config() { echo "limine menu reset" >>"$TMP/calls"; }
@@ -102,11 +102,11 @@ mv() {
     echo "mv: the fixture refuses the activation" >&2
     return 1
   fi
-  if [[ -e $TMP/default-fail && " $* " == *"/loader.conf.omarchy-reset "* ]]; then
+  if [[ -e $TMP/default-fail && " $* " == *"/loader.conf.fristad-reset "* ]]; then
     echo "mv: the fixture refuses the boot default" >&2
     return 1
   fi
-  if [[ -e $TMP/restore-fail && $1 == "$TOP_MNT"/@omarchy-old-* ]]; then
+  if [[ -e $TMP/restore-fail && $1 == "$TOP_MNT"/@fristad-old-* ]]; then
     echo "mv: the fixture refuses the restore" >&2
     return 1
   fi
@@ -176,37 +176,37 @@ device=$tmp/luks-device
 fixture() {
   rm -rf "$tmp/top" "$tmp/calls" "$tmp/screen" "$tmp/reset.log" "$tmp/committed-key" "$tmp"/*-fail
   mkdir -p "$tmp/top/@" "$tmp/top/@factory/etc" "$tmp/top/@factory/usr/bin" \
-    "$tmp/top/@factory/usr/share/omarchy/install/provisioning" "$tmp/top/@factory/boot"
+    "$tmp/top/@factory/usr/share/fristad/install/provisioning" "$tmp/top/@factory/boot"
   touch "$tmp/top/@/old-system" "$tmp/top/@factory/factory-system" "$tmp/esp" \
-    "$tmp/top/@factory/usr/share/omarchy/install/provisioning/omarchy-provision-owner.service"
-  printf '#!/bin/bash\n' >"$tmp/top/@factory/usr/bin/omarchy-provision-owner"
-  chmod +x "$tmp/top/@factory/usr/bin/omarchy-provision-owner"
+    "$tmp/top/@factory/usr/share/fristad/install/provisioning/fristad-provision-owner.service"
+  printf '#!/bin/bash\n' >"$tmp/top/@factory/usr/bin/fristad-provision-owner"
+  chmod +x "$tmp/top/@factory/usr/bin/fristad-provision-owner"
   printf '%s /boot vfat defaults 0 2\n' "$tmp/esp" >"$tmp/top/@factory/etc/fstab"
   : >"$device"
   printf '0 %s\n' "$current_password" >"$tmp/slots"
   : >"$tmp/reset.log"
 }
 
-# The real omarchy-boot-partitions reads the factory root's fstab, as on a machine.
+# The real fristad-boot-partitions reads the factory root's fstab, as on a machine.
 mkdir -p "$tmp/helpers"
-ln -sfn "$ROOT/bin/omarchy-boot-partitions" "$tmp/helpers/omarchy-boot-partitions"
-printf '#!/bin/bash\necho limine\n' >"$tmp/helpers/omarchy-boot-backend"
-chmod +x "$tmp/helpers/omarchy-boot-backend"
+ln -sfn "$ROOT/bin/fristad-boot-partitions" "$tmp/helpers/fristad-boot-partitions"
+printf '#!/bin/bash\necho limine\n' >"$tmp/helpers/fristad-boot-backend"
+chmod +x "$tmp/helpers/fristad-boot-backend"
 
 run() {
   local mode=$1 platform=$2
   TMP=$tmp ROOT=$ROOT MODE=$mode CURRENT=$current_password DEVICE=${DEVICE-$device} TEST_DISPATCH=${TEST_DISPATCH:-} \
-    OMARCHY_PROC_ROOT="$tmp/$platform/proc" OMARCHY_LIFECYCLE_ROOT=$lifecycle PATH="$tmp/$platform/bin:$tmp/helpers:$PATH" \
+    FRISTAD_PROC_ROOT="$tmp/$platform/proc" FRISTAD_LIFECYCLE_ROOT=$lifecycle PATH="$tmp/$platform/bin:$tmp/helpers:$PATH" \
     bash "$tmp/reset" >"$tmp/out" 2>&1
 }
 
 activated() {
-  [[ -e $tmp/top/@/factory-system && -f $tmp/top/@/var/lib/omarchy/provisioning/pending ]] &&
-    compgen -G "$tmp/top/@omarchy-old-*/old-system" >/dev/null
+  [[ -e $tmp/top/@/factory-system && -f $tmp/top/@/var/lib/fristad/provisioning/pending ]] &&
+    compgen -G "$tmp/top/@fristad-old-*/old-system" >/dev/null
 }
 
 untouched() {
-  [[ -e $tmp/top/@/old-system && ! -e $tmp/top/@omarchy-reset-next ]] && [[ $(cat "$tmp/slots") == "0 $current_password" ]]
+  [[ -e $tmp/top/@/old-system && ! -e $tmp/top/@fristad-reset-next ]] && [[ $(cat "$tmp/slots") == "0 $current_password" ]]
 }
 
 # x86: the generic Limine UKI path, with boot-package entrypoints on disk that
@@ -216,9 +216,9 @@ run owner x86 && [[ $(cat "$tmp/out") == "generic" ]] || fail "x86: the reset bo
 run reset x86 || fail "x86: an encrypted reset stages" "$(cat "$tmp/out" "$tmp/reset.log")"
 activated || fail "x86: the factory root is activated"
 grep -qx 'chroot /usr/bin/limine-update' "$tmp/calls" || fail "x86: limine-update rebuilds the factory root's UKI" "$(cat "$tmp/calls")"
-[[ -f $tmp/top/@/etc/omarchy/provisioning.key && -f $tmp/top/@/etc/limine-entry-tool.d/99-omarchy-provisioning-unlock.conf &&
-  -f $tmp/top/@/etc/mkinitcpio.conf.d/99-omarchy-provisioning-key.conf ]] || fail "x86: the UKI carries the reset's auto-unlock"
-[[ $(awk 'NR == 2 { print $2 }' "$tmp/slots") == "$(cat "$tmp/top/@/var/lib/omarchy/provisioning/luks-key")" ]] ||
+[[ -f $tmp/top/@/etc/fristad/provisioning.key && -f $tmp/top/@/etc/limine-entry-tool.d/99-fristad-provisioning-unlock.conf &&
+  -f $tmp/top/@/etc/mkinitcpio.conf.d/99-fristad-provisioning-key.conf ]] || fail "x86: the UKI carries the reset's auto-unlock"
+[[ $(awk 'NR == 2 { print $2 }' "$tmp/slots") == "$(cat "$tmp/top/@/var/lib/fristad/provisioning/luks-key")" ]] ||
   fail "x86: the throwaway slot opens with the staged key" "$(cat "$tmp/slots")"
 ! grep -q '^reset-' "$tmp/calls" || fail "x86: no boot-package entrypoint runs" "$(cat "$tmp/calls")"
 pass "x86: dispatch is a no-op and the generic Limine UKI path resets the machine"
@@ -226,22 +226,22 @@ pass "x86: dispatch is a no-op and the generic Limine UKI path resets the machin
 # A factory root installed with systemd-boot is built by its own install, into
 # a boot store of its own that replaces this system's once it is at @.
 fixture
-mkdir -p "$tmp/top/@factory/usr/lib/snapper/plugins" "$tmp/top/@omarchy-boot"
-touch "$tmp/top/@factory/usr/lib/snapper/plugins/20-omarchy-boot"
-touch "$tmp/top/@omarchy-boot/old-owner-image"
+mkdir -p "$tmp/top/@factory/usr/lib/snapper/plugins" "$tmp/top/@fristad-boot"
+touch "$tmp/top/@factory/usr/lib/snapper/plugins/20-fristad-boot"
+touch "$tmp/top/@fristad-boot/old-owner-image"
 run reset x86 || fail "x86 systemd-boot: an encrypted reset stages" "$(cat "$tmp/out" "$tmp/reset.log")"
 activated || fail "x86 systemd-boot: the factory root is activated"
-grep -qx 'chroot env OMARCHY_PATH=/usr/share/omarchy OMARCHY_BOOT_DEFER_DEFAULT=1 /usr/bin/omarchy-boot-switch install --no-efi-register' "$tmp/calls" ||
+grep -qx 'chroot env FRISTAD_PATH=/usr/share/fristad FRISTAD_BOOT_DEFER_DEFAULT=1 /usr/bin/fristad-boot-switch install --no-efi-register' "$tmp/calls" ||
   fail "x86 systemd-boot: the factory root's own install builds its boot images" "$(cat "$tmp/calls")"
 ! grep -q 'limine' "$tmp/calls" || fail "x86 systemd-boot: nothing of Limine runs" "$(cat "$tmp/calls")"
-grep -q "mount --bind $tmp/top/@omarchy-boot-next $tmp/top/@omarchy-reset-next/var/lib/omarchy/boot" "$tmp/calls" ||
+grep -q "mount --bind $tmp/top/@fristad-boot-next $tmp/top/@fristad-reset-next/var/lib/fristad/boot" "$tmp/calls" ||
   fail "x86 systemd-boot: the build gets a fresh boot store" "$(cat "$tmp/calls")"
-[[ -d $tmp/top/@omarchy-boot && ! -e $tmp/top/@omarchy-boot/old-owner-image && ! -e $tmp/top/@omarchy-boot-next ]] ||
+[[ -d $tmp/top/@fristad-boot && ! -e $tmp/top/@fristad-boot/old-owner-image && ! -e $tmp/top/@fristad-boot-next ]] ||
   fail "x86 systemd-boot: the fresh store replaces the old owner's" "$(ls -R "$tmp/top" | head -20)"
-[[ $(cat "$tmp/top/@/etc/cmdline.d/99-omarchy-provisioning-unlock.conf") == 'cryptkey=rootfs:/etc/omarchy/provisioning.key' &&
-  ! -e $tmp/top/@/etc/limine-entry-tool.d/99-omarchy-provisioning-unlock.conf ]] ||
+[[ $(cat "$tmp/top/@/etc/cmdline.d/99-fristad-provisioning-unlock.conf") == 'cryptkey=rootfs:/etc/fristad/provisioning.key' &&
+  ! -e $tmp/top/@/etc/limine-entry-tool.d/99-fristad-provisioning-unlock.conf ]] ||
   fail "x86 systemd-boot: the auto-unlock is in systemd-boot's command line"
-[[ $(sed -n 's/^default //p' "$tmp/esp-mount/loader/loader.conf") == omarchy-new.efi ]] ||
+[[ $(sed -n 's/^default //p' "$tmp/esp-mount/loader/loader.conf") == fristad-new.efi ]] ||
   fail "x86 systemd-boot: the factory root's default is current"
 pass "x86: a factory root installed with systemd-boot resets onto a fresh boot store"
 
@@ -250,25 +250,25 @@ pass "x86: a factory root installed with systemd-boot resets onto a fresh boot s
 # retired or the reset reports success. Single-ESP, as most machines are.
 fixture
 rm -rf "$tmp/esp-mount"
-mkdir -p "$tmp/top/@factory/usr/lib/snapper/plugins" "$tmp/top/@omarchy-boot" "$tmp/esp-mount/loader"
-touch "$tmp/top/@factory/usr/lib/snapper/plugins/20-omarchy-boot" "$tmp/top/@omarchy-boot/old-owner-image" "$tmp/default-fail"
-printf 'default omarchy-old.efi\n' >"$tmp/esp-mount/loader/loader.conf"
+mkdir -p "$tmp/top/@factory/usr/lib/snapper/plugins" "$tmp/top/@fristad-boot" "$tmp/esp-mount/loader"
+touch "$tmp/top/@factory/usr/lib/snapper/plugins/20-fristad-boot" "$tmp/top/@fristad-boot/old-owner-image" "$tmp/default-fail"
+printf 'default fristad-old.efi\n' >"$tmp/esp-mount/loader/loader.conf"
 ! run reset x86 || fail "x86 systemd-boot: a default that can't be made current fails the reset"
 untouched || fail "x86 systemd-boot: the old root is back at @ and the throwaway slot is gone" "$(ls "$tmp/top") $(cat "$tmp/slots")"
-[[ -f $tmp/top/@omarchy-boot/old-owner-image && ! -e $tmp/top/@omarchy-boot-next ]] ||
+[[ -f $tmp/top/@fristad-boot/old-owner-image && ! -e $tmp/top/@fristad-boot-next ]] ||
   fail "x86 systemd-boot: the old boot store isn't retired" "$(ls -R "$tmp/top" | head -20)"
-[[ $(cat "$tmp/esp-mount/loader/loader.conf") == 'default omarchy-old.efi' && ! -e $tmp/esp-mount/loader/loader.conf.omarchy-reset ]] ||
+[[ $(cat "$tmp/esp-mount/loader/loader.conf") == 'default fristad-old.efi' && ! -e $tmp/esp-mount/loader/loader.conf.fristad-reset ]] ||
   fail "x86 systemd-boot: loader.conf is this system's again" "$(ls "$tmp/esp-mount/loader"; cat "$tmp/esp-mount/loader/loader.conf")"
 rm -f "$tmp/default-fail"
 pass "x86: a factory default that can't be made current puts the old root and its loader.conf back"
 
 fixture
-mkdir -p "$tmp/top/@factory/usr/lib/snapper/plugins" "$tmp/top/@omarchy-boot"
-touch "$tmp/top/@factory/usr/lib/snapper/plugins/20-omarchy-boot"
-touch "$tmp/top/@omarchy-boot/old-owner-image" "$tmp/activate-fail"
+mkdir -p "$tmp/top/@factory/usr/lib/snapper/plugins" "$tmp/top/@fristad-boot"
+touch "$tmp/top/@factory/usr/lib/snapper/plugins/20-fristad-boot"
+touch "$tmp/top/@fristad-boot/old-owner-image" "$tmp/activate-fail"
 if run reset x86; then fail "x86 systemd-boot: a failed activation fails the reset"; fi
 untouched || fail "x86 systemd-boot: a failed activation puts the previous root back"
-[[ -f $tmp/top/@omarchy-boot/old-owner-image && ! -e $tmp/top/@omarchy-boot-next ]] ||
+[[ -f $tmp/top/@fristad-boot/old-owner-image && ! -e $tmp/top/@fristad-boot-next ]] ||
   fail "x86 systemd-boot: a failed reset keeps this system's store and drops the new one" "$(ls "$tmp/top")"
 pass "x86: a failed systemd-boot reset keeps this system's boot store"
 

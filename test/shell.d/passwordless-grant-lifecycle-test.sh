@@ -6,43 +6,43 @@ source "$SHELL_TEST_DIR/fixtures/passwordless-sudo-test.sh"
 
 # systemd-tmpfiles operates on an explicit disposable root, never the host.
 reset_grant
-: >"$test_tmp/etc/sudoers.d/99-omarchy-nopasswd-1000"
+: >"$test_tmp/etc/sudoers.d/99-fristad-nopasswd-1000"
 : >"$test_tmp/etc/sudoers.d/unrelated"
-rule='r! /etc/sudoers.d/99-omarchy-nopasswd-*'
+rule='r! /etc/sudoers.d/99-fristad-nopasswd-*'
 /usr/bin/systemd-tmpfiles --root="$test_tmp" --remove --inline "$rule"
-[[ -f $test_tmp/etc/sudoers.d/99-omarchy-nopasswd-1000 ]] || fail "routine tmpfiles shortened a live grant"
+[[ -f $test_tmp/etc/sudoers.d/99-fristad-nopasswd-1000 ]] || fail "routine tmpfiles shortened a live grant"
 /usr/bin/systemd-tmpfiles --root="$test_tmp" --remove --boot --inline "$rule"
-[[ ! -e $test_tmp/etc/sudoers.d/99-omarchy-nopasswd-1000 && -f $test_tmp/etc/sudoers.d/unrelated ]] || fail "boot cleanup boundary"
+[[ ! -e $test_tmp/etc/sudoers.d/99-fristad-nopasswd-1000 && -f $test_tmp/etc/sudoers.d/unrelated ]] || fail "boot cleanup boundary"
 pass "native boot cleanup removes grants while routine tmpfiles preserves them"
 
 # Keep real package scripts in the contract: source and packaging share the
 # same lock and blocker, including the legacy scriptlet fallback.
-if ! find_omarchy_pkgs; then
-  skip "package scriptlets need the omarchy-pkgs checkout; set OMARCHY_PKGS_PATH to it"
+if ! find_fristad_pkgs; then
+  skip "package scriptlets need the fristad-pkgs checkout; set FRISTAD_PKGS_PATH to it"
   exit 0
 fi
-pkgs_path=$OMARCHY_PKGS_ROOT
-# The scriptlet half of this contract is omacom/omarchy-pkgs#944, still open.
+pkgs_path=$FRISTAD_PKGS_ROOT
+# The scriptlet half of this contract is HuntedRaven7/gems#944, still open.
 # Skip only while the checkout is in the state before it: neither settings
 # package defines pre_remove nor mentions the passwordless-sudo helper. Once
 # either does, both are held to the full contract below, so a scriptlet that
 # loses its pre_remove fails rather than skips.
-# Remove this gate once omacom/omarchy-pkgs#944 lands.
+# Remove this gate once HuntedRaven7/gems#944 lands.
 pre_944=true
-for name in omarchy-settings omarchy-settings-dev; do
+for name in fristad-settings fristad-settings-dev; do
   script="$pkgs_path/$name/$name.install"
-  [[ -f $script && -r $script ]] || fail "the omarchy-pkgs checkout at $pkgs_path ships a readable $name.install"
-  if grep -Eq '^[[:space:]]*(function[[:space:]]+pre_remove\b|pre_remove[[:space:]]*\(\))|omarchy-sudo-passwordless' "$script"; then
+  [[ -f $script && -r $script ]] || fail "the fristad-pkgs checkout at $pkgs_path ships a readable $name.install"
+  if grep -Eq '^[[:space:]]*(function[[:space:]]+pre_remove\b|pre_remove[[:space:]]*\(\))|fristad-sudo-passwordless' "$script"; then
     pre_944=false
   fi
 done
 if [[ $pre_944 == "true" ]]; then
-  skip "package scriptlets: the omarchy-pkgs checkout predates the settings packages' sudo cleanup (omacom/omarchy-pkgs#944)"
+  skip "package scriptlets: the fristad-pkgs checkout predates the settings packages' sudo cleanup (HuntedRaven7/gems#944)"
   exit 0
 fi
-for name in omarchy-settings omarchy-settings-dev; do
+for name in fristad-settings fristad-settings-dev; do
   script="$pkgs_path/$name/$name.install"
-  [[ -f $script ]] || fail "the omarchy-pkgs checkout at $pkgs_path ships $name.install"
+  [[ -f $script ]] || fail "the fristad-pkgs checkout at $pkgs_path ships $name.install"
   sed -e "s|/etc/|$test_tmp/etc/|g" -e "s|/run|$test_tmp/run|g" \
     -e "s|/usr/bin/stat|$test_tmp/bin/stat|g" -e "s|/usr/bin/rm|$test_tmp/bin/rm|g" \
     "$script" >"$test_tmp/$name.install"
@@ -133,21 +133,21 @@ for (( attempt=0; attempt<200; attempt++ )); do
   sleep 0.01
 done
 [[ -f $test_tmp/entered ]] || fail "publisher failed to acquire the lock"
-/usr/bin/bash -euo pipefail -c 'source "$1"; pre_remove; post_remove' bash "$test_tmp/omarchy-settings.install" >"$test_tmp/removal.log" 2>&1 &
+/usr/bin/bash -euo pipefail -c 'source "$1"; pre_remove; post_remove' bash "$test_tmp/fristad-settings.install" >"$test_tmp/removal.log" 2>&1 &
 removal=$!
 children+=("$removal")
 # The removal announces itself before waiting for the lock, so a publisher
 # still holding it is refused rather than allowed to publish a rule that the
 # removal would delete a moment later.
 for (( attempt=0; attempt<200; attempt++ )); do
-  [[ ! -f $test_tmp/run/omarchy-sudo-passwordless-package-removing ]] || break
+  [[ ! -f $test_tmp/run/fristad-sudo-passwordless-package-removing ]] || break
   sleep 0.01
 done
-[[ -f $test_tmp/run/omarchy-sudo-passwordless-package-removing ]] || fail "removal did not announce itself before waiting for the lock"
+[[ -f $test_tmp/run/fristad-sudo-passwordless-package-removing ]] || fail "removal did not announce itself before waiting for the lock"
 touch "$test_tmp/release"
 if wait "$publisher"; then fail "publisher was allowed to publish after removal announced itself" "$(cat "$test_tmp/publisher.log")"; fi
 wait "$removal" || fail "removal failed" "$(cat "$test_tmp/removal.log")"
 children=()
-[[ ! -e $test_tmp/etc/sudoers.d/99-omarchy-nopasswd-1000 ]]
-[[ -f $test_tmp/run/omarchy-sudo-passwordless-package-removing ]]
+[[ ! -e $test_tmp/etc/sudoers.d/99-fristad-nopasswd-1000 ]]
+[[ -f $test_tmp/run/fristad-sudo-passwordless-package-removing ]]
 pass "an announced package removal refuses a waiting publisher and clears the namespace"

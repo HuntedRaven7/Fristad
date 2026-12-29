@@ -29,7 +29,7 @@ EOF
 chmod +x "$mock_path/pacman" "$mock_path/sudo"
 
 PATH="$mock_path:$PATH" TEST_TMP="$test_tmp" \
-  "$ROOT/bin/omarchy-pkg-drop" exact-package virtual-package provider-package exact-package
+  "$ROOT/bin/fristad-pkg-drop" exact-package virtual-package provider-package exact-package
 
 [[ $(<"$test_tmp/pkg-drop-command") == "pacman -Rns --noconfirm exact-package provider-package" ]] ||
   fail "package removal targets exact installed names only"
@@ -37,24 +37,24 @@ pass "package removal ignores providers and duplicate arguments"
 
 rm "$test_tmp/pkg-drop-command"
 if PATH="$mock_path:$PATH" TEST_TMP="$test_tmp" TEST_QUERY_STATUS=1 \
-  "$ROOT/bin/omarchy-pkg-drop" exact-package >"$test_tmp/output" 2>&1; then
+  "$ROOT/bin/fristad-pkg-drop" exact-package >"$test_tmp/output" 2>&1; then
   fail "failed package discovery must fail removal even with partial output"
 fi
 [[ ! -e $test_tmp/pkg-drop-command ]] || fail "failed discovery must not request privileges"
 pass "package removal propagates discovery errors before requesting privileges"
 
 PATH="$mock_path:$PATH" TEST_TMP="$test_tmp" TEST_PACKAGES_EMPTY=1 \
-  "$ROOT/bin/omarchy-pkg-drop" exact-package
+  "$ROOT/bin/fristad-pkg-drop" exact-package
 [[ ! -e $test_tmp/pkg-drop-command ]] || fail "empty package database must not request privileges"
 pass "an empty package database is a successful no-op"
 
 if PATH="$mock_path:$PATH" TEST_TMP="$test_tmp" TEST_REMOVE_STATUS=1 \
-  "$ROOT/bin/omarchy-pkg-drop" exact-package; then
+  "$ROOT/bin/fristad-pkg-drop" exact-package; then
   fail "failed package transaction must fail removal"
 fi
 pass "package removal propagates transaction failures"
 
-# omarchy-pkg-add queues packages when OMARCHY_PKG_DEFER=1 with a queue file,
+# fristad-pkg-add queues packages when FRISTAD_PKG_DEFER=1 with a queue file,
 # skips already-installed queued packages on flush, and folds queued packages
 # into the next immediate install.
 add_bin="$test_tmp/pkg-add-bin"
@@ -85,30 +85,30 @@ printf 'already-installed\n' >"$test_tmp/installed"
 queue_file="$test_tmp/pkg-queue"
 : >"$queue_file"
 
-PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" OMARCHY_PKG_QUEUE_FILE="$queue_file" OMARCHY_PKG_DEFER=1 \
-  "$ROOT/bin/omarchy-pkg-add" pkg-a already-installed pkg-b
-PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" OMARCHY_PKG_QUEUE_FILE="$queue_file" OMARCHY_PKG_DEFER=1 \
-  "$ROOT/bin/omarchy-pkg-add" pkg-b pkg-c
+PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" FRISTAD_PKG_QUEUE_FILE="$queue_file" FRISTAD_PKG_DEFER=1 \
+  "$ROOT/bin/fristad-pkg-add" pkg-a already-installed pkg-b
+PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" FRISTAD_PKG_QUEUE_FILE="$queue_file" FRISTAD_PKG_DEFER=1 \
+  "$ROOT/bin/fristad-pkg-add" pkg-b pkg-c
 [[ ! -e $test_tmp/pkg-add-calls ]] || fail "deferred pkg-add must not invoke pacman immediately"
 
-# Calling omarchy-pkg-add without OMARCHY_PKG_DEFER=1 for already-installed
+# Calling fristad-pkg-add without FRISTAD_PKG_DEFER=1 for already-installed
 # packages must not flush the deferred queue early.
-PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" OMARCHY_PKG_QUEUE_FILE="$queue_file" \
-  "$ROOT/bin/omarchy-pkg-add" already-installed
+PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" FRISTAD_PKG_QUEUE_FILE="$queue_file" \
+  "$ROOT/bin/fristad-pkg-add" already-installed
 [[ ! -e $test_tmp/pkg-add-calls ]] || fail "already-installed immediate pkg-add must not flush deferred queue early"
 [[ -s $queue_file ]] || fail "already-installed immediate pkg-add must keep deferred queue intact"
 
-PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" OMARCHY_PKG_QUEUE_FILE="$queue_file" \
-  "$ROOT/bin/omarchy-pkg-add" already-installed pkg-d
+PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" FRISTAD_PKG_QUEUE_FILE="$queue_file" \
+  "$ROOT/bin/fristad-pkg-add" already-installed pkg-d
 [[ $(<"$test_tmp/pkg-add-calls") == "-S --noconfirm --needed -- pkg-a pkg-b pkg-c pkg-d" ]] ||
   fail "immediate pkg-add flushes deduplicated missing queued packages in one transaction" "$(<"$test_tmp/pkg-add-calls")"
 [[ ! -s $queue_file ]] || fail "queue file must be empty after flush"
 pass "pkg-add batches deferred packages into a single pacman transaction"
 
-policy="$ROOT/default/polkit/org.omarchy.pkg-add-curated.policy"
+policy="$ROOT/default/polkit/org.fristad.pkg-add-curated.policy"
 # The command derives an action's id from the package it installs.
 while IFS=$'\t' read -r id package; do
-  [[ $id == "org.omarchy.pkg-add-curated.${package//-/_}" ]] ||
+  [[ $id == "org.fristad.pkg-add-curated.${package//-/_}" ]] ||
     fail "curated action ids are the package name with underscores" "$id for $package"
 done < <(sed -n -e 's|.*<action id="\(.*\)">.*|\1|p' -e 's|.*exec.argv1">\(.*\)</annotate>.*|\1|p' "$policy" | paste - -)
 pass "curated action ids are the package name with underscores"
@@ -123,18 +123,18 @@ test_curated_package_routes() (
   mkdir -p "$test_tmp/bin"
 
   # Keep the copied helper away from the system policy and package manager.
-  command="$test_tmp/omarchy-pkg-add-curated"
+  command="$test_tmp/fristad-pkg-add-curated"
   sed -e 's|^policy=.*|policy=$CURATED_POLICY|' \
-    -e 's|-x /usr/bin/omarchy-pkg-add-curated|-x $CURATED_HELPER|' \
+    -e 's|-x /usr/bin/fristad-pkg-add-curated|-x $CURATED_HELPER|' \
     -e 's|/usr/bin/pacman|"$TEST_TMP/bin/pacman"|g' \
-    "$ROOT/bin/omarchy-pkg-add-curated" >"$command"
+    "$ROOT/bin/fristad-pkg-add-curated" >"$command"
   printf '#!/bin/bash\nexit 99\n' >"$test_tmp/bin/pacman"
   chmod +x "$command"
 
   for tool in sudo pkexec; do
     printf '#!/bin/bash\necho "%s $*" >>"$TEST_TMP/log"\n[[ ! -e $TEST_TMP/refused ]] || exit 1\ntouch "$TEST_TMP/installed"\n' "$tool" >"$test_tmp/bin/$tool"
   done
-  printf '#!/bin/bash\n[[ -e $TEST_TMP/installed ]]\n' >"$test_tmp/bin/omarchy-pkg-present"
+  printf '#!/bin/bash\n[[ -e $TEST_TMP/installed ]]\n' >"$test_tmp/bin/fristad-pkg-present"
   # pkcheck answers 2 when the session would have to authenticate.
   printf '#!/bin/bash\necho "$2" >"$TEST_TMP/action"\n[[ -e $TEST_TMP/local ]] || exit 2\n' >"$test_tmp/bin/pkcheck"
   chmod +x "$test_tmp/bin"/*
@@ -153,9 +153,9 @@ test_curated_package_routes() (
   }
 
   in_terminal || fail "a curated app installs in a terminal that has to authenticate"
-  [[ $(<"$test_tmp/log") == "sudo /usr/bin/omarchy-pkg-add-curated claude-code" ]] ||
+  [[ $(<"$test_tmp/log") == "sudo /usr/bin/fristad-pkg-add-curated claude-code" ]] ||
     fail "a terminal that has to authenticate, as over SSH, gets sudo" "$(<"$test_tmp/log")"
-  [[ $(<"$test_tmp/action") == "org.omarchy.pkg-add-curated.claude_code" ]] ||
+  [[ $(<"$test_tmp/action") == "org.fristad.pkg-add-curated.claude_code" ]] ||
     fail "polkit is asked about the package's own action" "$(<"$test_tmp/action")"
   pass "a terminal that has to authenticate, as over SSH, gets sudo"
 
@@ -167,13 +167,13 @@ test_curated_package_routes() (
   pass "a refused sudo fails the install"
 
   without_terminal || fail "a curated app installs without a terminal"
-  [[ $(<"$test_tmp/log") == "pkexec /usr/bin/omarchy-pkg-add-curated claude-code" ]] ||
+  [[ $(<"$test_tmp/log") == "pkexec /usr/bin/fristad-pkg-add-curated claude-code" ]] ||
     fail "without a terminal pkexec asks in its dialog" "$(<"$test_tmp/log")"
   pass "without a terminal pkexec asks in its dialog"
 
   touch "$test_tmp/local"
   in_terminal || fail "a curated app installs in the machine's own terminal"
-  [[ $(<"$test_tmp/log") == "pkexec /usr/bin/omarchy-pkg-add-curated claude-code" ]] ||
+  [[ $(<"$test_tmp/log") == "pkexec /usr/bin/fristad-pkg-add-curated claude-code" ]] ||
     fail "the machine's own terminal installs through pkexec, without a password" "$(<"$test_tmp/log")"
   pass "the machine's own terminal installs through pkexec, without a password"
 )
@@ -213,7 +213,7 @@ service_queue="$test_tmp/service-queue"
 printf 'intel_lpmd.service\nthermald.service\nintel_lpmd.service\n' >"$service_queue"
 
 if PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" TEST_PACMAN_FAIL=1 \
-  OMARCHY_PKG_QUEUE_FILE="$queue_file" OMARCHY_SERVICE_QUEUE_FILE="$service_queue" \
+  FRISTAD_PKG_QUEUE_FILE="$queue_file" FRISTAD_SERVICE_QUEUE_FILE="$service_queue" \
   bash -eE "$ROOT/install/helpers/flush-packages.sh"; then
   fail "flush-packages.sh must fail when pacman fails"
 fi
@@ -226,7 +226,7 @@ pass "failed package flush preserves both package and service queues"
 # and empties both queues.
 rm -f "$test_tmp/pkg-add-calls" "$test_tmp/systemctl-calls"
 PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" \
-  OMARCHY_PKG_QUEUE_FILE="$queue_file" OMARCHY_SERVICE_QUEUE_FILE="$service_queue" \
+  FRISTAD_PKG_QUEUE_FILE="$queue_file" FRISTAD_SERVICE_QUEUE_FILE="$service_queue" \
   bash -eE "$ROOT/install/helpers/flush-packages.sh"
 [[ $(<"$test_tmp/pkg-add-calls") == "-S --noconfirm --needed -- pkg-fail" ]] ||
   fail "flush-packages.sh installs queued packages"
@@ -240,7 +240,7 @@ rm -f "$test_tmp/pkg-add-calls" "$test_tmp/systemctl-calls"
 printf 'already-installed\n' >"$queue_file"
 printf 'thermald.service\n' >"$service_queue"
 PATH="$add_bin:$ROOT/bin:$PATH" TEST_TMP="$test_tmp" \
-  OMARCHY_PKG_QUEUE_FILE="$queue_file" OMARCHY_SERVICE_QUEUE_FILE="$service_queue" \
+  FRISTAD_PKG_QUEUE_FILE="$queue_file" FRISTAD_SERVICE_QUEUE_FILE="$service_queue" \
   bash -eE "$ROOT/install/helpers/flush-packages.sh"
 [[ ! -e $test_tmp/pkg-add-calls ]] || fail "already-installed queued packages must not invoke pacman -S"
 [[ $(<"$test_tmp/systemctl-calls") == "enable thermald.service" ]] ||
@@ -264,13 +264,13 @@ printf '0x030000\n' >"$rocm_pci_nvidia/0000:01:00.0/class"
 
 rocm_queue="$test_tmp/rocm.queue"
 : >"$rocm_queue"
-OMARCHY_PCI_DEVICES_PATH="$rocm_pci_amd" OMARCHY_PKG_QUEUE_FILE="$rocm_queue" \
+FRISTAD_PCI_DEVICES_PATH="$rocm_pci_amd" FRISTAD_PKG_QUEUE_FILE="$rocm_queue" \
   PATH="$ROOT/bin:$PATH" bash -euo pipefail -c 'source "$1"' bash "$ROOT/install/hardware/amd/rocm.sh"
 [[ $(tr '\n' ' ' <"$rocm_queue") == "rocminfo amdsmi rocm-smi-lib " ]] ||
   fail "amd/rocm.sh queues ROCm GPU tools on x86_64 AMD GPU" "$(cat "$rocm_queue")"
 
 : >"$rocm_queue"
-OMARCHY_PCI_DEVICES_PATH="$rocm_pci_nvidia" OMARCHY_PKG_QUEUE_FILE="$rocm_queue" \
+FRISTAD_PCI_DEVICES_PATH="$rocm_pci_nvidia" FRISTAD_PKG_QUEUE_FILE="$rocm_queue" \
   PATH="$ROOT/bin:$PATH" bash -euo pipefail -c 'source "$1"' bash "$ROOT/install/hardware/amd/rocm.sh"
 [[ ! -s $rocm_queue ]] || fail "amd/rocm.sh skips non-AMD GPUs" "$(cat "$rocm_queue")"
 

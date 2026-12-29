@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-CLI="$ROOT/bin/omarchy"
+CLI="$ROOT/bin/fristad"
 TMPDIRS=()
 
 export PATH="$ROOT/bin:$PATH"
@@ -13,8 +13,8 @@ export PATH="$ROOT/bin:$PATH"
 # they follow HOME, as in test/shell.d/base-test.sh.
 unset XDG_CONFIG_HOME XDG_CACHE_HOME XDG_DATA_HOME XDG_STATE_HOME
 
-# Keep checkout and synthetic router tests isolated from host /usr/bin/omarchy-*.
-export OMARCHY_SYSTEM_BIN_DIR=""
+# Keep checkout and synthetic router tests isolated from host /usr/bin/fristad-*.
+export FRISTAD_SYSTEM_BIN_DIR=""
 
 # Assigns a fresh temporary directory to the named variable and registers it for
 # removal on exit, so every scratch directory this suite makes is cleaned up.
@@ -60,7 +60,7 @@ cleanup() {
 trap cleanup EXIT
 
 output=$("$CLI" --help)
-assert_output_contains "main help renders" "$output" "Omarchy command center"
+assert_output_contains "main help renders" "$output" "Fristad command center"
 assert_output_contains "main help includes hardware group" "$output" "hw"
 assert_output_contains "main help includes package group" "$output" "pkg"
 if grep -Eq '^  [a-z0-9-]+[[:space:]].*\([0-9]+\)$' <<<"$output"; then
@@ -69,10 +69,10 @@ fi
 pass "main help does not show group counts"
 
 output=$("$CLI" commands)
-assert_output_contains "commands lists documented commands" "$output" "omarchy theme set <theme-name>"
+assert_output_contains "commands lists documented commands" "$output" "fristad theme set <theme-name>"
 
-row=$(grep -m1 '^  omarchy theme set <theme-name> ' <<<"$output")
-if [[ $row =~ ^("  omarchy theme set <theme-name>"[ ]+) ]] && (( ${#BASH_REMATCH[1]} <= 52 )); then
+row=$(grep -m1 '^  fristad theme set <theme-name> ' <<<"$output")
+if [[ $row =~ ^("  fristad theme set <theme-name>"[ ]+) ]] && (( ${#BASH_REMATCH[1]} <= 52 )); then
   pass "commands pads the usage column to at most 48 characters"
 else
   fail "commands pads the usage column to at most 48 characters"
@@ -99,34 +99,34 @@ pass "commands --check passes"
 "$CLI" commands --all >/dev/null
 pass "commands --all does not crash"
 
-jq -e '.commands[] | select(.route == "omarchy hyprland window gaps toggle" and .summary != "undocumented")' "$commands_all_json_file" >/dev/null
+jq -e '.commands[] | select(.route == "fristad hyprland window gaps toggle" and .summary != "undocumented")' "$commands_all_json_file" >/dev/null
 pass "fallback commands are inferred and documented"
 
-jq -e '.commands[] | select(.route == "omarchy dev benchmark cli")' "$commands_all_json_file" >/dev/null
+jq -e '.commands[] | select(.route == "fristad dev benchmark cli")' "$commands_all_json_file" >/dev/null
 pass "benchmark command is discoverable in all commands"
 
-jq -e '.commands[] | select(.binary == "omarchy-pkg-add" and .route == "omarchy pkg add" and .filename_route == "omarchy pkg add" and (.routes | index("omarchy pkg add")))' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-pkg-add" and .route == "fristad pkg add" and .filename_route == "fristad pkg add" and (.routes | index("fristad pkg add")))' "$commands_json_file" >/dev/null
 pass "JSON exposes direct pkg add route"
 
-jq -e '.commands[] | select(.binary == "omarchy-install-gaming-xbox-cloud" and .route == "omarchy install gaming xbox-cloud" and .filename_route == "omarchy install gaming xbox cloud" and (.routes | index("omarchy install gaming xbox cloud")))' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-install-gaming-xbox-cloud" and .route == "fristad install gaming xbox-cloud" and .filename_route == "fristad install gaming xbox cloud" and (.routes | index("fristad install gaming xbox cloud")))' "$commands_json_file" >/dev/null
 pass "Xbox Cloud installer keeps hyphenated canonical route"
 
-jq -e '.commands[] | select(.binary == "omarchy-install-gaming-xbox-controllers" and .route == "omarchy install gaming xbox-controllers" and .filename_route == "omarchy install gaming xbox controllers" and (.routes | index("omarchy install gaming xbox controllers")))' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-install-gaming-xbox-controllers" and .route == "fristad install gaming xbox-controllers" and .filename_route == "fristad install gaming xbox controllers" and (.routes | index("fristad install gaming xbox controllers")))' "$commands_json_file" >/dev/null
 pass "Xbox controller installer keeps hyphenated canonical route"
 
-jq -e '.commands[] | select(.binary == "omarchy-remove-gaming-xbox-controllers" and .route == "omarchy remove gaming xbox-controllers" and .filename_route == "omarchy remove gaming xbox controllers" and (.routes | index("omarchy remove gaming xbox controllers")))' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-remove-gaming-xbox-controllers" and .route == "fristad remove gaming xbox-controllers" and .filename_route == "fristad remove gaming xbox controllers" and (.routes | index("fristad remove gaming xbox controllers")))' "$commands_json_file" >/dev/null
 pass "Xbox controller remover keeps hyphenated canonical route"
 
-jq -e '.commands[] | select(.binary == "omarchy-install-gaming-geforce-now" and .route == "omarchy install gaming geforce-now" and .filename_route == "omarchy install gaming geforce now" and (.routes | index("omarchy install gaming geforce now")))' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-install-gaming-geforce-now" and .route == "fristad install gaming geforce-now" and .filename_route == "fristad install gaming geforce now" and (.routes | index("fristad install gaming geforce now")))' "$commands_json_file" >/dev/null
 pass "GeForce NOW installer keeps hyphenated canonical route"
 
-jq -e '.commands[] | select(.binary == "omarchy-remove-gaming-geforce-now" and .route == "omarchy remove gaming geforce-now" and .filename_route == "omarchy remove gaming geforce now" and (.routes | index("omarchy remove gaming geforce now")))' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-remove-gaming-geforce-now" and .route == "fristad remove gaming geforce-now" and .filename_route == "fristad remove gaming geforce now" and (.routes | index("fristad remove gaming geforce now")))' "$commands_json_file" >/dev/null
 pass "GeForce NOW remover keeps hyphenated canonical route"
 
-jq -e '.commands[] | select(.binary == "omarchy-install-gaming-gpu-lib32" and .route == "omarchy install gaming gpu-lib32" and .filename_route == "omarchy install gaming gpu lib32" and (.routes | index("omarchy install gaming gpu lib32")))' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-install-gaming-gpu-lib32" and .route == "fristad install gaming gpu-lib32" and .filename_route == "fristad install gaming gpu lib32" and (.routes | index("fristad install gaming gpu lib32")))' "$commands_json_file" >/dev/null
 pass "GPU lib32 installer keeps hyphenated canonical route"
 
-jq -e '.commands[] | select(.binary == "omarchy-refresh-pacman" and .requires_sudo == true)' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-refresh-pacman" and .requires_sudo == true)' "$commands_json_file" >/dev/null
 pass "sudo metadata marks sudo commands"
 
 output=$("$CLI" theme --help)
@@ -134,53 +134,53 @@ assert_output_contains "group help renders" "$output" "Theme commands"
 
 output=$("$CLI" install --help)
 assert_output_contains "install group help renders" "$output" "Install commands"
-assert_output_contains "install group includes browser route" "$output" "omarchy install browser"
+assert_output_contains "install group includes browser route" "$output" "fristad install browser"
 
 output=$("$CLI" install)
 assert_output_contains "bare group renders help instead of picker" "$output" "Install commands"
-assert_output_contains "bare group includes browser route" "$output" "omarchy install browser"
+assert_output_contains "bare group includes browser route" "$output" "fristad install browser"
 
 output=$("$CLI" toggle)
 assert_output_contains "bare root command with children renders help" "$output" "Toggle commands"
-assert_output_contains "bare toggle help includes child route" "$output" "omarchy toggle nightlight"
+assert_output_contains "bare toggle help includes child route" "$output" "fristad toggle nightlight"
 
 output=$("$CLI" pkg --help)
-assert_output_contains "package group includes pkg add fallback route" "$output" "omarchy pkg add <packages...>"
+assert_output_contains "package group includes pkg add fallback route" "$output" "fristad pkg add <packages...>"
 
 output=$("$CLI" restart --help)
-assert_output_contains "restart group includes inferred commands" "$output" "omarchy restart btop"
-assert_output_contains "restart group includes all restart commands" "$output" "omarchy restart wifi"
+assert_output_contains "restart group includes inferred commands" "$output" "fristad restart btop"
+assert_output_contains "restart group includes all restart commands" "$output" "fristad restart wifi"
 
 output=$("$CLI" hw --help)
-assert_output_contains "hardware group help renders" "$output" "omarchy hw asus rog"
-assert_output_contains "hardware group includes touchpad" "$output" "omarchy hw touchpad"
+assert_output_contains "hardware group help renders" "$output" "fristad hw asus rog"
+assert_output_contains "hardware group includes touchpad" "$output" "fristad hw touchpad"
 
 output=$("$CLI" hw asus)
-assert_output_contains "partial hardware prefix renders matching commands" "$output" "omarchy hw asus rog"
-assert_output_contains "partial hardware prefix includes nested match" "$output" "omarchy hw asus zenbook ux5406aa"
+assert_output_contains "partial hardware prefix renders matching commands" "$output" "fristad hw asus rog"
+assert_output_contains "partial hardware prefix includes nested match" "$output" "fristad hw asus zenbook ux5406aa"
 
 output=$("$CLI" theme bg --help)
-assert_output_contains "prefix --help renders matching commands" "$output" "omarchy theme bg next"
-assert_output_contains "prefix --help includes bg set" "$output" "omarchy theme bg set"
+assert_output_contains "prefix --help renders matching commands" "$output" "fristad theme bg next"
+assert_output_contains "prefix --help includes bg set" "$output" "fristad theme bg set"
 
 output=$("$CLI" theme bg -h)
-assert_output_contains "prefix -h renders matching commands" "$output" "omarchy theme bg next"
+assert_output_contains "prefix -h renders matching commands" "$output" "fristad theme bg next"
 
 output=$("$CLI" menu --help)
-assert_output_contains "menu group includes share fallback route" "$output" "omarchy menu share"
+assert_output_contains "menu group includes share fallback route" "$output" "fristad menu share"
 
 status=0
 output=$("$CLI" share) || status=$?
 (( status == 1 )) || fail "bare required-arg alias exits 1"
 pass "bare required-arg alias exits 1"
 assert_output_contains "bare required-arg alias renders CLI help" "$output" "Usage:"
-assert_output_contains "bare share help uses canonical route" "$output" "omarchy share <clipboard|file|folder> [path...]"
+assert_output_contains "bare share help uses canonical route" "$output" "fristad share <clipboard|file|folder> [path...]"
 
 status=0
 output=$("$CLI" menu share) || status=$?
 (( status == 1 )) || fail "bare required-arg filename route exits 1"
 pass "bare required-arg filename route exits 1"
-assert_output_contains "bare required-arg filename route renders CLI help" "$output" "omarchy share <clipboard|file|folder> [path...]"
+assert_output_contains "bare required-arg filename route renders CLI help" "$output" "fristad share <clipboard|file|folder> [path...]"
 
 CLI="$CLI" COMMANDS_JSON_FILE="$commands_json_file" python3 <<'PY'
 from concurrent.futures import ThreadPoolExecutor
@@ -195,9 +195,9 @@ with open(os.environ['COMMANDS_JSON_FILE']) as fh:
 by_group = {}
 for command in commands:
   binary = command['binary']
-  stem = binary.removeprefix('omarchy-')
+  stem = binary.removeprefix('fristad-')
   group = stem.split('-', 1)[0]
-  filename_route = 'omarchy ' + stem.replace('-', ' ')
+  filename_route = 'fristad ' + stem.replace('-', ' ')
   by_group.setdefault(group, []).append((binary, filename_route, command['route']))
 
 def check_group(item):
@@ -226,21 +226,21 @@ pass "every filename-derived group help represents its bins"
 
 output=$(timeout 5 "$CLI" theme set --help)
 assert_output_contains "command help renders without executing" "$output" "Binary:"
-assert_output_contains "theme set help names binary" "$output" "omarchy-theme-set"
+assert_output_contains "theme set help names binary" "$output" "fristad-theme-set"
 
 output=$(timeout 5 "$CLI" update --help)
-assert_output_contains "mutating command help does not execute target" "$output" "omarchy-update"
-if [[ $output == *"omarchy update perform"* ]]; then
+assert_output_contains "mutating command help does not execute target" "$output" "fristad-update"
+if [[ $output == *"fristad update perform"* ]]; then
   fail "hidden update perform compatibility wrapper is not shown"
 fi
 pass "hidden update perform compatibility wrapper is not shown"
 
 make_tmpdir LEGACY_SPLASH_HOME
-legacy_hook_dir="$LEGACY_SPLASH_HOME/.config/omarchy/hooks/theme-set.d"
+legacy_hook_dir="$LEGACY_SPLASH_HOME/.config/fristad/hooks/theme-set.d"
 mkdir -p "$legacy_hook_dir"
-printf '%s\n' 'set -e' 'omarchy plymouth set "#1e1411" "#bdb09d" "missing logo.png"' \
+printf '%s\n' 'set -e' 'fristad plymouth set "#1e1411" "#bdb09d" "missing logo.png"' \
   'echo "Legacy hook continued"' >"$legacy_hook_dir/legacy-splash"
-output=$(HOME="$LEGACY_SPLASH_HOME" omarchy-hook theme-set test 2>&1)
+output=$(HOME="$LEGACY_SPLASH_HOME" fristad-hook theme-set test 2>&1)
 assert_output_contains "legacy splash command lets the hook continue" "$output" "Legacy hook continued"
 assert_output_contains "legacy splash command gives migration guidance" "$output" "colors.toml"
 
@@ -255,7 +255,7 @@ if [[ $output == *"apply"* ]]; then
 fi
 pass "a group whose commands are all hidden stays out of the top-level listing"
 
-for internal in omarchy-apply-system omarchy-apply-hardware omarchy-apply-lock; do
+for internal in fristad-apply-system fristad-apply-hardware fristad-apply-lock; do
   if jq -e --arg binary "$internal" '.commands[] | select(.binary == $binary)' "$commands_json_file" >/dev/null; then
     fail "$internal stays out of the default command listing"
   fi
@@ -266,23 +266,23 @@ done
 pass "install-time setup plumbing is hidden from the setup wizards"
 
 output=$(timeout 5 "$CLI" apply hardware --help)
-assert_output_contains "hidden setup plumbing still routes" "$output" "omarchy-apply-hardware"
+assert_output_contains "hidden setup plumbing still routes" "$output" "fristad-apply-hardware"
 
 output=$("$CLI" screenshot --help)
-assert_output_contains "root alias resolves to command help" "$output" "omarchy-capture-screenshot"
+assert_output_contains "root alias resolves to command help" "$output" "fristad-capture-screenshot"
 
-jq -e '.commands[] | select(.binary == "omarchy-capture-screenshot") | .aliases | index("omarchy screenshot")' "$commands_json_file" >/dev/null
+jq -e '.commands[] | select(.binary == "fristad-capture-screenshot") | .aliases | index("fristad screenshot")' "$commands_json_file" >/dev/null
 pass "aliases are included in JSON metadata"
 
 output=$("$CLI" pkg add --help)
-assert_output_contains "pkg add help resolves" "$output" "omarchy-pkg-add"
-assert_output_contains "pkg add help shows direct route" "$output" "omarchy pkg add <packages...>"
+assert_output_contains "pkg add help resolves" "$output" "fristad-pkg-add"
+assert_output_contains "pkg add help shows direct route" "$output" "fristad pkg add <packages...>"
 
 output=$("$CLI" system reboot --help)
-assert_output_contains "system command help is safe" "$output" "omarchy-system"
+assert_output_contains "system command help is safe" "$output" "fristad-system"
 
 output=$("$CLI" dev benchmark cli --repeat=1)
-assert_output_contains "benchmark command runs" "$output" "Omarchy CLI benchmark"
+assert_output_contains "benchmark command runs" "$output" "Fristad CLI benchmark"
 
 "$CLI" theme list >/dev/null
 pass "safe dispatch works for theme list"
@@ -292,7 +292,7 @@ pass "safe dispatch works for theme current"
 
 make_tmpdir EMPTY_THEME_HOME
 status=0
-HOME="$EMPTY_THEME_HOME" XDG_CACHE_HOME="$EMPTY_THEME_HOME/cache" OMARCHY_PATH="$EMPTY_THEME_HOME" "$CLI" theme switcher || status=$?
+HOME="$EMPTY_THEME_HOME" XDG_CACHE_HOME="$EMPTY_THEME_HOME/cache" FRISTAD_PATH="$EMPTY_THEME_HOME" "$CLI" theme switcher || status=$?
 (( status == 3 )) || fail "theme switcher reports an empty picker"
 pass "theme switcher reports an empty picker"
 
@@ -325,7 +325,7 @@ hostname_locks() {
   [[ ! -L $hostname_config/vivaldi/SingletonLock ]] && cat "$hostname_config/vivaldi/SingletonLock"
 }
 
-PATH="$HOSTNAME_TMPDIR/bin:$PATH" HOME="$HOSTNAME_TMPDIR" "$ROOT/bin/omarchy-setup-hostname" my-box-2
+PATH="$HOSTNAME_TMPDIR/bin:$PATH" HOME="$HOSTNAME_TMPDIR" "$ROOT/bin/fristad-setup-hostname" my-box-2
 [[ $(hostname_locks) == $'my-box-2-4242\nmy-box-2-77\nmy-box-2-9\nother-host-4242\nmy-box-4242' ]] ||
   fail "a hostname change re-points only the browser locks naming the old host"
 pass "a hostname change re-points only the browser locks naming the old host"
@@ -347,22 +347,22 @@ EOF
 cat >"$FONT_TMPDIR/.config/ghostty/config" <<'EOF'
 font-size = 12
 EOF
-for shim in omarchy-restart-shell omarchy-hook omarchy-notification-send pkill; do
+for shim in fristad-restart-shell fristad-hook fristad-notification-send pkill; do
   cat >"$FONT_TMPDIR/fake-bin/$shim" <<'EOF'
 #!/bin/bash
 exit 0
 EOF
   chmod +x "$FONT_TMPDIR/fake-bin/$shim"
 done
-# omarchy-font-set validates the family through fc-list; answer for a fixed one.
+# fristad-font-set validates the family through fc-list; answer for a fixed one.
 printf '#!/bin/bash\necho "Test Font"\n' >"$FONT_TMPDIR/fake-bin/fc-list"
 chmod +x "$FONT_TMPDIR/fake-bin/fc-list"
 
 PATH="$FONT_TMPDIR/fake-bin:$ROOT/bin:$PATH" HOME="$FONT_TMPDIR" \
-  "$ROOT/bin/omarchy-font-set" "Test Font" >/dev/null
+  "$ROOT/bin/fristad-font-set" "Test Font" >/dev/null
 
-grep -qx 'font=Test Font:size=12' "$FONT_TMPDIR/.config/foot/foot.ini" || fail "font set preserves the Foot size set by omarchy display text size"
-pass "font set preserves the Foot size set by omarchy display text size"
+grep -qx 'font=Test Font:size=12' "$FONT_TMPDIR/.config/foot/foot.ini" || fail "font set preserves the Foot size set by fristad display text size"
+pass "font set preserves the Foot size set by fristad display text size"
 grep -qx 'font_size 12.0' "$FONT_TMPDIR/.config/kitty/kitty.conf" || fail "font set preserves kitty size"
 pass "font set preserves kitty size"
 grep -qx 'size = 12' "$FONT_TMPDIR/.config/alacritty/alacritty.toml" || fail "font set preserves alacritty size"
@@ -371,9 +371,9 @@ grep -qx 'font-size = 12' "$FONT_TMPDIR/.config/ghostty/config" || fail "font se
 pass "font set preserves ghostty size"
 
 make_tmpdir PI_TMPDIR
-NEXT_THEME="$PI_TMPDIR/.local/state/omarchy/current/next-theme"
-CURRENT_THEME="$PI_TMPDIR/.local/state/omarchy/current/theme"
-USER_THEMED="$PI_TMPDIR/.config/omarchy/themed"
+NEXT_THEME="$PI_TMPDIR/.local/state/fristad/current/next-theme"
+CURRENT_THEME="$PI_TMPDIR/.local/state/fristad/current/theme"
+USER_THEMED="$PI_TMPDIR/.config/fristad/themed"
 mkdir -p "$NEXT_THEME" "$CURRENT_THEME" "$USER_THEMED"
 
 cat >"$NEXT_THEME/colors.toml" <<'EOF'
@@ -459,7 +459,7 @@ placeholder = "#ffffff"
 border = "#ffffff"
 EOF
 
-OMARCHY_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-templates"
+FRISTAD_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-theme-set-templates"
 grep -qx 'mix=#808080' "$NEXT_THEME/mix-test.txt" || fail "theme template mix helper works"
 grep -qx 'strip=808080' "$NEXT_THEME/mix-test.txt" || fail "theme template mix_strip helper works"
 grep -qx 'rgb=128,128,128' "$NEXT_THEME/mix-test.txt" || fail "theme template mix_rgb helper works"
@@ -516,7 +516,7 @@ bright_cyan = "#11ffff"
 EOF
 
 while read -r canonical expected; do
-  actual=$("$ROOT/bin/omarchy-theme-color" --file "$LEGACY_COLORS_FILE" "$canonical")
+  actual=$("$ROOT/bin/fristad-theme-color" --file "$LEGACY_COLORS_FILE" "$canonical")
   [[ $actual == "$expected" ]] || fail "legacy palette resolves $canonical"
 done <<'EOF'
 background #101010
@@ -532,10 +532,10 @@ EOF
 pass "legacy palette resolves canonical colors and an ANSI accent fallback"
 
 LEGACY_THEME_HOME="$PI_TMPDIR/legacy-theme-home"
-LEGACY_NEXT_THEME="$LEGACY_THEME_HOME/.local/state/omarchy/current/next-theme"
+LEGACY_NEXT_THEME="$LEGACY_THEME_HOME/.local/state/fristad/current/next-theme"
 mkdir -p "$LEGACY_NEXT_THEME"
 cp "$LEGACY_COLORS_FILE" "$LEGACY_NEXT_THEME/colors.toml"
-OMARCHY_PATH="$ROOT" HOME="$LEGACY_THEME_HOME" "$ROOT/bin/omarchy-theme-set-templates"
+FRISTAD_PATH="$ROOT" HOME="$LEGACY_THEME_HOME" "$ROOT/bin/fristad-theme-set-templates"
 grep -qx 'background = #101010' "$LEGACY_NEXT_THEME/ghostty.conf" || fail "legacy theme generates terminal background"
 grep -qx 'foreground = #f0f0f0' "$LEGACY_NEXT_THEME/ghostty.conf" || fail "legacy theme generates terminal foreground"
 grep -Fq 'dark_bg = "#111111"' "$LEGACY_NEXT_THEME/neovim.lua" || fail "legacy theme preserves dark_bg in generated editor theme"
@@ -548,17 +548,17 @@ fi
 pass "legacy short palette renders the complete generated theme"
 
 touch "$PI_TMPDIR/1-my-background.jpg"
-ln -s "$PI_TMPDIR/1-my-background.jpg" "$PI_TMPDIR/.local/state/omarchy/current/background"
+ln -s "$PI_TMPDIR/1-my-background.jpg" "$PI_TMPDIR/.local/state/fristad/current/background"
 # The marker keeps the final newline, which $(...) would otherwise strip.
-bg_current=$(HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-bg-current"; printf 'x')
+bg_current=$(HOME="$PI_TMPDIR" "$ROOT/bin/fristad-theme-bg-current"; printf 'x')
 [[ $bg_current == $'My Background\nx' ]] || fail "theme bg current prints the background name on its own line"
 pass "theme bg current prints the background name on its own line"
 
-osc_summary=$("$ROOT/bin/omarchy-theme-osc" "$NEXT_THEME/colors.toml" | python -c 'import sys; data = sys.stdin.buffer.read(); print(data.count(b"]4;"), b"]4;1;#ff0000" in data, b"]4;7;#ffffff" in data, b"]4;15;#eeeeee" in data, b"]12;#eeeeee" in data, b"]17;#808080" in data, b"]19;#eeeeee" in data)')
+osc_summary=$("$ROOT/bin/fristad-theme-osc" "$NEXT_THEME/colors.toml" | python -c 'import sys; data = sys.stdin.buffer.read(); print(data.count(b"]4;"), b"]4;1;#ff0000" in data, b"]4;7;#ffffff" in data, b"]4;15;#eeeeee" in data, b"]12;#eeeeee" in data, b"]17;#808080" in data, b"]19;#eeeeee" in data)')
 [[ $osc_summary == "16 True True True True True True" ]] || fail "theme OSC aliases semantic colors to ANSI palette"
 pass "theme OSC aliases semantic colors to ANSI palette"
 
-preview_output=$(OMARCHY_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-dev-theme-preview" "$NEXT_THEME/colors.toml" --no-color)
+preview_output=$(FRISTAD_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-dev-theme-preview" "$NEXT_THEME/colors.toml" --no-color)
 assert_output_contains "theme preview shows background to bright_foreground gradient" "$preview_output" "background -> bright_foreground gradient"
 assert_output_contains "theme preview orders light mode ramp light to dark" "$preview_output" "Neutral ramp (lightest -> darkest)"
 assert_output_contains "theme preview includes dark background slots" "$preview_output" "darker_background"
@@ -566,12 +566,12 @@ assert_output_contains "theme preview shows selected text sample" "$preview_outp
 assert_output_contains "theme preview shows practical terminal samples" "$preview_output" "Terminal/UI samples"
 assert_output_contains "theme preview shows ANSI palette strips" "$preview_output" "ANSI palette strips"
 
-mkdir -p "$PI_TMPDIR/.config/omarchy/themes/Walk Handmade Theme"
-cp "$NEXT_THEME/colors.toml" "$PI_TMPDIR/.config/omarchy/themes/Walk Handmade Theme/"
-preview_output=$(TMPDIR="$PI_TMPDIR/missing-preview-tmp" OMARCHY_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-dev-theme-preview" "Walk Handmade Theme" --no-color --no-osc)
+mkdir -p "$PI_TMPDIR/.config/fristad/themes/Walk Handmade Theme"
+cp "$NEXT_THEME/colors.toml" "$PI_TMPDIR/.config/fristad/themes/Walk Handmade Theme/"
+preview_output=$(TMPDIR="$PI_TMPDIR/missing-preview-tmp" FRISTAD_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-dev-theme-preview" "Walk Handmade Theme" --no-color --no-osc)
 assert_output_contains "theme preview finds a hand-made theme without a writable TMPDIR" "$preview_output" "themes/Walk Handmade Theme/colors.toml"
 
-legacy_alacritty_dir="$PI_TMPDIR/.config/omarchy/themes/Gruvbox"
+legacy_alacritty_dir="$PI_TMPDIR/.config/fristad/themes/Gruvbox"
 legacy_preview_tmp="$PI_TMPDIR/preview-tmp"
 mkdir -p "$legacy_alacritty_dir" "$legacy_preview_tmp"
 touch "$legacy_alacritty_dir/light.mode"
@@ -591,33 +591,33 @@ cyan = "#689d6a"
 white = "#e1e2e3"
 EOF
 
-preview_output=$(TMPDIR="$legacy_preview_tmp" OMARCHY_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-dev-theme-preview" "$legacy_alacritty_dir" --no-color --no-osc)
+preview_output=$(TMPDIR="$legacy_preview_tmp" FRISTAD_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-dev-theme-preview" "$legacy_alacritty_dir" --no-color --no-osc)
 assert_output_contains "theme preview converts an alacritty-only theme directory" "$preview_output" "#121314"
 assert_output_contains "theme preview honors an alacritty-only theme's light mode marker" "$preview_output" "Mode:  light"
 
-preview_output=$(TMPDIR="$legacy_preview_tmp" OMARCHY_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-dev-theme-preview" "Gruvbox" --no-color --no-osc)
+preview_output=$(TMPDIR="$legacy_preview_tmp" FRISTAD_PATH="$ROOT" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-dev-theme-preview" "Gruvbox" --no-color --no-osc)
 assert_output_contains "theme preview prefers an exact alacritty-only theme name over the bundled normalized theme" "$preview_output" "#e1e2e3"
 
 [[ ! -e $legacy_alacritty_dir/colors.toml && -z $(ls -A "$legacy_preview_tmp") ]] || fail "theme preview leaves an alacritty-only theme and the temp directory as it found them"
 pass "theme preview leaves an alacritty-only theme and the temp directory as it found them"
 
 make_tmpdir THEME_DIR_TMPDIR
-mkdir -p "$THEME_DIR_TMPDIR/.config/omarchy/themes/My Theme"
+mkdir -p "$THEME_DIR_TMPDIR/.config/fristad/themes/My Theme"
 
-theme_dir=$(OMARCHY_PATH="$ROOT" HOME="$THEME_DIR_TMPDIR" "$ROOT/bin/omarchy-theme-dir" "Tokyo Night")
-[[ $theme_dir == "$ROOT/themes/tokyo-night" ]] || fail "omarchy-theme-dir resolves display names to bundled directories"
-pass "omarchy-theme-dir resolves display names to bundled directories"
+theme_dir=$(FRISTAD_PATH="$ROOT" HOME="$THEME_DIR_TMPDIR" "$ROOT/bin/fristad-theme-dir" "Tokyo Night")
+[[ $theme_dir == "$ROOT/themes/tokyo-night" ]] || fail "fristad-theme-dir resolves display names to bundled directories"
+pass "fristad-theme-dir resolves display names to bundled directories"
 
-theme_dir=$(OMARCHY_PATH="$ROOT" HOME="$THEME_DIR_TMPDIR" "$ROOT/bin/omarchy-theme-dir" "My Theme")
-[[ $theme_dir == "$THEME_DIR_TMPDIR/.config/omarchy/themes/My Theme" ]] || fail "omarchy-theme-dir preserves exact custom theme directory names"
-pass "omarchy-theme-dir preserves exact custom theme directory names"
+theme_dir=$(FRISTAD_PATH="$ROOT" HOME="$THEME_DIR_TMPDIR" "$ROOT/bin/fristad-theme-dir" "My Theme")
+[[ $theme_dir == "$THEME_DIR_TMPDIR/.config/fristad/themes/My Theme" ]] || fail "fristad-theme-dir preserves exact custom theme directory names"
+pass "fristad-theme-dir preserves exact custom theme directory names"
 
 for bad_theme in "No Such Theme" ".."; do
   status=0
-  OMARCHY_PATH="$ROOT" HOME="$THEME_DIR_TMPDIR" "$ROOT/bin/omarchy-theme-dir" "$bad_theme" >/dev/null 2>&1 || status=$?
-  (( status != 0 )) || fail "omarchy-theme-dir rejects unknown or invalid theme '$bad_theme'"
+  FRISTAD_PATH="$ROOT" HOME="$THEME_DIR_TMPDIR" "$ROOT/bin/fristad-theme-dir" "$bad_theme" >/dev/null 2>&1 || status=$?
+  (( status != 0 )) || fail "fristad-theme-dir rejects unknown or invalid theme '$bad_theme'"
 done
-pass "omarchy-theme-dir rejects unknown and invalid theme names"
+pass "fristad-theme-dir rejects unknown and invalid theme names"
 
 tokyo_fg=$(awk -F'"' '/^foreground =/ { print $2; exit }' "$ROOT/themes/tokyo-night/colors.toml")
 tokyo_light_fg=$(awk -F'"' '/^light_foreground =/ { print $2; exit }' "$ROOT/themes/tokyo-night/colors.toml")
@@ -650,28 +650,28 @@ pass "theme shell section override is merged"
 
 
 make_tmpdir THEME_TMPDIR
-# A dev-linked checkout has no stills: omarchy-themes-backgrounds installs them.
+# A dev-linked checkout has no stills: fristad-themes-backgrounds installs them.
 PACKAGED_THEMES="$THEME_TMPDIR/packaged"
 mkdir -p "$PACKAGED_THEMES/tokyo-night/backgrounds"
 printf 'still' >"$PACKAGED_THEMES/tokyo-night/backgrounds/0-liftoff.webp"
-OMARCHY_PATH="$ROOT" HOME="$THEME_TMPDIR" OMARCHY_PACKAGED_THEMES_PATH="$PACKAGED_THEMES" OMARCHY_THEME_HEADLESS=1 \
-  "$ROOT/bin/omarchy-theme-set" "Tokyo Night"
-background_path=$(readlink -f "$THEME_TMPDIR/.local/state/omarchy/current/background" 2>/dev/null || true)
-expected_background="$THEME_TMPDIR/.local/state/omarchy/current/theme/backgrounds/0-liftoff.webp"
+FRISTAD_PATH="$ROOT" HOME="$THEME_TMPDIR" FRISTAD_PACKAGED_THEMES_PATH="$PACKAGED_THEMES" FRISTAD_THEME_HEADLESS=1 \
+  "$ROOT/bin/fristad-theme-set" "Tokyo Night"
+background_path=$(readlink -f "$THEME_TMPDIR/.local/state/fristad/current/background" 2>/dev/null || true)
+expected_background="$THEME_TMPDIR/.local/state/fristad/current/theme/backgrounds/0-liftoff.webp"
 [[ $background_path == "$expected_background" ]] || fail "headless theme set creates current background symlink"
 [[ -f $background_path ]] || fail "headless theme background target exists"
-[[ ! -e $THEME_TMPDIR/.config/omarchy/current ]] || fail "headless theme set avoids config current state"
+[[ ! -e $THEME_TMPDIR/.config/fristad/current ]] || fail "headless theme set avoids config current state"
 pass "headless theme set takes a dev-linked theme's stills from the package"
 
 # Without the package, the theme's background is drawn from its colors, even
 # beside a file that can't be a background.
 make_tmpdir NOBG_TMPDIR
-mkdir -p "$NOBG_TMPDIR/.config/omarchy/backgrounds/tokyo-night"
-touch "$NOBG_TMPDIR/.config/omarchy/backgrounds/tokyo-night/README.md"
-PATH="$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" HOME="$NOBG_TMPDIR" OMARCHY_PACKAGED_THEMES_PATH="$NOBG_TMPDIR/none" \
-  OMARCHY_THEME_HEADLESS=1 "$ROOT/bin/omarchy-theme-set" "Tokyo Night"
-background_path=$(readlink -f "$NOBG_TMPDIR/.local/state/omarchy/current/background" 2>/dev/null || true)
-[[ $background_path == "$NOBG_TMPDIR/.local/state/omarchy/current/theme/backgrounds/omarchy.png" && -s $background_path ]] ||
+mkdir -p "$NOBG_TMPDIR/.config/fristad/backgrounds/tokyo-night"
+touch "$NOBG_TMPDIR/.config/fristad/backgrounds/tokyo-night/README.md"
+PATH="$ROOT/bin:$PATH" FRISTAD_PATH="$ROOT" HOME="$NOBG_TMPDIR" FRISTAD_PACKAGED_THEMES_PATH="$NOBG_TMPDIR/none" \
+  FRISTAD_THEME_HEADLESS=1 "$ROOT/bin/fristad-theme-set" "Tokyo Night"
+background_path=$(readlink -f "$NOBG_TMPDIR/.local/state/fristad/current/background" 2>/dev/null || true)
+[[ $background_path == "$NOBG_TMPDIR/.local/state/fristad/current/theme/backgrounds/fristad.png" && -s $background_path ]] ||
   fail "a theme without backgrounds gets one drawn from its colors" "$background_path"
 [[ $(magick "$background_path" -depth 8 -format '%[hex:p{0,0}]' info:) == 1A1B26* ]] ||
   fail "the drawn background uses the theme's background color"
@@ -708,7 +708,7 @@ esac
 EOF
 chmod +x "$FAKE_BIN/tmux"
 
-TMUX_LOG="$PI_TMPDIR/tmux.log" PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-tmux"
+TMUX_LOG="$PI_TMPDIR/tmux.log" PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-theme-set-tmux"
 grep -Fxq "'set-environment' '-g' 'COLORFGBG' '0;15'" "$PI_TMPDIR/tmux.log" || fail "tmux sync reads mode from colors.toml"
 pass "tmux sync reads mode from colors.toml"
 
@@ -732,7 +732,7 @@ done
 EOF
 chmod +x "$FAKE_BIN/sleep"
 
-HUNK_RUNNING=1 HUNK_SETTLED="$PI_TMPDIR/hunk-settled" PKILL_LOG="$PI_TMPDIR/pkill.log" PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-hunk"
+HUNK_RUNNING=1 HUNK_SETTLED="$PI_TMPDIR/hunk-settled" PKILL_LOG="$PI_TMPDIR/pkill.log" PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-theme-set-hunk"
 [[ $(grep -c -- '-WINCH -x hunk' "$PI_TMPDIR/pkill.log") == "1" ]] || fail "hunk sync returns before its settled nudge"
 touch "$PI_TMPDIR/hunk-settled"
 for _ in {1..200}; do
@@ -742,7 +742,7 @@ done
 [[ $(grep -c -- '-WINCH -x hunk' "$PI_TMPDIR/pkill.log") == "2" ]] || fail "hunk sync signals running hunk sessions"
 pass "hunk sync signals running hunk sessions"
 
-PKILL_LOG="$PI_TMPDIR/pkill-idle.log" PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-hunk"
+PKILL_LOG="$PI_TMPDIR/pkill-idle.log" PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-theme-set-hunk"
 [[ ! -e $PI_TMPDIR/pkill-idle.log ]] || fail "hunk sync skips signaling without running hunk"
 pass "hunk sync skips signaling without running hunk"
 rm -f "$FAKE_BIN/pgrep" "$FAKE_BIN/pkill" "$FAKE_BIN/sleep"
@@ -755,7 +755,7 @@ chmod +x "$FAKE_BIN/gsettings"
 
 # Every theme gets the Adwaita icons, whatever an old theme's icons.theme names.
 printf 'Yaru-blue\n' >"$CURRENT_THEME/icons.theme"
-GSETTINGS_LOG="$PI_TMPDIR/gsettings.log" DBUS_SESSION_BUS_ADDRESS="unix:path=$PI_TMPDIR/bus" PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-gnome"
+GSETTINGS_LOG="$PI_TMPDIR/gsettings.log" DBUS_SESSION_BUS_ADDRESS="unix:path=$PI_TMPDIR/bus" PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-theme-set-gnome"
 rm "$CURRENT_THEME/icons.theme"
 grep -q 'org.gnome.desktop.interface color-scheme prefer-light' "$PI_TMPDIR/gsettings.log" || fail "gnome sync reads mode from colors.toml"
 pass "gnome sync reads mode from colors.toml"
@@ -764,45 +764,45 @@ grep -qx 'set org.gnome.desktop.interface icon-theme Adwaita' "$PI_TMPDIR/gsetti
 pass "gnome sync gives every theme the Adwaita icons"
 
 qt_home="$PI_TMPDIR/qt-home"
-mkdir -p "$qt_home/.local/state/omarchy/current/theme" "$qt_home/dotfiles" "$qt_home/.config/qtengine"
+mkdir -p "$qt_home/.local/state/fristad/current/theme" "$qt_home/dotfiles" "$qt_home/.config/qtengine"
 jq '.theme.font.family = "Inter"' "$ROOT/config/qtengine/config.json" >"$qt_home/dotfiles/qtengine.json"
 ln -s "$qt_home/dotfiles/qtengine.json" "$qt_home/.config/qtengine/config.json"
 
 jq '.theme.iconTheme = "Yaru-blue"' "$qt_home/dotfiles/qtengine.json" >"$qt_home/dotfiles/qtengine.tmp" && mv "$qt_home/dotfiles/qtengine.tmp" "$qt_home/dotfiles/qtengine.json"
-HOME="$qt_home" XDG_CONFIG_HOME="$qt_home/.config" PATH="$ROOT/bin:$PATH" "$ROOT/bin/omarchy-theme-set-qt"
+HOME="$qt_home" XDG_CONFIG_HOME="$qt_home/.config" PATH="$ROOT/bin:$PATH" "$ROOT/bin/fristad-theme-set-qt"
 [[ -L $qt_home/.config/qtengine/config.json ]] || fail "qt sync writes through a symlinked config"
 jq -e '.theme.iconTheme == "Adwaita" and .theme.font.family == "Inter"' "$qt_home/dotfiles/qtengine.json" >/dev/null ||
   fail "qt sync changes only the icon theme in the user's config, to Adwaita"
 pass "qt sync changes only the icon theme in the user's config, to Adwaita"
 
-cat >"$FAKE_BIN/omarchy-cmd-present" <<'EOF'
+cat >"$FAKE_BIN/fristad-cmd-present" <<'EOF'
 #!/bin/bash
 [[ $1 == "code" ]]
 EOF
-chmod +x "$FAKE_BIN/omarchy-cmd-present"
+chmod +x "$FAKE_BIN/fristad-cmd-present"
 
-cat >"$FAKE_BIN/omarchy-toggle-enabled" <<'EOF'
+cat >"$FAKE_BIN/fristad-toggle-enabled" <<'EOF'
 #!/bin/bash
 exit 1
 EOF
-chmod +x "$FAKE_BIN/omarchy-toggle-enabled"
+chmod +x "$FAKE_BIN/fristad-toggle-enabled"
 
 mkdir -p "$PI_TMPDIR/.vscode/extensions"
-generated_version="1.0.$(cksum "$PI_TMPDIR/.local/state/omarchy/current/theme/vscode-theme.json" | cut -d' ' -f1)"
-jq -n --arg key "local.omarchy-theme-$generated_version" '{($key):true}' >"$PI_TMPDIR/.vscode/extensions/.obsolete"
-PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/omarchy-theme-set-vscode"
-jq -e '.contributes.themes[0].uiTheme == "vs"' "$PI_TMPDIR/.vscode/extensions/omarchy-theme/package.json" >/dev/null || fail "vscode generated light theme uses VS Code light uiTheme"
+generated_version="1.0.$(cksum "$PI_TMPDIR/.local/state/fristad/current/theme/vscode-theme.json" | cut -d' ' -f1)"
+jq -n --arg key "local.fristad-theme-$generated_version" '{($key):true}' >"$PI_TMPDIR/.vscode/extensions/.obsolete"
+PATH="$FAKE_BIN:$ROOT/bin:$PATH" HOME="$PI_TMPDIR" "$ROOT/bin/fristad-theme-set-vscode"
+jq -e '.contributes.themes[0].uiTheme == "vs"' "$PI_TMPDIR/.vscode/extensions/fristad-theme/package.json" >/dev/null || fail "vscode generated light theme uses VS Code light uiTheme"
 pass "vscode generated light theme uses VS Code light uiTheme"
-[[ ! -L $PI_TMPDIR/.vscode/extensions/omarchy-theme/themes/omarchy-color-theme.json ]] || fail "vscode generated theme survives current theme replacement"
-cmp "$PI_TMPDIR/.local/state/omarchy/current/theme/vscode-theme.json" "$PI_TMPDIR/.vscode/extensions/omarchy-theme/themes/omarchy-color-theme.json" || fail "vscode generated theme contains the current palette"
+[[ ! -L $PI_TMPDIR/.vscode/extensions/fristad-theme/themes/fristad-color-theme.json ]] || fail "vscode generated theme survives current theme replacement"
+cmp "$PI_TMPDIR/.local/state/fristad/current/theme/vscode-theme.json" "$PI_TMPDIR/.vscode/extensions/fristad-theme/themes/fristad-color-theme.json" || fail "vscode generated theme contains the current palette"
 pass "vscode generated theme contains a copy of the current palette"
 [[ ! -f $PI_TMPDIR/.vscode/extensions/.obsolete ]] || fail "vscode generated theme clears obsolete extension marker"
 pass "vscode generated theme clears obsolete extension marker"
-jq -e '.[] | select(.identifier.id == "local.omarchy-theme" and .relativeLocation == "omarchy-theme")' "$PI_TMPDIR/.vscode/extensions/extensions.json" >/dev/null || fail "vscode generated theme registers local extension"
+jq -e '.[] | select(.identifier.id == "local.fristad-theme" and .relativeLocation == "fristad-theme")' "$PI_TMPDIR/.vscode/extensions/extensions.json" >/dev/null || fail "vscode generated theme registers local extension"
 pass "vscode generated theme registers local extension"
 
 # The router skips a command that isn't executable, so a missing bit makes it unknown
-for binary in "$ROOT"/bin/omarchy*; do
+for binary in "$ROOT"/bin/fristad*; do
   [[ -x $binary ]] || fail "binary is executable: ${binary##*/}"
 done
 pass "every binary is executable"
@@ -811,10 +811,10 @@ ROOT="$ROOT" python3 - <<'PY' || exit 1
 import os, re, sys
 
 bin_dir = os.path.join(os.environ['ROOT'], 'bin')
-removed_re = re.compile(r'^# omarchy:(legacy|usage|visibility|mutates|interactive)=')
+removed_re = re.compile(r'^# fristad:(legacy|usage|visibility|mutates|interactive)=')
 
 for name in sorted(os.listdir(bin_dir)):
-  if not name.startswith('omarchy-'):
+  if not name.startswith('fristad-'):
     continue
   path = os.path.join(bin_dir, name)
   if not (os.path.isfile(path) and os.access(path, os.X_OK)):
@@ -838,83 +838,83 @@ for name in sorted(os.listdir(bin_dir)):
   def die(msg):
     print(f'not ok - {msg}: {path}', file=sys.stderr)
     sys.exit(1)
-  if not any(l.startswith('# omarchy:summary=') for l in header):
+  if not any(l.startswith('# fristad:summary=') for l in header):
     die('metadata summary is present')
-  if any(l.startswith('# omarchy:binary=') for l in header):
+  if any(l.startswith('# fristad:binary=') for l in header):
     die('metadata does not repeat inferred binary')
-  if any(l == '# omarchy:args=' for l in header):
+  if any(l == '# fristad:args=' for l in header):
     die('metadata does not include empty args')
   if any(removed_re.match(l) for l in header):
     die('metadata avoids removed fields')
-  if any(l == '# omarchy:requires-sudo=false' for l in header):
+  if any(l == '# fristad:requires-sudo=false' for l in header):
     die('metadata omits false booleans')
 PY
 pass "all executable bins have slim self-documenting metadata"
 
 make_tmpdir TMPDIR
-ln -s "$CLI" "$TMPDIR/omarchy"
+ln -s "$CLI" "$TMPDIR/fristad"
 
 {
   printf '#!/bin/bash\n\n'
   printf '# ordinary comments are fine\n'
-  printf '# omarchy:this malformed line should be ignored\n'
-  printf '# omarchy:group=weird\n'
-  printf '# omarchy:name=test\n'
-  printf '# omarchy:summary=Survives malformed metadata comments\n'
-  printf '# omarchy:made-up=value\n'
+  printf '# fristad:this malformed line should be ignored\n'
+  printf '# fristad:group=weird\n'
+  printf '# fristad:name=test\n'
+  printf '# fristad:summary=Survives malformed metadata comments\n'
+  printf '# fristad:made-up=value\n'
   printf 'echo weird-ok\n'
-} >"$TMPDIR/omarchy-weird-test"
-chmod +x "$TMPDIR/omarchy-weird-test"
+} >"$TMPDIR/fristad-weird-test"
+chmod +x "$TMPDIR/fristad-weird-test"
 
 {
   printf '#!/bin/bash\n\n'
   printf '# a partial metadata header should not destroy fallback routing\n'
-  printf '# omarchy:summary=Partial metadata keeps inferred route\n'
-  printf '# omarchy:made-up=value\n'
+  printf '# fristad:summary=Partial metadata keeps inferred route\n'
+  printf '# fristad:made-up=value\n'
   printf 'echo partial-ok\n'
-} >"$TMPDIR/omarchy-partial-meta-test"
-chmod +x "$TMPDIR/omarchy-partial-meta-test"
+} >"$TMPDIR/fristad-partial-meta-test"
+chmod +x "$TMPDIR/fristad-partial-meta-test"
 
 {
   printf '#!/bin/bash\n\n'
   printf 'echo body-metadata-ok\n'
-  printf '# omarchy:group=wrong\n'
-  printf '# omarchy:name=wrong\n'
-} >"$TMPDIR/omarchy-body-metadata-test"
-chmod +x "$TMPDIR/omarchy-body-metadata-test"
+  printf '# fristad:group=wrong\n'
+  printf '# fristad:name=wrong\n'
+} >"$TMPDIR/fristad-body-metadata-test"
+chmod +x "$TMPDIR/fristad-body-metadata-test"
 
-"$TMPDIR/omarchy" commands --all --json | jq -e '.commands[] | select(.route == "omarchy weird test" and .summary == "Survives malformed metadata comments")' >/dev/null
+"$TMPDIR/fristad" commands --all --json | jq -e '.commands[] | select(.route == "fristad weird test" and .summary == "Survives malformed metadata comments")' >/dev/null
 pass "unknown metadata values are non-fatal"
 
-"$TMPDIR/omarchy" commands --all --json | jq -e '.commands[] | select(.route == "omarchy partial meta test" and .summary == "Partial metadata keeps inferred route")' >/dev/null
+"$TMPDIR/fristad" commands --all --json | jq -e '.commands[] | select(.route == "fristad partial meta test" and .summary == "Partial metadata keeps inferred route")' >/dev/null
 pass "partial metadata keeps inferred fallback route"
 
-"$TMPDIR/omarchy" commands --all --json | jq -e '.commands[] | select(.route == "omarchy body metadata test" and .summary == "Run the body metadata test command")' >/dev/null
+"$TMPDIR/fristad" commands --all --json | jq -e '.commands[] | select(.route == "fristad body metadata test" and .summary == "Run the body metadata test command")' >/dev/null
 pass "metadata-looking comments after script body are ignored"
 
-output=$("$TMPDIR/omarchy" weird test)
+output=$("$TMPDIR/fristad" weird test)
 assert_output_contains "temporary metadata command dispatches" "$output" "weird-ok"
 
-output=$("$TMPDIR/omarchy" partial meta test)
+output=$("$TMPDIR/fristad" partial meta test)
 assert_output_contains "partial metadata command dispatches" "$output" "partial-ok"
 
-output=$("$TMPDIR/omarchy" body metadata test)
+output=$("$TMPDIR/fristad" body metadata test)
 assert_output_contains "body metadata command dispatches by filename" "$output" "body-metadata-ok"
 
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Subcommand metadata test\n'
-  printf '# omarchy:subcommand=use <id> — Use a thing\n'
-  printf '# omarchy:subcommand=reset — Reset the thing\n'
+  printf '# fristad:summary=Subcommand metadata test\n'
+  printf '# fristad:subcommand=use <id> — Use a thing\n'
+  printf '# fristad:subcommand=reset — Reset the thing\n'
   printf 'echo subcmd-ran\n'
-} >"$TMPDIR/omarchy-subcmd"
-chmod +x "$TMPDIR/omarchy-subcmd"
+} >"$TMPDIR/fristad-subcmd"
+chmod +x "$TMPDIR/fristad-subcmd"
 
-output=$("$TMPDIR/omarchy" subcmd --help)
-assert_output_contains "each subcommand gets its own row and summary" "$output" "omarchy subcmd use <id>  Use a thing"
-assert_output_contains "a bare subcommand gets its own row and summary" "$output" "omarchy subcmd reset     Reset the thing"
+output=$("$TMPDIR/fristad" subcmd --help)
+assert_output_contains "each subcommand gets its own row and summary" "$output" "fristad subcmd use <id>  Use a thing"
+assert_output_contains "a bare subcommand gets its own row and summary" "$output" "fristad subcmd reset     Reset the thing"
 
-output=$("$TMPDIR/omarchy" subcmd 2>&1) || true
+output=$("$TMPDIR/fristad" subcmd 2>&1) || true
 [[ $output != *"subcmd-ran"* ]] || fail "subcommands make a bare invocation show help"
 pass "subcommands make a bare invocation show help"
 
@@ -923,44 +923,44 @@ pass "subcommands make a bare invocation show help"
 # () or <> stay part of their enclosing alternative.
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Optional first alternative test\n'
-  printf '# omarchy:args=[--check] [--yes] | status | revert\n'
+  printf '# fristad:summary=Optional first alternative test\n'
+  printf '# fristad:args=[--check] [--yes] | status | revert\n'
   printf 'echo optalt-ran\n'
-} >"$TMPDIR/omarchy-optalt"
+} >"$TMPDIR/fristad-optalt"
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Repeated optional alternative test\n'
-  printf '# omarchy:args=[--item VAL]... [NAME...] | --other\n'
+  printf '# fristad:summary=Repeated optional alternative test\n'
+  printf '# fristad:args=[--item VAL]... [NAME...] | --other\n'
   printf 'echo optrepeat-ran\n'
-} >"$TMPDIR/omarchy-optrepeat"
+} >"$TMPDIR/fristad-optrepeat"
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Required alternatives test\n'
-  printf '# omarchy:args=status | set <name>\n'
+  printf '# fristad:summary=Required alternatives test\n'
+  printf '# fristad:args=status | set <name>\n'
   printf 'echo reqalt-ran\n'
-} >"$TMPDIR/omarchy-reqalt"
+} >"$TMPDIR/fristad-reqalt"
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Required grouped alternatives test\n'
-  printf '# omarchy:args=[--file <path>] (--all | <key> [fallback])\n'
+  printf '# fristad:summary=Required grouped alternatives test\n'
+  printf '# fristad:args=[--file <path>] (--all | <key> [fallback])\n'
   printf 'echo reqgroup-ran\n'
-} >"$TMPDIR/omarchy-reqgroup"
-chmod +x "$TMPDIR/omarchy-optalt" "$TMPDIR/omarchy-optrepeat" "$TMPDIR/omarchy-reqalt" "$TMPDIR/omarchy-reqgroup"
+} >"$TMPDIR/fristad-reqgroup"
+chmod +x "$TMPDIR/fristad-optalt" "$TMPDIR/fristad-optrepeat" "$TMPDIR/fristad-reqalt" "$TMPDIR/fristad-reqgroup"
 
-output=$("$TMPDIR/omarchy" optalt)
+output=$("$TMPDIR/fristad" optalt)
 assert_output_contains "bare dispatch runs when an alternative is all optional" "$output" "optalt-ran"
 
-output=$("$TMPDIR/omarchy" optrepeat)
+output=$("$TMPDIR/fristad" optrepeat)
 assert_output_contains "bare dispatch runs when an alternative uses repeated optional groups" "$output" "optrepeat-ran"
 
 status=0
-output=$("$TMPDIR/omarchy" reqalt 2>&1) || status=$?
+output=$("$TMPDIR/fristad" reqalt 2>&1) || status=$?
 (( status == 1 )) || fail "bare command where every alternative requires args exits 1"
 [[ $output != *"reqalt-ran"* ]] || fail "bare command where every alternative requires args does not run"
 assert_output_contains "bare command where every alternative requires args renders help" "$output" "Usage:"
 
 status=0
-output=$("$TMPDIR/omarchy" reqgroup 2>&1) || status=$?
+output=$("$TMPDIR/fristad" reqgroup 2>&1) || status=$?
 (( status == 1 )) || fail "bare command with required parenthesized alternatives exits 1"
 [[ $output != *"reqgroup-ran"* ]] || fail "bare command with required parenthesized alternatives does not run"
 assert_output_contains "bare command with required parenthesized alternatives renders help" "$output" "Usage:"
@@ -970,108 +970,108 @@ assert_output_contains "bare command with required parenthesized alternatives re
 # used to start a real update because only the first leftover token was checked).
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Partial resolution help test parent\n'
-  printf '# omarchy:alias=omarchy parenthelp-alias\n'
+  printf '# fristad:summary=Partial resolution help test parent\n'
+  printf '# fristad:alias=fristad parenthelp-alias\n'
   printf 'echo "parenthelp-parent-ran args=[$*]"\n'
-} >"$TMPDIR/omarchy-parenthelp"
-chmod +x "$TMPDIR/omarchy-parenthelp"
+} >"$TMPDIR/fristad-parenthelp"
+chmod +x "$TMPDIR/fristad-parenthelp"
 
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Partial resolution help test child\n'
+  printf '# fristad:summary=Partial resolution help test child\n'
   printf 'echo parenthelp-child-ran\n'
-} >"$TMPDIR/omarchy-parenthelp-child"
-chmod +x "$TMPDIR/omarchy-parenthelp-child"
+} >"$TMPDIR/fristad-parenthelp-child"
+chmod +x "$TMPDIR/fristad-parenthelp-child"
 
-output=$("$TMPDIR/omarchy" parenthelp bogus --help)
-assert_output_contains "trailing --help after an unresolved word renders help" "$output" "omarchy-parenthelp"
-assert_output_contains "partial resolution help lists related commands" "$output" "omarchy parenthelp child"
+output=$("$TMPDIR/fristad" parenthelp bogus --help)
+assert_output_contains "trailing --help after an unresolved word renders help" "$output" "fristad-parenthelp"
+assert_output_contains "partial resolution help lists related commands" "$output" "fristad parenthelp child"
 if [[ $output == *"parenthelp-parent-ran"* ]]; then
   fail "trailing --help after an unresolved word does not execute the command"
 fi
 pass "trailing --help after an unresolved word does not execute the command"
 
-output=$("$TMPDIR/omarchy" parenthelp bogus -h)
-assert_output_contains "trailing -h after an unresolved word renders help" "$output" "omarchy-parenthelp"
+output=$("$TMPDIR/fristad" parenthelp bogus -h)
+assert_output_contains "trailing -h after an unresolved word renders help" "$output" "fristad-parenthelp"
 
-output=$("$TMPDIR/omarchy" parenthelp-alias bogus --help)
-assert_output_contains "trailing --help after an unresolved word renders help via alias route" "$output" "omarchy-parenthelp"
+output=$("$TMPDIR/fristad" parenthelp-alias bogus --help)
+assert_output_contains "trailing --help after an unresolved word renders help via alias route" "$output" "fristad-parenthelp"
 if [[ $output == *"parenthelp-parent-ran"* ]]; then
   fail "trailing --help on an alias route does not execute the command"
 fi
 pass "trailing --help on an alias route does not execute the command"
 
-output=$("$TMPDIR/omarchy" parenthelp bogus --json --help)
+output=$("$TMPDIR/fristad" parenthelp bogus --json --help)
 grep -q '"ok": true' <<<"$output" || fail "--json with --help renders JSON help"
 pass "--json with --help renders JSON help"
 
-output=$("$TMPDIR/omarchy" parenthelp "explain --json output" --help)
+output=$("$TMPDIR/fristad" parenthelp "explain --json output" --help)
 assert_output_contains "a --json embedded inside one argument does not switch help to JSON" "$output" "Partial resolution help test parent"
 
-output=$("$TMPDIR/omarchy" parenthelp bogus trailing)
+output=$("$TMPDIR/fristad" parenthelp bogus trailing)
 assert_output_contains "leftover args without a help flag still forward" "$output" "parenthelp-parent-ran args=[bogus trailing]"
 
-output=$("$TMPDIR/omarchy" parenthelp run -- --help)
+output=$("$TMPDIR/fristad" parenthelp run -- --help)
 assert_output_contains "a --help behind -- belongs to the command and still forwards" "$output" "parenthelp-parent-ran args=[run -- --help]"
 
-output=$("$TMPDIR/omarchy" parenthelp --helpme x--help)
+output=$("$TMPDIR/fristad" parenthelp --helpme x--help)
 assert_output_contains "help lookalike tokens do not trigger help" "$output" "parenthelp-parent-ran args=[--helpme x--help]"
 
 # Alias and metadata-moved routes resolve by loading only the commands that can
 # own a route under their first word, then dispatch exactly like a full load.
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Fast alias test\n'
-  printf '# omarchy:aliases=omarchy fastalias | omarchy fastalias deep\n'
+  printf '# fristad:summary=Fast alias test\n'
+  printf '# fristad:aliases=fristad fastalias | fristad fastalias deep\n'
   printf 'echo "fastalias-ran args=[$*]"\n'
-} >"$TMPDIR/omarchy-zz-fastalias-target"
+} >"$TMPDIR/fristad-zz-fastalias-target"
 {
   printf '#!/bin/bash\n\n'
-  printf '# omarchy:summary=Fast group test\n'
-  printf '# omarchy:group=fastgroup\n'
-  printf '# omarchy:name=moved\n'
+  printf '# fristad:summary=Fast group test\n'
+  printf '# fristad:group=fastgroup\n'
+  printf '# fristad:name=moved\n'
   printf 'echo "fastgroup-ran args=[$*]"\n'
-} >"$TMPDIR/omarchy-zz-elsewhere"
-chmod +x "$TMPDIR/omarchy-zz-fastalias-target" "$TMPDIR/omarchy-zz-elsewhere"
+} >"$TMPDIR/fristad-zz-elsewhere"
+chmod +x "$TMPDIR/fristad-zz-fastalias-target" "$TMPDIR/fristad-zz-elsewhere"
 
-output=$("$TMPDIR/omarchy" fastalias one two)
+output=$("$TMPDIR/fristad" fastalias one two)
 assert_output_contains "an alias route dispatches with its arguments" "$output" "fastalias-ran args=[one two]"
-output=$("$TMPDIR/omarchy" fastalias deep three)
+output=$("$TMPDIR/fristad" fastalias deep three)
 assert_output_contains "the longest alias route wins" "$output" "fastalias-ran args=[three]"
-output=$("$TMPDIR/omarchy" fastgroup moved four)
+output=$("$TMPDIR/fristad" fastgroup moved four)
 assert_output_contains "a metadata-moved route dispatches" "$output" "fastgroup-ran args=[four]"
-output=$("$TMPDIR/omarchy" fastalias --help)
-assert_output_contains "help on an alias route still renders from the full table" "$output" "omarchy-zz-fastalias-target"
+output=$("$TMPDIR/fristad" fastalias --help)
+assert_output_contains "help on an alias route still renders from the full table" "$output" "fristad-zz-fastalias-target"
 
 # The candidates-only path must agree with a full load on every edge of the
 # metadata parser: tabs in an alias count as spaces, and colliding routes are
 # won by whichever command the full load's glob registers first.
 {
-  printf '#!/bin/bash\n\n# omarchy:summary=Tab alias root\n# omarchy:aliases=omarchy tabroute\n'
+  printf '#!/bin/bash\n\n# fristad:summary=Tab alias root\n# fristad:aliases=fristad tabroute\n'
   printf 'echo "tabroute-root-ran args=[$*]"\n'
-} >"$TMPDIR/omarchy-zz-tabroute-root"
+} >"$TMPDIR/fristad-zz-tabroute-root"
 {
-  printf '#!/bin/bash\n\n# omarchy:summary=Tab alias deep\n# omarchy:aliases=omarchy\ttabroute deep\n'
+  printf '#!/bin/bash\n\n# fristad:summary=Tab alias deep\n# fristad:aliases=fristad\ttabroute deep\n'
   printf 'echo "tabroute-deep-ran args=[$*]"\n'
-} >"$TMPDIR/omarchy-zz-tabroute-deep"
+} >"$TMPDIR/fristad-zz-tabroute-deep"
 {
-  printf '#!/bin/bash\n\n# omarchy:summary=Collision first\n# omarchy:aliases=omarchy collideprobe\n'
+  printf '#!/bin/bash\n\n# fristad:summary=Collision first\n# fristad:aliases=fristad collideprobe\n'
   printf 'echo "collide-a-b-ran"\n'
-} >"$TMPDIR/omarchy-zz-a-b"
+} >"$TMPDIR/fristad-zz-a-b"
 {
-  printf '#!/bin/bash\n\n# omarchy:summary=Collision second\n# omarchy:aliases=omarchy collideprobe\n'
+  printf '#!/bin/bash\n\n# fristad:summary=Collision second\n# fristad:aliases=fristad collideprobe\n'
   printf 'echo "collide-aa-ran"\n'
-} >"$TMPDIR/omarchy-zz-aa"
-chmod +x "$TMPDIR"/omarchy-zz-tabroute-* "$TMPDIR/omarchy-zz-a-b" "$TMPDIR/omarchy-zz-aa"
+} >"$TMPDIR/fristad-zz-aa"
+chmod +x "$TMPDIR"/fristad-zz-tabroute-* "$TMPDIR/fristad-zz-a-b" "$TMPDIR/fristad-zz-aa"
 
-output=$("$TMPDIR/omarchy" tabroute deep payload)
+output=$("$TMPDIR/fristad" tabroute deep payload)
 assert_output_contains "a tab-separated alias still wins as the longer route" "$output" "tabroute-deep-ran args=[payload]"
 
 for locale in C "$(locale -a 2>/dev/null | grep -iE '^en_US\.utf-?8$' | head -1)"; do
   [[ -n $locale ]] || continue
-  ran=$(LC_ALL=$locale "$TMPDIR/omarchy" collideprobe)
-  helped=$(LC_ALL=$locale "$TMPDIR/omarchy" collideprobe --help)
-  expected=$( [[ $helped == *omarchy-zz-aa* ]] && echo collide-aa-ran || echo collide-a-b-ran )
+  ran=$(LC_ALL=$locale "$TMPDIR/fristad" collideprobe)
+  helped=$(LC_ALL=$locale "$TMPDIR/fristad" collideprobe --help)
+  expected=$( [[ $helped == *fristad-zz-aa* ]] && echo collide-aa-ran || echo collide-a-b-ran )
   [[ $ran == "$expected" ]] || fail "a colliding alias runs the command help names under LC_ALL=$locale"
 done
 pass "a colliding alias runs the command help names"
@@ -1082,28 +1082,28 @@ pass "a colliding alias runs the command help names"
 # Root reads through the permission, so this check only means something for
 # an ordinary user.
 if (( EUID != 0 )); then
-  printf '#!/bin/bash\n\n# omarchy:summary=Unreadable unrelated command\necho unrelated\n' >"$TMPDIR/omarchy-zz-unreadable"
-  chmod 111 "$TMPDIR/omarchy-zz-unreadable"
-  stderr=$("$TMPDIR/omarchy" fastalias one 2>&1 >/dev/null)
+  printf '#!/bin/bash\n\n# fristad:summary=Unreadable unrelated command\necho unrelated\n' >"$TMPDIR/fristad-zz-unreadable"
+  chmod 111 "$TMPDIR/fristad-zz-unreadable"
+  stderr=$("$TMPDIR/fristad" fastalias one 2>&1 >/dev/null)
   [[ $stderr != *"Permission denied"* ]] || fail "an alias dispatch reads only the commands that can own its route"
-  stderr=$("$TMPDIR/omarchy" fastalias --help 2>&1 >/dev/null)
+  stderr=$("$TMPDIR/fristad" fastalias --help 2>&1 >/dev/null)
   [[ $stderr == *"Permission denied"* ]] || fail "alias help still loads the whole table"
-  chmod 755 "$TMPDIR/omarchy-zz-unreadable"
-  rm -f "$TMPDIR/omarchy-zz-unreadable"
+  chmod 755 "$TMPDIR/fristad-zz-unreadable"
+  rm -f "$TMPDIR/fristad-zz-unreadable"
   pass "an alias dispatch reads only the commands that can own its route"
 
   # An unreadable executable earlier in the sorted glob must not abort the
   # batch header scan and hide subsequent readable commands.
-  printf '#!/bin/bash\n\n# omarchy:summary=Unreadable first command\necho unreadable\n' >"$TMPDIR/omarchy-aa-unreadable"
-  printf '#!/bin/bash\n\n# omarchy:summary=Readable later command\necho readable\n' >"$TMPDIR/omarchy-zz-readable"
-  chmod 111 "$TMPDIR/omarchy-aa-unreadable"
-  chmod 755 "$TMPDIR/omarchy-zz-readable"
-  output=$("$TMPDIR/omarchy" commands 2>"$TMPDIR/unreadable.err")
+  printf '#!/bin/bash\n\n# fristad:summary=Unreadable first command\necho unreadable\n' >"$TMPDIR/fristad-aa-unreadable"
+  printf '#!/bin/bash\n\n# fristad:summary=Readable later command\necho readable\n' >"$TMPDIR/fristad-zz-readable"
+  chmod 111 "$TMPDIR/fristad-aa-unreadable"
+  chmod 755 "$TMPDIR/fristad-zz-readable"
+  output=$("$TMPDIR/fristad" commands 2>"$TMPDIR/unreadable.err")
   [[ $(<"$TMPDIR/unreadable.err") == *"Permission denied"* ]] ||
     fail "an unreadable command still reports permission denied" "$(<"$TMPDIR/unreadable.err")"
-  assert_output_contains "an unreadable command does not hide later commands" "$output" "omarchy zz readable"
-  chmod 755 "$TMPDIR/omarchy-aa-unreadable"
-  rm -f "$TMPDIR/omarchy-aa-unreadable" "$TMPDIR/omarchy-zz-readable" "$TMPDIR/unreadable.err"
+  assert_output_contains "an unreadable command does not hide later commands" "$output" "fristad zz readable"
+  chmod 755 "$TMPDIR/fristad-aa-unreadable"
+  rm -f "$TMPDIR/fristad-aa-unreadable" "$TMPDIR/fristad-zz-readable" "$TMPDIR/unreadable.err"
 fi
 
 # The same guarantee against the real command table, timed: an alias dispatch
@@ -1115,9 +1115,9 @@ cp -a "$ROOT/bin/." "$ROUTER_BIN/"
 # The real header, so the alias resolves as shipped, over a body that takes no
 # screenshot.
 {
-  awk 'NR == 1 || /^#/ || /^[[:space:]]*$/ { print; next } { exit }' "$ROOT/bin/omarchy-capture-screenshot"
+  awk 'NR == 1 || /^#/ || /^[[:space:]]*$/ { print; next } { exit }' "$ROOT/bin/fristad-capture-screenshot"
   printf 'echo screenshot-stub-ran\n'
-} >"$ROUTER_BIN/omarchy-capture-screenshot"
+} >"$ROUTER_BIN/fristad-capture-screenshot"
 
 # Timed on CLOCK_MONOTONIC at microsecond resolution: this suite runs in the
 # first minute of a CI VM (when time sync can step the wall clock EPOCHREALTIME
@@ -1138,13 +1138,13 @@ print(best)
 PY
 }
 
-[[ $("$ROUTER_BIN/omarchy" screenshot) == "screenshot-stub-ran" ]] || fail "omarchy screenshot dispatches to the capture command"
-alias_us=$(fastest_us "$ROUTER_BIN/omarchy" screenshot) || fail "timing alias dispatch failed"
-full_us=$(fastest_us "$ROUTER_BIN/omarchy" screenshot --help) || fail "timing full command table load failed"
+[[ $("$ROUTER_BIN/fristad" screenshot) == "screenshot-stub-ran" ]] || fail "fristad screenshot dispatches to the capture command"
+alias_us=$(fastest_us "$ROUTER_BIN/fristad" screenshot) || fail "timing alias dispatch failed"
+full_us=$(fastest_us "$ROUTER_BIN/fristad" screenshot --help) || fail "timing full command table load failed"
 alias_ms=$(printf '%d.%d' "$(( alias_us / 1000 ))" "$(( (alias_us % 1000) / 100 ))")
 full_ms=$(printf '%d.%d' "$(( full_us / 1000 ))" "$(( (full_us % 1000) / 100 ))")
 if (( alias_us * 2 > full_us )); then
-  printf 'omarchy screenshot took %sms; loading the whole table for its help took %sms.\n' "$alias_ms" "$full_ms" >&2
+  printf 'fristad screenshot took %sms; loading the whole table for its help took %sms.\n' "$alias_ms" "$full_ms" >&2
   fail "an alias dispatch costs a fraction of loading the whole command table"
 fi
 pass "an alias dispatch costs a fraction of loading the whole command table (${alias_ms}ms vs ${full_ms}ms)"
@@ -1153,124 +1153,124 @@ pass "an alias dispatch costs a fraction of loading the whole command table (${a
 # working directory or treat glob metacharacters in arguments as wildcards.
 make_tmpdir GLOB_PWD
 : >"$GLOB_PWD/i"
-output=$(cd "$GLOB_PWD" && "$ROOT/bin/omarchy" hw --help)
-assert_output_contains "prefix help does not glob against files in PWD" "$output" "omarchy hw asus rog"
+output=$(cd "$GLOB_PWD" && "$ROOT/bin/fristad" hw --help)
+assert_output_contains "prefix help does not glob against files in PWD" "$output" "fristad hw asus rog"
 
-if output=$("$ROOT/bin/omarchy" '*' 2>&1); then
+if output=$("$ROOT/bin/fristad" '*' 2>&1); then
   fail "wildcard input must not match prefix help"
 fi
-assert_output_contains "wildcard input reports unknown command" "$output" "Unknown Omarchy command"
+assert_output_contains "wildcard input reports unknown command" "$output" "Unknown Fristad command"
 
-# A dev-linked checkout runs bin/omarchy outside /usr/bin while separately
-# packaged binaries (such as omarchy-boot-selftest) still live in /usr/bin.
+# A dev-linked checkout runs bin/fristad outside /usr/bin while separately
+# packaged binaries (such as fristad-boot-selftest) still live in /usr/bin.
 make_tmpdir DEV_BIN
 make_tmpdir SYS_BIN
-ln -s "$CLI" "$DEV_BIN/omarchy"
+ln -s "$CLI" "$DEV_BIN/fristad"
 
-cat >"$DEV_BIN/omarchy-boot-rebuild" <<'EOF'
+cat >"$DEV_BIN/fristad-boot-rebuild" <<'EOF'
 #!/bin/bash
 
-# omarchy:summary=Checkout boot rebuild
+# fristad:summary=Checkout boot rebuild
 echo "checkout-boot-rebuild args=[$*]"
 EOF
 
-cat >"$SYS_BIN/omarchy-boot-rebuild" <<'EOF'
+cat >"$SYS_BIN/fristad-boot-rebuild" <<'EOF'
 #!/bin/bash
 
-# omarchy:summary=Packaged boot rebuild
-# omarchy:alias=omarchy stale-rebuild
+# fristad:summary=Packaged boot rebuild
+# fristad:alias=fristad stale-rebuild
 echo "system-boot-rebuild args=[$*]"
 EOF
 
-cat >"$SYS_BIN/omarchy-boot-selftest" <<'EOF'
+cat >"$SYS_BIN/fristad-boot-selftest" <<'EOF'
 #!/bin/bash
 echo "system-boot-selftest args=[$*]"
 EOF
 
-cat >"$SYS_BIN/omarchy-sys-probe" <<'EOF'
+cat >"$SYS_BIN/fristad-sys-probe" <<'EOF'
 #!/bin/bash
 
-# omarchy:summary=Packaged alias command
-# omarchy:alias=omarchy sysprobe
+# fristad:summary=Packaged alias command
+# fristad:alias=fristad sysprobe
 echo "system-probe args=[$*]"
 EOF
 
-chmod +x "$DEV_BIN/omarchy-boot-rebuild" \
-  "$SYS_BIN/omarchy-boot-rebuild" "$SYS_BIN/omarchy-boot-selftest" "$SYS_BIN/omarchy-sys-probe"
+chmod +x "$DEV_BIN/fristad-boot-rebuild" \
+  "$SYS_BIN/fristad-boot-rebuild" "$SYS_BIN/fristad-boot-selftest" "$SYS_BIN/fristad-sys-probe"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot --help)
-assert_output_contains "dev-linked group help discovers packaged binaries in system bin" "$output" "omarchy boot selftest"
+output=$(FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" boot --help)
+assert_output_contains "dev-linked group help discovers packaged binaries in system bin" "$output" "fristad boot selftest"
 assert_output_contains "dev-linked group help keeps checkout metadata for duplicates" "$output" "Checkout boot rebuild"
 if [[ $output == *"Packaged boot rebuild"* ]]; then
   fail "dev-linked group help does not duplicate shadowed system binaries"
 fi
 pass "dev-linked group help does not duplicate shadowed system binaries"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot selftest status)
+output=$(FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" boot selftest status)
 assert_output_contains "dev-linked router dispatches separately packaged system binaries" "$output" "system-boot-selftest args=[status]"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot selftest --help)
-assert_output_contains "dev-linked command help resolves separately packaged system binaries" "$output" "omarchy-boot-selftest"
+output=$(FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" boot selftest --help)
+assert_output_contains "dev-linked command help resolves separately packaged system binaries" "$output" "fristad-boot-selftest"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot rebuild --all)
+output=$(FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" boot rebuild --all)
 assert_output_contains "checkout binary overrides duplicate system binary" "$output" "checkout-boot-rebuild args=[--all]"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" sysprobe check)
+output=$(FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" sysprobe check)
 assert_output_contains "dev-linked alias dispatch discovers system binaries" "$output" "system-probe args=[check]"
 
-if OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" stale-rebuild >/dev/null 2>&1; then
+if FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" stale-rebuild >/dev/null 2>&1; then
   fail "a shadowed system binary does not leak stale aliases"
 fi
 pass "a shadowed system binary does not leak stale aliases"
 
-OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" commands --json |
-  jq -e '([.commands[] | select(.binary == "omarchy-boot-selftest")] | length == 1) and ([.commands[] | select(.binary == "omarchy-boot-rebuild" and .summary == "Checkout boot rebuild")] | length == 1)' >/dev/null ||
+FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" commands --json |
+  jq -e '([.commands[] | select(.binary == "fristad-boot-selftest")] | length == 1) and ([.commands[] | select(.binary == "fristad-boot-rebuild" and .summary == "Checkout boot rebuild")] | length == 1)' >/dev/null ||
   fail "commands --json merges system binaries with checkout precedence"
 pass "commands --json merges system binaries with checkout precedence"
 
-OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" commands --check >/dev/null
+FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" commands --check >/dev/null
 pass "commands --check stays scoped to the checkout when compiled system binaries exist"
 
-cat >"$DEV_BIN/omarchy-boot-selftest" <<'EOF'
+cat >"$DEV_BIN/fristad-boot-selftest" <<'EOF'
 #!/bin/bash
 
-# omarchy:summary=Checkout boot selftest override
+# fristad:summary=Checkout boot selftest override
 echo "checkout-boot-selftest args=[$*]"
 EOF
-chmod +x "$DEV_BIN/omarchy-boot-selftest"
+chmod +x "$DEV_BIN/fristad-boot-selftest"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot selftest status)
+output=$(FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/fristad" boot selftest status)
 assert_output_contains "a checkout binary of the same name overrides a system binary" "$output" "checkout-boot-selftest args=[status]"
 
 make_tmpdir PACKAGED_BIN
 
-cat >"$DEV_BIN/omarchy-boot-rename-probe" <<'EOF'
+cat >"$DEV_BIN/fristad-boot-rename-probe" <<'EOF'
 #!/bin/bash
 
-# omarchy:summary=Renamed checkout command
-# omarchy:alias=omarchy boot old-probe
+# fristad:summary=Renamed checkout command
+# fristad:alias=fristad boot old-probe
 echo checkout-alias
 EOF
-cat >"$SYS_BIN/omarchy-boot-old-probe" <<'EOF'
+cat >"$SYS_BIN/fristad-boot-old-probe" <<'EOF'
 #!/bin/bash
 
-# omarchy:summary=Old packaged runtime command
+# fristad:summary=Old packaged runtime command
 echo stale-package
 EOF
-cp "$SYS_BIN/omarchy-boot-old-probe" "$SYS_BIN/omarchy-retired-probe"
-chmod +x "$DEV_BIN/omarchy-boot-rename-probe" "$SYS_BIN/omarchy-boot-old-probe" "$SYS_BIN/omarchy-retired-probe"
-ln -s "$SYS_BIN/omarchy-boot-old-probe" "$PACKAGED_BIN/omarchy-boot-old-probe"
-ln -s "$SYS_BIN/omarchy-retired-probe" "$PACKAGED_BIN/omarchy-retired-probe"
+cp "$SYS_BIN/fristad-boot-old-probe" "$SYS_BIN/fristad-retired-probe"
+chmod +x "$DEV_BIN/fristad-boot-rename-probe" "$SYS_BIN/fristad-boot-old-probe" "$SYS_BIN/fristad-retired-probe"
+ln -s "$SYS_BIN/fristad-boot-old-probe" "$PACKAGED_BIN/fristad-boot-old-probe"
+ln -s "$SYS_BIN/fristad-retired-probe" "$PACKAGED_BIN/fristad-retired-probe"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" OMARCHY_PACKAGED_BIN_DIR="$PACKAGED_BIN" "$DEV_BIN/omarchy" boot old-probe)
+output=$(FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" FRISTAD_PACKAGED_BIN_DIR="$PACKAGED_BIN" "$DEV_BIN/fristad" boot old-probe)
 assert_output_contains "a renamed checkout command's alias beats the installed runtime copy" "$output" "checkout-alias"
 
-if OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" OMARCHY_PACKAGED_BIN_DIR="$PACKAGED_BIN" "$DEV_BIN/omarchy" retired probe >/dev/null 2>&1; then
+if FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" FRISTAD_PACKAGED_BIN_DIR="$PACKAGED_BIN" "$DEV_BIN/fristad" retired probe >/dev/null 2>&1; then
   fail "a deleted checkout command does not dispatch from the installed runtime"
 fi
 pass "a deleted checkout command does not dispatch from the installed runtime"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" OMARCHY_PACKAGED_BIN_DIR="$PACKAGED_BIN" "$DEV_BIN/omarchy" commands --json)
-jq -e 'all(.commands[]; .binary != "omarchy-retired-probe" and .binary != "omarchy-boot-old-probe")' <<<"$output" >/dev/null ||
+output=$(FRISTAD_SYSTEM_BIN_DIR="$SYS_BIN" FRISTAD_PACKAGED_BIN_DIR="$PACKAGED_BIN" "$DEV_BIN/fristad" commands --json)
+jq -e 'all(.commands[]; .binary != "fristad-retired-probe" and .binary != "fristad-boot-old-probe")' <<<"$output" >/dev/null ||
   fail "command listings omit installed runtime copies"
 pass "command listings omit installed runtime copies"

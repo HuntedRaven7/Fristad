@@ -8,7 +8,7 @@ test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
 etc="$test_tmp/etc"
-omarchy_hooks="base udev keyboard autodetect omarchy-splash microcode modconf kms keymap consolefont block encrypt filesystems fsck omarchy-snapshot-overlay omarchy-restore"
+fristad_hooks="base udev keyboard autodetect fristad-splash microcode modconf kms keymap consolefont block encrypt filesystems fsck fristad-snapshot-overlay fristad-restore"
 
 # The kernel being built, as modinfo answers for it.
 cat >"$test_tmp/modinfo" <<'SH'
@@ -25,10 +25,10 @@ SH
 chmod +x "$test_tmp/modinfo"
 
 # The system's tools, less the boot splash's runtime, which the baseline checks
-# for before naming omarchy-splash, and less an installed Omarchy's commands.
+# for before naming fristad-splash, and less an installed Fristad's commands.
 mkdir -p "$test_tmp/tools" "$test_tmp/fixture/bin"
 ln -s /usr/bin/* "$test_tmp/tools/"
-rm -f "$test_tmp/tools/sway" "$test_tmp/tools/seatd-launch" "$test_tmp/tools/quickshell" "$test_tmp"/tools/omarchy-*
+rm -f "$test_tmp/tools/sway" "$test_tmp/tools/seatd-launch" "$test_tmp/tools/quickshell" "$test_tmp"/tools/fristad-*
 cp "$test_tmp/modinfo" "$test_tmp/fixture/bin/"
 for command in sway seatd-launch quickshell; do
   printf '#!/bin/bash\n' >"$test_tmp/fixture/bin/$command"
@@ -92,20 +92,20 @@ assert_hooks() {
 }
 
 new_etc
-assert_hooks "x86 starts from the Omarchy baseline" "$omarchy_hooks"
-assert_hooks "without the detector the Omarchy baseline stays" "$omarchy_hooks"
+assert_hooks "x86 starts from the Fristad baseline" "$fristad_hooks"
+assert_hooks "without the detector the Fristad baseline stays" "$fristad_hooks"
 rm "$test_tmp/fixture/bin/seatd-launch"
-assert_hooks "without the splash's runtime yet, Plymouth draws the prompt" "${omarchy_hooks/omarchy-splash/plymouth}"
+assert_hooks "without the splash's runtime yet, Plymouth draws the prompt" "${fristad_hooks/fristad-splash/plymouth}"
 cp "$test_tmp/fixture/bin/sway" "$test_tmp/fixture/bin/seatd-launch"
 
 # Drop-ins keep their own hook and module additions.
 drop_in 50-example.conf <<<'HOOKS+=(example-late)'
-assert_hooks "a platform fragment's hooks survive" "$omarchy_hooks example-late"
+assert_hooks "a platform fragment's hooks survive" "$fristad_hooks example-late"
 rm "$etc/mkinitcpio.conf.d/50-example.conf"
 
 # A Latin layout reaches the image, a non-Latin layout stays out.
 printf 'KEYMAP=us\nXKBLAYOUT=us\n' >"$vconsole"
-assert_composed "a Latin layout includes vconsole.conf" "$omarchy_hooks" "thunderbolt" "$vconsole"
+assert_composed "a Latin layout includes vconsole.conf" "$fristad_hooks" "thunderbolt" "$vconsole"
 printf 'KEYMAP=ru\nXKBLAYOUT=ru\n' >"$vconsole"
-assert_composed "a non-Latin layout leaves vconsole.conf out" "$omarchy_hooks" "thunderbolt" ""
+assert_composed "a non-Latin layout leaves vconsole.conf out" "$fristad_hooks" "thunderbolt" ""
 : >"$vconsole"

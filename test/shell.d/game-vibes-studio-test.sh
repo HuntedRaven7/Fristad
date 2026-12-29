@@ -40,8 +40,8 @@ listeners.keyup({ code: 'KeyJ' });  // Studio releases held keys by code on blur
 assert.equal(cardsInput.isHeld('deal'), false);
 const tmpHome = fs.mkdtempSync(path.join(os.tmpdir(), 'vibes-test-home-'));
 const tmpState = path.join(tmpHome, '.local', 'state');
-fs.mkdirSync(path.join(tmpState, 'omarchy', 'agent-local'), { recursive: true });
-fs.writeFileSync(path.join(tmpState, 'omarchy', 'agent-local', 'network.json'), JSON.stringify({ schema: 1, updated_ms: Date.now(), models: {} }));
+fs.mkdirSync(path.join(tmpState, 'fristad', 'agent-local'), { recursive: true });
+fs.writeFileSync(path.join(tmpState, 'fristad', 'agent-local', 'network.json'), JSON.stringify({ schema: 1, updated_ms: Date.now(), models: {} }));
 const tmpRuntime = fs.mkdtempSync(path.join(os.tmpdir(), 'vibes-test-run-'));
 const demoDir = path.join(tmpHome, 'Games', 'vibes', 'demo-test');
 fs.mkdirSync(demoDir, { recursive: true });
@@ -59,7 +59,7 @@ const server = spawn(
   process.execPath,
   [path.join(root, 'default/games/vibes-server.mjs'), '--ready-file', '/dev/stdout', '--no-idle-exit'],
   {
-    env: { ...process.env, OMARCHY_PATH: root, HOME: tmpHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime },
+    env: { ...process.env, FRISTAD_PATH: root, HOME: tmpHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime },
     stdio: ['ignore', 'pipe', 'pipe'],
   }
 );
@@ -237,7 +237,7 @@ try {
   assert.match(reloadedEvent, /"game":"demo-test"/);
 
   // Runtime IPC file is strictly owner-only (0600), and /ipc/open rejects when no SSE client is connected.
-  const runtimePath = path.join(tmpRuntime, 'omarchy-game-vibes.json');
+  const runtimePath = path.join(tmpRuntime, 'fristad-game-vibes.json');
   const mode = fs.statSync(runtimePath).mode & 0o777;
   assert.equal(mode, 0o600);
   const { ipcToken } = JSON.parse(fs.readFileSync(runtimePath, 'utf8'));
@@ -325,7 +325,7 @@ printf '{"event":"result","result":{"status":"SUCCESS","response":"Built Malibu 
     process.execPath,
     [path.join(root, 'default/games/vibes-server.mjs'), '--ready-file', '/dev/stdout', '--no-idle-exit'],
     {
-      env: { ...process.env, OMARCHY_PATH: root, HOME: tmpHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime, PATH: `${mockBin}:${process.env.PATH}` },
+      env: { ...process.env, FRISTAD_PATH: root, HOME: tmpHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime, PATH: `${mockBin}:${process.env.PATH}` },
       stdio: ['ignore', 'pipe', 'pipe'],
     }
   );
@@ -395,20 +395,20 @@ printf '{"event":"result","result":{"status":"SUCCESS","response":"Built Malibu 
     fs.rmSync(mockBin, { recursive: true, force: true });
   }
 
-  // Stopped local models must be started via omarchy-models-warmup before launching pi.
+  // Stopped local models must be started via fristad-models-warmup before launching pi.
   const localRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'vibes-local-root-'));
   const localBin = path.join(localRoot, 'bin');
   const warmupLog = path.join(localRoot, 'order.log');
   fs.mkdirSync(localBin, { recursive: true });
   fs.symlinkSync(path.join(root, 'default'), path.join(localRoot, 'default'));
-  fs.writeFileSync(path.join(localBin, 'omarchy-models'), `#!/bin/bash
+  fs.writeFileSync(path.join(localBin, 'fristad-models'), `#!/bin/bash
 if [[ "$1" == "status" ]]; then
   printf '{"last":"stopped-demo","models":{"stopped-demo":{"recipe":"stopped-demo","unit":"inactive","sub_state":"dead"}}}\\n'
 elif [[ "$1" == "overlay" ]]; then
-  printf '/tmp/ext.ts\\nomarchy-local\\nstopped-demo\\n'
+  printf '/tmp/ext.ts\\nfristad-local\\nstopped-demo\\n'
 fi
 `, { mode: 0o755 });
-  fs.writeFileSync(path.join(localBin, 'omarchy-models-warmup'), `#!/bin/bash
+  fs.writeFileSync(path.join(localBin, 'fristad-models-warmup'), `#!/bin/bash
 printf 'warmup:%s\\n' "$1" >> "${warmupLog}"
 `, { mode: 0o755 });
   fs.writeFileSync(path.join(localBin, 'pi'), `#!/bin/bash
@@ -422,7 +422,7 @@ printf '{"type":"message_update","assistantMessageEvent":{"type":"text_delta","c
     process.execPath,
     [path.join(localRoot, 'default/games/vibes-server.mjs'), '--ready-file', '/dev/stdout', '--no-idle-exit'],
     {
-      env: { ...process.env, OMARCHY_PATH: localRoot, HOME: tmpHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime, PATH: `${localBin}:${process.env.PATH}` },
+      env: { ...process.env, FRISTAD_PATH: localRoot, HOME: tmpHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime, PATH: `${localBin}:${process.env.PATH}` },
       stdio: ['ignore', 'pipe', 'pipe'],
     }
   );
@@ -489,7 +489,7 @@ printf '{"type":"message_update","assistantMessageEvent":{"type":"text_delta","c
     fs.rmSync(localRoot, { recursive: true, force: true });
   }
 
-  // Unconfigured Pi (Omarchy's base package) and non-text/installing/removing local models
+  // Unconfigured Pi (Fristad's base package) and non-text/installing/removing local models
   // must NOT count as available agents, while a configured Pi lists its models from `pi --list-models`
   // and drops cached models once credentials are removed.
   const piRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'vibes-pi-root-'));
@@ -498,7 +498,7 @@ printf '{"type":"message_update","assistantMessageEvent":{"type":"text_delta","c
   const piModelsFlag = path.join(piRoot, 'pi-models-ready');
   fs.mkdirSync(piBin, { recursive: true });
   fs.symlinkSync(path.join(root, 'default'), path.join(piRoot, 'default'));
-  fs.writeFileSync(path.join(piBin, 'omarchy-models'), `#!/bin/bash
+  fs.writeFileSync(path.join(piBin, 'fristad-models'), `#!/bin/bash
 if [[ "$1" == "status" ]]; then
   printf '{"models":{"flux-img":{"recipe":"flux-img","kind":"image","unit":"inactive"},"dl-text":{"recipe":"dl-text","kind":"text","unit":"installing"},"rm-text":{"recipe":"rm-text","kind":"text","unit":"removing"}}}\\n'
 fi
@@ -517,7 +517,7 @@ fi
     process.execPath,
     [path.join(piRoot, 'default/games/vibes-server.mjs'), '--ready-file', '/dev/stdout', '--no-idle-exit', '--agent', 'local', '--model', 'host/paired-qwen'],
     {
-      env: { OMARCHY_PATH: piRoot, HOME: piHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime, PATH: piBin },
+      env: { FRISTAD_PATH: piRoot, HOME: piHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime, PATH: piBin },
       stdio: ['ignore', 'pipe', 'pipe'],
     }
   );
@@ -579,17 +579,17 @@ fi
   const netLog = path.join(netRoot, 'calls.log');
   fs.mkdirSync(netBin, { recursive: true });
   fs.symlinkSync(path.join(root, 'default'), path.join(netRoot, 'default'));
-  fs.writeFileSync(path.join(netBin, 'omarchy-models'), `#!/bin/bash
+  fs.writeFileSync(path.join(netBin, 'fristad-models'), `#!/bin/bash
 if [[ "$1" == "status" ]]; then
   printf '{"models":{}}\\n'
 elif [[ "$1" == "network" ]]; then
   printf '%s\n' '{"schema":1,"models":{"spark1/deepseek-pair":{"recipe":"deepseek-pair","name":"DeepSeek Flash","kind":"text","unit":"active","host":"spark1","paired":true,"offline":""},"spark1/flux-img":{"recipe":"flux-img","name":"FLUX","kind":"image","unit":"active","host":"spark1","paired":true,"offline":""},"spark2/unpaired-llm":{"recipe":"unpaired-llm","name":"Unpaired","kind":"text","unit":"active","host":"spark2","paired":false,"offline":""},"spark3/offline-llm":{"recipe":"offline-llm","name":"Offline","kind":"text","unit":"active","host":"spark3","paired":true,"offline":"offline"},"spark4/stopped-llm":{"recipe":"stopped-llm","name":"Stopped","kind":"text","unit":"inactive","host":"spark4","paired":true,"offline":""}}}'
 elif [[ "$1" == "overlay" ]]; then
   printf 'overlay:%s\\n' "$*" >> "${netLog}"
-  printf '/tmp/net-ext.ts\\nomarchy-local-spark1\\ndeepseek-pair\\n'
+  printf '/tmp/net-ext.ts\\nfristad-local-spark1\\ndeepseek-pair\\n'
 fi
 `, { mode: 0o755 });
-  fs.writeFileSync(path.join(netBin, 'omarchy-models-warmup'), `#!/bin/bash
+  fs.writeFileSync(path.join(netBin, 'fristad-models-warmup'), `#!/bin/bash
 printf 'warmup:%s\\n' "$*" >> "${netLog}"
 `, { mode: 0o755 });
   fs.writeFileSync(path.join(netBin, 'pi'), `#!/bin/bash
@@ -600,7 +600,7 @@ printf '{"type":"message_update","assistantMessageEvent":{"type":"text_delta","c
     process.execPath,
     [path.join(netRoot, 'default/games/vibes-server.mjs'), '--ready-file', '/dev/stdout', '--no-idle-exit'],
     {
-      env: { OMARCHY_PATH: netRoot, HOME: netHome, XDG_STATE_HOME: netState, XDG_RUNTIME_DIR: tmpRuntime, PATH: netBin },
+      env: { FRISTAD_PATH: netRoot, HOME: netHome, XDG_STATE_HOME: netState, XDG_RUNTIME_DIR: tmpRuntime, PATH: netBin },
       stdio: ['ignore', 'pipe', 'pipe'],
     }
   );
@@ -643,7 +643,7 @@ printf '{"type":"message_update","assistantMessageEvent":{"type":"text_delta","c
     const netCalls = fs.readFileSync(netLog, 'utf8');
     assert.ok(!netCalls.includes('warmup:'), 'network-shared model must not invoke local warmup');
     assert.match(netCalls, /overlay:overlay pi spark1\/deepseek-pair/);
-    assert.match(netCalls, /pi:.*--provider omarchy-local-spark1 --model deepseek-pair/);
+    assert.match(netCalls, /pi:.*--provider fristad-local-spark1 --model deepseek-pair/);
   } finally {
     srvNet.kill('SIGTERM');
     fs.rmSync(netRoot, { recursive: true, force: true });
@@ -707,7 +707,7 @@ printf '{"type":"message_update","assistantMessageEvent":{"type":"text_delta","c
     process.execPath,
     [path.join(root, 'default/games/vibes-server.mjs'), '--ready-file', '/dev/stdout', '--no-idle-exit'],
     {
-      env: { ...process.env, OMARCHY_PATH: root, HOME: tmpHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime, OPENAI_API_KEY: 'sk-test', PATH: `${streamBin}:${process.env.PATH}` },
+      env: { ...process.env, FRISTAD_PATH: root, HOME: tmpHome, XDG_STATE_HOME: tmpState, XDG_RUNTIME_DIR: tmpRuntime, OPENAI_API_KEY: 'sk-test', PATH: `${streamBin}:${process.env.PATH}` },
       stdio: ['ignore', 'pipe', 'pipe'],
     }
   );

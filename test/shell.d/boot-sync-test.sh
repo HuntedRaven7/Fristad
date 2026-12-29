@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-boot-sync's sync publishes one boot image per installed kernel and a
+# fristad-boot-sync's sync publishes one boot image per installed kernel and a
 # profile per snapshot, from the boot store to the ESP. Run whole here, against
 # a store, a btrfs top level and an ESP in directories, with ukify stubbed.
 
@@ -28,7 +28,7 @@ SH
 chmod +x "$test_tmp/bin/ukify" "$test_tmp/bin/pacman"
 
 ns=01234567
-file_of() { echo "omarchy-$ns-$1.efi"; }
+file_of() { echo "fristad-$ns-$1.efi"; }
 
 # An image in the store: name, pkgbase, kernel version.
 add_image() {
@@ -48,7 +48,7 @@ install_kernel() {
 # A snapshot of a root, pinned to an image.
 add_snapshot() {
   mkdir -p "$1/.snapshots/$2/snapshot"
-  echo "$3" >"$1/.snapshots/$2/omarchy-boot-image"
+  echo "$3" >"$1/.snapshots/$2/fristad-boot-image"
   printf '<snapshot><description>test</description><date>2026-11-01 10:00:00</date></snapshot>\n' >"$1/.snapshots/$2/info.xml"
 }
 
@@ -57,17 +57,17 @@ new_machine() {
   mkdir -p "$test_tmp/store/current" "$test_tmp/esp"
   echo "${ns}89abcdef0123456789abcdef" >"$test_tmp/machine-id"
   : >"$test_tmp/store/state"
-  add_image live linux-omarchy 7.2
-  ln -s ../images/live "$test_tmp/store/current/linux-omarchy"
-  install_kernel "$test_tmp/top/@" linux-omarchy 7.2
+  add_image live linux-fristad 7.2
+  ln -s ../images/live "$test_tmp/store/current/linux-fristad"
+  install_kernel "$test_tmp/top/@" linux-fristad 7.2
 }
 
 sync_boot() {
-  env PATH="$test_tmp/bin:$PATH" UKIFY_LOG="$test_tmp/ukify.log" OMARCHY_BOOT_TEST=1 \
-    OMARCHY_BOOT_STORE="$test_tmp/store" OMARCHY_BOOT_ESP="$test_tmp/esp" OMARCHY_BOOT_TOP="$test_tmp/top" \
-    OMARCHY_BOOT_LOCK="$test_tmp/lock" OMARCHY_BOOT_MACHINE_ID="$test_tmp/machine-id" \
-    OMARCHY_BOOT_UKI_CONFIG="$test_tmp/uki.conf" \
-    "$@" bash "$ROOT/bin/omarchy-boot-sync" sync >>"$test_tmp/sync.log" 2>&1 ||
+  env PATH="$test_tmp/bin:$PATH" UKIFY_LOG="$test_tmp/ukify.log" FRISTAD_BOOT_TEST=1 \
+    FRISTAD_BOOT_STORE="$test_tmp/store" FRISTAD_BOOT_ESP="$test_tmp/esp" FRISTAD_BOOT_TOP="$test_tmp/top" \
+    FRISTAD_BOOT_LOCK="$test_tmp/lock" FRISTAD_BOOT_MACHINE_ID="$test_tmp/machine-id" \
+    FRISTAD_BOOT_UKI_CONFIG="$test_tmp/uki.conf" \
+    "$@" bash "$ROOT/bin/fristad-boot-sync" sync >>"$test_tmp/sync.log" 2>&1 ||
     fail "the sync runs" "$(cat "$test_tmp/sync.log")"
 }
 
@@ -90,14 +90,14 @@ pass "a kernel that is no longer installed leaves the default and the store"
 new_machine
 sync_boot
 add_snapshot "$test_tmp/top/@" 12 live
-add_image replacement linux-omarchy 7.1
-ln -sfn ../images/replacement "$test_tmp/store/current/linux-omarchy"
+add_image replacement linux-fristad 7.1
+ln -sfn ../images/replacement "$test_tmp/store/current/linux-fristad"
 rm "$test_tmp/top/@/usr/lib/modules/7.2/.owned"
-install_kernel "$test_tmp/top/@" linux-omarchy 7.1
+install_kernel "$test_tmp/top/@" linux-fristad 7.1
 sync_boot
 [[ $(<"$test_tmp/esp/loader/loader.conf") == "default $(file_of replacement)" ]] ||
   fail "loader.conf follows the installed kernel, not the snapshot-only image" "$(cat "$test_tmp/esp/loader/loader.conf")"
-[[ $(awk '$1 == "omarchy" { print $2 }' "$test_tmp/store/entries") == "$(file_of replacement)" ]] ||
+[[ $(awk '$1 == "fristad" { print $2 }' "$test_tmp/store/entries") == "$(file_of replacement)" ]] ||
   fail "the replacement image has exactly one live entry" "$(cat "$test_tmp/store/entries")"
 pass "a restored running kernel does not keep the loader default on the old image"
 
@@ -114,19 +114,19 @@ pass "a root whose database owns no kernel keeps every kernel"
 new_machine
 rm -rf "$test_tmp/top/@/usr/lib/modules"
 sync_boot
-[[ -L $test_tmp/store/current/linux-omarchy ]] || fail "a root without kernels drops no current image"
+[[ -L $test_tmp/store/current/linux-fristad ]] || fail "a root without kernels drops no current image"
 pass "a root that shows no kernels keeps every current image"
 
 # A pending restore of a snapshot on another image: the restored root's entry
 # is that image's second profile while the snapshot is listed on it, and its
 # first once the snapshot is gone. The journal follows.
 new_machine
-add_image old linux-omarchy 7.1
+add_image old linux-fristad 7.1
 add_snapshot "$test_tmp/top/@" 12 old
 mkdir -p "$test_tmp/store/restore"
 printf 'TX=1\nSTATE=pending\nSOURCE=12\nIMAGE=old\nPREVIOUS_IMAGE=live\nONESHOT=stale\n' >"$test_tmp/store/restore/journal"
 sync_boot
-[[ $(sed -n 's/^ONESHOT=//p' "$test_tmp/store/restore/journal") == "$(file_of old)@omarchy-restored" ]] ||
+[[ $(sed -n 's/^ONESHOT=//p' "$test_tmp/store/restore/journal") == "$(file_of old)@fristad-restored" ]] ||
   fail "the journal names the restored root's entry" "$(cat "$test_tmp/store/restore/journal" "$test_tmp/store/entries")"
 rm -rf "$test_tmp/top/@/.snapshots/12"
 sync_boot
@@ -138,9 +138,9 @@ pass "a pending restore's journal names the restored root's entry as last publis
 # still in @ while it runs, are not that root's.
 new_machine
 add_snapshot "$test_tmp/top/@" 5 live
-install_kernel "$test_tmp/next" linux-omarchy 7.2
+install_kernel "$test_tmp/next" linux-fristad 7.2
 add_snapshot "$test_tmp/next" 3 live
-sync_boot OMARCHY_BOOT_LIVE_ROOT="$test_tmp/next"
+sync_boot FRISTAD_BOOT_LIVE_ROOT="$test_tmp/next"
 ! grep -q '^snapshot-5' "$test_tmp/store/entries" || fail "the old owner's snapshot gets no entry" "$(cat "$test_tmp/store/entries")"
 grep -q '^snapshot-3' "$test_tmp/store/entries" || fail "the new root's snapshot gets its entry" "$(cat "$test_tmp/store/entries")"
 pass "a sync for another root lists that root's snapshots, not @'s"
@@ -185,10 +185,10 @@ pass "required signing requests signing for the UKI, not the embedded kernel"
 # A pending restore keeps the live image it replaces: the commit records it
 # as "Before restore".
 new_machine
-add_image restored linux-omarchy 7.1
+add_image restored linux-fristad 7.1
 mkdir -p "$test_tmp/store/restore"
 printf 'TX=1\nSTATE=swapped\nIMAGE=restored\nPREVIOUS_IMAGE=live\n' >"$test_tmp/store/restore/journal"
-ln -sfn ../images/restored "$test_tmp/store/current/linux-omarchy"
+ln -sfn ../images/restored "$test_tmp/store/current/linux-fristad"
 sync_boot
 [[ -d $test_tmp/store/images/live ]] || fail "the image a pending restore replaces is kept"
 pass "a pending restore keeps the image it replaces"
@@ -197,7 +197,7 @@ pass "a pending restore keeps the image it replaces"
 # maintenance profile moves to the new image, and the firmware's one-shot boot
 # follows it.
 new_machine
-add_image old linux-omarchy 7.1
+add_image old linux-fristad 7.1
 add_snapshot "$test_tmp/top/@" 12 old
 mkdir -p "$test_tmp/store/restore" "$test_tmp/efivars"
 printf 'TX=1\nSTATE=pending\nSOURCE=12\nIMAGE=old\nPREVIOUS_IMAGE=live\n' >"$test_tmp/store/restore/journal"
@@ -207,17 +207,17 @@ echo "\$*" >>"$test_tmp/bootctl.log"
 SH
 chmod +x "$test_tmp/bin/bootctl"
 oneshot() { { printf '\7\0\0\0'; printf '%s' "$1" | sed 's/./&\x00/g'; } >"$test_tmp/efivars/LoaderEntryOneShot-4a67b082-0a4c-41cf-b6c7-440b29bb8c4f"; }
-oneshot "omarchy-${ns}-old-image.efi@omarchy-restore"
+oneshot "fristad-${ns}-old-image.efi@fristad-restore"
 rm -f "$test_tmp/bootctl.log"
-sync_boot env OMARCHY_BOOT_EFIVARS="$test_tmp/efivars"
-[[ $(<"$test_tmp/bootctl.log") == "set-oneshot $(file_of live)@omarchy-restore" ]] ||
+sync_boot env FRISTAD_BOOT_EFIVARS="$test_tmp/efivars"
+[[ $(<"$test_tmp/bootctl.log") == "set-oneshot $(file_of live)@fristad-restore" ]] ||
   fail "the one-shot boot follows the maintenance profile" "$(cat "$test_tmp/bootctl.log" 2>/dev/null; cat "$test_tmp/store/entries")"
-oneshot "$(file_of live)@omarchy-restore"
+oneshot "$(file_of live)@fristad-restore"
 rm -f "$test_tmp/bootctl.log"
-sync_boot env OMARCHY_BOOT_EFIVARS="$test_tmp/efivars"
+sync_boot env FRISTAD_BOOT_EFIVARS="$test_tmp/efivars"
 [[ ! -e $test_tmp/bootctl.log ]] || fail "a one-shot boot already right is left alone" "$(cat "$test_tmp/bootctl.log")"
 oneshot "$(file_of old)@snapshot-12"
-sync_boot env OMARCHY_BOOT_EFIVARS="$test_tmp/efivars"
+sync_boot env FRISTAD_BOOT_EFIVARS="$test_tmp/efivars"
 [[ ! -e $test_tmp/bootctl.log ]] || fail "a snapshot boot the user chose stays armed" "$(cat "$test_tmp/bootctl.log")"
 rm -f "$test_tmp/bin/bootctl"
 pass "a pending restore's maintenance boot follows the rebuilt live image"
@@ -241,15 +241,15 @@ printf 'i2\n' >"$test_tmp/initramfs.img"
 mkdir -p "$test_tmp/root/etc/kernel"
 printf 'root=UUID=1 rootflags=subvol=@ rw\n' >"$test_tmp/root/etc/kernel/cmdline"
 : >"$test_tmp/op.log"
-env PATH="$test_tmp/bin:$PATH" OP_LOG="$test_tmp/op.log" OMARCHY_BOOT_TEST=1 \
-  OMARCHY_BOOT_STORE="$test_tmp/store" OMARCHY_BOOT_ESP="$test_tmp/esp" OMARCHY_BOOT_TOP="$test_tmp/top" \
-  OMARCHY_BOOT_LOCK="$test_tmp/lock" OMARCHY_BOOT_MACHINE_ID="$test_tmp/machine-id" \
-  OMARCHY_BOOT_UKI_CONFIG="$test_tmp/uki.conf" \
-  OMARCHY_BOOT_CMDLINE_ROOT="$test_tmp/root" OMARCHY_BOOT_CMDLINE_DEFAULTS=/dev/null \
-  bash "$ROOT/bin/omarchy-boot-sync" import linux-omarchy 7.2 "$test_tmp/vmlinuz" "$test_tmp/initramfs.img" >>"$test_tmp/sync.log" 2>&1 ||
+env PATH="$test_tmp/bin:$PATH" OP_LOG="$test_tmp/op.log" FRISTAD_BOOT_TEST=1 \
+  FRISTAD_BOOT_STORE="$test_tmp/store" FRISTAD_BOOT_ESP="$test_tmp/esp" FRISTAD_BOOT_TOP="$test_tmp/top" \
+  FRISTAD_BOOT_LOCK="$test_tmp/lock" FRISTAD_BOOT_MACHINE_ID="$test_tmp/machine-id" \
+  FRISTAD_BOOT_UKI_CONFIG="$test_tmp/uki.conf" \
+  FRISTAD_BOOT_CMDLINE_ROOT="$test_tmp/root" FRISTAD_BOOT_CMDLINE_DEFAULTS=/dev/null \
+  bash "$ROOT/bin/fristad-boot-sync" import linux-fristad 7.2 "$test_tmp/vmlinuz" "$test_tmp/initramfs.img" >>"$test_tmp/sync.log" 2>&1 ||
   fail "import runs" "$(cat "$test_tmp/sync.log")"
-grep -qx 'CMDLINE=root=UUID=1 rootflags=subvol=@ rw' "$test_tmp/store/current/linux-omarchy/manifest" ||
-  fail "import reads the controlled command line fixture" "$(cat "$test_tmp/store/current/linux-omarchy/manifest")"
+grep -qx 'CMDLINE=root=UUID=1 rootflags=subvol=@ rw' "$test_tmp/store/current/linux-fristad/manifest" ||
+  fail "import reads the controlled command line fixture" "$(cat "$test_tmp/store/current/linux-fristad/manifest")"
 sync_boot env OP_LOG="$test_tmp/op.log"
 grep -q '^cp --reflink=auto .*/initramfs\.img$' "$test_tmp/op.log" ||
   fail "import copies initramfs with --reflink=auto" "$(cat "$test_tmp/op.log")"

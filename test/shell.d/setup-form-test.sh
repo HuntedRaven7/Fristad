@@ -58,20 +58,20 @@ source "${SETUP_FORM_SOURCE:-$ROOT/install/provisioning/setup-form.sh}"
 notice() { printf '%s\n' "$1" >>"$NOTICES"; }
 
 if [[ -n ${TAKEN_USERS:-} ]]; then
-  omarchy_username_taken() { [[ " $TAKEN_USERS " == *" $1 "* ]]; }
+  fristad_username_taken() { [[ " $TAKEN_USERS " == *" $1 "* ]]; }
 fi
 
 trap 'if [[ ${FUNCNAME[0]:-} == "$PROMPT_FN" ]]; then printf "returned\n" >>"$MARKER"; printf "%s\n" "$language" >"$GUM_DIR/language-returned"; fi' RETURN
 
 language=${INITIAL_LANGUAGE:-en}
-if [[ $PROMPT_FN == omarchy_form_review ]]; then
+if [[ $PROMPT_FN == fristad_form_review ]]; then
   keyboard_label='English (US, Dvorak)'
-  keyboard=dvorak timezone=UTC username=owner password=secret hostname=omarchy
+  keyboard=dvorak timezone=UTC username=owner password=secret hostname=fristad
 fi
 "$PROMPT_FN"
 
 printf 'language=%s\n' "${language:-}"
-printf 'form_language=%s\n' "${OMARCHY_FORM_LANGUAGE:-}"
+printf 'form_language=%s\n' "${FRISTAD_FORM_LANGUAGE:-}"
 printf 'keyboard=%s\n' "${keyboard:-}"
 printf 'keyboard_label=%s\n' "${keyboard_label:-}"
 printf 'keyboard_input_method=%s\n' "${keyboard_input_method:-}"
@@ -94,9 +94,9 @@ status=0
 
 # run_prompt <function> <status:output>... — each response answers one gum screen
 # The machine's own form defaults never reach these tests.
-export OMARCHY_FORM_DEFAULTS="$tmp_dir/no-form-defaults"
+export FRISTAD_FORM_DEFAULTS="$tmp_dir/no-form-defaults"
 # The form's strings come from this checkout's catalogs, not the machine's.
-export OMARCHY_PATH="$ROOT"
+export FRISTAD_PATH="$ROOT"
 
 run_prompt() {
   local prompt=$1
@@ -137,15 +137,15 @@ actual notices:   $actual"
 # The contract both callers read, and the ordering the shared list exists to keep
 source "${SETUP_FORM_SOURCE:-$ROOT/install/provisioning/setup-form.sh}"
 
-((OMARCHY_FORM_BACK == 1)) || fail "Esc reports status 1"
-((OMARCHY_FORM_SIGNAL == 130)) || fail "Ctrl+C reports status 130"
-[[ ${OMARCHY_KEYBOARD_LAYOUTS%%$'\n'*} == "English (US)|us" ]] ||
+((FRISTAD_FORM_BACK == 1)) || fail "Esc reports status 1"
+((FRISTAD_FORM_SIGNAL == 130)) || fail "Ctrl+C reports status 130"
+[[ ${FRISTAD_KEYBOARD_LAYOUTS%%$'\n'*} == "English (US)|us" ]] ||
   fail "English (US) leads the keyboard layouts so gum choose opens on the default"
 pass "the form publishes the 0/1/130 status contract and leads with English (US)"
 
 # Keyboard
 
-run_prompt omarchy_prompt_keyboard "0:German"
+run_prompt fristad_prompt_keyboard "0:German"
 assert_status 0 "keyboard prompt succeeds"
 [[ $(field keyboard) == "de-latin1" ]] || fail "keyboard prompt resolves the label to a keymap"
 [[ $(field keyboard_label) == "German" ]] || fail "keyboard prompt keeps the label for the summary"
@@ -155,13 +155,13 @@ pass "keyboard prompt maps the chosen label to its keymap"
 
 for selection in 'French|fr-latin1' 'French (Switzerland)|fr_CH-latin1'; do
   IFS='|' read -r label keymap <<< "$selection"
-  run_prompt omarchy_prompt_keyboard "0:$label"
+  run_prompt fristad_prompt_keyboard "0:$label"
   assert_status 0 "$label can be selected at install"
   [[ $(field keyboard) == "$keymap" ]] || fail "$label loads the console map that types its accented letters"
 done
 pass "French takes the latin1 console maps that type its accented letters"
 
-OMARCHY_FORM_KEYBOARD_DEFAULT="Chinese (Simplified, Pinyin)" run_prompt omarchy_prompt_keyboard "0:Chinese (Simplified, Pinyin)"
+FRISTAD_FORM_KEYBOARD_DEFAULT="Chinese (Simplified, Pinyin)" run_prompt fristad_prompt_keyboard "0:Chinese (Simplified, Pinyin)"
 assert_status 0 "a preset keyboard prompt succeeds"
 grep -qF -- '--selected Chinese (Simplified\, Pinyin)' "$GUM_ARGS" || fail "install media can preset the keyboard choice" "$(cat "$GUM_ARGS")"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "English (US)" ]] || fail "a preset keeps the list in its usual order"
@@ -169,43 +169,43 @@ grep -qF -- '--selected Chinese (Simplified\, Pinyin)' "$GUM_ARGS" || fail "inst
 pass "install media can preselect the keyboard, which stays a choice"
 
 printf 'KEYBOARD=Chinese (Simplified, Pinyin)\nTIMEZONE=Asia/Shanghai\nOTHER=$(touch %s/NEVER)\n' "$tmp_dir" >"$tmp_dir/form-defaults"
-OMARCHY_FORM_DEFAULTS="$tmp_dir/form-defaults" run_prompt omarchy_prompt_keyboard "0:Chinese (Simplified, Pinyin)"
+FRISTAD_FORM_DEFAULTS="$tmp_dir/form-defaults" run_prompt fristad_prompt_keyboard "0:Chinese (Simplified, Pinyin)"
 grep -qF -- '--selected Chinese (Simplified\, Pinyin)' "$GUM_ARGS" || fail "a first-boot owner setup takes the media's keyboard default" "$(cat "$GUM_ARGS")"
-OMARCHY_FORM_DEFAULTS="$tmp_dir/form-defaults" TZ_GUESS=Europe/Copenhagen run_prompt omarchy_prompt_timezone "0:Asia/Shanghai"
+FRISTAD_FORM_DEFAULTS="$tmp_dir/form-defaults" TZ_GUESS=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Asia/Shanghai"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "Asia/Shanghai" ]] || fail "a first-boot owner setup takes the media's timezone default" "$(cat "$tmp_dir/stdin.1")"
 [[ ! -e $tmp_dir/NEVER ]] || fail "form defaults are read as data"
-OMARCHY_FORM_DEFAULTS="$tmp_dir/form-defaults" OMARCHY_FORM_KEYBOARD_DEFAULT=Japanese run_prompt omarchy_prompt_keyboard "0:Japanese"
+FRISTAD_FORM_DEFAULTS="$tmp_dir/form-defaults" FRISTAD_FORM_KEYBOARD_DEFAULT=Japanese run_prompt fristad_prompt_keyboard "0:Japanese"
 grep -qF -- '--selected Japanese' "$GUM_ARGS" || fail "the live installer's environment wins over the file"
 pass "a first-boot owner setup reads the media's defaults as data"
 
 for selection in 'Japanese|jp106|mozc|' 'Japanese (US keyboard)|us|mozc|' 'Korean|us|hangul|kr:kr104' 'Lao|us|none|la' 'Chinese (Simplified, Pinyin)|us|pinyin|' 'Taiwan (Zhuyin)|us|chewing|' 'Hong Kong (Cangjie)|us|cangjie5|'; do
   IFS='|' read -r label keymap method layout <<< "$selection"
-  run_prompt omarchy_prompt_keyboard "0:$label"
+  run_prompt fristad_prompt_keyboard "0:$label"
   assert_status 0 "$label can be selected at install"
   [[ $(field keyboard) == "$keymap" && $(field keyboard_input_method) == "$method" && $(field keyboard_xkb_layout) == "$layout" ]] ||
     fail "$label carries a real console keymap and a separate input preference"
 done
 pass "keyboard choices carry their keymap, input method, and desktop override"
 
-keyboard_input_method=hangul keyboard_xkb_layout=kr omarchy_persist_input_selection "$tmp_dir/target"
-[[ $(<"$tmp_dir/target/etc/omarchy/input-method") == $'INPUT_METHOD=hangul\nXKB_LAYOUT=kr' ]] || fail "first-boot setup persists the selection for user finalization"
-keyboard_input_method=hangul keyboard_xkb_layout=kr:kr104 omarchy_persist_input_selection "$tmp_dir/target"
-[[ $(<"$tmp_dir/target/etc/omarchy/input-method") == $'INPUT_METHOD=hangul\nXKB_LAYOUT=kr:kr104' ]] || fail "first-boot setup persists the Korean Right Alt variant"
-keyboard_input_method=hangul keyboard_xkb_layout=kr:dvorak omarchy_persist_input_selection "$tmp_dir/target" && fail "an unknown desktop variant is refused"
+keyboard_input_method=hangul keyboard_xkb_layout=kr fristad_persist_input_selection "$tmp_dir/target"
+[[ $(<"$tmp_dir/target/etc/fristad/input-method") == $'INPUT_METHOD=hangul\nXKB_LAYOUT=kr' ]] || fail "first-boot setup persists the selection for user finalization"
+keyboard_input_method=hangul keyboard_xkb_layout=kr:kr104 fristad_persist_input_selection "$tmp_dir/target"
+[[ $(<"$tmp_dir/target/etc/fristad/input-method") == $'INPUT_METHOD=hangul\nXKB_LAYOUT=kr:kr104' ]] || fail "first-boot setup persists the Korean Right Alt variant"
+keyboard_input_method=hangul keyboard_xkb_layout=kr:dvorak fristad_persist_input_selection "$tmp_dir/target" && fail "an unknown desktop variant is refused"
 pass "first-boot setup persists the selection for user finalization"
 
-run_prompt omarchy_prompt_keyboard "1:"
-assert_status "$OMARCHY_FORM_BACK" "keyboard prompt reports Esc as back"
+run_prompt fristad_prompt_keyboard "1:"
+assert_status "$FRISTAD_FORM_BACK" "keyboard prompt reports Esc as back"
 assert_returned "keyboard prompt survives Esc under set -e"
 
-run_prompt omarchy_prompt_keyboard "130:"
-assert_status "$OMARCHY_FORM_SIGNAL" "keyboard prompt reports Ctrl+C as the caller's signal"
+run_prompt fristad_prompt_keyboard "130:"
+assert_status "$FRISTAD_FORM_SIGNAL" "keyboard prompt reports Ctrl+C as the caller's signal"
 assert_returned "keyboard prompt survives Ctrl+C under set -e"
 pass "keyboard prompt propagates Esc and Ctrl+C without dying under set -e"
 
 # Username
 
-TAKEN_USERS=dhh run_prompt omarchy_prompt_username "0:Not A Username" "0:root" "0:cups-browsed" "0:dhh" "0:david"
+TAKEN_USERS=dhh run_prompt fristad_prompt_username "0:Not A Username" "0:root" "0:cups-browsed" "0:dhh" "0:david"
 assert_status 0 "username prompt accepts a valid name"
 [[ $(field username) == "david" ]] || fail "username prompt keeps re-asking until the name is valid"
 assert_notices "username prompt explains each rejection" "Username must be alphanumeric with no spaces
@@ -214,42 +214,42 @@ Username is reserved for system
 That username already exists on this machine"
 pass "username prompt rejects malformed, reserved, and taken names"
 
-run_prompt omarchy_prompt_username "1:"
-assert_status "$OMARCHY_FORM_BACK" "username prompt reports Esc as back"
+run_prompt fristad_prompt_username "1:"
+assert_status "$FRISTAD_FORM_BACK" "username prompt reports Esc as back"
 assert_returned "username prompt survives Esc under set -e"
 
-run_prompt omarchy_prompt_username "130:"
-assert_status "$OMARCHY_FORM_SIGNAL" "username prompt reports Ctrl+C as the caller's signal"
+run_prompt fristad_prompt_username "130:"
+assert_status "$FRISTAD_FORM_SIGNAL" "username prompt reports Ctrl+C as the caller's signal"
 assert_returned "username prompt survives Ctrl+C under set -e"
 pass "username prompt propagates Esc and Ctrl+C without dying under set -e"
 
 # Password
 
-run_prompt omarchy_prompt_password "0:one" "0:two" "0:" "0:" "0:s3cret" "0:s3cret"
+run_prompt fristad_prompt_password "0:one" "0:two" "0:" "0:" "0:s3cret" "0:s3cret"
 assert_status 0 "password prompt accepts a confirmed password"
 [[ $(field password) == "s3cret" ]] || fail "password prompt keeps the confirmed password"
 assert_notices "password prompt explains each rejection" "Passwords didn't match!
 Your password can't be blank!"
 pass "password prompt rejects mismatched and blank passwords"
 
-run_prompt omarchy_prompt_password "0:s3cret" "1:"
-assert_status "$OMARCHY_FORM_BACK" "password prompt reports Esc on the confirmation as back"
+run_prompt fristad_prompt_password "0:s3cret" "1:"
+assert_status "$FRISTAD_FORM_BACK" "password prompt reports Esc on the confirmation as back"
 assert_returned "password confirmation survives Esc under set -e"
 
-run_prompt omarchy_prompt_password "0:s3cret" "130:"
-assert_status "$OMARCHY_FORM_SIGNAL" "password prompt reports Ctrl+C on the confirmation as the caller's signal"
+run_prompt fristad_prompt_password "0:s3cret" "130:"
+assert_status "$FRISTAD_FORM_SIGNAL" "password prompt reports Ctrl+C on the confirmation as the caller's signal"
 assert_returned "password confirmation survives Ctrl+C under set -e"
 pass "password confirmation propagates Esc and Ctrl+C without dying under set -e"
 
 # Identity — both fields are skippable, so empty is an answer and not a cancel
 
-run_prompt omarchy_prompt_identity "0:" "0:"
+run_prompt fristad_prompt_identity "0:" "0:"
 assert_status 0 "identity prompt treats empty fields as answers"
 [[ -z $(field full_name) && -z $(field email_address) ]] || fail "identity prompt leaves skipped fields empty"
 pass "identity prompt accepts skipped fields"
 
-run_prompt omarchy_prompt_identity "0:David" "1:"
-assert_status "$OMARCHY_FORM_BACK" "identity prompt reports Esc on the email as back"
+run_prompt fristad_prompt_identity "0:David" "1:"
+assert_status "$FRISTAD_FORM_BACK" "identity prompt reports Esc on the email as back"
 assert_returned "identity prompt survives Esc under set -e"
 pass "identity prompt propagates Esc from its second field"
 
@@ -269,8 +269,8 @@ assert_hostname() {
     [[ -z $version ]] || printf '%s\n' "$version" >"$tmp_dir/dmi/product_version"
   fi
 
-  got=$(OMARCHY_DMI_DIR="$tmp_dir/dmi" OMARCHY_DEVICE_TREE_MODEL="$tmp_dir/model" bash -c \
-    'set -euo pipefail; source "$1"; username=$2; omarchy_generate_hostname; printf %s "$hostname"' \
+  got=$(FRISTAD_DMI_DIR="$tmp_dir/dmi" FRISTAD_DEVICE_TREE_MODEL="$tmp_dir/model" bash -c \
+    'set -euo pipefail; source "$1"; username=$2; fristad_generate_hostname; printf %s "$hostname"' \
     _ "$ROOT/install/provisioning/setup-form.sh" "$user") || fail "hostname for $vendor $product dies under set -e"
   [[ $got == "$expected" ]] || fail "hostname for $vendor $product" "got $got, expected $expected"
 }
@@ -287,7 +287,7 @@ assert_hostname dhh-lenovo-thinkpadt14s dhh - "Lenovo ThinkPad T14s Gen 6"
 pass "hostname is the owner, maker and model, from DMI or the device tree"
 
 assert_hostname dhh-gigabyte dhh "Gigabyte Technology Co., Ltd." "To Be Filled By O.E.M."
-assert_hostname dhh-omarchy dhh "System manufacturer" "System Product Name"
+assert_hostname dhh-fristad dhh "System manufacturer" "System Product Name"
 assert_hostname dhh-vm dhh QEMU "Standard PC (Q35 + ICH9, 2009)"
 assert_hostname dhh-vm dhh "innotek GmbH" VirtualBox
 assert_hostname dev-ops-dell-xps14 'dev_ops$' "Dell Inc." "XPS 14 9440"
@@ -296,7 +296,7 @@ pass "hostname skips firmware placeholders, names virtual machines, and cleans u
 
 # Timezone
 
-OMARCHY_FORM_TIMEZONE_DEFAULT=Europe/Copenhagen run_prompt omarchy_prompt_timezone "0:Europe/Copenhagen"
+FRISTAD_FORM_TIMEZONE_DEFAULT=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Europe/Copenhagen"
 assert_status 0 "timezone prompt accepts the preset timezone"
 [[ $(field timezone) == "Europe/Copenhagen" ]] || fail "timezone prompt keeps the chosen timezone"
 [[ $(head -n 1 "$GUM_ARGS") == filter* ]] || fail "timezone prompt can be searched with a preset" "$(cat "$GUM_ARGS")"
@@ -311,62 +311,62 @@ grep -qF UTC "$tmp_dir/stdin.1" || fail "timezone prompt offers the system timez
 pass "timezone prompt offers the preset timezone first"
 
 # A first boot with no preset, and the fallback has to survive `set -e`
-run_prompt omarchy_prompt_timezone "0:America/Chicago"
+run_prompt fristad_prompt_timezone "0:America/Chicago"
 assert_status 0 "timezone prompt works with no preset"
 [[ $(field timezone) == "America/Chicago" ]] || fail "timezone prompt keeps the filtered timezone"
 [[ $(head -n 1 "$GUM_ARGS") == filter* ]] || fail "timezone prompt filters when there is no preset"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "UTC" ]] || fail "timezone prompt keeps the system order without a guess" "$(cat "$tmp_dir/stdin.1")"
 pass "timezone prompt falls back to filtering when the geo guess fails"
 
-OMARCHY_FORM_TIMEZONE_DEFAULT=Asia/Shanghai TZ_GUESS=Europe/Copenhagen run_prompt omarchy_prompt_timezone "0:Asia/Shanghai"
+FRISTAD_FORM_TIMEZONE_DEFAULT=Asia/Shanghai TZ_GUESS=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Asia/Shanghai"
 assert_status 0 "a preset timezone prompt succeeds"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "Asia/Shanghai" ]] || fail "install media can preset the timezone over the geo guess" "$(cat "$tmp_dir/stdin.1")"
 pass "install media can put its timezone first, which stays a choice"
 
-TZ_GUESS=Mars/Olympus run_prompt omarchy_prompt_timezone "0:UTC"
+TZ_GUESS=Mars/Olympus run_prompt fristad_prompt_timezone "0:UTC"
 assert_status 0 "a timezone prompt with an unknown guess succeeds"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "UTC" ]] || fail "timezone prompt keeps the system order for an unknown guess" "$(cat "$tmp_dir/stdin.1")"
 ! grep -qxF Mars/Olympus "$tmp_dir/stdin.1" || fail "timezone prompt never offers a guess that is not a timezone" "$(cat "$tmp_dir/stdin.1")"
-OMARCHY_FORM_TIMEZONE_DEFAULT=$'Mars/Olympus\nUTC' run_prompt omarchy_prompt_timezone "0:UTC"
+FRISTAD_FORM_TIMEZONE_DEFAULT=$'Mars/Olympus\nUTC' run_prompt fristad_prompt_timezone "0:UTC"
 ! grep -qxF Mars/Olympus "$tmp_dir/stdin.1" || fail "timezone prompt matches the guess as one whole timezone" "$(cat "$tmp_dir/stdin.1")"
-OMARCHY_FORM_TIMEZONE_DEFAULT=$'Europe/Copenhagen\nAmerica/Chicago' run_prompt omarchy_prompt_timezone "0:UTC"
+FRISTAD_FORM_TIMEZONE_DEFAULT=$'Europe/Copenhagen\nAmerica/Chicago' run_prompt fristad_prompt_timezone "0:UTC"
 assert_status 0 "a multiline timezone guess does not stop setup"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "UTC" ]] || fail "timezone prompt does not promote several zones as one guess" "$(cat "$tmp_dir/stdin.1")"
-OMARCHY_FORM_TIMEZONE_DEFAULT=$'UTC\nEurope/Copenhagen\nAmerica/Chicago\nAsia/Shanghai\nEurope/Warsaw' run_prompt omarchy_prompt_timezone "0:UTC"
+FRISTAD_FORM_TIMEZONE_DEFAULT=$'UTC\nEurope/Copenhagen\nAmerica/Chicago\nAsia/Shanghai\nEurope/Warsaw' run_prompt fristad_prompt_timezone "0:UTC"
 assert_status 0 "a guess containing the whole list does not stop setup"
 assert_returned "timezone prompt survives a guess containing the whole list under set -e"
 pass "timezone prompt offers only real timezones"
 
-OMARCHY_FORM_TIMEZONE_FALLBACK=Europe/Warsaw run_prompt omarchy_prompt_timezone "0:Europe/Warsaw"
+FRISTAD_FORM_TIMEZONE_FALLBACK=Europe/Warsaw run_prompt fristad_prompt_timezone "0:Europe/Warsaw"
 assert_status 0 "a timezone fallback prompt succeeds"
 [[ $(head -n 1 "$GUM_ARGS") == filter* ]] || fail "timezone prompt can be searched with the caller's fallback" "$(cat "$GUM_ARGS")"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "Europe/Warsaw" ]] || fail "the caller's fallback comes first when the geo guess fails" "$(cat "$tmp_dir/stdin.1")"
-OMARCHY_FORM_TIMEZONE_FALLBACK=Europe/Warsaw OMARCHY_FORM_TIMEZONE_DEFAULT=Europe/Copenhagen run_prompt omarchy_prompt_timezone "0:Europe/Copenhagen"
+FRISTAD_FORM_TIMEZONE_FALLBACK=Europe/Warsaw FRISTAD_FORM_TIMEZONE_DEFAULT=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Europe/Copenhagen"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "Europe/Copenhagen" ]] || fail "the geo guess beats the caller's fallback" "$(cat "$tmp_dir/stdin.1")"
 pass "a caller's timezone fallback stands in only when the geo guess fails"
 
-run_prompt omarchy_prompt_timezone "0:"
+run_prompt fristad_prompt_timezone "0:"
 assert_status 0 "timezone prompt accepts an empty selection"
 [[ $(field timezone) == "UTC" ]] || fail "timezone prompt falls back to UTC"
 pass "timezone prompt falls back to UTC when nothing is selected"
 
-run_prompt omarchy_prompt_timezone "1:"
-assert_status "$OMARCHY_FORM_BACK" "timezone prompt reports Esc as back"
+run_prompt fristad_prompt_timezone "1:"
+assert_status "$FRISTAD_FORM_BACK" "timezone prompt reports Esc as back"
 assert_returned "timezone prompt survives Esc under set -e"
 
-TZ_GUESS=Europe/Copenhagen run_prompt omarchy_prompt_timezone "130:"
-assert_status "$OMARCHY_FORM_SIGNAL" "timezone prompt reports Ctrl+C as the caller's signal"
+TZ_GUESS=Europe/Copenhagen run_prompt fristad_prompt_timezone "130:"
+assert_status "$FRISTAD_FORM_SIGNAL" "timezone prompt reports Ctrl+C as the caller's signal"
 assert_returned "timezone prompt survives Ctrl+C under set -e"
 pass "timezone prompt propagates Esc and Ctrl+C without dying under set -e"
 
 
-[[ $(omarchy_form_text ownerSetup.keyboardRetry 'English (US, Dvorak)') == 'Could not set the English (US, Dvorak) keyboard layout. Choose it again.' ]] ||
+[[ $(fristad_form_text ownerSetup.keyboardRetry 'English (US, Dvorak)') == 'Could not set the English (US, Dvorak) keyboard layout. Choose it again.' ]] ||
   fail "form text fills a placeholder from its argument"
-[[ $(omarchy_form_text missing.test.key ignored) == "missing.test.key" ]] || fail "an unknown form text key is printed as the fallback"
+[[ $(fristad_form_text missing.test.key ignored) == "missing.test.key" ]] || fail "an unknown form text key is printed as the fallback"
 pass "form text fills arguments and preserves unknown keys"
 
 for confirmation in 0 1 130; do
-  run_prompt omarchy_form_review '0:' "$confirmation:"
+  run_prompt fristad_form_review '0:' "$confirmation:"
   assert_status "$confirmation" "review returns gum confirm status $confirmation"
   grep -qxF $'Keyboard\tEnglish (US, Dvorak)' "$tmp_dir/stdin.1" || fail "review preserves a comma inside one keyboard cell"
   awk -F '\t' 'NF != 2 { exit 1 }' "$tmp_dir/stdin.1" || fail "review rows have two tab-separated cells"
@@ -378,8 +378,8 @@ pass "review uses tab-separated cells and propagates confirmation status"
 # before draining stdin must not break the prompt with SIGPIPE/EPIPE.
 (
   trap '' PIPE
-  GUM_SKIP_STDIN=1 OMARCHY_FORM_KEYBOARD_DEFAULT="Chinese (Simplified, Pinyin)" \
-    run_prompt omarchy_prompt_keyboard "0:Chinese (Simplified, Pinyin)"
+  GUM_SKIP_STDIN=1 FRISTAD_FORM_KEYBOARD_DEFAULT="Chinese (Simplified, Pinyin)" \
+    run_prompt fristad_prompt_keyboard "0:Chinese (Simplified, Pinyin)"
   assert_status 0 "keyboard prompt survives an early-exiting picker under pipefail"
   [[ $(field keyboard_input_method) == "pinyin" ]] || fail "keyboard prompt resolves layout after early picker exit"
 )

@@ -1,6 +1,6 @@
 echo "Install and enable intel-lpmd on Arrow Lake-H Intel laptops"
 
-if ! omarchy-hw-intel || ! omarchy-battery-present; then
+if ! fristad-hw-intel || ! fristad-battery-present; then
   exit 0
 fi
 
@@ -14,7 +14,7 @@ case $state in
   masked | masked-runtime) exit 0 ;;
 esac
 
-omarchy-pkg-add intel-lpmd
+fristad-pkg-add intel-lpmd
 
 state=$(systemctl is-enabled intel_lpmd.service 2>/dev/null || true)
 case $state in

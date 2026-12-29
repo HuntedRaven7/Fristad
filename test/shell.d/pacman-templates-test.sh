@@ -12,7 +12,7 @@ require_command pacman-conf
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-export OMARCHY_PATH="$ROOT"
+export FRISTAD_PATH="$ROOT"
 source "$ROOT/install/helpers/pacman.sh"
 
 platforms="x86"
@@ -22,10 +22,10 @@ channels_for() {
 
 # ── the templates ────────────────────────────────────────────────────────────
 
-[[ $(omarchy_pacman_templates x86) == "$ROOT/default/pacman" ]] || fail "x86 keeps its templates where they were"
-[[ $(omarchy_pacman_default_channel x86) == stable ]] || fail "x86 defaults to stable"
-! omarchy_pacman_templates riscv 2>/dev/null || fail "an unknown platform has no templates"
-! omarchy_pacman_default_channel riscv 2>/dev/null || fail "an unknown platform has no default channel"
+[[ $(fristad_pacman_templates x86) == "$ROOT/default/pacman" ]] || fail "x86 keeps its templates where they were"
+[[ $(fristad_pacman_default_channel x86) == stable ]] || fail "x86 defaults to stable"
+! fristad_pacman_templates riscv 2>/dev/null || fail "an unknown platform has no templates"
+! fristad_pacman_default_channel riscv 2>/dev/null || fail "an unknown platform has no default channel"
 pass "x86 templates sit in default/pacman and default to stable"
 
 # pacman reads each repository list from the template, with its mirrorlist
@@ -35,46 +35,46 @@ repos() {
   sed "s|/etc/pacman.d/mirrorlist|$templates/mirrorlist-$channel|" "$templates/pacman-$channel.conf" >"$work/pacman.conf"
   pacman-conf --config "$work/pacman.conf" --repo-list | tr '\n' ' '
 }
-templates=$(omarchy_pacman_templates x86)
+templates=$(fristad_pacman_templates x86)
 for channel in $(channels_for x86); do
   [[ -f $templates/pacman-$channel.conf && -f $templates/mirrorlist-$channel ]] ||
     fail "x86 has a $channel template and mirrorlist"
   list=$(repos "$templates" "$channel") || fail "x86 $channel: pacman reads the template"
-  [[ $list == "omarchy core extra multilib " ]] || fail "x86 $channel: repositories in order" "$list"
-  server=$(sed -n '/^\[omarchy\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
-  [[ $server == "https://pkgs.omarchy.org/$channel/\$arch" ]] ||
-    fail "x86 $channel: Omarchy's $channel repository" "$server"
-  host=mirror.omarchy.org
+  [[ $list == "fristad core extra multilib " ]] || fail "x86 $channel: repositories in order" "$list"
+  server=$(sed -n '/^\[fristad\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
+  [[ $server == "https://pkgs.fristad.org/$channel/\$arch" ]] ||
+    fail "x86 $channel: Fristad's $channel repository" "$server"
+  host=mirror.fristad.org
   [[ $channel == "edge" ]] || host=${host/mirror/$channel-mirror}
   mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist-$channel")
   [[ $mirror == "https://$host/\$repo/os/\$arch" ]] || fail "x86 $channel: the $channel Arch mirror" "$mirror"
 done
 pass "x86 has templates for stable, rc and edge, each with its repositories in order and its channel's mirrors"
 
-# omarchy-version-channel names each template pair's channel: the menu's
+# fristad-version-channel names each template pair's channel: the menu's
 # checkmarks and a refresh with no channel go by it.
 sed -e "s|/etc/pacman.d/mirrorlist|$work/mirrorlist|g" -e "s|/etc/pacman.conf|$work/pacman.conf|g" \
-  "$ROOT/bin/omarchy-version-channel" >"$work/version-channel"
+  "$ROOT/bin/fristad-version-channel" >"$work/version-channel"
 for channel in $(channels_for x86); do
   cp "$templates/pacman-$channel.conf" "$work/pacman.conf"
   cp "$templates/mirrorlist-$channel" "$work/mirrorlist"
   said=$(bash "$work/version-channel")
-  [[ $said == "$channel" ]] || fail "x86 $channel: omarchy-version-channel names it" "$said"
+  [[ $said == "$channel" ]] || fail "x86 $channel: fristad-version-channel names it" "$said"
 done
-pass "omarchy-version-channel names the channel of every x86 template"
+pass "fristad-version-channel names the channel of every x86 template"
 
-printf '# Server = https://stable-mirror.omarchy.org/$repo/os/$arch\nServer = https://mirror.omarchy.org/$repo/os/$arch\n' >"$work/mirrorlist"
-printf '[omarchy]\n# Server = https://pkgs.omarchy.org/stable/$arch\nServer = https://pkgs.omarchy.org/edge/$arch\n' >"$work/pacman.conf"
+printf '# Server = https://stable-mirror.fristad.org/$repo/os/$arch\nServer = https://mirror.fristad.org/$repo/os/$arch\n' >"$work/mirrorlist"
+printf '[fristad]\n# Server = https://pkgs.fristad.org/stable/$arch\nServer = https://pkgs.fristad.org/edge/$arch\n' >"$work/pacman.conf"
 said=$(bash "$work/version-channel")
-[[ $said == "edge" ]] || fail "omarchy-version-channel ignores commented-out mirror and repo lines" "$said"
-pass "omarchy-version-channel ignores commented-out mirror and repo lines"
+[[ $said == "edge" ]] || fail "fristad-version-channel ignores commented-out mirror and repo lines" "$said"
+pass "fristad-version-channel ignores commented-out mirror and repo lines"
 
 # ── install finalization ─────────────────────────────────────────────────────
 
 finalize_bin=$work/finalize-bin
 mkdir -p "$finalize_bin"
-printf '#!/bin/bash\necho "$PLATFORM"\n' >"$finalize_bin/omarchy-hw-platform"
-for command in omarchy-pkg-add pacman-key; do
+printf '#!/bin/bash\necho "$PLATFORM"\n' >"$finalize_bin/fristad-hw-platform"
+for command in fristad-pkg-add pacman-key; do
   printf '#!/bin/bash\nexit 0\n' >"$finalize_bin/$command"
 done
 chmod +x "$finalize_bin"/*
@@ -84,20 +84,20 @@ cp -r "$ROOT/install/helpers" "$finalize_root/install/"
 cp -r "$ROOT/default/pacman" "$finalize_root/default/"
 cp "$ROOT/install/post-install/pacman.sh" "$work/finalize.sh"
 target_etc='etc="${2:-/}/etc"'
-grep -Fqx "  $target_etc" "$ROOT/bin/omarchy-apply-pacman" || fail "omarchy-apply-pacman still names its target etc"
-sed "s|^  $target_etc\$|  etc=\"\${2:-$work}/etc\"|" "$ROOT/bin/omarchy-apply-pacman" >"$finalize_root/bin/omarchy-apply-pacman"
-chmod +x "$finalize_root/bin/omarchy-apply-pacman"
+grep -Fqx "  $target_etc" "$ROOT/bin/fristad-apply-pacman" || fail "fristad-apply-pacman still names its target etc"
+sed "s|^  $target_etc\$|  etc=\"\${2:-$work}/etc\"|" "$ROOT/bin/fristad-apply-pacman" >"$finalize_root/bin/fristad-apply-pacman"
+chmod +x "$finalize_root/bin/fristad-apply-pacman"
 
 if (( EUID == 0 )); then
   skip "install finalization copies the channel template and mirrorlist (refuses to run as root)"
 else
   for channel in stable rc edge ""; do
     expected=$channel
-    [[ -n $expected && -f $templates/pacman-$expected.conf ]] || expected=$(omarchy_pacman_default_channel x86)
+    [[ -n $expected && -f $templates/pacman-$expected.conf ]] || expected=$(fristad_pacman_default_channel x86)
     rm -rf "$work/etc"
     mkdir -p "$work/etc/pacman.d"
     printf 'offline\n' | tee "$work/etc/pacman.conf" >"$work/etc/pacman.d/mirrorlist"
-    OMARCHY_PATH=$finalize_root OMARCHY_IMAGE_ROOT=$work OMARCHY_MIRROR=$channel PLATFORM=x86 OMARCHY_INSTALL="$work/install" PATH="$finalize_bin:$PATH" \
+    FRISTAD_PATH=$finalize_root FRISTAD_IMAGE_ROOT=$work FRISTAD_MIRROR=$channel PLATFORM=x86 FRISTAD_INSTALL="$work/install" PATH="$finalize_bin:$PATH" \
       bash -e -c 'source "$1"' bash "$work/finalize.sh" >/dev/null || fail "finalization on '$channel'"
     cmp -s "$work/etc/pacman.conf" "$templates/pacman-$expected.conf" || fail "'$channel': finalization copies the $expected template"
     cmp -s "$work/etc/pacman.d/mirrorlist" "$templates/mirrorlist-$expected" || fail "'$channel': finalization copies the $expected mirrorlist"
@@ -109,17 +109,17 @@ fi
 
 rm -rf "$work"
 source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
-copy_boundary_file bin/omarchy-refresh-pacman
-copy_boundary_file bin/omarchy-apply-pacman
-cat >"$SUDO_TEST_ROOT/bin/omarchy-channel-current" <<'STUB'
+copy_boundary_file bin/fristad-refresh-pacman
+copy_boundary_file bin/fristad-apply-pacman
+cat >"$SUDO_TEST_ROOT/bin/fristad-channel-current" <<'STUB'
 #!/bin/bash
 [[ ${SUDO_TEST_CHANNEL_FAIL:-0} != "1" ]] || exit 1
 echo "${SUDO_TEST_CHANNEL:-unknown}"
 STUB
-chmod +x "$SUDO_TEST_ROOT/bin/omarchy-channel-current"
+chmod +x "$SUDO_TEST_ROOT/bin/fristad-channel-current"
 
 refresh() {
-  "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" "$@" >"$boundary_tmp/output" 2>&1
+  "$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" "$@" >"$boundary_tmp/output" 2>&1
 }
 events() {
   grep -vE '^sudo (-h|-k)$' "$SUDO_TEST_LOG" || true
@@ -129,7 +129,7 @@ templates=$SUDO_TEST_ROOT/default/pacman
 for channel in $(channels_for x86) ""; do
   reset_boundary
   SUDO_TEST_PLATFORM=x86 refresh $channel || fail "x86 refreshes to '$channel'" "$(cat "$boundary_tmp/output")"
-  [[ -n $channel ]] || channel=$(omarchy_pacman_default_channel x86)
+  [[ -n $channel ]] || channel=$(fristad_pacman_default_channel x86)
   python3 - "$SUDO_TEST_LOG" "$templates" "$channel" <<'PY'
 import sys
 events = open(sys.argv[1]).read().splitlines()
@@ -146,10 +146,10 @@ expected = [
   f'step:cp -f {rendered}/mirrorlist /etc/pacman.d/mirrorlist',
 ]
 assert copies == expected, events
-hook = events.index('step:omarchy-hook pre-refresh-pacman')
+hook = events.index('step:fristad-hook pre-refresh-pacman')
 upgrade = 'step:pacman -Syyuu --noconfirm'
 if channel in ('stable', 'rc'):
-  upgrade += ' --ignore omarchy-dev,omarchy-settings-dev'
+  upgrade += ' --ignore fristad-dev,fristad-settings-dev'
 transaction = events.index(upgrade)
 assert events.index(expected[-1]) < hook < transaction, events
 PY
@@ -192,16 +192,16 @@ pass "an invalid explicit channel changes nothing"
 
 reset_boundary
 status=0
-"$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" stable extra >"$boundary_tmp/stdout" 2>"$boundary_tmp/stderr" || status=$?
+"$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" stable extra >"$boundary_tmp/stdout" 2>"$boundary_tmp/stderr" || status=$?
 (( status == 2 )) || fail "extra arguments exit with status 2" "status $status: $(cat "$boundary_tmp/stderr")"
 [[ ! -s $boundary_tmp/stdout ]] || fail "extra arguments write nothing to stdout" "$(cat "$boundary_tmp/stdout")"
-grep -Fqx "Usage: omarchy refresh pacman [stable|rc|edge]" "$boundary_tmp/stderr" ||
+grep -Fqx "Usage: fristad refresh pacman [stable|rc|edge]" "$boundary_tmp/stderr" ||
   fail "extra arguments print usage on stderr" "$(cat "$boundary_tmp/stderr")"
 [[ ! -s $SUDO_TEST_LOG ]] || fail "extra arguments run no copy, hook, package, or sudo command" "$(cat "$SUDO_TEST_LOG")"
 pass "extra arguments exit with usage and change nothing"
 
 # A machine whose platform can't be told stops before anything changes.
-cat >"$SUDO_TEST_ROOT/bin/omarchy-hw-platform" <<'STUB'
+cat >"$SUDO_TEST_ROOT/bin/fristad-hw-platform" <<'STUB'
 #!/bin/bash
 exit 1
 STUB

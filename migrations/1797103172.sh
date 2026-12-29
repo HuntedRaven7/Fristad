@@ -1,14 +1,14 @@
 echo "Hard-protect the desktop session's memory and kill apps on pressure alone"
 
 # These drop-ins are not pacman backup files, so their content only lacks
-# MemoryMin until the omarchy-settings package that ships it lands; any value
+# MemoryMin until the fristad-settings package that ships it lands; any value
 # counts, so a hand edit never holds the queue.
 for req in \
-  /etc/systemd/system/user.slice.d/10-omarchy-memory.conf \
-  /etc/systemd/system/user-.slice.d/10-omarchy-memory.conf \
-  /etc/systemd/system/user@.service.d/20-omarchy-memory.conf; do
+  /etc/systemd/system/user.slice.d/10-fristad-memory.conf \
+  /etc/systemd/system/user-.slice.d/10-fristad-memory.conf \
+  /etc/systemd/system/user@.service.d/20-fristad-memory.conf; do
   if ! grep -q '^MemoryMin=' "$req" 2>/dev/null; then
-    echo "Waiting for the omarchy-settings package that hard-protects session.slice" >&2
+    echo "Waiting for the fristad-settings package that hard-protects session.slice" >&2
     exit 75
   fi
 done

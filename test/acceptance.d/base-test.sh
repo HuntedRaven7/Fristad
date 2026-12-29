@@ -6,7 +6,7 @@ if [[ ${BASH_SOURCE[0]} == "$0" ]]; then
 fi
 
 ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/../.." && pwd)
-ARTIFACTS="${OMARCHY_ACCEPTANCE_DIR:-/tmp/omarchy-acceptance}"
+ARTIFACTS="${FRISTAD_ACCEPTANCE_DIR:-/tmp/fristad-acceptance}"
 
 mkdir -p "$ARTIFACTS"
 
@@ -51,7 +51,7 @@ _screen_ocr_matches() {
 
 screen_contains() {
   local text="$1"
-  local deadline=${OMARCHY_ACCEPTANCE_WAIT_DEADLINE:-$((SECONDS + 10))}
+  local deadline=${FRISTAD_ACCEPTANCE_WAIT_DEADLINE:-$((SECONDS + 10))}
 
   # Capture at 2x scale first: tesseract routinely drops small caption text at
   # native resolution (the weather panel's detail labels, for one). Fall back
@@ -68,7 +68,7 @@ wait_until() {
   shift 2
 
   local deadline=$((SECONDS + timeout))
-  local OMARCHY_ACCEPTANCE_WAIT_DEADLINE=$deadline
+  local FRISTAD_ACCEPTANCE_WAIT_DEADLINE=$deadline
 
   until "$@" >/dev/null 2>&1; do
     if ((SECONDS >= deadline)); then
@@ -130,7 +130,7 @@ layer_off_screen() {
 }
 
 # Close every window matching a class regex, by address so multi-window apps
-# are fully closed. Tries the quattro Lua dispatcher first, then classic.
+# are fully closed. Tries the v1 Lua dispatcher first, then classic.
 close_windows() {
   local class="$1"
   local addr

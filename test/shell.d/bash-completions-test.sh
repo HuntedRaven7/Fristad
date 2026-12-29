@@ -12,63 +12,63 @@ complete_words() {
     shift
     COMP_WORDS=("$@")
     COMP_CWORD=$(( $# - 1 ))
-    _omarchy_complete
+    _fristad_complete
     printf "%s\n" "${COMPREPLY[@]}"
   ' bash "$ROOT/default/bash/completions" "$@"
 }
 
-# omarchy system has subcommands of its own (lock, stats, ...) and also takes
+# fristad system has subcommands of its own (lock, stats, ...) and also takes
 # logout, reboot and shutdown as arguments; both kinds are offered.
-system=$(complete_words omarchy system "")
+system=$(complete_words fristad system "")
 for word in lock logout reboot shutdown; do
-  grep -qx "$word" <<<"$system" || fail "omarchy system completes $word" "$system"
+  grep -qx "$word" <<<"$system" || fail "fristad system completes $word" "$system"
 done
-pass "omarchy system completes its arguments beside its subcommands"
+pass "fristad system completes its arguments beside its subcommands"
 
-hybrid=$(complete_words omarchy toggle hybrid "")
+hybrid=$(complete_words fristad toggle hybrid "")
 [[ -z $hybrid ]] || fail "hidden nested commands exclude both their name and parent choices" "$hybrid"
 pass "hidden nested commands exclude both their name and parent choices"
 
-flag=$(complete_words omarchy toggle test-feature "")
+flag=$(complete_words fristad toggle test-feature "")
 for word in toggle on off; do
   grep -qx "$word" <<<"$flag" || fail "feature flags still complete the $word action" "$flag"
 done
 pass "feature flags still complete their actions"
 
-# omarchy reboot is an alias route with no binary of its own.
-re=$(complete_words omarchy re)
-grep -qx reboot <<<"$re" || fail "omarchy re completes the reboot alias" "$re"
-grep -qx restart <<<"$re" || fail "omarchy re still completes restart" "$re"
-# Some commands spell a single route as omarchy:alias=.
-plugin=$(complete_words omarchy plugin "")
+# fristad reboot is an alias route with no binary of its own.
+re=$(complete_words fristad re)
+grep -qx reboot <<<"$re" || fail "fristad re completes the reboot alias" "$re"
+grep -qx restart <<<"$re" || fail "fristad re still completes restart" "$re"
+# Some commands spell a single route as fristad:alias=.
+plugin=$(complete_words fristad plugin "")
 for word in install rm; do
-  grep -qx "$word" <<<"$plugin" || fail "omarchy plugin completes the $word alias" "$plugin"
+  grep -qx "$word" <<<"$plugin" || fail "fristad plugin completes the $word alias" "$plugin"
 done
 pass "alias routes complete like commands"
 
-camera=$(complete_words omarchy camera set "")
-camera_more=$(complete_words omarchy camera set brightness=0 "")
-tuning=$(complete_words omarchy camera tuning set "")
+camera=$(complete_words fristad camera set "")
+camera_more=$(complete_words fristad camera set brightness=0 "")
+tuning=$(complete_words fristad camera tuning set "")
 pass "free-form placeholders are not offered as completions"
 
 
 
-font=$(complete_words omarchy dev font list --font "")
-font_codepoint=$(complete_words omarchy dev font add mark mark.svg --codepoint "")
+font=$(complete_words fristad dev font list --font "")
+font_codepoint=$(complete_words fristad dev font add mark mark.svg --codepoint "")
 [[ -z $font && -z $font_codepoint ]] ||
   fail "font options leave paths and codepoints to default completion" "$font $font_codepoint"
 pass "font options leave paths and codepoints to default completion"
 
-ethernet=$(complete_words omarchy network ethernet connect "")
-eth_profile=$(complete_words omarchy network ethernet forget "")
-wifi_profile=$(complete_words omarchy network wifi forget "")
+ethernet=$(complete_words fristad network ethernet connect "")
+eth_profile=$(complete_words fristad network ethernet forget "")
+wifi_profile=$(complete_words fristad network wifi forget "")
 [[ -z $ethernet && -z $eth_profile && -z $wifi_profile ]] ||
   fail "network commands omit placeholder names" "$ethernet $eth_profile $wifi_profile"
 pass "network commands omit placeholder names"
 
-bluetooth=$(complete_words omarchy bluetooth "")
+bluetooth=$(complete_words fristad bluetooth "")
 for word in on off toggle; do
-  grep -qx "$word" <<<"$bluetooth" || fail "omarchy bluetooth completes $word" "$bluetooth"
+  grep -qx "$word" <<<"$bluetooth" || fail "fristad bluetooth completes $word" "$bluetooth"
 done
 pass "bare choices complete separately"
 
@@ -76,17 +76,17 @@ source "$ROOT/default/bash/completions"
 export PATH="$ROOT/bin:$PATH"
 
 shopt -s nullglob
-COMP_WORDS=(omarchy th)
+COMP_WORDS=(fristad th)
 COMP_CWORD=1
-_omarchy_complete
-(( ${#COMPREPLY[@]} > 0 )) || fail "_omarchy_complete exercised completion candidates"
-shopt -q nullglob || fail "_omarchy_complete preserves enabled nullglob"
-pass "_omarchy_complete preserves enabled nullglob"
+_fristad_complete
+(( ${#COMPREPLY[@]} > 0 )) || fail "_fristad_complete exercised completion candidates"
+shopt -q nullglob || fail "_fristad_complete preserves enabled nullglob"
+pass "_fristad_complete preserves enabled nullglob"
 
 shopt -u nullglob
-COMP_WORDS=(omarchy th)
+COMP_WORDS=(fristad th)
 COMP_CWORD=1
-_omarchy_complete
-(( ${#COMPREPLY[@]} > 0 )) || fail "_omarchy_complete exercised completion candidates"
-! shopt -q nullglob || fail "_omarchy_complete keeps disabled nullglob unset"
-pass "_omarchy_complete keeps disabled nullglob unset"
+_fristad_complete
+(( ${#COMPREPLY[@]} > 0 )) || fail "_fristad_complete exercised completion candidates"
+! shopt -q nullglob || fail "_fristad_complete keeps disabled nullglob unset"
+pass "_fristad_complete keeps disabled nullglob unset"

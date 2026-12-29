@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-dispatch="$ROOT/bin/omarchy-lifecycle-dispatch"
+dispatch="$ROOT/bin/fristad-lifecycle-dispatch"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
@@ -19,10 +19,10 @@ output=$(/usr/bin/bash "$dispatch" -p 2>&1) || status=$?
   fail "an ordinary Bash launch with a decoy -p is refused" "status $status: $output"
 pass "an ordinary Bash launch with a decoy -p is refused"
 
-mkdir -p "$tmp/full/usr/lib/omarchy/mac-boot"
+mkdir -p "$tmp/full/usr/lib/fristad/mac-boot"
 for operation in "${operations[@]}"; do
-  printf '#!/bin/bash\necho ran\n' >"$tmp/full/usr/lib/omarchy/mac-boot/$operation"
-  chmod 755 "$tmp/full/usr/lib/omarchy/mac-boot/$operation"
+  printf '#!/bin/bash\necho ran\n' >"$tmp/full/usr/lib/fristad/mac-boot/$operation"
+  chmod 755 "$tmp/full/usr/lib/fristad/mac-boot/$operation"
 done
 chmod -R go-w "$tmp/full"
 
@@ -30,26 +30,26 @@ chmod -R go-w "$tmp/full"
 # platform entrypoints on disk.
 require_platform_fixtures "lifecycle dispatch on platform fixtures"
 for operation in "${operations[@]}"; do
-  output=$(OMARCHY_LIFECYCLE_ROOT="$tmp/full" "$dispatch" "$operation" --flag 2>&1) || fail "x86: $operation is a no-op" "$output"
+  output=$(FRISTAD_LIFECYCLE_ROOT="$tmp/full" "$dispatch" "$operation" --flag 2>&1) || fail "x86: $operation is a no-op" "$output"
   [[ -z $output ]] || fail "x86: $operation runs nothing and says nothing" "$output"
-  output=$(OMARCHY_LIFECYCLE_ROOT="$tmp/full" "$dispatch" --resolve "$operation" 2>&1) || fail "x86: $operation resolves" "$output"
+  output=$(FRISTAD_LIFECYCLE_ROOT="$tmp/full" "$dispatch" --resolve "$operation" 2>&1) || fail "x86: $operation resolves" "$output"
   [[ -z $output ]] || fail "x86: $operation resolves to nothing" "$output"
 done
 pass "x86: every operation is a no-op and no platform entrypoint runs"
 
 status=0
-output=$(OMARCHY_LIFECYCLE_ROOT="$tmp/full" "$dispatch" unknown-operation 2>&1) || status=$?
+output=$(FRISTAD_LIFECYCLE_ROOT="$tmp/full" "$dispatch" unknown-operation 2>&1) || status=$?
 (( status == 2 )) && [[ $output == Usage:* ]] || fail "'unknown-operation' is a usage error" "status $status: $output"
 
 status=0
-output=$(OMARCHY_LIFECYCLE_ROOT="$tmp/full" "$dispatch" "provision-prepare provision-commit" 2>&1) || status=$?
+output=$(FRISTAD_LIFECYCLE_ROOT="$tmp/full" "$dispatch" "provision-prepare provision-commit" 2>&1) || status=$?
 (( status == 2 )) || fail "two operation names in one argument are a usage error" "status $status: $output"
 pass "an operation outside the fixed set is a usage error"
 
 # Root is refused a user operation only where the platform registers it, so an
 # installer run with sudo still finishes on x86.
 for operation in setup-user post-install pre-remove; do
-  OMARCHY_LIFECYCLE_ROOT="$tmp/full" "$dispatch" "$operation" >/dev/null
+  FRISTAD_LIFECYCLE_ROOT="$tmp/full" "$dispatch" "$operation" >/dev/null
 done
 pass "root runs user operations as no-ops on x86"
 

@@ -73,7 +73,7 @@ pass "disconnected and unknown native connectors do not end the native wait"
 # that asks for its passphrase on the console, and only for one.
 asks_passphrase() {
   printf '%s\n' "$@" >"$test_tmp/crypttab"
-  sh -c '. "$1" && asks_passphrase "$2"' sh "$ROOT/etc/initcpio/hooks/omarchy-splash" "$test_tmp/crypttab"
+  sh -c '. "$1" && asks_passphrase "$2"' sh "$ROOT/etc/initcpio/hooks/fristad-splash" "$test_tmp/crypttab"
 }
 if asks_passphrase '# home UUID=1 none' '' 'swap /dev/sda2 /dev/urandom swap' 'data UUID=2 /etc/data.key' 'later UUID=3 - luks,noauto'; then
   fail "comments, key files and noauto volumes ask for no passphrase"
@@ -107,17 +107,17 @@ pass "stop signals the splash's processes in the initramfs and the real root, an
 # splash that is still waiting for a GPU or died before coming up.
 late_root=$test_tmp/late
 late_hook=$test_tmp/late-hook.sh
-sed -e "s|/run/omarchy-splash|$late_root/run/omarchy-splash|g" \
+sed -e "s|/run/fristad-splash|$late_root/run/fristad-splash|g" \
     -e "s|/run/systemd/system|$late_root/run/systemd/system|g" \
     -e "s|/sysroot/etc/crypttab|$late_root/sysroot/etc/crypttab|g" \
-    -e "s|/usr/lib/omarchy-splash/stop|$late_root/stop|g" \
-    -e "s|/etc/systemd/system/omarchy-splash-hold.service|$late_root/etc/omarchy-splash-hold.service|g" \
-    "$ROOT/etc/initcpio/hooks/omarchy-splash" >"$late_hook"
-grep -qF "$late_root/run/omarchy-splash" "$late_hook" || fail "late hook reads its state from the fixture"
+    -e "s|/usr/lib/fristad-splash/stop|$late_root/stop|g" \
+    -e "s|/etc/systemd/system/fristad-splash-hold.service|$late_root/etc/fristad-splash-hold.service|g" \
+    "$ROOT/etc/initcpio/hooks/fristad-splash" >"$late_hook"
+grep -qF "$late_root/run/fristad-splash" "$late_hook" || fail "late hook reads its state from the fixture"
 
 reset_late() {
   rm -rf "$late_root"
-  mkdir -p "$late_root/run/omarchy-splash" "$late_root/sysroot/etc" "$late_root/etc"
+  mkdir -p "$late_root/run/fristad-splash" "$late_root/sysroot/etc" "$late_root/etc"
   cat >"$late_root/stop" <<SH
 #!/bin/sh
 touch "$late_root/stopped"
@@ -129,15 +129,15 @@ SH
 reset_late
 sleep 10 &
 bg_pid=$!
-echo "$bg_pid" >"$late_root/run/omarchy-splash/session.pid"
-touch "$late_root/run/omarchy-splash/starting"
-(sleep 0.2 && touch "$late_root/run/omarchy-splash/ready") &
+echo "$bg_pid" >"$late_root/run/fristad-splash/session.pid"
+touch "$late_root/run/fristad-splash/starting"
+(sleep 0.2 && touch "$late_root/run/fristad-splash/ready") &
 ready_writer=$!
 sh -c '. "$1" && run_latehook' sh "$late_hook"
 wait "$ready_writer" 2>/dev/null || true
 kill "$bg_pid" 2>/dev/null || true
 wait "$bg_pid" 2>/dev/null || true
-[[ ! -e "$late_root/stopped" && -L "$late_root/run/systemd/system/graphical.target.wants/omarchy-splash-hold.service" ]] ||
+[[ ! -e "$late_root/stopped" && -L "$late_root/run/systemd/system/graphical.target.wants/fristad-splash-hold.service" ]] ||
   fail "late hook waits for a starting splash to become ready and schedules hold"
 pass "late hook waits for a starting splash to become ready and schedules hold"
 
@@ -145,11 +145,11 @@ pass "late hook waits for a starting splash to become ready and schedules hold"
 reset_late
 sleep 10 &
 bg_pid=$!
-echo "$bg_pid" >"$late_root/run/omarchy-splash/session.pid"
+echo "$bg_pid" >"$late_root/run/fristad-splash/session.pid"
 sh -c '. "$1" && run_latehook' sh "$late_hook"
 kill "$bg_pid" 2>/dev/null || true
 wait "$bg_pid" 2>/dev/null || true
-[[ -e "$late_root/stopped" && ! -e "$late_root/run/systemd/system/graphical.target.wants/omarchy-splash-hold.service" ]] ||
+[[ -e "$late_root/stopped" && ! -e "$late_root/run/systemd/system/graphical.target.wants/fristad-splash-hold.service" ]] ||
   fail "late hook stops a splash still waiting for a GPU instead of stalling boot"
 pass "late hook stops a splash still waiting for a GPU instead of stalling boot"
 
@@ -157,15 +157,15 @@ pass "late hook stops a splash still waiting for a GPU instead of stalling boot"
 reset_late
 (sleep 0.15) &
 bg_pid=$!
-echo "$bg_pid" >"$late_root/run/omarchy-splash/session.pid"
-touch "$late_root/run/omarchy-splash/starting"
+echo "$bg_pid" >"$late_root/run/fristad-splash/session.pid"
+touch "$late_root/run/fristad-splash/starting"
 sh -c '. "$1" && run_latehook' sh "$late_hook"
 wait "$bg_pid" 2>/dev/null || true
-[[ -e "$late_root/stopped" && ! -e "$late_root/run/systemd/system/graphical.target.wants/omarchy-splash-hold.service" ]] ||
+[[ -e "$late_root/stopped" && ! -e "$late_root/run/systemd/system/graphical.target.wants/fristad-splash-hold.service" ]] ||
   fail "late hook stops cleanly when a starting splash exits before ready"
 pass "late hook stops cleanly when a starting splash exits before ready"
 
-# With /usr/lib/omarchy-splash/no-kms present, wait_native settles on a
+# With /usr/lib/fristad-splash/no-kms present, wait_native settles on a
 # firmware framebuffer immediately (zero sleep calls) instead of waiting 8 s.
 rm -rf "$drm" "$dri"
 card card0 simple-framebuffer
@@ -174,7 +174,7 @@ touch "$nokms_marker"
 sed -n '/^find_cards() {/,/^devices=/p' "$ROOT/default/splash/session" |
   sed -e "s|/sys/class/drm|$drm|g" \
       -e "s|/dev/dri|$dri|g" \
-      -e "s|/usr/lib/omarchy-splash/no-kms|$nokms_marker|g" >"$test_tmp/wait-nokms.sh"
+      -e "s|/usr/lib/fristad-splash/no-kms|$nokms_marker|g" >"$test_tmp/wait-nokms.sh"
 picked=$(sh -c '
   run="$1"; sleeps=0
   sleep() { sleeps=$((sleeps + 1)); }
@@ -243,8 +243,8 @@ pass "wait_native waits for a connected native output and preserves firmware and
 standin_run=$test_tmp/standin/run
 mapper=$test_tmp/standin/mapper
 mkdir -p "$standin_run" "$mapper" "$test_tmp/standin/bin"
-sed -e "s|/run/omarchy-splash|$standin_run|g" \
-    -e "s|/usr/lib/omarchy-splash/stop|true|g" \
+sed -e "s|/run/fristad-splash|$standin_run|g" \
+    -e "s|/usr/lib/fristad-splash/stop|true|g" \
     -e "s|/dev/mapper|$mapper|g" "$ROOT/default/splash/plymouth" >"$test_tmp/standin/plymouth"
 cat >"$test_tmp/standin/bin/cryptsetup" <<SH
 #!/bin/sh
@@ -305,7 +305,7 @@ sed -n '/^write_output_conf() {/,/^}/p' "$ROOT/default/splash/session" |
       -e "s|/sys/class/graphics/fb0/virtual_size|$scale_root/sys/class/graphics/fb0/virtual_size|g" \
       -e "s|/sys/class/dmi/id/chassis_type|$scale_root/sys/class/dmi/id/chassis_type|g" \
       -e "s|/sys/firmware/devicetree/base/chassis-type|$scale_root/sys/firmware/devicetree/base/chassis-type|g" \
-      -e "s|/run/omarchy-splash-scale|$scale_root/omarchy-splash-scale|g" >"$test_tmp/output-conf.sh"
+      -e "s|/run/fristad-splash-scale|$scale_root/fristad-splash-scale|g" >"$test_tmp/output-conf.sh"
 grep -qF "$scale_root/sys/class/drm" "$test_tmp/output-conf.sh" ||
   fail "write_output_conf reads sysfs from the fixture"
 
@@ -325,7 +325,7 @@ run_output_conf() {
   stderr=$(sh -c 'run="$1"; devices="$2"; firmware=/dev/dri/card0; . "$3"; write_output_conf' \
     sh "$scale_root/run" "$dev" "$test_tmp/output-conf.sh" 2>&1 >/dev/null)
   [[ -z $stderr ]] || fail "write_output_conf writes no stderr on missing sysfs files" "$stderr"
-  printf '%s|%s\n' "$(cat "$scale_root/run/output.conf")" "$(cat "$scale_root/omarchy-splash-scale" 2>/dev/null || true)"
+  printf '%s|%s\n' "$(cat "$scale_root/run/output.conf")" "$(cat "$scale_root/fristad-splash-scale" 2>/dev/null || true)"
 }
 
 for m in 2880x1920 2880x1800 2256x1504 2560x1600 1600x2560; do
@@ -351,14 +351,14 @@ done
 printf '2880,1920\n' >"$scale_root/sys/class/graphics/fb0/virtual_size"
 [[ $(run_output_conf /dev/dri/card0 "" 10) == "output * scale 2|2880 1920 2" ]] ||
   fail "write_output_conf falls back to fb0 virtual_size"
-# Clears output.conf and removes omarchy-splash-scale on native KMS.
-[[ $(run_output_conf /dev/dri/card1 2880x1920 10) == "|" && ! -e "$scale_root/omarchy-splash-scale" ]] ||
+# Clears output.conf and removes fristad-splash-scale on native KMS.
+[[ $(run_output_conf /dev/dri/card1 2880x1920 10) == "|" && ! -e "$scale_root/fristad-splash-scale" ]] ||
   fail "write_output_conf clears output.conf and scale file on native KMS"
 pass "write_output_conf scales HiDPI displays on simpledrm, records W H SCALE, and clears on native KMS"
 
 # If stop writes $run/stopping while session is waiting for seatd to exit
 # after simpledrm is unbound, session exits immediately instead of stalling
-# omarchy-splash-stop.service for 3 seconds.
+# fristad-splash-stop.service for 3 seconds.
 sed -n '/^  # seatd-launch returns before/,/^  devices=\$native/p' "$ROOT/default/splash/session" |
   sed '$d' >"$test_tmp/seatd-wait.sh"
 grep -qF 'pidof seatd' "$test_tmp/seatd-wait.sh" || fail "extracted seatd wait loop from session"
@@ -378,7 +378,7 @@ pass "seatd wait loop exits immediately when stop sets stopping"
 
 # After switch_root the session's root is the emptied initramfs, where $run is
 # gone and stopping can't be seen. It ends instead of waiting for a GPU, which
-# holds omarchy-splash-stop.service until the stop kills it.
+# holds fristad-splash-stop.service until the stop kills it.
 rm -rf "$drm" "$dri"
 for gone_at in 0 1; do
   mkdir -p "$test_tmp/gone"

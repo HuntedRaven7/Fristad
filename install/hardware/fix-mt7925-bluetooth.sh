@@ -4,14 +4,14 @@
 # power drain. Unloading btusb and btmtk on shutdown runs btmtk_usb_shutdown()
 # so the adapter enumerates cleanly on the next boot.
 
-if omarchy-hw-pci 14c3:7925 14c3:0717; then
-  install -Dm644 "$OMARCHY_PATH/default/systemd/system/omarchy-mt7925-bluetooth-shutdown.service" \
-    /etc/systemd/system/omarchy-mt7925-bluetooth-shutdown.service
-  systemctl enable omarchy-mt7925-bluetooth-shutdown.service
+if fristad-hw-pci 14c3:7925 14c3:0717; then
+  install -Dm644 "$FRISTAD_PATH/default/systemd/system/fristad-mt7925-bluetooth-shutdown.service" \
+    /etc/systemd/system/fristad-mt7925-bluetooth-shutdown.service
+  systemctl enable fristad-mt7925-bluetooth-shutdown.service
 
   # An image's first boot runs this after the boot's start jobs are queued, so
   # arm the shutdown hook now rather than waiting for a second boot.
-  if [[ ${OMARCHY_IMAGE_DEFERRED_HARDWARE:-} == "1" ]]; then
-    systemctl start --no-block omarchy-mt7925-bluetooth-shutdown.service || true
+  if [[ ${FRISTAD_IMAGE_DEFERRED_HARDWARE:-} == "1" ]]; then
+    systemctl start --no-block fristad-mt7925-bluetooth-shutdown.service || true
   fi
 fi

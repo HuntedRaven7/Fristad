@@ -23,7 +23,7 @@ cat >"$tmp_dir/bin/upower" <<'STUB'
 if [[ $1 == "-e" ]]; then
   echo "/org/freedesktop/UPower/devices/line_power_macsmc_ac"
   echo "/org/freedesktop/UPower/devices/battery_hidpp_battery_0"
-  echo "/org/freedesktop/UPower/devices/battery_${OMARCHY_TEST_NATIVE_PATH//-/_}"
+  echo "/org/freedesktop/UPower/devices/battery_${FRISTAD_TEST_NATIVE_PATH//-/_}"
   exit 0
 fi
 
@@ -56,7 +56,7 @@ exit 1
 STUB
 chmod +x "$tmp_dir/bin/upower"
 
-shell_output=$(OMARCHY_TEST_NATIVE_PATH=macsmc-battery OMARCHY_POWER_SUPPLY_PATH="$tmp_dir/power" PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+shell_output=$(FRISTAD_TEST_NATIVE_PATH=macsmc-battery FRISTAD_POWER_SUPPLY_PATH="$tmp_dir/power" PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 
 grep -Fx $'percentage\t51%' <<<"$shell_output" >/dev/null || fail "battery status reports the machine's battery, not the mouse's"
 grep -Fx $'state\tdischarging' <<<"$shell_output" >/dev/null || fail "battery status reports state"
@@ -65,14 +65,14 @@ grep -Fx $'size\t56Wh' <<<"$shell_output" >/dev/null || fail "battery status rep
 grep -Fx $'time\t2h 37m' <<<"$shell_output" >/dev/null || fail "battery status works the time left out from the draw it shows"
 grep -Fx $'cycles\t212' <<<"$shell_output" >/dev/null || fail "battery status reports native-path cycle count"
 grep -Fx $'threshold\t75-80%' <<<"$shell_output" >/dev/null || fail "battery status reports native-path charge thresholds"
-line_output=$(OMARCHY_TEST_NATIVE_PATH=macsmc-battery OMARCHY_POWER_SUPPLY_PATH="$tmp_dir/power" PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status")
+line_output=$(FRISTAD_TEST_NATIVE_PATH=macsmc-battery FRISTAD_POWER_SUPPLY_PATH="$tmp_dir/power" PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status")
 [[ $line_output == *$' '"10.8W"$' / '"56Wh" ]] || fail "a draw signed negative still shows in the status line" "$line_output"
 
 # The BAT* name the script used to key on is one of many; CMB0 is another.
 mkdir -p "$tmp_dir/power/CMB0"
 printf '7300000\n' >"$tmp_dir/power/CMB0/power_now"
 sed -i 's/native-path:          macsmc-battery/native-path:          CMB0/' "$tmp_dir/bin/upower"
-generic_output=$(OMARCHY_TEST_NATIVE_PATH=CMB0 OMARCHY_POWER_SUPPLY_PATH="$tmp_dir/power" PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+generic_output=$(FRISTAD_TEST_NATIVE_PATH=CMB0 FRISTAD_POWER_SUPPLY_PATH="$tmp_dir/power" PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'rate\t7.3W' <<<"$generic_output" >/dev/null || fail "battery status accepts arbitrary UPower battery paths"
 grep -Fx $'time\t3h 53m' <<<"$generic_output" >/dev/null || fail "battery status time left follows the live draw"
 pass "battery status supports Apple Silicon and arbitrary native battery paths"
@@ -82,7 +82,7 @@ pass "battery status supports Apple Silicon and arbitrary native battery paths"
 rm "$tmp_dir/power/CMB0/power_now"
 : >"$tmp_dir/power/CMB0/current_now"
 printf '12900000\n' >"$tmp_dir/power/CMB0/voltage_now"
-unknown_rate_output=$(OMARCHY_TEST_NATIVE_PATH=CMB0 OMARCHY_POWER_SUPPLY_PATH="$tmp_dir/power" PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+unknown_rate_output=$(FRISTAD_TEST_NATIVE_PATH=CMB0 FRISTAD_POWER_SUPPLY_PATH="$tmp_dir/power" PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'rate\t7.3W' <<<"$unknown_rate_output" >/dev/null || fail "an unreadable current_now leaves UPower's rate in place" "$unknown_rate_output"
 pass "battery status keeps UPower's rate when the battery has no live reading"
 
@@ -91,8 +91,8 @@ pass "battery status keeps UPower's rate when the battery has no live reading"
 surface_dir="$tmp_dir/surface-pro-11-battery"
 mkdir -p "$surface_dir"
 cycles_output() {
-  OMARCHY_SURFACE_BATTERY_DIR="$surface_dir" OMARCHY_TEST_NATIVE_PATH=CMB0 OMARCHY_POWER_SUPPLY_PATH="$tmp_dir/power" \
-    PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell
+  FRISTAD_SURFACE_BATTERY_DIR="$surface_dir" FRISTAD_TEST_NATIVE_PATH=CMB0 FRISTAD_POWER_SUPPLY_PATH="$tmp_dir/power" \
+    PATH="$tmp_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell
 }
 printf '0\n' >"$tmp_dir/power/CMB0/cycle_count"
 grep -Fx $'cycles\t0' <<<"$(cycles_output)" >/dev/null || fail "a battery's 0 cycles stand without the Surface EC's count"
@@ -142,14 +142,14 @@ exit 1
 STUB
 chmod +x "$hold_dir/bin/upower"
 
-hold_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+hold_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 
 grep -Fx $'state\tcharging' <<<"$hold_output" >/dev/null || fail "a hold below its threshold is still charging"
 pass "battery status doesn't trip a hold early"
 
 # Once the battery reaches the threshold, idle charging is holding.
 sed -i 's/percentage:           79.5%/percentage:           80.0%/' "$hold_dir/bin/upower"
-held_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+held_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'percentage\t80%' <<<"$held_output" >/dev/null || fail "threshold percentage still displays as 80%"
 grep -Fx $'state\tholding' <<<"$held_output" >/dev/null || fail "idle charging at the threshold is holding"
 pass "battery status reports holding once the raw percentage reaches the threshold"
@@ -157,19 +157,19 @@ pass "battery status reports holding once the raw percentage reaches the thresho
 # Charging counts up to the charge limit, not to a full battery.
 printf '27800000\n' >"$hold_dir/power/BAT0/power_now"
 sed -i 's/percentage:           80.0%/percentage:           40.0%/; s/energy-full:          69.6 Wh/energy:               27.84 Wh\n  energy-full:          69.6 Wh/' "$hold_dir/bin/upower"
-charging_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+charging_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'time\t1h' <<<"$charging_output" >/dev/null || fail "time to full counts up to the charge limit" "$charging_output"
 pass "battery status times charging to the charge limit"
 
 # UPower's own estimate stands in when the draw is too small to divide by...
 printf '100000\n' >"$hold_dir/power/BAT0/power_now"
-idle_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+idle_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'time\t12m' <<<"$idle_output" >/dev/null || fail "a negligible draw falls back to UPower's time" "$idle_output"
 
 # ...and when the energy reading is missing.
 printf '27800000\n' >"$hold_dir/power/BAT0/power_now"
 sed -i '/energy:               27.84 Wh/d' "$hold_dir/bin/upower"
-unread_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+unread_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'time\t12m' <<<"$unread_output" >/dev/null || fail "a missing energy reading falls back to UPower's time" "$unread_output"
 pass "battery status falls back to UPower's time when it cannot work it out"
 
@@ -179,7 +179,7 @@ rm "$hold_dir/power/BAT0/charge_control_end_threshold"
 sed -i '/charge-end-threshold: 80%/d' "$hold_dir/bin/upower"
 mkdir -p "$hold_dir/power/BAT1"
 printf '60\n' >"$hold_dir/power/BAT1/charge_control_end_threshold"
-unlimited_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+unlimited_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'time\t1h 30m' <<<"$unlimited_output" >/dev/null || fail "time to full ignores another battery's charge limit" "$unlimited_output"
 pass "battery status times charging to its own battery's limit"
 
@@ -209,13 +209,13 @@ fi
 exit 1
 STUB
 printf '0\n' >"$hold_dir/power/BAT0/power_now"
-full_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status")
+full_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status")
 [[ $full_output == "Battery 100%  ·  Fully charged  ·  53Wh" ]] || fail "a full battery shows no time or draw" "$full_output"
 
 # A load bigger than the adapter drains a battery still reading 100%.
 sed -i 's/state:                fully-charged/state:                discharging/' "$hold_dir/bin/upower"
 printf '10000000\n' >"$hold_dir/power/BAT0/power_now"
-draining_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status")
+draining_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status")
 [[ $draining_output == "Battery 100%  ·  5h 19m left  ·  "*"10W"*"53Wh" ]] || fail "a battery draining on AC at 100% is not fully charged" "$draining_output"
 sed -i 's/state:                discharging/state:                fully-charged/' "$hold_dir/bin/upower"
 
@@ -223,7 +223,7 @@ sed -i 's/state:                discharging/state:                fully-charged/
 sed -i 's/state:                fully-charged/state:                discharging/; s/percentage:           100%/percentage:           60%/; /energy/d' "$hold_dir/bin/upower"
 printf '0\n' >"$hold_dir/power/ac/online"
 printf '9000000\n' >"$hold_dir/power/BAT0/power_now"
-sparse_output=$(OMARCHY_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status")
+sparse_output=$(FRISTAD_POWER_SUPPLY_PATH="$hold_dir/power" PATH="$hold_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status")
 [[ $sparse_output == "Battery 60%  ·  "$' '"9W" ]] || fail "missing readings drop out of the status line" "$sparse_output"
 pass "battery status leaves out readings it doesn't have"
 
@@ -267,7 +267,7 @@ exit 1
 STUB
 chmod +x "$hwdb_dir/bin/upower"
 
-hwdb_out=$(OMARCHY_POWER_SUPPLY_PATH="$hwdb_dir/power" OMARCHY_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" OMARCHY_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+hwdb_out=$(FRISTAD_POWER_SUPPLY_PATH="$hwdb_dir/power" FRISTAD_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" FRISTAD_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'health\t87%' <<<"$hwdb_out" >/dev/null || fail "battery status computes health from full/design energy" "$hwdb_out"
 grep -Fx $'limit_supported\t1' <<<"$hwdb_out" >/dev/null || fail "battery status reports charge limit support" "$hwdb_out"
 grep -Fx $'limit_state\toff' <<<"$hwdb_out" >/dev/null || fail "sysfs 100% overrides UPower hwdb default threshold" "$hwdb_out"
@@ -276,7 +276,7 @@ grep -Fx $'limit_end\t80' <<<"$hwdb_out" >/dev/null || fail "battery status keep
 
 # Top-up-once marker reports limit_state=once when limit is off.
 printf '1795760000\n' >"$hwdb_dir/bat-state/top-up-once"
-once_out=$(OMARCHY_POWER_SUPPLY_PATH="$hwdb_dir/power" OMARCHY_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" OMARCHY_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+once_out=$(FRISTAD_POWER_SUPPLY_PATH="$hwdb_dir/power" FRISTAD_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" FRISTAD_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'limit_state\tonce' <<<"$once_out" >/dev/null || fail "top-up-once marker sets limit_state=once" "$once_out"
 pass "battery status reports health, accurate limit state, and top-up-once"
 
@@ -291,27 +291,27 @@ printf '15640000\n' >"$hwdb_dir/power/BAT1/voltage_min_design"
 printf '10000000\n' >"$hwdb_dir/cpuidle/low_power_idle_system_residency_us"
 
 sleep_env=(
-  OMARCHY_POWER_SUPPLY_PATH="$hwdb_dir/power"
-  OMARCHY_SLEEP_RUN_DIR="$hwdb_dir/sleep-run"
-  OMARCHY_SLEEP_STATE_DIR="$hwdb_dir/sleep-state"
-  OMARCHY_SUSPEND_STATS_PATH="$hwdb_dir/suspend_stats"
-  OMARCHY_CPUIDLE_PATH="$hwdb_dir/cpuidle"
-  OMARCHY_MEM_SLEEP_PATH="$hwdb_dir/mem_sleep"
-  OMARCHY_UPTIME_PATH="$hwdb_dir/uptime"
-  OMARCHY_PMC_DEBUG_PATH="$hwdb_dir/no-pmc"
-  OMARCHY_AMD_PMC_DEBUG_PATH="$hwdb_dir/no-amd"
+  FRISTAD_POWER_SUPPLY_PATH="$hwdb_dir/power"
+  FRISTAD_SLEEP_RUN_DIR="$hwdb_dir/sleep-run"
+  FRISTAD_SLEEP_STATE_DIR="$hwdb_dir/sleep-state"
+  FRISTAD_SUSPEND_STATS_PATH="$hwdb_dir/suspend_stats"
+  FRISTAD_CPUIDLE_PATH="$hwdb_dir/cpuidle"
+  FRISTAD_MEM_SLEEP_PATH="$hwdb_dir/mem_sleep"
+  FRISTAD_UPTIME_PATH="$hwdb_dir/uptime"
+  FRISTAD_PMC_DEBUG_PATH="$hwdb_dir/no-pmc"
+  FRISTAD_AMD_PMC_DEBUG_PATH="$hwdb_dir/no-amd"
 )
 
-env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/omarchy-sleep-stats" pre suspend
+env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/fristad-sleep-stats" pre suspend
 
 # Simulate 2-hour battery sleep with ~2% drain and 95% S0ix residency.
 printf '8200.00 0.00\n' >"$hwdb_dir/uptime"
 printf '3907200\n' >"$hwdb_dir/power/BAT1/charge_now"
 printf '6840000000\n' >"$hwdb_dir/suspend_stats/last_hw_sleep"
 printf '10000000\n' >"$hwdb_dir/cpuidle/low_power_idle_system_residency_us"
-env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/omarchy-sleep-stats" post suspend
+env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/fristad-sleep-stats" post suspend
 
-sleep_out=$(OMARCHY_POWER_SUPPLY_PATH="$hwdb_dir/power" OMARCHY_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" OMARCHY_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+sleep_out=$(FRISTAD_POWER_SUPPLY_PATH="$hwdb_dir/power" FRISTAD_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" FRISTAD_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 grep -Fx $'sleep_duration\t2h' <<<"$sleep_out" >/dev/null || fail "battery status formats last sleep duration" "$sleep_out"
 grep -Fx $'sleep_drain_pct_hr\t1.0%/h' <<<"$sleep_out" >/dev/null || fail "battery status reports sleep drain rate in %/h" "$sleep_out"
 grep -Fx $'sleep_drain_w\t0.7W' <<<"$sleep_out" >/dev/null || fail "battery status reports sleep drain in watts" "$sleep_out"
@@ -320,14 +320,14 @@ grep -Fx $'sleep_mode\ts2idle' <<<"$sleep_out" >/dev/null || fail "battery statu
 
 # Wrapped PMC counter (>105% of wall time) is rejected instead of emitting >100% S0ix.
 printf '8200.00 0.00\n' >"$hwdb_dir/uptime"
-env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/omarchy-sleep-stats" pre suspend
+env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/fristad-sleep-stats" pre suspend
 printf '11800.00 0.00\n' >"$hwdb_dir/uptime"
 printf '3850000\n' >"$hwdb_dir/power/BAT1/charge_now"
 printf '523986009990\n' >"$hwdb_dir/suspend_stats/last_hw_sleep"
 printf '999999999999\n' >"$hwdb_dir/cpuidle/low_power_idle_system_residency_us"
-env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/omarchy-sleep-stats" post suspend
+env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/fristad-sleep-stats" post suspend
 
-wrap_out=$(OMARCHY_POWER_SUPPLY_PATH="$hwdb_dir/power" OMARCHY_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" OMARCHY_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+wrap_out=$(FRISTAD_POWER_SUPPLY_PATH="$hwdb_dir/power" FRISTAD_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" FRISTAD_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 ! grep -q '^sleep_s0ix'$'\t' <<<"$wrap_out" || fail "wrapped S0ix counter is suppressed" "$wrap_out"
 
 # On sleeps longer than 2^32 us (~71.6m), Intel's 32-bit last_hw_sleep counter
@@ -339,30 +339,30 @@ mkdir -p "$wrap32_dir/sleep-run" "$wrap32_dir/sleep-state"
 printf '1000.00 0.00\n' >"$hwdb_dir/uptime"
 printf '100000000\n' >"$hwdb_dir/cpuidle/low_power_idle_system_residency_us"
 printf '4800000\n' >"$hwdb_dir/power/BAT1/charge_now"
-env "${sleep_env[@]}" OMARCHY_SLEEP_RUN_DIR="$wrap32_dir/sleep-run" OMARCHY_SLEEP_STATE_DIR="$wrap32_dir/sleep-state" \
-  "$ROOT/default/systemd/system-sleep/omarchy-sleep-stats" pre suspend
+env "${sleep_env[@]}" FRISTAD_SLEEP_RUN_DIR="$wrap32_dir/sleep-run" FRISTAD_SLEEP_STATE_DIR="$wrap32_dir/sleep-state" \
+  "$ROOT/default/systemd/system-sleep/fristad-sleep-stats" pre suspend
 printf '30549.00 0.00\n' >"$hwdb_dir/uptime"
 printf '4680000\n' >"$hwdb_dir/power/BAT1/charge_now"
 printf '3759352432\n' >"$hwdb_dir/suspend_stats/last_hw_sleep"
 printf '29629000000\n' >"$hwdb_dir/cpuidle/low_power_idle_system_residency_us"
-env "${sleep_env[@]}" OMARCHY_SLEEP_RUN_DIR="$wrap32_dir/sleep-run" OMARCHY_SLEEP_STATE_DIR="$wrap32_dir/sleep-state" \
-  "$ROOT/default/systemd/system-sleep/omarchy-sleep-stats" post suspend
+env "${sleep_env[@]}" FRISTAD_SLEEP_RUN_DIR="$wrap32_dir/sleep-run" FRISTAD_SLEEP_STATE_DIR="$wrap32_dir/sleep-state" \
+  "$ROOT/default/systemd/system-sleep/fristad-sleep-stats" post suspend
 grep -Fx $'s0ix_pct\t100' "$wrap32_dir/sleep-run/last-sleep" >/dev/null || fail "32-bit wrapped last_hw_sleep on >71.6m sleep falls back to 64-bit LPI" "$(cat "$wrap32_dir/sleep-run/last-sleep")"
 rm -rf "$wrap32_dir"
 
 # AC-plugged sleep suppresses sleep drain fields in battery-status --shell.
 printf '1\n' >"$hwdb_dir/power/ACAD/online"
 printf '11800.00 0.00\n' >"$hwdb_dir/uptime"
-env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/omarchy-sleep-stats" pre suspend
+env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/fristad-sleep-stats" pre suspend
 printf '15400.00 0.00\n' >"$hwdb_dir/uptime"
 printf '4640000\n' >"$hwdb_dir/power/BAT1/charge_now"
-env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/omarchy-sleep-stats" post suspend
+env "${sleep_env[@]}" "$ROOT/default/systemd/system-sleep/fristad-sleep-stats" post suspend
 
-ac_sleep_out=$(OMARCHY_POWER_SUPPLY_PATH="$hwdb_dir/power" OMARCHY_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" OMARCHY_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/omarchy-battery-status" --shell)
+ac_sleep_out=$(FRISTAD_POWER_SUPPLY_PATH="$hwdb_dir/power" FRISTAD_SLEEP_RUN_DIR="$hwdb_dir/sleep-run" FRISTAD_BATTERY_STATE_DIR="$hwdb_dir/bat-state" PATH="$hwdb_dir/bin:$PATH" "$ROOT/bin/fristad-battery-status" --shell)
 ! grep -q '^sleep_duration'$'\t' <<<"$ac_sleep_out" || fail "AC-plugged sleep is not reported as battery drain" "$ac_sleep_out"
-pass "omarchy-sleep-stats tracks battery drain, clamps wrapped S0ix, and ignores AC sleep"
+pass "fristad-sleep-stats tracks battery drain, clamps wrapped S0ix, and ignores AC sleep"
 
-# omarchy-battery-limit CLI transitions (on/off/once/toggle/status) via stubbed busctl.
+# fristad-battery-limit CLI transitions (on/off/once/toggle/status) via stubbed busctl.
 printf 'false\n' >"$hwdb_dir/upower-enabled"
 cat >"$hwdb_dir/bin/busctl" <<STUB
 #!/bin/bash
@@ -395,28 +395,28 @@ exit 1
 STUB
 chmod +x "$hwdb_dir/bin/busctl"
 
-limit_env=(OMARCHY_POWER_SUPPLY_PATH="$hwdb_dir/power" OMARCHY_BATTERY_STATE_DIR="$hwdb_dir/limit-state" PATH="$hwdb_dir/bin:$PATH")
-[[ $(env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" status) == "off" ]] || fail "battery-limit reports initial off state"
-env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" on
-[[ $(env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" status) == "on" ]] || fail "battery-limit enables charge limit"
-env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" once
-[[ $(env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" status) == "once" ]] || fail "battery-limit sets one-time top-up state"
-env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" toggle
-[[ $(env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" status) == "off" ]] || fail "battery-limit toggle turns limit off from one-time top-up"
-env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" toggle
-[[ $(env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" status) == "on" ]] || fail "battery-limit toggle turns limit on from off"
-env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" off
-[[ $(env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" status) == "off" ]] || fail "battery-limit disables charge limit"
-pass "omarchy-battery-limit handles status, on, off, once, and toggle"
+limit_env=(FRISTAD_POWER_SUPPLY_PATH="$hwdb_dir/power" FRISTAD_BATTERY_STATE_DIR="$hwdb_dir/limit-state" PATH="$hwdb_dir/bin:$PATH")
+[[ $(env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" status) == "off" ]] || fail "battery-limit reports initial off state"
+env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" on
+[[ $(env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" status) == "on" ]] || fail "battery-limit enables charge limit"
+env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" once
+[[ $(env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" status) == "once" ]] || fail "battery-limit sets one-time top-up state"
+env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" toggle
+[[ $(env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" status) == "off" ]] || fail "battery-limit toggle turns limit off from one-time top-up"
+env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" toggle
+[[ $(env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" status) == "on" ]] || fail "battery-limit toggle turns limit on from off"
+env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" off
+[[ $(env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" status) == "off" ]] || fail "battery-limit disables charge limit"
+pass "fristad-battery-limit handles status, on, off, once, and toggle"
 # UPower reports the threshold enabled even when the driver refused its values.
 touch "$hwdb_dir/driver-rejects"
-! env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" on 2>/dev/null || fail "battery-limit on succeeds though the kernel kept charging to 100%"
-[[ $(env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" status) == "off" ]] || fail "battery-limit reports on though the kernel kept charging to 100%"
+! env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" on 2>/dev/null || fail "battery-limit on succeeds though the kernel kept charging to 100%"
+[[ $(env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" status) == "off" ]] || fail "battery-limit reports on though the kernel kept charging to 100%"
 rm "$hwdb_dir/driver-rejects"
-pass "omarchy-battery-limit trusts the kernel threshold over UPower's enabled flag"
+pass "fristad-battery-limit trusts the kernel threshold over UPower's enabled flag"
 
 # Firmware-only limits have no sysfs threshold, so UPower's flag stands in.
 rm "$hwdb_dir/power/BAT1/charge_control_end_threshold"
-env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" on
-[[ $(env "${limit_env[@]}" "$ROOT/bin/omarchy-battery-limit" status) == "on" ]] || fail "firmware-only limit follows UPower's enabled flag"
-pass "omarchy-battery-limit follows UPower for firmware-only limits"
+env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" on
+[[ $(env "${limit_env[@]}" "$ROOT/bin/fristad-battery-limit" status) == "on" ]] || fail "firmware-only limit follows UPower's enabled flag"
+pass "fristad-battery-limit follows UPower for firmware-only limits"

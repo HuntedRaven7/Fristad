@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-if grep -rlE '^(Path[A-Za-z]+|DirectoryNotEmpty)=.*/usr/share/omarchy/migrations' "$ROOT/default/systemd/user" >/dev/null 2>&1; then
+if grep -rlE '^(Path[A-Za-z]+|DirectoryNotEmpty)=.*/usr/share/fristad/migrations' "$ROOT/default/systemd/user" >/dev/null 2>&1; then
   fail "a user unit watches the migration directory again; the notifier must stay login-only"
 fi
 pass "no unit watches the migration directory, so package updates cannot trigger the notifier"
@@ -18,7 +18,7 @@ candidates=$(grep -rlE '^ManagedOOM(MemoryPressure|Swap)=kill' "$ROOT/default/sy
   fail "systemd-oomd kill candidacy must be set on app.slice and nowhere else: $candidates"
 pass "only user app scopes are systemd-oomd kill candidates"
 
-recover="$ROOT/bin/omarchy-system-login-recover"
+recover="$ROOT/bin/fristad-system-login-recover"
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
 
@@ -91,7 +91,7 @@ bluetooth_shutdown="$tmpdir/bluetooth-shutdown"
 controller_info="$tmpdir/controller-info"
 unload_log="$tmpdir/unload-log"
 sed "s|/sys/bus/usb/drivers/btusb/|$btusb_dir/|" \
-  "$ROOT/bin/omarchy-hw-mt7925-bluetooth-shutdown" >"$bluetooth_shutdown"
+  "$ROOT/bin/fristad-hw-mt7925-bluetooth-shutdown" >"$bluetooth_shutdown"
 
 printf '#!/bin/bash\ncat "%s"\n' "$controller_info" >"$mock_bin/btmgmt"
 printf '#!/bin/bash\nprintf "%%s\\n" "$*" >>"%s"\n' "$unload_log" >"$mock_bin/modprobe"
@@ -108,8 +108,8 @@ PATH="$mock_bin:$PATH" bash "$bluetooth_shutdown"
 [[ $(<"$unload_log") == "-r btusb btmtk" ]] || fail "initialized controllers still get the normal teardown"
 pass "the shutdown hook unloads both modules when all btusb controllers are initialized"
 
-wait_drm_src="$ROOT/bin/omarchy-system-wait-drm"
-wait_drm="$tmpdir/omarchy-system-wait-drm"
+wait_drm_src="$ROOT/bin/fristad-system-wait-drm"
+wait_drm="$tmpdir/fristad-system-wait-drm"
 simplefb_dir="$tmpdir/simple-framebuffer"
 dri_dir="$tmpdir/dri"
 udev_log="$tmpdir/udevadm-calls"
@@ -198,7 +198,7 @@ run_wait_drm
   fail "waits on existing card1 when card0 is absent" "$(<"$udev_log")"
 pass "waits on existing card1 when card0 is absent"
 
-wait_soundwire="$ROOT/bin/omarchy-hw-wait-soundwire"
+wait_soundwire="$ROOT/bin/fristad-hw-wait-soundwire"
 sdw_dir="$tmpdir/soundwire"
 sleep_log="$tmpdir/sleep-calls"
 
@@ -222,14 +222,14 @@ make_sdw_device() {
 }
 
 : >"$sleep_log"
-PATH="$mock_bin:$PATH" OMARCHY_SOUNDWIRE_DEVICES_PATH="$tmpdir/no-soundwire" OMARCHY_SOUNDWIRE_TRIES=5 OMARCHY_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
+PATH="$mock_bin:$PATH" FRISTAD_SOUNDWIRE_DEVICES_PATH="$tmpdir/no-soundwire" FRISTAD_SOUNDWIRE_TRIES=5 FRISTAD_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
 [[ ! -s $sleep_log ]] || fail "missing SoundWire bus exits without waiting" "$(<"$sleep_log")"
 pass "missing SoundWire bus exits without waiting"
 
 rm -rf "$sdw_dir"
 make_sdw_device "sdw:0:0:025d:1321:01:0" "Unattached" "0" 0
 : >"$sleep_log"
-PATH="$mock_bin:$PATH" OMARCHY_SOUNDWIRE_DEVICES_PATH="$sdw_dir" OMARCHY_SOUNDWIRE_TRIES=5 OMARCHY_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
+PATH="$mock_bin:$PATH" FRISTAD_SOUNDWIRE_DEVICES_PATH="$sdw_dir" FRISTAD_SOUNDWIRE_TRIES=5 FRISTAD_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
 [[ ! -s $sleep_log ]] || fail "unbound SoundWire peripheral is skipped without waiting" "$(<"$sleep_log")"
 pass "unbound SoundWire peripheral is skipped without waiting"
 
@@ -237,7 +237,7 @@ rm -rf "$sdw_dir"
 make_sdw_device "sdw:0:0:025d:1321:01:0" "Attached" "2" 1
 make_sdw_device "sdw:0:1:025d:0713:01" "Alert" "1" 1
 : >"$sleep_log"
-PATH="$mock_bin:$PATH" OMARCHY_SOUNDWIRE_DEVICES_PATH="$sdw_dir" OMARCHY_SOUNDWIRE_TRIES=5 OMARCHY_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
+PATH="$mock_bin:$PATH" FRISTAD_SOUNDWIRE_DEVICES_PATH="$sdw_dir" FRISTAD_SOUNDWIRE_TRIES=5 FRISTAD_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
 [[ ! -s $sleep_log ]] || fail "attached and alerting SoundWire peripherals with device numbers return immediately" "$(<"$sleep_log")"
 pass "attached and alerting SoundWire peripherals with device numbers return immediately"
 
@@ -251,7 +251,7 @@ make_sdw_device "sdw:0:0:025d:1321:01:0" "Unattached" "0" 1
   printf '2\n' >"$sdw_dir/sdw:0:0:025d:1321:01:0/device_number"
 ) &
 updater_pid=$!
-PATH="$mock_bin:$PATH" OMARCHY_SOUNDWIRE_DEVICES_PATH="$sdw_dir" OMARCHY_SOUNDWIRE_TRIES=50 OMARCHY_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
+PATH="$mock_bin:$PATH" FRISTAD_SOUNDWIRE_DEVICES_PATH="$sdw_dir" FRISTAD_SOUNDWIRE_TRIES=50 FRISTAD_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
 wait "$updater_pid"
 sleeps=$(wc -l <"$sleep_log")
 (( sleeps > 0 && sleeps < 49 )) || fail "waits for unattached SoundWire peripheral to enumerate and stops once ready" "sleeps=$sleeps"
@@ -260,7 +260,7 @@ pass "waits for unattached SoundWire peripheral to enumerate and stops once read
 rm -rf "$sdw_dir"
 make_sdw_device "sdw:0:0:025d:1321:01:0" "Attached" "0" 1
 : >"$sleep_log"
-PATH="$mock_bin:$PATH" OMARCHY_SOUNDWIRE_DEVICES_PATH="$sdw_dir" OMARCHY_SOUNDWIRE_TRIES=4 OMARCHY_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
+PATH="$mock_bin:$PATH" FRISTAD_SOUNDWIRE_DEVICES_PATH="$sdw_dir" FRISTAD_SOUNDWIRE_TRIES=4 FRISTAD_SOUNDWIRE_DELAY=0.01 "$wait_soundwire"
 sleeps=$(wc -l <"$sleep_log")
 (( sleeps == 3 )) || fail "attached peripheral without a device number times out cleanly" "sleeps=$sleeps"
 pass "attached peripheral without a device number times out cleanly"

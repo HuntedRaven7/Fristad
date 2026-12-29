@@ -8,7 +8,7 @@ function countryCode(value) {
 
 // weather.json holds
 // {"name": ..., "latitude": ..., "longitude": ..., "country": ...} (see
-// omarchy-weather-location, which owns the format). Missing, blank, or
+// fristad-weather-location, which owns the format). Missing, blank, or
 // unparseable means the location is auto-detected (see isAutoLocation).
 function parseLocationFile(raw) {
   var unset = { name: "", latitude: null, longitude: null, country: "" }
@@ -30,16 +30,15 @@ function parseLocationFile(raw) {
   }
 }
 
-// True when weather.json names no place: the panel then reports for wherever
-// geo.omarchy.org places this network.
+// True when weather.json names no place: wttr.in then reports for wherever
+// this network is, since Fristad operates no geo-lookup service.
 function isAutoLocation(state) {
   var s = state || {}
   return String(s.name || "") === "" && (s.latitude === null || s.latitude === undefined)
 }
 
-// The location to report for: the stored one, or with none stored, the one
-// geo.omarchy.org detected. geo.omarchy.org answers in weather.json's shape, so
-// both come from parseLocationFile.
+// The location to report for: the stored one, or with none stored, whatever
+// wttr.in resolves from the network.
 function effectiveLocation(configured, detected) {
   return isAutoLocation(configured) && detected ? detected : configured
 }

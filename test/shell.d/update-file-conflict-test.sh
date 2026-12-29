@@ -15,7 +15,7 @@ cat >"$stub_bin/sudo" <<'STUB'
 exec "$@"
 STUB
 
-# omarchy-update-pacman wraps the transaction in a real PID 1 scope; the tests
+# fristad-update-pacman wraps the transaction in a real PID 1 scope; the tests
 # must stay inside the fixture, so drop the wrapper's options and run the command.
 cat >"$stub_bin/systemd-run" <<'STUB'
 #!/bin/bash
@@ -61,22 +61,22 @@ mkdir -p "$test_tmp/no-boot-package"
 # as root the cases before the platform ones get a dispatcher that registers
 # nothing, and the platform ones are skipped.
 if (( EUID == 0 )); then
-  printf '#!/bin/bash\nexit 0\n' >"$stub_bin/omarchy-lifecycle-dispatch"
-  chmod +x "$stub_bin/omarchy-lifecycle-dispatch"
+  printf '#!/bin/bash\nexit 0\n' >"$stub_bin/fristad-lifecycle-dispatch"
+  chmod +x "$stub_bin/fristad-lifecycle-dispatch"
 fi
 
 run_update() {
   local platform=${PLATFORM:-x86}
-  OMARCHY_REPLACED_DIR="$replaced" \
+  FRISTAD_REPLACED_DIR="$replaced" \
     RETRY_FAILS="${RETRY_FAILS:-}" \
     RETRY_INSTALLS="${RETRY_INSTALLS:-}" \
     PACMAN_ATTEMPTS="$test_tmp/attempts" \
     CONFLICT_REPORT="$test_tmp/report" \
     OWNED_PATHS="${OWNED_PATHS:-}" \
-    OMARCHY_PROC_ROOT="$test_tmp/$platform/proc" \
-    OMARCHY_LIFECYCLE_ROOT="${LIFECYCLE_ROOT:-$test_tmp/no-boot-package}" \
+    FRISTAD_PROC_ROOT="$test_tmp/$platform/proc" \
+    FRISTAD_LIFECYCLE_ROOT="${LIFECYCLE_ROOT:-$test_tmp/no-boot-package}" \
     PATH="$stub_bin:$test_tmp/$platform/bin:$ROOT/bin:$PATH" \
-    bash "$ROOT/bin/omarchy-update-system-pkgs"
+    bash "$ROOT/bin/fristad-update-system-pkgs"
 }
 
 # $1 blamed package, $2 path, $3 optional owning package.
@@ -105,9 +105,9 @@ fresh_work() {
 
 # An unowned path one of the packages is taking over.
 fresh_work
-stray="$work/omarchy-fcitx5.service"
+stray="$work/fristad-fcitx5.service"
 echo "stray content" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report fristad-settings-dev "$stray"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "an unowned file conflict is not resolved"
 [[ ! -e $stray ]] ||
@@ -122,11 +122,11 @@ grep -qx "stray content" "$replaced$stray" ||
   fail "the replaced file is destroyed rather than kept out of the way"
 pass "the replaced file is quarantined outside the directory it came from"
 
-# A real fight between packages, not Omarchy's leftovers. pacman appends
+# A real fight between packages, not Fristad's leftovers. pacman appends
 # "(owned by ...)" here.
 fresh_work
 echo "theirs" >"$stray"
-write_report omarchy-settings-dev "$stray" someone-else
+write_report fristad-settings-dev "$stray" someone-else
 if run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a file owned by another package is silently taken"
 fi
@@ -138,7 +138,7 @@ pass "a conflict owned by another package stops the upgrade instead of being tak
 # between a retry and another package's file.
 fresh_work
 echo "theirs" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report fristad-settings-dev "$stray"
 if OWNED_PATHS="$stray" run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "pacman -Qo is not consulted before moving a file"
 fi
@@ -149,29 +149,29 @@ pass "an owned path is left alone even when the report reads as unowned"
 # A name prefix is not a namespace; only the packages that own system paths.
 fresh_work
 echo "stray" >"$stray"
-write_report omarchy-chromium-bin "$stray"
+write_report fristad-chromium-bin "$stray"
 if run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
-  fail "an optional omarchy-prefixed package gets its conflicts auto-resolved"
+  fail "an optional fristad-prefixed package gets its conflicts auto-resolved"
 fi
 pass "only the packages that own system paths get their conflicts resolved"
 
-# Not Omarchy's conflict to resolve.
+# Not Fristad's conflict to resolve.
 fresh_work
 echo "stray" >"$stray"
 write_report some-other-pkg "$stray"
 if run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a conflict from an unrelated package is auto-resolved"
 fi
-pass "a conflict from a non-Omarchy package is left for a human"
+pass "a conflict from a non-Fristad package is left for a human"
 
 # The Snapdragon device trees live on the ESP, which a snapshot restore does not
 # roll back, so the rolled-back package no longer owns the newer trees and the
 # next update aborts on them. The same takeover clears them.
 fresh_work
-dtb="$work/boot/dtbs/linux-omarchy/qcom/sc7180-lenovo-10w.dtb"
+dtb="$work/boot/dtbs/linux-fristad/qcom/sc7180-lenovo-10w.dtb"
 mkdir -p "$(dirname "$dtb")"
 echo "tree" >"$dtb"
-write_report linux-omarchy-dtbs "$dtb"
+write_report linux-fristad-dtbs "$dtb"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a device tree a snapshot restore left behind is not resolved"
 [[ ! -e $dtb ]] ||
@@ -183,13 +183,13 @@ pass "a device tree a snapshot restore left behind is moved out of the way"
 # A restore leaves every tree the newer package added, and the update reports
 # them all; moving only some would leave the retry blocked by the rest.
 fresh_work
-dtb_dir="$work/boot/dtbs/linux-omarchy/qcom"
+dtb_dir="$work/boot/dtbs/linux-fristad/qcom"
 mkdir -p "$dtb_dir"
 echo "tree" >"$dtb_dir/sc7180-lenovo-10w.dtb"
 echo "tree" >"$dtb_dir/sc8180xp-xiaomi-book-s.dtb"
 write_raw_report \
-  "linux-omarchy-dtbs: $dtb_dir/sc7180-lenovo-10w.dtb exists in filesystem" \
-  "linux-omarchy-dtbs: $dtb_dir/sc8180xp-xiaomi-book-s.dtb exists in filesystem"
+  "linux-fristad-dtbs: $dtb_dir/sc7180-lenovo-10w.dtb exists in filesystem" \
+  "linux-fristad-dtbs: $dtb_dir/sc8180xp-xiaomi-book-s.dtb exists in filesystem"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "device trees a snapshot restore left behind are not all resolved"
 [[ -z $(ls -A "$dtb_dir") ]] ||
@@ -199,10 +199,10 @@ pass "every device tree a snapshot restore left behind is moved out of the way"
 # The trees go into the UKI, so a failed retry must put them back, not leave the
 # next boot image build without them.
 fresh_work
-dtb="$work/boot/dtbs/linux-omarchy/qcom/sc7180-lenovo-10w.dtb"
+dtb="$work/boot/dtbs/linux-fristad/qcom/sc7180-lenovo-10w.dtb"
 mkdir -p "$(dirname "$dtb")"
 echo "tree" >"$dtb"
-write_report linux-omarchy-dtbs "$dtb"
+write_report linux-fristad-dtbs "$dtb"
 if RETRY_FAILS=1 run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a failed retry reports success"
 fi
@@ -214,9 +214,9 @@ pass "a failed retry puts the device tree back"
 
 # The path is used literally, so glob characters in a name mean nothing.
 fresh_work
-globby="$work/omarchy-[1].conf"
+globby="$work/fristad-[1].conf"
 echo "globby" >"$globby"
-write_report omarchy-settings-dev "$globby"
+write_report fristad-settings-dev "$globby"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a path whose name contains glob characters is not resolved"
 [[ -f "$replaced$globby" && ! -e "$globby" ]] ||
@@ -225,9 +225,9 @@ pass "a path whose name would act as a glob is moved literally"
 
 # A leftover directory is cleared the same way a file is.
 fresh_work
-conflict_dir="$work/omarchy-dir"
+conflict_dir="$work/fristad-dir"
 mkdir -p "$conflict_dir"
-write_report omarchy-settings-dev "$conflict_dir"
+write_report fristad-settings-dev "$conflict_dir"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a conflicting directory is not cleared out of pacman's way"
 [[ -d "$replaced$conflict_dir" && ! -e $conflict_dir ]] ||
@@ -236,9 +236,9 @@ pass "a conflicting directory is moved away"
 
 # A space is legal in a package path; the parse must not truncate it.
 fresh_work
-spaced="$work/omarchy theme.conf"
+spaced="$work/fristad theme.conf"
 echo "spaced" >"$spaced"
-write_report omarchy-settings-dev "$spaced"
+write_report fristad-settings-dev "$spaced"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a conflicting path containing a space is not resolved"
 [[ -f "$replaced$spaced" && ! -e "$spaced" ]] ||
@@ -250,7 +250,7 @@ fresh_work
 echo "current" >"$stray"
 mkdir -p "$replaced$work"
 echo "from an earlier run" >"$replaced$stray"
-write_report omarchy-settings-dev "$stray"
+write_report fristad-settings-dev "$stray"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a conflict with an existing quarantined copy is not resolved"
 grep -qrx "from an earlier run" "$replaced" ||
@@ -261,7 +261,7 @@ pass "an existing quarantined copy survives a later run needing the same name"
 fresh_work
 echo "ours" >"$stray"
 mkdir -p "$replaced$stray"
-write_report omarchy-settings-dev "$stray"
+write_report fristad-settings-dev "$stray"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a conflict whose destination is a directory is not resolved"
 [[ -f "$replaced$stray" ]] ||
@@ -273,7 +273,7 @@ pass "an existing destination directory is replaced, not moved into"
 fresh_work
 echo "ours" >"$stray"
 write_raw_report \
-  "omarchy-settings-dev: $stray exists in filesystem" \
+  "fristad-settings-dev: $stray exists in filesystem" \
   "some-package: $work/theirs exists in filesystem (owned by other-package)"
 if run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "an upgrade with an unhealable conflict reports success"
@@ -285,7 +285,7 @@ pass "nothing moves unless every reported conflict is healable"
 # The retry can still fail for an unrelated reason. Leave nothing inactive.
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report fristad-settings-dev "$stray"
 if RETRY_FAILS=1 run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a failed retry reports success"
 fi
@@ -301,7 +301,7 @@ pass "a failed retry puts the files back, without re-invoking the handler"
 # should not announce a restore it is not doing.
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings-dev "$stray"
+write_report fristad-settings-dev "$stray"
 if RETRY_FAILS=1 RETRY_INSTALLS="$stray" run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a failed retry reports success"
 fi
@@ -315,7 +315,7 @@ pass "no restore is announced when there is nothing to put back"
 # resolves from inside the quarantine must still be recognised and put back.
 fresh_work
 ln -s ./neighbour "$stray"
-write_report omarchy-settings-dev "$stray"
+write_report fristad-settings-dev "$stray"
 if RETRY_FAILS=1 run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "a failed retry reports success"
 fi
@@ -327,9 +327,9 @@ pass "a dangling symlink is restored rather than stranded in the quarantine"
 # live files aside for an upgrade that is not happening.
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings-dev "$stray"
-if PATH="$stub_bin:$ROOT/bin:$PATH" OMARCHY_REPLACED_DIR="$replaced" \
-  bash "$ROOT/bin/omarchy-update-system-pkgs-when-conflicted" "$test_tmp/report" \
+write_report fristad-settings-dev "$stray"
+if PATH="$stub_bin:$ROOT/bin:$PATH" FRISTAD_REPLACED_DIR="$replaced" \
+  bash "$ROOT/bin/fristad-update-system-pkgs-when-conflicted" "$test_tmp/report" \
   >"$test_tmp/out" 2>"$test_tmp/err"; then
   fail "the handler acts on a report handed to it outside an update"
 fi
@@ -350,7 +350,7 @@ pass "a clean upgrade runs a single pacman transaction"
 # x86 takes over as before, asking no platform entrypoint.
 fresh_work
 echo "ours" >"$stray"
-write_report omarchy-settings "$stray"
+write_report fristad-settings "$stray"
 run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "x86 takes over as before" "$(cat "$test_tmp/err")"
 [[ ! -e $stray ]] || fail "x86 moves the stray file"

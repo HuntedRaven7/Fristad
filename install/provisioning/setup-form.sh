@@ -1,8 +1,8 @@
-# The setup form: every question Omarchy asks a human to describe their machine
+# The setup form: every question Fristad asks a human to describe their machine
 # — keyboard, account, hostname, timezone — the table they are reviewed
 # in, plus the rules those answers are checked against. Shared by the two places that ask them: the ISO
 # configurator's user step and this package's first-boot owner setup
-# (omarchy-provision-owner). Sourced by both, so the copies cannot drift the way
+# (fristad-provision-owner). Sourced by both, so the copies cannot drift the way
 # the keyboard list already did.
 #
 # The form also holds the XKB layout of each keymap in that list that systemd's
@@ -26,15 +26,15 @@
 # keyboard_input_method, keyboard_xkb_layout, username,
 # password, password_confirmation, full_name, email_address, hostname, timezone.
 #
-# Callers may also set OMARCHY_FORM_KEYBOARD_DEFAULT (a layout label to
-# preselect), OMARCHY_FORM_TIMEZONE_DEFAULT (a timezone that beats the
-# network's guess) and OMARCHY_FORM_TIMEZONE_FALLBACK (one used only when that
+# Callers may also set FRISTAD_FORM_KEYBOARD_DEFAULT (a layout label to
+# preselect), FRISTAD_FORM_TIMEZONE_DEFAULT (a timezone that beats the
+# network's guess) and FRISTAD_FORM_TIMEZONE_FALLBACK (one used only when that
 # guess fails).
 
-OMARCHY_FORM_CONSOLE_LANGUAGES='bg ca cs da de el en es-MX et fi fil fr ga hr hu id is it lt lv ms nl no pl pt pt-BR ro ru sk sl sr sv sw tr uk uz'
+FRISTAD_FORM_CONSOLE_LANGUAGES='bg ca cs da de el en es-MX et fi fil fr ga hr hu id is it lt lv ms nl no pl pt pt-BR ro ru sk sl sr sv sw tr uk uz'
 
-OMARCHY_FORM_BACK=1
-OMARCHY_FORM_SIGNAL=130
+FRISTAD_FORM_BACK=1
+FRISTAD_FORM_SIGNAL=130
 
 # How every screen of the form looks. gum's key hints ("enter submit") are
 # hardcoded English and add nothing to prompts that already say what to do.
@@ -56,7 +56,7 @@ export COLORTERM=${COLORTERM:-yes}
 # so an alphabetical English (US) landed deep enough to sit alone at the edge
 # of a page of layouts nobody scanning for it reads. Up here the default and
 # its variants are the first thing on screen no matter how the list grows.
-OMARCHY_KEYBOARD_LAYOUTS=$'English (US)|us
+FRISTAD_KEYBOARD_LAYOUTS=$'English (US)|us
 English (UK)|uk
 English (US, Dvorak)|dvorak
 English (US, Colemak)|colemak
@@ -114,7 +114,7 @@ Ukrainian|ua'
 # kbd's cz is QWERTY, and bg-cp1251 is phonetic. A non-Latin layout keeps US as
 # its second layout, so the shared password stays typeable. Prints "layout
 # variant options" with "-" for an empty field, or returns 1 for other keymaps.
-omarchy_keymap_xkb_extra() {
+fristad_keymap_xkb_extra() {
   local layout variant=- options=- switch=grp:shifts_toggle,grp_led:scroll
   case $1 in
     colemak) layout=us variant=colemak ;;
@@ -131,14 +131,14 @@ omarchy_keymap_xkb_extra() {
 }
 
 # Prints the /etc/vconsole.conf XKB lines for a keymap that
-# omarchy_keymap_xkb_extra knows, or returns 1. systemd-firstboot and localectl
+# fristad_keymap_xkb_extra knows, or returns 1. systemd-firstboot and localectl
 # write XKB lines only for keymaps in kbd-model-map. Hyprland, the login screen
 # and the boot splash read the layout from these lines. The ISO and first-boot
 # setup add them when they write the keymap of the installed system, and the
 # boot splash's migration on a machine set up before them.
-omarchy_keymap_xkb_settings() {
+fristad_keymap_xkb_settings() {
   local layout variant options
-  read -r layout variant options < <(omarchy_keymap_xkb_extra "$1") || return 1
+  read -r layout variant options < <(fristad_keymap_xkb_extra "$1") || return 1
 
   printf 'XKBLAYOUT=%s\nXKBMODEL=pc105\n' "$layout"
   [[ $variant == "-" ]] || printf 'XKBVARIANT=%s\n' "$variant"
@@ -146,14 +146,14 @@ omarchy_keymap_xkb_settings() {
   printf 'XKBOPTIONS=terminate:ctrl_alt_bksp%s\n' "${options:+,$options}"
 }
 
-OMARCHY_USERNAME_PATTERN='^[a-z_][a-z0-9_-]*[$]?$'
-OMARCHY_RESERVED_USERNAMES='^(root|bin|daemon|mail|ftp|http|nobody|dbus|systemd-coredump|systemd-network|systemd-oom|systemd-journal-remote|systemd-resolve|systemd-timesync|tss|uuidd|alpm|git|avahi|cups|cups-browsed|lp|_talkd|polkitd|rtkit|qemu|brltty|gluster|rpc|libvirt-qemu|pcscd|nvidia-persistenced|sddm|greeter)$'
-OMARCHY_HOSTNAME_PATTERN='^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$'
-OMARCHY_HOSTNAME_DEFAULT='omarchy'
+FRISTAD_USERNAME_PATTERN='^[a-z_][a-z0-9_-]*[$]?$'
+FRISTAD_RESERVED_USERNAMES='^(root|bin|daemon|mail|ftp|http|nobody|dbus|systemd-coredump|systemd-network|systemd-oom|systemd-journal-remote|systemd-resolve|systemd-timesync|tss|uuidd|alpm|git|avahi|cups|cups-browsed|lp|_talkd|polkitd|rtkit|qemu|brltty|gluster|rpc|libvirt-qemu|pcscd|nvidia-persistenced|sddm|greeter)$'
+FRISTAD_HOSTNAME_PATTERN='^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?$'
+FRISTAD_HOSTNAME_DEFAULT='fristad'
 
 # Installer targets are empty, so any account is fair game; first-boot setup
 # overrides this because its machine already has users.
-omarchy_username_taken() { return 1; }
+fristad_username_taken() { return 1; }
 
 # `x=$(gum ...) && status=0 || status=$?` rather than a bare assignment followed
 # by `status=$?`: one caller runs under `set -e`, where a cancelled prompt is a
@@ -162,26 +162,26 @@ omarchy_username_taken() { return 1; }
 # Install media for one market can leave its keyboard and timezone choices for
 # a first-boot owner setup: plain KEY=value lines, read as data. The live
 # installer sets the same defaults in its environment instead.
-omarchy_form_defaults=${OMARCHY_FORM_DEFAULTS:-/etc/omarchy/form-defaults}
-if [[ -r $omarchy_form_defaults ]]; then
-  while IFS='=' read -r omarchy_form_key omarchy_form_value; do
-    case "$omarchy_form_key" in
-      KEYBOARD) : "${OMARCHY_FORM_KEYBOARD_DEFAULT:=$omarchy_form_value}" ;;
-      TIMEZONE) : "${OMARCHY_FORM_TIMEZONE_DEFAULT:=$omarchy_form_value}" ;;
+fristad_form_defaults=${FRISTAD_FORM_DEFAULTS:-/etc/fristad/form-defaults}
+if [[ -r $fristad_form_defaults ]]; then
+  while IFS='=' read -r fristad_form_key fristad_form_value; do
+    case "$fristad_form_key" in
+      KEYBOARD) : "${FRISTAD_FORM_KEYBOARD_DEFAULT:=$fristad_form_value}" ;;
+      TIMEZONE) : "${FRISTAD_FORM_TIMEZONE_DEFAULT:=$fristad_form_value}" ;;
     esac
-  done <"$omarchy_form_defaults"
-  unset omarchy_form_key omarchy_form_value
+  done <"$fristad_form_defaults"
+  unset fristad_form_key fristad_form_value
 fi
 # A layout the caller or the install media named.
-omarchy_form_keyboard_preset=${OMARCHY_FORM_KEYBOARD_DEFAULT:-}
+fristad_form_keyboard_preset=${FRISTAD_FORM_KEYBOARD_DEFAULT:-}
 
 # The form's strings live in the English CLI catalog.
-omarchy_form_i18n=${OMARCHY_PATH:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}/default/i18n
+fristad_form_i18n=${FRISTAD_PATH:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}/default/i18n
 
-# omarchy_form_text <key> [args...]: the string, %1.. filled from the arguments.
-omarchy_form_text() {
+# fristad_form_text <key> [args...]: the string, %1.. filled from the arguments.
+fristad_form_text() {
   local text key=$1 arg i=1
-  text=$(jq -rn --arg key "$1" 'input | .[$key] // empty' "$omarchy_form_i18n/en/cli.json" 2>/dev/null) || text=""
+  text=$(jq -rn --arg key "$1" 'input | .[$key] // empty' "$fristad_form_i18n/en/cli.json" 2>/dev/null) || text=""
   text=${text:-$key}
   shift
   for arg in "$@"; do
@@ -192,16 +192,16 @@ omarchy_form_text() {
 }
 
 language=en
-OMARCHY_FORM_LANGUAGE=en
-OMARCHY_FORM_KEYBOARD_DEFAULT=${OMARCHY_FORM_KEYBOARD_DEFAULT:-${omarchy_form_keyboard_preset:-English (US)}}
-OMARCHY_FORM_TIMEZONE_FALLBACK=${OMARCHY_FORM_TIMEZONE_FALLBACK:-UTC}
+FRISTAD_FORM_LANGUAGE=en
+FRISTAD_FORM_KEYBOARD_DEFAULT=${FRISTAD_FORM_KEYBOARD_DEFAULT:-${fristad_form_keyboard_preset:-English (US)}}
+FRISTAD_FORM_TIMEZONE_FALLBACK=${FRISTAD_FORM_TIMEZONE_FALLBACK:-UTC}
 
-omarchy_prompt_keyboard() {
-  local choice status layouts default=${OMARCHY_FORM_KEYBOARD_DEFAULT:-English (US)}
-  layouts=$(cut -d'|' -f1 <<<"$OMARCHY_KEYBOARD_LAYOUTS")
+fristad_prompt_keyboard() {
+  local choice status layouts default=${FRISTAD_FORM_KEYBOARD_DEFAULT:-English (US)}
+  layouts=$(cut -d'|' -f1 <<<"$FRISTAD_KEYBOARD_LAYOUTS")
   # gum splits --selected on commas, so "Chinese (Simplified, Pinyin)" needs them escaped.
   choice=$(gum choose --height 10 --selected "${default//,/\\,}" \
-    --header "$(omarchy_form_text setupForm.keyboardHeader)" <<<"$layouts") && status=0 || status=$?
+    --header "$(fristad_form_text setupForm.keyboardHeader)" <<<"$layouts") && status=0 || status=$?
   ((status == 0)) || return $status
 
   local line selection=""
@@ -210,7 +210,7 @@ omarchy_prompt_keyboard() {
       selection=$line
       break
     fi
-  done <<<"$OMARCHY_KEYBOARD_LAYOUTS"
+  done <<<"$FRISTAD_KEYBOARD_LAYOUTS"
   [[ -n $selection ]] || return 1
   IFS='|' read -r keyboard_label keyboard keyboard_input_method keyboard_xkb_layout <<< "$selection"
   keyboard_input_method=${keyboard_input_method:-none}
@@ -219,56 +219,56 @@ omarchy_prompt_keyboard() {
 
 # Root-side persistence. Console keymaps remain real keymaps; the input
 # preference survives separately for every user of the installed system.
-omarchy_persist_input_selection() {
+fristad_persist_input_selection() {
   local target_root=${1:-} method=${keyboard_input_method:-none} layout=${keyboard_xkb_layout:-}
   case "$method" in none | mozc | hangul | pinyin | chewing | cangjie5) ;; *) return 1 ;; esac
   case "$layout" in "" | kr | kr:kr104 | la) ;; *) return 1 ;; esac
-  mkdir -p "$target_root/etc/omarchy"
-  printf 'INPUT_METHOD=%s\nXKB_LAYOUT=%s\n' "$method" "$layout" > "$target_root/etc/omarchy/input-method"
+  mkdir -p "$target_root/etc/fristad"
+  printf 'INPUT_METHOD=%s\nXKB_LAYOUT=%s\n' "$method" "$layout" > "$target_root/etc/fristad/input-method"
 }
 
-omarchy_prompt_username() {
+fristad_prompt_username() {
   local status
   while true; do
-    username=$(gum input --placeholder "$(omarchy_form_text setupForm.usernamePlaceholder)" --prompt.foreground="#845DF9" --prompt "$(omarchy_form_text setupForm.usernamePrompt)") && status=0 || status=$?
+    username=$(gum input --placeholder "$(fristad_form_text setupForm.usernamePlaceholder)" --prompt.foreground="#845DF9" --prompt "$(fristad_form_text setupForm.usernamePrompt)") && status=0 || status=$?
     ((status == 0)) || return $status
 
-    if [[ "$username" =~ $OMARCHY_USERNAME_PATTERN ]]; then
-      if [[ "$username" =~ $OMARCHY_RESERVED_USERNAMES ]]; then
-        notice "$(omarchy_form_text setupForm.usernameReserved)" 1
-      elif omarchy_username_taken "$username"; then
-        notice "$(omarchy_form_text setupForm.usernameTaken)" 1
+    if [[ "$username" =~ $FRISTAD_USERNAME_PATTERN ]]; then
+      if [[ "$username" =~ $FRISTAD_RESERVED_USERNAMES ]]; then
+        notice "$(fristad_form_text setupForm.usernameReserved)" 1
+      elif fristad_username_taken "$username"; then
+        notice "$(fristad_form_text setupForm.usernameTaken)" 1
       else
         return 0
       fi
     else
-      notice "$(omarchy_form_text setupForm.usernameInvalid)" 1
+      notice "$(fristad_form_text setupForm.usernameInvalid)" 1
     fi
   done
 }
 
-omarchy_prompt_password() {
+fristad_prompt_password() {
   local status
   while true; do
-    password=$(gum input --placeholder "$(omarchy_form_text setupForm.passwordPlaceholder)" --prompt.foreground="#845DF9" --password --prompt "$(omarchy_form_text setupForm.passwordPrompt)") && status=0 || status=$?
+    password=$(gum input --placeholder "$(fristad_form_text setupForm.passwordPlaceholder)" --prompt.foreground="#845DF9" --password --prompt "$(fristad_form_text setupForm.passwordPrompt)") && status=0 || status=$?
     ((status == 0)) || return $status
-    password_confirmation=$(gum input --placeholder "$(omarchy_form_text setupForm.confirmPlaceholder)" --prompt.foreground="#845DF9" --password --prompt "$(omarchy_form_text setupForm.confirmPrompt)") && status=0 || status=$?
+    password_confirmation=$(gum input --placeholder "$(fristad_form_text setupForm.confirmPlaceholder)" --prompt.foreground="#845DF9" --password --prompt "$(fristad_form_text setupForm.confirmPrompt)") && status=0 || status=$?
     ((status == 0)) || return $status
 
     if [[ -n "$password" && "$password" == "$password_confirmation" ]]; then
       return 0
     elif [[ -z "$password" ]]; then
-      notice "$(omarchy_form_text setupForm.passwordBlank)" 1
+      notice "$(fristad_form_text setupForm.passwordBlank)" 1
     else
-      notice "$(omarchy_form_text setupForm.passwordMismatch)" 1
+      notice "$(fristad_form_text setupForm.passwordMismatch)" 1
     fi
   done
 }
 
-# Only ISO configurators from before omarchy-setup-git still call this.
+# Only ISO configurators from before fristad-setup-git still call this.
 # Both fields are skippable with Return, so an empty value is a real answer and
 # only Esc/Ctrl+C end the prompt early.
-omarchy_prompt_identity() {
+fristad_prompt_identity() {
   local status
   full_name=$(gum input --placeholder "Used for git authentication (hit return to skip)" --prompt.foreground="#845DF9" --prompt "Full name> ") && status=0 || status=$?
   ((status == 0)) || return $status
@@ -278,7 +278,7 @@ omarchy_prompt_identity() {
 
 # Lowercase letters and digits, every other run of characters one dash, none at
 # either end: "Dell Inc." is "dell-inc".
-omarchy_hostname_slug() {
+fristad_hostname_slug() {
   sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//' <<<"${1,,}"
 }
 
@@ -288,8 +288,8 @@ omarchy_hostname_slug() {
 # which is the name people know: XPS 14 9440, EliteBook 840 G10 Notebook PC,
 # Laptop 13 (AMD Ryzen 7040Series). Virtual machines are "vm", and placeholders
 # from boards nobody filled in are nothing.
-omarchy_hardware_name() {
-  local dmi=${OMARCHY_DMI_DIR:-/sys/class/dmi/id} tree=${OMARCHY_DEVICE_TREE_MODEL:-/proc/device-tree/model}
+fristad_hardware_name() {
+  local dmi=${FRISTAD_DMI_DIR:-/sys/class/dmi/id} tree=${FRISTAD_DEVICE_TREE_MODEL:-/proc/device-tree/model}
   local vendor="" model="" maker first words
 
   if [[ -r $dmi/sys_vendor ]]; then
@@ -316,7 +316,7 @@ omarchy_hardware_name() {
   case ${vendor,,} in *"to be filled"* | *"system manufacturer"* | *"default string"* | *"not applicable"*) vendor="" ;; esac
   case ${model,,} in *"to be filled"* | *"system product name"* | *"default string"* | *"not applicable"*) model="" ;; esac
 
-  first=$(omarchy_hostname_slug "${vendor%% *}")
+  first=$(fristad_hostname_slug "${vendor%% *}")
   case $first in
     asustek) maker=asus ;;
     micro-star) maker=msi ;;
@@ -326,7 +326,7 @@ omarchy_hardware_name() {
 
   # Drop what's in parentheses, and the maker's name where the model repeats
   # it (HP EliteBook, ASUS Zenbook).
-  read -ra words <<<"$(omarchy_hostname_slug "$(sed -E 's/\([^)]*\)//g' <<<"$model")" | tr - ' ')"
+  read -ra words <<<"$(fristad_hostname_slug "$(sed -E 's/\([^)]*\)//g' <<<"$model")" | tr - ' ')"
   [[ -n ${words[0]:-} && (${words[0]} == "$maker" || ${words[0]} == "$first") ]] && words=("${words[@]:1}")
   model="${words[0]:-}${words[1]:-}"
 
@@ -335,12 +335,12 @@ omarchy_hardware_name() {
 
 # The hostname, made from the owner and the machine (dhh-dell-xps14) rather
 # than asked for; Setup > Network > Hostname changes it after install.
-omarchy_generate_hostname() {
+fristad_generate_hostname() {
   local hardware
-  hardware=$(omarchy_hardware_name)
-  [[ -n ${hardware// /} ]] || hardware=$OMARCHY_HOSTNAME_DEFAULT
-  hostname=$(omarchy_hostname_slug "${username:0:30} $hardware")
-  [[ $hostname =~ $OMARCHY_HOSTNAME_PATTERN ]] || hostname=$OMARCHY_HOSTNAME_DEFAULT
+  hardware=$(fristad_hardware_name)
+  [[ -n ${hardware// /} ]] || hardware=$FRISTAD_HOSTNAME_DEFAULT
+  hostname=$(fristad_hostname_slug "${username:0:30} $hardware")
+  [[ $hostname =~ $FRISTAD_HOSTNAME_PATTERN ]] || hostname=$FRISTAD_HOSTNAME_DEFAULT
 }
 
 # A fresh machine often hasn't joined a network yet, so the geo guess fails
@@ -351,19 +351,19 @@ omarchy_generate_hostname() {
 # searches every zone. Neither --value nor --selected does this. --value puts
 # the guess in the search, so typing "london" searches "Europe/Amsterdamlondon".
 # At limit 1, --selected prints that entry even after another one was picked.
-omarchy_prompt_timezone() {
+fristad_prompt_timezone() {
   local guess status zones
   # A preset install media names its timezone; otherwise take the caller's
   # fallback.
-  guess=${OMARCHY_FORM_TIMEZONE_DEFAULT:-${OMARCHY_FORM_TIMEZONE_FALLBACK:-}}
+  guess=${FRISTAD_FORM_TIMEZONE_DEFAULT:-${FRISTAD_FORM_TIMEZONE_FALLBACK:-}}
 
   zones=$(timedatectl list-timezones)
   if [[ -n $guess && $guess != *$'\n'* && $'\n'$zones$'\n' == *$'\n'"$guess"$'\n'* ]]; then
     zones=$(printf '%s\n' "$guess"; grep -vxF -- "$guess" <<<"$zones")
   fi
 
-  timezone=$(gum filter --height 10 --header "$(omarchy_form_text setupForm.timezoneHeader)" \
-    --placeholder "$(omarchy_form_text setupForm.timezonePlaceholder)" <<<"$zones") && status=0 || status=$?
+  timezone=$(gum filter --height 10 --header "$(fristad_form_text setupForm.timezoneHeader)" \
+    --placeholder "$(fristad_form_text setupForm.timezonePlaceholder)" <<<"$zones") && status=0 || status=$?
   ((status == 0)) || return $status
 
   [[ -n $timezone ]] || timezone="UTC"
@@ -372,18 +372,18 @@ omarchy_prompt_timezone() {
 # The answers in one table, and the question that ends the form: 0 they are
 # right, 1 they are to be changed (or Esc), 130 Ctrl+C. gum table ignores gum's
 # padding, so the caller passes the indent its other widgets get.
-omarchy_form_review() {
+fristad_form_review() {
   local indent=${1:-}
   printf '%s\t%s\n' \
-    "$(omarchy_form_text setupForm.reviewField)" "$(omarchy_form_text setupForm.reviewValue)" \
-    "$(omarchy_form_text setupForm.reviewKeyboard)" "${keyboard_label:-$keyboard}" \
-    "$(omarchy_form_text setupForm.reviewTimezone)" "$timezone" \
-    "$(omarchy_form_text setupForm.reviewUsername)" "$username" \
-    "$(omarchy_form_text setupForm.reviewPassword)" "$(printf "%${#password}s" | tr ' ' '*')" \
-    "$(omarchy_form_text setupForm.reviewHostname)" "$hostname" |
+    "$(fristad_form_text setupForm.reviewField)" "$(fristad_form_text setupForm.reviewValue)" \
+    "$(fristad_form_text setupForm.reviewKeyboard)" "${keyboard_label:-$keyboard}" \
+    "$(fristad_form_text setupForm.reviewTimezone)" "$timezone" \
+    "$(fristad_form_text setupForm.reviewUsername)" "$username" \
+    "$(fristad_form_text setupForm.reviewPassword)" "$(printf "%${#password}s" | tr ' ' '*')" \
+    "$(fristad_form_text setupForm.reviewHostname)" "$hostname" |
     gum table -s $'\t' -p | sed "s/^/$indent/"
 
   echo
-  gum confirm --affirmative "$(omarchy_form_text setupForm.reviewYes)" --negative "$(omarchy_form_text setupForm.reviewChange)" \
-    "$(omarchy_form_text setupForm.reviewPrompt)"
+  gum confirm --affirmative "$(fristad_form_text setupForm.reviewYes)" --negative "$(fristad_form_text setupForm.reviewChange)" \
+    "$(fristad_form_text setupForm.reviewPrompt)"
 }
