@@ -143,10 +143,50 @@ done
 
 cat >"$mock_bin/flatpak" <<'SH'
 #!/bin/bash
-if [[ $1 == info ]]; then
-  [[ -f $FRISTAD_TEST_INSTALLED_DIR/flatpak ]]
+[[ -z ${FRISTAD_TEST_FLATPAK_LOG:-} ]] || printf '%s\n' "$*" >>"$FRISTAD_TEST_FLATPAK_LOG"
+case "$1" in
+info)
+  app=${2:-}
+  if [[ $app == com.google.Chrome && -f $FRISTAD_TEST_INSTALLED_DIR/flatpak ]]; then
+    exit 0
+  fi
+  grep -Fxq -- "$app" "${FRISTAD_TEST_FLATPAK_INSTALLED:-/dev/null}"
   exit $?
-fi
+  ;;
+remotes)
+  for remote in "$FRISTAD_TEST_REMOTES_DIR"/*; do
+    [[ -f $remote ]] && basename "$remote"
+  done
+  exit 0
+  ;;
+remote-add)
+  name=${@: -2:1}
+  mkdir -p "$FRISTAD_TEST_REMOTES_DIR"
+  : >"$FRISTAD_TEST_REMOTES_DIR/$name"
+  exit 0
+  ;;
+install)
+  for arg in "$@"; do
+    case $arg in
+    com.*|be.*|ai.*)
+      printf '%s\n' "$arg" >>"${FRISTAD_TEST_FLATPAK_INSTALLED:-$FRISTAD_TEST_INSTALLED_DIR/flatpak-apps}"
+      [[ $arg == com.google.Chrome ]] && touch "$FRISTAD_TEST_INSTALLED_DIR/flatpak"
+      ;;
+    esac
+  done
+  exit 0
+  ;;
+list)
+  if [[ -n ${FRISTAD_TEST_FLATPAK_LIST:-} ]]; then
+    if [[ $* == *application,origin* ]]; then
+      cat "$FRISTAD_TEST_FLATPAK_LIST"
+    else
+      cut -f1 "$FRISTAD_TEST_FLATPAK_LIST"
+    fi
+  fi
+  exit 0
+  ;;
+esac
 exit 0
 SH
 
@@ -176,6 +216,8 @@ export FRISTAD_TEST_TERMINAL_LOG="$terminal_log"
 export FRISTAD_TEST_NOTIFICATION_LOG="$notification_log"
 export FRISTAD_TEST_SETUP_LOG="$setup_log"
 export FRISTAD_TEST_BROWSER_FILE="$browser_file"
+export FRISTAD_TEST_REMOTES_DIR="$test_tmp/remotes"
+mkdir -p "$FRISTAD_TEST_REMOTES_DIR"
 
 assert_missing_opens_installer() {
   local type=$1
@@ -472,3 +514,115 @@ printf 'custom.desktop\n' >"$test_home/.config/hyprland-xdg-terminals.list"
 rm -f "$test_home/.config/hyprland-xdg-terminals.list"
 pass "default terminal fast path answers standard configs and falls back cleanly"
 
+
+# FlatPark is added alongside Flathub, and ArtCraft is installed from FlatPark
+# while Chrome, Gradia and Discord stay on Flathub (#39).
+flatpak_log="$test_tmp/flatpak-log"
+flatpak_installed="$test_tmp/flatpak-installed"
+flatpak_list="$test_tmp/flatpak-list"
+export FRISTAD_TEST_FLATPAK_LOG="$flatpak_log"
+export FRISTAD_TEST_FLATPAK_INSTALLED="$flatpak_installed"
+export FRISTAD_TEST_FLATPAK_LIST="$flatpak_list"
+rm -f "$FRISTAD_TEST_REMOTES_DIR"/* "$flatpak_installed"
+
+: >"$flatpak_log"
+fristad-flatpak-ensure-flatpark
+grep -qxF "remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo" "$flatpak_log" ||
+  fail "FlatPark setup ensures Flathub for runtimes and Flathub apps" "$(<"$flatpak_log")"
+grep -qxF "remote-add --user --if-not-exists flatpark https://dl.flatpark.org/flatpark.flatpakrepo" "$flatpak_log" ||
+  fail "FlatPark setup registers the flatpark remote" "$(<"$flatpak_log")"
+: >"$flatpak_log"
+fristad-flatpak-ensure-flatpark
+! grep -q '^remote-add' "$flatpak_log" || fail "ensuring FlatPark twice adds no remotes again: $(<"$flatpak_log")"
+pass "FlatPark remote is configured alongside Flathub, idempotently"
+
+: >"$flatpak_log"
+fristad-install-artcraft
+grep -qxF "install --user -y --noninteractive flatpark ai.storyteller.artcraft-launcher" "$flatpak_log" ||
+  fail "ArtCraft Launcher is installed from FlatPark" "$(<"$flatpak_log")"
+: >"$flatpak_log"
+fristad-install-artcraft
+! grep -q '^install' "$flatpak_log" || fail "an installed ArtCraft Launcher is not reinstalled: $(<"$flatpak_log")"
+: >"$flatpak_log"
+fristad-install-artcraft --all
+(( $(grep -c '^install --user -y --noninteractive flatpark ai\.storyteller\.' "$flatpak_log") == 18 )) ||
+  fail "installing the full ArtCraft suite uses FlatPark for all 18 apps" "$(<"$flatpak_log")"
+! grep -q 'flathub ai\.storyteller' "$flatpak_log" || fail "ArtCraft apps never come from Flathub"
+pass "ArtCraft Launcher and suite install from FlatPark"
+
+: >"$flatpak_log"
+: >"$flatpak_installed"
+: >"$notification_log"
+rm -f "$installed_dir/flatpak"
+bash "$ROOT/install/user/first-run/flatpak-preinstalls.sh"
+for app in com.google.Chrome be.alexandervanhee.gradia com.discordapp.Discord; do
+  grep -qxF "install --user -y --noninteractive flathub $app" "$flatpak_log" ||
+    fail "first boot installs $app from Flathub" "$(<"$flatpak_log")"
+done
+grep -qxF "install --user -y --noninteractive flatpark ai.storyteller.artcraft-launcher" "$flatpak_log" ||
+  fail "first boot installs ArtCraft Launcher from FlatPark" "$(<"$flatpak_log")"
+grep -qi 'alpha' "$notification_log" ||
+  fail "first boot notes ArtCraft's alpha maturity"
+pass "first boot installs Flathub apps and the FlatPark ArtCraft Launcher"
+
+printf 'com.google.Chrome\tflathub\nbe.alexandervanhee.gradia\tflathub\ncom.discordapp.Discord\tflathub\nai.storyteller.artcraft-launcher\tflatpark\nai.storyteller.photocraft\tflatpark\n' >"$flatpak_list"
+: >"$flatpak_log"
+fristad-update-flatpaks
+grep -qF 'com.google.Chrome' "$flatpak_log" || fail "Flatpak update covers Chrome"
+grep -qF 'be.alexandervanhee.gradia' "$flatpak_log" || fail "Flatpak update covers Gradia"
+grep -qF 'com.discordapp.Discord' "$flatpak_log" || fail "Flatpak update covers Discord"
+grep -qF 'ai.storyteller.artcraft-launcher' "$flatpak_log" || fail "Flatpak update covers ArtCraft Launcher"
+grep -qF 'ai.storyteller.photocraft' "$flatpak_log" || fail "Flatpak update covers installed FlatPark apps"
+pass "Flatpak updates cover Flathub apps and installed FlatPark apps"
+
+mimeapps="$ROOT/default/applications/mimeapps.list"
+for line in \
+  'inode/directory=org.gnome.Nautilus.desktop' \
+  'image/png=be.alexandervanhee.gradia.desktop' \
+  'image/jpeg=org.gnome.Loupe.desktop' \
+  'application/zip=org.gnome.FileRoller.desktop' \
+  'text/x-log=org.gnome.TextEditor.desktop' \
+  'image/vnd.adobe.photoshop=ai.storyteller.photocraft.desktop' \
+  'image/x-adobe-dng=ai.storyteller.lightcraft.desktop' \
+  'image/vnd.dxf=ai.storyteller.cadcraft.desktop'; do
+  grep -qxF "$line" "$mimeapps" || fail "shipped mimeapps.list sets $line"
+done
+grep -qx 'gnome-calculator' "$ROOT/install/fristad-base.packages" ||
+  fail "gnome-calculator is in the base packages (its keybinding depends on it)"
+for package in wf-recorder cliphist ghostty loupe file-roller gnome-text-editor mpv; do
+  grep -qx "$package" "$ROOT/install/fristad-base.packages" ||
+    fail "$package is in the base packages"
+done
+grep -qF 'command = /bin/bash -l' "$ROOT/default/themed/ghostty.conf.tpl" ||
+  fail "Ghostty's theme template names bash explicitly"
+grep -qF '@define-color fristad_accent' "$ROOT/install/user/first-run/gnome-theme.sh" ||
+  fail "first-run generates a GTK color sheet from the active theme"
+pass "shipped defaults cover Nautilus, Gradia, ArtCraft formats and the boring-default gaps"
+
+# First-run sets Ghostty as the default terminal and generates a themed GTK
+# color sheet for Nautilus and the other GTK apps without clobbering a user's
+# terminal choice.
+theme_home="$test_tmp/theme-home"
+theme_bin="$test_tmp/theme-bin"
+mkdir -p "$theme_home/.config" "$theme_home/.local/state/fristad/current/theme" "$theme_bin"
+printf '#!/bin/bash\nexit 0\n' >"$theme_bin/gsettings"
+chmod +x "$theme_bin/gsettings"
+cat >"$theme_home/.local/state/fristad/current/theme/colors.toml" <<'TOML'
+accent = "#7aa2f7"
+background = "#1a1b26"
+foreground = "#a9b1d6"
+muted = "#414868"
+selection_background = "#292e42"
+selection_foreground = "#c0caf5"
+TOML
+HOME="$theme_home" XDG_CONFIG_HOME="$theme_home/.config" FRISTAD_PATH="$ROOT" \
+  PATH="$theme_bin:$ROOT/bin:$PATH" bash "$ROOT/install/user/first-run/gnome-theme.sh"
+grep -qF '@define-color fristad_accent #7aa2f7;' "$theme_home/.local/state/fristad/current/theme/gtk.css" ||
+  fail "first-run generates GTK colors from the active theme"
+grep -qF 'com.mitchellh.ghostty.desktop' "$theme_home/.config/xdg-terminals.list" ||
+  fail "first-run makes Ghostty the default terminal"
+import_line="@import url(\"file://$theme_home/.local/state/fristad/current/theme/gtk.css\");"
+grep -qxF "$import_line" "$theme_home/.config/gtk-4.0/gtk.css" &&
+  grep -qxF "$import_line" "$theme_home/.config/gtk-3.0/gtk.css" ||
+  fail "first-run imports the GTK color sheet in GTK 3 and 4"
+pass "first-run configures Ghostty+bash and the themed GTK color sheet"

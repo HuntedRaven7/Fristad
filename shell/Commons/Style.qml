@@ -369,10 +369,13 @@ QtObject {
     readonly property int statusSlot:     root.barToken("status-slot",     21)
   }
 
-  // Off with Hyprland's own animations, as `fristad toggle animations` turns
-  // them off for machines that render on the CPU. Every shell animation runs
-  // for Style.duration(ms), which is then 0, so nothing is drawn in between.
-  property bool reduceMotion: false
+  // Either Hyprland's animations are off (`fristad toggle animations`, or a
+  // CPU-rendered session) or the persisted accessibility reduced-motion flag
+  // is set (`fristad reduced motion on`). Every shell animation runs for
+  // Style.duration(ms), which is then 0, so nothing is drawn in between.
+  property bool hyprlandAnimationsDisabled: false
+  property bool accessibilityReducedMotion: false
+  readonly property bool reduceMotion: hyprlandAnimationsDisabled || accessibilityReducedMotion
 
   function duration(ms) {
     return reduceMotion ? 0 : ms
@@ -434,7 +437,7 @@ QtObject {
         var json = JSON.parse(chunk)
         if (json.option === "decoration:rounding") applyRoundingOption(json)
         else if (json.option === "general:gaps_out") applyGapsOutOption(json)
-        else if (json.option === "animations:enabled") root.reduceMotion = json.bool === false
+        else if (json.option === "animations:enabled") root.hyprlandAnimationsDisabled = json.bool === false
       } catch (e) {
         // hyprctl missing / Hyprland not running — leave the previous value.
       }
@@ -593,8 +596,81 @@ QtObject {
     }
   }
 
+  // `fristad reduced motion` writes a flag in the accessibility state dir.
+  // Watch the parent directory so both creating and removing the flag are
+  // seen even when the directory was absent at shell startup; the probe also
+  // creates the directory so FileView has something to watch.
+  readonly property string accessibilityStateDir: {
+    var state = Quickshell.env("XDG_STATE_HOME")
+    if (!state) state = Quickshell.env("HOME") + "/.local/state"
+    return state + "/fristad/accessibility"
+  }
+
+  function refreshReducedMotion() {
+    if (reducedMotionProbe.running) {
+      reducedMotionPending = true
+      return
+    }
+    reducedMotionProbe.running = true
+  }
+
+  property bool reducedMotionPending: false
+
+  property Process reducedMotionProbe: Process {
+    id: reducedMotionProbe
+    command: ["bash", "-c", "mkdir -p \"$1\"; [[ -f \"$1/reduced-motion\" ]] && echo yes || echo no", "_", root.accessibilityStateDir]
+    stdout: StdioCollector {
+      waitForEnd: true
+      onStreamFinished: root.accessibilityReducedMotion = String(text).trim() === "yes"
+    }
+    onExited: {
+      if (root.reducedMotionPending) {
+        root.reducedMotionPending = false
+        Qt.callLater(root.refreshReducedMotion)
+      }
+    }
+  }
+
+  property FileView reducedMotionWatcher: FileView {
+    id: reducedMotionWatcher
+    path: root.accessibilityStateDir
+    watchChanges: true
+    printErrors: false
+    onFileChanged: root.refreshReducedMotion()
+  }
+
+  // The display panel writes shell.toml through fristad-display-text-size.
+  // Re-sync Qt through fristad-font-scale apply so one text-size setting
+  // reaches shell, GTK, terminals and Qt no matter which entry point moved it.
+  readonly property string shellConfigPath: {
+    var cfg = Quickshell.env("XDG_CONFIG_HOME")
+    if (!cfg) cfg = Quickshell.env("HOME") + "/.config"
+    return cfg + "/fristad/shell.toml"
+  }
+
+  property Process qtFontScaleProcess: Process {
+    id: qtFontScaleProcess
+    command: ["fristad-font-scale", "apply"]
+  }
+
+  property FileView shellFontConfigWatcher: FileView {
+    id: shellFontConfigWatcher
+    path: root.shellConfigPath
+    watchChanges: true
+    printErrors: false
+    onFileChanged: qtFontScaleTimer.restart()
+  }
+
+  property Timer qtFontScaleTimer: Timer {
+    id: qtFontScaleTimer
+    interval: 150
+    repeat: false
+    onTriggered: if (!qtFontScaleProcess.running) qtFontScaleProcess.running = true
+  }
+
   Component.onCompleted: {
     refresh()
     resolveFontFamily()
+    refreshReducedMotion()
   }
 }

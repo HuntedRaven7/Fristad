@@ -215,8 +215,14 @@ check_graphics() {
 check_doctor() {
   local output=""
   if command -v fristad-doctor >/dev/null 2>&1; then
-    if output=$(fristad-doctor --quick 2>&1); then
-      record_check doctor pass "doctor quick pass ok"
+    # Use a narrow, offline-safe subset; network and key trust are checked by
+    # `fristad doctor` itself, not by post-update session health.
+    if output=$(fristad-doctor --json pacman-db pacman-locks config-symlinks 2>&1); then
+      if [[ -z $output ]] || jq -e '.exit_code == 0' <<<"$output" >/dev/null 2>&1; then
+        record_check doctor pass "doctor quick pass ok"
+      else
+        record_check doctor fail "$output"
+      fi
     else
       record_check doctor fail "${output:-doctor quick pass failed}"
     fi
