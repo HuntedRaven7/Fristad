@@ -45,5 +45,14 @@ for unit in "${enabled[@]}"; do
   systemctl --user start "$unit" || failed=1
 done
 
+# cliphist's text and image watchers are event-driven (wl-paste --watch) and
+# run as a transient user service so they stop with the session and restart
+# on failure. Existing clipboard history in the shell plugin stays untouched.
+if fristad-cmd-present cliphist && ! systemctl --user is-active --quiet fristad-cliphist-watch.service; then
+  systemd-run --user --unit=fristad-cliphist-watch \
+    --property=Restart=on-failure --property=RestartSec=1 \
+    "$FRISTAD_PATH/bin/fristad-clipboard-watch" || failed=1
+fi
+
 fristad-hook-install theme-set /usr/share/owe/10-owe-sync
 exit "$failed"
