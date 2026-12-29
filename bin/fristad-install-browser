@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # fristad:summary=Install a supported browser
-# fristad:args=<chromium|chrome|brave|brave-origin|edge|firefox|zen|ladybird>
-# fristad:examples=fristad install browser chromium | fristad install browser firefox
+# fristad:args=<chrome|brave|brave-origin|edge|firefox|zen|ladybird>
+# fristad:examples=fristad install browser chrome | fristad install browser firefox
 
 set -e
 
@@ -58,25 +58,11 @@ setup_firefox_wayland() {
 }
 
 case $1 in
-chromium)
-  echo "Installing Chromium..."
-  fristad-pkg-add chromium
-
-  setup_chromium_policy_directory /etc/chromium/policies/managed
-  copy_chromium_flags ~/.config/chromium-flags.conf
-  fristad-theme-set-browser
-  fristad-lifecycle-dispatch post-install chromium
-  announce_browser_installed "Chromium"
-  ;;
 chrome)
-  echo "Installing Chrome..."
-  fristad-pkg-add google-chrome
-
-  setup_chromium_policy_directory /etc/opt/chrome/policies/managed
-  copy_chromium_flags ~/.config/chrome-flags.conf
-  seed_system_title_bar google-chrome
+  echo "Installing Chrome (Flatpak)..."
+  fristad-flatpak-ensure-flathub
+  flatpak install --user -y --noninteractive flathub com.google.Chrome
   fristad-theme-set-browser
-  fristad-lifecycle-dispatch post-install chrome
   announce_browser_installed "Chrome"
   ;;
 edge)

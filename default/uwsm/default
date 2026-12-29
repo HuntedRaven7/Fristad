@@ -29,8 +29,8 @@ if fristad-hibernation-encrypted; then
   export SECURE_KEY_CONTAINER_BACKEND=${SECURE_KEY_CONTAINER_BACKEND:-mlock}
 fi
 
-# Use a custom directory for screenshots
-# export OMASNAP_SCREENSHOT_DIR="$HOME/Pictures/Screenshots"
+# Use a custom directory for screenshots (Gradia's Flatpak reads xdg-pictures)
+# export XDG_PICTURES_DIR="$HOME/Pictures"
 
 # Use a custom directory for screenrecordings (remember to make the directory!)
 # export FRISTAD_SCREENRECORD_DIR="$HOME/Videos/Screencasts"

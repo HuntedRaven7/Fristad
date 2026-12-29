@@ -6,11 +6,11 @@ Read this before adding a tool to Fristad, or before changing how Fristad uses m
 
 mise manages the language runtimes a user sets up from _Install > Development_ (`fristad-install-dev-env`), each one written to the user's own config with `mise use --global`. Fristad installs nothing through mise on its own, and ships no lazy tools or auto-install stubs: `etc/mise/conf.d/fristad-tools.toml` declares nothing, and stays only because older migrations wait for it to exist.
 
-Every other tool is a package in HuntedRaven7/gems, updated by `fristad update` like the rest of the system:
+Every other tool is a package in omacom/fristad-pkgs, updated by `fristad update` like the rest of the system:
 
 - A tool everyone gets goes in `install/fristad-base.packages` (`uv`, `nodejs`, `playwright-cli`).
 - A coding agent is a package on the fast ring, which publishes each upstream release to every channel within the hour. It is installed explicitly, from _Install > AI > CLI_ or by picking it in the agents panel, through `fristad-install-ai-cli`, which maps the agent's command to its package. Add a new agent there, under `install.ai.cli` and `remove.ai.cli` in the menu, in `fristad-default-agent`, and in `fristad-agent`.
-- Any other optional CLI goes under _Install > CLI_ and _Remove > CLI_ (GitHub, Hunk, Basecamp, Cloudflare, HEY); gh also comes with _Setup > Git_.
+- Any other optional CLI goes under _Install > CLI_ and _Remove > CLI_ (GitHub, Hunk, Cloudflare); gh also comes with _Setup > Git_.
 - A package turns off the tool's own updater, since pacman owns updates.
 
 Don't split a kind of tool between mise and packages, and don't add a mise declaration to get a tool installed.

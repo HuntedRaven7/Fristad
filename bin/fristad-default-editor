@@ -1,8 +1,8 @@
 #!/bin/bash
 
 # fristad:summary=Set the default editor used by fristad-launch-editor
-# fristad:args=[plain|code|cursor|zed|sublime_text|helix|vim|emacs|nvim]
-# fristad:examples=fristad default editor | fristad default editor plain | fristad default editor helix
+# fristad:args=[code|cursor|zed|sublime_text|helix|vim|emacs|nvim]
+# fristad:examples=fristad default editor | fristad default editor nvim | fristad default editor helix
 
 installing=false
 if [[ ${1:-} == "--install" ]]; then
@@ -20,12 +20,11 @@ if (($# == 0)); then
   # sublime-text-4 ships `subl`; older defaults stored `sublime_text`.
   [[ $editor == sublime_text ]] && editor=subl
 
-  [[ -n $editor ]] && echo "$editor" || echo "plain"
+  [[ -n $editor ]] && echo "$editor" || echo "nvim"
   exit 0
 fi
 
 case "$1" in
-plain) selection="plain"; editor="plain"; name="Plain"; glyph= ;;
 code) selection="code"; editor="code"; name="VSCode"; glyph= ;;
 cursor) selection="cursor"; editor="cursor"; name="Grok Build"; glyph= ;;
 zed | zeditor) selection="zed"; editor="zeditor"; name="Zed"; glyph= ;;
@@ -35,7 +34,7 @@ vim) selection="vim"; editor="vim"; name="Vim"; glyph= ;;
 emacs) selection="emacs"; editor="emacs"; name="Emacs"; glyph= ;;
 nvim) selection="nvim"; editor="nvim"; name="Neovim"; glyph= ;;
 *)
-  echo "Usage: fristad-default-editor <plain|code|cursor|zed|sublime_text|helix|vim|emacs|nvim>"
+  echo "Usage: fristad-default-editor <code|cursor|zed|sublime_text|helix|vim|emacs|nvim>"
   exit 1
   ;;
 esac
@@ -45,7 +44,6 @@ if fristad-cmd-missing "$editor"; then
     exec fristad-launch-floating-terminal-with-presentation fristad-default-editor --install "$selection"
   else
     case "$selection" in
-    plain) echo "Installing $name..."; fristad-pkg-add plain ;;
     code) fristad-install-editor-vscode ;;
     cursor) echo "Installing $name..."; fristad-pkg-add cursor-bin ;;
     zed) fristad-install-editor-zed ;;
