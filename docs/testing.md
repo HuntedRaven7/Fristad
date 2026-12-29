@@ -185,7 +185,7 @@ A test whose fixtures are dated today calls `freeze_today()` (and stamps rows wi
   with `HOME` pointed at a `mktemp -d` directory (cleaned up via
   `trap ... EXIT`) and `FRISTAD_PATH="$ROOT"`, so tests exercise the checkout
   without touching the developer's machine.
-- **Migrations get no suite test.** A migration runs once per machine and is frozen once it ships, so a test of it guards nothing for long. Check it by hand against a scratch `$HOME` while writing it (see [`docs/migrations.md`](migrations.md)). When a migration needs logic worth a test, put that logic in a `bin/` command and test the command. Tests of `fristad-migrate`, the login notifier, and the update pipeline stay.
+- **Migrations are tested against fixture home directories.** `scripts/migration-test.py` and `test/shell.d/migration-harness-test.sh` run each migration chain against checked-in fixtures in `test/migrations/`, asserting config state, markers and idempotency. A new migration requires a fixture/assertion (see [`docs/migrations.md`](migrations.md)); logic worth testing directly still belongs in a `bin/` command.
 - **Assert the invariant, not the snapshot.** Config tests pin the property a
   test is named for (this widget stays adjacent to that one) rather than whole
   structures, so unrelated churn does not fail them.

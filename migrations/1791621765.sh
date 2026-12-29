@@ -16,6 +16,8 @@ rebuild_marker="${FRISTAD_VCONSOLE_REBUILD_MARKER:-/var/lib/fristad/migrations/1
 mkinitcpio_cmd="${FRISTAD_BOOT_MKINITCPIO:-/usr/bin/mkinitcpio}"
 
 backends=$(fristad-boot-backend --managed 2>/dev/null || true)
+has_managed_backend=0
+command -v fristad-boot-rebuild >/dev/null && has_managed_backend=1
 [[ -n $backends && $backends != "none" ]] || exit 0
 [[ -f $plymouth_hook ]] || exit 0
 

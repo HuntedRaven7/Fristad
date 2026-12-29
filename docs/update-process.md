@@ -15,14 +15,14 @@ The user-facing update path is `ujust update`, backed by `fristad-update` (`fris
 | `ujust channel` | `fristad-channel-current` |
 | `ujust channel-set <stable\|testing>` | `fristad-channel-set` |
 | `ujust channel-stable` / `ujust channel-testing` | `fristad-channel-set <channel>` |
-| `ujust theme` | `fristad-theme-switcher` |
-| `ujust theme-set <name>` | `fristad-theme-set` |
-| `ujust theme-list` | `fristad-theme-list` |
-| `ujust theme-install <url>` | `fristad-theme-install` |
-| `ujust theme-update` | `fristad-theme-update` |
+| `ujust pick-theme` (alias `theme`) | `fristad-theme-switcher` |
+| `ujust set-theme <name>` (alias `theme-set`) | `fristad-theme-set` |
+| `ujust list-themes` (alias `theme-list`) | `fristad-theme-list` |
+| `ujust install-theme <url>` (alias `theme-install`) | `fristad-theme-install` |
+| `ujust update-themes` (alias `theme-update`) | `fristad-theme-update` |
 | `ujust migrate` | `fristad-migrate` |
 | `ujust snapshot-create` | `fristad-snapshot create` |
-| `ujust snapshots` / `ujust snapshot-restore ...` | `fristad-snapshot` |
+| `ujust list-snapshots` / `ujust restore-snapshot ...` (aliases `snapshots`, `snapshot-restore`) | `fristad-snapshot` |
 
 The shell update indicator and the menu's Update row launch `ujust update`. `just`, `ujust`, `paru` and the Flatpak preinstalls ship through Gems (#6).
 
@@ -78,7 +78,7 @@ Users who bypass `ujust update` own the consequences: no pre-update snapshot, no
 `default/snapper/root` configures root-only Snapper with `NUMBER_LIMIT="5"` and `TIMELINE_CREATE="no"`. `install/config/snapper.sh` installs it, disables `snapper-timeline.timer`, and enables `snapper-cleanup.timer` plus `limine-snapper-sync.service` on Limine. `ujust update` and `ujust channel-set` take a bootable pre-change snapshot before touching packages; 127 from `fristad-snapshot` means Snapper is deliberately absent and the step is skipped quietly, while Snapper installed without a config fails loudly so an update never pretends to have a rollback point.
 
 - **Limine**: `limine-snapper-sync` publishes Snapper snapshots in the boot menu; `limine-snapper-restore` restores them. `etc/limine-entry-tool.d/fristad-defaults.conf` sets `MAX_SNAPSHOT_ENTRIES=6` to cover the window between creating the sixth snapshot and cleanup returning to 5.
-- **systemd-boot / UKI**: `default/boot/snapper/20-fristad-boot` pins each new root snapshot to the boot image current when it was taken and triggers `fristad-boot-sync.service`, which publishes its entry. `fristad-snapshot create` waits for the entry before the update proceeds. `ujust snapshots`, `ujust snapshot-restore` and `fristad-snapshot boot NUMBER` manage those entries.
+- **systemd-boot / UKI**: `default/boot/snapper/20-fristad-boot` pins each new root snapshot to the boot image current when it was taken and triggers `fristad-boot-sync.service`, which publishes its entry. `fristad-snapshot create` waits for the entry before the update proceeds. `ujust list-snapshots`, `ujust restore-snapshot` and `fristad-snapshot boot NUMBER` manage those entries.
 - **Factory reset**: `@factory` is a separate top-level Btrfs subvolume, not a Snapper snapshot, so the keep-5 cleanup never prunes it; `fristad-system-factory-reset` clones it to recreate a clean root.
 
 Markers live in `$HOME`, outside the snapshotted root. A rollback can therefore leave a migration marked complete even though its root-side changes were reverted; see [`docs/migrations.md`](migrations.md) for the idempotency requirement this implies.

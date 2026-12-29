@@ -13,3 +13,8 @@ alias theme-update := update-themes
 # List available Fristad recipes
 default:
   @just --list --unsorted
+
+# Backwards-compatible aliases for snapshot recipes
+alias snapshot-create := create-snapshot
+alias snapshots := list-snapshots
+alias snapshot-restore := restore-snapshot

@@ -118,7 +118,7 @@ def write_preview(target, colors, theme_name):
     hex_accent = "%02x%02x%02x" % accent
     mark = ROOT / "assets/fristad-mark.png"
     subprocess.run([
-        "magick", "-size", f"{OUT_WIDTH}x{OUT_HEIGHT}", f"xc:#{hex_fg}",
+        "magick", "-define", "png:exclude-chunk=date,time", "-size", f"{OUT_WIDTH}x{OUT_HEIGHT}", f"xc:#{hex_fg}",
         "-fill", f"#{('%02x%02x%02x' % bg)}", "-draw",
         f"roundrectangle 180,220 2380,1220 48,48",
         "(", str(mark), "-resize", "240x190", ")",
