@@ -6,6 +6,16 @@ Fristad is an independent Arch Linux desktop distribution: a curated Hyprland an
 
 Fristad is a personal project made public. It is not affiliated with, endorsed by, or supported by Omacom or the Omarchy project.
 
+## Identity
+
+Fristad's mark is Ewdard's original pixel-art arch over a winding river, purple `#8C42FB` to blue `#2F9FFB` on black. It appears in the launcher icons, the Plymouth boot splash, the greetd login screen, and the generated theme previews. See [`docs/branding.md`](docs/branding.md) for the full asset list and palette.
+
+![Fristad default theme: Tokyo Night preview with the Fristad mark](themes/tokyo-night/preview.png)
+
+Fresh installs start on **Tokyo Night** (the bundled default in `default/regions/global/theme`, resolved by `fristad-theme-default`). The boot splash and greetd login screen take their background, foreground, accent and error colors from the active theme's splash palette (`/var/lib/fristad/login/colors`, with Tokyo Night's values on first boot before the first theme set), and draw Fristad's pixel F emblem and FRISTAD wordmark in that accent.
+
+![Fristad boot and login wordmark](default/plymouth/logo.png)
+
 ## What Fristad ships
 
 - **x86_64 only**, UEFI boot, and the stock Arch `linux` kernel (no custom kernel builds).
@@ -25,6 +35,29 @@ The imported Omarchy code is MIT-licensed; see `LICENSE` (copyright David Heinem
 - Secure Boot must be disabled: Fristad v1 ships unsigned boot components, and Secure Boot support is deferred past v1.
 - Fresh install only. There is no in-place conversion of an existing Omarchy installation; reinstall Fristad instead.
 - A current Arch Linux base installed on a btrfs root filesystem, with an EFI system partition and a non-root owner user.
+
+## Supported hardware
+
+<!-- BEGIN SUPPORTED HARDWARE -->
+Fristad supports x86_64 machines. Detection reads DMI identifiers and PCI/battery capabilities from the running machine via `fristad hw profile` (or `FRISTAD_DMI_ROOT` for testing), and applies the matching profile's fixups via `fristad-apply-hardware` during install, on an image's first boot, and after a hardware change (`sudo fristad apply hardware --defer-provisioning`). Generic hardware leaves (NVIDIA/AMD/Intel drivers, Bluetooth, zram, boot setup) run on every machine.
+
+**Tier-1** profiles have dedicated fixups and fixture detection/application tests. **Best-effort** profiles are recognized and receive shared or generic fixups, but have not had their model-specific behaviour verified on hardware.
+
+| Profile | Hardware matched | Tier | Fixups |
+| --- | --- | --- | --- |
+| `framework-laptop-16` | Framework Laptop 16 — DMI vendor `^Framework$`; DMI product name `Laptop 16` | tier-1 | 2 |
+| `asus-rog` | ASUS ROG laptops — DMI vendor `^ASUSTeK COMPUTER INC\.$`; DMI product family `ROG` | tier-1 | 2 |
+| `asus-expertbook-b9406` | ASUS ExpertBook B9406 — DMI vendor `^ASUSTeK COMPUTER INC\.$`; DMI product name `B9406` | tier-1 | 3 |
+| `asus-zenbook-ux5406aa` | ASUS Zenbook UX5406AA — DMI vendor `^ASUSTeK COMPUTER INC\.$`; DMI product name `UX5406AA` | best-effort | 1 |
+| `dell-xps` | Dell XPS laptops — DMI vendor `^Dell Inc\.$`; DMI product name `XPS` | tier-1 | 2 |
+| `hp-zbook-ultra-g3a` | HP ZBook Ultra G3a 16 — DMI vendor `^(HP|Hewlett-Packard)$`; DMI product name `ZBook Ultra G3a 16` | tier-1 | 2 |
+| `lenovo-yoga-pro7` | Lenovo Yoga Pro 7 14IAH10 — DMI vendor `^LENOVO$`; DMI product name `Yoga Pro 7 14IAH10` | tier-1 | 1 |
+| `razer` | Razer laptops — DMI vendor `^Razer$` | tier-1 | 1 |
+| `microsoft-surface` | Microsoft Surface devices — DMI vendor `^Microsoft Corporation$`; DMI product name `Surface` | tier-1 | 1 |
+| `thinkpad` | Lenovo ThinkPad laptops — DMI vendor `^LENOVO$`; DMI product family `ThinkPad` | best-effort | none (generic leaves) |
+| `nvidia-laptop` | NVIDIA hybrid-graphics laptops — NVIDIA display controller; multiple display controllers; system battery | tier-1 | 2 |
+| `nvidia-desktop` | NVIDIA desktop and non-hybrid GPUs — NVIDIA display controller | best-effort | 2 |
+<!-- END SUPPORTED HARDWARE -->
 
 ## Install (pre-ISO)
 

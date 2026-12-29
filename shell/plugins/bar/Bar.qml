@@ -23,6 +23,12 @@ Item {
   // the bar just renders whatever it's handed. The bar font follows the
   // OS-level fontconfig monospace binding — it is not stored in shell.json.
   property var barConfig: ({})
+  // Injected by the host shell from bar.toml (parsed with safe defaults).
+  property var barSettings: ({})
+  readonly property string barStyle: BarConfig.normalizeStyle(barSettings && barSettings.appearance ? barSettings.appearance.style : "")
+  readonly property bool islands: barStyle === "floating-islands"
+  readonly property bool autohideEnabled: BarConfig.normalizeVisibility(barSettings && barSettings.appearance ? barSettings.appearance.visibility : "") === "autohide"
+  readonly property bool primaryMonitorOnly: !(barSettings && barSettings.appearance) || barSettings.appearance.primaryMonitorOnly !== false
   // Injected by the host shell. Used for shell-wide actions such as opening
   // settings and persisting inline widget state.
   property var shell: null
@@ -36,6 +42,75 @@ Item {
   // killing the entire shell. Hidden panels stay mapped but park off-screen
   // without an exclusion zone; updated by the FileView watcher further down.
   property bool barHidden: false
+
+  // Primary-monitor-only bar (issue #37). Recomputed on monitor hotplug,
+  // Quickshell screen changes, and Hyprland monitor events, so a new primary
+  // moves the bar without restarting the shell.
+  property var allScreens: Quickshell.screens
+  property var hyprlandMonitors: Hyprland.monitors ? Hyprland.monitors.values : []
+  property string primaryScreenName: ""
+  readonly property var primaryScreen: findScreen(root.allScreens, root.primaryScreenName)
+  property bool autohideRevealed: false
+  property bool barPointerHovered: false
+  property bool autohideTriggerHovered: false
+  property var islandPillLeft: null
+  property var islandPillCenter: null
+  property var islandPillRight: null
+
+  function findScreen(screens, name) {
+    var list = screens && typeof screens.length === "number" ? screens : []
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && String(list[i].name || "") === String(name || "")) return list[i]
+    }
+    return list.length > 0 ? list[0] : null
+  }
+
+  function refreshPrimaryScreen() {
+    var monitors = Hyprland.monitors ? Hyprland.monitors.values : []
+    var next = BarConfig.primaryMonitorName(monitors, Quickshell.screens)
+    if (next !== primaryScreenName) autohideRevealed = false
+    primaryScreenName = next
+  }
+
+  function primaryFullscreen() {
+    var screen = root.primaryScreen
+    if (!screen) return false
+    var monitor = Hyprland.monitorFor(screen)
+    var workspace = monitor ? monitor.activeWorkspace : null
+    var ipc = monitor ? monitor.lastIpcObject : null
+    var special = ipc ? ipc.specialWorkspace : null
+    return !!workspace && !!ipc && BarModel.fullscreenOn(Hyprland.toplevels.values,
+      workspace.id, workspace.hasFullscreen, special ? special.name : null,
+      { x: ipc.x, y: ipc.y, width: screen.width, height: screen.height })
+  }
+
+  // Hidden by the manual bar-off toggle, by autohide (until revealed), or by a
+  // fullscreen window on the primary monitor in both visibility modes.
+  readonly property bool barEffectivelyHidden: barHidden || primaryFullscreen()
+    || (autohideEnabled && !autohideRevealed && !activePopout)
+
+  function revealAutohide() {
+    if (!autohideEnabled) return
+    autohideRevealed = true
+  }
+
+  function noteAutohideLeave() {
+    autohideHideTimer.restart()
+  }
+
+  Timer {
+    id: autohideHideTimer
+    interval: 220
+    onTriggered: {
+      if (!root.barPointerHovered && !root.autohideTriggerHovered && !root.activePopout)
+        root.autohideRevealed = false
+    }
+  }
+
+  onAllScreensChanged: root.refreshPrimaryScreen()
+  onHyprlandMonitorsChanged: root.refreshPrimaryScreen()
+  onActivePopoutChanged: if (activePopout) root.revealAutohide()
+
   readonly property bool sessionLocked: !!(root.shell && root.shell.sessionLocked)
   property string home: Quickshell.env("HOME")
   property string stateHome: home + "/.local/state"
@@ -615,17 +690,21 @@ Item {
     var config = Util.isPlainObject(barConfig) ? barConfig : fallbackBarConfig
 
     position = normalizePosition(config.position)
-    // opaque, glassy or none; a config from before background says
-    // transparent instead.
-    var look = config.background || (config.transparent === false ? "opaque" : "none")
-    setRequestedTransparency(look === "none")
-    // A bar going clear waits for its text color before dropping its
-    // background, so a glassy one stays glassy until then rather than
-    // flashing opaque. Once clear, transparent wins over a stale glassy.
-    if (look !== "none") glassy = look === "glassy"
-    if (look !== glassSyncedLook) {
-      glassSyncedLook = look
-      Util.execDetached("fristad-bar sync-glass")
+    if (root.islands) {
+      applyIslandStyle()
+    } else {
+      // opaque, glassy or none; a config from before background says
+      // transparent instead.
+      var look = config.background || (config.transparent === false ? "opaque" : "none")
+      setRequestedTransparency(look === "none")
+      // A bar going clear waits for its text color before dropping its
+      // background, so a glassy one stays glassy until then rather than
+      // flashing opaque. Once clear, transparent wins over a stale glassy.
+      if (look !== "none") glassy = look === "glassy"
+      if (look !== glassSyncedLook) {
+        glassSyncedLook = look
+        Util.execDetached("fristad-bar sync-glass")
+      }
     }
 
     // Each widget keeps its key while it stays in the layout, wherever it
@@ -634,6 +713,26 @@ Item {
     layoutConfig = normalizeLayout(config.layout)
     barConfigSerial++
   }
+
+  // Floating islands keep the transparent shell background (no full-width
+  // strip and no wallpaper sampling): every island pill paints its own theme
+  // fill, so the text uses the theme's bar foreground directly.
+  function applyIslandStyle() {
+    transparentForegroundTimer.stop()
+    transparentForegroundProc.running = false
+    sampledAnswer = ""
+    transparentForeground = themeForeground
+    useTransparentForeground = false
+    barMist = false
+    glassy = false
+    glassSyncedLook = "none"
+    requestedTransparent = true
+    transparent = true
+    foregroundAnimationWanted = true
+  }
+
+  onIslandsChanged: applyBarConfig()
+  onAutohideEnabledChanged: if (!autohideEnabled) autohideRevealed = false
 
   // Every widget on the bar, each under a key it keeps wherever it moves
   // (BarModel.layoutWidgets): the keys each section shows, in order, and each
@@ -826,7 +925,10 @@ Item {
     return source ? Util.fileUrl(source) : ""
   }
 
-  Component.onCompleted: applyBarConfig()
+  Component.onCompleted: {
+    applyBarConfig()
+    root.refreshPrimaryScreen()
+  }
 
   function run(command) {
     if (!command) return
@@ -1294,6 +1396,10 @@ Item {
   }
 
   function scheduleTransparentForegroundRefresh() {
+    if (root.islands) {
+      transparentForeground = themeForeground
+      return
+    }
     if (!requestedTransparent) {
       transparentForeground = themeForeground
       return
@@ -1332,7 +1438,7 @@ Item {
   // reveal starts. A theme change brings new colors at the reveal, and asks
   // then.
   function settleTransparentForeground() {
-    if (backgroundCovered || !requestedTransparent) return
+    if (backgroundCovered || !requestedTransparent || root.islands) return
     if (sampledKey !== sampleKey()) refreshTransparentForeground()
     else if (sampledAnswer) applyTransparentForeground(sampledAnswer)
   }
@@ -1383,7 +1489,7 @@ Item {
   // go and change size afterwards. Each such change (noteWidgetsMoved) waits
   // for the layout to come to rest, then asks anew if the stretches moved.
   function noteWidgetsMoved() {
-    if (requestedTransparent) widgetSpansTimer.restart()
+    if (requestedTransparent && !root.islands) widgetSpansTimer.restart()
   }
   // A tray drawer slid open widens its section only until the pointer leaves,
   // and a mist that came and went with it would be a flicker. Shutting moves
@@ -1401,7 +1507,7 @@ Item {
   }
 
   function refreshTransparentForeground() {
-    if (!requestedTransparent) return
+    if (!requestedTransparent || root.islands) return
     if (transparentForegroundProc.running) {
       transparentForegroundRefreshPending = true
       return
@@ -1607,12 +1713,23 @@ Item {
         var comma = data.lastIndexOf(",")
         root.noteSpecial(data.slice(0, comma), data.slice(comma + 1))
         Hyprland.refreshMonitors()
+      } else if (name === "monitoraddedv2" || name === "monitorremoved" || name === "monitorchanged") {
+        Hyprland.refreshMonitors()
+        root.refreshPrimaryScreen()
       }
     }
   }
 
+  // Only the bar screens are mapped. By default that is just the primary
+  // monitor; hotplug and a changing primary update the model in place.
+  readonly property var barScreens: root.primaryMonitorOnly
+    ? (root.primaryScreen ? [root.primaryScreen] : [])
+    : root.allScreens
+  readonly property var autohideScreens: root.autohideEnabled && !root.barHidden && !root.primaryFullscreen() && root.primaryScreen
+    ? [root.primaryScreen] : []
+
   Variants {
-    model: Quickshell.screens
+    model: root.barScreens
 
     delegate: Component {
       BarMistPanel {
@@ -1634,7 +1751,7 @@ Item {
 
   Variants {
     id: panels
-    model: Quickshell.screens
+    model: root.barScreens
 
     delegate: Component {
       BarPanel {
@@ -1646,7 +1763,7 @@ Item {
   }
 
   Variants {
-    model: Quickshell.screens
+    model: root.barScreens
 
     delegate: Component {
       DragGhostPanel {
@@ -1659,7 +1776,7 @@ Item {
   }
 
   Variants {
-    model: Quickshell.screens
+    model: root.barScreens
 
     delegate: Component {
       BarMoveGhostPanel {
@@ -1668,6 +1785,63 @@ Item {
         screen: modelData
         ghostScreen: modelData
       }
+    }
+  }
+
+  // A thin strip along the screen edge that reveals an auto-hidden bar. It
+  // takes a short dwell before revealing and waits after the pointer leaves
+  // both the strip and the bar, so passing near the edge doesn't flicker.
+  Variants {
+    model: root.autohideScreens
+
+    delegate: Component {
+      AutohideTriggerPanel {
+        required property var modelData
+
+        screen: modelData
+      }
+    }
+  }
+
+  component AutohideTriggerPanel: PanelWindow {
+    id: triggerWindow
+
+    color: "transparent"
+    surfaceFormat.opaque: false
+    exclusionMode: ExclusionMode.Ignore
+    WlrLayershell.namespace: "fristad-bar-autohide-trigger"
+    WlrLayershell.layer: WlrLayer.Top
+    WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+
+    anchors {
+      top: root.position === "top"
+      bottom: root.position === "bottom"
+      left: root.position === "left"
+      right: root.position === "right"
+    }
+    implicitWidth: root.vertical ? 4 : 0
+    implicitHeight: root.vertical ? 0 : 4
+
+    mask: Region { item: edgeArea }
+
+    Item {
+      id: edgeArea
+      anchors.fill: parent
+
+      HoverHandler {
+        id: edgeHover
+        onHoveredChanged: {
+          root.autohideTriggerHovered = hovered
+          if (hovered) dwellTimer.restart()
+          else root.noteAutohideLeave()
+        }
+      }
+    }
+
+    Timer {
+      id: dwellTimer
+      interval: 90
+      onTriggered: if (edgeHover.hovered) root.revealAutohide()
     }
   }
 
@@ -1680,7 +1854,7 @@ Item {
   // on the bar's one color fade. It is tinted with the bar's fill color. A
   // background switch's cover sits above the mist windows and draws the mist
   // itself from these (BackgroundIntro).
-  property real mistLevel: barMist && !barHidden ? 1 : 0
+  property real mistLevel: barMist && !barEffectivelyHidden && !islands ? 1 : 0
   Behavior on mistLevel { NumberAnimation { duration: root.colorFadeDuration; easing.type: root.colorFadeEasing } }
   function mistDepthFor(screen) {
     return Math.round(thicknessFor(screen) * 1.5)
@@ -1691,7 +1865,7 @@ Item {
 
     readonly property int depth: root.mistDepthFor(screen)
 
-    visible: root.requestedTransparent && !root.barHidden
+    visible: root.requestedTransparent && !root.barEffectivelyHidden && !root.islands
     color: "transparent"
     surfaceFormat.opaque: false
     exclusionMode: ExclusionMode.Ignore
@@ -1738,8 +1912,10 @@ Item {
     visible: cutoutWaitOver || !cutoutPending
     // An explicit zone instead of Auto, so it moves with the surface's
     // thickness in the same commit (settle below).
-    exclusionMode: root.barHidden ? ExclusionMode.Ignore : ExclusionMode.Normal
-    exclusiveZone: surfaceThickness
+    // Floating islands have no reserved strip: the three pills float over the
+    // desktop so windows reach the screen edge behind them.
+    exclusionMode: root.barEffectivelyHidden || root.islands ? ExclusionMode.Ignore : ExclusionMode.Normal
+    exclusiveZone: root.islands ? 0 : surfaceThickness
 
     // sameWindow, not identity: the drag records the QsWindow interface of
     // the slot's window, which is not this PanelWindow object itself.
@@ -1750,10 +1926,10 @@ Item {
     // thick a notch floor makes it.
     // qmllint disable unresolved-type
     margins {
-      top: root.barHidden && barWindow.surfaceEdge === "top" ? -barWindow.surfaceThickness : 0
-      bottom: root.barHidden && barWindow.surfaceEdge === "bottom" ? -barWindow.surfaceThickness : 0
-      left: root.barHidden && barWindow.surfaceEdge === "left" ? -barWindow.surfaceThickness : 0
-      right: root.barHidden && barWindow.surfaceEdge === "right" ? -barWindow.surfaceThickness : 0
+      top: root.barEffectivelyHidden && barWindow.surfaceEdge === "top" ? -barWindow.surfaceThickness : 0
+      bottom: root.barEffectivelyHidden && barWindow.surfaceEdge === "bottom" ? -barWindow.surfaceThickness : 0
+      left: root.barEffectivelyHidden && barWindow.surfaceEdge === "left" ? -barWindow.surfaceThickness : 0
+      right: root.barEffectivelyHidden && barWindow.surfaceEdge === "right" ? -barWindow.surfaceThickness : 0
     }
     // qmllint enable unresolved-type
 
@@ -1832,7 +2008,7 @@ Item {
     // stretch, a resize needs no settle either.
     function follow() {
       if (!presented || settle !== "") return
-      if (resizeDue && visible && !root.barHidden && !underFullscreen && surfaceThickness > 0 && thickness > 0) {
+      if (resizeDue && visible && !root.barEffectivelyHidden && !underFullscreen && surfaceThickness > 0 && thickness > 0) {
         settle = "clearing"
         settleFrames = 0
         settleWatchdog.restart()
@@ -1847,7 +2023,7 @@ Item {
     Connections {
       target: root
       function onPositionChanged() { followLater.restart() }
-      function onBarHiddenChanged() { if (root.barHidden && barWindow.settle !== "") barWindow.finishSettle() }
+      function onBarEffectivelyHiddenChanged() { if (root.barEffectivelyHidden && barWindow.settle !== "") barWindow.finishSettle() }
     }
 
     Timer {
@@ -1931,10 +2107,18 @@ Item {
     // above whenever a window on any other workspace leaves fullscreen, or
     // the layer remaps. The invisible strip would then take the clicks meant
     // for the top of the fullscreen window.
-    mask: underFullscreen && !dragActive ? noInputRegion : null
+    mask: underFullscreen && !dragActive ? noInputRegion
+      : (root.islands && (root.islandPillLeft || root.islandPillCenter || root.islandPillRight) ? islandInputMask : null)
 
     Region {
       id: noInputRegion
+    }
+
+    Region {
+      id: islandInputMask
+      Region { item: root.islandPillLeft }
+      Region { item: root.islandPillCenter }
+      Region { item: root.islandPillRight }
     }
 
     // The bar itself, along its screen edge.
@@ -1947,8 +2131,17 @@ Item {
       width: root.vertical ? barWindow.thickness : parent.width
       height: root.vertical ? parent.height : barWindow.thickness
 
+      HoverHandler {
+        onHoveredChanged: {
+          root.barPointerHovered = hovered
+          if (hovered) root.revealAutohide()
+          else root.noteAutohideLeave()
+        }
+      }
+
       Rectangle {
         anchors.fill: parent
+        visible: !root.islands
         color: root.transparent ? "transparent" : (root.glassy ? root.glassBackground : root.background)
       }
 
@@ -1958,7 +2151,7 @@ Item {
       Rectangle {
         anchors.fill: parent
         color: root.background
-        visible: opacity > 0 && (root.transparent || root.glassy)
+        visible: opacity > 0 && !root.islands && (root.transparent || root.glassy)
         opacity: root.consoleBlend
       }
 
@@ -2049,11 +2242,74 @@ Item {
       id: horizontalBar
 
       Item {
+        id: horizontalRoot
         anchors.fill: parent
+        readonly property int outerMargin: root.islands ? Style.space(18) : Style.space(8)
+
+        // Floating islands paint rounded theme pills behind the very same three
+        // widget groups, with gaps between them and no full-width background.
+        // Declared first so they paint beneath the widgets without negative z.
+        readonly property int islandInset: Style.space(8)
+        readonly property int islandHeight: barWindow.thickness - Style.space(6)
+        readonly property color islandFill: Qt.rgba(root.background.r, root.background.g, root.background.b,
+          Math.min(1, root.background.a + 0.06))
+        readonly property var islandBorder: Border.surfaceSpec("popups", "border", Commons.Color.popups.border, 1)
+
+        BorderSurface {
+          id: leftPill
+          visible: root.islands && leftModules.visible
+          anchors.left: leftModules.left
+          anchors.right: leftModules.right
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.leftMargin: -horizontalRoot.islandInset
+          anchors.rightMargin: -horizontalRoot.islandInset
+          height: horizontalRoot.islandHeight
+          color: horizontalRoot.islandFill
+          borderSpec: horizontalRoot.islandBorder
+          radius: Math.min(Style.cornerRadius, height / 2)
+        }
+
+        BorderSurface {
+          id: centerPill
+          visible: root.islands && width > 0
+          width: centerModules.sectionsItem ? centerModules.sectionsItem.implicitWidth + horizontalRoot.islandInset * 2 : 0
+          height: horizontalRoot.islandHeight
+          anchors.horizontalCenter: parent.horizontalCenter
+          anchors.verticalCenter: parent.verticalCenter
+          color: horizontalRoot.islandFill
+          borderSpec: horizontalRoot.islandBorder
+          radius: Math.min(Style.cornerRadius, height / 2)
+        }
+
+        BorderSurface {
+          id: rightPill
+          visible: root.islands && rightModules.visible
+          anchors.left: rightModules.left
+          anchors.right: rightModules.right
+          anchors.verticalCenter: parent.verticalCenter
+          anchors.leftMargin: -horizontalRoot.islandInset
+          anchors.rightMargin: -horizontalRoot.islandInset
+          height: horizontalRoot.islandHeight
+          color: horizontalRoot.islandFill
+          borderSpec: horizontalRoot.islandBorder
+          radius: Math.min(Style.cornerRadius, height / 2)
+        }
+
+        Component.onCompleted: {
+          root.islandPillLeft = leftPill
+          root.islandPillCenter = centerPill
+          root.islandPillRight = rightPill
+        }
+        Component.onDestruction: {
+          root.islandPillLeft = null
+          root.islandPillCenter = null
+          root.islandPillRight = null
+        }
 
         WidgetPool { id: horizontalPool }
 
         CenterModules {
+          id: centerModules
           anchors.fill: parent
           window: barWindow
           pool: horizontalPool
@@ -2061,10 +2317,11 @@ Item {
         }
 
         LeftModules {
+          id: leftModules
           window: barWindow
           pool: horizontalPool
           anchors.left: parent.left
-          anchors.leftMargin: Style.space(8)
+          anchors.leftMargin: horizontalRoot.outerMargin
           anchors.verticalCenter: parent.verticalCenter
         }
 
@@ -2073,7 +2330,7 @@ Item {
           pool: horizontalPool
           id: rightModules
           anchors.right: parent.right
-          anchors.rightMargin: Style.space(8)
+          anchors.rightMargin: horizontalRoot.outerMargin
           anchors.verticalCenter: parent.verticalCenter
         }
 
@@ -2401,10 +2658,12 @@ Item {
     // False where a display notch has moved the center sections beside the
     // right one.
     property bool drawn: true
+    readonly property var sectionsItem: centerSections
 
     CenterGestureArea { anchors.fill: parent }
 
     CenterSections {
+      id: centerSections
       anchors.fill: parent
       window: centerRoot.window
       pool: centerRoot.pool

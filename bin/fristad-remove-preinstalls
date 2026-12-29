@@ -14,7 +14,12 @@ if gum confirm --affirmative "$(fristad-i18n common.yes)" --negative "$(fristad-
 
   fristad-pkg-drop \
     cliamp \
+    file-roller \
+    gnome-calculator \
+    gnome-text-editor \
     libreoffice-fresh \
+    loupe \
+    mpv \
     pinta \
     obsidian
 fi

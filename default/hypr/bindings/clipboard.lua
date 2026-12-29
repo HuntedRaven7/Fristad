@@ -49,3 +49,7 @@ o.universal_paste = universal_clipboard_shortcut("CTRL", "V", "CTRL SHIFT", "V")
 o.bind("SUPER + V", "Universal paste", o.universal_paste)
 o.bind("SUPER + X", "Universal cut", send_shortcut_once("CTRL", "X"))
 o.bind("SUPER + CTRL + V", "Clipboard manager", { panel = "fristad.clipboard" })
+-- cliphist's searchable text + image history, kept alongside the shell's
+-- clipboard panel so both a quick launcher search and a visual panel exist.
+o.bind("SUPER + SHIFT + CTRL + V", "Clipboard history search", "fristad-clipboard-history")
+o.bind("SUPER + CTRL + ALT + V", "Clear clipboard history", "fristad-clipboard-history --clear")

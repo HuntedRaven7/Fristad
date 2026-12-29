@@ -105,6 +105,11 @@ ShellRoot {
     }
   }
 
+  // The active theme's splash palette, written by
+  // fristad-theme-set-splash-colors for the desktop and login screen
+  // (Tokyo Night's on a fresh install before the first theme set). Splash.qml
+  // draws Fristad's pixel F emblem and FRISTAD wordmark (Logo.qml) in its
+  // accent, with the field and progress bar in its foreground and background.
   SplashColors {
     id: theme
     path: "/var/lib/fristad/login/colors"
