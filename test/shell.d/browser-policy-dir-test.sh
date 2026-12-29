@@ -321,7 +321,6 @@ policy_files=(
   "$ROOT/bin/fristad-provision-owner"
   "$ROOT/bin/fristad-theme-set-browser"
   "$ROOT/bin/fristad-theme-set-browser-policy"
-  "$ROOT/bin/fristad-upgrade-legacy"
   "$ROOT/install/config/theme-system.sh"
   "$ROOT/install/config/browser-policy.sh"
   "$ROOT/install/helpers/browser-policy.sh"

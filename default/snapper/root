@@ -1,4 +1,7 @@
-# Fristad snapshots root only for pre-update recovery — kept to 5, no timeline
+# Fristad snapshots root only for pre-update recovery — kept to 5, no timeline.
+# ujust update takes a bootable snapshot before touching packages; boot entries
+# come from limine-snapper-sync on Limine or 20-fristad-boot on systemd-boot.
+# The @factory subvolume used by factory reset is separate and not snapshotted.
 SUBVOLUME="/"
 FSTYPE="btrfs"
 

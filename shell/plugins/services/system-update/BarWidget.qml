@@ -10,7 +10,7 @@ BarWidget {
   readonly property bool updateAvailable: !!(updateService && updateService.updateAvailable)
 
   function runUpdate() {
-    if (root.bar) root.bar.run("fristad-launch-floating-terminal-with-presentation fristad-update")
+    if (root.bar) root.bar.run("ujust update")
   }
 
   visible: updateAvailable
