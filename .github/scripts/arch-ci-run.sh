@@ -28,9 +28,9 @@ exec docker run --rm \
     for attempt in 1 2 3; do
       pacman -Syu --noconfirm --needed \
         bash coreutils diffutils findutils gawk grep sed util-linux procps-ng \
-        perl jq ripgrep python python-gi nodejs npm \
+        perl jq ripgrep python python-gobject nodejs npm \
         libarchive lua imagemagick socat tmux libxkbcommon glib2 dbus \
-        xdg-utils openssh pacman >/dev/null && break
+        xdg-utils openssh pacman && break
       (( attempt < 3 )) || exit 1
       echo "pacman sync failed, attempt $attempt of 3" >&2
       sleep 10
