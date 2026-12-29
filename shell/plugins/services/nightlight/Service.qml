@@ -21,8 +21,18 @@ Item {
   property bool hasPendingTemperature: false
   property int pendingTemperature: 0
 
+  readonly property string configDir: {
+    var cfg = Quickshell.env("XDG_CONFIG_HOME")
+    if (!cfg) cfg = Quickshell.env("HOME") + "/.config"
+    return cfg + "/fristad"
+  }
+
   function refresh() {
     if (!statusProbe.running) statusProbe.running = true
+  }
+
+  function applySchedule() {
+    if (!scheduleProcess.running) scheduleProcess.running = true
   }
 
   function setNightlight(value) {
@@ -86,6 +96,30 @@ Item {
     }
   }
 
+  Process {
+    id: scheduleProcess
+    command: ["fristad-nightlight-schedule", "apply"]
+    onExited: root.refresh()
+  }
+
+  // Watches ~/.config/fristad rather than a single file so a newly created
+  // nightlight.toml is picked up too. Debounced and idempotent: applying an
+  // unchanged schedule does not restart hyprsunset.
+  FileView {
+    id: configDirWatcher
+    path: root.configDir
+    watchChanges: true
+    printErrors: false
+    onFileChanged: scheduleApplyTimer.restart()
+  }
+
+  Timer {
+    id: scheduleApplyTimer
+    interval: 150
+    repeat: false
+    onTriggered: root.applySchedule()
+  }
+
   Component.onCompleted: refresh()
 
   ShellIpc {
@@ -97,6 +131,11 @@ Item {
 
     function refresh(): void {
       root.refresh()
+    }
+
+    function applySchedule(): string {
+      root.applySchedule()
+      return "applied"
     }
 
     function enable(): string {
