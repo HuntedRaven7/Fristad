@@ -1,5 +1,5 @@
 # Bluetooth Xbox controllers work out of the box: linux-fristad ships xpadneo prebuilt and signed, so it loads under Secure Boot too.
-# Any other kernel, beside it or instead (T2 Macs carry linux-t2, Apple Silicon runs linux-aurora), keeps the menu installer and DKMS.
+# Any other kernel, beside it or instead, keeps the menu installer and DKMS.
 
 fristad-pkg-present xpadneo-dkms && return 0
 [[ $(pacman -Qqo /usr/lib/modules/*/modules.builtin 2>/dev/null | sort -u) == "linux-fristad" ]] || return 0
