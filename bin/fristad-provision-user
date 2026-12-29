@@ -121,7 +121,7 @@ if (( first_install )); then
   done
 fi
 fristad-refresh-applications
-XDG_CURRENT_DESKTOP= xdg-mime default google-chrome.desktop \
+XDG_CURRENT_DESKTOP= xdg-mime default com.google.Chrome.desktop \
   text/html x-scheme-handler/http x-scheme-handler/https x-scheme-handler/about x-scheme-handler/unknown
 
 if (( first_install )); then

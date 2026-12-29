@@ -20,14 +20,16 @@ export XDG_CURRENT_DESKTOP=Hyprland
 export PATH="$mock_bin:$ROOT/bin:$PATH"
 unset BROWSER
 
-for command in chromium firefox fristad-notification-send update-desktop-database; do
+for command in flatpak firefox fristad-notification-send update-desktop-database; do
   printf '#!/bin/bash\n' >"$mock_bin/$command"
 done
 chmod +x "$mock_bin"/*
 
-for browser in chromium firefox; do
+for browser in com.google.Chrome firefox; do
+  exec_line="flatpak run $browser"
+  [[ $browser == firefox ]] && exec_line="firefox"
   printf '[Desktop Entry]\nType=Application\nName=%s\nExec=%s %%U\nMimeType=x-scheme-handler/http;x-scheme-handler/https;text/html;\n' \
-    "$browser" "$browser" >"$test_tmp/system/applications/$browser.desktop"
+    "$browser" "$exec_line" >"$test_tmp/system/applications/$browser.desktop"
 done
 
 cp "$ROOT/applications/fristad-browser.desktop" "$applications/"
@@ -55,8 +57,8 @@ if command -v gio >/dev/null; then
 fi
 pass "xdg-open and the desktop portal send links to the link entry"
 
-fristad-default-browser chromium || fail "changing the default browser succeeds behind the link entry"
-[[ $(fristad-cmd-default-browser) == "chromium.desktop" ]] || fail "a change of default browser takes effect"
+fristad-default-browser chrome || fail "changing the default browser succeeds behind the link entry"
+[[ $(fristad-cmd-default-browser) == "com.google.Chrome.desktop" ]] || fail "a change of default browser takes effect"
 pass "a change of default browser takes effect"
 
 rm "$XDG_CONFIG_HOME/mimeapps.list"

@@ -1,0 +1,56 @@
+name: Weekly upstream drift
+
+# Every Monday, look at what changed in omacom/fristad since the last
+# successful drift run and open ONE issue with releases and notable merged
+# PRs/commits as cherry-pick candidates. Fristad never syncs upstream
+# automatically; the issue is a triage queue, and the next run closes stale
+# drift issues. Provenance is pinned at upstream baseline v4.6.3.
+
+on:
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Override window start (ISO 8601); default is the last successful run or 7 days ago
+        required: false
+      dry_run:
+        description: Print the digest without creating or closing issues
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: upstream-drift
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: Summarise upstream changes
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Collect changes and update drift issues
+        env:
+          DRIFT_SINCE: ${{ inputs.since }}
+          DRIFT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ -n ${DRIFT_SINCE:-} ]]; then
+            args+=(--since "$DRIFT_SINCE")
+          fi
+          if [[ ${DRIFT_DRY_RUN:-} == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python3 .github/scripts/upstream-drift.py "${args[@]}" --output "$RUNNER_TEMP/drift.md"

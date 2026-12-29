@@ -109,7 +109,6 @@ bash -n "$ROOT/bin/fristad-camera-tuning" || fail "fristad-camera-tuning has val
 bash -n "$ROOT/bin/fristad-camera-relay" || fail "fristad-camera-relay has valid syntax"
 bash -n "$ROOT/bin/fristad-camera-guard" || fail "fristad-camera-guard has valid syntax"
 bash -n "$ROOT/install/user/first-run/camera-tuning.sh" || fail "camera-tuning first-run has valid syntax"
-bash -n "$ROOT/migrations/1795705800.sh" || fail "camera-tuning migration has valid syntax"
 python3 -m py_compile "$ROOT/bin/fristad-camera" || fail "fristad-camera has valid syntax"
 python3 -m py_compile "$ROOT/bin/fristad-camera-relay-daemon" || fail "fristad-camera-relay-daemon has valid syntax"
 

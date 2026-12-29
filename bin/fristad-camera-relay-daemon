@@ -6,7 +6,7 @@
 """Live-tunable userland webcam relay for Fristad (libcamera -> v4l2loopback).
 
 Keeps the v4l2loopback writer pipeline open continuously so consumers (PipeWire
-and direct V4L2 apps like Monologue) never lose /dev/videoN, starts the
+and direct V4L2 apps like OBS) never lose /dev/videoN, starts the
 libcamerasrc input pipeline on demand via V4L2_EVENT_PRI_CLIENT_USAGE (0% CPU
 when idle), and accepts real-time gamma/contrast/saturation updates over a
 user-private Unix datagram socket with zero restarts or dropped frames.

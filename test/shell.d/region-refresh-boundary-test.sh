@@ -6,8 +6,8 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
 copy_boundary_file bin/fristad-refresh-pacman
 copy_boundary_file bin/fristad-apply-pacman
-for file in default/pacman/pacman-rc.conf default/pacman/mirrorlist-rc \
-  default/regions/cn/pacman/fristad-rc.prepend default/regions/cn/pacman/mirrorlist-rc.prepend; do
+for file in default/pacman/pacman-stable.conf default/pacman/mirrorlist-stable \
+  default/regions/cn/pacman/fristad-stable.prepend default/regions/cn/pacman/mirrorlist-stable.prepend; do
   copy_boundary_file "$file"
 done
 
@@ -35,10 +35,13 @@ exec /usr/bin/cp "$@"
 STUB
 chmod +x "$SUDO_TEST_ROOT/bin/cp"
 
+printf '#!/bin/bash\necho stable\n' >"$SUDO_TEST_ROOT/bin/fristad-channel-current"
+chmod +x "$SUDO_TEST_ROOT/bin/fristad-channel-current"
+
 # Regional rendering must stay unprivileged: root only copies finished files,
 # exactly as the channel refresh did before regions existed.
 reset_boundary
-"$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" rc >"$boundary_tmp/output" 2>&1 || fail "refresh failed" "$(<"$boundary_tmp/output")"
+"$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" stable >"$boundary_tmp/output" 2>&1 || fail "refresh failed" "$(<"$boundary_tmp/output")"
 python3 - "$SUDO_TEST_LOG" "$SUDO_TEST_ROOT" <<'PY'
 import re
 import sys
@@ -57,9 +60,9 @@ assert not any(e.startswith('sudo ') and 'fristad-apply-pacman' in e for e in ev
 transaction = next(i for i, e in enumerate(events) if e.startswith('step:pacman '))
 assert max(copies) < transaction, events
 PY
-sed "/^\[fristad\]\$/r $ROOT/default/regions/cn/pacman/fristad-rc.prepend" \
-  "$ROOT/default/pacman/pacman-rc.conf" >"$boundary_tmp/expected-pacman.conf"
-cat "$ROOT/default/regions/cn/pacman/mirrorlist-rc.prepend" "$ROOT/default/pacman/mirrorlist-rc" >"$boundary_tmp/expected-mirrorlist"
+sed "/^\[fristad\]\$/r $ROOT/default/regions/cn/pacman/fristad-stable.prepend" \
+  "$ROOT/default/pacman/pacman-stable.conf" >"$boundary_tmp/expected-pacman.conf"
+cat "$ROOT/default/regions/cn/pacman/mirrorlist-stable.prepend" "$ROOT/default/pacman/mirrorlist-stable" >"$boundary_tmp/expected-mirrorlist"
 cmp -s "$boundary_tmp/expected-pacman.conf" "$SUDO_TEST_CAPTURE/etc/pacman.conf" ||
   fail "root installs the rendered China pacman.conf" "$(diff "$boundary_tmp/expected-pacman.conf" "$SUDO_TEST_CAPTURE/etc/pacman.conf" 2>&1)"
 cmp -s "$boundary_tmp/expected-mirrorlist" "$SUDO_TEST_CAPTURE/etc/pacman.d/mirrorlist" ||
@@ -85,7 +88,7 @@ exit 1
 STUB
 chmod +x "$SUDO_TEST_ROOT/bin/fristad-apply-pacman"
 mkdir -p "$boundary_tmp/scratch"
-if TMPDIR="$boundary_tmp/scratch" "$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" rc >"$boundary_tmp/output" 2>&1; then
+if TMPDIR="$boundary_tmp/scratch" "$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" stable >"$boundary_tmp/output" 2>&1; then
   fail "refresh succeeds after a failed render"
 fi
 mv "$boundary_tmp/fristad-apply-pacman" "$SUDO_TEST_ROOT/bin/fristad-apply-pacman"
@@ -105,7 +108,7 @@ for step in install fristad-refresh-applications fristad-update; do
 done
 printf '#!/bin/bash\necho "step:script $FRISTAD_UPDATE_LOGGED $*" >>"$SUDO_TEST_LOG"\n' >"$SUDO_TEST_ROOT/bin/script"
 chmod +x "$SUDO_TEST_ROOT/bin/script"
-printf '#!/bin/bash\necho rc\n' >"$SUDO_TEST_ROOT/bin/fristad-channel-current"
+printf '#!/bin/bash\necho stable\n' >"$SUDO_TEST_ROOT/bin/fristad-channel-current"
 chmod +x "$SUDO_TEST_ROOT/bin/fristad-channel-current"
 unset HYPRLAND_INSTANCE_SIGNATURE FRISTAD_UPDATE_LOGGED
 for file in .gemrc .bundle/config .cargo/config.toml .config/composer/config.json; do

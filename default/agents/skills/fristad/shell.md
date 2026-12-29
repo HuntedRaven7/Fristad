@@ -51,8 +51,8 @@ The dock shows on every workspace. As it comes (`first-app`), it is out while th
 ```bash
 fristad dock position [top|bottom|left|right]
 fristad dock visibility [always|first-app|hidden|off]
-fristad dock pin folio
-fristad dock unpin folio
+fristad dock pin com.google.Chrome.desktop
+fristad dock unpin com.google.Chrome.desktop
 fristad refresh dock                 # back to the default settings and pinned apps
 ```
 

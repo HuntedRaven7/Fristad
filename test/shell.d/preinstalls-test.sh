@@ -119,11 +119,11 @@ for package in "${restored[@]}"; do
 done
 pass "every preinstall is shipped in fristad-base.packages"
 
-for package in omacut monologue omacalc omawrite hype signed; do
+for package in aether cliamp libreoffice-fresh pinta obsidian; do
   grep -qxF "$package" <<<"$(printf '%s\n' "${restored[@]}")" ||
-    fail "preinstalls cover the Omacom apps" "$package is missing"
+    fail "preinstalls cover the remaining desktop applications" "$package is missing"
 done
-pass "preinstalls cover the Omacom apps"
+pass "preinstalls cover the remaining desktop applications"
 
 # The bindings key off the marker, so clearing it before the packages land would
 # point them at apps that never came back.
@@ -162,7 +162,7 @@ refresh_region() {
 }
 refresh_region
 [[ -f "$launchers/Bilibili.desktop" && -f "$launchers/Zoom.desktop" ]] || fail "a region installs the launchers on its list"
-for missing in X "Google Maps" Spotify HEY; do
+for missing in X "Google Maps" Spotify Basecamp ChatGPT Discord; do
   [[ ! -e "$launchers/$missing.desktop" ]] || fail "a region installs no launcher its list leaves off" "$missing"
 done
 [[ -f "$launchers/YouTube.desktop" ]] || fail "a region refresh keeps launchers an existing home already has"

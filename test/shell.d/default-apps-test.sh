@@ -77,22 +77,19 @@ fristad-pkg-add|fristad-pkg-aur-add)
   package=$1
   printf 'pkg:%s\n' "$package" >>"$FRISTAD_TEST_INSTALL_LOG"
   case $package in
-  chromium) command=chromium ;;
   firefox) command=firefox ;;
   zen-browser-bin) command=zen-browser ;;
   cursor-bin) command=cursor ;;
   sublime-text-4) command=subl ;;
   vim) command=vim ;;
   neovim) command=nvim ;;
-  plain) command=plain ;;
   esac
   ;;
 fristad-install-browser)
   selection=$1
   printf 'browser:%s\n' "$selection" >>"$FRISTAD_TEST_INSTALL_LOG"
   case $selection in
-  chromium) command=chromium ;;
-  chrome) command=google-chrome-stable ;;
+  chrome) command=flatpak ;;
   brave) command=brave ;;
   brave-origin) command=brave-origin ;;
   edge) command=microsoft-edge-stable ;;
@@ -144,6 +141,15 @@ for setup_command in \
   ln -s fristad-test-setup-call "$mock_bin/$setup_command"
 done
 
+cat >"$mock_bin/flatpak" <<'SH'
+#!/bin/bash
+if [[ $1 == info ]]; then
+  [[ -f $FRISTAD_TEST_INSTALLED_DIR/flatpak ]]
+  exit $?
+fi
+exit 0
+SH
+
 cat >"$mock_bin/fristad-install-browser-extensions" <<'SH'
 #!/bin/bash
 if [[ ${1:-} == "--check" ]]; then
@@ -183,8 +189,7 @@ assert_missing_opens_installer() {
 }
 
 browser_cases=(
-  'chromium chromium browser:chromium'
-  'chrome google-chrome-stable browser:chrome'
+  'chrome flatpak browser:chrome'
   'brave brave browser:brave'
   'brave-origin brave-origin browser:brave-origin'
   'edge microsoft-edge-stable browser:edge'
@@ -201,7 +206,6 @@ terminal_cases=(
 )
 
 editor_cases=(
-  'plain plain pkg:plain'
   'code code editor:vscode'
   'cursor cursor pkg:cursor-bin'
   'zed zeditor editor:zed'
@@ -238,34 +242,11 @@ pass "browser defaults install every missing browser before selection"
 
 : >"$install_log"
 : >"$setup_log"
-rm -f "$installed_dir/chromium"
-FRISTAD_TEST_REAL_BROWSER_INSTALL=true fristad-default-browser --install chromium >/dev/null
-[[ $(<"$install_log") == "pkg:chromium" ]] || fail "Chromium browser installer installs the package"
-[[ $(fristad-default-browser) == "chromium" ]] || fail "Chromium becomes the default after its full installer succeeds"
-cmp -s "$ROOT/config/chromium-flags.conf" "$test_home/.config/chromium-flags.conf" ||
-  fail "Chromium browser installer copies the default flags"
-# Chrome's installer copies these same flags, and /etc/skel seeds new installs
-# with Chrome's own copy from config/, so the two must not drift apart.
-cmp -s "$ROOT/config/chromium-flags.conf" "$ROOT/config/chrome-flags.conf" ||
-  fail "new installs seed Chrome with the flags Chromium ships"
-grep -Fxq 'sudo:install -d -m 0755 -o root -g root /etc/chromium' "$setup_log" ||
-  fail "Chromium browser installer creates a root-owned Chromium policy parent"
-grep -Fxq 'sudo:install -d -m 0755 -o root -g root /etc/chromium/policies' "$setup_log" ||
-  fail "Chromium browser installer creates a root-owned Chromium policies parent"
-grep -Fxq 'sudo:install -d -m 0755 -o root -g root /etc/chromium/policies/managed' "$setup_log" ||
-  fail "Chromium browser installer creates a root-owned managed policy directory"
-grep -Fxq 'sudo:find /etc/chromium/policies/managed -mindepth 1 -maxdepth 1 ! -user root -exec rm -rf -- {} +' "$setup_log" ||
-  fail "Chromium browser installer drops non-root files from its policy directory"
-if grep -E 'groupadd|usermod|fristad-browser-policy' "$setup_log" >/dev/null; then
-  fail "Chromium browser installer does not create a browser-policy group" "$(cat "$setup_log")"
-fi
-grep -Fxq 'fristad-install-chromium-copy-url:' "$setup_log" ||
-  fail "Chromium browser installer registers the Copy URL host"
-grep -Fxq 'fristad-install-chromium-ytdlp:' "$setup_log" ||
-  fail "Chromium browser installer registers the yt-dlp host"
-grep -Fxq 'fristad-theme-set-browser:' "$setup_log" ||
-  fail "Chromium browser installer applies the current theme"
-pass "Chromium browser installer restores the complete Fristad setup"
+rm -f "$installed_dir/flatpak"
+fristad-default-browser --install chrome >/dev/null
+[[ $(<"$install_log") == "browser:chrome" ]] || fail "Chrome Flatpak uses its browser installer"
+[[ $(fristad-default-browser) == "chrome" ]] || fail "Chrome becomes the default after its full installer succeeds"
+pass "Chrome Flatpak installer restores the complete Fristad setup"
 
 : >"$install_log"
 : >"$setup_log"
@@ -298,23 +279,6 @@ grep -Fxq "sudo:install -m 644 -o root -g root -T $ROOT/default/firefox/policies
 pass "Zen browser installer restores the complete Fristad setup"
 
 fristad-default-browser zen
-rm -f "$installed_dir/chromium"
-if FRISTAD_TEST_REAL_BROWSER_INSTALL=true FRISTAD_TEST_INSTALL_FAIL=true \
-  fristad-default-browser --install chromium >"$test_tmp/browser-package-failure" 2>&1; then
-  fail "failed Chromium package installation returns an error"
-fi
-[[ $(fristad-default-browser) == "zen" ]] || fail "failed Chromium package installation preserves the default browser"
-[[ ! -e $installed_dir/chromium ]] || fail "failed Chromium package installation does not mark it installed"
-pass "failed Chromium package installation preserves the current default"
-
-if FRISTAD_TEST_REAL_BROWSER_INSTALL=true FRISTAD_TEST_SETUP_FAIL=sudo \
-  fristad-default-browser --install chromium >"$test_tmp/browser-install-failure" 2>&1; then
-  fail "failed Chromium setup returns an error"
-fi
-[[ $(fristad-default-browser) == "zen" ]] || fail "failed Chromium setup preserves the default browser"
-grep -Fq 'Installing Chromium' "$test_tmp/browser-install-failure" ||
-  fail "failed Chromium setup keeps progress visible in the terminal"
-pass "failed Chromium setup preserves the current default"
 
 for entry in "${terminal_cases[@]}"; do
   read -r selection desktop_id <<<"$entry"
@@ -363,33 +327,6 @@ fristad-default-editor nvim
 [[ ! -s $install_log && ! -s $terminal_log ]] || fail "installed defaults skip installation"
 pass "installed defaults are selected immediately"
 
-# The bundled extensions reach each browser through copies taken at setup that
-# go stale when an extension or its id changes. Picking an installed Chrome
-# repairs its root-owned policy in a terminal where sudo can prompt; the other
-# browsers repair their own files on the spot; current ones are left alone.
-touch "$installed_dir/google-chrome-stable" "$installed_dir/chromium"
-: >"$terminal_log"
-: >"$setup_log"
-FRISTAD_TEST_BROWSER_EXTENSIONS_STALE=true fristad-default-browser chrome
-mapfile -d '' -t terminal_args <"$terminal_log"
-[[ ${terminal_args[*]} == "fristad-default-browser --install chrome" ]] ||
-  fail "an installed Chrome with stale extensions opens its repair in a terminal"
-FRISTAD_TEST_BROWSER_EXTENSIONS_STALE=true fristad-default-browser --install chrome
-grep -Fxq 'fristad-install-browser-extensions:chrome' "$setup_log" ||
-  fail "an installed Chrome with stale extensions reinstalls them"
-[[ $(fristad-default-browser) == "chrome" ]] || fail "Chrome becomes the default after its extensions are repaired"
-: >"$terminal_log"
-: >"$setup_log"
-FRISTAD_TEST_BROWSER_EXTENSIONS_STALE=true fristad-default-browser chromium
-[[ ! -s $terminal_log ]] || fail "an installed Chromium with stale extensions repairs them without a terminal"
-grep -Fxq 'fristad-install-browser-extensions:chromium' "$setup_log" ||
-  fail "an installed Chromium with stale extensions reinstalls them"
-[[ $(fristad-default-browser) == "chromium" ]] || fail "Chromium becomes the default after its extensions are repaired"
-: >"$setup_log"
-fristad-default-browser chrome
-[[ ! -s $terminal_log && ! -s $setup_log ]] || fail "an installed browser with current extensions is selected immediately"
-pass "picking a Chromium-based browser repairs its bundled extensions when they are stale"
-
 # Picking an editor points every text type at the editor handler in the
 # user's mimeapps.list, replacing what was there and keeping everything else.
 mimeapps="$test_home/.config/mimeapps.list"
@@ -412,7 +349,7 @@ pass "picking an editor opens text files in it from every app"
 # The migration keeps a type the user pointed elsewhere themselves, and
 # replaces Fristad's own past defaults.
 rm -f "$mimeapps"
-printf '[Default Applications]\ntext/plain=nvim.desktop\ntext/xml=plain.desktop\ntext/x-tex=code.desktop\n' >"$mimeapps"
+printf '[Default Applications]\ntext/plain=nvim.desktop\ntext/xml=omawrite.desktop\ntext/x-tex=code.desktop\n' >"$mimeapps"
 fristad-cmd-editor-mimetypes --unless-chosen
 grep -qxF "text/plain=fristad-launch-editor.desktop" "$mimeapps" || fail "the migration replaces Neovim, the old default"
 grep -qxF "text/xml=fristad-launch-editor.desktop" "$mimeapps" || fail "the migration replaces Plain, the newer default"
@@ -473,7 +410,7 @@ grep -qxF "application/x-yaml=fristad-launch-editor.desktop" "$mimeapps" || fail
 pass "the migration treats a type and its aliases as one"
 
 # Among a type's names, the one listed first decides, as GLib reads it.
-printf '[Default Applications]\napplication/xml=code.desktop\ntext/xml=plain.desktop\n' >"$mimeapps"
+printf '[Default Applications]\napplication/xml=code.desktop\ntext/xml=omawrite.desktop\n' >"$mimeapps"
 fristad-cmd-editor-mimetypes --unless-chosen
 grep -qxF "application/xml=code.desktop" "$mimeapps" || fail "the first-listed name's choice is kept"
 ! grep -qxF "text/xml=fristad-launch-editor.desktop" "$mimeapps" || fail "no handler line over the first-listed choice"

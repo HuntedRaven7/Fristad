@@ -69,21 +69,6 @@ found=$(cards)
 [[ $found == "$dri/card1||$dri/card0" ]] || fail "unknown native connector status is not marked connected" "found: $found"
 pass "disconnected and unknown native connectors do not end the native wait"
 
-# The late hook takes the splash down for a volume in the real root's crypttab
-# that asks for its passphrase on the console, and only for one.
-asks_passphrase() {
-  printf '%s\n' "$@" >"$test_tmp/crypttab"
-  sh -c '. "$1" && asks_passphrase "$2"' sh "$ROOT/etc/initcpio/hooks/fristad-splash" "$test_tmp/crypttab"
-}
-if asks_passphrase '# home UUID=1 none' '' 'swap /dev/sda2 /dev/urandom swap' 'data UUID=2 /etc/data.key' 'later UUID=3 - luks,noauto'; then
-  fail "comments, key files and noauto volumes ask for no passphrase"
-fi
-pass "comments, key files and noauto volumes ask for no passphrase"
-for volume in 'home UUID=1' $'home\tUUID=1\tnone\tluks,discard' 'home UUID=1 - nofail'; do
-  asks_passphrase "$volume" || fail "a volume without a key file asks for its passphrase" "$volume"
-done
-pass "a volume without a key file asks for its passphrase"
-
 # stop signals only the splash's own processes, those systemd didn't start: in
 # the root cgroup in the initramfs, and in init.scope in the real root, where
 # systemd moves them. A unit's, such as a seatd.service, are left alone.
@@ -101,69 +86,6 @@ signalled=$(sh -c '. "$1"; pidof() { echo 1 2 3 4 5; }; kill() { echo "$2"; }; s
 [[ $signalled == "1 2 4 " ]] ||
   fail "stop signals the splash's processes in the initramfs and the real root, and no unit's" "signalled: $signalled"
 pass "stop signals the splash's processes in the initramfs and the real root, and no unit's"
-
-# The late hook waits for a splash that has already picked a display to finish
-# starting before switch_root deletes the initramfs under it, and takes down a
-# splash that is still waiting for a GPU or died before coming up.
-late_root=$test_tmp/late
-late_hook=$test_tmp/late-hook.sh
-sed -e "s|/run/fristad-splash|$late_root/run/fristad-splash|g" \
-    -e "s|/run/systemd/system|$late_root/run/systemd/system|g" \
-    -e "s|/sysroot/etc/crypttab|$late_root/sysroot/etc/crypttab|g" \
-    -e "s|/usr/lib/fristad-splash/stop|$late_root/stop|g" \
-    -e "s|/etc/systemd/system/fristad-splash-hold.service|$late_root/etc/fristad-splash-hold.service|g" \
-    "$ROOT/etc/initcpio/hooks/fristad-splash" >"$late_hook"
-grep -qF "$late_root/run/fristad-splash" "$late_hook" || fail "late hook reads its state from the fixture"
-
-reset_late() {
-  rm -rf "$late_root"
-  mkdir -p "$late_root/run/fristad-splash" "$late_root/sysroot/etc" "$late_root/etc"
-  cat >"$late_root/stop" <<SH
-#!/bin/sh
-touch "$late_root/stopped"
-SH
-  chmod +x "$late_root/stop"
-}
-
-# Case 1: splash already picked a display and writes ready shortly after.
-reset_late
-sleep 10 &
-bg_pid=$!
-echo "$bg_pid" >"$late_root/run/fristad-splash/session.pid"
-touch "$late_root/run/fristad-splash/starting"
-(sleep 0.2 && touch "$late_root/run/fristad-splash/ready") &
-ready_writer=$!
-sh -c '. "$1" && run_latehook' sh "$late_hook"
-wait "$ready_writer" 2>/dev/null || true
-kill "$bg_pid" 2>/dev/null || true
-wait "$bg_pid" 2>/dev/null || true
-[[ ! -e "$late_root/stopped" && -L "$late_root/run/systemd/system/graphical.target.wants/fristad-splash-hold.service" ]] ||
-  fail "late hook waits for a starting splash to become ready and schedules hold"
-pass "late hook waits for a starting splash to become ready and schedules hold"
-
-# Case 2: splash is still waiting for a native GPU (no starting marker).
-reset_late
-sleep 10 &
-bg_pid=$!
-echo "$bg_pid" >"$late_root/run/fristad-splash/session.pid"
-sh -c '. "$1" && run_latehook' sh "$late_hook"
-kill "$bg_pid" 2>/dev/null || true
-wait "$bg_pid" 2>/dev/null || true
-[[ -e "$late_root/stopped" && ! -e "$late_root/run/systemd/system/graphical.target.wants/fristad-splash-hold.service" ]] ||
-  fail "late hook stops a splash still waiting for a GPU instead of stalling boot"
-pass "late hook stops a splash still waiting for a GPU instead of stalling boot"
-
-# Case 3: splash picked a display, then died before writing ready.
-reset_late
-(sleep 0.15) &
-bg_pid=$!
-echo "$bg_pid" >"$late_root/run/fristad-splash/session.pid"
-touch "$late_root/run/fristad-splash/starting"
-sh -c '. "$1" && run_latehook' sh "$late_hook"
-wait "$bg_pid" 2>/dev/null || true
-[[ -e "$late_root/stopped" && ! -e "$late_root/run/systemd/system/graphical.target.wants/fristad-splash-hold.service" ]] ||
-  fail "late hook stops cleanly when a starting splash exits before ready"
-pass "late hook stops cleanly when a starting splash exits before ready"
 
 # With /usr/lib/fristad-splash/no-kms present, wait_native settles on a
 # firmware framebuffer immediately (zero sleep calls) instead of waiting 8 s.

@@ -17,13 +17,5 @@ if gum confirm --affirmative "$(fristad-i18n common.yes)" --negative "$(fristad-
     cliamp \
     libreoffice-fresh \
     pinta \
-    obsidian \
-    omacut \
-    monologue \
-    omacalc \
-    omawrite \
-    hype \
-    signed \
-    fantasi \
-    flowtunes
+    obsidian
 fi

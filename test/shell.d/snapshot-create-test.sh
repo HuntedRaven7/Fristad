@@ -128,11 +128,3 @@ set -e
 grep -qF 'fristad-snapshot create || (($? == 127))' "$ROOT/bin/fristad-update" ||
   fail "update ignores only the missing-snapper exit code"
 pass "snapshot create keeps the quiet 127 path for systems without snapper"
-
-# The v1 upgrade runs under set -e, so a failed snapshot has to be warned
-# past there too or it aborts the whole upgrade at the snapshot step.
-grep -qF 'fristad-snapshot create || (($? == 127))' "$ROOT/bin/fristad-upgrade-legacy" ||
-  fail "upgrade ignores only the missing-snapper exit code"
-grep -qF 'Continuing the upgrade without a snapshot' "$ROOT/bin/fristad-upgrade-legacy" ||
-  fail "upgrade continues past a failed snapshot instead of aborting"
-pass "upgrade to v1 survives a failed snapshot without passing it off"

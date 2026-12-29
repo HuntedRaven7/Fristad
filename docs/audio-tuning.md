@@ -95,19 +95,15 @@ Two hard requirements:
 
 ## Building one
 
-Measuring a laptop and fitting a filter-chain to it is a separate job with its own
-tools, in [fristad-audio-tuner](https://github.com/HuntedRaven7/gems).
-It is not installed by default — almost nobody authoring a tuning, and it needs
-python, ffmpeg and mpv.
+Measuring a laptop and fitting a filter-chain to it is a separate job. Fristad
+keeps the tuning data under `default/audio/tunings/` but does not ship a dedicated
+measurement tool; authoring a tuning needs python, ffmpeg, mpv and a PipeWire
+monitor source.
 
-```bash
-fristad pkg add fristad-audio-tuner
-```
-
-Its README is the walkthrough, and covers both cases: copying a reference that
-already sounds right (how the XPS 14 tuning was made, no microphone needed), and
-designing from scratch, which needs a *calibrated* measurement mic and a target
-curve that measurement alone cannot give you.
+Both routes are possible: copying a reference that already sounds right (how the
+XPS 14 tuning was made, no microphone needed), and designing from scratch, which
+needs a *calibrated* measurement mic and a target curve that measurement alone
+cannot give you.
 
 ## What a tuning must report
 

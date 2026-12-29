@@ -19,11 +19,10 @@ while (( $# )); do
   esac
 done
 
-# mise exports GOROOT and GOBIN for its own Go. fristad-upgrade-legacy runs
-# this with the system PATH but the caller's environment, so /usr/bin/go would
-# compile with mise's toolchain and every Go PKGBUILD fails with
-# "compile: version ... does not match go tool version". With both unset,
-# whichever go is on PATH uses its own root.
+# mise exports GOROOT and GOBIN for its own Go, so /usr/bin/go would compile
+# with mise's toolchain and every Go PKGBUILD fails with "compile: version ...
+# does not match go tool version". With both unset, whichever go is on PATH
+# uses its own root.
 unset GOROOT GOBIN
 
 is_repo_origin() {
@@ -37,7 +36,7 @@ is_repo_origin() {
 
   # Also exclude distro-built packages installed locally without a signature.
   case "${packager,,}" in
-    "fristad "*|"fristad<"*|"arch linux"*|*@archlinux.org\>|*@archlinuxarm.org\>)
+    "fristad "*|"fristad<"*|*@quinn.tarxz.zip\>|"fristad "*|"fristad<"*|*@fristad.org\>|"arch linux"*|*@archlinux.org\>|*@archlinuxarm.org\>)
       return 0
       ;;
   esac
@@ -121,7 +120,7 @@ if (( ${#eligible_explicit[@]} > 0 )); then
   if fristad-pkg-aur-accessible; then
     ignore_pkgs="gcc14,gcc14-libs${skipped_list:+,$skipped_list}"
     echo -e "\e[32m\n$(fristad-i18n update.aur)\e[0m"
-    yay -Sua --noconfirm --cleanafter --ignore "$ignore_pkgs" || exit 1
+    paru -Sua --noconfirm --cleanafter --ignore "$ignore_pkgs" || exit 1
     echo
   else
     echo -e "\e[31m\n$(fristad-i18n update.aurUnavailable)\e[0m"

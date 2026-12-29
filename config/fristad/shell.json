@@ -78,12 +78,10 @@
     "position": "bottom",
     "background": "auto",
     "pinned": [
-      "folio",
-      "fristad-browser",
+      "com.google.Chrome.desktop",
       "fristad-terminal",
       "fristad-agent",
-      "omacalc",
-      "omawrite",
+      "com.discordapp.Discord.desktop",
       "cliamp",
       "Game Vibes"
     ]
