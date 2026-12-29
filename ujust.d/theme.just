@@ -1,19 +1,19 @@
-# Pick a bundled or installed theme
-theme:
+# Pick a bundled or installed theme interactively
+pick-theme:
   @fristad-theme-switcher
 
 # Apply a theme by name
-theme-set name:
+set-theme name:
   @fristad-theme-set "{{name}}"
 
 # List available themes
-theme-list:
+list-themes:
   @fristad-theme-list
 
 # Install an extra theme from a git repository
-theme-install url:
+install-theme url:
   @fristad-theme-install "{{url}}"
 
 # Update extra themes installed from git
-theme-update:
+update-themes:
   @fristad-theme-update
