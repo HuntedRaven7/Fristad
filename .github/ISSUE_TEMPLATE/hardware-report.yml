@@ -1,0 +1,75 @@
+name: Hardware report
+description: Report a device, GPU, or firmware quirk for Fristad hardware support
+title: "[Hardware]: "
+labels: [hardware]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fristad is x86_64 only and ships hardware fixups for specific models and chipsets. Use this form to report a device that needs a fixup, a broken suspend/Wi-Fi/GPU feature, or a machine you have tested. For a general reproducible bug, use the Bug template instead.
+
+  - type: input
+    id: machine
+    attributes:
+      label: Machine model and DMI identity
+      description: Exact model and `sys_vendor` / `product_name` from `/sys/class/dmi/id/`, so a `fristad-hw-match` rule can be written if needed.
+      placeholder: e.g. ASUSTeK COMPUTER INC. / Zenbook S 16 UM5606
+    validations:
+      required: true
+
+  - type: input
+    id: components
+    attributes:
+      label: CPU / GPU / Wi-Fi / firmware
+      description: Include PCI IDs (`lspci -nn`) for the affected controller or GPU.
+      placeholder: e.g. AMD Ryzen AI 9 HX 370, Radeon 890M (1002:1592), MediaTek MT7925 (14c3:0726)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Fristad version and kernel
+      description: Output of `fristad-version`, `fristad-version-channel`, and `uname -r`.
+      placeholder: "2027.01 / stable / 6.18.4-arch1-1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: subsystem
+    attributes:
+      label: Affected subsystem
+      options:
+        - Boot / firmware / Secure Boot
+        - Graphics / display / NVIDIA
+        - Wi-Fi / Bluetooth
+        - Audio / microphone / SoundWire
+        - Suspend / hibernation / battery
+        - Keyboard / touchpad / fingerprint
+        - Camera / other
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Hardware and debug output
+      description: |
+        Paste `fristad-debug --print --no-sudo` (also saved to `/tmp/fristad-debug.log`) plus `lspci -nn` lines for the affected device. Redact private hostnames or serial numbers.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: behaviour
+    attributes:
+      label: What works and what does not
+      description: Exact symptom, when it appears (cold boot, resume, external monitor, etc.), and any `journalctl` warnings from that boot.
+    validations:
+      required: true
+
+  - type: textarea
+    id: fix
+    attributes:
+      label: Known fix or workaround
+      description: Kernel parameter, `modprobe` option, package, or `install/hardware/` fixup that resolves it, if you know one.
