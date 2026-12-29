@@ -163,15 +163,6 @@ if grep -Fq $'	Calculator' <<<"$variable_output"; then
 fi
 pass "preinstalled binding variable skips optional application bindings"
 
-echo cn >"$tmpdir/region-cn"
-region_output=$(FRISTAD_REGION_FILE="$tmpdir/region-cn" run_application_bindings "$fresh_home")
-grep -Fq $'SUPER + SHIFT + Q	Calculator' <<<"$region_output" || fail "a region keeps the hotkeys that aren't web apps"
-grep -Fq $'SUPER + SHIFT + Y	Bilibili' <<<"$region_output" || fail "China binds its own web apps"
-for binding in $'SUPER + SHIFT + A	ChatGPT' $'SUPER + SHIFT + E	Email' $'SUPER + SHIFT + Y	YouTube' $'SUPER + SHIFT + M	Music' $'SUPER + SHIFT + G	Signal'; do
-  if grep -Fq "$binding" <<<"$region_output"; then fail "China binds none of the global web app hotkeys" "$binding"; fi
-done
-pass "the region picks its web app hotkeys file"
-
 no_bindings_home="$tmpdir/no-bindings-home"
 mkdir -p "$no_bindings_home"
 no_bindings_output=$(run_fristad_bindings "$no_bindings_home" 'fristad_default_bindings = false') ||

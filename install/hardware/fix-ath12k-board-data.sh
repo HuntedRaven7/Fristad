@@ -1,5 +1,5 @@
 # Board data for a Qualcomm Wi-Fi card that linux-firmware does not list yet,
-# in Snapdragon and x86 laptops alike. ath12k, or ath11k for the WCN6855,
+# in x86 laptops. ath12k, or ath11k for the WCN6855,
 # finds no board data for such a card, so it has no Wi-Fi.
 # ath12k-board-fallback copies the record linux-firmware ships for the card's
 # module family, the one Qualcomm's Windows driver also uses for it, and

@@ -7,7 +7,7 @@ mkdir -p ~/.local/share/applications
 launchers=()
 while read -r name; do
   launchers+=("$FRISTAD_PATH/applications/$name.desktop")
-done < <(sed -e 's/[[:space:]]*#.*//' -e '/^[[:space:]]*$/d' "$FRISTAD_PATH/default/regions/$(fristad-region)/applications")
+done < <(sed -e 's/[[:space:]]*#.*//' -e '/^[[:space:]]*$/d' "$FRISTAD_PATH/default/regions/global/applications")
 
 if fristad-cmd-present alacritty; then
   launchers+=("$FRISTAD_PATH/default/alacritty/Alacritty.desktop")

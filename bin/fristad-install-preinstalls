@@ -11,11 +11,16 @@ if gum confirm --affirmative "$(fristad-i18n common.yes)" --negative "$(fristad-
 
   # Mirrors the list in fristad-remove-preinstalls; both track fristad-base.packages
   if ! fristad-pkg-add \
-    aether \
     cliamp \
     libreoffice-fresh \
     pinta \
-    obsidian; then
+    obsidian \
+    omacut \
+    monologue \
+    omacalc \
+    omawrite \
+    hype \
+    signed; then
     echo -e "\nPreinstalls are still marked as removed. Fix the errors above and try again."
     exit 1
   fi

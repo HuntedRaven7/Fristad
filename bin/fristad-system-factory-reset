@@ -1053,10 +1053,6 @@ main() {
   if [[ $(sed -n 's/^STATE=//p' "$(boot_store)/restore/journal" 2>/dev/null) =~ ^(pending|swapping|swapped)$ ]]; then
     fail "$(fristad-i18n reset.restorePending)"
   fi
-  if [[ $(boot_state secure_boot) == "enabled" ]]; then
-    fail "Secure Boot is enabled. Disable it in firmware before factory resetting."
-  fi
-
   fristad-cmd-present btrfs || { echo "Error: btrfs-progs is required" >&2; exit 1; }
 
   root_is_btrfs_at || fail "reset requires the standard Fristad Btrfs layout (subvol=@)"

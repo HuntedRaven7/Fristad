@@ -50,7 +50,7 @@ pacman_db_stamp() {
   [[ -d $PACMAN_LOCAL_DB ]] && stat -c '%Y:%Z' "$PACMAN_LOCAL_DB" 2>/dev/null || true
 }
 
-# Only the kernel package owns modules.builtin (pkgbase may be the aarch64 shim's, the directory
+# Only the kernel package owns modules.builtin (pkgbase may be a shim's, the directory
 # also the headers'); the copy kernel-modules-hook restores has no owner. Nothing owned: keep all.
 installed_kernels() {
   local pkgbase dir all=() owned=()
@@ -75,9 +75,8 @@ rebuild_limine() {
   return "$status"
 }
 
-# The boot hooks Limine's entry tool runs before it builds an image, kept as
-# the contract: Snapdragon's device tree list refreshes there
-# (install/hardware/qualcomm/dtb-uki.sh). Exit codes 100 and up stop the build.
+# The boot hooks Limine's entry tool runs before it builds an image.
+# Exit codes 100 and up stop the build.
 run_pre_hooks() {
   local hook status
   for hook in "${FRISTAD_BOOT_HOOKS_DIR:-/etc/boot/hooks/pre.d}"/*; do

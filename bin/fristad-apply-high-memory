@@ -10,10 +10,9 @@
 # Writes /run/systemd/user/app-graphical.slice.d/10-fristad-high-memory.conf at
 # boot, reserving 11 GiB (8 GiB worst-case uncompressed zram + ~3 GiB for
 # session.slice, system.slice, and kernel reserves) outside app-graphical.slice.
-# Targets app-graphical.slice rather than app.slice so sibling app-models.slice
-# (fristad-local-ai models such as DeepSeek V4.1 Flash on DGX Spark) stays
-# uncapped and isolated in its own OOM domain. User services in app.slice and
-# rootless Podman containers also sit outside this cap.
+# Targets app-graphical.slice rather than app.slice so sibling slices stay
+# uncapped and isolated in their own OOM domain. User services in app.slice
+# and rootless Podman containers also sit outside this cap.
 #
 # Override or mask with /etc/systemd/user/app-graphical.slice.d/ or
 # ~/.config/systemd/user/app-graphical.slice.d/.

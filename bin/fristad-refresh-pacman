@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# fristad:summary=Write public Arch mirrors and the selected Gems channel, then update all packages.
+# fristad:summary=Overwrite /etc/pacman with public Arch mirrors and the Gems channel, then update all packages.
 # fristad:requires-sudo=true
 
 set -e
@@ -17,30 +17,28 @@ if [[ -n $channel && $channel != "stable" && $channel != "testing" ]]; then
 fi
 
 source "$FRISTAD_PATH/install/helpers/pacman.sh"
-if ! platform=$(fristad-hw-platform); then
-  echo "Cannot tell this machine's platform. No repository configuration changed." >&2
-  exit 1
-fi
-templates=$(fristad_pacman_templates "$platform") || exit 1
+templates=$(fristad_pacman_templates)
 if [[ -z $channel ]]; then
   channel=$(fristad-channel-current) || exit 1
   case "$channel" in
     stable | testing) ;;
-    unknown) channel=$(fristad_pacman_default_channel "$platform") || exit 1 ;;
+    # A linked checkout follows the default channel until the dev channel is reworked.
+    dev) channel=$(fristad_pacman_default_channel) ;;
+    unknown) channel=$(fristad_pacman_default_channel) ;;
     *)
       echo "Cannot tell this machine's channel. No repository configuration changed." >&2
       exit 1
       ;;
   esac
 fi
-if [[ ! -f $templates/pacman-$channel.conf || ! -f $templates/mirrorlist-$channel ]]; then
-  echo "Fristad has no $channel channel for $platform. No repository configuration changed." >&2
+if [[ ! -f $templates/pacman-$channel.conf || ! -f $templates/mirrorlist ]]; then
+  echo "Fristad has no $channel channel. No repository configuration changed." >&2
   exit 1
 fi
 
-# Render the channel templates plus this machine's regional additions as the
-# caller, so root only copies finished files. The scratch directory goes on
-# every exit, including a failed render, a refused sudo prompt, or a signal.
+# Render the channel templates as the caller, so root only copies finished
+# files. The scratch directory goes on every exit, including a failed render,
+# a refused sudo prompt, or a signal.
 rendered=$(mktemp -d)
 trap 'rm -rf "$rendered"' EXIT
 "$FRISTAD_PATH/bin/fristad-apply-pacman" --render "$channel" "$rendered"
@@ -53,10 +51,8 @@ sudo cp -f "$rendered/mirrorlist" /etc/pacman.d/mirrorlist
 rm -rf "$rendered"
 
 # Allow user customization of /etc/pacman.conf before the upgrade runs, so
-# custom repositories and IgnorePkg entries shape the downgrade-capable
-# transaction below.
+# custom repositories and IgnorePkg entries shape the transaction below.
 fristad-hook pre-refresh-pacman
 
-# -Syyuu resets all package DBs and allows downgrades when switching from
-# testing back to stable. Arch packages are rolling; Gems is the only channel.
+# Reset all package DBs and then update
 fristad-update-pacman -Syyuu --noconfirm

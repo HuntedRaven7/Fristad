@@ -11,7 +11,4 @@
 
 set -euo pipefail
 
-# The internal speaker sink is unavailable while Fristad keeps the DSP off.
-if [[ ! -e /etc/modprobe.d/qualcomm-adsp-nofw.conf ]]; then
-  fristad-audio-tuning on
-fi
+fristad-audio-tuning on

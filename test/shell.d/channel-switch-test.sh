@@ -3,105 +3,225 @@
 set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
+source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
+copy_boundary_file bin/fristad-channel-set
+copy_boundary_file bin/fristad-refresh-pacman
+copy_boundary_file bin/fristad-apply-pacman
+copy_boundary_file bin/fristad-update
+export FRISTAD_UPDATE_LOGGED=1
 
-test_tmp=$(mktemp -d)
-trap 'rm -rf "$test_tmp"' EXIT
-root="$test_tmp/root"
-mkdir -p "$root/bin" "$root/default/pacman" "$root/install/helpers" "$test_tmp/home"
+# Relocate the package root into the fixture, including the explicit handoff
+# from the development checkout. All privileged operations remain stand-ins.
+python3 - "$SUDO_TEST_ROOT/bin/fristad-channel-set" "$SUDO_TEST_ROOT" <<'PY'
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+p.write_text(p.read_text().replace('/usr/share/fristad', sys.argv[2]))
+PY
 
-cp "$ROOT/bin/fristad-channel-set" "$root/bin/"
-cp "$ROOT/install/helpers/pacman.sh" "$root/install/helpers/"
-cat >"$root/bin/fristad-update" <<'SH'
+for command in fristad-dev-link fristad-dev-unlink fristad-state gum git; do
+  cat >"$SUDO_TEST_ROOT/bin/$command" <<'STUB'
 #!/bin/bash
-printf "update %s\n" "$*" >>"$LOG"
-SH
-chmod +x "$root/bin/fristad-update"
-: >"$root/default/pacman/pacman-stable.conf"
-: >"$root/default/pacman/mirrorlist-stable"
-: >"$root/default/pacman/pacman-testing.conf"
-: >"$root/default/pacman/mirrorlist-testing"
-
-stub_bin="$test_tmp/bin"
-mkdir -p "$stub_bin"
-log="$test_tmp/log"
-
-write_stub() {
-  local name=$1 body=$2
-  cat >"$stub_bin/$name" <<<"$body"
-  chmod +x "$stub_bin/$name"
-}
-
-write_stub fristad-hw-platform '#!/bin/bash
-echo x86
-'
-write_stub fristad-refresh-pacman '#!/bin/bash
-printf "refresh %s\n" "$*" >>"$LOG"
-[[ ${TEST_REFRESH_FAIL:-0} != 1 ]]
-'
-write_stub fristad-snapshot '#!/bin/bash
-printf "snapshot %s\n" "$*" >>"$LOG"
-exit "${TEST_SNAPSHOT_RC:-0}"
-'
-write_stub sudo '#!/bin/bash
-printf "sudo %s\n" "$*" >>"$LOG"
-[[ ${TEST_SWAP_FAIL:-0} != 1 ]]
-'
-write_stub pacman '#!/bin/bash
-[[ $1 == "-Qq" ]] || exit 1
-[[ $2 != "fristad" ]]
-'
-write_stub fristad-update '#!/bin/bash
-printf "update %s\n" "$*" >>"$LOG"
-'
-
-run_channel() {
-  : >"$log"
-  LOG="$log" FRISTAD_PATH="$root" FRISTAD_UPDATE_LOGGED=1 HOME="$test_tmp/home" \
-    PATH="$stub_bin:$ROOT/bin:$PATH" "$root/bin/fristad-channel-set" "$@" >"$test_tmp/out" 2>"$test_tmp/err"
-}
-
-if run_channel; then
-  fail "missing channel argument must fail"
-fi
-grep -Fxq 'Usage: fristad-channel-set [stable|testing]' "$test_tmp/out" ||
-  fail "usage message names stable and testing" "$(cat "$test_tmp/out")"
-[[ ! -s $log ]] || fail "invalid invocation must invoke no helpers" "$(cat "$log")"
-pass "missing channel argument is rejected before any work"
-
-if run_channel rc; then
-  fail "retired rc channel must be rejected"
-fi
-[[ ! -s $log ]] || fail "retired channel must invoke no helpers" "$(cat "$log")"
-pass "retired channels are rejected before any work"
-
-for channel in stable testing; do
-  run_channel "$channel" || fail "$channel switch failed" "$(cat "$test_tmp/err")"
-  diff <(printf '%s\n' \
-    "snapshot create" \
-    "refresh $channel" \
-    "sudo env FRISTAD_UPDATE_PACMAN=1 pacman -S --needed --noconfirm fristad fristad-settings" \
-    "update -y") "$log" ||
-    fail "$channel switch did not take a snapshot, refresh, swap and hand off to the update" "$(cat "$log")"
-  pass "$channel takes a pre-switch snapshot, refreshes, swaps packages and hands off to the update"
+set -euo pipefail
+step=${0##*/}
+printf 'step:%s %s\n' "$step" "$*" >>"$SUDO_TEST_LOG"
+case "$step" in
+  fristad-dev-link|fristad-dev-unlink) sudo /usr/bin/true ;;
+  git)
+    [[ $1 == "clone" ]] || exit 90
+    /usr/bin/cp -a "$SUDO_TEST_ROOT" "${@: -1}"
+    mkdir -p "${@: -1}/.git" "${@: -1}/shell"
+    ;;
+esac
+STUB
+  chmod +x "$SUDO_TEST_ROOT/bin/$command"
 done
 
-TEST_SNAPSHOT_RC=127 run_channel stable || fail "a system without Snapper may still switch channels"
-grep -Fxq 'refresh stable' "$log" || fail "missing Snapper must not block a channel switch" "$(cat "$log")"
-pass "a system without Snapper can still switch channels"
+assert_channel_order() {
+  python3 - "$SUDO_TEST_LOG" <<'PY'
+import sys
+events = open(sys.argv[1]).read().splitlines()
+# The refresh hook runs before the transaction; the update it hands off to
+# authorizes once up front for its own phases, post-update hook included.
+hooks = [i for i, event in enumerate(events) if event.startswith('step:fristad-hook ')]
+assert len(hooks) == 2, events
+assert events[hooks[0]] == 'step:fristad-hook pre-refresh-pacman', events
+assert events[hooks[1]] == 'step:fristad-hook post-update', events
+transaction = next(i for i, event in enumerate(events) if event.startswith('step:pacman '))
+# The package swap calls pacman itself, so an older release can't strand it.
+swap = next(i for i, event in enumerate(events) if event.startswith('sudo env FRISTAD_UPDATE_PACMAN=1 pacman -S --needed --noconfirm --ask 4 '))
+auth = events.index('sudo true', swap)
+assert hooks[0] < transaction < swap < auth < hooks[1], events
+PY
+}
 
-TEST_REFRESH_FAIL=1 run_channel testing && fail "a failed refresh must stop the switch"
-! grep -q '^update ' "$log" || fail "a failed refresh must not hand off to the update" "$(cat "$log")"
-pass "a failed refresh stops the switch before the update"
+run_channel() {
+  "$FRISTAD_PATH/bin/fristad-channel-set" "$@" >"$boundary_tmp/output" 2>&1
+}
+for channel in stable rc edge dev; do
+  reset_boundary
+  run_channel "$channel" || fail "$channel failed" "$(<"$boundary_tmp/output")"
+  assert_channel_order
+  pass "$channel runs the refresh hook before the transaction and hands off to one update authorization"
+done
 
-TEST_SWAP_FAIL=1 run_channel testing && fail "a failed package swap must stop the switch"
-! grep -q '^update ' "$log" || fail "a failed swap must not hand off to the update" "$(cat "$log")"
-pass "a failed package swap stops the switch before the update"
+# sudo remembers a password per terminal, and script(1) opens a new one: the
+# switch starts the update's log before its first sudo, and the update stays in it.
+cat >"$SUDO_TEST_ROOT/bin/script" <<'STUB'
+#!/bin/bash
+printf 'step:script %s\n' "${@: -1}" >>"$SUDO_TEST_LOG"
+exec /usr/bin/bash -c "$2"
+STUB
+chmod +x "$SUDO_TEST_ROOT/bin/script"
+reset_boundary
+FRISTAD_UPDATE_LOGGED='' run_channel rc || fail "an unlogged rc switch failed" "$(<"$boundary_tmp/output")"
+assert_channel_order
+python3 - "$SUDO_TEST_LOG" <<'PY' || fail "the switch and its update share one log" "$(<"$SUDO_TEST_LOG")"
+import sys
+events = open(sys.argv[1]).read().splitlines()
+scripts = [i for i, event in enumerate(events) if event.startswith('step:script ')]
+assert len(scripts) == 1 and events[scripts[0]] == 'step:script /tmp/fristad-update.log', events
+assert scripts[0] < next(i for i, event in enumerate(events) if event.startswith('sudo ')), events
+PY
+rm "$SUDO_TEST_ROOT/bin/script"
+pass "an unlogged switch logs before its first sudo, so its update asks for the password no second time"
 
-rm "$root/default/pacman/pacman-testing.conf"
-if run_channel testing; then
-  fail "a channel without templates must be refused"
+# Every aarch64 platform switches to all four channels, copying its own
+# templates.
+for platform in aarch64 aarch64-apple; do
+  case $platform in
+    aarch64-apple) templates=default/pacman/aarch64-apple channels="stable rc edge dev" ;;
+    *) templates=default/pacman/aarch64 channels="stable rc edge dev" ;;
+  esac
+  for channel in $channels; do
+    # dev refreshes from the checkout it links, on edge.
+    pacman_channel=$channel root=$SUDO_TEST_ROOT
+    [[ $channel != "dev" ]] || pacman_channel=edge root=$SUDO_TEST_HOME/fristad
+    reset_boundary
+    SUDO_TEST_PLATFORM=$platform run_channel "$channel" || fail "$platform $channel failed" "$(<"$boundary_tmp/output")"
+    assert_channel_order
+    # The caller renders from the platform's template; root copies the result.
+    grep -Eq "^step:cp $root/$templates/pacman-$pacman_channel.conf [^ ]+/pacman.conf\$" "$SUDO_TEST_LOG" ||
+      fail "$platform $channel renders its own template" "$(<"$SUDO_TEST_LOG")"
+  done
+done
+pass "aarch64 platforms switch to every channel they have templates for through their own templates"
+
+# A platform without a stable template refuses stable before anything changes.
+mv "$SUDO_TEST_ROOT/default/pacman/aarch64-apple/pacman-stable.conf" "$boundary_tmp/saved-template"
+for channel in stable; do
+  reset_boundary
+  if SUDO_TEST_PLATFORM=aarch64-apple run_channel "$channel"; then fail "aarch64-apple accepted $channel"; fi
+  if grep -Eq '^step:|^sudo ' "$SUDO_TEST_LOG"; then fail "aarch64-apple $channel was refused before any change" "$(<"$SUDO_TEST_LOG")"; fi
+  grep -q "Fristad has no $channel channel for aarch64-apple" "$boundary_tmp/output" || fail "aarch64-apple $channel: the refusal says why" "$(<"$boundary_tmp/output")"
+done
+mv "$boundary_tmp/saved-template" "$SUDO_TEST_ROOT/default/pacman/aarch64-apple/pacman-stable.conf"
+pass "a platform without a stable template refuses stable before any change"
+
+# A channel the platform has no template for stops before anything, the dev
+# confirmation included.
+mv "$SUDO_TEST_ROOT/default/pacman/aarch64-apple/pacman-edge.conf" "$boundary_tmp/saved-template"
+for channel in edge dev; do
+  reset_boundary
+  if SUDO_TEST_PLATFORM=aarch64-apple run_channel "$channel"; then fail "a channel without a template was accepted ($channel)"; fi
+  if grep -Eq '^step:|^sudo ' "$SUDO_TEST_LOG"; then fail "$channel was refused before any change" "$(<"$SUDO_TEST_LOG")"; fi
+  grep -q "Fristad has no edge channel for aarch64-apple" "$boundary_tmp/output" || fail "the refusal says why" "$(<"$boundary_tmp/output")"
+done
+mv "$boundary_tmp/saved-template" "$SUDO_TEST_ROOT/default/pacman/aarch64-apple/pacman-edge.conf"
+pass "a channel without a template for the platform is refused before any change"
+
+reset_boundary
+required="$SUDO_TEST_HOME/fristad/bin/fristad-refresh-pacman"
+mv "$required" "$boundary_tmp/saved-required"
+if run_channel dev; then fail "an old checkout without its refresh was accepted"; fi
+if grep -Eq '^step:fristad-(dev-link|state)|^sudo ' "$SUDO_TEST_LOG"; then
+  fail "an incompatible dev checkout changed the system before rejection"
 fi
-[[ ! -s $log ]] || fail "a missing template must be refused before any work" "$(cat "$log")"
-grep -q "Fristad has no testing channel for x86" "$test_tmp/err" ||
-  fail "the refusal explains the missing template" "$(cat "$test_tmp/err")"
-pass "a channel with no template for the platform is refused before any change"
+grep -q 'Update the checkout before switching to dev' "$boundary_tmp/output" || fail "stale checkout rejection lacks recovery guidance"
+mv "$boundary_tmp/saved-required" "$required"
+pass "a stale dev checkout is rejected before linking or privileged work"
+
+# On aarch64 the checkout's own refresh keeps the machine's repositories only
+# once it tells platforms apart: a checkout without that is refused the same way.
+checkout="$SUDO_TEST_HOME/fristad"
+for required in bin/fristad-hw-platform install/helpers/pacman.sh; do
+  for platform in aarch64; do
+    reset_boundary
+    mv "$checkout/$required" "$boundary_tmp/saved-required"
+    if SUDO_TEST_PLATFORM=$platform run_channel dev; then fail "$platform: a dev checkout without $required was accepted"; fi
+    mv "$boundary_tmp/saved-required" "$checkout/$required"
+    if grep -Eq '^step:fristad-(dev-link|state)|^step:pacman|^sudo ' "$SUDO_TEST_LOG"; then
+      fail "$platform: a dev checkout without $required changed the system before rejection" "$(<"$SUDO_TEST_LOG")"
+    fi
+    grep -q "Update the checkout before switching to dev; on $platform it needs $required" "$boundary_tmp/output" ||
+      fail "$platform: the rejection names $required" "$(<"$boundary_tmp/output")"
+  done
+done
+pass "on aarch64 a dev checkout that can't keep the machine's repositories is rejected before linking"
+
+# The checkout's own refresh copies its own templates, so one without them for
+# this platform is refused before linking.
+template=$checkout/default/pacman/aarch64/mirrorlist-edge
+mv "$template" "$boundary_tmp/saved-template"
+reset_boundary
+if SUDO_TEST_PLATFORM=aarch64 run_channel dev; then fail "a dev checkout without its templates was accepted"; fi
+mv "$boundary_tmp/saved-template" "$template"
+if grep -Eq '^step:fristad-(dev-link|state)|^step:pacman|^sudo ' "$SUDO_TEST_LOG"; then
+  fail "a dev checkout without its templates changed the system before rejection" "$(<"$SUDO_TEST_LOG")"
+fi
+grep -q "Update the checkout before switching to dev; it has no edge templates for aarch64" "$boundary_tmp/output" ||
+  fail "the rejection names the missing templates" "$(<"$boundary_tmp/output")"
+pass "a dev checkout without its templates for the platform is rejected before linking"
+
+reset_boundary
+FRISTAD_PATH="$SUDO_TEST_HOME/fristad" run_channel stable || fail "leaving dev failed" "$(<"$boundary_tmp/output")"
+assert_channel_order
+grep -Fxq 'step:fristad-dev-unlink --no-reboot' "$SUDO_TEST_LOG" || fail "leaving dev did not unlink" "$(<"$SUDO_TEST_LOG")"
+pass "leaving dev unlinks and hands off to the packaged update"
+
+mkdir "$boundary_tmp/user tools"
+cat >"$boundary_tmp/user tools/channel-user-tool" <<'STUB'
+#!/bin/bash
+printf 'user-tool:%s\n' "$*" >>"$SUDO_TEST_LOG"
+STUB
+chmod +x "$boundary_tmp/user tools/channel-user-tool"
+for command in fristad-hook fristad-update-mise; do
+  rm "$SUDO_TEST_ROOT/bin/$command"
+  cat >"$SUDO_TEST_ROOT/bin/$command" <<'STUB'
+#!/bin/bash
+# The update's own phases run under its single authorization.
+[[ ${1:-} == "pre-refresh-pacman" || -e $SUDO_TEST_CACHE ]] || exit 94
+channel-user-tool "${0##*/}" "$@"
+STUB
+  chmod +x "$SUDO_TEST_ROOT/bin/$command"
+done
+reset_boundary
+PATH="$boundary_tmp/user tools:$PATH" run_channel stable || fail "channel hooks lost the user's PATH" "$(<"$boundary_tmp/output")"
+for event in 'fristad-hook post-update' 'fristad-update-mise' 'fristad-hook pre-refresh-pacman'; do
+  grep -Fxq "user-tool:$event" "$SUDO_TEST_LOG" || fail "user PATH was not preserved for $event"
+done
+for command in fristad-hook fristad-update-mise; do
+  ln -sfn test-step "$SUDO_TEST_ROOT/bin/$command"
+done
+pass "channel switching preserves user tools for both hooks and mise"
+
+for step in pacman fristad-update-system-pkgs fristad-hook; do
+  reset_boundary
+  if SUDO_TEST_FAIL_STEP="$step" run_channel stable; then fail "$step failure was ignored"; fi
+  if grep -q '^step:fristad-hook post-update$' "$SUDO_TEST_LOG"; then fail "$step failure reached the post-update hook"; fi
+  pass "$step failure stops before the post-update hook"
+done
+
+# A terminal signals its whole foreground group, so the switch runs in a group
+# of its own and the stand-in signals all of it, as Ctrl-C would.
+for signal in HUP INT TERM; do
+  reset_boundary
+  cat >"$SUDO_TEST_ROOT/bin/fristad-dev-unlink" <<'STUB'
+#!/bin/bash
+sudo /usr/bin/true || exit 1
+kill -s "$SUDO_TEST_CHANNEL_SIGNAL" 0
+STUB
+  if SUDO_TEST_CHANNEL_SIGNAL="$signal" setsid -w "$FRISTAD_PATH/bin/fristad-channel-set" stable >"$boundary_tmp/output" 2>&1; then fail "$signal was ignored"; fi
+  if grep -q '^step:fristad-hook post-update$' "$SUDO_TEST_LOG"; then fail "$signal reached the post-update hook"; fi
+  pass "$signal stops the channel transition"
+done

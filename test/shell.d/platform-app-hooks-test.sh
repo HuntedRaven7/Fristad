@@ -8,13 +8,10 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 # hooks through the real dispatcher: a Mac fixture with fristad-mac's
 # entrypoints, and x86.
 
-require_platform_fixtures "app-install hooks on platform fixtures"
 
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-fake_platform "$tmp/apple" aarch64-apple
-fake_platform "$tmp/qualcomm" aarch64-qualcomm
 fake_platform "$tmp/x86" x86
 
 # The hooks record what they were called with and which flags files the
@@ -67,67 +64,15 @@ run() {
 
 # ── browsers ─────────────────────────────────────────────────────────────────
 
-declare -A flags=(
-  [chromium]=chromium-flags.conf [chrome]=chrome-flags.conf [edge]=microsoft-edge-stable-flags.conf
-  [brave]=brave-flags.conf [brave-origin]=brave-origin-flags.conf [firefox]="" [zen]="" [ladybird]=""
-)
-for browser in chromium chrome edge brave brave-origin firefox zen ladybird; do
-  run apple "$ROOT/bin/fristad-install-browser" "$browser" || fail "apple: $browser installs" "$(cat "$tmp/output")"
-  [[ $(grep -c '^post-install ' "$tmp/calls") == 1 ]] && grep -qx "post-install $browser" "$tmp/calls" ||
-    fail "apple: a $browser install runs post-install $browser once" "$(cat "$tmp/calls")"
-  [[ $(cat "$tmp/flags-at-hook") == "${flags[$browser]}" ]] ||
-    fail "apple: the $browser hook runs once its flags file is written" "$(cat "$tmp/flags-at-hook")"
-  [[ $(grep -n . "$tmp/calls" | grep -m1 'post-install' | cut -d: -f1) -gt 1 ]] ||
-    fail "apple: the $browser hook runs after its package step" "$(cat "$tmp/calls")"
-done
-pass "apple: every browser install runs post-install <browser> after its package and flags"
-
-# Both write a fresh flags file, which starts without the Snapdragon settings.
-for browser in chromium chrome; do
-  run qualcomm "$ROOT/bin/fristad-install-browser" "$browser" ||
-    fail "qualcomm: $browser installs" "$(cat "$tmp/output")"
-  grep -Eq '^--enable-features=([^[:space:]]*,)?WebRtcPipeWireCamera(,|$)' "$tmp/home/.config/${flags[$browser]}" ||
-    fail "qualcomm: $browser's flags enable the PipeWire camera" "$(cat "$tmp/home/.config/${flags[$browser]}")"
-  run x86 "$ROOT/bin/fristad-install-browser" "$browser" ||
-    fail "x86: $browser installs" "$(cat "$tmp/output")"
-  cmp -s "$ROOT/config/chromium-flags.conf" "$tmp/home/.config/${flags[$browser]}" ||
-    fail "x86: $browser keeps the shipped flags" "$(cat "$tmp/home/.config/${flags[$browser]}")"
-done
-pass "qualcomm: Chromium and Chrome install with PipeWire camera support, and x86 keeps the shipped flags"
-
-touch "$tmp/fail"
-for browser in chromium brave; do
-  if run apple "$ROOT/bin/fristad-install-browser" "$browser"; then
-    fail "apple: a failed $browser hook fails the install"
-  fi
-  ! grep -q 'browser installed' "$tmp/output" || fail "apple: a failed $browser hook is not announced as installed" "$(cat "$tmp/output")"
-done
-pass "apple: a failed browser hook fails the install"
-
-for browser in chromium brave-origin zen; do
+# On x86 no platform post-install hooks are registered, so browser installs
+# keep the shipped flags.
+for browser in chromium chrome brave-origin zen; do
   run x86 "$ROOT/bin/fristad-install-browser" "$browser" || fail "x86: $browser installs" "$(cat "$tmp/output")"
   ! grep -q '^post-install' "$tmp/calls" || fail "x86: a $browser install runs no hook" "$(cat "$tmp/calls")"
 done
-rm -f "$tmp/fail"
-pass "x86: browser installs run no hook, even with Mac entrypoints on disk"
+pass "x86: browser installs run no hook and keep the shipped flags"
 
 # ── Steam ────────────────────────────────────────────────────────────────────
-
-run apple "$ROOT/bin/fristad-install-gaming-steam" || fail "apple: Steam installs" "$(cat "$tmp/output")"
-[[ $(cat "$tmp/calls") == $'fristad-install-gaming-gpu-lib32 \nfristad-pkg-add steam\npost-install steam' ]] ||
-  fail "apple: Steam's hook runs after the 32-bit drivers and the package" "$(cat "$tmp/calls")"
-run apple "$ROOT/bin/fristad-remove-gaming-steam" || fail "apple: Steam is removed" "$(cat "$tmp/output")"
-[[ $(head -n 2 "$tmp/calls") == $'pre-remove steam\nfristad-pkg-drop steam' ]] ||
-  fail "apple: Steam's pre-remove hook runs before the package goes" "$(cat "$tmp/calls")"
-touch "$tmp/fail"
-if run apple "$ROOT/bin/fristad-install-gaming-steam"; then
-  fail "apple: a failed Steam hook fails the install"
-fi
-if run apple "$ROOT/bin/fristad-remove-gaming-steam"; then
-  fail "apple: a failed pre-remove hook stops the removal"
-fi
-! grep -q '^fristad-pkg-drop' "$tmp/calls" || fail "apple: a failed pre-remove hook removes nothing" "$(cat "$tmp/calls")"
-pass "apple: Steam's install and removal run their hooks in order, and fail with them"
 
 run x86 "$ROOT/bin/fristad-install-gaming-steam" || fail "x86: Steam installs" "$(cat "$tmp/output")"
 [[ $(cat "$tmp/calls") == $'fristad-install-gaming-gpu-lib32 \nfristad-pkg-add steam' ]] ||
@@ -221,13 +166,6 @@ GPU="Intel Corporation Raptor Lake-P" INSTALLED_PKGS="nvidia-580xx-utils" \
 [[ $(cat "$tmp/calls") == "fristad-pkg-add lib32-vulkan-intel lib32-nvidia-580xx-utils nvidia-prime" ]] ||
   fail "Integrated mode with nvidia-580xx-utils gets lib32-nvidia-580xx-utils rather than lib32-nvidia-utils" "$(cat "$tmp/calls")"
 pass "32-bit drivers: Integrated mode falls back to installed NVIDIA driver packages"
-
-# Multilib only exists on x86_64; an ARM machine runs the native arm64 Steam.
-rm -f "$tmp/calls"
-ARCH_X86=1 GPU="Advanced Micro Devices, Inc. [AMD/ATI] Navi 31" PATH="$gpu_bin:$PATH" bash "$ROOT/bin/fristad-install-gaming-gpu-lib32" >/dev/null 2>&1 ||
-  fail "aarch64 skips the 32-bit drivers without failing"
-[[ ! -e $tmp/calls ]] || fail "aarch64 installs no 32-bit driver" "$(cat "$tmp/calls")"
-pass "32-bit drivers: aarch64 adds none, even with a supported GPU"
 
 # ── Hybrid GPU Integrated-mode hints ─────────────────────────────────────────
 

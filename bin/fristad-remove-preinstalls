@@ -13,9 +13,14 @@ if gum confirm --affirmative "$(fristad-i18n common.yes)" --negative "$(fristad-
   fristad-restart-hyprctl
 
   fristad-pkg-drop \
-    aether \
     cliamp \
     libreoffice-fresh \
     pinta \
-    obsidian
+    obsidian \
+    omacut \
+    monologue \
+    omacalc \
+    omawrite \
+    hype \
+    signed
 fi

@@ -8,7 +8,7 @@
 #
 #   /var/lib/fristad/image/target
 #     format=1
-#     platform=x86|aarch64|aarch64-apple|aarch64-qualcomm|aarch64-n1x|aarch64-gb10
+#     platform=x86
 #
 # While it exists, fristad-apply-hardware queues each hardware leaf in
 # /var/lib/fristad/image/deferred-steps instead of running it, and arms
@@ -94,16 +94,11 @@ fristad_image_read_manifest() {
     echo "Error: $fristad_image_manifest is not format=1" >&2
     return 1
   fi
-  # Builders written before the platform names settled say apple-silicon,
-  # generic-aarch64, generic or qualcomm (as fristad-hw-platform reads them too).
   case $platform in
-    apple-silicon) platform=aarch64-apple ;;
-    generic-aarch64) platform=aarch64 ;;
     generic) platform=x86 ;;
-    qualcomm) platform=aarch64-qualcomm ;;
   esac
   case $platform in
-    x86 | aarch64 | aarch64-apple | aarch64-qualcomm | aarch64-n1x | aarch64-gb10) ;;
+    x86) ;;
     *)
       echo "Error: $fristad_image_manifest names no known platform: ${platform:-none}" >&2
       return 1

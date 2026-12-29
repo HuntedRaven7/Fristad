@@ -2,7 +2,6 @@
 # The ISO builder also reads this file when constructing the offline mirror.
 
 adwaita-cursors
-aether
 alsa-utils
 asdcontrol
 avahi
@@ -32,7 +31,6 @@ exfatprogs
 expac
 eza
 fakeroot
-fantasi
 fastfetch
 fcitx5
 fcitx5-chewing
@@ -45,7 +43,6 @@ fcitx5-table-extra
 fd
 ffmpeg
 ffmpegthumbnailer
-flowtunes
 folio
 fontconfig
 foot
@@ -88,7 +85,6 @@ localsend
 lua51
 luarocks
 man-db
-maplemono-nf-cn-basic
 mariadb-libs
 mise-bin
 monologue
@@ -104,11 +100,8 @@ omacalc
 omacut
 omaview
 omawrite
-fristad-boot-secure
 fristad-nvim
 fristad-hyprland-titlebars
-# Local model recipes and their engine.
-fristad-local-ai
 # Stock power-profiles-daemon has no cppc_cpufreq driver, so profiles do nothing
 # on ARM laptops. Back to stock once upstream merges MR !236 and !239.
 fristad-power-profiles-daemon
@@ -122,7 +115,6 @@ owe
 pacman-contrib
 pamixer
 papers
-pi-coding-agent
 pinta
 plain
 playwright-cli
@@ -162,14 +154,12 @@ tesseract-data-eng
 tldr
 tree-sitter-cli
 tmux
-tobi-try
 ttf-jetbrains-mono-nerd-basic
 tzupdate
 udisks2
 ufw
 ufw-docker
 unzip
-usage
 uv
 uwsm
 vi

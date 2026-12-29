@@ -29,21 +29,17 @@ printf '%s\n' "${line#*:}"
 exit "${line%%:*}"
 EOF
 
-# Fristad has no IP geo-lookup service; the timezone guess comes from the
-# system clock, and no curl call should be made by the form.
+# Stub for external lookups.
 cat >"$tmp_dir/curl" <<'EOF'
 #!/bin/bash
 printf '%s\n' "${@: -1}" >>"$GUM_DIR/curl-urls"
-exit 22
+[[ -n ${TZ_GUESS:-} ]] || exit 22
+printf '{"name":"","latitude":null,"longitude":null,"country":"","timezone":"%s"}\n' "$TZ_GUESS"
 EOF
 
 cat >"$tmp_dir/timedatectl" <<'EOF'
 #!/bin/bash
-if [[ $1 == show ]]; then
-  printf '%s\n' "${TZ_GUESS:-}"
-else
-  printf '%s\n' UTC Europe/Copenhagen America/Chicago Asia/Shanghai Europe/Warsaw
-fi
+printf '%s\n' UTC Europe/Copenhagen America/Chicago Asia/Shanghai Europe/Warsaw
 EOF
 
 # Calls one prompt bare under `set -euo pipefail` — the shape that makes the
@@ -189,7 +185,7 @@ for selection in 'Japanese|jp106|mozc|' 'Japanese (US keyboard)|us|mozc|' 'Korea
   [[ $(field keyboard) == "$keymap" && $(field keyboard_input_method) == "$method" && $(field keyboard_xkb_layout) == "$layout" ]] ||
     fail "$label carries a real console keymap and a separate input preference"
 done
-pass "language keyboard choices carry their keymap, input method, and desktop override"
+pass "keyboard choices carry their keymap, input method, and desktop override"
 
 keyboard_input_method=hangul keyboard_xkb_layout=kr fristad_persist_input_selection "$tmp_dir/target"
 [[ $(<"$tmp_dir/target/etc/fristad/input-method") == $'INPUT_METHOD=hangul\nXKB_LAYOUT=kr' ]] || fail "first-boot setup persists the selection for user finalization"
@@ -297,48 +293,34 @@ assert_hostname dhh-vm dhh "innotek GmbH" VirtualBox
 assert_hostname dev-ops-dell-xps14 'dev_ops$' "Dell Inc." "XPS 14 9440"
 pass "hostname skips firmware placeholders, names virtual machines, and cleans up the username"
 
-# Language
-
-catalogs="$tmp_dir/fristad/default/i18n"
-mkdir -p "$catalogs/en" "$catalogs/da"
-jq '{"setupForm.usernamePrompt": .["setupForm.usernamePrompt"], "setupForm.usernameInvalid": .["setupForm.usernameInvalid"]}' "$ROOT/default/i18n/en/cli.json" >"$catalogs/en/cli.json"
-printf '{"setupForm.usernamePrompt": "Brugernavn> "}\n' >"$catalogs/da/cli.json"
-FRISTAD_PATH="$tmp_dir/fristad" FRISTAD_FORM_LANGUAGE=da run_prompt fristad_prompt_username "0:Bad Name" "0:dhh"
-grep -qF -- '--prompt Brugernavn> ' "$GUM_ARGS" || fail "the form speaks the caller's language" "$(cat "$GUM_ARGS")"
-assert_notices "a string the language lacks falls back to English" "Username must be alphanumeric with no spaces"
-FRISTAD_PATH="$tmp_dir/fristad" FRISTAD_FORM_LANGUAGE=../da run_prompt fristad_prompt_username "0:dhh"
-grep -qF -- '--prompt Username> ' "$GUM_ARGS" || fail "a language that is not a registry code means English" "$(cat "$GUM_ARGS")"
-pass "the form's text comes from Fristad's catalogs in the caller's language, English filling in"
 
 # Timezone
 
-TZ_GUESS=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Europe/Copenhagen"
-assert_status 0 "timezone prompt accepts the system guess"
+FRISTAD_FORM_TIMEZONE_DEFAULT=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Europe/Copenhagen"
+assert_status 0 "timezone prompt accepts the preset timezone"
 [[ $(field timezone) == "Europe/Copenhagen" ]] || fail "timezone prompt keeps the chosen timezone"
-[[ $(head -n 1 "$GUM_ARGS") == filter* ]] || fail "timezone prompt can be searched with a guess" "$(cat "$GUM_ARGS")"
-[[ $(head -n 1 "$tmp_dir/stdin.1") == "Europe/Copenhagen" ]] || fail "timezone prompt lists the system guess first" "$(cat "$tmp_dir/stdin.1")"
-[[ $(grep -cxF Europe/Copenhagen "$tmp_dir/stdin.1") == 1 ]] || fail "timezone prompt lists the system guess once" "$(cat "$tmp_dir/stdin.1")"
+[[ $(head -n 1 "$GUM_ARGS") == filter* ]] || fail "timezone prompt can be searched with a preset" "$(cat "$GUM_ARGS")"
+[[ $(head -n 1 "$tmp_dir/stdin.1") == "Europe/Copenhagen" ]] || fail "timezone prompt lists the preset first" "$(cat "$tmp_dir/stdin.1")"
+[[ $(grep -cxF Europe/Copenhagen "$tmp_dir/stdin.1") == 1 ]] || fail "timezone prompt lists the preset once" "$(cat "$tmp_dir/stdin.1")"
 # Typing must start a new search: --value would put the guess in front of
 # what the user types, and --selected would return the guess after a search.
 if grep -qE -- '--(value|selected)' "$GUM_ARGS"; then
   fail "timezone prompt leaves the search empty and the pick to the user" "$(cat "$GUM_ARGS")"
 fi
 grep -qF UTC "$tmp_dir/stdin.1" || fail "timezone prompt offers the system timezone list"
-[[ ! -s "$tmp_dir/curl-urls" ]] || fail "timezone prompt makes no geo-lookup request" "$(cat "$tmp_dir/curl-urls")"
-pass "timezone prompt offers the system timezone first without any geo-lookup service"
+pass "timezone prompt offers the preset timezone first"
 
-# A first boot with no system timezone set has no guess, and the fallback has
-# to survive `set -e`
-TZ_GUESS="" run_prompt fristad_prompt_timezone "0:America/Chicago"
-assert_status 0 "timezone prompt survives an unset system timezone"
+# A first boot with no preset, and the fallback has to survive `set -e`
+run_prompt fristad_prompt_timezone "0:America/Chicago"
+assert_status 0 "timezone prompt works with no preset"
 [[ $(field timezone) == "America/Chicago" ]] || fail "timezone prompt keeps the filtered timezone"
-[[ $(head -n 1 "$GUM_ARGS") == filter* ]] || fail "timezone prompt filters when there is no guess"
+[[ $(head -n 1 "$GUM_ARGS") == filter* ]] || fail "timezone prompt filters when there is no preset"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "UTC" ]] || fail "timezone prompt keeps the system order without a guess" "$(cat "$tmp_dir/stdin.1")"
-pass "timezone prompt falls back to filtering when no system timezone is set"
+pass "timezone prompt falls back to filtering when the geo guess fails"
 
 FRISTAD_FORM_TIMEZONE_DEFAULT=Asia/Shanghai TZ_GUESS=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Asia/Shanghai"
 assert_status 0 "a preset timezone prompt succeeds"
-[[ $(head -n 1 "$tmp_dir/stdin.1") == "Asia/Shanghai" ]] || fail "install media can preset the timezone over the system guess" "$(cat "$tmp_dir/stdin.1")"
+[[ $(head -n 1 "$tmp_dir/stdin.1") == "Asia/Shanghai" ]] || fail "install media can preset the timezone over the geo guess" "$(cat "$tmp_dir/stdin.1")"
 pass "install media can put its timezone first, which stays a choice"
 
 TZ_GUESS=Mars/Olympus run_prompt fristad_prompt_timezone "0:UTC"
@@ -359,7 +341,7 @@ FRISTAD_FORM_TIMEZONE_FALLBACK=Europe/Warsaw run_prompt fristad_prompt_timezone 
 assert_status 0 "a timezone fallback prompt succeeds"
 [[ $(head -n 1 "$GUM_ARGS") == filter* ]] || fail "timezone prompt can be searched with the caller's fallback" "$(cat "$GUM_ARGS")"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "Europe/Warsaw" ]] || fail "the caller's fallback comes first when the geo guess fails" "$(cat "$tmp_dir/stdin.1")"
-FRISTAD_FORM_TIMEZONE_FALLBACK=Europe/Warsaw TZ_GUESS=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Europe/Copenhagen"
+FRISTAD_FORM_TIMEZONE_FALLBACK=Europe/Warsaw FRISTAD_FORM_TIMEZONE_DEFAULT=Europe/Copenhagen run_prompt fristad_prompt_timezone "0:Europe/Copenhagen"
 [[ $(head -n 1 "$tmp_dir/stdin.1") == "Europe/Copenhagen" ]] || fail "the geo guess beats the caller's fallback" "$(cat "$tmp_dir/stdin.1")"
 pass "a caller's timezone fallback stands in only when the geo guess fails"
 
@@ -377,58 +359,6 @@ assert_status "$FRISTAD_FORM_SIGNAL" "timezone prompt reports Ctrl+C as the call
 assert_returned "timezone prompt survives Ctrl+C under set -e"
 pass "timezone prompt propagates Esc and Ctrl+C without dying under set -e"
 
-run_prompt fristad_prompt_language '0:de'
-assert_status 0 "language prompt accepts German"
-[[ $(field language) == "de" && $(field form_language) == "de" ]] || fail "a drawn language sets the desktop and form language"
-[[ $(head -n 1 "$tmp_dir/stdin.1") == $'English\ten' ]] || fail "English leads the language picker"
-[[ $(cut -f2 "$tmp_dir/stdin.1" | sort) == "$(jq -r 'keys[]' "$ROOT/default/i18n/locales.json" | sort)" ]] ||
-  fail "every registered language is offered exactly once"
-grep -qxF $'Deutsch\tde' "$tmp_dir/stdin.1" || fail "a drawn language appears under its native name"
-grep -qxF $'Japanese\tja' "$tmp_dir/stdin.1" || fail "an undrawn language appears under its English name"
-pass "language picker offers the registry with English first and readable labels"
-
-run_prompt fristad_prompt_language '0:ja'
-assert_status 0 "language prompt accepts Japanese"
-[[ $(field language) == "ja" && $(field form_language) == "en" ]] || fail "an undrawn language keeps the form in English"
-pass "language selection distinguishes the desktop language from the console language"
-
-for cancel in 1 130; do
-  INITIAL_LANGUAGE=de run_prompt fristad_prompt_language "$cancel:ja"
-  assert_status "$cancel" "language prompt propagates cancellation status $cancel"
-  assert_returned "language cancellation returns under set -e"
-  [[ $(<"$tmp_dir/language-returned") == "de" ]] || fail "cancellation leaves the language unchanged"
-done
-pass "language Esc and Ctrl+C preserve the previous selection"
-
-(
-  unset FRISTAD_FORM_KEYBOARD_DEFAULT FRISTAD_FORM_TIMEZONE_FALLBACK fristad_form_keyboard_preset
-  fristad_form_use_language de
-  [[ $language == "de" && $FRISTAD_FORM_KEYBOARD_DEFAULT == "German" && $FRISTAD_FORM_TIMEZONE_FALLBACK == "Europe/Berlin" ]] ||
-    fail "German supplies its keyboard and offline timezone"
-  fristad_form_use_language sw
-  [[ $FRISTAD_FORM_TIMEZONE_FALLBACK == "UTC" ]] || fail "a language without a country defaults to UTC"
-  # A layout named before the form is loaded is a preset, the caller's ahead of the media's.
-  printf 'KEYBOARD=English (US, Dvorak)\n' >"$tmp_dir/language-presets"
-  unset FRISTAD_FORM_KEYBOARD_DEFAULT
-  FRISTAD_FORM_DEFAULTS="$tmp_dir/language-presets" source "${SETUP_FORM_SOURCE:-$ROOT/install/provisioning/setup-form.sh}"
-  fristad_form_use_language de
-  [[ $FRISTAD_FORM_KEYBOARD_DEFAULT == "English (US, Dvorak)" ]] || fail "the media keyboard preset beats the language default"
-  FRISTAD_FORM_KEYBOARD_DEFAULT=Japanese
-  FRISTAD_FORM_DEFAULTS="$tmp_dir/language-presets" source "${SETUP_FORM_SOURCE:-$ROOT/install/provisioning/setup-form.sh}"
-  fristad_form_use_language de
-  [[ $FRISTAD_FORM_KEYBOARD_DEFAULT == "Japanese" ]] || fail "the caller's keyboard preset beats the media's and the language's" "$FRISTAD_FORM_KEYBOARD_DEFAULT"
-)
-pass "language defaults supply the keyboard and timezone while respecting the caller's and the media's preset"
-
-for code in $FRISTAD_FORM_CONSOLE_LANGUAGES; do
-  jq -e --arg code "$code" 'has($code)' "$ROOT/default/i18n/locales.json" >/dev/null || fail "console language $code is registered"
-done
-keyboard_labels=$(cut -d'|' -f1 <<<"$FRISTAD_KEYBOARD_LAYOUTS")
-while IFS=$'\t' read -r code label; do
-  jq -e --arg code "$code" 'has($code)' "$ROOT/default/i18n/locales.json" >/dev/null || fail "default language $code is registered"
-  grep -qxF -- "$label" <<<"$keyboard_labels" || fail "language $code has an offered keyboard label: $label"
-done < <(jq -r 'to_entries[] | [.key, .value.keyboard] | @tsv' "$fristad_form_language_defaults")
-pass "console languages and language defaults refer to registered languages and offered keyboards"
 
 [[ $(fristad_form_text ownerSetup.keyboardRetry 'English (US, Dvorak)') == 'Could not set the English (US, Dvorak) keyboard layout. Choose it again.' ]] ||
   fail "form text fills a placeholder from its argument"
@@ -452,8 +382,5 @@ pass "review uses tab-separated cells and propagates confirmation status"
     run_prompt fristad_prompt_keyboard "0:Chinese (Simplified, Pinyin)"
   assert_status 0 "keyboard prompt survives an early-exiting picker under pipefail"
   [[ $(field keyboard_input_method) == "pinyin" ]] || fail "keyboard prompt resolves layout after early picker exit"
-  GUM_SKIP_STDIN=1 run_prompt fristad_prompt_language "0:de"
-  assert_status 0 "language prompt survives an early-exiting picker under pipefail"
-  [[ $(field language) == "de" ]] || fail "language prompt resolves choice after early picker exit"
 )
-pass "keyboard and language prompts survive early picker exit under pipefail"
+pass "keyboard prompt survives early picker exit under pipefail"

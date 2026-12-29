@@ -81,17 +81,6 @@ else
   }
 fi
 
-# Dev-aware skill symlinks. Cannot live in /etc/skel because FRISTAD_PATH may
-# point at a dev checkout (fristad dev link) where the target differs.
-"$FRISTAD_PATH/bin/fristad-agent-skills-link"
-
-# Pi's extensions link the same way, dev-aware, beside Pi's own defaults.
-"$FRISTAD_PATH/bin/fristad-agent-pi-defaults"
-
-# Personal agent rules live in ~/.agents/AGENTS.md beside the skills, linked
-# into each harness that reads its own global instructions file.
-"$FRISTAD_PATH/bin/fristad-agent-instructions" >/dev/null || true
-
 mkdir -p ~/Downloads ~/Pictures ~/Videos ~/.config/gtk-3.0
 xdg-user-dirs-update --set TEMPLATES "$HOME"
 xdg-user-dirs-update --set PUBLICSHARE "$HOME"
@@ -127,7 +116,7 @@ XDG_CURRENT_DESKTOP= xdg-mime default com.google.Chrome.desktop \
 if (( first_install )); then
   mkdir -p "$state_dir/migrations"
   # One touch for all of them: a basename and a touch per migration were over
-  # 500 processes, 1.4s on an N1x.
+  # 500 processes.
   migrations=("$FRISTAD_PATH"/migrations/*.sh)
   if [[ -f ${migrations[0]} ]]; then
     migrations=("${migrations[@]##*/}")

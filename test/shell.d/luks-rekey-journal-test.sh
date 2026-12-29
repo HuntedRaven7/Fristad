@@ -19,19 +19,13 @@ token_key=""
 trap 'rm -rf "$tmp"; [[ -z $token_key ]] || keyctl unlink "$token_key" @s >/dev/null 2>&1 || true' EXIT
 
 fake_platform "$tmp/x86" x86
-fake_platform "$tmp/apple" aarch64-apple
 platform=x86
 
 # Root's dispatcher ignores the fixtures and sees this machine, which stands in
 # for x86 only where no boot package is registered.
-platforms=(x86 apple)
+platforms=(x86)
 if (( EUID == 0 )); then
-  if [[ $("$ROOT/bin/fristad-hw-platform") == "aarch64-apple" ]]; then
-    skip "running as root on Apple Silicon, where dispatch ignores fixtures; skipping"
-    exit 0
-  fi
-  platforms=(x86)
-  skip "running as root, where dispatch ignores fixtures; skipping the Apple runs"
+  skip "running as root, where dispatch ignores fixtures; skipping the fixture runs"
 fi
 runtime=$ROOT
 
@@ -478,7 +472,6 @@ fi
 # (luks2 and luks1) on x86 with uninterrupted + representative crash/resume
 # points rather than repeating every step on every real volume.
 matrix=("x86 fake")
-[[ " ${platforms[*]} " != *" apple "* ]] || matrix+=("apple fake")
 if [[ " ${backends[*]} " == *" luks2 "* ]]; then
   matrix+=("x86 luks2" "x86 luks1")
 fi
@@ -829,33 +822,6 @@ run provision "$owner_password" || fail "unencrypted provisioning finishes" "$(c
   fail "unencrypted provisioning skips the re-key"
 pass "provisioning without a staged key or auto-unlock skips the re-key"
 
-if [[ " ${platforms[*]} " == *" apple "* ]]; then
-  # Apple: a failed boot-package commit keeps the unattended unlock and every slot.
-  platform=apple
-  fixture
-  touch "$tmp/rebuild-fail"
-  if run rekey "$owner_password"; then fail "apple: a failed boot-package commit fails the attempt"; fi
-  unlock_files_present || fail "apple: a failed commit keeps the boot-time unlock"
-  [[ -n $(opens "$staged_key") && -n $(opens "$seller_key") ]] || fail "apple: a failed commit retires no slot"
-  rm "$tmp/rebuild-fail"
-  run rekey "$owner_password" || fail "apple: the retry after a failed commit completes" "$(cat "$tmp/log")"
-  assert_finished "apple: retry after a failed commit" "$owner_password"
-  pass "apple: a failed boot-package commit keeps the unattended unlock and every slot for the retry"
-
-  # Apple: an inherited decision never replaces resolving who owns the unlock.
-  fixture
-  rm -f "$tmp/limine-ran"
-  export UNLOCK_OWNER=limine
-  run provision "$owner_password" || fail "apple: setup completes with UNLOCK_OWNER in its environment" "$(cat "$tmp/log")"
-  unset UNLOCK_OWNER
-  assert_provisioned "apple: UNLOCK_OWNER inherited" "$owner_password"
-  [[ ! -e $tmp/limine-ran ]] || fail "apple: an inherited UNLOCK_OWNER does not select the Limine path"
-  pass "apple: an inherited UNLOCK_OWNER is ignored"
-
-  # Apple: the boot package's commit rebuilds for a changed layout, after done too.
-  boot_layout_runs apple
-  pass "apple: a changed keyboard layout reruns the boot package's commit once, an unchanged one never, and an older journal once"
-fi
 
 # After a factory reset left entries for another machine identity, the menu
 # starts over and limine-update rebuilds, on Apple too, and setup still
@@ -874,15 +840,7 @@ for platform in "${platforms[@]}"; do
     grep -qx provision-verify "$tmp/mac-boot-ran" || fail "apple: the boot package still has the last word"
   fi
 done
-if [[ " ${platforms[*]} " == *" apple "* ]]; then
-  platform=apple
-  fixture
-  rm -rf "$tmp/provisioning/luks-key" "$tmp/limine-ran"
-  touch "$tmp/stale"
-  if run provision "$owner_password"; then fail "apple: a leftover boot-partition unlock still stops setup after the refresh"; fi
-  [[ -e $tmp/provisioning/pending ]] || fail "apple: setup stays pending"
-fi
-pass "stale boot entries are rebuilt by limine-update, behind the boot package's verify on Apple"
+pass "stale boot entries are rebuilt by limine-update"
 
 # Before the owner form: a no-op on x86 even with Mac entrypoints on disk, the
 # boot package's own answer on Apple.
@@ -895,51 +853,6 @@ run setup "$owner_password" || fail "x86: setup reaches the owner form without a
   fail "x86: no Mac boot entrypoint runs before the owner form" "$(cat "$tmp/screen")"
 pass "x86: the platform check before the owner form is a no-op"
 
-if [[ " ${platforms[*]} " == *" apple "* ]]; then
-  platform=apple
-  fixture
-  run setup "$owner_password" && grep -qx 'owner form' "$tmp/screen" ||
-    fail "apple: setup reaches the owner form with the boot package ready" "$(cat "$tmp/output")"
-  fixture
-  touch "$tmp/prepare-fail"
-  if run setup "$owner_password"; then fail "apple: setup stops when the boot package is not ready"; fi
-  ! grep -qx 'owner form' "$tmp/screen" || fail "apple: the owner is asked nothing when the boot package is not ready"
-  grep -q 'The boot partition is not mounted.' "$tmp/screen" && grep -q 'The boot partition is not mounted.' "$tmp/log" ||
-    fail "apple: the boot package's reason reaches the screen and the log" "$(cat "$tmp/screen" "$tmp/log" 2>/dev/null)"
-  pass "apple: setup stops before the owner form when the boot package is not ready"
-
-  # Apple without fristad-mac-boot, or with one older than its provisioning
-  # entrypoints: setup stops before the owner form naming the package, and a
-  # worker that got past it anyway never finishes while any part of the staged
-  # unlock remains.
-  mv "$mac_boot" "$tmp/mac-boot.off"
-  for package in missing old; do
-    # An older package can already ship other files in that directory.
-    if [[ $package == old ]]; then
-      install -d -m 755 "$mac_boot"
-      install -m 755 /dev/null "$mac_boot/boot-hook"
-    fi
-    fixture
-    rm -f "$tmp/limine-ran" "$tmp/mac-boot-ran"
-    if run setup "$owner_password"; then fail "apple ($package package): setup refuses without provisioning entrypoints"; fi
-    ! grep -qx 'owner form' "$tmp/screen" || fail "apple ($package package): the owner is asked nothing"
-    grep -q 'provision-prepare on aarch64-apple needs fristad-mac-boot' "$tmp/screen" ||
-      fail "apple ($package package): the boot package is named on the screen" "$(cat "$tmp/screen" 2>/dev/null)"
-    grep -q '/usr/lib/fristad/mac-boot/provision-prepare' "$tmp/log" || fail "apple ($package package): the log names the entrypoint" "$(cat "$tmp/log")"
-    if run provision "$owner_password"; then fail "apple ($package package): provisioning fails"; fi
-    [[ -e $tmp/provisioning/pending && -f $tmp/provisioning/luks-key ]] && unlock_files_present ||
-      fail "apple ($package package): provisioning keeps its state and the staged unlock"
-    [[ -n $(opens "$staged_key") && -n $(opens "$seller_key") ]] || fail "apple ($package package): no slot is retired"
-    fixture
-    rm "$tmp/provisioning/luks-key"
-    if run provision "$owner_password"; then fail "apple ($package package): a leftover boot-partition unlock fails provisioning"; fi
-    [[ -e $tmp/provisioning/pending ]] && unlock_files_present || fail "apple ($package package): a leftover boot-partition unlock keeps provisioning pending"
-    [[ ! -e $tmp/limine-ran && ! -e $tmp/mac-boot-ran ]] || fail "apple ($package package): the Limine UKI path is no fallback"
-    [[ $package == missing ]] || rm -r "$mac_boot"
-  done
-  mv "$tmp/mac-boot.off" "$mac_boot"
-  pass "apple: without fristad-mac-boot's provisioning entrypoints setup stops naming the package, and the worker fails closed"
-fi
 
 # A boot package that implements only one of the commit/verify pair owns
 # nothing: provisioning fails closed rather than mixing it with the Limine path.

@@ -251,7 +251,7 @@ check_bluetooth() {
     return $SKIP
   fi
 
-  # Every laptop has Bluetooth, whatever bus it sits on (UART on Snapdragon).
+  # Every laptop has Bluetooth, whatever bus it sits on.
   if (( ${#hcis[@]} == 0 )); then
     orphan=$(orphaned_bluetooth)
     if [[ -n $orphan ]]; then
@@ -412,7 +412,7 @@ pipewire_nodes() {
 
 # ALSA nodes the session manager hides from clients, found by the physical
 # ports they still expose in PipeWire. Speakers and microphones that only a DSP
-# filter may use (Apple Silicon's) are hidden so, leaving the filter as the one
+# filter may use are hidden so, leaving the filter as the one
 # sink or source pactl lists. A port counts only when its parent node is absent
 # from PipeWire's visible node list and its ALSA object.path ties it to one of
 # the counted analog cards in this direction, so loopback streams, monitor

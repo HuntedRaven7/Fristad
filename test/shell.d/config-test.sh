@@ -103,7 +103,6 @@ package_defaults = [
   ("default/systemd/user/fristad-migrate-notify.service", "/usr/lib/systemd/user/fristad-migrate-notify.service", "systemd/user/fristad-migrate-notify.service"),
   ("default/systemd/user/fristad-tailscale-receive.service", "/usr/lib/systemd/user/fristad-tailscale-receive.service", "systemd/user/fristad-tailscale-receive.service"),
   ("default/systemd/user/fristad-fcitx5.service", "/usr/lib/systemd/user/fristad-fcitx5.service", "systemd/user/fristad-fcitx5.service"),
-  ("default/systemd/user/fristad-crash-watch.service", "/usr/lib/systemd/user/fristad-crash-watch.service", "systemd/user/fristad-crash-watch.service"),
   ("default/systemd/user/fristad-clock-resync.service", "/usr/lib/systemd/user/fristad-clock-resync.service", "systemd/user/fristad-clock-resync.service"),
   ("default/systemd/user/fristad-clock-resync.timer", "/usr/lib/systemd/user/fristad-clock-resync.timer", "systemd/user/fristad-clock-resync.timer"),
   ("default/systemd/user/wireplumber.service.d/10-fristad-camera-access.conf", "/usr/lib/systemd/user/wireplumber.service.d/10-fristad-camera-access.conf", "systemd/user/wireplumber.service.d/10-fristad-camera-access.conf"),

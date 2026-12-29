@@ -1,5 +1,5 @@
 # The setup form: every question Fristad asks a human to describe their machine
-# — language, keyboard, account, hostname, timezone — the table they are reviewed
+# — keyboard, account, hostname, timezone — the table they are reviewed
 # in, plus the rules those answers are checked against. Shared by the two places that ask them: the ISO
 # configurator's user step and this package's first-boot owner setup
 # (fristad-provision-owner). Sourced by both, so the copies cannot drift the way
@@ -22,20 +22,15 @@
 # so it never reaches the shell as SIGINT. Act on the status, never on a trap.
 #
 # Callers supply `notice <message> <seconds>` for validation feedback, and set
-# the variables these prompts write: language, keyboard, keyboard_label,
+# the variables these prompts write: keyboard, keyboard_label,
 # keyboard_input_method, keyboard_xkb_layout, username,
 # password, password_confirmation, full_name, email_address, hostname, timezone.
 #
-# Callers may also set FRISTAD_FORM_LANGUAGE (a language registry code for the
-# form's text), FRISTAD_FORM_KEYBOARD_DEFAULT (a layout label to preselect),
-# FRISTAD_FORM_TIMEZONE_DEFAULT (a timezone that beats the network's guess) and
-# FRISTAD_FORM_TIMEZONE_FALLBACK (one used only when that guess fails).
-# fristad_prompt_language sets the first and, from the language picked, the
-# second and fourth.
+# Callers may also set FRISTAD_FORM_KEYBOARD_DEFAULT (a layout label to
+# preselect), FRISTAD_FORM_TIMEZONE_DEFAULT (a timezone that beats the
+# network's guess) and FRISTAD_FORM_TIMEZONE_FALLBACK (one used only when that
+# guess fails).
 
-# The form is drawn on the Linux console, whose font (console-font.sh) covers
-# Latin, Cyrillic and Greek. These are the languages it can be read in there;
-# any other is listed under its English name and leaves the form in English.
 FRISTAD_FORM_CONSOLE_LANGUAGES='bg ca cs da de el en es-MX et fi fil fr ga hr hu id is it lt lv ms nl no pl pt pt-BR ro ru sk sl sr sv sw tr uk uz'
 
 FRISTAD_FORM_BACK=1
@@ -177,21 +172,16 @@ if [[ -r $fristad_form_defaults ]]; then
   done <"$fristad_form_defaults"
   unset fristad_form_key fristad_form_value
 fi
-# A layout the caller or the install media named: the one a language's own
-# layout does not replace.
+# A layout the caller or the install media named.
 fristad_form_keyboard_preset=${FRISTAD_FORM_KEYBOARD_DEFAULT:-}
 
-# The form's strings live in Fristad's CLI catalogs, which the live ISO carries
-# too. The caller names the language in FRISTAD_FORM_LANGUAGE; English fills in.
+# The form's strings live in the English CLI catalog.
 fristad_form_i18n=${FRISTAD_PATH:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)}/default/i18n
 
 # fristad_form_text <key> [args...]: the string, %1.. filled from the arguments.
 fristad_form_text() {
-  local language=${FRISTAD_FORM_LANGUAGE:-en} text key=$1 arg i=1
-  local -a catalogs=("$fristad_form_i18n/en/cli.json")
-  [[ $language =~ ^[a-z]{2,3}(-[A-Z]{2})?$ && -r $fristad_form_i18n/$language/cli.json ]] &&
-    catalogs=("$fristad_form_i18n/$language/cli.json" "${catalogs[@]}")
-  text=$(jq -rn --arg key "$1" 'first(inputs | .[$key] // empty) // empty' "${catalogs[@]}" 2>/dev/null) || text=""
+  local text key=$1 arg i=1
+  text=$(jq -rn --arg key "$1" 'input | .[$key] // empty' "$fristad_form_i18n/en/cli.json" 2>/dev/null) || text=""
   text=${text:-$key}
   shift
   for arg in "$@"; do
@@ -201,57 +191,10 @@ fristad_form_text() {
   printf '%s' "$text"
 }
 
-# Beside this file in the runtime, and beside the copy the ISO vendors.
-fristad_form_language_defaults=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/language-defaults.json
-
-fristad_form_language_drawn() {
-  [[ " $FRISTAD_FORM_CONSOLE_LANGUAGES " == *" $1 "* ]]
-}
-
-fristad_form_language_label() {
-  local field=englishName
-  fristad_form_language_drawn "$1" && field=name
-  jq -r --arg code "$1" --arg field "$field" '.[$code][$field] // $code' "$fristad_form_i18n/locales.json" 2>/dev/null || printf '%s' "$1"
-}
-
-# What follows from the language: the form's own text, the layout preselected
-# in the keyboard step and, for when the network cannot guess one, its
-# country's timezone. A layout the install media preset wins. A language with
-# no single country (English, Arabic, Swahili, Tamil) falls back to UTC: with
-# no fallback the timezone step opens on a search, where Enter takes the first
-# zone, Africa/Abidjan.
-fristad_form_use_language() {
-  local defaults=$fristad_form_language_defaults keyboard_default="" timezone_default=""
-  language=$1
-  FRISTAD_FORM_LANGUAGE=en
-  fristad_form_language_drawn "$language" && FRISTAD_FORM_LANGUAGE=$language
-
-  if [[ -r $defaults ]]; then
-    keyboard_default=$(jq -r --arg code "$language" '.[$code].keyboard // empty' "$defaults" 2>/dev/null) || keyboard_default=""
-    timezone_default=$(jq -r --arg code "$language" '.[$code].timezone // empty' "$defaults" 2>/dev/null) || timezone_default=""
-  fi
-  FRISTAD_FORM_KEYBOARD_DEFAULT=${fristad_form_keyboard_preset:-${keyboard_default:-English (US)}}
-  FRISTAD_FORM_TIMEZONE_FALLBACK=${timezone_default:-UTC}
-}
-
-# Every Fristad language, English first and the rest alphabetical by what is
-# shown, with the current one selected.
-fristad_prompt_language() {
-  local choice status drawn languages
-  drawn=$(jq -Rn --arg s "$FRISTAD_FORM_CONSOLE_LANGUAGES" '$s | split(" ")')
-  languages=$(jq -r --argjson drawn "$drawn" '
-      to_entries
-      | map({code: .key, label: (if (.key | IN($drawn[])) then .value.name else .value.englishName end)})
-      | sort_by(.code != "en", (.label | sub("^Í"; "I") | sub("^Č"; "C") | ascii_downcase))
-      | .[] | "\(.label)\t\(.code)"
-    ' "$fristad_form_i18n/locales.json")
-  choice=$(gum choose --height 10 --label-delimiter $'\t' --selected "$(fristad_form_language_label "${language:-en}")" \
-    --header "$(fristad_form_text setupForm.languageHeader)" <<<"$languages") && status=0 || status=$?
-  ((status == 0)) || return $status
-  [[ -n $choice ]] || return 1
-
-  fristad_form_use_language "$choice"
-}
+language=en
+FRISTAD_FORM_LANGUAGE=en
+FRISTAD_FORM_KEYBOARD_DEFAULT=${FRISTAD_FORM_KEYBOARD_DEFAULT:-${fristad_form_keyboard_preset:-English (US)}}
+FRISTAD_FORM_TIMEZONE_FALLBACK=${FRISTAD_FORM_TIMEZONE_FALLBACK:-UTC}
 
 fristad_prompt_keyboard() {
   local choice status layouts default=${FRISTAD_FORM_KEYBOARD_DEFAULT:-English (US)}
@@ -410,12 +353,9 @@ fristad_generate_hostname() {
 # At limit 1, --selected prints that entry even after another one was picked.
 fristad_prompt_timezone() {
   local guess status zones
-  # A preset install media names its timezone; otherwise take the system
-  # timezone, and failing that the caller's fallback (like the language's
-  # capital). Fristad operates no IP geo-lookup service.
-  guess=${FRISTAD_FORM_TIMEZONE_DEFAULT:-}
-  [[ -n $guess ]] || guess=$(timedatectl show -p Timezone --value 2>/dev/null) || guess=""
-  [[ -n $guess ]] || guess=${FRISTAD_FORM_TIMEZONE_FALLBACK:-}
+  # A preset install media names its timezone; otherwise take the caller's
+  # fallback.
+  guess=${FRISTAD_FORM_TIMEZONE_DEFAULT:-${FRISTAD_FORM_TIMEZONE_FALLBACK:-}}
 
   zones=$(timedatectl list-timezones)
   if [[ -n $guess && $guess != *$'\n'* && $'\n'$zones$'\n' == *$'\n'"$guess"$'\n'* ]]; then
@@ -436,7 +376,6 @@ fristad_form_review() {
   local indent=${1:-}
   printf '%s\t%s\n' \
     "$(fristad_form_text setupForm.reviewField)" "$(fristad_form_text setupForm.reviewValue)" \
-    "$(fristad_form_text setupForm.reviewLanguage)" "$(fristad_form_language_label "${language:-en}")" \
     "$(fristad_form_text setupForm.reviewKeyboard)" "${keyboard_label:-$keyboard}" \
     "$(fristad_form_text setupForm.reviewTimezone)" "$timezone" \
     "$(fristad_form_text setupForm.reviewUsername)" "$username" \

@@ -51,16 +51,6 @@ end
 assert(#rules > 0, "console is ruled even before a monitor can be read")
 assert(current().workspace == "special:qconsole")
 
--- Only an empty console is seeded: one created by moving a window onto it
--- already has its app, and other workspaces are none of its business.
-handlers["workspace.created"]({ name = "special:qconsole", is_empty = false })
-handlers["workspace.created"]({ name = "special:scratchpad", is_empty = true })
-assert(#spawned == 0, "only an empty console is seeded")
-handlers["workspace.created"]({ name = "special:qconsole", is_empty = true })
-assert(#spawned == 1 and spawned[1].cmd == "fristad-agent --pick", "console is seeded with the default agent")
-assert(spawned[1].rules.workspace == "special:qconsole silent",
-  "the seed is pinned to the console rather than trusting the spawn to inherit it")
-
 local function rescale(height, scale, bar)
   monitor = { width = 1920, height = height, scale = scale, transform = 0, reserved = { top = bar, bottom = 0, left = 0, right = 0 } }
   handlers["monitor.layout_changed"]()
@@ -217,8 +207,7 @@ handlers["window.destroy"]()
 top, right, bottom, left = gaps()
 assert(left == 435 and right == 435, "closing back down to one window recenters the panel")
 
--- An empty console is about to be seeded with a single agent, so it is sized
--- as a console rather than as a workspace.
+-- An empty console is sized as a console rather than as a workspace.
 workspace.windows = 0
 handlers["window.destroy"]()
 top, right, bottom, left = gaps()
@@ -234,7 +223,7 @@ handlers["window.open"]()
 assert(#rules == written, "a window opening elsewhere does not rewrite a hidden console")
 
 -- A console nothing has opened yet has no workspace to read at all, and is
--- sized as the console the seed is about to put a single agent into.
+-- sized as the console anyway.
 workspace = nil
 monitor = { width = 1920, height = 1080, scale = 1, transform = 0, reserved = { top = 0, bottom = 0, left = 0, right = 0 } }
 handlers["monitor.layout_changed"]()
@@ -249,7 +238,7 @@ top, right, bottom, left = gaps()
 assert(left == 435 and right == 435, "a single tiled window is a console")
 
 -- A floating window on top of the console is not laid out by the gaps, so it
--- must not stretch the panel out from under the agent.
+-- must not stretch the panel out from under the console's layout.
 workspace.floats = 1
 handlers["window.open"]()
 top, right, bottom, left = gaps()

@@ -16,10 +16,6 @@ for tool in bash cat sed tail; do
   ln -s "$(command -v "$tool")" "$tmp/sys/$tool"
 done
 ln -s "$ROOT/bin/fristad-cmd-present" "$tmp/sys/fristad-cmd-present"
-# Not an Apple Silicon Mac, until the Mac case below says otherwise.
-printf '#!/bin/bash\nexit 1\n' >"$tmp/bin/fristad-hw-aarch64-apple"
-chmod +x "$tmp/bin/fristad-hw-aarch64-apple"
-
 backend() {
   env PATH="$tmp/bin:$tmp/sys" FRISTAD_BOOT_STORE="$tmp/store" \
     FRISTAD_BOOT_SYSTEMD_MARKER="$tmp/marker" "$ROOT/bin/fristad-boot-backend" "$@" | paste -sd' ' -
@@ -43,38 +39,6 @@ echo 'phase=active' >"$tmp/store/state"
 pass "the switch's phase decides while there is one"
 
 rm "$tmp/store/state"
-
-# An Apple Silicon Mac has Limine's tools from its boot package, and boots
-# Limine only once it carries the gate marker.
-printf '#!/bin/bash\nexit 0\n' >"$tmp/bin/fristad-hw-aarch64-apple"
-chmod +x "$tmp/bin/fristad-hw-aarch64-apple"
-[[ $(FRISTAD_LIMINE_GATE="$tmp/limine.enabled" backend) == none ]] ||
-  fail "a Mac that has not activated Limine has none" "$(FRISTAD_LIMINE_GATE="$tmp/limine.enabled" backend)"
-touch "$tmp/limine.enabled"
-[[ $(FRISTAD_LIMINE_GATE="$tmp/limine.enabled" backend) == limine ]] ||
-  fail "a Mac that activated Limine has limine" "$(FRISTAD_LIMINE_GATE="$tmp/limine.enabled" backend)"
-
-ln -s "$ROOT/bin/fristad-boot-backend" "$tmp/bin/fristad-boot-backend"
-cat >"$tmp/bin/sudo" <<'STUB'
-#!/bin/bash
-printf '%s\n' "$*" >>"$SUDO_LOG"
-STUB
-chmod +x "$tmp/bin/sudo"
-
-refresh_limine() {
-  PATH="$tmp/bin:$tmp/sys" FRISTAD_BOOT_STORE="$tmp/store" FRISTAD_BOOT_SYSTEMD_MARKER="$tmp/marker" \
-    FRISTAD_LIMINE_GATE="$1" FRISTAD_PATH="$ROOT" SUDO_LOG="$tmp/sudo.log" \
-    "$ROOT/bin/fristad-refresh-limine" >/dev/null
-}
-
-refresh_limine "$tmp/inactive"
-[[ ! -s $tmp/sudo.log ]] || fail "Limine refresh leaves boot files alone before activation" "$(cat "$tmp/sudo.log")"
-refresh_limine "$tmp/limine.enabled"
-grep -Fxq 'limine-update' "$tmp/sudo.log" || fail "Limine refresh updates the active loader"
-pass "Limine refresh only updates the active loader"
-
-printf '#!/bin/bash\nexit 1\n' >"$tmp/bin/fristad-hw-aarch64-apple"
-pass "an Apple Silicon Mac boots Limine only once it activated it"
 
 rm "$tmp/bin/limine-entry-tool"
 touch "$tmp/marker"

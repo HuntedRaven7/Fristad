@@ -7,7 +7,7 @@
 # Runs on tty1 via fristad-provision-owner.service when /var/lib/fristad/provisioning/pending
 # exists — the state a deferred-provisioning ISO install or fristad-system-factory-reset leaves
 # behind. Asks what the installer asks, in its order and on its screens (the
-# language, the keyboard, then the account), then for the OEM's agreement where
+# keyboard, then the account), then for the OEM's agreement where
 # the install laid one down (install/provisioning/oem.sh), creates the user
 # with the groups system setup recorded, finalizes it offline, re-keys LUKS from
 # the throwaway install passphrase to the user's password, and hands off to the
@@ -66,7 +66,6 @@ KMSCON_RELAUNCH=75
 FINISHED_ICON=$KMSCON_STATE/finished-icon
 FINISHED_ICON_GO=$KMSCON_STATE/finished-icon-go
 # kmscon's fonts draw what the console's cannot.
-[[ ${FRISTAD_KMSCON:-} != 1 ]] || FRISTAD_FORM_CONSOLE_LANGUAGES+=" ja ko zh-CN zh-TW"
 
 # What the OEM that prepared this machine left for its owner, if one did.
 source "$FRISTAD_PATH/install/provisioning/oem.sh"
@@ -102,11 +101,6 @@ if [[ -n $FRISTAD_OEM_COLOR ]]; then
   BRAND_SHIMMER=(9 9 15 9)
 fi
 
-# The language setup is in: what an attempt picked, for the retry that follows a
-# failed one, and the preset the installed system reads its language from.
-LANGUAGE_FILE=/run/fristad-provision-owner.language
-LANGUAGE_MARKER=/etc/fristad/language
-
 # The installer's font at the installer's size (console-font.sh), so first boot
 # reads as the screen the install left. A system without Terminus keeps the
 # font the kernel booted in, which is that size too but draws English only.
@@ -114,7 +108,7 @@ fit_console_font() {
   local tty
   tty=$(tty 2>/dev/null) || tty=""
   [[ $tty == /dev/tty[0-9]* ]] || return 0
-  fristad_console_font "$tty" || FRISTAD_FORM_CONSOLE_LANGUAGES=en
+  fristad_console_font "$tty"
 }
 
 # An OEM's logo may be drawn in braille dots, which the console font has none
@@ -130,7 +124,7 @@ brand_console_font() {
   [[ $tty == /dev/tty[0-9]* ]] || return 0
 
   fristad_console_font "$tty" "$BRAND_LOGO_PATH" "${FRISTAD_OEM_DIR:-/etc/fristad/oem}/oem.json" ${FRISTAD_OEM_EULA:+"$FRISTAD_OEM_EULA"} \
-    "$FRISTAD_PATH/default/i18n/en/cli.json" "$FRISTAD_PATH/default/i18n/${FRISTAD_FORM_LANGUAGE:-en}/cli.json" || brand_logo "$LOGO_PATH"
+    "$FRISTAD_PATH/default/i18n/en/cli.json" || brand_logo "$LOGO_PATH"
 }
 
 # Same Tokyo Night VT palette the ISO configurator sets, so the first-boot
@@ -146,16 +140,6 @@ set_tokyo_night_colors() {
   [[ -z $FRISTAD_OEM_COLOR ]] || echo -en "\e]P9${FRISTAD_OEM_COLOR#\#}"
   echo -en "\033[0m"
   clear
-}
-
-# Setup opens in the language an earlier attempt picked, else the one the
-# install media preset, else English.
-initial_language() {
-  local code=""
-  [[ -r $LANGUAGE_FILE ]] && { read -r code <"$LANGUAGE_FILE" || true; }
-  [[ -n $code || ! -r $LANGUAGE_MARKER ]] || read -r code <"$LANGUAGE_MARKER" || true
-  jq -e --arg code "$code" 'has($code)' "$FRISTAD_PATH/default/i18n/locales.json" >/dev/null 2>&1 || code=en
-  fristad_form_use_language "$code"
 }
 
 measure_terminal() {
@@ -225,7 +209,7 @@ BRAND_LOGO_SGR="${CSI}$((BRAND_LOGO_COLOR < 8 ? 30 + BRAND_LOGO_COLOR : 82 + BRA
 STATE_FILE=/run/fristad-provision-owner.state
 FINALIZE_WARNING_FLAG=/run/fristad-provision-owner.finalize-warning
 
-# Read once the language is known; each key is spelled out so the catalog
+# Each key is spelled out so the catalog
 # check can see it is used.
 load_tips() {
   tips=(
@@ -431,7 +415,7 @@ greeter_screen() {
   # nested function so the wait loop below can repaint it verbatim if the VT
   # resizes out from under us: a late resize (virtio-gpu KMS handoff, or the SDL
   # window's size arriving) scrolls the old frame into the top-left and resets
-  # the DEC saved cursor the logo paints from — exactly the tiled/garbled logo we saw
+  # the DEC saved cursor ttfx paints from — exactly the tiled/garbled logo we saw
   # on a fresh first boot. Redrawing on every resize beats any fixed-length
   # startup wait, which can only ever guess when the console has stopped moving.
   _greeter_draw() {
@@ -481,10 +465,66 @@ greeter_screen() {
     hpad=$(( (cols - ${#hint}) / 2 )); (( hpad < 0 )) && hpad=0
     printf '%s%d;%dH%s%s%s' "$CSI" "$hint_row" "$((hpad + 1))" "$DIM" "$hint" "$RESET"
 
+    # ColorShift the logo: a green base (indexed color 2) with a cyan accent (6)
+    # drifting through, settling on green. Indexed ANSI colors, not hex — the
+    # framebuffer console can't render ttfx's truecolor faithfully (it crushes the
+    # palette to a muddy lavender), but the 16 indexed colors map to the Tokyo
+    # Night palette and render true. One long-running invocation (many cycles) so
+    # it never restarts — a restart is what flashed. The effect reads from
+    # /dev/null so it never swallows the Return the foreground read waits on;
+    # --reuse-canvas paints upward from the saved cursor, anchored one row below
+    # the logo to repaint exactly the rows drawn above.
+    #
+    # --xterm-colors is what actually keeps the palette indexed: ttfx resolves
+    # even indexed stops to truecolor otherwise, and the console reduces 256-colour
+    # codes well but 24-bit ones badly — that reduction is the muddy lavender.
+    # It also pins the settle colour to index 2, matching the green logo drawn
+    # above. --canvas-width is cols-2, not cols-1: ttfx centres its text two
+    # columns right of plain centering, so cols-1 lands the animated logo a
+    # column off the static one and it jumps when the effect starts.
+    #
+    # kmscon draws 256-colour codes as xterm's own colours, not the palette's,
+    # and draws 24-bit ones as given: there the stops are the palette's colours.
+    local stops=("${BRAND_SHIMMER[@]}" "$BRAND_LOGO_COLOR") indexed=(--xterm-colors) i
+    if [[ ${FRISTAD_KMSCON:-} == 1 ]]; then
+      indexed=()
+      for i in "${!stops[@]}"; do
+        case ${stops[i]} in
+          6) stops[i]=7dcfff ;;
+          9) stops[i]=${FRISTAD_OEM_COLOR#\#} ;;
+          15) stops[i]=c0caf5 ;;
+          *) stops[i]=9ece6a ;;
+        esac
+      done
+    fi
+    printf '%s%d;1H\0337' "$CSI" "$((logo_row + BRAND_LOGO_HEIGHT))"
+    # Run ttfx directly (not inside a `while` subshell) so $anim is ttfx's own
+    # PID: killing a wrapping subshell would orphan ttfx, which then keeps
+    # painting the logo over the keyboard step. --cycles is high enough that it
+    # never ends on its own before Return.
+    ttfx -i "$BRAND_LOGO_PATH" \
+      --canvas-width "$((cols > 2 ? cols - 2 : cols))" \
+      --anchor-text c \
+      --frame-rate 60 \
+      --reuse-canvas \
+      "${indexed[@]}" \
+      colorshift \
+      --gradient-stops "${stops[@]:0:${#BRAND_SHIMMER[@]}}" \
+      --gradient-frames 3 \
+      --cycles 1000 \
+      --final-gradient-stops "${stops[-1]}" \
+      </dev/null >/dev/tty 2>/dev/null &
+    anim=$!
   }
 
   _greeter_kill_anim() {
-    :
+    [[ -n ${anim:-} ]] || return 0
+    # Guard both: `kill` returns non-zero if ttfx already exited (crash, or a
+    # resize race), and `wait` reports ttfx's kill signal (143) — either would
+    # abort provisioning under `set -e` and drop straight to the login screen.
+    kill "$anim" 2>/dev/null || true
+    wait "$anim" 2>/dev/null || true
+    anim=""
   }
 
   # Let the console settle before the first paint, then size the font to it.
@@ -543,31 +583,13 @@ greeter_screen() {
   trap - INT
   eval "$int_trap"
   _greeter_kill_anim
-  # Restore the tty and clear the leftover splash frame before the gum prompts.
+  # ttfx leaves the tty in raw/no-echo mode when killed; restore it or the gum
+  # prompts in the keyboard step that follows silently die. Then clear the
+  # leftover animation frame.
   stty sane </dev/tty 2>/dev/null || true
   printf '%s%s%s' "$RESET" "$CLEAR" "$SHOW_CURSOR"
   # The form's font again, for whatever comes next, a failure to start included.
   fit_console_font
-}
-
-# The first screen, as in the installer: every Fristad language, and the rest of
-# setup in the one picked where the console can draw it. Esc has nothing to go
-# back to, so it asks again. Ctrl+C is the way out of a screen the owner cannot
-# get past: see confirm_reboot.
-language_form() {
-  local status
-
-  while true; do
-    clear_logo
-    echo
-    say "$(fristad_form_text setupForm.machineIntro)"
-    echo
-    fristad_prompt_language && status=0 || status=$?
-    ((status == 0)) && break
-    ((status == FRISTAD_FORM_SIGNAL)) && confirm_reboot && exec systemctl reboot
-  done
-
-  printf '%s\n' "$language" >"$LANGUAGE_FILE"
 }
 
 # The keyboard step the ISO configurator runs — deferred to first boot for OEM
@@ -585,12 +607,6 @@ keyboard_form() {
     # Every step sits under the one heading, so the screen does not shift
     # from one to the next.
     step "$(fristad_form_text setupForm.machineIntro)"
-    if ! fristad_form_language_drawn "$language"; then
-      # English on purpose: the console cannot draw this language to say it in.
-      say --foreground 8 "Setup stays in English. Fristad will be in $(fristad_form_language_label "$language") once set up."
-      echo
-    fi
-
     fristad_prompt_keyboard && status=0 || status=$?
     if ((status == 0)); then
       apply_keyboard "$keyboard" && break
@@ -603,12 +619,6 @@ keyboard_form() {
       continue
     fi
 
-    # Esc means "back", to the language picker.
-    if ((status == FRISTAD_FORM_BACK)); then
-      language_form
-      continue
-    fi
-
     # Rebooting is safe but not an escape from setup: this service runs again
     # at next boot, and encrypted machines still auto-unlock from the staged
     # keyfile until the re-key below. Confirm it so a stray Ctrl+C doesn't
@@ -618,13 +628,12 @@ keyboard_form() {
 
   fristad_persist_input_selection
 
-  # The password ahead is typed under the layout just picked, and the language
-  # reads in its own Han forms: both need kmscon started again.
-  if [[ ${FRISTAD_KMSCON:-} == 1 ]] &&
-    [[ $(fristad_keymap_xkb "$keyboard") != "$FRISTAD_KMSCON_XKB" || $(fristad_kmscon_face "$language") != "$FRISTAD_KMSCON_FACE" ]]; then
+  # The password ahead is typed under the layout just picked, which needs
+  # kmscon started again.
+  if [[ ${FRISTAD_KMSCON:-} == 1 ]] && [[ $(fristad_keymap_xkb "$keyboard") != "$FRISTAD_KMSCON_XKB" ]]; then
     (
       umask 077
-      declare -p language keyboard keyboard_label keyboard_input_method keyboard_xkb_layout 2>/dev/null >"$KMSCON_RESUME"
+      declare -p keyboard keyboard_label keyboard_input_method keyboard_xkb_layout 2>/dev/null >"$KMSCON_RESUME"
     )
     exit $KMSCON_RELAUNCH
   fi
@@ -900,82 +909,6 @@ WantedBy=graphical.target
 UNIT
   mkdir -p /etc/systemd/system/graphical.target.wants
   ln -sf "../$unit" "/etc/systemd/system/graphical.target.wants/$unit"
-}
-
-# The owner's language becomes the machine's preset, the way install media
-# names one, once its locale exists; finalize_user then makes it the owner's
-# desktop language. English is the absence of a preset. An earlier attempt may
-# have seeded another language for the account, which nobody has logged in to
-# choose, so that goes first.
-configure_language() {
-  local home
-  home=$(getent passwd "$username" | cut -d: -f6)
-  [[ -z $home ]] || rm -f "$home/.config/fristad/language" "$home/.config/uwsm/env.d/50-fristad-language"
-  rm -f "$LANGUAGE_MARKER"
-  [[ ${language:-en} != "en" ]] || return 0
-
-  if "$FRISTAD_PATH/bin/fristad-locale-generate" "$language" 2>&1; then
-    mkdir -p "${LANGUAGE_MARKER%/*}"
-    printf '%s\n' "$language" >"$LANGUAGE_MARKER"
-  else
-    log_step "could not generate the locale for $language; the desktop stays in English"
-  fi
-}
-
-# Apply the owner's hostname, deferred to first boot with the rest of the user
-# step, overwriting the placeholder the deferred install seeded.
-configure_hostname() {
-  [[ -n ${hostname:-} ]] || return 0
-  hostnamectl set-hostname "$hostname" 2>&1 ||
-    printf '%s\n' "$hostname" >/etc/hostname
-}
-
-# Apply the owner's timezone, deferred to first boot with the rest of the user
-# step, overwriting the placeholder (UTC) the deferred install seeded.
-configure_timezone() {
-  [[ -n ${timezone:-} ]] || return 0
-  if ! timedatectl set-timezone "$timezone" 2>&1; then
-    # Fallback only if the zone file exists, so a bad zone can't point
-    # /etc/localtime at nothing and break every localtime read afterward.
-    [[ -e /usr/share/zoneinfo/$timezone ]] &&
-      ln -sf "/usr/share/zoneinfo/$timezone" /etc/localtime 2>&1 || true
-  fi
-  configure_wireless_regdom
-  configure_region
-}
-
-# A deferred install took its media's region before anyone chose a timezone,
-# and left it as REGION in the form defaults: a market's code, or global from
-# the global ISO. Settle it against the owner's choice: a timezone a region
-# profile lists picks that region (global lists Hong Kong, Macau and Taiwan),
-# and any other timezone keeps the media's region. Media that left no REGION
-# keep whatever region the install wrote.
-configure_region() {
-  local defaults=${FRISTAD_FORM_DEFAULTS:-/etc/fristad/form-defaults} marker=${FRISTAD_REGION_FILE:-/etc/fristad/region}
-  local pacman_conf=${FRISTAD_PACMAN_CONF:-/etc/pacman.conf} key value fallback="" region current=global profile channel
-  [[ -r $defaults && -n ${timezone:-} ]] || return 0
-  while IFS='=' read -r key value; do
-    [[ $key == "REGION" ]] && fallback=$value
-  done <"$defaults"
-  [[ $fallback == "global" || $fallback =~ ^[a-z]{2}$ ]] || return 0
-  region=$fallback
-  for profile in "$FRISTAD_PATH"/default/regions/*/; do
-    [[ -r $profile/timezones ]] && grep -qxF -- "$timezone" "$profile/timezones" && region=$(basename "$profile")
-  done
-  [[ -r $marker ]] && read -r current <"$marker"
-  [[ $region == "$current" ]] && return 0
-  if [[ $region == "global" ]]; then
-    rm -f "$marker"
-  else
-    printf '%s\n' "$region" >"$marker"
-  fi
-  # The region's Node and npm mirrors, as an install would have set them.
-  PATH="$FRISTAD_PATH/bin:$PATH" bash "$FRISTAD_PATH/install/config/region.sh" 2>&1 || true
-  # Re-render pacman for the region with the channel this machine installed.
-  channel=$(sed -n 's|^Server = https://pkgs\.fristad\.[a-z]*/\([a-z]*\)/.*|\1|p' "$pacman_conf" | head -1)
-  if [[ -n $channel && -x $FRISTAD_PATH/bin/fristad-apply-pacman ]]; then
-    "$FRISTAD_PATH/bin/fristad-apply-pacman" "$channel" "${FRISTAD_REGION_TARGET:-/}" 2>&1 || true
-  fi
 }
 
 # The install's hardware step found only the UTC placeholder, which names no
@@ -1257,9 +1190,6 @@ run_provisioning() {
   install_authorized_keys
   configure_login
 
-  log_step "setting language to ${language:-en}"
-  configure_language
-
   log_step "setting hostname to ${hostname:-fristad}"
   configure_hostname
 
@@ -1330,10 +1260,8 @@ run_setup() {
     # shellcheck disable=SC1090
     source "$KMSCON_RESUME"
     rm -f "$KMSCON_RESUME"
-    fristad_form_use_language "$language"
+    :
   else
-    initial_language
-    language_form
     keyboard_form || return 1
   fi
 
@@ -1349,9 +1277,8 @@ run_setup() {
       continue
     fi
 
-    # "No, change it" starts over from the language, as in the installer.
+    # "No, change it" starts over from the keyboard.
     if ! confirm_form; then
-      language_form
       keyboard_form || return 1
       continue
     fi
@@ -1573,7 +1500,6 @@ main() {
     mkdir -p "$KMSCON_STATE"
     while [[ -f $PROVISIONING_DIR/pending && ! -e $KMSCON_STATE/shell ]] &&
       [[ $(systemctl is-system-running 2>/dev/null) != stopping ]]; do
-      initial_language
       # The keymap the console is in: the image's, or the one setup just set.
       keymap=$(. /etc/vconsole.conf 2>/dev/null; printf '%s' "${KEYMAP:-us}")
       rm -f "$FINISHED_ICON" "$FINISHED_ICON_GO"
@@ -1597,8 +1523,6 @@ main() {
   while true; do
     "$0" --attempt && break || status=$?
     ((status == KMSCON_RELAUNCH)) && [[ -e $KMSCON_RESUME ]] && exit 0
-    # In the language the failed attempt was in.
-    initial_language
     clear_logo
     echo
     say --foreground 1 "$(fristad_form_text ownerSetup.failed "$LOG_FILE")"

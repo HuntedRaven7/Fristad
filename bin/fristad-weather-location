@@ -3,17 +3,16 @@
 # fristad:summary=Show or set the location used for weather reports
 #
 # State lives in ~/.local/state/fristad/settings/weather.json as
-# {"name": ..., "latitude": ..., "longitude": ..., "country": ...}. Fristad
-# operates no IP geo-lookup service, so a missing file means no pinned
-# location. Coordinates make the weather panel exact; a hand-written
-# {"name": "Malibu"} alone works too. A two-letter ISO 3166-1 country code is
-# what the panel picks metric or imperial units from, so a pinned place keeps
-# its own units when wttr.in cannot be reached.
+# {"name": ..., "latitude": ..., "longitude": ..., "country": ...}. Coordinates
+# make the weather panel exact; a hand-written {"name": "Malibu"} alone works
+# too. A two-letter ISO 3166-1 country code is what the panel picks metric or
+# imperial units from, so a pinned place keeps its own units when wttr.in
+# cannot be reached.
 #
-#   (no args)           the stored location name (empty when unset)
+#   (no args)           the stored location name, if any
 #   --set <name> [lat,lon] [--country <code>]
 #                       store a location
-#   --clear             remove the stored location
+#   --clear             clear the stored location
 
 LOC_FILE="$HOME/.local/state/fristad/settings/weather.json"
 COORDS_PATTERN='^(-?[0-9]+(\.[0-9]+)?),(-?[0-9]+(\.[0-9]+)?)$'

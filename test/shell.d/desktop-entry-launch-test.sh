@@ -276,32 +276,3 @@ done
   fail "fristad-install-gaming-epic merges defaults through a symlinked settings file"
 pass "fristad-install-gaming-epic disables minimizeToTray by default without overwriting user choices"
 
-# A Secure Boot reminder needs a known disabled state on a UEFI system.
-if require_platform_fixtures "fristad-install-gaming-epic Secure Boot note"; then
-  sb_guid="8be4df61-93ca-11d2-aa0d-00e098032b8c"
-  mkdir -p "$test_tmp"/sys-{off,on,unknown}/firmware/efi/efivars "$test_tmp/sys-bios" "$test_tmp/epic-sb-home" "$test_tmp/epic-sb-bin"
-  printf '\x06\x00\x00\x00\x00' >"$test_tmp/sys-off/firmware/efi/efivars/SecureBoot-$sb_guid"
-  printf '\x06\x00\x00\x00\x01' >"$test_tmp/sys-on/firmware/efi/efivars/SecureBoot-$sb_guid"
-
-  epic_secure_boot_output() {
-    local sys_root=$1
-    shift
-
-    : >"$FRISTAD_TEST_LOG"
-    PATH="$test_tmp/epic-sb-bin:$PATH" HOME="$test_tmp/epic-sb-home" FRISTAD_SYS_ROOT="$test_tmp/$sys_root" \
-      env "$@" bash "$ROOT/bin/fristad-install-gaming-epic" || return 1
-    wait_for_launch "launch:uwsm-app -- gtk-launch epic-games-launcher"
-  }
-
-  hint="Fortnite requires Secure Boot on Linux; enable it in your firmware settings."
-  epic_off_out=$(epic_secure_boot_output sys-off) || fail "fristad-install-gaming-epic launches when Secure Boot is off"
-  grep -Fxq "$hint" <<<"$epic_off_out" ||
-    fail "fristad-install-gaming-epic notes Secure Boot when disabled" "$epic_off_out"
-
-  for sys_root in sys-on sys-unknown sys-bios; do
-    out=$(epic_secure_boot_output "$sys_root") || fail "fristad-install-gaming-epic launches in $sys_root"
-    ! grep -Fq "Fortnite requires Secure Boot" <<<"$out" ||
-      fail "fristad-install-gaming-epic stays quiet in $sys_root" "$out"
-  done
-  pass "fristad-install-gaming-epic notes Secure Boot only when it is off"
-fi

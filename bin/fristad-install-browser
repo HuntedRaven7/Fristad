@@ -35,7 +35,6 @@ copy_chromium_flags() {
   cp -f "$FRISTAD_PATH/config/chromium-flags.conf" "$1"
   fristad-install-chromium-copy-url
   fristad-install-chromium-ytdlp
-  fristad-install-video-decode
   fristad-install-camera
 }
 

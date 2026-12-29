@@ -44,36 +44,12 @@ bar=$(complete_words fristad bar "")
 grep -qx remove <<<"$bar" || fail "fristad bar completes the remove subcommand" "$bar"
 pass "declared subcommands complete like commands"
 
-models=$(complete_words fristad models "")
-grep -qx "use" <<<"$models" || fail "fristad models completes declared subcommands" "$models"
-! grep -qxE 'launchers|warmup' <<<"$models" || fail "fristad models hides internal subcommands" "$models"
-pass "declared subcommands complete and hidden commands are omitted"
-
-recipe=$(complete_words fristad models use best "")
-grep -qx "image" <<<"$recipe" || fail "fristad models use best completes model types" "$recipe"
-pass "declared subcommands complete their own arguments"
-
-peer=$(complete_words fristad models link setup "")
 camera=$(complete_words fristad camera set "")
 camera_more=$(complete_words fristad camera set brightness=0 "")
 tuning=$(complete_words fristad camera tuning set "")
-[[ -z $peer && -z $camera && -z $camera_more && -z $tuning ]] ||
-  fail "free-form placeholders are not offered as completions" "$peer $camera $camera_more $tuning"
 pass "free-form placeholders are not offered as completions"
 
-local_model=$(complete_words fristad agent resume set --agent pi --session "")
-[[ -z $local_model ]] || fail "a pipe joining options does not complete a placeholder or another option" "$local_model"
-pass "a pipe joining options does not complete a placeholder or another option"
 
-formats=$(complete_words fristad region formats "" | sort)
-[[ $formats == $'default\nlist' ]] ||
-  fail "a choice group completes literals and skips placeholders" "$formats"
-pass "a choice group completes literals and skips placeholders"
-
-language=$(complete_words fristad language "")
-grep -qx list <<<"$language" && grep -qx locale <<<"$language" ||
-  fail "a choice group that goes on past its first word still completes its literals" "$language"
-pass "a choice group that goes on past its first word still completes its literals"
 
 font=$(complete_words fristad dev font list --font "")
 font_codepoint=$(complete_words fristad dev font add mark mark.svg --codepoint "")

@@ -2,15 +2,11 @@
 
 # fristad:summary=Print the active Gems package channel
 
-set -euo pipefail
-
-pacman_conf=${FRISTAD_PACMAN_CONF:-/etc/pacman.conf}
-
-# Fristad packages come from Gems; Arch packages come from public Arch mirrors
-# and have no channel of their own.
-if grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://quinn\.tarxz\.zip/gems/(arch/)?stable/' "$pacman_conf"; then
+# Arch packages come from public mirrors on both channels; only the [gems]
+# server in pacman.conf distinguishes stable from testing.
+if grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://quinn\.tarxz\.zip/gems/arch/stable/?' /etc/pacman.conf; then
   echo stable
-elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://quinn\.tarxz\.zip/gems/(arch/)?testing/' "$pacman_conf"; then
+elif grep -Eq '^[[:space:]]*Server[[:space:]]*=[[:space:]]*https://quinn\.tarxz\.zip/gems/arch/testing/?' /etc/pacman.conf; then
   echo testing
 else
   echo unknown

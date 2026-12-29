@@ -25,14 +25,14 @@ steps=(
   fristad-update-pkg-prune
   fristad-snapshot
   fristad-update-stay-awake
+  fristad-update-dev
   fristad-update-boot
   fristad-update-keyring
   fristad-update-system-pkgs
-  fristad-update-flatpaks
-  fristad-update-aur-pkgs
   fristad-migrate
   fristad-restart-shell
   fristad-hook
+  fristad-update-aur-pkgs
   fristad-restart-browser
   fristad-update-mise
   fristad-update-orphan-pkgs
@@ -94,11 +94,9 @@ expected_steps() {
     fristad-update-pkg-prune \
     fristad-snapshot \
     fristad-update-stay-awake \
+    fristad-update-dev \
     fristad-update-keyring \
     fristad-update-system-pkgs \
-    fristad-update-flatpaks \
-    fristad-update-aur-pkgs:--pending \
-    fristad-update-aur-pkgs \
     fristad-migrate:--pending \
     ${2-fristad-restart-shell} \
     fristad-migrate \
@@ -109,6 +107,8 @@ expected_steps() {
     fristad-update-restart \
     fristad-hook \
     fristad-update-mise \
+    fristad-update-aur-pkgs:--pending \
+    fristad-update-aur-pkgs \
     fristad-restart-browser \
     fristad-update-boot \
     fristad-update-stay-awake \
@@ -189,13 +189,13 @@ pass "a blocked package upgrade stops the update before it migrates"
 FAILING_STEP=fristad-update-mise run_update -y || fail "a failed mise update prevents system update completion"
 diff <(expected_steps) <(steps_run) >"$test_tmp/order" ||
   fail "a failed mise update skips later update steps" "$(cat "$test_tmp/order")"
-grep -q "ujust update" "$test_tmp/err" || fail "the tool update failure has no retry guidance"
+grep -q "fristad update mise" "$test_tmp/err" || fail "the tool update failure has no retry guidance"
 pass "a mise failure still finishes the update, offers a reboot and explains how to retry"
 
 FAILING_STEP=fristad-update-aur-pkgs run_update -y || fail "a failed AUR update prevents system update completion"
 diff <(expected_steps) <(steps_run) >"$test_tmp/order" ||
   fail "a failed AUR update skips later update steps" "$(cat "$test_tmp/order")"
-grep -q "ujust update" "$test_tmp/err" || fail "the AUR update failure has no retry guidance"
+grep -q "fristad update aur pkgs" "$test_tmp/err" || fail "the AUR update failure has no retry guidance"
 pass "an AUR failure still finishes the update, offers a reboot and explains how to retry"
 
 # Multiple Hyprland PIDs must not break the deleted-executable reboot check.

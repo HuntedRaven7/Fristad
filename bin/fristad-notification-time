@@ -2,10 +2,9 @@
 
 # fristad:summary=Show the current time and date notification
 
-# Day and month names follow the Fristad language right away, rather than
-# LC_TIME, which only catches up with it at the next login. One timestamp feeds
-# every part, so a notification sent at midnight can't mix two days.
-locale=$(fristad-language locale)
+# One timestamp feeds every part, so a notification sent at midnight can't mix
+# two days.
+locale=en_US.UTF-8
 IFS=$'\t' read -r day_time day_month_year week < <(LC_TIME=$locale date +"%A %H:%M%t%d %B %Y%t%V")
 
 fristad-notification-send -g  -u low "$(fristad-i18n time.now "$day_time" "$day_month_year" "$week")"

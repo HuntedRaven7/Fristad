@@ -226,14 +226,6 @@ run_reset_main() {
   ) 2>&1 || true
 }
 mkdir -p "$test_tmp/store"
-printf 'phase=active\nsecure_boot=enabled\n' >"$test_tmp/store/state"
-out=$(run_reset_main)
-[[ $out == *"Fristad Secure Boot is enabled"* ]] || fail "factory reset refused when secure_boot=enabled" "$out"
-printf 'phase=active\n' >"$test_tmp/store/state"
-out=$(run_reset_main)
-[[ $out != *"Fristad Secure Boot is enabled"* ]] || fail "factory reset must not block non-opted-in users" "$out"
-rm -rf "$test_tmp/store"
-pass "factory reset refuses only when Fristad secure_boot=enabled"
 
 # Installed beside Windows, the factory root's fstab mounts Windows' ESP at
 # /efi and an XBOOTLDR partition at /boot. The reset reads them with the same

@@ -23,7 +23,6 @@ units=(
   fristad-migrate-notify.service
   fristad-boot-notify.service
   fristad-fcitx5.service
-  fristad-crash-watch.service
   fristad-clock-resync.timer
 )
 

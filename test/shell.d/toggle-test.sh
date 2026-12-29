@@ -208,7 +208,6 @@ assert_toggle_rejected() {
 }
 
 for cmd in \
-  fristad-toggle-crash-capture \
   fristad-toggle-notification-silencing \
   fristad-toggle-screensaver \
   fristad-toggle-suspend \

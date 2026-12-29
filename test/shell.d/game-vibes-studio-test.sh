@@ -792,35 +792,3 @@ printf '{"type":"message_update","assistantMessageEvent":{"type":"text_delta","c
 NODE
 
 pass "Game Vibes Studio enforces cross-origin isolation, auth guards, and live hot-reload"
-
-# Verify fristad-agent-make game routes straight to Game Vibes Studio --new
-# with the requested agent/local model pre-selected.
-make_tmp=$(mktemp -d)
-trap 'rm -rf "$make_tmp"' EXIT
-mkdir -p "$make_tmp/bin"
-cat >"$make_tmp/bin/fristad-games-vibes-launch" <<'SH'
-#!/bin/bash
-printf 'launch:%s\n' "$*"
-SH
-cat >"$make_tmp/bin/fristad-agent" <<'SH'
-#!/bin/bash
-printf 'agent:%s\n' "$*"
-SH
-chmod +x "$make_tmp/bin/fristad-games-vibes-launch" "$make_tmp/bin/fristad-agent"
-
-out=$(PATH="$make_tmp/bin:$PATH" "$ROOT/bin/fristad-agent-make" game)
-[[ $out == "launch:--new" ]] || fail "fristad-agent-make game: got '$out'"
-pass "fristad-agent-make game opens New Game Studio"
-
-out=$(PATH="$make_tmp/bin:$PATH" "$ROOT/bin/fristad-agent-make" --agent claude game)
-[[ $out == "launch:--new --agent claude" ]] || fail "fristad-agent-make --agent claude game: got '$out'"
-pass "fristad-agent-make --agent claude game pre-selects claude"
-
-out=$(PATH="$make_tmp/bin:$PATH" "$ROOT/bin/fristad-agent-make" --local-model qwen3.8-27b-gufo game)
-[[ $out == "launch:--new --agent local --model qwen3.8-27b-gufo" ]] || fail "fristad-agent-make --local-model game: got '$out'"
-pass "fristad-agent-make --local-model game pre-selects local model"
-
-out=$(PATH="$make_tmp/bin:$PATH" "$ROOT/bin/fristad-agent-make" --provider fireworks game)
-[[ $out == *"agent:--provider fireworks"* ]] || fail "fristad-agent-make --provider fireworks game: got '$out'"
-pass "unsupported provider still falls back to fristad-agent"
-

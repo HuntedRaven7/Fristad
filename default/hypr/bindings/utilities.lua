@@ -38,15 +38,9 @@ o.bind("SUPER + CTRL + Delete", "Toggle laptop display", "fristad-hyprland-monit
 o.bind("SUPER + CTRL + ALT + Delete", "Toggle laptop display mirroring", "fristad-hyprland-monitor-internal-mirror toggle")
 o.bind("switch:on:Lid Switch", nil, "fristad-system-lid-close", { locked = true })
 o.bind("switch:off:Lid Switch", nil, "fristad-system-lid-open", { locked = true })
--- Apple Silicon reports its lid through the SMC, under its own switch name.
-o.bind("switch:on:Apple SMC power/lid events", nil, "fristad-system-lid-close", { locked = true })
-o.bind("switch:off:Apple SMC power/lid events", nil, "fristad-system-lid-open", { locked = true })
 -- ChromeOS EC laptops (Googlebooks, Chromebooks) report their lid through cros_ec_buttons.
 o.bind("switch:on:cros_ec_buttons", nil, "fristad-system-lid-close", { locked = true })
 o.bind("switch:off:cros_ec_buttons", nil, "fristad-system-lid-open", { locked = true })
--- Device-tree laptops (Snapdragon X Elite and kin) report their lid through gpio-keys.
-o.bind("switch:on:gpio-keys", nil, "fristad-system-lid-close", { locked = true })
-o.bind("switch:off:gpio-keys", nil, "fristad-system-lid-open", { locked = true })
 
 o.bind("PRINT", "Screenshot", "fristad-capture-screenshot")
 o.bind("SUPER + CTRL + ALT + C", "Screenshot", "fristad-capture-screenshot")
@@ -121,7 +115,6 @@ o.bind("SUPER + CTRL + ALT + T", "Show time", "fristad-notification-time")
 o.bind("SUPER + CTRL + ALT + B", "Show battery remaining", "fristad-notification-battery")
 o.bind("SUPER + CTRL + ALT + W", "Toggle weather", "fristad-notification-weather")
 
-o.bind("SUPER + SHIFT + CTRL + A", "Agent", "fristad-agent --pick")
 o.bind("SUPER + CTRL + A", "Audio", { panel = "fristad.audio" })
 o.bind("SUPER + CTRL + B", "Bluetooth", { panel = "fristad.bluetooth" })
 o.bind("SUPER + CTRL + D", "Display", { panel = "fristad.monitor" })
@@ -129,7 +122,6 @@ o.bind("SUPER + CTRL + ALT + D", "Calendar", { panel = "fristad.clock" })
 o.bind("SUPER + CTRL + ALT + E", "World clock", { panel = "fristad.elsewhen" })
 o.bind("SUPER + CTRL + N", "Network", { panel = "fristad.network" })
 o.bind("SUPER + CTRL + P", "Power", { panel = "fristad.power" })
-o.bind("SUPER + CTRL + X", "Agents", { panel = "fristad.agents" })
 o.bind("SUPER + SHIFT + T", "Activity", { tui = "btop" })
 
 -- The letters above name a panel; the numbers count them. 1 is the leftmost

@@ -46,11 +46,7 @@ else
   ESP="" BOOT="" PARTITIONS_ERROR=${partitions:-fristad-boot-partitions failed}
 fi
 # The EFI architecture names the loader and the firmware's fallback path.
-if fristad-hw-aarch64; then
-  EFI_ARCH=aa64
-else
-  EFI_ARCH=x64
-fi
+EFI_ARCH=x64
 LOADER_SOURCE=/usr/lib/systemd/boot/efi/systemd-boot$EFI_ARCH.efi
 LOADER_PATH="\\EFI\\systemd\\systemd-boot$EFI_ARCH.efi"
 FALLBACK=EFI/BOOT/BOOT${EFI_ARCH^^}.EFI
@@ -97,8 +93,7 @@ state_set() { kv_set "$STORE/state" "$1" "$2"; }
 phase() { state_get phase; }
 
 # What the next login is told, and the boot that said it. The switch's own
-# notices are shown by the terminal fristad-setup-security-secure-boot reopens
-# in; a snapshot restore's by fristad-boot-notify, as the cli.json key under
+# notices are shown by fristad-boot-notify, as the cli.json key under
 # boot.notice.
 notice() {
   state_set notice_id "$(date +%s)"
@@ -274,11 +269,7 @@ esp_space_needed() {
 # --available asks only this, without root, so the menu offers the switch
 # wherever it could ever happen and --check explains the rest.
 machine_fits() {
-  if fristad-hw-aarch64-apple; then
-    problem "Apple Silicon boots through m1n1 and its own platform package, not Limine."
-  elif ! fristad-hw-x86 && ! fristad-hw-aarch64; then
-    problem "Only x86 and aarch64 machines move to systemd-boot."
-  fi
+  fristad-hw-x86 || problem "Fristad runs on x86_64 only."
   [[ -d /sys/firmware/efi ]] || problem "This machine boots in BIOS mode; systemd-boot needs UEFI."
   if grep -qi apple /sys/class/dmi/id/sys_vendor 2>/dev/null || fristad-pkg-present linux-t2; then
     problem "Intel Macs keep Limine: their firmware needs testing with systemd-boot first."
@@ -993,14 +984,6 @@ run_preflight() {
   fi
 }
 
-# The Secure Boot setup opens at the next login to say how the switch is
-# going: in the queue of the user who asked for it, through sudo too.
-queue_report() {
-  local as_user=()
-  [[ -z ${SUDO_USER:-} ]] || as_user=(runuser -u "$SUDO_USER" --)
-  "${as_user[@]}" fristad-provision-next-boot add fristad-setup-security-secure-boot-resume
-}
-
 case ${1:-} in
 confirm | revert | install | --apply) [[ -z $PARTITIONS_ERROR ]] || die "$PARTITIONS_ERROR" ;;
 esac
@@ -1048,7 +1031,6 @@ status)
 "" | --yes)
   if [[ $(phase) == "promoted" ]]; then
     as_root "$0" --apply
-    queue_report
     say "systemd-boot finishes taking over at the next boot."
     exit 0
   fi
@@ -1058,7 +1040,7 @@ status)
   fi
   if [[ ${1:-} != "--yes" ]]; then
     cat <<EOF
-Fristad moves to systemd-boot, the boot loader a Secure Boot machine needs.
+Fristad moves to systemd-boot, the boot loader with Snapper snapshot integration.
 Snapshots work as before: pick one from the boot menu (hold Space while the
 machine starts) or from System > Snapshots, and restore it from there.
 
@@ -1073,7 +1055,6 @@ EOF
   fi
   as_root "$0" --apply
   say "\nsystemd-boot is ready for its trial boot. Reboot to start it; if it doesn't come up, a reset brings back Limine."
-  queue_report
   if [[ ${1:-} != "--yes" ]] && gum confirm "Reboot now?"; then
     fristad-system reboot
   fi
