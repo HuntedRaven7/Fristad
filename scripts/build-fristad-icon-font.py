@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Build a clean Fristad icon font containing only Fristad's own mark.
+"""Build a minimal Fristad-only icon font containing just Fristad's mark.
 
-The inherited upstream icon font bundled dozens of third-party brand glyphs
-without per-glyph license records. Fristad's public v1 font ships one
-private-use glyph, U+E900, drawn from assets/fristad-mark.svg (and .notdef).
+This is an optional minimal-font generator (U+E900 from
+assets/fristad-mark.svg plus .notdef). The shipped default/fonts/fristad/fristad.ttf
+retains the full upstream brand glyph set so AI/agent launcher icons render,
+with U+E900 replaced by Fristad's mark and the family renamed to Fristad.
 
 Requires fontTools (`pip install fonttools`), used only when regenerating the
 asset, never at runtime.

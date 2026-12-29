@@ -28,7 +28,8 @@ The authoritative decisions log `workspace/fristad-hardfork/DECISIONS.md` is not
 - **Themes and wallpapers (#10)**: carry all 24 upstream Omarchy theme palettes; ship no upstream Omarchy wallpaper, intro or loop art and no videos. Wallpapers are a clean composite: original procedural art generated from each `colors.toml` (`scripts/generate-theme-wallpapers.py`) plus a small curated, pinned set of CC0/MIT procedural stills for rose-pine, tokyo-night and catppuccin (`themes/wallpapers/CREDITS.md`). All 24 `preview.png` files are regenerated with Fristad branding.
 - **Versioning and cadence (#12)**: own `0.x` → `1.0` numbering, tagged when-ready.
 - **Security contact (#11)**: GitHub private vulnerability reporting only; no dedicated security email for v1.
-- **Game Vibes Studio (#13)**: cut outright — studio server, launcher, bundled studio games, menu rows and tests removed with the agent layer.
+- **AI/agent features (corrected 2026-12-29)**: keep all AI/agent features — agent commands, local models, agent skills, AI app installers, AI launcher rows/keybindings/bar widgets and the full brand-glyph icon font with Fristad's `U+E900` mark. Only AI-generated backgrounds and Game Vibes Studio were removed; the earlier blanket agent-layer excision is reversed.
+- **Game Vibes Studio (#13)**: cut outright — studio server, launcher, bundled studio games, menu rows and tests removed.
 - **mise in `ujust update` (#9)**: keep `mise up`, non-fatal.
 - **Orphan removal (#9)**: auto-remove native orphans only; exclude foreign/AUR packages.
 - **Acceptance/graphical tests (#12)**: keep `test/acceptance.d/` for VM-only release checks; core CI stays non-compositor tests.
