@@ -4,6 +4,20 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
+# hyprctl is not installed on minimal CI hosts; a stub that returns 4 when no
+# compositor socket exists still exercises the shell's quoting of layout names.
+if ! command -v hyprctl >/dev/null 2>&1; then
+  stub_dir=$(mktemp -d)
+  trap 'rm -rf "$stub_dir"' EXIT
+  cat >"$stub_dir/hyprctl" <<'STUB'
+#!/bin/bash
+[[ -S ${XDG_RUNTIME_DIR:?}/hypr/${HYPRLAND_INSTANCE_SIGNATURE:?}/.socket.sock ]] || exit 4
+exit 0
+STUB
+  chmod +x "$stub_dir/hyprctl"
+  export PATH="$stub_dir:$PATH"
+fi
+
 run_node_test <<'JS'
 const model = requireFromRoot('shell/plugins/bar/widgets/KeyboardLayoutModel.js')
 

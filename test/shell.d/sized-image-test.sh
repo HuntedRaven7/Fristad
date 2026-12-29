@@ -17,6 +17,10 @@ if [[ -z $qml_test_runner ]]; then
   skip "qt6 qmltestrunner not found; skipping sized image tests"
   exit 0
 fi
+if [[ ! -d /usr/lib/qt6/qml/QtQuick ]]; then
+  skip "QtQuick QML runtime not installed; skipping sized image tests"
+  exit 0
+fi
 
 output=$(QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software "$qml_test_runner" -input "$SHELL_TEST_DIR/sized-image/qml" -o -,txt 2>&1) ||
   fail "sized images decode at the size they are drawn" "$output"

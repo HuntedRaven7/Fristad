@@ -30,7 +30,7 @@ exec docker run --rm \
         bash coreutils diffutils findutils gawk grep sed util-linux procps-ng \
         git perl jq ripgrep python python-gobject nodejs npm \
         libarchive lua imagemagick socat tmux libxkbcommon glib2 dbus \
-        xdg-utils openssh pam systemd qt6-declarative ttf-dejavu pacman && break
+        sudo inetutils xdg-utils openssh pam systemd qt6-declarative qt6-base ttf-dejavu pacman && break
       (( attempt < 3 )) || exit 1
       echo "pacman sync failed, attempt $attempt of 3" >&2
       sleep 10
@@ -38,8 +38,10 @@ exec docker run --rm \
     # Tests expect a non-root owner user (root bypasses chmod-based guards).
     # Use the runner UID so /src stays writable without chowning host files.
     useradd -m -u 1001 -s /bin/bash tester
-    mkdir -p /tmp/ci-home
-    chown tester:tester /tmp/ci-home
+    mkdir -p /tmp/ci-home /run/user/1001
+    chown tester:tester /tmp/ci-home /run/user/1001
+    chmod 700 /run/user/1001
+    systemd-machine-id-setup
     exec setpriv --reuid=1001 --regid=1001 --clear-groups \
       env HOME=/tmp/ci-home USER=tester PATH="/usr/local/bin:/usr/bin:/bin" "$@"
   ' _ "$@"
