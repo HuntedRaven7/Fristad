@@ -1,10 +1,13 @@
 #!/bin/bash
 
-# omarchy:summary=Prevent direct pacman system upgrades from bypassing omarchy update.
+# omarchy:summary=Warn when direct pacman system upgrades bypass ujust update.
 # omarchy:hidden=true
 
 set -euo pipefail
 
+# Fristad updates run through `ujust update`; the internal helper sets this so
+# its own pacman transaction stays quiet. An explicit opt-out is kept for
+# compatibility with older scripts.
 if [[ ${OMARCHY_UPDATE_PACMAN:-} == "1" || ${OMARCHY_ALLOW_DIRECT_PACMAN:-} == "1" ]]; then
   exit 0
 fi
@@ -16,7 +19,6 @@ elif [[ -r /proc/$PPID/cmdline ]]; then
   mapfile -d '' -t pacman_args <"/proc/$PPID/cmdline" || true
 fi
 
-is_system_upgrade=0
 has_sync=0
 has_sysupgrade=0
 
@@ -37,28 +39,25 @@ for arg in "${pacman_args[@]}"; do
   esac
 done
 
-if (( has_sync && has_sysupgrade )); then
-  is_system_upgrade=1
-fi
-
-(( is_system_upgrade )) || exit 0
+(( has_sync && has_sysupgrade )) || exit 0
 
 cat >&2 <<'MESSAGE'
 
-Woah partner...
+Heads up...
 
-This looks like a direct pacman system upgrade. Omarchy updates should normally
+This looks like a direct pacman system upgrade. Fristad updates should normally
 run through:
 
-  omarchy update
+  ujust update
 
-That path handles the update transcript, snapshot, keyrings, package upgrade,
-migrations, post-update hooks, shell update state, and restart checks together.
+That path takes a Snapper snapshot first, then handles the package upgrade,
+Flatpak and AUR updates, migrations, post-update hooks, and restart checks
+together. Rolling Arch packages are the safety net's job: the snapshot is how
+you roll back if this transaction breaks the system.
 
-If you really meant to bypass Omarchy for this transaction, rerun pacman with:
-
-  sudo env OMARCHY_ALLOW_DIRECT_PACMAN=1 pacman -Syu
+This is a warning only — the transaction will continue. If it goes wrong, boot
+a Snapper snapshot to recover.
 
 MESSAGE
 
-exit 1
+exit 0
