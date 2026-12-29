@@ -8,7 +8,6 @@ import Quickshell.Io
 import qs.Commons
 import qs.Commons as Commons
 
-import "plugins/bar"
 import "services"
 
 ShellRoot {
@@ -39,6 +38,20 @@ ShellRoot {
   readonly property string shellPath: fristadPath + "/shell"
   readonly property string defaultsPath: fristadPath + "/config/fristad/shell.json"
   readonly property string userConfigPath: home + "/.config/fristad/shell.json"
+  readonly property string defaultBarTomlPath: fristadPath + "/config/fristad/bar.toml"
+  readonly property string userBarTomlPath: home + "/.config/fristad/bar.toml"
+  // Parsed bar.toml, always a complete settings object: an absent, empty, or
+  // invalid file yields the built-in defaults rather than breaking the shell.
+  // Bound synchronously to WatchedFile.text so the first bar layout is already
+  // the configured one, with no startup widget churn.
+  property var barTomlSettings: {
+    var userText = userBarTomlFile.text
+    var text = userText.trim() ? userText : defaultBarTomlFile.text
+    var parsed = BarConfig.parse(text)
+    for (var i = 0; i < parsed.errors.length; i++)
+      console.warn("bar.toml: " + parsed.errors[i] + "; falling back to defaults where needed")
+    return parsed.settings
+  }
 
   // Bundled fallback so the shell can start even when the default shell.json is
   // missing or unreadable. The bar config here mirrors the on-disk defaults
@@ -125,14 +138,75 @@ ShellRoot {
     persistShellConfig(copy)
   }
 
+  // bar.toml is the authoritative widget set and clock format. A user's own
+  // shell.json can still arrange widgets by hand, but disabled widget toggles
+  // always win and the updates indicator is never shown (issue #37).
   function effectiveBarConfig() {
     var config = shellConfig
-    return config && Util.isPlainObject(config.bar) ? config.bar : builtinShellConfig.bar
+    var bar = config && Util.isPlainObject(config.bar) ? config.bar : builtinShellConfig.bar
+    var result = {}
+    for (var key in bar) result[key] = bar[key]
+
+    var settings = barTomlSettings
+    var userCustom = shellConfig !== defaultsConfig
+    var layout
+    if (userCustom && Util.isPlainObject(bar.layout)) {
+      layout = {}
+      var sections = Util.barSections
+      for (var s = 0; s < sections.length; s++) {
+        var section = sections[s]
+        var entries = Array.isArray(bar.layout[section]) ? bar.layout[section] : []
+        var kept = []
+        for (var i = 0; i < entries.length; i++) {
+          var entry = entries[i]
+          var id = Util.canonicalWidgetId(String(Util.isPlainObject(entry) ? entry.id : entry || ""))
+          if (id === "fristad.system-update") continue
+          var widgetKey = BarConfig.widgetKeyForId(id)
+          if (widgetKey && settings.widgets[widgetKey] === false) continue
+          var copy = entry
+          if (id === "fristad.clock" && Util.isPlainObject(entry) && entry.format === undefined) {
+            copy = JSON.parse(JSON.stringify(entry))
+            copy.format = settings.clock.format
+            copy.formatAlt = settings.clock.formatAlt
+          }
+          kept.push(copy)
+        }
+        layout[section] = kept
+      }
+    } else {
+      layout = BarConfig.layout(settings)
+    }
+    result.layout = layout
+    return result
   }
 
   readonly property var barConfig: effectiveBarConfig()
   onBarConfigChanged: {
     if (bar && "barConfig" in bar) bar.barConfig = shell.barConfig
+  }
+  onBarTomlSettingsChanged: {
+    if (bar && "barSettings" in bar) bar.barSettings = shell.barTomlSettings
+  }
+
+  // Synchronous reads with WatchedFile avoid the startup race between two
+  // async FileViews when a user has their own bar.toml.
+  WatchedFile {
+    id: defaultBarTomlFile
+    path: shell.defaultBarTomlPath
+  }
+
+  WatchedFile {
+    id: userBarTomlFile
+    path: shell.userBarTomlPath
+  }
+
+  // FileView can't watch a file that doesn't exist yet; watch the directory so
+  // creating or removing ~/.config/fristad/bar.toml takes effect at once.
+  FileView {
+    path: shell.home + "/.config/fristad"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: userBarTomlFile.reread()
   }
 
   FileView {
@@ -159,28 +233,42 @@ ShellRoot {
     onFileChanged: reload()
   }
 
-  Component {
-    id: builtinBarComponent
-    Bar { }
-  }
-
   Loader {
     id: barLoader
-    active: true
-    sourceComponent: builtinBarComponent
-    onLoaded: {
-      item.fristadPath = shell.fristadPath
-      item.barWidgetRegistry = shell.barWidgetRegistry
-      item.barConfig = shell.barConfig
-      item.shell = shell
-      shell.bar = item
-    }
+    onLoaded: shell.bar = item
     onActiveChanged: if (!active) shell.bar = null
+  }
+
+  // Create the bar with its settings already applied: style changes after the
+  // bar surfaces map (notably floating islands' exclusion mode) do not always
+  // re-commit to Hyprland, so bar.toml must be resolved before creation.
+  function loadBar() {
+    barLoader.setSource(Qt.resolvedUrl("plugins/bar/Bar.qml"), {
+      fristadPath: shell.fristadPath,
+      barWidgetRegistry: shell.barWidgetRegistry,
+      barConfig: shell.barConfig,
+      barSettings: shell.barTomlSettings,
+      shell: shell
+    })
   }
 
   property var bar: null
   readonly property string defaultBarId: "fristad.bar"
   readonly property string activeBarId: shell.defaultBarId
+
+  // The display panel is not part of the settled default bar, but its
+  // SUPER+CTRL+D shortcut and fristad.monitor IPC target still need to work.
+  // Keep a detached instance when it isn't placed on the bar.
+  Loader {
+    id: detachedMonitorPanel
+    active: !shell.barLayout.inBar("fristad.monitor")
+    source: shell.components.url("fristad.monitor", "barWidget")
+    onLoaded: {
+      item.bar = Qt.binding(function() { return shell.bar })
+      item.moduleName = "fristad.monitor"
+      item.settings = ({})
+    }
+  }
 
   // ------------------------------------------------------------- services
 
@@ -260,6 +348,10 @@ ShellRoot {
     if (isBarWidgetPanel(id)) {
       var summoned = shell.bar && typeof shell.bar.summonBarWidget === "function"
         && shell.bar.summonBarWidget(id)
+      if (!summoned && id === "fristad.monitor" && detachedMonitorPanel.item) {
+        detachedMonitorPanel.item.open()
+        return true
+      }
       if (!summoned) console.warn("summon: no live bar widget for:", id)
       return summoned === true
     }
@@ -284,6 +376,10 @@ ShellRoot {
     if (isBarWidgetPanel(id)) {
       var hidden = shell.bar && typeof shell.bar.hideBarWidget === "function"
         && shell.bar.hideBarWidget(id)
+      if (!hidden && id === "fristad.monitor" && detachedMonitorPanel.item) {
+        detachedMonitorPanel.item.close()
+        return true
+      }
       if (!hidden) console.warn("hide: no live bar widget for:", id)
       return hidden === true
     }
@@ -857,6 +953,7 @@ ShellRoot {
       "userConfigPath=" + shell.userConfigPath)
     shell.startServices()
     shell.initPanels()
+    shell.loadBar()
     shell.syncWidgets()
   }
 }
