@@ -2,7 +2,7 @@
 
 # fristad:summary=Start or stop screen recording
 # fristad:group=capture
-# fristad:args=[--fullscreen] [--with-desktop-audio] [--with-microphone-audio] [--with-webcam] [--webcam-device=<device>] [--webcam-size=<small|medium|large>] [--resolution=<size>] [--stop-recording] [--status]
+# fristad:args=[--fullscreen] [--with-desktop-audio] [--with-microphone-audio] [--toggle-audio] [--with-webcam] [--webcam-device=<device>] [--webcam-size=<small|medium|large>] [--resolution=<size>] [--stop-recording] [--status]
 # fristad:examples=fristad screenrecord | fristad capture screenrecording --with-desktop-audio
 # fristad:aliases=fristad screenrecord
 #
@@ -34,6 +34,11 @@ RESOLUTION=""
 FULLSCREEN="false"
 STOP_RECORDING="false"
 STATUS="false"
+TOGGLE_AUDIO="false"
+# Persisted choice made by --toggle-audio (bound to SUPER + SHIFT + CTRL + PRINT).
+# Explicit --with-* flags always win over it; no state file means no audio, as
+# before, so the default menu's "With no audio" path is unchanged.
+AUDIO_STATE_FILE="${XDG_STATE_HOME:-$HOME/.local/state}/fristad/capture/recording-audio"
 # Both of these live in the per-user runtime directory, which is 0700. What
 # RECORDING_FILE holds is read back on stop and used as a path -- ffmpeg writes
 # beside it, `mv` replaces it, and `rm -f` deletes its preview -- so a name in
@@ -69,8 +74,33 @@ for arg in "$@"; do
   --fullscreen) FULLSCREEN="true" ;;
   --stop-recording) STOP_RECORDING="true" ;;
   --status) STATUS="true" ;;
+  --toggle-audio) TOGGLE_AUDIO="true" ;;
   esac
 done
+
+if [[ $TOGGLE_AUDIO == "true" ]]; then
+  current="false"
+  [[ -f $AUDIO_STATE_FILE ]] && read -r current <"$AUDIO_STATE_FILE" || true
+  if [[ $current == "true" ]]; then
+    next="false"
+    message="Screenrecording audio off"
+  else
+    next="true"
+    message="Screenrecording audio on (desktop audio)"
+  fi
+  mkdir -p "$(dirname "$AUDIO_STATE_FILE")"
+  tmp=$(mktemp "${AUDIO_STATE_FILE}.XXXXXX")
+  printf '%s\n' "$next" >"$tmp"
+  mv -f "$tmp" "$AUDIO_STATE_FILE"
+  fristad-notification-send -g  "$message"
+  exit 0
+fi
+
+if [[ $DESKTOP_AUDIO == "false" && $MICROPHONE_AUDIO == "false" && -f $AUDIO_STATE_FILE ]]; then
+  saved_audio=""
+  read -r saved_audio <"$AUDIO_STATE_FILE" || true
+  [[ $saved_audio == "true" ]] && DESKTOP_AUDIO="true"
+fi
 
 case $WEBCAM_SIZE in
 small | medium | large) ;;
