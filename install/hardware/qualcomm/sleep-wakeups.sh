@@ -14,14 +14,14 @@
 #    wakeup is enabled. When wakeup is disabled, qcom_glink_smem masks the IRQ
 #    in suspend_noirq and drains queued messages on resume_noirq.
 
-udev_rules_dir=${OMARCHY_QUALCOMM_SLEEP_UDEV_RULES_DIR:-/etc/udev/rules.d}
-run_udev_dir=${OMARCHY_QUALCOMM_SLEEP_RUN_UDEV_DIR:-/run/udev}
-pci_devices_dir=${OMARCHY_QUALCOMM_SLEEP_PCI_DEVICES_DIR:-/sys/bus/pci/devices}
-wakeup_class_dir=${OMARCHY_QUALCOMM_SLEEP_WAKEUP_CLASS_DIR:-/sys/class/wakeup}
+udev_rules_dir=${FRISTAD_QUALCOMM_SLEEP_UDEV_RULES_DIR:-/etc/udev/rules.d}
+run_udev_dir=${FRISTAD_QUALCOMM_SLEEP_RUN_UDEV_DIR:-/run/udev}
+pci_devices_dir=${FRISTAD_QUALCOMM_SLEEP_PCI_DEVICES_DIR:-/sys/bus/pci/devices}
+wakeup_class_dir=${FRISTAD_QUALCOMM_SLEEP_WAKEUP_CLASS_DIR:-/sys/class/wakeup}
 
-if omarchy-hw-aarch64-qualcomm; then
+if fristad-hw-aarch64-qualcomm; then
   mkdir -p "$udev_rules_dir"
-  cat >"$udev_rules_dir/90-omarchy-qualcomm-sleep-wakeups.rules" <<'RULES'
+  cat >"$udev_rules_dir/90-fristad-qualcomm-sleep-wakeups.rules" <<'RULES'
 # Disable spurious deep-sleep and s2idle wakeup sources on Qualcomm Snapdragon
 # machines.
 
@@ -38,7 +38,7 @@ RULES
 
   # Apply immediately on a live booted system, skipping install chroots where
   # /run/udev is bind-mounted from the live ISO.
-  if [[ ($udev_rules_dir == "/etc/udev/rules.d" || -n ${OMARCHY_QUALCOMM_SLEEP_RUN_UDEV_DIR:-}) && -d $run_udev_dir ]] &&
+  if [[ ($udev_rules_dir == "/etc/udev/rules.d" || -n ${FRISTAD_QUALCOMM_SLEEP_RUN_UDEV_DIR:-}) && -d $run_udev_dir ]] &&
     ! systemd-detect-virt --chroot -q 2>/dev/null &&
     command -v udevadm >/dev/null 2>&1; then
     udevadm control --reload >/dev/null 2>&1 || true

@@ -4,7 +4,7 @@ o.window({ tag = "floating-window" }, { center = true })
 o.window({ tag = "floating-window" }, { size = { 875, 600 } })
 
 o.window(
-  "(org.omarchy.btop|org.omarchy.terminal|org.omarchy.bash|org.codeberg.dnkl.foot|org.gnome.NautilusPreviewer|org.gnome.Papers|Omarchy|About|TUI.float)",
+  "(org.fristad.btop|org.fristad.terminal|org.fristad.bash|org.codeberg.dnkl.foot|org.gnome.NautilusPreviewer|org.gnome.Papers|Fristad|About|TUI.float)",
   {
     tag = "+floating-window",
   }
@@ -20,12 +20,12 @@ o.window({
 }, { tag = "+floating-window" })
 
 -- The About fastfetch layout needs more columns than the standard float provides.
--- This size only covers the first launch: omarchy-launch-about measures the
+-- This size only covers the first launch: fristad-launch-about measures the
 -- rendered content, remembers the size that hugs it, and applies that as its own
 -- rule before every later launch.
-o.window("org.omarchy.about", { float = true })
-o.window("org.omarchy.about", { center = true })
-o.window("org.omarchy.about", { size = { 920, 480 } })
+o.window("org.fristad.about", { float = true })
+o.window("org.fristad.about", { center = true })
+o.window("org.fristad.about", { size = { 920, 480 } })
 
 -- Files' Space preview floats over the file manager, at the size it picks
 -- to fit the screen.

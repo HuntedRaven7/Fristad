@@ -1,6 +1,6 @@
 echo "Disable spurious PCIe Wi-Fi and ADSP GLINK sleep wakeups on the ASUS Zenbook 14 (UX3480QA)"
 
-if ! omarchy-hw-aarch64-qualcomm || ! omarchy-hw-match "UX3480QA"; then
+if ! fristad-hw-aarch64-qualcomm || ! fristad-hw-match "UX3480QA"; then
   exit 0
 fi
 
@@ -11,6 +11,6 @@ if [[ -f $rules_file ]] &&
   exit 0
 fi
 
-sudo env PATH="$PATH" OMARCHY_PATH="$OMARCHY_PATH" bash -euo pipefail -c '
-  source "$OMARCHY_PATH/install/hardware/asus/fix-asus-zenbook-14-ux3480qa-power.sh"
+sudo env PATH="$PATH" FRISTAD_PATH="$FRISTAD_PATH" bash -euo pipefail -c '
+  source "$FRISTAD_PATH/install/hardware/asus/fix-asus-zenbook-14-ux3480qa-power.sh"
 '

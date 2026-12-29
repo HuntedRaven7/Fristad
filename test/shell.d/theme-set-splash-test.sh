@@ -4,24 +4,24 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-theme-set-splash hands the theme's boot splash, login screen, and
-# shutdown icon colors to omarchy-theme-set-splash-colors, letting splash_* keys
+# fristad-theme-set-splash hands the theme's boot splash, login screen, and
+# shutdown icon colors to fristad-theme-set-splash-colors, letting splash_* keys
 # take precedence over the desktop palette and falling through to Tokyo Night's
 # splash defaults.
 
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
-mkdir -p "$test_tmp/bin" "$test_tmp/home/.local/state/omarchy/current/theme"
-colors_file="$test_tmp/home/.local/state/omarchy/current/theme/colors.toml"
+mkdir -p "$test_tmp/bin" "$test_tmp/home/.local/state/fristad/current/theme"
+colors_file="$test_tmp/home/.local/state/fristad/current/theme/colors.toml"
 system_copy="$test_tmp/system-colors"
 call_log="$test_tmp/splash-colors.log"
 
-cat >"$test_tmp/bin/omarchy-theme-set-splash-colors" <<'SH'
+cat >"$test_tmp/bin/fristad-theme-set-splash-colors" <<'SH'
 #!/bin/bash
 printf '%s\n' "$*" >>"$TEST_CALL_LOG"
 SH
-chmod +x "$test_tmp/bin/omarchy-theme-set-splash-colors"
+chmod +x "$test_tmp/bin/fristad-theme-set-splash-colors"
 
 cat >"$test_tmp/bin/id" <<'SH'
 #!/bin/bash
@@ -38,9 +38,9 @@ run_set_splash() {
   rm -f "$system_copy"
   HOME="$test_tmp/home" \
     PATH="$test_tmp/bin:$ROOT/bin:$PATH" \
-    OMARCHY_SPLASH_COLORS_PATH="$system_copy" \
+    FRISTAD_SPLASH_COLORS_PATH="$system_copy" \
     TEST_CALL_LOG="$call_log" \
-    "$ROOT/bin/omarchy-theme-set-splash"
+    "$ROOT/bin/fristad-theme-set-splash"
 }
 
 assert_args() {
@@ -150,8 +150,8 @@ TestCase {
 EOF
   qml_out=$(QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= QT_QUICK_BACKEND=software \
     "$qml_test_runner" -import "$qml_fixture" -input "$qml_fixture/tst_splash_defaults.qml" -o -,txt 2>&1) ||
-    fail "SplashColors.qml defaults match omarchy-theme-set-splash" "$qml_out"
-  pass "SplashColors.qml defaults match omarchy-theme-set-splash"
+    fail "SplashColors.qml defaults match fristad-theme-set-splash" "$qml_out"
+  pass "SplashColors.qml defaults match fristad-theme-set-splash"
 else
   skip "Qt6 qmltestrunner not found; skipping SplashColors.qml default check"
 fi
@@ -163,30 +163,30 @@ rm -f "$test_tmp/shutdown.png"
 : >"$call_log"
 HOME="$test_tmp/home" \
   PATH="$test_tmp/bin:$ROOT/bin:$PATH" \
-  OMARCHY_SPLASH_COLORS_PATH="$system_copy" \
+  FRISTAD_SPLASH_COLORS_PATH="$system_copy" \
   TEST_CALL_LOG="$call_log" \
-  "$ROOT/bin/omarchy-theme-set-splash"
-assert_args "matching system colors without shutdown.png still call omarchy-theme-set-splash-colors" "1a1b26 c0caf5 a8cd76 f7768e"
+  "$ROOT/bin/fristad-theme-set-splash"
+assert_args "matching system colors without shutdown.png still call fristad-theme-set-splash-colors" "1a1b26 c0caf5 a8cd76 f7768e"
 
 # Already-matching system copy and shutdown icon skip the privileged write.
 touch "$test_tmp/shutdown.png"
 : >"$call_log"
 HOME="$test_tmp/home" \
   PATH="$test_tmp/bin:$ROOT/bin:$PATH" \
-  OMARCHY_SPLASH_COLORS_PATH="$system_copy" \
+  FRISTAD_SPLASH_COLORS_PATH="$system_copy" \
   TEST_CALL_LOG="$call_log" \
-  "$ROOT/bin/omarchy-theme-set-splash"
-assert_args "matching system colors and shutdown.png skip calling omarchy-theme-set-splash-colors" ""
+  "$ROOT/bin/fristad-theme-set-splash"
+assert_args "matching system colors and shutdown.png skip calling fristad-theme-set-splash-colors" ""
 
-# Direct tests of omarchy-theme-set-splash-icon.
+# Direct tests of fristad-theme-set-splash-icon.
 icon_amber="$test_tmp/amber.png"
 icon_blue="$test_tmp/blue.png"
-"$ROOT/bin/omarchy-theme-set-splash-icon" e68e0d "$icon_amber"
-"$ROOT/bin/omarchy-theme-set-splash-icon" "#205EA6" "$icon_blue"
-if "$ROOT/bin/omarchy-theme-set-splash-icon" not-hex "$test_tmp/bad.png" 2>/dev/null; then
-  fail "omarchy-theme-set-splash-icon rejects invalid hex input"
+"$ROOT/bin/fristad-theme-set-splash-icon" e68e0d "$icon_amber"
+"$ROOT/bin/fristad-theme-set-splash-icon" "#205EA6" "$icon_blue"
+if "$ROOT/bin/fristad-theme-set-splash-icon" not-hex "$test_tmp/bad.png" 2>/dev/null; then
+  fail "fristad-theme-set-splash-icon rejects invalid hex input"
 fi
-pass "omarchy-theme-set-splash-icon rejects invalid hex input"
+pass "fristad-theme-set-splash-icon rejects invalid hex input"
 
 amber_bands=$(python3 - "$icon_amber" "$icon_blue" <<'PY'
 import struct, sys, zlib
@@ -225,8 +225,8 @@ assert b > r and b >= 50, f"dark accent bottom band too dim: {(r, g, b)}"
 
 print(" ".join(f"#{r:02x}{g:02x}{b:02x}" for r, g, b in bands))
 PY
-) || fail "omarchy-theme-set-splash-icon output check failed"
-pass "omarchy-theme-set-splash-icon renders a crisp 180x180 five-band PNG and keeps dark accents legible"
+) || fail "fristad-theme-set-splash-icon output check failed"
+pass "fristad-theme-set-splash-icon renders a crisp 180x180 five-band PNG and keeps dark accents legible"
 
 # Logo.qml shades the login/boot wordmark into the same five bands as the
 # shutdown icon, and handles achromatic accents (where hslHue is -1).
@@ -282,22 +282,22 @@ Item {
 EOF
   qml_out=$(QT_QPA_PLATFORM=offscreen QT_QPA_PLATFORMTHEME= QT_QUICK_BACKEND=software \
     "$qml_test_runner" -import "$qml_fixture" -input "$qml_fixture/tst_splash_logo.qml" -o -,txt 2>&1) ||
-    fail "Logo.qml renders the same five bands as omarchy-theme-set-splash-icon" "$qml_out"
-  pass "Logo.qml renders the same five bands as omarchy-theme-set-splash-icon"
+    fail "Logo.qml renders the same five bands as fristad-theme-set-splash-icon" "$qml_out"
+  pass "Logo.qml renders the same five bands as fristad-theme-set-splash-icon"
 else
   skip "Qt6 qmltestrunner not found; skipping Logo.qml five-band check"
 fi
 
-# Exercise the real omarchy-theme-set-splash-colors in an isolated mount
+# Exercise the real fristad-theme-set-splash-colors in an isolated mount
 # namespace so we verify shutdown.png publishing, permissions, and atomic
-# symlink replacement without touching /var/lib/omarchy/login or the ESP.
+# symlink replacement without touching /var/lib/fristad/login or the ESP.
 if (( EUID == 0 )) || unshare --user --map-root-user --mount true 2>/dev/null; then
   ns_dir="$test_tmp/ns-login"
   ns_boot="$test_tmp/ns-boot"
   ns_bin="$test_tmp/ns-local-bin"
   ns_decoy="$test_tmp/decoy-target"
   mkdir -p "$ns_dir" "$ns_boot" "$ns_bin"
-  ln -s "$ROOT/bin/omarchy-theme-set-splash-icon" "$ns_bin/omarchy-theme-set-splash-icon"
+  ln -s "$ROOT/bin/fristad-theme-set-splash-icon" "$ns_bin/fristad-theme-set-splash-icon"
   printf 'untouched' >"$ns_decoy"
   ln -s "$ns_decoy" "$ns_dir/shutdown.png"
 
@@ -313,7 +313,7 @@ if (( EUID == 0 )) || unshare --user --map-root-user --mount true 2>/dev/null; t
 
   # Keep the namespace isolated from any host systemd-boot /efi mount and let
   # the bind-mounted scratch ESP satisfy the msdos filesystem check.
-  printf '#!/bin/bash\necho limine\n' >"$ns_bin/omarchy-boot-backend"
+  printf '#!/bin/bash\necho limine\n' >"$ns_bin/fristad-boot-backend"
   cat >"$ns_bin/stat" <<EOF
 #!/bin/bash
 if [[ "\$*" == "-f -c %T $ns_esp" ]]; then
@@ -322,7 +322,7 @@ if [[ "\$*" == "-f -c %T $ns_esp" ]]; then
 fi
 exec /usr/bin/stat "\$@"
 EOF
-  chmod +x "$ns_bin/omarchy-boot-backend" "$ns_bin/stat"
+  chmod +x "$ns_bin/fristad-boot-backend" "$ns_bin/stat"
 
   run_in_ns() {
     local bg=$1 fg=$2 accent=$3 err=$4
@@ -331,47 +331,47 @@ EOF
       unshare_cmd=(unshare --user --map-root-user --mount)
     fi
     "${unshare_cmd[@]}" bash -euo pipefail -c '
-      mount --bind "$1" /var/lib/omarchy/login
+      mount --bind "$1" /var/lib/fristad/login
       mount --bind "$2" "$3"
       mount --bind "$4" /usr/local/bin
       "$5" "$6" "$7" "$8" "$9"
-    ' _ "$ns_dir" "$ns_boot" "$ns_esp" "$ns_bin" "$ROOT/bin/omarchy-theme-set-splash-colors" "$bg" "$fg" "$accent" "$err"
+    ' _ "$ns_dir" "$ns_boot" "$ns_esp" "$ns_bin" "$ROOT/bin/fristad-theme-set-splash-colors" "$bg" "$fg" "$accent" "$err"
   }
 
-  if [[ -d /var/lib/omarchy/login && -d $ns_esp && -d /usr/local/bin ]]; then
+  if [[ -d /var/lib/fristad/login && -d $ns_esp && -d /usr/local/bin ]]; then
     run_in_ns 1a1b26 c0caf5 e68e0d f7768e
 
     [[ -f $ns_dir/shutdown.png && ! -L $ns_dir/shutdown.png ]] || fail "shutdown.png is a regular file replacing any symlink"
     [[ $(cat "$ns_decoy") == "untouched" ]] || fail "symlink target at shutdown.png is not overwritten"
     [[ $(stat -c %a "$ns_dir/shutdown.png") == "644" ]] || fail "shutdown.png is mode 0644"
-    cmp -s "$icon_amber" "$ns_dir/shutdown.png" || fail "omarchy-theme-set-splash-colors writes the icon from omarchy-theme-set-splash-icon"
-    pass "omarchy-theme-set-splash-colors atomically publishes mode 0644 shutdown.png without following symlinks"
+    cmp -s "$icon_amber" "$ns_dir/shutdown.png" || fail "fristad-theme-set-splash-colors writes the icon from fristad-theme-set-splash-icon"
+    pass "fristad-theme-set-splash-colors atomically publishes mode 0644 shutdown.png without following symlinks"
 
     # A failing icon render must return non-zero, remove its temp file, and mark
     # colors for retry so the next theme switch tries again.
-    rm -f "$ns_bin/omarchy-theme-set-splash-icon"
-    printf '#!/bin/bash\nexit 1\n' >"$ns_bin/omarchy-theme-set-splash-icon"
-    chmod +x "$ns_bin/omarchy-theme-set-splash-icon"
+    rm -f "$ns_bin/fristad-theme-set-splash-icon"
+    printf '#!/bin/bash\nexit 1\n' >"$ns_bin/fristad-theme-set-splash-icon"
+    chmod +x "$ns_bin/fristad-theme-set-splash-icon"
     if run_in_ns 1a1b26 c0caf5 e68e0d f7768e 2>/dev/null; then
-      fail "omarchy-theme-set-splash-colors fails when icon rendering fails"
+      fail "fristad-theme-set-splash-colors fails when icon rendering fails"
     fi
     [[ -z $(find "$ns_dir" -maxdepth 1 -name '.shutdown.png.*') ]] || fail "failed icon render removes its staged temp file"
     grep -q '^# ' "$ns_dir/colors" || fail "failed icon render adds a retry comment to colors"
     pass "failed icon render returns non-zero, cleans up staged temp file, and marks colors for retry"
   else
-    skip "/var/lib/omarchy/login or $ns_esp missing; skipping real shutdown.png publishing test"
+    skip "/var/lib/fristad/login or $ns_esp missing; skipping real shutdown.png publishing test"
   fi
 else
   skip "unshare mount namespace unavailable; skipping real shutdown.png publishing test"
 fi
 
-# omarchy-theme-set-splash-colors resolves the ESP on both Limine and
+# fristad-theme-set-splash-colors resolves the ESP on both Limine and
 # systemd-boot, including free-space /efi mounts and varied ESP_PATH syntax.
 awk '
   /^resolve_esp\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-theme-set-splash-colors" >"$test_tmp/resolve_esp.sh"
+' "$ROOT/bin/fristad-theme-set-splash-colors" >"$test_tmp/resolve_esp.sh"
 
 resolve_esp_case() {
   bash -c '
@@ -396,17 +396,17 @@ printf 'ESP_PATH=/first\nESP_PATH=/second\n' >"$test_tmp/limine-dup.conf"
 [[ $(resolve_esp_case "" limine "$test_tmp/limine-dup.conf") == /second ]] || fail "limine uses the last ESP_PATH entry"
 [[ $(resolve_esp_case vfat limine "$test_tmp/missing") == /boot ]] || fail "limine without config defaults ESP to /boot"
 [[ $(resolve_esp_case vfat none "$test_tmp/missing") == /boot ]] || fail "backend none without config defaults ESP to /boot"
-# On systemd-boot, $BOOT as omarchy-boot-partitions names it, and nothing where
+# On systemd-boot, $BOOT as fristad-boot-partitions names it, and nothing where
 # it refuses: never a guess at /efi, which may be Windows' ESP.
 systemd_boot_esp() {
-  bash -c 'source "$1"; partitions=$2; omarchy-boot-partitions() { [[ -n $partitions ]] && printf "%s\n" "$partitions"; }; resolve_esp systemd-boot "$3"' \
+  bash -c 'source "$1"; partitions=$2; fristad-boot-partitions() { [[ -n $partitions ]] && printf "%s\n" "$partitions"; }; resolve_esp systemd-boot "$3"' \
     _ "$test_tmp/resolve_esp.sh" "$1" "$test_tmp/missing"
 }
 [[ $(systemd_boot_esp $'/boot\t/boot') == /boot ]] || fail "systemd-boot writes to its ESP at /boot"
 [[ $(systemd_boot_esp $'/efi\t/efi') == /efi ]] || fail "systemd-boot writes to its ESP at /efi"
 [[ $(systemd_boot_esp $'/efi\t/boot') == /boot ]] || fail "systemd-boot writes beside the images on an XBOOTLDR partition next to Windows' ESP"
 [[ -z $(systemd_boot_esp "") ]] || fail "systemd-boot writes nowhere when the partitions can't be told"
-pass "omarchy-theme-set-splash-colors resolves the ESP on both Limine and systemd-boot"
+pass "fristad-theme-set-splash-colors resolves the ESP on both Limine and systemd-boot"
 
 # Exercise the actual ESP writer loop: two managed backends pointing at distinct
 # ESPs both receive the credential, duplicate ESPs write once, and non-FAT
@@ -415,13 +415,13 @@ awk '
   /^(publish|resolve_esp|write_esp_credentials)\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-theme-set-splash-colors" >"$test_tmp/esp_writer.sh"
+' "$ROOT/bin/fristad-theme-set-splash-colors" >"$test_tmp/esp_writer.sh"
 
 run_writer() {
   bash -c '
     set -euo pipefail
     source "$1"
-    SYSTEM_DIR=$2/system CREDENTIAL=loader/credentials/omarchy-splash.cred
+    SYSTEM_DIR=$2/system CREDENTIAL=loader/credentials/fristad-splash.cred
     colors=$(printf "background=#112233\nforeground=#aabbcc\naccent=#445566\nerror=#ff0011")
     staged=""
     eval "$3"
@@ -436,9 +436,9 @@ run_writer '
   stat() { echo msdos; }
   write_esp_credentials "'"$test_tmp"'/limine-multi.conf" limine systemd-boot
 ' || fail "two managed backends with distinct ESPs write both"
-grep -qx 'background=#112233' "$test_tmp/esp-limine/loader/credentials/omarchy-splash.cred" ||
+grep -qx 'background=#112233' "$test_tmp/esp-limine/loader/credentials/fristad-splash.cred" ||
   fail "limine ESP received splash credential"
-grep -qx 'background=#112233' "$test_tmp/esp-sboot/loader/credentials/omarchy-splash.cred" ||
+grep -qx 'background=#112233' "$test_tmp/esp-sboot/loader/credentials/fristad-splash.cred" ||
   fail "systemd-boot ESP received splash credential"
 
 : >"$test_tmp/write-count.log"
@@ -457,6 +457,6 @@ if writer_err=$(run_writer '
 ' 2>&1); then
   fail "non-FAT ESP must be rejected"
 fi
-[[ $writer_err == *"is not mounted"* && ! -e $test_tmp/esp-nonfat/loader/credentials/omarchy-splash.cred ]] ||
+[[ $writer_err == *"is not mounted"* && ! -e $test_tmp/esp-nonfat/loader/credentials/fristad-splash.cred ]] ||
   fail "non-FAT ESP fails with not-mounted error and writes nothing" "$writer_err"
-pass "omarchy-theme-set-splash-colors writes every distinct vfat ESP and rejects non-FAT targets"
+pass "fristad-theme-set-splash-colors writes every distinct vfat ESP and rejects non-FAT targets"

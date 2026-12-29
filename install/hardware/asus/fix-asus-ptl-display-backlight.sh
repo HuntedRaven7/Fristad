@@ -7,6 +7,6 @@
 # Without xe.enable_dpcd_backlight=1, intel_backlight sysfs writes succeed
 # but produce no visible change; brightness is effectively binary.
 
-if omarchy-hw-asus-expertbook-b9406 || omarchy-hw-asus-zenbook-ux5406aa; then
-  omarchy-boot-cmdline set asus-ptl-display-backlight xe.enable_dpcd_backlight=1
+if fristad-hw-asus-expertbook-b9406 || fristad-hw-asus-zenbook-ux5406aa; then
+  fristad-boot-cmdline set asus-ptl-display-backlight xe.enable_dpcd_backlight=1
 fi

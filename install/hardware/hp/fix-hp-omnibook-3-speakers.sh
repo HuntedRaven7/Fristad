@@ -8,7 +8,7 @@
 # The OmniBook 3 16-ct0 (Snapdragon C1) shares the product name but not the
 # sound card; fix-hp-omnibook-3-16-ct0-speakers.sh covers it.
 
-if omarchy-hw-aarch64-qualcomm && omarchy-hw-match "OmniBook 3 Laptop" &&
-  ! omarchy-hw-match-device-tree hp,omnibook-3-16-ct0; then
-  OMARCHY_PKG_DEFER=1 omarchy-pkg-add hp-omnibook-3-audio
+if fristad-hw-aarch64-qualcomm && fristad-hw-match "OmniBook 3 Laptop" &&
+  ! fristad-hw-match-device-tree hp,omnibook-3-16-ct0; then
+  FRISTAD_PKG_DEFER=1 fristad-pkg-add hp-omnibook-3-audio
 fi

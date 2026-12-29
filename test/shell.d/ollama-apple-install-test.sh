@@ -13,12 +13,12 @@ ollama_action=$(node -e '
   const fs = require("fs")
   const path = require("path")
   const menu = require(path.join(process.env.ROOT, "shell/plugins/menu/MenuModel.js"))
-  const items = menu.parseMenuJsonc(fs.readFileSync(path.join(process.env.ROOT, "default/omarchy/omarchy-menu.jsonc"), "utf8"))
+  const items = menu.parseMenuJsonc(fs.readFileSync(path.join(process.env.ROOT, "default/fristad/fristad-menu.jsonc"), "utf8"))
   process.stdout.write(items.find(item => item.id === "install.ai.cli.ollama").action)
 ')
 
 mkdir -p "$tmp_dir/bin" "$tmp_dir/empty_sys"
-cat >"$tmp_dir/bin/omarchy-install-app" <<'SCRIPT'
+cat >"$tmp_dir/bin/fristad-install-app" <<'SCRIPT'
 #!/bin/bash
 printf '%s\n' "$2"
 SCRIPT
@@ -26,7 +26,7 @@ cat >"$tmp_dir/bin/uname" <<'SCRIPT'
 #!/bin/bash
 printf '%s\n' "$TEST_ARCH"
 SCRIPT
-chmod +x "$tmp_dir/bin/omarchy-install-app" "$tmp_dir/bin/uname"
+chmod +x "$tmp_dir/bin/fristad-install-app" "$tmp_dir/bin/uname"
 
 assert_ollama_package() {
   local description="$1" expected="$2" arch="${3:-x86_64}" extra_bin="${4:-}"
@@ -53,9 +53,9 @@ assert_ollama_package "Ollama installs ROCm when rocminfo is present" ollama-roc
 require_platform_fixtures "Ollama cases that can reach Apple platform detection"
 
 fake_platform "$tmp_dir/apple" aarch64-apple
-OMARCHY_PROC_ROOT="$tmp_dir/apple/proc" assert_ollama_package "Ollama installs the Vulkan build on an Apple Silicon Mac" ollama-vulkan aarch64
+FRISTAD_PROC_ROOT="$tmp_dir/apple/proc" assert_ollama_package "Ollama installs the Vulkan build on an Apple Silicon Mac" ollama-vulkan aarch64
 
 fake_platform "$tmp_dir/qualcomm" aarch64-qualcomm
-OMARCHY_PROC_ROOT="$tmp_dir/qualcomm/proc" assert_ollama_package "Ollama installs the CPU build on a Snapdragon laptop" ollama aarch64
+FRISTAD_PROC_ROOT="$tmp_dir/qualcomm/proc" assert_ollama_package "Ollama installs the CPU build on a Snapdragon laptop" ollama aarch64
 
-OMARCHY_PROC_ROOT="$tmp_dir/empty_sys" assert_ollama_package "Ollama installs the CPU build on x86_64 without GPU tools" ollama x86_64
+FRISTAD_PROC_ROOT="$tmp_dir/empty_sys" assert_ollama_package "Ollama installs the CPU build on x86_64 without GPU tools" ollama x86_64

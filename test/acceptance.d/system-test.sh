@@ -12,49 +12,49 @@ verify_core_packages() {
 
   # Without this, a missing manifest or failing lookup reads as an empty
   # package list and the audit passes having checked nothing.
-  defaults=$(omarchy-pkg-defaults) || fail "all Omarchy core packages are installed" "omarchy-pkg-defaults failed"
-  [[ -n $defaults ]] || fail "all Omarchy core packages are installed" "omarchy-pkg-defaults returned no packages"
+  defaults=$(fristad-pkg-defaults) || fail "all Fristad core packages are installed" "fristad-pkg-defaults failed"
+  [[ -n $defaults ]] || fail "all Fristad core packages are installed" "fristad-pkg-defaults returned no packages"
 
   while IFS= read -r package; do
     [[ -z $package ]] && continue
     pacman -Q "$package" >/dev/null 2>&1 || missing+=("$package")
   done <<<"$defaults"
 
-  (( ${#missing[@]} == 0 )) || fail "all Omarchy core packages are installed" "missing packages: ${missing[*]}"
-  pass "all Omarchy core packages are installed (${#missing[@]} missing)"
+  (( ${#missing[@]} == 0 )) || fail "all Fristad core packages are installed" "missing packages: ${missing[*]}"
+  pass "all Fristad core packages are installed (${#missing[@]} missing)"
 }
 
 verify_kernel_headers() {
-  local kernel=linux-omarchy
+  local kernel=linux-fristad
   local release
   release=$(uname -r)
-  omarchy-pkg-present linux-t2 && kernel=linux-t2
+  fristad-pkg-present linux-t2 && kernel=linux-t2
 
   [[ $(cat "/usr/lib/modules/$release/pkgbase") == "$kernel" ]] ||
     fail "the installed system boots the supported kernel" "$release is not $kernel"
-  omarchy-pkg-present "$kernel-headers" || fail "kernel headers are installed" "$kernel-headers is missing"
+  fristad-pkg-present "$kernel-headers" || fail "kernel headers are installed" "$kernel-headers is missing"
   [[ $(cat "/usr/lib/modules/$release/build/include/config/kernel.release") == "$release" ]] ||
     fail "headers match the running kernel" "$release has missing or mismatched headers"
   pass "the running $kernel kernel has matching headers ($release)"
 }
 
 verify_defaults() {
-  [[ $(omarchy-default-browser) == "chromium" ]] || fail "Chromium is the default browser"
+  [[ $(fristad-default-browser) == "chromium" ]] || fail "Chromium is the default browser"
   pass "Chromium is the default browser"
 
-  [[ $(omarchy-default-terminal) == "foot" ]] || fail "Foot is the default terminal"
+  [[ $(fristad-default-terminal) == "foot" ]] || fail "Foot is the default terminal"
   pass "Foot is the default terminal"
 
-  [[ $(omarchy-default-editor) == "plain" ]] || fail "Plain is the default editor"
+  [[ $(fristad-default-editor) == "plain" ]] || fail "Plain is the default editor"
   pass "Plain is the default editor"
 
-  [[ $(omarchy-theme-current) != "Unknown" ]] || fail "a current theme is configured"
+  [[ $(fristad-theme-current) != "Unknown" ]] || fail "a current theme is configured"
   pass "a current theme is configured"
 
-  [[ $(omarchy-theme-bg-current) != "Unknown" ]] || fail "a current background is configured"
+  [[ $(fristad-theme-bg-current) != "Unknown" ]] || fail "a current background is configured"
   pass "a current background is configured"
 
-  [[ -n $(omarchy-font-current) ]] || fail "a monospace font is configured"
+  [[ -n $(fristad-font-current) ]] || fail "a monospace font is configured"
   pass "a monospace font is configured"
 
   [[ $(xdg-mime query default x-scheme-handler/http) == "chromium.desktop" ]] || fail "HTTP MIME handling uses Chromium"
@@ -119,11 +119,11 @@ verify_user_setup() {
   done
   pass "XDG user directories exist"
 
-  [[ -e $HOME/.local/state/omarchy/current/theme ]] || fail "current theme state exists"
-  [[ -e $HOME/.local/state/omarchy/current/background ]] || fail "current background state exists"
-  [[ -s $HOME/.config/omarchy/shell.json ]] || fail "shell configuration exists"
-  jq empty "$HOME/.config/omarchy/shell.json" || fail "shell configuration is valid JSON"
-  pass "Omarchy user state and shell configuration exist"
+  [[ -e $HOME/.local/state/fristad/current/theme ]] || fail "current theme state exists"
+  [[ -e $HOME/.local/state/fristad/current/background ]] || fail "current background state exists"
+  [[ -s $HOME/.config/fristad/shell.json ]] || fail "shell configuration exists"
+  jq empty "$HOME/.config/fristad/shell.json" || fail "shell configuration is valid JSON"
+  pass "Fristad user state and shell configuration exist"
 }
 
 for check in verify_core_packages verify_kernel_headers verify_defaults verify_services verify_runtime_tools verify_user_setup; do

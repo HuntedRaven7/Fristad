@@ -34,10 +34,10 @@ ShellRoot {
     function hide(id) { root.hidden.push(String(id)); return true }
   }
 
-  FileView { id: result; path: Quickshell.env("OMARCHY_QML_TEST_RESULT"); atomicWrites: true }
+  FileView { id: result; path: Quickshell.env("FRISTAD_QML_TEST_RESULT"); atomicWrites: true }
 
   function load(path, props) {
-    var comp = Qt.createComponent("file://" + Quickshell.env("OMARCHY_PATH") + path)
+    var comp = Qt.createComponent("file://" + Quickshell.env("FRISTAD_PATH") + path)
     if (comp.status !== Component.Ready) { check(false, path + " loads: " + comp.errorString()); return null }
     return comp.createObject(root, props)
   }
@@ -50,14 +50,14 @@ ShellRoot {
     if (!dock) { finish(); return }
 
     library.beginLaunchFeedback("Agent")
-    dock.launches = { "omarchy-agent": { at: Date.now(), windows: 0 } }
+    dock.launches = { "fristad-agent": { at: Date.now(), windows: 0 } }
 
     fakeBar.activePopout = null
     fakeBar.activePopoutChanged()
-    check(dock.isLaunching("omarchy-agent"), "a bar panel closing leaves the dock pulse alone")
+    check(dock.isLaunching("fristad-agent"), "a bar panel closing leaves the dock pulse alone")
 
-    fakeBar.activePopout = { id: "omarchy.agents" }
-    check(!dock.isLaunching("omarchy-agent"), "a bar panel opening ends the dock pulse")
+    fakeBar.activePopout = { id: "fristad.agents" }
+    check(!dock.isLaunching("fristad-agent"), "a bar panel opening ends the dock pulse")
     afterDelay.start()
   }
 
@@ -65,14 +65,14 @@ ShellRoot {
     id: afterDelay
     interval: 2500
     onTriggered: {
-      root.check(root.summoned.indexOf("omarchy.osd") < 0, "the launch OSD never shows once the panel has opened: " + JSON.stringify(root.summoned))
+      root.check(root.summoned.indexOf("fristad.osd") < 0, "the launch OSD never shows once the panel has opened: " + JSON.stringify(root.summoned))
 
       // An OSD already on screen when the panel opens is taken down.
       root.library.beginLaunchFeedback("Agent")
       root.library.launchOsdOpen = true
       fakeBar.activePopout = null
-      fakeBar.activePopout = { id: "omarchy.agents" }
-      root.check(!root.library.launchOsdOpen && root.hidden.indexOf("omarchy.osd") >= 0, "a bar panel opening takes down a launch OSD already on screen")
+      fakeBar.activePopout = { id: "fristad.agents" }
+      root.check(!root.library.launchOsdOpen && root.hidden.indexOf("fristad.osd") >= 0, "a bar panel opening takes down a launch OSD already on screen")
       root.finish()
     }
   }

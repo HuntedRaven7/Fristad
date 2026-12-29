@@ -9,13 +9,13 @@
 # Broadwell and later Core/Arc gens use intel-media-driver. GM45 through
 # Haswell, plus CherryView/Braswell, use libva-intel-driver (i965). Pre-GM45
 # chipset graphics have no package. A machine that needs both (Haswell iGPU
-# plus a later Intel GPU) gets both packages. See omarchy-hw-intel-vaapi-driver.
+# plus a later Intel GPU) gets both packages. See fristad-hw-intel-vaapi-driver.
 
 while IFS= read -r driver; do
   [[ -n $driver ]] || continue
   if [[ $driver == "intel-media-driver" ]]; then
-    OMARCHY_PKG_DEFER=1 omarchy-pkg-add intel-media-driver libvpl vpl-gpu-rt
+    FRISTAD_PKG_DEFER=1 fristad-pkg-add intel-media-driver libvpl vpl-gpu-rt
   elif [[ $driver == "libva-intel-driver" ]]; then
-    OMARCHY_PKG_DEFER=1 omarchy-pkg-add libva-intel-driver
+    FRISTAD_PKG_DEFER=1 fristad-pkg-add libva-intel-driver
   fi
-done < <(omarchy-hw-intel-vaapi-driver || true)
+done < <(fristad-hw-intel-vaapi-driver || true)

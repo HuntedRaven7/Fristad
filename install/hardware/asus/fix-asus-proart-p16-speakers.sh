@@ -6,6 +6,6 @@
 # carries ASUS's tuning for it. It runs before speaker-tuning.sh, like the
 # P14's, so a voicing that assumes the amplifiers have it can match.
 
-if omarchy-hw-aarch64-n1x && omarchy-hw-match "H7607BA"; then
-  omarchy-pkg-add asus-proart-p16-audio
+if fristad-hw-aarch64-n1x && fristad-hw-match "H7607BA"; then
+  fristad-pkg-add asus-proart-p16-audio
 fi

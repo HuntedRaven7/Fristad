@@ -7,40 +7,40 @@ source "$(dirname "$0")/base-test.sh"
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
-test_root="$test_tmp/omarchy"
+test_root="$test_tmp/fristad"
 test_home="$test_tmp/home"
 stub_bin="$test_tmp/bin"
 mkdir -p "$test_root/migrations" "$test_home" "$stub_bin"
 
-cat >"$stub_bin/omarchy-notification-dismiss" <<'SH'
+cat >"$stub_bin/fristad-notification-dismiss" <<'SH'
 #!/bin/bash
 printf '%s\n' "$1" >>"$TEST_DISMISSALS"
 SH
-chmod +x "$stub_bin/omarchy-notification-dismiss"
+chmod +x "$stub_bin/fristad-notification-dismiss"
 
 cat >"$test_root/migrations/100-first.sh" <<'SH'
-[[ $OMARCHY_PATH == "$TEST_EXPECTED_OMARCHY_PATH" ]]
+[[ $FRISTAD_PATH == "$TEST_EXPECTED_FRISTAD_PATH" ]]
 echo first >>"$TEST_CALLS"
 SH
 cat >"$test_root/migrations/200-second.sh" <<'SH'
-[[ $OMARCHY_PATH == "$TEST_EXPECTED_OMARCHY_PATH" ]]
+[[ $FRISTAD_PATH == "$TEST_EXPECTED_FRISTAD_PATH" ]]
 echo second >>"$TEST_CALLS"
 SH
 
 calls="$test_tmp/calls"
 dismissals="$test_tmp/dismissals"
 
-# $1 is HOME, $2 is OMARCHY_PATH; the rest are omarchy-migrate's arguments.
+# $1 is HOME, $2 is FRISTAD_PATH; the rest are fristad-migrate's arguments.
 run_migrate() {
   local home="$1" root="$2"
   shift 2
   HOME="$home" \
-  OMARCHY_PATH="$root" \
+  FRISTAD_PATH="$root" \
   PATH="$stub_bin:$ROOT/bin:$PATH" \
-  TEST_EXPECTED_OMARCHY_PATH="$root" \
+  TEST_EXPECTED_FRISTAD_PATH="$root" \
   TEST_CALLS="${TEST_CALLS:-$calls}" \
   TEST_DISMISSALS="$dismissals" \
-    "$ROOT/bin/omarchy-migrate" "$@"
+    "$ROOT/bin/fristad-migrate" "$@"
 }
 
 if ! run_migrate "$test_home" "$test_root" --pending >"$test_tmp/pending.out"; then
@@ -53,11 +53,11 @@ pass "migration runner detects pending migrations"
 run_migrate "$test_home" "$test_root" >"$test_tmp/first-run.out"
 [[ $(sed -n '1p' "$calls") == "first" ]] || fail "migration runner runs first migration"
 [[ $(sed -n '2p' "$calls") == "second" ]] || fail "migration runner runs second migration"
-[[ -f $test_home/.local/state/omarchy/migrations/100-first.sh ]] || fail "migration runner records first migration marker"
-[[ -f $test_home/.local/state/omarchy/migrations/200-second.sh ]] || fail "migration runner records second migration marker"
+[[ -f $test_home/.local/state/fristad/migrations/100-first.sh ]] || fail "migration runner records first migration marker"
+[[ -f $test_home/.local/state/fristad/migrations/200-second.sh ]] || fail "migration runner records second migration marker"
 pass "migration runner runs all migrations"
 
-grep -Fx 'Omarchy Migrations' "$dismissals" >/dev/null || fail "migration runner dismisses migration notifications"
+grep -Fx 'Fristad Migrations' "$dismissals" >/dev/null || fail "migration runner dismisses migration notifications"
 pass "migration runner clears completed migration notifications"
 
 run_migrate "$test_home" "$test_root" >"$test_tmp/second-run.out"
@@ -70,7 +70,7 @@ fi
 [[ ! -s $test_tmp/not-pending.out ]] || fail "migration runner --pending stays quiet without pending migrations"
 pass "migration runner detects no pending migrations"
 
-failure_root="$test_tmp/failure-omarchy"
+failure_root="$test_tmp/failure-fristad"
 failure_home="$test_tmp/failure-home"
 mkdir -p "$failure_root/migrations" "$failure_home"
 
@@ -85,12 +85,12 @@ run_migrate "$failure_home" "$failure_root" >"$test_tmp/failure.out" 2>"$test_tm
 failure_status=$?
 set -e
 (( failure_status != 0 )) || fail "migration runner exits non-zero when a migration fails"
-[[ ! -f $failure_home/.local/state/omarchy/migrations/500-fail.sh ]] || fail "migration runner does not mark failed migration complete"
+[[ ! -f $failure_home/.local/state/fristad/migrations/500-fail.sh ]] || fail "migration runner does not mark failed migration complete"
 grep -q '^before-fail$' "$calls" || fail "migration runner started failing migration"
 ! grep -q '^after-fail$' "$calls" || fail "migration runner stops failing migration under strict mode"
 pass "migration runner does not mark failed migrations complete"
 
-deferred_root="$test_tmp/deferred-omarchy"
+deferred_root="$test_tmp/deferred-fristad"
 deferred_home="$test_tmp/deferred-home"
 deferred_calls="$test_tmp/deferred-calls"
 mkdir -p "$deferred_root/migrations" "$deferred_home"
@@ -108,11 +108,11 @@ TEST_CALLS="$deferred_calls" run_migrate "$deferred_home" "$deferred_root" >"$te
   fail "a migration waiting on a package does not fail the run"
 grep -qx waiting "$deferred_calls" || fail "migration runner started the waiting migration"
 ! grep -qx later "$deferred_calls" || fail "a waiting migration holds back the rest of the queue"
-[[ ! -e $deferred_home/.local/state/omarchy/migrations/100-waiting.sh ]] || fail "a waiting migration stays pending"
+[[ ! -e $deferred_home/.local/state/fristad/migrations/100-waiting.sh ]] || fail "a waiting migration stays pending"
 [[ ! -s $dismissals ]] || fail "a waiting migration keeps the pending-migrations reminder"
 pass "migration runner defers a migration that exits 75"
 
-stdin_root="$test_tmp/stdin-omarchy"
+stdin_root="$test_tmp/stdin-fristad"
 stdin_home="$test_tmp/stdin-home"
 stdin_calls="$test_tmp/stdin-calls"
 mkdir -p "$stdin_root/migrations" "$stdin_home"
@@ -132,15 +132,15 @@ grep -q '^reader:migration input$' "$stdin_calls" ||
   fail "migration runner preserves the caller's stdin for a migration" "$(cat "$stdin_calls")"
 grep -q '^after-reader$' "$stdin_calls" ||
   fail "a migration reading stdin does not swallow later queue entries" "$(cat "$stdin_calls")"
-[[ -f $stdin_home/.local/state/omarchy/migrations/100-reader.sh &&
-  -f $stdin_home/.local/state/omarchy/migrations/200-after.sh ]] ||
+[[ -f $stdin_home/.local/state/fristad/migrations/100-reader.sh &&
+  -f $stdin_home/.local/state/fristad/migrations/200-after.sh ]] ||
   fail "migration runner marks both stdin-isolated migrations complete"
 pass "migration queue uses a private file descriptor instead of migration stdin"
 
-# When an older omarchy-update stays in memory across pacman -Syu and a package
-# upgrade revokes temporary passwordless sudo, omarchy-migrate re-authenticates
+# When an older fristad-update stays in memory across pacman -Syu and a package
+# upgrade revokes temporary passwordless sudo, fristad-migrate re-authenticates
 # once before running pending migrations — never during --pending or standalone runs.
-sudo_root="$test_tmp/sudo-omarchy"
+sudo_root="$test_tmp/sudo-fristad"
 sudo_home="$test_tmp/sudo-home"
 sudo_calls="$test_tmp/sudo-calls"
 sudo_log="$test_tmp/sudo-log"
@@ -163,41 +163,41 @@ SH
 chmod +x "$sudo_bin/sudo"
 
 : >"$sudo_log"
-OMARCHY_UPDATE_LOGGED=1 TEST_SUDO_LOG="$sudo_log" PATH="$sudo_bin:$stub_bin:$ROOT/bin:$PATH" \
-  HOME="$sudo_home" OMARCHY_PATH="$sudo_root" TEST_EXPECTED_OMARCHY_PATH="$sudo_root" \
+FRISTAD_UPDATE_LOGGED=1 TEST_SUDO_LOG="$sudo_log" PATH="$sudo_bin:$stub_bin:$ROOT/bin:$PATH" \
+  HOME="$sudo_home" FRISTAD_PATH="$sudo_root" TEST_EXPECTED_FRISTAD_PATH="$sudo_root" \
   TEST_CALLS="$sudo_calls" TEST_DISMISSALS="$dismissals" \
-  "$ROOT/bin/omarchy-migrate" --pending >"$test_tmp/sudo-pending.out"
-[[ ! -s $sudo_log ]] || fail "omarchy-migrate --pending must not invoke sudo" "$(cat "$sudo_log")"
+  "$ROOT/bin/fristad-migrate" --pending >"$test_tmp/sudo-pending.out"
+[[ ! -s $sudo_log ]] || fail "fristad-migrate --pending must not invoke sudo" "$(cat "$sudo_log")"
 pass "migration --pending never invokes sudo even when update authorization expired"
 
 : >"$sudo_log"
 : >"$sudo_calls"
 TEST_SUDO_LOG="$sudo_log" PATH="$sudo_bin:$stub_bin:$ROOT/bin:$PATH" \
-  HOME="$sudo_home" OMARCHY_PATH="$sudo_root" TEST_EXPECTED_OMARCHY_PATH="$sudo_root" \
+  HOME="$sudo_home" FRISTAD_PATH="$sudo_root" TEST_EXPECTED_FRISTAD_PATH="$sudo_root" \
   TEST_CALLS="$sudo_calls" TEST_DISMISSALS="$dismissals" \
-  "$ROOT/bin/omarchy-migrate" >"$test_tmp/sudo-standalone.out"
-[[ ! -s $sudo_log ]] || fail "standalone omarchy-migrate must not prompt via update guard" "$(cat "$sudo_log")"
-pass "standalone omarchy-migrate leaves sudo prompts to migrations"
+  "$ROOT/bin/fristad-migrate" >"$test_tmp/sudo-standalone.out"
+[[ ! -s $sudo_log ]] || fail "standalone fristad-migrate must not prompt via update guard" "$(cat "$sudo_log")"
+pass "standalone fristad-migrate leaves sudo prompts to migrations"
 
-rm -f "$sudo_home/.local/state/omarchy/migrations/100-needs-sudo.sh"
+rm -f "$sudo_home/.local/state/fristad/migrations/100-needs-sudo.sh"
 : >"$sudo_log"
 : >"$sudo_calls"
-if OMARCHY_UPDATE_LOGGED=1 TEST_SUDO_FAIL=1 TEST_SUDO_LOG="$sudo_log" PATH="$sudo_bin:$stub_bin:$ROOT/bin:$PATH" \
-  HOME="$sudo_home" OMARCHY_PATH="$sudo_root" TEST_EXPECTED_OMARCHY_PATH="$sudo_root" \
+if FRISTAD_UPDATE_LOGGED=1 TEST_SUDO_FAIL=1 TEST_SUDO_LOG="$sudo_log" PATH="$sudo_bin:$stub_bin:$ROOT/bin:$PATH" \
+  HOME="$sudo_home" FRISTAD_PATH="$sudo_root" TEST_EXPECTED_FRISTAD_PATH="$sudo_root" \
   TEST_CALLS="$sudo_calls" TEST_DISMISSALS="$dismissals" \
-  "$ROOT/bin/omarchy-migrate" >"$test_tmp/sudo-fail.out" 2>&1; then
-  fail "omarchy-migrate must fail when re-authentication fails during an update"
+  "$ROOT/bin/fristad-migrate" >"$test_tmp/sudo-fail.out" 2>&1; then
+  fail "fristad-migrate must fail when re-authentication fails during an update"
 fi
-[[ ! -s $sudo_calls ]] || fail "omarchy-migrate ran migrations after failed re-authentication" "$(cat "$sudo_calls")"
-pass "omarchy-migrate stops before pending migrations when update re-authentication fails"
+[[ ! -s $sudo_calls ]] || fail "fristad-migrate ran migrations after failed re-authentication" "$(cat "$sudo_calls")"
+pass "fristad-migrate stops before pending migrations when update re-authentication fails"
 
 : >"$sudo_log"
 : >"$sudo_calls"
-OMARCHY_UPDATE_LOGGED=1 TEST_SUDO_LOG="$sudo_log" PATH="$sudo_bin:$stub_bin:$ROOT/bin:$PATH" \
-  HOME="$sudo_home" OMARCHY_PATH="$sudo_root" TEST_EXPECTED_OMARCHY_PATH="$sudo_root" \
+FRISTAD_UPDATE_LOGGED=1 TEST_SUDO_LOG="$sudo_log" PATH="$sudo_bin:$stub_bin:$ROOT/bin:$PATH" \
+  HOME="$sudo_home" FRISTAD_PATH="$sudo_root" TEST_EXPECTED_FRISTAD_PATH="$sudo_root" \
   TEST_CALLS="$sudo_calls" TEST_DISMISSALS="$dismissals" \
-  "$ROOT/bin/omarchy-migrate" >"$test_tmp/sudo-ok.out"
-grep -Fxq -- "-n true" "$sudo_log" || fail "omarchy-migrate did not check cached sudo during update" "$(cat "$sudo_log")"
-grep -Fxq -- "true" "$sudo_log" || fail "omarchy-migrate did not re-authenticate when update sudo expired" "$(cat "$sudo_log")"
-grep -Fxq "ran-migration" "$sudo_calls" || fail "omarchy-migrate did not run pending migration after re-auth" "$(cat "$sudo_calls")"
-pass "omarchy-migrate re-authenticates before pending migrations when update sudo expired"
+  "$ROOT/bin/fristad-migrate" >"$test_tmp/sudo-ok.out"
+grep -Fxq -- "-n true" "$sudo_log" || fail "fristad-migrate did not check cached sudo during update" "$(cat "$sudo_log")"
+grep -Fxq -- "true" "$sudo_log" || fail "fristad-migrate did not re-authenticate when update sudo expired" "$(cat "$sudo_log")"
+grep -Fxq "ran-migration" "$sudo_calls" || fail "fristad-migrate did not run pending migration after re-auth" "$(cat "$sudo_calls")"
+pass "fristad-migrate re-authenticates before pending migrations when update sudo expired"

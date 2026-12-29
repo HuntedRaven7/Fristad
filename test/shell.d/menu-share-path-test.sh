@@ -9,13 +9,13 @@ trap 'rm -rf "$tmp"' EXIT
 
 mkdir -p "$tmp/bin" "$tmp/home" "$tmp/work"
 printf '#!/bin/bash\nprintf "%%s\\n" "$*" >>"$LOG"\n' >"$tmp/bin/systemd-run"
-cp "$tmp/bin/systemd-run" "$tmp/bin/omarchy-notification-send"
+cp "$tmp/bin/systemd-run" "$tmp/bin/fristad-notification-send"
 chmod +x "$tmp/bin/"*
 
 share() {
   : >"$tmp/log"
   (cd "$tmp/work" && PATH="$tmp/bin:$ROOT/bin:$PATH" HOME="$tmp/home" LOG="$tmp/log" \
-    "$ROOT/bin/omarchy-menu-share" file "$@")
+    "$ROOT/bin/fristad-menu-share" file "$@")
 }
 
 missing="$tmp/does-not-exist"

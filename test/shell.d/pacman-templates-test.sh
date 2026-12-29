@@ -10,13 +10,13 @@ require_command pacman-conf
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-export OMARCHY_PATH="$ROOT"
+export FRISTAD_PATH="$ROOT"
 source "$ROOT/install/helpers/pacman.sh"
 
 channels="stable testing"
-templates=$(omarchy_pacman_templates)
+templates=$(fristad_pacman_templates)
 [[ $templates == "$ROOT/default/pacman" ]] || fail "templates live in default/pacman"
-[[ $(omarchy_pacman_default_channel) == stable ]] || fail "installs default to stable"
+[[ $(fristad_pacman_default_channel) == stable ]] || fail "installs default to stable"
 pass "one template directory and stable as the default channel"
 
 # pacman reads each channel config with the shared mirrorlist standing in for
@@ -37,7 +37,7 @@ pass "stable and testing point [gems] at their Gems channel, followed by Arch re
 
 mirrorlist=$(grep -E '^[[:space:]]*Server[[:space:]]*=' "$templates/mirrorlist")
 [[ -n $mirrorlist ]] || fail "the shared mirrorlist has public Arch servers"
-! grep -q 'mirror\.omarchy\.org\|pkgs\.omarchy\.org\|mirror\.omarchy\.cn' "$templates"/mirrorlist "$templates"/pacman-*.conf ||
+! grep -q 'mirror\.fristad\.org\|pkgs\.fristad\.org\|mirror\.fristad\.cn' "$templates"/mirrorlist "$templates"/pacman-*.conf ||
   fail "no upstream mirror or package host in the templates"
 while IFS= read -r server; do
   [[ $server == 'Server = https://'*'/$repo/os/$arch' ]] || fail "Arch mirror uses the public layout: $server"
@@ -46,22 +46,22 @@ done <<<"$mirrorlist"
   fail "pacman.conf templates have no hardcoded Arch mirrors"
 pass "the shared mirrorlist names public Arch mirrors only, with no upstream mirror hosts"
 
-# omarchy-version-channel names each channel from its [gems] server.
-sed "s|/etc/pacman.conf|$work/pacman.conf|g" "$ROOT/bin/omarchy-version-channel" >"$work/version-channel"
+# fristad-version-channel names each channel from its [gems] server.
+sed "s|/etc/pacman.conf|$work/pacman.conf|g" "$ROOT/bin/fristad-version-channel" >"$work/version-channel"
 for channel in $channels; do
   cp "$templates/pacman-$channel.conf" "$work/pacman.conf"
   said=$(bash "$work/version-channel")
-  [[ $said == "$channel" ]] || fail "omarchy-version-channel names $channel" "$said"
+  [[ $said == "$channel" ]] || fail "fristad-version-channel names $channel" "$said"
 done
 printf '[gems]\n# Server = https://quinn.tarxz.zip/gems/arch/stable\nServer = https://quinn.tarxz.zip/gems/arch/testing\n' >"$work/pacman.conf"
-[[ $(bash "$work/version-channel") == "testing" ]] || fail "omarchy-version-channel ignores commented-out servers"
-pass "omarchy-version-channel detects the Gems channel and ignores commented-out servers"
+[[ $(bash "$work/version-channel") == "testing" ]] || fail "fristad-version-channel ignores commented-out servers"
+pass "fristad-version-channel detects the Gems channel and ignores commented-out servers"
 
 # ── install finalization ─────────────────────────────────────────────────────
 
 finalize_bin=$work/finalize-bin
 mkdir -p "$finalize_bin"
-for command in omarchy-pkg-add pacman-key; do
+for command in fristad-pkg-add pacman-key; do
   printf '#!/bin/bash\nexit 0\n' >"$finalize_bin/$command"
 done
 chmod +x "$finalize_bin"/*
@@ -71,9 +71,9 @@ cp -r "$ROOT/install/helpers" "$finalize_root/install/"
 cp -r "$ROOT/default/pacman" "$finalize_root/default/"
 cp "$ROOT/install/post-install/pacman.sh" "$work/finalize.sh"
 target_etc='etc="${2:-/}/etc"'
-grep -Fqx "  $target_etc" "$ROOT/bin/omarchy-apply-pacman" || fail "omarchy-apply-pacman still names its target etc"
-sed "s|^  $target_etc\$|  etc=\"\${2:-$work}/etc\"|" "$ROOT/bin/omarchy-apply-pacman" >"$finalize_root/bin/omarchy-apply-pacman"
-chmod +x "$finalize_root/bin/omarchy-apply-pacman"
+grep -Fqx "  $target_etc" "$ROOT/bin/fristad-apply-pacman" || fail "fristad-apply-pacman still names its target etc"
+sed "s|^  $target_etc\$|  etc=\"\${2:-$work}/etc\"|" "$ROOT/bin/fristad-apply-pacman" >"$finalize_root/bin/fristad-apply-pacman"
+chmod +x "$finalize_root/bin/fristad-apply-pacman"
 
 if (( EUID == 0 )); then
   skip "install finalization copies the channel template and shared mirrorlist (refuses to run as root)"
@@ -84,7 +84,7 @@ for channel in stable testing "" invalid; do
   rm -rf "$work/etc"
   mkdir -p "$work/etc/pacman.d"
   printf 'offline\n' | tee "$work/etc/pacman.conf" >"$work/etc/pacman.d/mirrorlist"
-  OMARCHY_PATH=$finalize_root OMARCHY_IMAGE_ROOT=$work OMARCHY_MIRROR=$channel OMARCHY_INSTALL="$work/install" PATH="$finalize_bin:$PATH" \
+  FRISTAD_PATH=$finalize_root FRISTAD_IMAGE_ROOT=$work FRISTAD_MIRROR=$channel FRISTAD_INSTALL="$work/install" PATH="$finalize_bin:$PATH" \
     bash -e -c 'source "$1"' bash "$work/finalize.sh" >/dev/null || fail "finalization on '$channel'"
   cmp -s "$work/etc/pacman.conf" "$templates/pacman-$expected.conf" || fail "'$channel': finalization copies the $expected template"
   cmp -s "$work/etc/pacman.d/mirrorlist" "$templates/mirrorlist" || fail "'$channel': finalization copies the shared mirrorlist"
@@ -97,17 +97,17 @@ fi
 
 rm -rf "$work"
 source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
-copy_boundary_file bin/omarchy-refresh-pacman
-copy_boundary_file bin/omarchy-apply-pacman
-cat >"$SUDO_TEST_ROOT/bin/omarchy-channel-current" <<'STUB'
+copy_boundary_file bin/fristad-refresh-pacman
+copy_boundary_file bin/fristad-apply-pacman
+cat >"$SUDO_TEST_ROOT/bin/fristad-channel-current" <<'STUB'
 #!/bin/bash
 [[ ${SUDO_TEST_CHANNEL_FAIL:-0} != "1" ]] || exit 1
 echo "${SUDO_TEST_CHANNEL:-unknown}"
 STUB
-chmod +x "$SUDO_TEST_ROOT/bin/omarchy-channel-current"
+chmod +x "$SUDO_TEST_ROOT/bin/fristad-channel-current"
 
 refresh() {
-  "$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" "$@" >"$boundary_tmp/output" 2>&1
+  "$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" "$@" >"$boundary_tmp/output" 2>&1
 }
 events() {
   grep -vE '^sudo (-h|-k)$' "$SUDO_TEST_LOG" || true
@@ -134,7 +134,7 @@ expected = [
   f'step:cp -f {rendered}/mirrorlist /etc/pacman.d/mirrorlist',
 ]
 assert copies == expected, events
-hook = events.index('step:omarchy-hook pre-refresh-pacman')
+hook = events.index('step:fristad-hook pre-refresh-pacman')
 upgrade = 'step:pacman -Syyuu --noconfirm'
 assert events.index(expected[-1]) < hook < events.index(upgrade), events
 PY
@@ -160,9 +160,9 @@ pass "upstream rc and edge channels and invalid names are refused"
 
 reset_boundary
 status=0
-"$SUDO_TEST_ROOT/bin/omarchy-refresh-pacman" stable extra >"$boundary_tmp/stdout" 2>"$boundary_tmp/stderr" || status=$?
+"$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" stable extra >"$boundary_tmp/stdout" 2>"$boundary_tmp/stderr" || status=$?
 (( status == 2 )) || fail "extra arguments exit with status 2" "status $status: $(cat "$boundary_tmp/stderr")"
-grep -Fqx "Usage: omarchy refresh pacman [stable|testing]" "$boundary_tmp/stderr" ||
+grep -Fqx "Usage: fristad refresh pacman [stable|testing]" "$boundary_tmp/stderr" ||
   fail "extra arguments print usage on stderr" "$(cat "$boundary_tmp/stderr")"
 [[ ! -s $SUDO_TEST_LOG ]] || fail "extra arguments run no privileged step" "$(cat "$SUDO_TEST_LOG")"
 pass "extra arguments exit with usage and change nothing"

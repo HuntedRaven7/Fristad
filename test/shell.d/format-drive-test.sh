@@ -80,15 +80,15 @@ printf '/dev/sda\n'
 SH
 chmod +x "$work/bin/lsblk"
 
-cat >"$work/bin/omarchy-drive-select" <<'SH'
+cat >"$work/bin/fristad-drive-select" <<'SH'
 #!/bin/bash
-printf 'omarchy-drive-select %s\n' "$*" >>"$PICKER_LOG"
+printf 'fristad-drive-select %s\n' "$*" >>"$PICKER_LOG"
 printf '%s\n' "${PICKER_OUTPUT:-/dev/sda}"
 SH
-chmod +x "$work/bin/omarchy-drive-select"
+chmod +x "$work/bin/fristad-drive-select"
 
 ln -s "$(type -P grep)" "$work/bin/grep"
-unset -f lsblk omarchy-drive-select grep
+unset -f lsblk fristad-drive-select grep
 
 run_iso2sd() {
   rc=0
@@ -142,7 +142,7 @@ pass "iso2sd refuses a regular file as output target without calling sudo"
 PICKER_OUTPUT="$work/regular-target.img" run_iso2sd "$work/sample.iso"
 (( rc != 0 )) && grep -q "is not a block device" "$work/out" ||
   fail "iso2sd refuses a non-block path returned by the drive picker" "$(cat "$work/out" "$work/err")"
-grep -q '^omarchy-drive-select ' "$PICKER_LOG" ||
+grep -q '^fristad-drive-select ' "$PICKER_LOG" ||
   fail "iso2sd opens the drive picker when input is valid and no drive is given" "$(cat "$PICKER_LOG")"
 [[ ! -s $SUDO_LOG ]] || fail "iso2sd does not call sudo when picker returns a non-block path" "$(cat "$SUDO_LOG")"
 pass "iso2sd refuses a non-block path from the drive picker without calling sudo"

@@ -17,7 +17,7 @@ awk '
   /^[a-z_]+\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-boot-switch" >"$test_tmp/functions"
+' "$ROOT/bin/fristad-boot-switch" >"$test_tmp/functions"
 
 echo 0123456789abcdef0123456789abcdef >"$test_tmp/machine-id"
 echo 11111111-1111-1111-1111-111111111111 >"$test_tmp/boot-id"
@@ -27,7 +27,7 @@ run() {
   bash -c '
     set -euo pipefail
     source "$1/functions"
-    STORE=$1/store ESP=$1/esp LOADER_PATH="\\EFI\\systemd\\systemd-bootx64.efi" LOADER_LABEL="Omarchy Boot"
+    STORE=$1/store ESP=$1/esp LOADER_PATH="\\EFI\\systemd\\systemd-bootx64.efi" LOADER_LABEL="Fristad Boot"
     SNAPSHOTS=$1/snapshots MACHINE_ID_FILE=$1/machine-id BOOT_ID_FILE=${BOOT_ID_FILE:-$1/boot-id} FALLBACK=EFI/BOOT/BOOTX64.EFI LOADER_SOURCE=$1/systemd-bootx64.efi
     mkdir -p "$STORE"
     eval "$2"
@@ -47,14 +47,14 @@ printf 'default theirs\n' >"$test_tmp/esp/loader/loader.conf"
 printf 'theirs\n' >"$test_tmp/esp/EFI/Linux/other-os.efi"
 run 'backup_esp
   printf "ours\n" >"$ESP/EFI/systemd/systemd-bootx64.efi"
-  printf "default omarchy\n" >"$ESP/loader/loader.conf"
-  printf "ours\n" >"$ESP/EFI/Linux/omarchy-'"$machine"'-linux-omarchy-abc.efi"
+  printf "default fristad\n" >"$ESP/loader/loader.conf"
+  printf "ours\n" >"$ESP/EFI/Linux/fristad-'"$machine"'-linux-fristad-abc.efi"
   # A second staging, after a failed trial, must not back up the switch'"'"'s own files.
   backup_esp
   restore_esp' || fail "the revert restores the ESP"
 [[ $(<"$test_tmp/esp/EFI/systemd/systemd-bootx64.efi") == theirs ]] || fail "the other installation's loader comes back"
 [[ $(<"$test_tmp/esp/loader/loader.conf") == "default theirs" ]] || fail "the other installation's loader.conf comes back"
-[[ ! -e $test_tmp/esp/EFI/Linux/omarchy-$machine-linux-omarchy-abc.efi ]] || fail "this machine's boot images go"
+[[ ! -e $test_tmp/esp/EFI/Linux/fristad-$machine-linux-fristad-abc.efi ]] || fail "this machine's boot images go"
 [[ -f $test_tmp/esp/EFI/Linux/other-os.efi ]] || fail "the other installation's boot image stays"
 pass "a revert gives another installation back its systemd-boot files"
 
@@ -63,7 +63,7 @@ new_esp
 run 'backup_esp
   mkdir -p "$ESP/EFI/systemd" "$ESP/loader"
   printf "ours\n" >"$ESP/EFI/systemd/systemd-bootx64.efi"
-  printf "default omarchy\n" >"$ESP/loader/loader.conf"
+  printf "default fristad\n" >"$ESP/loader/loader.conf"
   restore_esp' || fail "the revert cleans a fresh ESP"
 [[ ! -e $test_tmp/esp/EFI/systemd && ! -e $test_tmp/esp/loader/loader.conf ]] || fail "systemd-boot's files leave an ESP that had none"
 pass "a revert takes systemd-boot off an ESP that had none"
@@ -129,7 +129,7 @@ pass "the finish replaces Limine's fallback loader and only Limine's"
 # and keeps the ones systemd-boot can start.
 new_esp
 mkdir -p "$test_tmp"/snapshots/{7,8,12}/snapshot
-echo image >"$test_tmp/snapshots/8/omarchy-boot-image"
+echo image >"$test_tmp/snapshots/8/fristad-boot-image"
 run 'state_set final_step snapshot
   boot_entry_for() { :; }
   notice() { :; }
@@ -146,8 +146,8 @@ run 'state_set phase trial; state_set loader_entry 0001
   started_by_systemd_boot() { :; }
   boot_current() { echo 0001; }
   live_root() { :; }
-  omarchy-boot-sync() { :; }
-  efibootmgr() { if [[ ${2:-} == --bootorder ]]; then echo "$3" >"$STORE/order"; else printf "BootOrder: 0001\nBoot0001* Omarchy Boot\n"; fi; }
+  fristad-boot-sync() { :; }
+  efibootmgr() { if [[ ${2:-} == --bootorder ]]; then echo "$3" >"$STORE/order"; else printf "BootOrder: 0001\nBoot0001* Fristad Boot\n"; fi; }
   confirm' || fail "the trial is confirmed"
 [[ $(<"$test_tmp/store/order") == 0001 ]] || fail "the boot order has no empty entry" "$(cat "$test_tmp/store/order")"
 pass "promoting the trial sets a boot order without a trailing comma"
@@ -176,7 +176,7 @@ run_gpt_preflight() {
   new_esp
   touch "$test_tmp/systemd-bootx64.efi"
   ESP_MOUNTS=$1 LSBLK_BODY=$2 run '
-    BOOT=$ESP PARTITIONS_ERROR="" OMARCHY_PROVISIONING_KEY=$1/no-provisioning-key
+    BOOT=$ESP PARTITIONS_ERROR="" FRISTAD_PROVISIONING_KEY=$1/no-provisioning-key
     problems=()
     notes=()
     machine_fits() { :; }
@@ -241,15 +241,15 @@ for mounts in "" "ext4 /dev/vda1" $'autofs systemd-1\nvfat /dev/vda1'; do
 done
 pass "preflight skips the GPT check when the ESP is not a single vfat mount"
 
-# The boot store's fstab entry copies the root's, naming @omarchy-boot; a
+# The boot store's fstab entry copies the root's, naming @fristad-boot; a
 # subvolid= the root's carries would select the root instead, so it goes.
 for root_options in subvolid=256,subvol=/@ rw,subvolid=256,subvol=/@,compress=zstd subvol=@,subvolid=256 rw,subvol=/@; do
   entry=$(run 'store_fstab_entry <<<"UUID=x / btrfs '"$root_options"' 0 0"')
   options=$(awk '{ print $4 }' <<<"$entry")
-  [[ $(awk '{ print $2 }' <<<"$entry") == /var/lib/omarchy/boot && ,$options, == *,subvol=/@omarchy-boot,* && $options != *subvolid=* ]] ||
-    fail "the store's entry selects @omarchy-boot from root options $root_options" "$entry"
+  [[ $(awk '{ print $2 }' <<<"$entry") == /var/lib/fristad/boot && ,$options, == *,subvol=/@fristad-boot,* && $options != *subvolid=* ]] ||
+    fail "the store's entry selects @fristad-boot from root options $root_options" "$entry"
 done
-pass "the boot store's fstab entry selects @omarchy-boot, never the root's subvolid"
+pass "the boot store's fstab entry selects @fristad-boot, never the root's subvolid"
 
 # backup_esp flushes the backed-up loader files and directories before
 # recording esp_backed_up=1, so a power loss never leaves the flag ahead of the
@@ -278,7 +278,7 @@ pass "backup_esp flushes loader backups before recording esp_backed_up"
 # A Limine boot while promoted fails the switch back to Limine, unless the
 # finish has begun removing Limine: then systemd-boot goes first again.
 mkdir -p "$test_tmp/bin"
-printf '#!/bin/bash\nif [[ $# == 0 ]]; then printf "Boot0001* A\\nBoot0002* B\\nBoot0004* Omarchy Boot\\n"; else echo "$*" >>"$EFI_LOG"; fi\n' >"$test_tmp/bin/efibootmgr"
+printf '#!/bin/bash\nif [[ $# == 0 ]]; then printf "Boot0001* A\\nBoot0002* B\\nBoot0004* Fristad Boot\\n"; else echo "$*" >>"$EFI_LOG"; fi\n' >"$test_tmp/bin/efibootmgr"
 chmod +x "$test_tmp/bin/efibootmgr"
 for final_step in "" packages; do
   new_esp
@@ -333,7 +333,7 @@ PATH="$test_tmp/bin:$PATH" EFI_LOG="$test_tmp/efi.log" EFI_CURRENT=0000 EFI_ORDE
     findmnt() { echo /dev/nvme0n1p2; }
     lsblk() { echo afb14d5f-1582-4ec5-8a76-a32bc3d163d5; }
     live_root() { :; }
-    omarchy-boot-sync() { :; }
+    fristad-boot-sync() { :; }
     confirm' || fail "confirm runs on a trial boot with stale BootCurrent"
 [[ $(sed -n "s/^phase=//p" "$test_tmp/store/state" | tail -1) == promoted &&
   $(sed -n "s/^notice_key=//p" "$test_tmp/store/state" | tail -1) == trialUp ]] ||
@@ -359,7 +359,7 @@ PATH="$test_tmp/bin:$PATH" EFI_LOG="$test_tmp/efi.log" EFI_CURRENT=0000 EFI_ORDE
     findmnt() { echo /dev/nvme0n1p2; }
     lsblk() { echo afb14d5f-1582-4ec5-8a76-a32bc3d163d5; }
     live_root() { :; }
-    omarchy-boot-sync() { :; }
+    fristad-boot-sync() { :; }
     confirm' 2>/dev/null || status=$?
 ((status != 0)) && [[ $(sed -n "s/^phase=//p" "$test_tmp/store/state" | tail -1) == trial && ! -s $test_tmp/efi.log ]] ||
   fail "a missing loader entry fails before writing BootOrder or promoting" "exit=$status $(cat "$test_tmp/store/state") $(cat "$test_tmp/efi.log")"
@@ -399,7 +399,7 @@ PATH="$test_tmp/bin:$PATH" EFI_LOG="$test_tmp/efi.log" EFI_FAIL=1 \
     findmnt() { echo /dev/nvme0n1p2; }
     lsblk() { echo afb14d5f-1582-4ec5-8a76-a32bc3d163d5; }
     live_root() { :; }
-    omarchy-boot-sync() { :; }
+    fristad-boot-sync() { :; }
     confirm' 2>/dev/null || status=$?
 ((status != 0)) && [[ $(sed -n "s/^phase=//p" "$test_tmp/store/state" | tail -1) == trial && ! -s $test_tmp/efi.log ]] ||
   fail "a failed efibootmgr read stops trial confirmation without promoting" "exit=$status $(cat "$test_tmp/store/state")"
@@ -427,7 +427,7 @@ for bad_case in \
       findmnt() { echo /dev/nvme0n1p2; }
       lsblk() { echo afb14d5f-1582-4ec5-8a76-a32bc3d163d5; }
       live_root() { :; }
-      omarchy-boot-sync() { :; }
+      fristad-boot-sync() { :; }
       confirm' || fail "confirm runs on mismatched loader ($bad_label)"
   [[ $(sed -n "s/^phase=//p" "$test_tmp/store/state" | tail -1) == trial && ! -s $test_tmp/efi.log ]] ||
     fail "stale BootCurrent with $bad_label must not promote" "$(cat "$test_tmp/store/state") $(cat "$test_tmp/efi.log")"
@@ -440,15 +440,15 @@ new_esp
 rm -rf "$test_tmp/xbootldr"
 mkdir -p "$test_tmp/xbootldr"
 printf 'systemd-boot\n' >"$test_tmp/systemd-bootx64.efi"
-run 'OMARCHY_BOOT_ESP=$1/esp OMARCHY_BOOT_XBOOTLDR=$1/xbootldr OMARCHY_BOOT_STORE=$STORE
-  eval "$(sed -n "/^set -euo pipefail\$/,/^die() {\$/p" "$ROOT/bin/omarchy-boot-switch" | sed "\$d")"
+run 'FRISTAD_BOOT_ESP=$1/esp FRISTAD_BOOT_XBOOTLDR=$1/xbootldr FRISTAD_BOOT_STORE=$STORE
+  eval "$(sed -n "/^set -euo pipefail\$/,/^die() {\$/p" "$ROOT/bin/fristad-boot-switch" | sed "\$d")"
   LOADER_SOURCE=$1/systemd-bootx64.efi
   findmnt() { [[ $* == *FSTYPE* ]] && echo vfat || echo "dev${*: -1}"; }; stat() { echo btrfs; }; mountpoint() { return 1; }
-  omarchy-boot-backend() { echo systemd-boot; }; omarchy-boot-partitions() { [[ -z ${PARTITIONS_REFUSE:-} ]]; }
+  fristad-boot-backend() { echo systemd-boot; }; fristad-boot-partitions() { [[ -z ${PARTITIONS_REFUSE:-} ]]; }
   create_store() { :; }; adopt_cmdline() { :; }; systemctl() { :; }; systemd-detect-virt() { return 1; }
   install_loader() { install -Dm644 "$LOADER_SOURCE" "$ESP/EFI/systemd/systemd-bootx64.efi"; }
-  omarchy-boot-rebuild() { :; }
-  omarchy-boot-sync() { echo "$*" >>"$STORE/sync"; }
+  fristad-boot-rebuild() { :; }
+  fristad-boot-sync() { echo "$*" >>"$STORE/sync"; }
   install_fresh --no-efi-register' || fail "the install runs beside an XBOOTLDR partition"
 [[ ! -e $test_tmp/esp/EFI/BOOT ]] || fail "the fallback path on Windows' ESP stays untouched" "$(find "$test_tmp/esp")"
 grep -qx windows "$test_tmp/store/sync" || fail "the install shows Windows in the menu from the first boot" "$(cat "$test_tmp/store/sync")"
@@ -457,17 +457,17 @@ pass "an install beside an XBOOTLDR partition leaves Windows' fallback loader pa
 # Another system's systemd-boot already on Windows' ESP is kept before the
 # install's loader and loader.conf replace it, once per installation.
 install_split() {
-  run 'OMARCHY_BOOT_ESP=$1/esp OMARCHY_BOOT_XBOOTLDR=$1/xbootldr OMARCHY_BOOT_STORE=$STORE
-    eval "$(sed -n "/^set -euo pipefail\$/,/^die() {\$/p" "$ROOT/bin/omarchy-boot-switch" | sed "\$d")"
+  run 'FRISTAD_BOOT_ESP=$1/esp FRISTAD_BOOT_XBOOTLDR=$1/xbootldr FRISTAD_BOOT_STORE=$STORE
+    eval "$(sed -n "/^set -euo pipefail\$/,/^die() {\$/p" "$ROOT/bin/fristad-boot-switch" | sed "\$d")"
     LOADER_SOURCE=$1/systemd-bootx64.efi
     findmnt() { [[ $* == *FSTYPE* ]] && echo vfat || echo "dev${*: -1}"; }; stat() { echo btrfs; }; mountpoint() { return 1; }
-    omarchy-boot-backend() { echo systemd-boot; }; omarchy-boot-partitions() { [[ -z ${PARTITIONS_REFUSE:-} ]]; }
+    fristad-boot-backend() { echo systemd-boot; }; fristad-boot-partitions() { [[ -z ${PARTITIONS_REFUSE:-} ]]; }
     create_store() { :; }; adopt_cmdline() { :; }; systemctl() { :; }; systemd-detect-virt() { return 1; }
     install_loader() {
       install -Dm644 "$LOADER_SOURCE" "$ESP/EFI/systemd/systemd-bootx64.efi"
-      printf "# omarchy-boot-switch\ntimeout 0\n" >"$ESP/loader/loader.conf"
+      printf "# fristad-boot-switch\ntimeout 0\n" >"$ESP/loader/loader.conf"
     }
-    omarchy-boot-rebuild() { :; }; omarchy-boot-sync() { :; }
+    fristad-boot-rebuild() { :; }; fristad-boot-sync() { :; }
     install_fresh --no-efi-register' >/dev/null
 }
 new_esp
@@ -481,45 +481,45 @@ install_split || fail "the install runs over another system's systemd-boot"
 # The same installation running again keeps the first backup, not its own files.
 install_split || fail "the install runs again in the same store"
 [[ $(<"$test_tmp/store/backup/esp/loader.conf") == "default theirs" ]] || fail "a second run doesn't back up the install's own loader.conf over the other system's"
-# Another Omarchy's loader.conf carries the same comment as this one's, but a
+# Another Fristad's loader.conf carries the same comment as this one's, but a
 # fresh store still keeps it: it's another installation's.
 rm -rf "$test_tmp/store"
-printf '# Written by omarchy-boot-switch\ndefault omarchy-89abcdef-linux.efi\n' >"$test_tmp/esp/loader/loader.conf"
-install_split || fail "the install runs over another Omarchy's systemd-boot"
-grep -qx 'default omarchy-89abcdef-linux.efi' "$test_tmp/store/backup/esp/loader.conf" ||
-  fail "another Omarchy installation's loader.conf is kept" "$(find "$test_tmp/store")"
-pass "an install over another system's systemd-boot on the ESP keeps it in the store, even another Omarchy's"
+printf '# Written by fristad-boot-switch\ndefault fristad-89abcdef-linux.efi\n' >"$test_tmp/esp/loader/loader.conf"
+install_split || fail "the install runs over another Fristad's systemd-boot"
+grep -qx 'default fristad-89abcdef-linux.efi' "$test_tmp/store/backup/esp/loader.conf" ||
+  fail "another Fristad installation's loader.conf is kept" "$(find "$test_tmp/store")"
+pass "an install over another system's systemd-boot on the ESP keeps it in the store, even another Fristad's"
 
 # Windows' fallback is safe even where the layout reads as one ESP: an ESP with
 # Windows' boot manager on it never gets the firmware's fallback loader.
 new_esp
 mkdir -p "$test_tmp/esp/EFI/Microsoft/Boot"
 printf 'windows\n' >"$test_tmp/esp/EFI/Microsoft/Boot/bootmgfw.efi"
-run 'OMARCHY_BOOT_ESP=$1/esp OMARCHY_BOOT_STORE=$STORE
-  eval "$(sed -n "/^set -euo pipefail\$/,/^die() {\$/p" "$ROOT/bin/omarchy-boot-switch" | sed "\$d")"
+run 'FRISTAD_BOOT_ESP=$1/esp FRISTAD_BOOT_STORE=$STORE
+  eval "$(sed -n "/^set -euo pipefail\$/,/^die() {\$/p" "$ROOT/bin/fristad-boot-switch" | sed "\$d")"
   LOADER_SOURCE=$1/systemd-bootx64.efi
   findmnt() { [[ $* == *FSTYPE* ]] && echo vfat || echo "dev${*: -1}"; }; stat() { echo btrfs; }; mountpoint() { return 1; }
-  omarchy-boot-backend() { echo systemd-boot; }; omarchy-boot-partitions() { [[ -z ${PARTITIONS_REFUSE:-} ]]; }
+  fristad-boot-backend() { echo systemd-boot; }; fristad-boot-partitions() { [[ -z ${PARTITIONS_REFUSE:-} ]]; }
   create_store() { :; }; adopt_cmdline() { :; }; systemctl() { :; }; systemd-detect-virt() { return 1; }
-  install_loader() { :; }; omarchy-boot-rebuild() { :; }; omarchy-boot-sync() { :; }
+  install_loader() { :; }; fristad-boot-rebuild() { :; }; fristad-boot-sync() { :; }
   install_fresh --no-efi-register' >/dev/null || fail "the install runs on an ESP with Windows on it"
 [[ ! -e $test_tmp/esp/EFI/BOOT ]] || fail "no fallback loader goes onto an ESP with Windows' boot manager" "$(find "$test_tmp/esp")"
 pass "an install never writes the fallback loader onto an ESP with Windows' boot manager, however the layout read"
 
-# The install writes nothing until omarchy-boot-partitions agrees the named
+# The install writes nothing until fristad-boot-partitions agrees the named
 # partitions are the ESP and the XBOOTLDR partition beside it.
 new_esp
 rm -rf "$test_tmp/xbootldr"
 mkdir -p "$test_tmp/xbootldr"
 status=0
-PARTITIONS_REFUSE=1 run 'OMARCHY_BOOT_ESP=$1/esp OMARCHY_BOOT_XBOOTLDR=$1/xbootldr OMARCHY_BOOT_STORE=$STORE
-  eval "$(sed -n "/^set -euo pipefail\$/,/^die() {\$/p" "$ROOT/bin/omarchy-boot-switch" | sed "\$d")"
+PARTITIONS_REFUSE=1 run 'FRISTAD_BOOT_ESP=$1/esp FRISTAD_BOOT_XBOOTLDR=$1/xbootldr FRISTAD_BOOT_STORE=$STORE
+  eval "$(sed -n "/^set -euo pipefail\$/,/^die() {\$/p" "$ROOT/bin/fristad-boot-switch" | sed "\$d")"
   LOADER_SOURCE=$1/systemd-bootx64.efi
   findmnt() { [[ $* == *FSTYPE* ]] && echo vfat || echo "dev${*: -1}"; }; stat() { echo btrfs; }; mountpoint() { return 1; }
-  omarchy-boot-backend() { echo systemd-boot; }
-  omarchy-boot-partitions() { echo "$*" >"$STORE/asked"; [[ -z ${PARTITIONS_REFUSE:-} ]]; }
+  fristad-boot-backend() { echo systemd-boot; }
+  fristad-boot-partitions() { echo "$*" >"$STORE/asked"; [[ -z ${PARTITIONS_REFUSE:-} ]]; }
   create_store() { mkdir -p "$STORE"; }; adopt_cmdline() { :; }; systemctl() { :; }; systemd-detect-virt() { return 1; }
-  install_loader() { touch "$ESP/written"; }; omarchy-boot-rebuild() { :; }; omarchy-boot-sync() { :; }
+  install_loader() { touch "$ESP/written"; }; fristad-boot-rebuild() { :; }; fristad-boot-sync() { :; }
   install_fresh --no-efi-register' >/dev/null 2>&1 || status=$?
 ((status != 0)) && [[ ! -e $test_tmp/esp/written ]] || fail "the install refuses before writing"
 [[ $(<"$test_tmp/store/asked") == "--expect $test_tmp/esp $test_tmp/xbootldr" ]] || fail "it asks about the partitions it was named" "$(cat "$test_tmp/store/asked")"
@@ -574,7 +574,7 @@ PATH="$test_tmp/bin:$PATH" EFI_LOG="$test_tmp/efi.log" EFI_CURRENT=0003 EFI_ORDE
     findmnt() { echo /dev/nvme0n1p2; }
     lsblk() { echo afb14d5f-1582-4ec5-8a76-a32bc3d163d5; }
     live_root() { :; }
-    omarchy-boot-sync() { :; }
+    fristad-boot-sync() { :; }
     finalize() { touch "$STORE/finalized"; }
     confirm
     # Same boot: repeat confirm must stay promoted even with exact BootCurrent.
@@ -620,52 +620,52 @@ PATH="$test_tmp/bin:$PATH" EFI_LOG="$test_tmp/efi.log" EFI_CURRENT=0000 BOOT_ID_
 pass "a new promoted boot from our ESP and loader finalizes even when firmware reports stale BootCurrent 0000"
 
 # finalize keeps the trial pacman hook on disk until pacman -U finishes
-# installing omarchy-boot-systemd's replacement hook, so killing pacman or
+# installing fristad-boot-systemd's replacement hook, so killing pacman or
 # losing power mid-transaction never leaves a Limine fallback without it.
 new_esp
 rm -rf "$test_tmp/snapshots"
 mkdir -p "$test_tmp/hooks" "$test_tmp/store/packages" "$test_tmp/snapshots"
-printf 'trial-hook\n' >"$test_tmp/hooks/95-omarchy-boot-trial.hook"
-printf 'pkg\n' >"$test_tmp/store/packages/omarchy-boot-systemd-4.6.0-1-any.pkg.tar.zst"
+printf 'trial-hook\n' >"$test_tmp/hooks/95-fristad-boot-trial.hook"
+printf 'pkg\n' >"$test_tmp/store/packages/fristad-boot-systemd-4.6.0-1-any.pkg.tar.zst"
 status=0
 run 'PACMAN_HOOKS_DIR=$1/hooks
   pacman() {
     kill -9 $$
   }
   finalize' 2>/dev/null || status=$?
-((status != 0)) && [[ -f $test_tmp/hooks/95-omarchy-boot-trial.hook ]] ||
-  fail "interrupting pacman -U keeps 95-omarchy-boot-trial.hook on disk" "exit=$status"
-pass "finalize keeps 95-omarchy-boot-trial.hook on disk if pacman -U is killed"
+((status != 0)) && [[ -f $test_tmp/hooks/95-fristad-boot-trial.hook ]] ||
+  fail "interrupting pacman -U keeps 95-fristad-boot-trial.hook on disk" "exit=$status"
+pass "finalize keeps 95-fristad-boot-trial.hook on disk if pacman -U is killed"
 
 new_esp
 rm -rf "$test_tmp/snapshots"
 mkdir -p "$test_tmp/hooks" "$test_tmp/store/packages" "$test_tmp/snapshots"
-printf 'trial-hook\n' >"$test_tmp/hooks/95-omarchy-boot-trial.hook"
-printf 'pkg\n' >"$test_tmp/store/packages/omarchy-boot-systemd-4.6.0-1-any.pkg.tar.zst"
+printf 'trial-hook\n' >"$test_tmp/hooks/95-fristad-boot-trial.hook"
+printf 'pkg\n' >"$test_tmp/store/packages/fristad-boot-systemd-4.6.0-1-any.pkg.tar.zst"
 run 'PACMAN_HOOKS_DIR=$1/hooks
   pacman() {
     if [[ $1 == -U ]]; then
-      [[ -f $PACMAN_HOOKS_DIR/95-omarchy-boot-trial.hook ]] || { echo "trial hook missing during pacman -U" >&2; return 1; }
+      [[ -f $PACMAN_HOOKS_DIR/95-fristad-boot-trial.hook ]] || { echo "trial hook missing during pacman -U" >&2; return 1; }
     fi
   }
-  omarchy-pkg-present() { return 1; }
+  fristad-pkg-present() { return 1; }
   snapper() {
     if [[ ${3:-} == create ]]; then
       mkdir -p "$SNAPSHOTS/42/snapshot"
       echo 42
     fi
   }
-  omarchy-boot-sync() {
+  fristad-boot-sync() {
     case $1 in
-    pin) printf "img\n" >"$SNAPSHOTS/$2/omarchy-boot-image" ;;
-    sync) printf "snapshot-42\tomarchy.efi@snapshot-42\tSnapshot 42\n" >"$STORE/entries" ;;
+    pin) printf "img\n" >"$SNAPSHOTS/$2/fristad-boot-image" ;;
+    sync) printf "snapshot-42\tfristad.efi@snapshot-42\tSnapshot 42\n" >"$STORE/entries" ;;
     esac
   }
   boot_entry_for() { :; }
   notice() { :; }
   finalize' || fail "finalize keeps the trial hook through pacman -U and completes"
-[[ ! -e $test_tmp/hooks/95-omarchy-boot-trial.hook ]] || fail "the trial hook is removed once pacman -U succeeds"
-pass "finalize keeps 95-omarchy-boot-trial.hook during pacman -U and removes it after"
+[[ ! -e $test_tmp/hooks/95-fristad-boot-trial.hook ]] || fail "the trial hook is removed once pacman -U succeeds"
+pass "finalize keeps 95-fristad-boot-trial.hook during pacman -U and removes it after"
 
 # Retrying finalize at step=packages after a failed sync reuses the recorded
 # recovery snapshot instead of creating duplicate snapshots.
@@ -679,23 +679,23 @@ run 'state_set final_step packages
     mkdir -p "$SNAPSHOTS/24/snapshot"
     echo 24
   }
-  omarchy-boot-sync() {
+  fristad-boot-sync() {
     case $1 in
-    pin) printf "img\n" >"$SNAPSHOTS/$2/omarchy-boot-image" ;;
+    pin) printf "img\n" >"$SNAPSHOTS/$2/fristad-boot-image" ;;
     sync) return 1 ;;
     esac
   }
   finalize' 2>/dev/null || status=$?
-((status != 0)) || fail "first finalize attempt stops when omarchy-boot-sync sync fails"
+((status != 0)) || fail "first finalize attempt stops when fristad-boot-sync sync fails"
 run 'snapper() {
     echo "$*" >>"$STORE/snapper.log"
     mkdir -p "$SNAPSHOTS/25/snapshot"
     echo 25
   }
-  omarchy-boot-sync() {
+  fristad-boot-sync() {
     case $1 in
     pin) echo "unexpected pin" >>"$STORE/snapper.log" ;;
-    sync) printf "snapshot-24\tomarchy.efi@snapshot-24\tSnapshot 24\n" >"$STORE/entries" ;;
+    sync) printf "snapshot-24\tfristad.efi@snapshot-24\tSnapshot 24\n" >"$STORE/entries" ;;
     esac
   }
   boot_entry_for() { :; }
@@ -710,7 +710,7 @@ pass "retrying finalize at step=packages reuses its recorded recovery snapshot"
 new_esp
 rm -rf "$test_tmp/snapshots"
 mkdir -p "$test_tmp/snapshots/24/snapshot" "$test_tmp/store/images/fresh"
-printf 'gone-img\n' >"$test_tmp/snapshots/24/omarchy-boot-image"
+printf 'gone-img\n' >"$test_tmp/snapshots/24/fristad-boot-image"
 run 'state_set final_step packages
   state_set recovery_snapshot 24
   snapper() {
@@ -719,13 +719,13 @@ run 'state_set final_step packages
       echo 26
     fi
   }
-  omarchy-boot-sync() {
+  fristad-boot-sync() {
     case $1 in
     pin)
       if [[ $2 == 24 ]]; then return 1; fi
-      printf "fresh\n" >"$SNAPSHOTS/$2/omarchy-boot-image"
+      printf "fresh\n" >"$SNAPSHOTS/$2/fristad-boot-image"
       ;;
-    sync) printf "snapshot-26\tomarchy.efi@snapshot-26\tSnapshot 26\n" >"$STORE/entries" ;;
+    sync) printf "snapshot-26\tfristad.efi@snapshot-26\tSnapshot 26\n" >"$STORE/entries" ;;
     esac
   }
   boot_entry_for() { :; }
@@ -766,7 +766,7 @@ new_esp
 : >"$test_tmp/efi.log"
 efibootmgr_table_stub
 table=('BootCurrent: 0000' 'BootOrder: 0000,0003,0005' 'Boot0000* Windows Boot Manager'
-  'Boot0003* Linux Boot Manager' 'Boot0005* Omarchy Boot')
+  'Boot0003* Linux Boot Manager' 'Boot0005* Fristad Boot')
 run_with_efi_table 'state_set boot_order 0000,0003,0001,0002,0004
     loader_entry() { echo 0005; }
     register_trial' "${table[@]}" || fail "register_trial runs when firmware dropped saved entries"
@@ -780,7 +780,7 @@ pass "register_trial writes back a boot order without entries firmware dropped"
 # another boot option available.
 new_esp
 : >"$test_tmp/efi.log"
-table=('BootCurrent: 0000' 'BootOrder: 0000' 'Boot0000* Limine' 'Boot0005* Omarchy Boot')
+table=('BootCurrent: 0000' 'BootOrder: 0000' 'Boot0000* Limine' 'Boot0005* Fristad Boot')
 run_with_efi_table 'state_set boot_order 0001,0002
     loader_entry() { echo 0005; }
     register_trial' "${table[@]}" || fail "register_trial runs when every saved entry is gone and Limine moved"
@@ -789,7 +789,7 @@ grep -qx -- "--quiet --bootorder 0000,0005" "$test_tmp/efi.log" ||
 
 new_esp
 : >"$test_tmp/efi.log"
-table=('BootCurrent: 0005' 'BootOrder: 0005' 'Boot0005* Omarchy Boot')
+table=('BootCurrent: 0005' 'BootOrder: 0005' 'Boot0005* Fristad Boot')
 status=0
 run_with_efi_table 'state_set boot_order 0001,0002
     loader_entry() { echo 0005; }
@@ -803,7 +803,7 @@ pass "register_trial keeps a live fallback or stops before arming the trial"
 new_esp
 : >"$test_tmp/efi.log"
 table=('BootCurrent: 0001' 'BootOrder: 0001,0003,0000,3001,2001,2002,2004'
-  'Boot0000* EFI Hard Drive' 'Boot0001* Limine' 'Boot0002* Omarchy Boot'
+  'Boot0000* EFI Hard Drive' 'Boot0001* Limine' 'Boot0002* Fristad Boot'
   'Boot0003* Windows Boot Manager' 'Boot3001* Internal Hard Disk')
 run_with_efi_table 'state_set boot_order 0001,0003,0000,3001,2001,2002,2004
     loader_entry() { echo 0002; }
@@ -816,12 +816,12 @@ grep -qx -- "--quiet --bootnext 0002" "$test_tmp/efi.log" ||
 new_esp
 : >"$test_tmp/efi.log"
 table=('BootCurrent: 0002' 'BootOrder: 0001,0003,0002,0000,3001,2001,2002,2004'
-  'Boot0000* EFI Hard Drive' 'Boot0001* Limine' 'Boot0002* Omarchy Boot'
+  'Boot0000* EFI Hard Drive' 'Boot0001* Limine' 'Boot0002* Fristad Boot'
   'Boot0003* Windows Boot Manager' 'Boot3001* Internal Hard Disk')
 run_with_efi_table 'state_set phase trial; state_set loader_entry 0002
     started_by_systemd_boot() { :; }
     live_root() { :; }
-    omarchy-boot-sync() { :; }
+    fristad-boot-sync() { :; }
     confirm' "${table[@]}" || fail "confirm promotes the trial when firmware re-added phantom BootOrder numbers"
 [[ $(sed -n "s/^phase=//p" "$test_tmp/store/state" | tail -1) == promoted ]] ||
   fail "confirm marks the trial promoted after dropping phantom BootOrder numbers" "$(cat "$test_tmp/store/state")"
@@ -834,7 +834,7 @@ pass "register_trial and trial confirmation drop phantom BootOrder numbers"
 new_esp
 : >"$test_tmp/efi.log"
 table=('BootCurrent: 0001' 'BootOrder: 0000,0003,0005' 'Boot0000* Windows Boot Manager'
-  'Boot0003* Linux Boot Manager' 'Boot0005* Omarchy Boot')
+  'Boot0003* Linux Boot Manager' 'Boot0005* Fristad Boot')
 run_with_efi_table 'state_set phase promoted; state_set loader_entry 0004; state_set boot_order 0000,0003,0001,0002,0004
     started_by_systemd_boot() { return 1; }; boot_current() { echo 0001; }
     confirm' "${table[@]}" || fail "confirm runs on a Limine boot after firmware dropped some saved entries"
@@ -845,7 +845,7 @@ grep -qx -- "--quiet --bootorder 0000,0003" "$test_tmp/efi.log" ||
 
 new_esp
 : >"$test_tmp/efi.log"
-table=('BootCurrent: 0000' 'BootOrder: 0000,0005' 'Boot0000* Limine' 'Boot0005* Omarchy Boot')
+table=('BootCurrent: 0000' 'BootOrder: 0000,0005' 'Boot0000* Limine' 'Boot0005* Fristad Boot')
 run_with_efi_table 'state_set phase promoted; state_set loader_entry 0005; state_set boot_order 0001,0002
     started_by_systemd_boot() { return 1; }; boot_current() { echo 0000; }
     confirm' "${table[@]}" || fail "confirm runs on a Limine boot when every saved entry is gone"
@@ -870,7 +870,7 @@ revert_stubs='
 new_esp
 : >"$test_tmp/efi.log"
 table=('BootCurrent: 0000' 'BootOrder: 0000,0002,0005' 'Boot0000* Windows Boot Manager'
-  'Boot0002* Linux Boot Manager' 'Boot0005* Omarchy Boot')
+  'Boot0002* Linux Boot Manager' 'Boot0005* Fristad Boot')
 run_with_efi_table "$revert_stubs"'state_set phase trial
     state_set loader_entry 0005; state_set loader_entry_created 1
     state_set boot_order 0000,0002,0004,0005
@@ -883,9 +883,9 @@ pass "revert restores a boot order the firmware still accepts"
 
 new_esp
 : >"$test_tmp/efi.log"
-mkdir -p "$test_tmp/esp/EFI/systemd" "$test_tmp/hooks" "$test_tmp/top/@omarchy-boot"
+mkdir -p "$test_tmp/esp/EFI/systemd" "$test_tmp/hooks" "$test_tmp/top/@fristad-boot"
 printf 'ours\n' >"$test_tmp/esp/EFI/systemd/systemd-bootx64.efi"
-printf 'trial-hook\n' >"$test_tmp/hooks/95-omarchy-boot-trial.hook"
+printf 'trial-hook\n' >"$test_tmp/hooks/95-fristad-boot-trial.hook"
 status=0
 EFI_LIST_FAIL=1 run_with_efi_table "$revert_stubs"'state_set phase trial
     state_set loader_entry 0005; state_set loader_entry_created 1
@@ -893,8 +893,8 @@ EFI_LIST_FAIL=1 run_with_efi_table "$revert_stubs"'state_set phase trial
     state_set esp_backed_up 1
     revert' "${table[@]}" 2>/dev/null || status=$?
 ((status != 0)) && [[ -f $test_tmp/esp/EFI/systemd/systemd-bootx64.efi &&
-  -f $test_tmp/hooks/95-omarchy-boot-trial.hook &&
-  -d $test_tmp/top/@omarchy-boot && ! -s $test_tmp/efi.log ]] ||
+  -f $test_tmp/hooks/95-fristad-boot-trial.hook &&
+  -d $test_tmp/top/@fristad-boot && ! -s $test_tmp/efi.log ]] ||
   fail "a failed EFI listing stops revert before changing firmware or wiping switch state" "exit=$status $(cat "$test_tmp/efi.log")"
 pass "revert keeps switch state when reading EFI entries fails"
 
@@ -902,12 +902,12 @@ pass "revert keeps switch state when reading EFI entries fails"
 # revert does not need to write BootOrder and still cleans up when efibootmgr fails.
 new_esp
 : >"$test_tmp/efi.log"
-mkdir -p "$test_tmp/hooks" "$test_tmp/top/@omarchy-boot"
-printf 'trial-hook\n' >"$test_tmp/hooks/95-omarchy-boot-trial.hook"
+mkdir -p "$test_tmp/hooks" "$test_tmp/top/@fristad-boot"
+printf 'trial-hook\n' >"$test_tmp/hooks/95-fristad-boot-trial.hook"
 EFI_LIST_FAIL=1 run_with_efi_table "$revert_stubs"'state_set phase staged
     state_set boot_order 0000,0002
     revert' "${table[@]}" >/dev/null || fail "revert cleans up when staging stopped before touching EFI"
-[[ ! -e $test_tmp/hooks/95-omarchy-boot-trial.hook && ! -e $test_tmp/top/@omarchy-boot ]] &&
+[[ ! -e $test_tmp/hooks/95-fristad-boot-trial.hook && ! -e $test_tmp/top/@fristad-boot ]] &&
   ! grep -q -- "--bootorder" "$test_tmp/efi.log" ||
   fail "revert skips BootOrder restore and cleans up when loader_entry was never set" "$(cat "$test_tmp/efi.log")"
 pass "revert still cleans up without touching BootOrder when staging stopped before EFI registration"

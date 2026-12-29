@@ -1,3 +1,3 @@
-if omarchy-hw-asus-rog; then
-  OMARCHY_PKG_DEFER=1 omarchy-pkg-add asusctl
+if fristad-hw-asus-rog; then
+  FRISTAD_PKG_DEFER=1 fristad-pkg-add asusctl
 fi

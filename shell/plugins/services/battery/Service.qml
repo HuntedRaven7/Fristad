@@ -9,14 +9,14 @@ Item {
   id: root
 
   property var shell: null
-  property string omarchyPath: Quickshell.env("OMARCHY_PATH")
+  property string fristadPath: Quickshell.env("FRISTAD_PATH")
 
   readonly property int batteryThreshold: 10
   property string pendingPowerSource: ""
   // Follows power-profiles-daemon's change signals, so nothing polls it.
   // Quickshell never attaches that listener if the daemon failed when the
   // shell started, so a one-off read on startup, on a power source change and
-  // after omarchy-powerprofiles-set (which asks for it over IPC) recovers.
+  // after fristad-powerprofiles-set (which asks for it over IPC) recovers.
   property string activePowerProfile: ""
   property bool powerProfileReadPending: false
   property int powerProfileSignals: 0
@@ -27,7 +27,7 @@ Item {
   readonly property string stateDir: {
     var stateHome = Quickshell.env("XDG_STATE_HOME")
     if (!stateHome) stateHome = Quickshell.env("HOME") + "/.local/state"
-    return stateHome + "/omarchy/battery"
+    return stateHome + "/fristad/battery"
   }
   readonly property string topUpOncePath: stateDir + "/top-up-once"
   readonly property bool topUpOnce: topUpOnceFile.text.trim().length > 0
@@ -35,7 +35,7 @@ Item {
 
   PersistentProperties {
     id: persisted
-    reloadableId: "omarchy-battery"
+    reloadableId: "fristad-battery"
     property bool notifiedLowBattery: false
   }
 
@@ -48,7 +48,7 @@ Item {
   // panel's last 24 hours (BatteryModel.recordUsage). Tallied in memory on the
   // battery check below and saved when the hour, the power source or the
   // screen changes, so the disk is written a few times an hour at most.
-  // omarchy-brightness-display reports the screen turning off and on.
+  // fristad-brightness-display reports the screen turning off and on.
   property var usage: ({})
   property var usageHeld: null
   property bool screenOn: true
@@ -96,7 +96,7 @@ Item {
   function sendLowBatteryWarning(level) {
     if (warningProcess.running) return
     warningProcess.command = [
-      "omarchy-battery-low",
+      "fristad-battery-low",
       String(level)
     ]
     warningProcess.running = true
@@ -108,7 +108,7 @@ Item {
   }
 
   function runPendingPowerProfile() {
-    powerProfileProcess.command = ["omarchy-powerprofiles-set", pendingPowerSource]
+    powerProfileProcess.command = ["fristad-powerprofiles-set", pendingPowerSource]
     pendingPowerSource = ""
     powerProfileProcess.running = true
   }
@@ -133,7 +133,7 @@ Item {
 
   function rearmChargeLimit() {
     if (chargeLimitProcess.running) return
-    chargeLimitProcess.command = ["omarchy-battery-limit", "on"]
+    chargeLimitProcess.command = ["fristad-battery-limit", "on"]
     chargeLimitProcess.running = true
   }
 
@@ -153,7 +153,7 @@ Item {
 
   Process { id: warningProcess }
 
-  // No exit handler: a successful omarchy-battery-limit refreshes the shell
+  // No exit handler: a successful fristad-battery-limit refreshes the shell
   // itself, and re-checking after a failed one would retry it in a tight loop.
   Process { id: chargeLimitProcess }
 

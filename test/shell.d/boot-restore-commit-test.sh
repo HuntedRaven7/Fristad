@@ -15,16 +15,16 @@ awk '
   /^[a-z_]+\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-boot-sync" >"$test_tmp/functions"
+' "$ROOT/bin/fristad-boot-sync" >"$test_tmp/functions"
 
 new_store() {
   local store=$test_tmp/store
   rm -rf "$store"
   mkdir -p "$store/restore" "$store/current" "$store/images/restored" "$store/images/old"
-  printf 'PKGBASE=linux-omarchy\nKVER=7.1\n' >"$store/images/restored/manifest"
-  printf 'PKGBASE=linux-omarchy\nKVER=7.2\n' >"$store/images/old/manifest"
-  ln -s ../images/old "$store/current/linux-omarchy"
-  printf 'preferred=linux-omarchy\n' >"$store/state"
+  printf 'PKGBASE=linux-fristad\nKVER=7.1\n' >"$store/images/restored/manifest"
+  printf 'PKGBASE=linux-fristad\nKVER=7.2\n' >"$store/images/old/manifest"
+  ln -s ../images/old "$store/current/linux-fristad"
+  printf 'preferred=linux-fristad\n' >"$store/state"
   printf 'TX=1\nSTATE=swapped\nSOURCE=8\nSTAGED_UUID=restored-uuid\nIMAGE=restored\nBACKUP=@backup-1\nPREVIOUS_IMAGE=old\n' >"$store/restore/journal"
 }
 
@@ -39,7 +39,7 @@ commit() {
     cmd_sync() { :; }
     rm() { for a; do [[ $a == /etc/* ]] && return 0; done; command rm "$@"; }
     subvol_uuid() { if [[ $1 == / ]]; then echo "$LIVE_UUID"; else echo restored-uuid; fi; }
-    root_kernels() { echo "linux-omarchy 7.1"; }
+    root_kernels() { echo "linux-fristad 7.1"; }
     cmd_restore_commit
   ' _ "$test_tmp" 2>/dev/null
 }
@@ -48,25 +48,25 @@ new_store
 out=$(commit snapshot-uuid) || fail "a snapshot boot leaves the restore alone"
 [[ -z $out ]] || fail "a snapshot boot reports nothing" "$out"
 grep -qx STATE=swapped "$test_tmp/store/restore/journal" || fail "the journal waits for the restored root"
-[[ $(readlink "$test_tmp/store/current/linux-omarchy") == ../images/old ]] || fail "@'s boot images stay as they are"
+[[ $(readlink "$test_tmp/store/current/linux-fristad") == ../images/old ]] || fail "@'s boot images stay as they are"
 pass "booted into a snapshot, the restore waits for the restored root"
 
 out=$(commit restored-uuid) || fail "the restored root commits"
 [[ $out == "restored: 8" ]] || fail "the commit reports the restore" "$out"
 [[ -f $test_tmp/store/restore/done-1 ]] || fail "the journal is done"
-[[ $(readlink "$test_tmp/store/current/linux-omarchy") == ../images/restored ]] || fail "the restored image is current"
+[[ $(readlink "$test_tmp/store/current/linux-fristad") == ../images/restored ]] || fail "the restored image is current"
 pass "the restored root's own boot commits the restore"
 
 # Committing a restore clears previous links and last_signed_* so Secure Boot
 # does not publish the replaced root's kernel against the restored @.
 new_store
 mkdir -p "$test_tmp/store/previous"
-ln -s ../images/old "$test_tmp/store/previous/linux-omarchy"
-printf 'secure_boot=enabled\nlast_signed_linux-omarchy=old\n' >>"$test_tmp/store/state"
+ln -s ../images/old "$test_tmp/store/previous/linux-fristad"
+printf 'secure_boot=enabled\nlast_signed_linux-fristad=old\n' >>"$test_tmp/store/state"
 out=$(commit restored-uuid) || fail "the restored root commits with Secure Boot state"
 [[ ! -d $test_tmp/store/previous ]] || fail "restore-commit removes previous links"
-[[ -z $(sed -n 's/^last_signed_linux-omarchy=//p' "$test_tmp/store/state" | tail -1) ]] ||
-  fail "restore-commit clears last_signed_linux-omarchy"
+[[ -z $(sed -n 's/^last_signed_linux-fristad=//p' "$test_tmp/store/state" | tail -1) ]] ||
+  fail "restore-commit clears last_signed_linux-fristad"
 pass "restore-commit clears previous links and last_signed state"
 
 # Staged from @, cancelled from a booted snapshot: the hibernation block the
@@ -74,7 +74,7 @@ pass "restore-commit clears previous links and last_signed state"
 new_store
 sed -i 's/^STATE=swapped$/STATE=pending/' "$test_tmp/store/restore/journal"
 mkdir -p "$test_tmp/top/@/etc/systemd/sleep.conf.d"
-touch "$test_tmp/top/@/etc/systemd/sleep.conf.d/90-omarchy-restore-pending.conf"
+touch "$test_tmp/top/@/etc/systemd/sleep.conf.d/90-fristad-restore-pending.conf"
 bash -c '
   set -euo pipefail
   source "$1/functions"
@@ -86,7 +86,7 @@ bash -c '
   cmd_restore_cancel
 ' _ "$test_tmp" >/dev/null || fail "a pending restore is cancelled"
 [[ -f $test_tmp/store/restore/cancelled-1 ]] || fail "the journal is set aside"
-[[ ! -e $test_tmp/top/@/etc/systemd/sleep.conf.d/90-omarchy-restore-pending.conf ]] || fail "the hibernation block leaves @"
+[[ ! -e $test_tmp/top/@/etc/systemd/sleep.conf.d/90-fristad-restore-pending.conf ]] || fail "the hibernation block leaves @"
 pass "cancelling a restore lifts the hibernation block in @"
 
 # Swap header magic lives at PAGE_SIZE - 10 (4086 on 4 KiB, 16374 on 16 KiB,

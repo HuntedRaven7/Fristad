@@ -19,9 +19,9 @@ import tempfile
 from pathlib import Path
 
 root = Path(os.environ["ROOT"])
-cli_path = root / "bin/omarchy-audio-mv7plus"
+cli_path = root / "bin/fristad-audio-mv7plus"
 
-loader = importlib.machinery.SourceFileLoader("omarchy_audio_mv7plus", str(cli_path))
+loader = importlib.machinery.SourceFileLoader("fristad_audio_mv7plus", str(cli_path))
 spec = importlib.util.spec_from_loader(loader.name, loader)
 ctl = importlib.util.module_from_spec(spec)
 loader.exec_module(ctl)
@@ -236,13 +236,13 @@ PY
 
 pass "Shure MV7+ HID protocol, locking, atomic toggle, and CLI controls pass"
 
-# Verify dispatch through the main omarchy router.
-help_out="$(OMARCHY_PATH="$ROOT" "$ROOT/bin/omarchy" audio mv7plus --help)"
-grep -q 'omarchy audio mv7plus status' <<<"$help_out" || fail "omarchy router serves mv7plus help" "$help_out"
+# Verify dispatch through the main fristad router.
+help_out="$(FRISTAD_PATH="$ROOT" "$ROOT/bin/fristad" audio mv7plus --help)"
+grep -q 'fristad audio mv7plus status' <<<"$help_out" || fail "fristad router serves mv7plus help" "$help_out"
 rc=0
-OMARCHY_PATH="$ROOT" "$ROOT/bin/omarchy" audio mv7plus bogus >/dev/null 2>&1 || rc=$?
-(( rc == 2 )) || fail "omarchy router forwards mv7plus usage error (exit $rc, want 2)"
-pass "omarchy audio mv7plus dispatches cleanly through bin/omarchy"
+FRISTAD_PATH="$ROOT" "$ROOT/bin/fristad" audio mv7plus bogus >/dev/null 2>&1 || rc=$?
+(( rc == 2 )) || fail "fristad router forwards mv7plus usage error (exit $rc, want 2)"
+pass "fristad audio mv7plus dispatches cleanly through bin/fristad"
 
 run_node_test <<'JS'
 const fs = require('fs')
