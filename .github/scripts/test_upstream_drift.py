@@ -39,22 +39,22 @@ class FakeIssues:
 def fake_api(url, *args):
     if "/releases" in url:
         return [{"tag_name": "v4.6.4", "published_at": "2026-12-25T12:00:00Z",
-                 "prerelease": False, "html_url": "https://github.com/omacom/omarchy/releases/tag/v4.6.4"}]
+                 "prerelease": False, "html_url": "https://github.com/omacom/fristad/releases/tag/v4.6.4"}]
     if "/commits" in url:
-        return [{"sha": "abc123456789", "html_url": "https://github.com/omacom/omarchy/commit/abc123456789",
+        return [{"sha": "abc123456789", "html_url": "https://github.com/omacom/fristad/commit/abc123456789",
                  "commit": {"message": "fix(security): tighten polkit rule",
                             "committer": {"date": "2026-12-26T10:00:00Z"}}}]
     if "/pulls" in url:
         return [
             {"number": 9001, "title": "fix: regression in Hyprland monitor scaling",
              "merged_at": "2026-12-26T09:00:00Z", "labels": [{"name": "bug"}],
-             "html_url": "https://github.com/omacom/omarchy/pull/9001"},
+             "html_url": "https://github.com/omacom/fristad/pull/9001"},
             {"number": 9002, "title": "docs: typo in README",
              "merged_at": "2026-12-26T08:00:00Z", "labels": [],
-             "html_url": "https://github.com/omacom/omarchy/pull/9002"},
+             "html_url": "https://github.com/omacom/fristad/pull/9002"},
             {"number": 9003, "title": "bump dependency version",
              "merged_at": "2026-12-25T08:00:00Z", "labels": [{"name": "chore"}],
-             "html_url": "https://github.com/omacom/omarchy/pull/9003"},
+             "html_url": "https://github.com/omacom/fristad/pull/9003"},
         ]
     raise AssertionError(f"unexpected API call: {url}")
 
@@ -72,7 +72,7 @@ class DriftTests(unittest.TestCase):
         self.assertEqual(result["action"], "created")
         body = result["body"]
         self.assertIn(drift.BASELINE, body)
-        self.assertIn("s/omarchy/fristad/", body)
+        self.assertIn("s/fristad/fristad/", body)
         self.assertIn("[#9001 fix: regression in Hyprland monitor scaling]", body)
         self.assertIn("v4.6.4", body)
         self.assertNotIn("#9002", body)

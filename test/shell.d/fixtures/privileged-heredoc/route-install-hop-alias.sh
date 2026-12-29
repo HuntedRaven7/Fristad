@@ -1,6 +1,6 @@
-tmp=/tmp/omarchy-generated
+tmp=/tmp/fristad-generated
 copy=$tmp
 cat >"$tmp" <<EOF
-command=$HOME/.local/share/omarchy/bin/example
+command=$HOME/.local/share/fristad/bin/example
 EOF
-sudo install -m644 "$copy" /etc/omarchy/example.conf
+sudo install -m644 "$copy" /etc/fristad/example.conf

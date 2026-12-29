@@ -23,21 +23,21 @@ shell_root="$test_tmp/root"
 launch_home="$test_tmp/home"
 launch_runtime="$test_tmp/runtime"
 startup_wallpaper="$test_tmp/Selected wallpaper.webp"
-mkdir -p "$fake_bin" "$shell_root/shell" "$launch_home/.local/state/omarchy/current" "$launch_runtime"
+mkdir -p "$fake_bin" "$shell_root/shell" "$launch_home/.local/state/fristad/current" "$launch_runtime"
 touch "$startup_wallpaper"
-ln -s "$startup_wallpaper" "$launch_home/.local/state/omarchy/current/background"
+ln -s "$startup_wallpaper" "$launch_home/.local/state/fristad/current/background"
 
 # Run a scratch copy of the supervisor with its 1s relaunch backoff and
 # 0.5s compositor probe shortened; the scenarios only need the waiting
 # to happen, not its real duration. The backoff stays well above the
 # 0.05s launch poll below so the signal case lands inside it.
-launch_shell_bin="$test_tmp/omarchy-launch-shell"
+launch_shell_bin="$test_tmp/fristad-launch-shell"
 provision_run="$test_tmp/provision-run"
-sed -e 's/^  sleep 1$/  sleep 0.3/' -e 's/sleep 0.5$/sleep 0.05/' -e "s|/run/omarchy-provision-owner|$provision_run|" \
-  "$ROOT/bin/omarchy-launch-shell" >"$launch_shell_bin"
+sed -e 's/^  sleep 1$/  sleep 0.3/' -e 's/sleep 0.5$/sleep 0.05/' -e "s|/run/fristad-provision-owner|$provision_run|" \
+  "$ROOT/bin/fristad-launch-shell" >"$launch_shell_bin"
 chmod +x "$launch_shell_bin"
 
-# Each launch consumes the next status from OMARCHY_TEST_QS_STATUSES; "run"
+# Each launch consumes the next status from FRISTAD_TEST_QS_STATUSES; "run"
 # stands in for a healthy shell that keeps going until stopped.
 cat >"$fake_bin/quickshell" <<'SH'
 #!/bin/bash
@@ -45,22 +45,22 @@ cat >"$fake_bin/quickshell" <<'SH'
 # The startup cover the launcher starts beside the shell, which it doesn't
 # supervise.
 if [[ $* == *"/startup-cover.qml" ]]; then
-  printf '%s\n' "$*" >>"${OMARCHY_TEST_COVER_LOG:-/dev/null}"
-  printf 'image=%s\n' "${OMARCHY_STARTUP_COVER_IMAGE-unset}" >>"${OMARCHY_TEST_COVER_ENV_LOG:-/dev/null}"
+  printf '%s\n' "$*" >>"${FRISTAD_TEST_COVER_LOG:-/dev/null}"
+  printf 'image=%s\n' "${FRISTAD_STARTUP_COVER_IMAGE-unset}" >>"${FRISTAD_TEST_COVER_ENV_LOG:-/dev/null}"
   exit 0
 fi
 
-printf '%s\n' "$*" >>"$OMARCHY_TEST_QS_LOG"
+printf '%s\n' "$*" >>"$FRISTAD_TEST_QS_LOG"
 printf 'watcher=%s popup=%s crash-handler-off=%s background=%s\n' \
   "${QS_DISABLE_FILE_WATCHER:-unset}" "${QS_NO_RELOAD_POPUP:-unset}" \
-  "${QS_DISABLE_CRASH_HANDLER:-unset}" "${OMARCHY_STARTUP_BACKGROUND:-unset}" >>"$OMARCHY_TEST_QS_ENV_LOG"
-[[ -z ${OMARCHY_STARTUP_COVER_IMAGE+set} ]] || printf 'image=%s\n' "$OMARCHY_STARTUP_COVER_IMAGE" >>"$OMARCHY_TEST_QS_ENV_LOG"
+  "${QS_DISABLE_CRASH_HANDLER:-unset}" "${FRISTAD_STARTUP_BACKGROUND:-unset}" >>"$FRISTAD_TEST_QS_ENV_LOG"
+[[ -z ${FRISTAD_STARTUP_COVER_IMAGE+set} ]] || printf 'image=%s\n' "$FRISTAD_STARTUP_COVER_IMAGE" >>"$FRISTAD_TEST_QS_ENV_LOG"
 
-launches=$(wc -l <"$OMARCHY_TEST_QS_LOG")
-status=$(awk -v n="$launches" 'NR == n { print; found = 1 } END { if (!found) print "0" }' <<<"$OMARCHY_TEST_QS_STATUSES")
+launches=$(wc -l <"$FRISTAD_TEST_QS_LOG")
+status=$(awk -v n="$launches" 'NR == n { print; found = 1 } END { if (!found) print "0" }' <<<"$FRISTAD_TEST_QS_STATUSES")
 
 if [[ $status == "run" ]]; then
-  trap 'touch "$OMARCHY_TEST_QS_TERMINATED"; exit 143' TERM
+  trap 'touch "$FRISTAD_TEST_QS_TERMINATED"; exit 143' TERM
   while true; do sleep 0.05; done
 fi
 
@@ -80,13 +80,13 @@ SH
 cat >"$fake_bin/hyprctl" <<'SH'
 #!/bin/bash
 
-[[ ${OMARCHY_TEST_COMPOSITOR_GONE:-0} == 1 ]] && exit 4
+[[ ${FRISTAD_TEST_COMPOSITOR_GONE:-0} == 1 ]] && exit 4
 
-# Refuse the first OMARCHY_TEST_HYPRCTL_MISSES queries, then answer.
-if (( ${OMARCHY_TEST_HYPRCTL_MISSES:-0} > 0 )); then
-  misses=$(cat "$OMARCHY_TEST_HYPRCTL_MISS_COUNT" 2>/dev/null || printf '0')
-  if (( misses < OMARCHY_TEST_HYPRCTL_MISSES )); then
-    printf '%s\n' "$(( misses + 1 ))" >"$OMARCHY_TEST_HYPRCTL_MISS_COUNT"
+# Refuse the first FRISTAD_TEST_HYPRCTL_MISSES queries, then answer.
+if (( ${FRISTAD_TEST_HYPRCTL_MISSES:-0} > 0 )); then
+  misses=$(cat "$FRISTAD_TEST_HYPRCTL_MISS_COUNT" 2>/dev/null || printf '0')
+  if (( misses < FRISTAD_TEST_HYPRCTL_MISSES )); then
+    printf '%s\n' "$(( misses + 1 ))" >"$FRISTAD_TEST_HYPRCTL_MISS_COUNT"
     exit 4
   fi
 fi
@@ -98,7 +98,7 @@ cat >"$fake_bin/logger" <<'SH'
 #!/bin/bash
 
 shift 2
-printf '%s\n' "$*" >>"$OMARCHY_TEST_LOGGER_LOG"
+printf '%s\n' "$*" >>"$FRISTAD_TEST_LOGGER_LOG"
 SH
 
 chmod +x "$fake_bin/quickshell" "$fake_bin/systemd-cat" "$fake_bin/hyprctl" "$fake_bin/logger"
@@ -121,18 +121,18 @@ launch_shell() {
   PATH="$fake_bin:$PATH" \
   HOME="$launch_home" \
   XDG_RUNTIME_DIR="$launch_runtime" \
-  OMARCHY_PATH="$shell_root" \
-  OMARCHY_SESSION_ID=test-session \
-  OMARCHY_TEST_COVER_LOG="$cover_log" \
-  OMARCHY_TEST_COVER_ENV_LOG="$cover_env_log" \
-  OMARCHY_TEST_QS_LOG="$qs_log" \
-  OMARCHY_TEST_QS_ENV_LOG="$qs_env_log" \
-  OMARCHY_TEST_QS_STATUSES="$1" \
-  OMARCHY_TEST_COMPOSITOR_GONE="${2:-0}" \
-  OMARCHY_TEST_LOGGER_LOG="$logger_log" \
-  OMARCHY_TEST_QS_TERMINATED="$qs_terminated" \
-  OMARCHY_TEST_HYPRCTL_MISSES="${3:-0}" \
-  OMARCHY_TEST_HYPRCTL_MISS_COUNT="$hyprctl_misses" \
+  FRISTAD_PATH="$shell_root" \
+  FRISTAD_SESSION_ID=test-session \
+  FRISTAD_TEST_COVER_LOG="$cover_log" \
+  FRISTAD_TEST_COVER_ENV_LOG="$cover_env_log" \
+  FRISTAD_TEST_QS_LOG="$qs_log" \
+  FRISTAD_TEST_QS_ENV_LOG="$qs_env_log" \
+  FRISTAD_TEST_QS_STATUSES="$1" \
+  FRISTAD_TEST_COMPOSITOR_GONE="${2:-0}" \
+  FRISTAD_TEST_LOGGER_LOG="$logger_log" \
+  FRISTAD_TEST_QS_TERMINATED="$qs_terminated" \
+  FRISTAD_TEST_HYPRCTL_MISSES="${3:-0}" \
+  FRISTAD_TEST_HYPRCTL_MISS_COUNT="$hyprctl_misses" \
     timeout 30 "$launch_shell_bin"
 }
 
@@ -142,7 +142,7 @@ launches() {
 
 launch_shell '0' || fail "a clean launch succeeds"
 [[ $(launches) == 1 ]] || fail "a shell that exits cleanly is not relaunched" "$(<"$qs_log")"
-grep -F -- "-n -p $shell_root/shell" "$qs_log" >/dev/null || fail "the shell launches from OMARCHY_PATH"
+grep -F -- "-n -p $shell_root/shell" "$qs_log" >/dev/null || fail "the shell launches from FRISTAD_PATH"
 pass "a shell that exits cleanly is left alone"
 
 # A misspelled variable would leave Quickshell hot-reloading the tree pacman
@@ -167,7 +167,7 @@ cover_started() {
 # cover.
 cover_started && grep -Fx -- "-n -p $shell_root/shell/startup-cover.qml" "$cover_log" >/dev/null ||
   fail "a session's first shell starts with the startup cover" "$(<"$cover_log")"
-session_marker="$launch_home/.local/state/omarchy/background-intro.session-id"
+session_marker="$launch_home/.local/state/fristad/background-intro.session-id"
 echo test-session >"$session_marker"
 launch_shell '0' || fail "a restarted shell launches"
 cover_started && fail "a restarted shell starts no startup cover" "$(<"$cover_log")"
@@ -182,8 +182,8 @@ pass "an ordinary login's cover draws the boot logo"
 
 # The first login after first-boot setup covers it with the picture setup left,
 # once: the next login, and a shell started again, get the ordinary cover.
-setup_cover="$launch_home/.local/state/omarchy/setup-cover.png"
-taken="$launch_runtime/omarchy-setup-cover.png"
+setup_cover="$launch_home/.local/state/fristad/setup-cover.png"
+taken="$launch_runtime/fristad-setup-cover.png"
 # Left from a boot whose first login never got this far, it is no longer what
 # was on screen: taken, and not shown.
 echo picture >"$setup_cover"
@@ -235,13 +235,13 @@ pass "a compositor too busy to answer is not mistaken for one that is gone"
 : >"$logger_log"
 
 PATH="$fake_bin:$PATH" \
-OMARCHY_PATH="$shell_root" \
-OMARCHY_TEST_QS_LOG="$qs_log" \
-OMARCHY_TEST_QS_ENV_LOG="$qs_env_log" \
-OMARCHY_TEST_QS_STATUSES=$'255\n0' \
-OMARCHY_TEST_COMPOSITOR_GONE=0 \
-OMARCHY_TEST_LOGGER_LOG="$logger_log" \
-OMARCHY_TEST_QS_TERMINATED="$qs_terminated" \
+FRISTAD_PATH="$shell_root" \
+FRISTAD_TEST_QS_LOG="$qs_log" \
+FRISTAD_TEST_QS_ENV_LOG="$qs_env_log" \
+FRISTAD_TEST_QS_STATUSES=$'255\n0' \
+FRISTAD_TEST_COMPOSITOR_GONE=0 \
+FRISTAD_TEST_LOGGER_LOG="$logger_log" \
+FRISTAD_TEST_QS_TERMINATED="$qs_terminated" \
   "$launch_shell_bin" &
 launch_pid=$!
 
@@ -264,13 +264,13 @@ pass "a signal during backoff stops the supervisor before it relaunches"
 rm -f "$qs_terminated"
 
 PATH="$fake_bin:$PATH" \
-OMARCHY_PATH="$shell_root" \
-OMARCHY_TEST_QS_LOG="$qs_log" \
-OMARCHY_TEST_QS_ENV_LOG="$qs_env_log" \
-OMARCHY_TEST_QS_STATUSES='run' \
-OMARCHY_TEST_COMPOSITOR_GONE=0 \
-OMARCHY_TEST_LOGGER_LOG="$logger_log" \
-OMARCHY_TEST_QS_TERMINATED="$qs_terminated" \
+FRISTAD_PATH="$shell_root" \
+FRISTAD_TEST_QS_LOG="$qs_log" \
+FRISTAD_TEST_QS_ENV_LOG="$qs_env_log" \
+FRISTAD_TEST_QS_STATUSES='run' \
+FRISTAD_TEST_COMPOSITOR_GONE=0 \
+FRISTAD_TEST_LOGGER_LOG="$logger_log" \
+FRISTAD_TEST_QS_TERMINATED="$qs_terminated" \
   "$launch_shell_bin" &
 launch_pid=$!
 

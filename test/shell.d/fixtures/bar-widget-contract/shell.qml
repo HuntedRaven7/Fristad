@@ -6,8 +6,8 @@ import qs.Ui
 ShellRoot {
   id: root
 
-  readonly property string resultPath: Quickshell.env("OMARCHY_QML_TEST_RESULT")
-  readonly property string rootPath: Quickshell.env("OMARCHY_PATH")
+  readonly property string resultPath: Quickshell.env("FRISTAD_QML_TEST_RESULT")
+  readonly property string rootPath: Quickshell.env("FRISTAD_PATH")
   property var failures: []
   property var createdIds: []
   property var createdObjects: []
@@ -42,7 +42,7 @@ ShellRoot {
 
   function widgets() {
     try {
-      return JSON.parse(Qt.atob(Quickshell.env("OMARCHY_QML_BAR_WIDGETS") || "W10="))
+      return JSON.parse(Qt.atob(Quickshell.env("FRISTAD_QML_BAR_WIDGETS") || "W10="))
     } catch (error) {
       fail("bar widget list failed to parse: " + error)
       return []
@@ -133,7 +133,7 @@ ShellRoot {
     var popup = findDescendant(item, function(n) { return ("open" in n) && ("anchorItem" in n) && ("contentWidth" in n) })
     var popupCard = findDescendant(popup, function(n) { return ("shown" in n) && ("opacity" in n) && ("padding" in n) })
     var albumArt = findDescendant(item, function(n) { return ("crop" in n) && ("cache" in n) && ("url" in n) })
-    root.assertTrue(popup !== null && popupCard !== null && albumArt !== null, "omarchy.media exposes popup, card, and album art")
+    root.assertTrue(popup !== null && popupCard !== null && albumArt !== null, "fristad.media exposes popup, card, and album art")
     if (!popup || !popupCard || !albumArt) { done(); return }
 
     var prevReduceMotion = Style.reduceMotion
@@ -141,38 +141,38 @@ ShellRoot {
     item.parent = mediaWindowHost
     mockMediaService.activePlayer = mockMediaPlayer
 
-    root.assertEqual(albumArt.cache, false, "omarchy.media disables pixmap caching for track art")
-    root.assertEqual(popup.visible, false, "omarchy.media popup starts hidden")
-    root.assertEqual(String(albumArt.url), "", "omarchy.media skips loading album art while closed")
-    root.assertEqual(item.scrolling, true, "omarchy.media scrolls a long playing title on a visible bar")
+    root.assertEqual(albumArt.cache, false, "fristad.media disables pixmap caching for track art")
+    root.assertEqual(popup.visible, false, "fristad.media popup starts hidden")
+    root.assertEqual(String(albumArt.url), "", "fristad.media skips loading album art while closed")
+    root.assertEqual(item.scrolling, true, "fristad.media scrolls a long playing title on a visible bar")
 
     item.underFullscreen = true
-    root.assertEqual(item.scrolling, false, "omarchy.media pauses scrolling behind fullscreen")
+    root.assertEqual(item.scrolling, false, "fristad.media pauses scrolling behind fullscreen")
     item.underFullscreen = false
     fakeBar.sessionLocked = true
-    root.assertEqual(item.scrolling, false, "omarchy.media pauses scrolling while locked")
+    root.assertEqual(item.scrolling, false, "fristad.media pauses scrolling while locked")
     fakeBar.sessionLocked = false
     fakeBar.barHidden = true
-    root.assertEqual(item.scrolling, false, "omarchy.media pauses scrolling while hidden")
+    root.assertEqual(item.scrolling, false, "fristad.media pauses scrolling while hidden")
     fakeBar.barHidden = false
-    root.assertEqual(item.scrolling, true, "omarchy.media resumes scrolling when visible again")
+    root.assertEqual(item.scrolling, true, "fristad.media resumes scrolling when visible again")
 
     // Scoped PluginBarApi (used by cloned widgets) forwards barHidden and sessionLocked.
     item.bar = scopedBarApi
-    root.assertEqual(item.scrolling, true, "omarchy.media scrolls via PluginBarApi when visible")
+    root.assertEqual(item.scrolling, true, "fristad.media scrolls via PluginBarApi when visible")
     scopedBarApi.sessionLocked = true
-    root.assertEqual(item.scrolling, false, "omarchy.media pauses via PluginBarApi while locked")
+    root.assertEqual(item.scrolling, false, "fristad.media pauses via PluginBarApi while locked")
     scopedBarApi.sessionLocked = false
-    root.assertEqual(item.scrolling, true, "omarchy.media resumes via PluginBarApi when unlocked")
+    root.assertEqual(item.scrolling, true, "fristad.media resumes via PluginBarApi when unlocked")
     scopedBarApi.barHidden = true
-    root.assertEqual(item.scrolling, false, "omarchy.media pauses via PluginBarApi while hidden")
+    root.assertEqual(item.scrolling, false, "fristad.media pauses via PluginBarApi while hidden")
     scopedBarApi.barHidden = false
-    root.assertEqual(item.scrolling, true, "omarchy.media resumes via PluginBarApi when shown")
+    root.assertEqual(item.scrolling, true, "fristad.media resumes via PluginBarApi when shown")
     item.bar = fakeBar
 
     Style.reduceMotion = false
     item.popupOpen = true
-    root.assertEqual(item.scrolling, false, "omarchy.media pauses scrolling while popup is open")
+    root.assertEqual(item.scrolling, false, "fristad.media pauses scrolling while popup is open")
     mediaWaitTimer.waitFor(
       function() {
         Style.reduceMotion = false
@@ -180,16 +180,16 @@ ShellRoot {
       },
       2000,
       function(openedOk) {
-        root.assertTrue(openedOk, "omarchy.media loads album art once popup opens")
+        root.assertTrue(openedOk, "fristad.media loads album art once popup opens")
         Style.reduceMotion = false
         item.popupOpen = false
-        root.assertEqual(popup.visible, true, "omarchy.media popup stays visible during close fade")
-        root.assertEqual(String(albumArt.url), mockMediaPlayer.trackArtUrl, "omarchy.media keeps art during close fade")
+        root.assertEqual(popup.visible, true, "fristad.media popup stays visible during close fade")
+        root.assertEqual(String(albumArt.url), mockMediaPlayer.trackArtUrl, "fristad.media keeps art during close fade")
         mediaWaitTimer.waitFor(
           function() { return !popup.visible && String(albumArt.url) === "" },
           1000,
           function(closedOk) {
-            root.assertTrue(closedOk, "omarchy.media clears album art once popup hides")
+            root.assertTrue(closedOk, "fristad.media clears album art once popup hides")
             item.parent = host
             mockMediaService.activePlayer = null
             Style.reduceMotion = prevReduceMotion
@@ -203,15 +203,15 @@ ShellRoot {
 
   function assertClockResyncs(item) {
     var calendar = calendarOf(item)
-    root.assertTrue(calendar !== null, "omarchy.clock loads its calendar")
+    root.assertTrue(calendar !== null, "fristad.clock loads its calendar")
     if (!calendar) return
 
     var labelClock = wallClockOf(item)
     var calendarClock = wallClockOf(calendar)
-    root.assertTrue(labelClock !== null && calendarClock !== null, "omarchy.clock and its calendar each run a WallClock")
+    root.assertTrue(labelClock !== null && calendarClock !== null, "fristad.clock and its calendar each run a WallClock")
     if (!labelClock || !calendarClock) return
 
-    root.assertTrue(typeof item.resync === "function", "omarchy.clock answers a resync request")
+    root.assertTrue(typeof item.resync === "function", "fristad.clock answers a resync request")
     if (typeof item.resync !== "function") return
 
     calendar.viewMonth = (calendar.viewMonth + 3) % 12
@@ -222,9 +222,9 @@ ShellRoot {
     calendarClock.date = stale
     item.resync()
 
-    root.assertTrue(Math.abs(labelClock.date.getTime() - Date.now()) < 2000, "omarchy.clock catches its label up when the system clock jumps")
-    root.assertTrue(Math.abs(calendarClock.date.getTime() - Date.now()) < 2000, "omarchy.clock catches its calendar up when the system clock jumps")
-    root.assertEqual(calendar.viewMonth, browsed, "omarchy.clock leaves a browsed month alone when the system clock jumps")
+    root.assertTrue(Math.abs(labelClock.date.getTime() - Date.now()) < 2000, "fristad.clock catches its label up when the system clock jumps")
+    root.assertTrue(Math.abs(calendarClock.date.getTime() - Date.now()) < 2000, "fristad.clock catches its calendar up when the system clock jumps")
+    root.assertEqual(calendar.viewMonth, browsed, "fristad.clock leaves a browsed month alone when the system clock jumps")
   }
 
   function loadWidget(entry) {
@@ -263,7 +263,7 @@ ShellRoot {
     if (typeof item.setting === "function") {
       root.assertEqual(item.setting("missing", "fallback"), "fallback", entry.id + " exposes setting fallback")
     }
-    if (entry.id === "omarchy.agents") {
+    if (entry.id === "fristad.agents") {
       root.assertTrue(typeof item.iconCandidatesForProvider === "function", entry.id + " resolves provider marks by convention")
       var darkIcons = item.iconCandidatesForProvider({ providerId: "codex" }, Qt.color("#1a1b26")).join(" ")
       var lightIcons = item.iconCandidatesForProvider({ providerId: "codex" }, Qt.color("#ffffff")).join(" ")
@@ -354,7 +354,7 @@ ShellRoot {
     property var bar: fakeBar
     property var barConfig: ({ position: "top" })
     property var shellConfig: ({ version: 1, idle: {}, plugins: [], bar: { layout: { left: [], center: [], right: [] } } })
-    function firstPartyServiceFor(id) { return id === "omarchy.media" ? mockMediaService : null }
+    function firstPartyServiceFor(id) { return id === "fristad.media" ? mockMediaService : null }
     function serviceFor(id) { return null }
     function summon(id, payloadJson) { return true }
     function hide(id) { return true }
@@ -368,7 +368,7 @@ ShellRoot {
     property bool barHidden: false
     property bool sessionLocked: false
     property int barSize: 26
-    property string omarchyPath: root.rootPath
+    property string fristadPath: root.rootPath
     property string fontFamily: "monospace"
     property color foreground: "white"
     property color barForeground: "white"
@@ -401,11 +401,11 @@ ShellRoot {
           var id = root.createdIds[j]
           root.assertTrue(root.finiteDimension(item.implicitWidth), id + " has a finite implicitWidth")
           root.assertTrue(root.finiteDimension(item.implicitHeight), id + " has a finite implicitHeight")
-          if (id === "omarchy.clock") root.assertClockResyncs(item)
-          if (id === "omarchy.active-window")
+          if (id === "fristad.clock") root.assertClockResyncs(item)
+          if (id === "fristad.active-window")
             root.assertTrue("tooltipHovered" in item && item.tooltipHovered === false, id + " exposes tooltipHovered for bar tooltips")
-          if (id === "omarchy.tray") root.assertTrayChevronTogglesManage(item, id + " horizontal")
-          if (id === "omarchy.media") mediaItem = item
+          if (id === "fristad.tray") root.assertTrayChevronTogglesManage(item, id + " horizontal")
+          if (id === "fristad.media") mediaItem = item
         }
 
         function runVerticalChecks() {
@@ -416,11 +416,11 @@ ShellRoot {
             for (var k = 0; k < root.createdObjects.length; k++) {
               var verticalItem = root.createdObjects[k]
               var verticalId = root.createdIds[k]
-              if (verticalId === "omarchy.clock")
+              if (verticalId === "fristad.clock")
                 root.assertEqual(verticalItem.implicitHeight, Style.bar.iconSlot * 3, verticalId + " uses one slot per line")
-              else if (verticalId === "omarchy.weather" || verticalId === "omarchy.system-update")
+              else if (verticalId === "fristad.weather" || verticalId === "fristad.system-update")
                 root.assertEqual(verticalItem.implicitHeight, Style.bar.statusSlot, verticalId + " uses one compact status slot")
-              else if (verticalId === "omarchy.tray")
+              else if (verticalId === "fristad.tray")
                 root.assertTrayChevronTogglesManage(verticalItem, verticalId + " vertical")
               if (verticalItem && typeof verticalItem.destroy === "function") verticalItem.destroy()
             }

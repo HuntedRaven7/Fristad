@@ -11,8 +11,8 @@ import qs.Commons
 ShellRoot {
   id: root
 
-  readonly property string resultPath: Quickshell.env("OMARCHY_QML_TEST_RESULT")
-  readonly property string rootPath: Quickshell.env("OMARCHY_PATH")
+  readonly property string resultPath: Quickshell.env("FRISTAD_QML_TEST_RESULT")
+  readonly property string rootPath: Quickshell.env("FRISTAD_PATH")
   property var failures: []
   property var made: ({})
   property var gone: ({})

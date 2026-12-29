@@ -1,6 +1,6 @@
 name: Weekly upstream drift
 
-# Every Monday, look at what changed in omacom/omarchy since the last
+# Every Monday, look at what changed in omacom/fristad since the last
 # successful drift run and open ONE issue with releases and notable merged
 # PRs/commits as cherry-pick candidates. Fristad never syncs upstream
 # automatically; the issue is a triage queue, and the next run closes stale

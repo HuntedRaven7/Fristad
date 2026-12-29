@@ -4,13 +4,13 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# etc/initcpio/install/omarchy-splash builds an image on Limine, on
+# etc/initcpio/install/fristad-splash builds an image on Limine, on
 # systemd-boot, and while switching between them.
 
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 mkdir -p "$test_tmp/bin"
-cat >"$test_tmp/bin/omarchy-boot-backend" <<'SH'
+cat >"$test_tmp/bin/fristad-boot-backend" <<'SH'
 #!/bin/bash
 if [[ ${1:-} == --managed ]]; then
   cat "$TEST_BACKENDS"
@@ -18,19 +18,19 @@ else
   head -n 1 "$TEST_BACKENDS"
 fi
 SH
-chmod +x "$test_tmp/bin/omarchy-boot-backend"
+chmod +x "$test_tmp/bin/fristad-boot-backend"
 
-# Runs the hook's build() where omarchy-boot-backend --managed prints the
+# Runs the hook's build() where fristad-boot-backend --managed prints the
 # arguments, one per line. Its first addition ends the run.
 build_hook() {
   printf '%s\n' "$@" >"$test_tmp/backends"
   (
     export PATH="$test_tmp/bin:$PATH" TEST_BACKENDS="$test_tmp/backends"
-    HOOKS=(base udev omarchy-splash)
+    HOOKS=(base udev fristad-splash)
     error() { echo "error: $*"; }
     map() { echo "added: $*"; exit 0; }
-    source "$ROOT/etc/initcpio/install/omarchy-splash"
-    omarchy_splash_icu_stub() { :; }
+    source "$ROOT/etc/initcpio/install/fristad-splash"
+    fristad_splash_icu_stub() { :; }
     build
   )
 }
@@ -44,18 +44,18 @@ done
 pass "builds an image on Limine, systemd-boot, and during a switch"
 
 # Runs build() end-to-end with stubbed mkinitcpio helpers to verify that
-# OMARCHY_SPLASH_NO_KMS=1 adds /usr/lib/omarchy-splash/no-kms via add_file /dev/null
+# FRISTAD_SPLASH_NO_KMS=1 adds /usr/lib/fristad-splash/no-kms via add_file /dev/null
 # and leaves it absent by default.
-sed "s|source=/usr/share/omarchy/default/splash|source=$ROOT/default/splash|" \
-  "$ROOT/etc/initcpio/install/omarchy-splash" >"$test_tmp/omarchy-splash"
+sed "s|source=/usr/share/fristad/default/splash|source=$ROOT/default/splash|" \
+  "$ROOT/etc/initcpio/install/fristad-splash" >"$test_tmp/fristad-splash"
 
 build_full_hook() {
   local no_kms=$1
   printf 'limine\n' >"$test_tmp/backends"
   (
     export PATH="$test_tmp/bin:$PATH" TEST_BACKENDS="$test_tmp/backends"
-    OMARCHY_SPLASH_NO_KMS=$no_kms
-    HOOKS=(base udev omarchy-splash)
+    FRISTAD_SPLASH_NO_KMS=$no_kms
+    HOOKS=(base udev fristad-splash)
     error() { echo "error: $*"; }
     warning() { :; }
     map() { :; }
@@ -71,24 +71,24 @@ build_full_hook() {
       [[ $1 == - ]] && cat >/dev/null
       echo "file: $1 -> $dst (${3:-})"
     }
-    source "$test_tmp/omarchy-splash"
-    omarchy_splash_icu_stub() { :; }
+    source "$test_tmp/fristad-splash"
+    fristad_splash_icu_stub() { :; }
     build
   )
 }
 
 output=$(build_full_hook 1)
-grep -qx "file: /dev/null -> /usr/lib/omarchy-splash/no-kms (644)" <<<"$output" ||
-  fail "OMARCHY_SPLASH_NO_KMS=1 must add /usr/lib/omarchy-splash/no-kms directly" "$output"
-pass "adds no-kms marker when OMARCHY_SPLASH_NO_KMS=1 is set"
+grep -qx "file: /dev/null -> /usr/lib/fristad-splash/no-kms (644)" <<<"$output" ||
+  fail "FRISTAD_SPLASH_NO_KMS=1 must add /usr/lib/fristad-splash/no-kms directly" "$output"
+pass "adds no-kms marker when FRISTAD_SPLASH_NO_KMS=1 is set"
 
 output=$(build_full_hook "")
-if grep -Fq "/usr/lib/omarchy-splash/no-kms" <<<"$output"; then
+if grep -Fq "/usr/lib/fristad-splash/no-kms" <<<"$output"; then
   fail "no-kms marker must be omitted by default" "$output"
 fi
 pass "omits no-kms marker by default"
 
-# add_omarchy_splash_dir bulk-copies static data directories, points chained
+# add_fristad_splash_dir bulk-copies static data directories, points chained
 # relative directory symlinks at the resolved target so they never dangle in
 # the image, and triggers mkinitcpio's add_* build-error trap when cp fails.
 mkdir -p "$test_tmp/copy/opt/xkb/sub" "$test_tmp/copy/share/X11" "$test_tmp/copy/buildroot"
@@ -100,14 +100,14 @@ ln -s ../xkb-current "$test_tmp/copy/share/X11/xkb"
   add_dir() { mkdir -p "$BUILDROOT$1"; }
   add_symlink() { ln -sfn "$2" "$BUILDROOT$1"; }
   error() { echo "error: $*" >&2; }
-  source "$test_tmp/omarchy-splash"
-  add_omarchy_splash_dir "$test_tmp/copy/share/X11/xkb"
+  source "$test_tmp/fristad-splash"
+  add_fristad_splash_dir "$test_tmp/copy/share/X11/xkb"
 )
 link_target=$(readlink "$test_tmp/copy/buildroot$test_tmp/copy/share/X11/xkb")
 [[ $link_target == "$test_tmp/copy/opt/xkb" ]] ||
-  fail "add_omarchy_splash_dir points chained symlinks at the resolved target" "$link_target"
+  fail "add_fristad_splash_dir points chained symlinks at the resolved target" "$link_target"
 [[ $(<"$test_tmp/copy/buildroot$link_target/sub/us") == "xkb-data" ]] ||
-  fail "add_omarchy_splash_dir copies target directory contents"
+  fail "add_fristad_splash_dir copies target directory contents"
 pass "bulk-copies static splash data directories and resolves chained symlinks"
 
 mkdir -p "$test_tmp/copy/failsrc" "$test_tmp/copy/failroot"
@@ -121,12 +121,12 @@ copy_errors=$(
   # Create a file where the destination directory should be so cp -a fails even as root.
   add_dir() { mkdir -p "$(dirname "$BUILDROOT$1")" && : >"$BUILDROOT$1"; }
   error() { :; }
-  source "$test_tmp/omarchy-splash"
-  add_omarchy_splash_dir "$test_tmp/copy/failsrc" 2>/dev/null
+  source "$test_tmp/fristad-splash"
+  add_fristad_splash_dir "$test_tmp/copy/failsrc" 2>/dev/null
   printf '%d\n' "$_builderrors"
 )
 (( copy_errors >= 1 )) ||
-  fail "add_omarchy_splash_dir increments mkinitcpio's _builderrors on copy failure" "errors=$copy_errors"
+  fail "add_fristad_splash_dir increments mkinitcpio's _builderrors on copy failure" "errors=$copy_errors"
 pass "reports splash data copy failures to mkinitcpio"
 
 # The empty ICU data library stands in for the real one: Quickshell resolves
@@ -138,8 +138,8 @@ else
   output=$(
     warning() { echo "warning: $*"; }
     add_file() { cp "$1" "$test_tmp/image/${2##*/}"; }
-    source "$test_tmp/omarchy-splash"
-    omarchy_splash_icu_stub 2>&1
+    source "$test_tmp/fristad-splash"
+    fristad_splash_icu_stub 2>&1
   ) || true
   stub=$(find "$test_tmp/image" -name 'libicudata.so.*')
   [[ -n $stub ]] || fail "builds an empty ICU data library" "$output"
@@ -161,8 +161,8 @@ else
   output=$(
     warning() { echo "warning: $*"; }
     add_file() { cp "$1" "$test_tmp/image-2/${2##*/}"; }
-    source "$test_tmp/omarchy-splash"
-    omarchy_splash_icu_stub 2>&1
+    source "$test_tmp/fristad-splash"
+    fristad_splash_icu_stub 2>&1
   ) || true
   stub2="$test_tmp/image-2/${stub##*/}"
   [[ -f $stub2 ]] || fail "second empty ICU data library build failed" "$output"

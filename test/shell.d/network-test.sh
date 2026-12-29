@@ -69,7 +69,7 @@ const peerTest = new Function(
   'peerHelper',
   'releaseHelper',
   `
-  var moduleName = 'omarchy.network'
+  var moduleName = 'fristad.network'
   var opened = false
   var wifiDevice = trackedDevice
   var scannerDevice = trackedDevice
@@ -90,7 +90,7 @@ assert(peerTest.peerKept, 'deferred release on a closed panel does not stop a pe
 assert(peerTest.soloReleased, 'deferred release stops the scanner when no peer panel is open')
 
 // Launching the speed test from the network panel must release the periodic
-// scanner before summoning omarchy.speedtest so Quickshell cannot start a new
+// scanner before summoning fristad.speedtest so Quickshell cannot start a new
 // sweep during the close fade after the launcher aborts the in-flight scan.
 const speedTestHelper = panelSource.match(/function summonSpeedTest\(\) \{[\s\S]*?\n {2}\}/)
 assert(speedTestHelper, 'network has a summonSpeedTest helper')
@@ -111,8 +111,8 @@ new Function(
 )(speedTestHelper[0], orderLog)
 assert(
   orderLog.indexOf('releaseScanner') !== -1 &&
-    orderLog.indexOf('releaseScanner') < orderLog.indexOf('summon:omarchy.speedtest'),
-  'summonSpeedTest releases the scanner before summoning omarchy.speedtest'
+    orderLog.indexOf('releaseScanner') < orderLog.indexOf('summon:fristad.speedtest'),
+  'summonSpeedTest releases the scanner before summoning fristad.speedtest'
 )
 
 assertDeepEqual(
@@ -348,15 +348,15 @@ if [[ $* == *"--output HARD"* ]]; then
 fi
 SH
 chmod +x "$tmpdir/bin/"*
-PATH="$tmpdir/bin:$PATH" HARD_BLOCKS=unblocked "$ROOT/bin/omarchy-restart-wifi" >"$tmpdir/output" 2>&1 ||
+PATH="$tmpdir/bin:$PATH" HARD_BLOCKS=unblocked "$ROOT/bin/fristad-restart-wifi" >"$tmpdir/output" 2>&1 ||
   fail "Wi-Fi restart accepts radios without a hard block" "$(cat "$tmpdir/output")"
 status=0
-PATH="$tmpdir/bin:$PATH" HARD_BLOCKS=$'unblocked\nblocked' "$ROOT/bin/omarchy-restart-wifi" >"$tmpdir/output" 2>&1 || status=$?
+PATH="$tmpdir/bin:$PATH" HARD_BLOCKS=$'unblocked\nblocked' "$ROOT/bin/fristad-restart-wifi" >"$tmpdir/output" 2>&1 || status=$?
 (( status == 1 )) && grep -q "still hardware-blocked" "$tmpdir/output" ||
   fail "Wi-Fi restart reports a remaining hardware block" "status=$status: $(cat "$tmpdir/output")"
 pass "Wi-Fi restart distinguishes unblocked and hardware-blocked radios"
 
-# CLI tests for `omarchy-network-wifi` and `omarchy-network-ethernet`.
+# CLI tests for `fristad-network-wifi` and `fristad-network-ethernet`.
 cli_tmp=$(mktemp -d)
 trap 'rm -rf "$tmpdir" "$cli_tmp"' EXIT
 
@@ -372,7 +372,7 @@ NET_STATE_DIR="$cli_tmp/state"
 mkdir -p "$NET_STATE_DIR"
 printf 'enabled\n' >"$NET_STATE_DIR/radio"
 printf 'connected\n' >"$NET_STATE_DIR/wifi_state"
-printf 'Quattro\n' >"$NET_STATE_DIR/wifi_conn"
+printf 'Fristad\n' >"$NET_STATE_DIR/wifi_conn"
 printf 'auto\n' >"$NET_STATE_DIR/eth0_method"
 printf '10.0.0.10/24\n' >"$NET_STATE_DIR/eth0_ip"
 printf '10.0.0.1\n' >"$NET_STATE_DIR/eth0_gw"
@@ -438,7 +438,7 @@ if stripped[:2] == ["radio", "wifi"]:
 
 if stripped[:2] == ["device", "status"]:
     wifi_state = read_s("wifi_state", "connected")
-    wifi_conn = read_s("wifi_conn", "Quattro")
+    wifi_conn = read_s("wifi_conn", "Fristad")
     eth0_state = read_s("eth0_state", "connected")
     eth0_conn = "Wired Office" if eth0_state == "connected" else "--"
     if os.environ.get("TEST_NO_WIFI") != "1":
@@ -466,7 +466,7 @@ if stripped[:2] == ["device", "show"] and len(stripped) >= 3:
             print("11111111-1111-1111-1111-111111111111" if dev == "wlan0" else "22222222-2222-2222-2222-222222222222")
             raise SystemExit(0)
         if field == "GENERAL.CONNECTION":
-            print(read_s("wifi_conn", "Quattro"))
+            print(read_s("wifi_conn", "Fristad"))
             raise SystemExit(0)
     def fmt_mac(m):
         return m if escape_off else m.replace(":", r"\:")
@@ -511,14 +511,14 @@ if stripped[:3] in (["device", "wifi", "list"], ["dev", "wifi", "list"]):
         if ifname == "wlan1":
             print("2437 MHz:LabNet")
         elif os.environ.get("TEST_IWD_SCAN") == "1":
-            print("6135 MHz:Quattro")
+            print("6135 MHz:Fristad")
             print("2417 MHz:Neighbor")
         else:
-            print("5200 MHz:Quattro")
-            print("6135 MHz:Quattro")
+            print("5200 MHz:Fristad")
+            print("6135 MHz:Fristad")
     elif fields == "SSID,SECURITY,FREQ":
-        print("Quattro:WPA2 WPA3:6135 MHz")
-        print("Quattro:WPA2 WPA3:5200 MHz")
+        print("Fristad:WPA2 WPA3:6135 MHz")
+        print("Fristad:WPA2 WPA3:5200 MHz")
         print(r"Cafe\:2\\4:WPA2:2437 MHz")
         print("OpenNet:--:2412 MHz")
         print("SixOnly:WPA3:6455 MHz")
@@ -526,8 +526,8 @@ if stripped[:3] in (["device", "wifi", "list"], ["dev", "wifi", "list"]):
         print("MixedPin:WPA2:5200 MHz")
         print("-dash-net:WPA2:5180 MHz")
     else:
-        print("*:Quattro:74:WPA2 WPA3:6135 MHz")
-        print(" :Quattro:95:WPA2 WPA3:5200 MHz")
+        print("*:Fristad:74:WPA2 WPA3:6135 MHz")
+        print(" :Fristad:95:WPA2 WPA3:5200 MHz")
         print(r" :Cafe\:2\\4:65:WPA2:2437 MHz")
         print(" :OpenNet:80:--:2412 MHz")
         print(" :SixOnly:55:WPA3:6455 MHz")
@@ -559,11 +559,11 @@ if stripped[:2] == ["connection", "show"]:
         uid = stripped[-1]
         if field == "802-11-wireless.ssid,connection.interface-name":
             mapping = {
-                "11111111-1111-1111-1111-111111111111": ("Quattro", "wlan0"),
+                "11111111-1111-1111-1111-111111111111": ("Fristad", "wlan0"),
                 "33333333-3333-3333-3333-333333333333": ("Cafe:2\\4", ""),
                 "66666666-6666-6666-6666-666666666666": ("SixOnly", ""),
                 "77777777-7777-7777-7777-777777777777": ("MixedPin", ""),
-                "88888888-8888-8888-8888-888888888888": ("Quattro", "wlan1"),
+                "88888888-8888-8888-8888-888888888888": ("Fristad", "wlan1"),
                 "99999999-9999-9999-9999-999999999999": ("Office-5G", ""),
             }
             ssid_val, iface_val = mapping.get(uid, ("", ""))
@@ -596,18 +596,18 @@ if stripped[:2] == ["connection", "show"]:
             print("super-secret-pass")
             print("")
             raise SystemExit(0)
-    print("Quattro:11111111-1111-1111-1111-111111111111:802-11-wireless:wlan0:yes")
+    print("Fristad:11111111-1111-1111-1111-111111111111:802-11-wireless:wlan0:yes")
     print(r"Cafe\:2\\4:33333333-3333-3333-3333-333333333333:802-11-wireless:--:yes")
     if os.environ.get("TEST_SAVED_SIXONLY") == "1":
         print("SixOnly:66666666-6666-6666-6666-666666666666:802-11-wireless:--:no")
     if os.environ.get("TEST_SAVED_MIXEDPIN") == "1":
         print("MixedPin:77777777-7777-7777-7777-777777777777:802-11-wireless:--:yes")
     if os.environ.get("TEST_DUAL_WIFI") == "1":
-        print("Quattro-wlan1:88888888-8888-8888-8888-888888888888:802-11-wireless:--:no")
+        print("Fristad-wlan1:88888888-8888-8888-8888-888888888888:802-11-wireless:--:no")
     if os.environ.get("TEST_OFFICE_CONFLICT") == "1":
         print("Office:99999999-9999-9999-9999-999999999999:802-11-wireless:--:yes")
     print("Wired Office:22222222-2222-2222-2222-222222222222:802-3-ethernet:eth0:yes")
-    print("Quattro:44444444-4444-4444-4444-444444444444:802-3-ethernet:--:no")
+    print("Fristad:44444444-4444-4444-4444-444444444444:802-3-ethernet:--:no")
     raise SystemExit(0)
 
 if stripped[:2] == ["connection", "edit"]:
@@ -722,7 +722,7 @@ case "$*" in
     printf '{"type":"a{oa{sa{sv}}}","data":[{
       "/net/connman/iwd/0/1":{
         "net.connman.iwd.Device":{"Name":{"type":"s","data":"%s"}},
-        "net.connman.iwd.Station":{"ConnectedNetwork":{"type":"o","data":"/net/connman/iwd/0/1/quattro_psk"}}
+        "net.connman.iwd.Station":{"ConnectedNetwork":{"type":"o","data":"/net/connman/iwd/0/1/v1_psk"}}
       },
       "/net/connman/iwd/1/2":{
         "net.connman.iwd.Device":{"Name":{"type":"s","data":"%s"}},
@@ -737,16 +737,16 @@ SH
 chmod +x "$cli_tmp/bin/nmcli" "$cli_tmp/bin/iw" "$cli_tmp/bin/ip" "$cli_tmp/bin/NetworkManager" "$cli_tmp/bin/busctl"
 
 band_cli() {
-  PATH="$cli_tmp/bin:$PATH" TEST_STATE_DIR="$NET_STATE_DIR" "$ROOT/bin/omarchy-network-band" "$@"
+  PATH="$cli_tmp/bin:$PATH" TEST_STATE_DIR="$NET_STATE_DIR" "$ROOT/bin/fristad-network-band" "$@"
 }
 
 wifi_cli() {
-  PATH="$cli_tmp/bin:$PATH" TEST_STATE_DIR="$NET_STATE_DIR" "$ROOT/bin/omarchy-network-wifi" "$@"
+  PATH="$cli_tmp/bin:$PATH" TEST_STATE_DIR="$NET_STATE_DIR" "$ROOT/bin/fristad-network-wifi" "$@"
 }
 
 eth_cli() {
-  PATH="$cli_tmp/bin:$PATH" TEST_STATE_DIR="$NET_STATE_DIR" OMARCHY_NET_CLASS_PATH="$cli_tmp/sys" \
-    "$ROOT/bin/omarchy-network-ethernet" "$@"
+  PATH="$cli_tmp/bin:$PATH" TEST_STATE_DIR="$NET_STATE_DIR" FRISTAD_NET_CLASS_PATH="$cli_tmp/sys" \
+    "$ROOT/bin/fristad-network-ethernet" "$@"
 }
 
 # 1. Wi-Fi status (unescaped MAC, decoded UTF-8 SSID, UUID, band, IPv4)
@@ -787,7 +787,7 @@ out=$(wifi_cli list --json)
 python3 - "$out" <<'PY'
 import json, sys
 rows = json.loads(sys.argv[1])
-assert [r["ssid"] for r in rows[:3]] == ["Quattro", "Cafe:2\\4", "OpenNet"], rows
+assert [r["ssid"] for r in rows[:3]] == ["Fristad", "Cafe:2\\4", "OpenNet"], rows
 assert rows[0]["connected"] is True and rows[0]["signal"] == 95 and rows[0]["bands"] == ["5", "6"], rows[0]
 assert rows[1]["known"] is True and rows[2]["security"] == "open", rows
 PY
@@ -796,7 +796,7 @@ grep -q -- "--rescan yes" "$NET_STATE_DIR/nmcli.log" || fail "wifi scan triggers
 out=$(wifi_cli list --known --json)
 python3 - "$out" <<'PY'
 import json, sys
-assert {p["ssid"] for p in json.loads(sys.argv[1])} == {"Quattro", "Cafe:2\\4"}
+assert {p["ssid"] for p in json.loads(sys.argv[1])} == {"Fristad", "Cafe:2\\4"}
 PY
 pass "wifi CLI list/scan deduplicates bands, unescapes SSIDs, and lists known profiles"
 
@@ -818,7 +818,7 @@ printf 'short\n' | wifi_cli connect SixOnly --password-stdin >/dev/null 2>&1 || 
 grep -q "connection add" "$NET_STATE_DIR/nmcli.log" && fail "invalid PSK must fail before adding a profile"
 
 : >"$NET_STATE_DIR/nmcli.log"
-TEST_DUAL_WIFI=1 wifi_cli connect Quattro --interface wlan1 --json >/dev/null
+TEST_DUAL_WIFI=1 wifi_cli connect Fristad --interface wlan1 --json >/dev/null
 grep -q "connection up uuid 88888888-8888-8888-8888-888888888888 ifname wlan1" "$NET_STATE_DIR/nmcli.log" ||
   fail "connect --interface wlan1 must select wlan1's compatible profile, not wlan0's" "$(cat "$NET_STATE_DIR/nmcli.log")"
 grep -Fxq "connection modify uuid 88888888-8888-8888-8888-888888888888 connection.autoconnect yes" "$NET_STATE_DIR/nmcli.log" ||
@@ -871,7 +871,7 @@ grep -q "connection delete uuid" "$NET_STATE_DIR/nmcli.log" || fail "failed ente
 
 : >"$NET_STATE_DIR/nmcli.log"
 PATH="$cli_tmp/bin:$PATH" TEST_STATE_DIR="$NET_STATE_DIR" TEST_SLEEP_UP=10 \
-  "$ROOT/bin/omarchy-network-wifi" connect SixOnly --password-stdin <<<"top-secret-psk" >/dev/null 2>&1 &
+  "$ROOT/bin/fristad-network-wifi" connect SixOnly --password-stdin <<<"top-secret-psk" >/dev/null 2>&1 &
 wifi_pid=$!
 for _ in $(seq 1 40); do
   grep -q "connection up uuid" "$NET_STATE_DIR/nmcli.log" && break
@@ -909,7 +909,7 @@ wifi_cli band invalid >/dev/null 2>&1 || status=$?
 (( status == 2 )) || fail "invalid wifi band should fail with exit 2" "got $status"
 
 : >"$NET_STATE_DIR/nmcli.log"
-out=$(wifi_cli forget Quattro --json)
+out=$(wifi_cli forget Fristad --json)
 python3 - "$out" <<'PY'
 import json, sys
 d = json.loads(sys.argv[1])
@@ -929,58 +929,58 @@ assert json.loads(sys.argv[1])["current"] == "6"
 PY
 
 # Band pinning under wpa_supplicant vs iwd backend
-printf 'Quattro\n' >"$NET_STATE_DIR/wifi_conn"
+printf 'Fristad\n' >"$NET_STATE_DIR/wifi_conn"
 : >"$NET_STATE_DIR/nmcli.log"
 : >"$NET_STATE_DIR/band_pin"
-TEST_IW_SSID=Quattro band_cli 5
-grep -q "connection modify Quattro 802-11-wireless.band a" "$NET_STATE_DIR/nmcli.log" ||
+TEST_IW_SSID=Fristad band_cli 5
+grep -q "connection modify Fristad 802-11-wireless.band a" "$NET_STATE_DIR/nmcli.log" ||
   fail "wpa_supplicant backend pins available 5GHz band" "$(cat "$NET_STATE_DIR/nmcli.log")"
 status=0
-err=$(TEST_IW_SSID=Quattro band_cli 2.4 2>&1) || status=$?
+err=$(TEST_IW_SSID=Fristad band_cli 2.4 2>&1) || status=$?
 (( status == 1 )) && [[ $err == *"2.4GHz is not available on this network"* ]] ||
   fail "wpa_supplicant backend rejects unavailable band" "status=$status err=$err"
-TEST_IW_SSID=Quattro band_cli auto
+TEST_IW_SSID=Fristad band_cli auto
 [[ -z $(<"$NET_STATE_DIR/band_pin") ]] || fail "band auto clears pinned band"
 
 iwd_cfg=$'[device]\nwifi.backend=iwd'
 stale_cfg=$'[device]\nwifi.backend=wpa_supplicant'
-out=$(TEST_IW_SSID=Quattro TEST_IWD_SCAN=1 TEST_IWD_BACKEND=connected band_cli)
+out=$(TEST_IW_SSID=Fristad TEST_IWD_SCAN=1 TEST_IWD_BACKEND=connected band_cli)
 [[ $out == *$'band\t6'* && $out == *$'available\t6'* && $out != *'5'* && $out != *'2.4'* ]] ||
   fail "iwd status reports only the active band without fabricating others" "$out"
 
 : >"$NET_STATE_DIR/nmcli.log"
 status=0
-err=$(TEST_IW_SSID=Quattro TEST_IWD_SCAN=1 TEST_IWD_BACKEND=connected TEST_NM_CONFIG="$stale_cfg" band_cli 6 2>&1) || status=$?
+err=$(TEST_IW_SSID=Fristad TEST_IWD_SCAN=1 TEST_IWD_BACKEND=connected TEST_NM_CONFIG="$stale_cfg" band_cli 6 2>&1) || status=$?
 (( status == 1 )) && [[ $err == *"not supported with NetworkManager's iwd backend"* ]] ||
   fail "live iwd refuses pinning even when the config on disk says wpa_supplicant" "status=$status err=$err"
 grep -q "connection modify" "$NET_STATE_DIR/nmcli.log" &&
   fail "iwd backend must not write 802-11-wireless.band when pinning is refused" "$(cat "$NET_STATE_DIR/nmcli.log")"
 
 status=0
-err=$(TEST_IW_SSID=Quattro TEST_IWD_SCAN=1 TEST_IWD_BACKEND=connected TEST_NM_CONFIG="$iwd_cfg" band_cli 5 2>&1) || status=$?
+err=$(TEST_IW_SSID=Fristad TEST_IWD_SCAN=1 TEST_IWD_BACKEND=connected TEST_NM_CONFIG="$iwd_cfg" band_cli 5 2>&1) || status=$?
 (( status == 1 )) && [[ $err == *"not supported with NetworkManager's iwd backend"* ]] ||
   fail "iwd backend reports unsupported backend instead of unavailable band" "status=$status err=$err"
 
 status=0
-err=$(TEST_IW_SSID=Quattro TEST_IWD_SCAN=1 TEST_IWD_BACKEND=connected TEST_NM_CONFIG="$iwd_cfg" wifi_cli band 5 2>&1) || status=$?
+err=$(TEST_IW_SSID=Fristad TEST_IWD_SCAN=1 TEST_IWD_BACKEND=connected TEST_NM_CONFIG="$iwd_cfg" wifi_cli band 5 2>&1) || status=$?
 (( status == 1 )) && [[ $err == *"not supported with NetworkManager's iwd backend"* ]] ||
   fail "wifi CLI band propagates iwd backend error" "status=$status err=$err"
 
 printf 'a\n' >"$NET_STATE_DIR/band_pin"
 : >"$NET_STATE_DIR/nmcli.log"
-TEST_IW_SSID=Quattro TEST_IWD_SCAN=1 TEST_IWD_BACKEND=denied TEST_NM_CONFIG="$iwd_cfg" band_cli auto
+TEST_IW_SSID=Fristad TEST_IWD_SCAN=1 TEST_IWD_BACKEND=denied TEST_NM_CONFIG="$iwd_cfg" band_cli auto
 [[ -z $(<"$NET_STATE_DIR/band_pin") ]] || fail "iwd backend still allows band auto to clear a stale pin"
 
 # A running iwd owns the other adapter; the driver override uses wpa_supplicant here.
 per_dev_wpa=$'[device]\nwifi.backend=iwd\n\n[device-usb]\nmatch-device=driver:mt7921e\nwifi.backend=wpa_supplicant'
-TEST_IW_SSID=Quattro TEST_IWD_BACKEND=other TEST_NM_CONFIG="$per_dev_wpa" band_cli 5 ||
+TEST_IW_SSID=Fristad TEST_IWD_BACKEND=other TEST_NM_CONFIG="$per_dev_wpa" band_cli 5 ||
   fail "wpa_supplicant can pin when iwd connects only on another interface"
 [[ $(<"$NET_STATE_DIR/band_pin") == "a" ]] || fail "wpa_supplicant saves the pin"
-TEST_IW_SSID=Quattro band_cli auto
+TEST_IW_SSID=Fristad band_cli auto
 
 : >"$NET_STATE_DIR/nmcli.log"
 status=0
-err=$(TEST_IW_SSID=Quattro TEST_IWD_BACKEND=denied band_cli 5 2>&1) || status=$?
+err=$(TEST_IW_SSID=Fristad TEST_IWD_BACKEND=denied band_cli 5 2>&1) || status=$?
 (( status == 1 )) && [[ $err == *"could not determine the active Wi-Fi backend"* ]] ||
   fail "unreadable iwd D-Bus state refuses to guess the backend" "status=$status err=$err"
 grep -q -E "connection (modify|up)" "$NET_STATE_DIR/nmcli.log" &&
@@ -1044,7 +1044,7 @@ assert json.loads(sys.argv[1])["method"] == "auto"
 PY
 grep -q "ipv4.dns" "$NET_STATE_DIR/nmcli.log" && fail "ethernet dhcp must preserve DNS provider settings"
 : >"$NET_STATE_DIR/nmcli.log"
-out=$(eth_cli forget Quattro --json)
+out=$(eth_cli forget Fristad --json)
 python3 - "$out" <<'PY'
 import json, sys
 d = json.loads(sys.argv[1])

@@ -43,7 +43,7 @@ actual=$("$layouts" "$test_tmp/missing.conf") && [[ -z $actual ]] ||
   fail "no vconsole.conf leaves the keyboard to its defaults" "$actual"
 pass "no vconsole.conf leaves the keyboard to its defaults"
 
-hooks_layouts=$(awk -F')' '/\) ;;$/ { gsub(/[[:space:]|]+/, "\n", $1); print $1 }' "$ROOT/etc/mkinitcpio.conf.d/omarchy_hooks.conf" | grep '^[a-z]\+$' | sort)
+hooks_layouts=$(awk -F')' '/\) ;;$/ { gsub(/[[:space:]|]+/, "\n", $1); print $1 }' "$ROOT/etc/mkinitcpio.conf.d/p-fristad-hooks.conf" | grep '^[a-z]\+$' | sort)
 script_layouts=$(awk -F')' '/ \| ua\)$/ { gsub(/[[:space:]|]+/, "\n", $1); print $1 }' "$layouts" | grep '^[a-z]\+$' | sort)
 [[ -n $hooks_layouts && $hooks_layouts == "$script_layouts" ]] ||
   fail "the non-Latin layout list stays in sync with the initramfs hook" "$(diff <(echo "$hooks_layouts") <(echo "$script_layouts"))"

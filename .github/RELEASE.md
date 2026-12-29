@@ -1,6 +1,6 @@
 # Fristad release checklist
 
-One maintainer plus agents: core CI gates every PR, Gems builds and signs packages, a disposable VM proves update and rollback, and only then do exact tested artifacts reach stable. The upstream baseline is `omacom/omarchy` v4.6.3 (import commit `891f976`); upstream changes arrive through the weekly drift issue and are cherry-picked by hand, never synced wholesale.
+One maintainer plus agents: core CI gates every PR, Gems builds and signs packages, a disposable VM proves update and rollback, and only then do exact tested artifacts reach stable. The upstream baseline is `omacom/fristad` v4.6.3 (import commit `891f976`); upstream changes arrive through the weekly drift issue and are cherry-picked by hand, never synced wholesale.
 
 ## Repo and CI contract
 
@@ -13,14 +13,14 @@ One maintainer plus agents: core CI gates every PR, Gems builds and signs packag
 
 Core CI runs the CLI and non-compositor shell suites inside a stock Arch Linux container (`ghcr.io/archlinux/archlinux:latest`) via `.github/scripts/arch-ci-run.sh`. It installs only public Arch packages from Arch's own mirror; it never pulls an upstream VM image or uses an upstream endpoint. Compositor and graphical acceptance tests need a real desktop session and belong to the local VM smoke once an x86_64 Fristad image exists (#8).
 
-Set the repository variable `FRISTAD_GREP_ENFORCE=1` as soon as the `fristad-*` rename (#5) lands. Until then, `.github/` is strictly gated on every PR while the full-tree job reports violations without blocking pre-rename branches. Exceptions to the gates are explicit: either a line marker `# fristad:allow=<gate-id> <reason>` or an entry with a reason in `.github/grep-gates/allowlist.txt`. Nominative upstream names (such as `omarchy-pkgs` in provenance notes) belong in that allowlist, never as commands or paths in shipped code.
+Set the repository variable `FRISTAD_GREP_ENFORCE=1` as soon as the `fristad-*` rename (#5) lands. Until then, `.github/` is strictly gated on every PR while the full-tree job reports violations without blocking pre-rename branches. Exceptions to the gates are explicit: either a line marker `# fristad:allow=<gate-id> <reason>` or an entry with a reason in `.github/grep-gates/allowlist.txt`. Nominative upstream names (such as `fristad-pkgs` in provenance notes) belong in that allowlist, never as commands or paths in shipped code.
 
 ## 1. Freeze
 
 - Pick the release version once the versioning scheme is settled (open blocker below); do not use upstream version numbers.
 - Branch from `main`, record the exact commit SHA, upstream baseline `v4.6.3`, and any cherry-picked drift issues in the release issue for provenance.
 - Run core CI (`test/cli`, `test/shell --group=noncomp` shards, CLI metadata lint, grep gates in strict mode).
-- Confirm no upstream endpoints, `omarchy-*` commands or paths, upstream signing keys, or dropped app/plugin/catalog references remain (`python3 .github/scripts/grep-gates.py --mode=strict`).
+- Confirm no upstream endpoints, `fristad-*` commands or paths, upstream signing keys, or dropped app/plugin/catalog references remain (`python3 .github/scripts/grep-gates.py --mode=strict`).
 - Complete the asset/trademark audit and confirm MIT attribution is intact (#5, #13).
 
 ## 2. Gems testing channel

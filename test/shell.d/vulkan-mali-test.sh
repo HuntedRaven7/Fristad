@@ -8,26 +8,26 @@ tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
 mkdir -p "$tmp/bin"
-cat >"$tmp/bin/omarchy-hw-pci" <<'SH'
+cat >"$tmp/bin/fristad-hw-pci" <<'SH'
 #!/bin/bash
 exit 1
 SH
-cat >"$tmp/bin/omarchy-hw-aarch64-qualcomm" <<'SH'
+cat >"$tmp/bin/fristad-hw-aarch64-qualcomm" <<'SH'
 #!/bin/bash
 exit 1
 SH
-cat >"$tmp/bin/omarchy-hw-aarch64" <<'SH'
+cat >"$tmp/bin/fristad-hw-aarch64" <<'SH'
 #!/bin/bash
 [[ ${FAKE_ARCH:-aarch64} == "aarch64" ]]
 SH
-cat >"$tmp/bin/omarchy-pkg-add" <<'SH'
+cat >"$tmp/bin/fristad-pkg-add" <<'SH'
 #!/bin/bash
 printf '%s\n' "$*"
 SH
 chmod +x "$tmp/bin"/*
 
 run_vulkan() {
-  PATH="$tmp/bin:$PATH" OMARCHY_PCI_DEVICES_PATH="$tmp/pci" OMARCHY_DRM_DEVICES="$tmp/drm" OMARCHY_ACPI_DEVICES="$tmp/acpi" \
+  PATH="$tmp/bin:$PATH" FRISTAD_PCI_DEVICES_PATH="$tmp/pci" FRISTAD_DRM_DEVICES="$tmp/drm" FRISTAD_ACPI_DEVICES="$tmp/acpi" \
     bash -e -c 'source "$1"' bash "$ROOT/install/hardware/vulkan.sh"
 }
 

@@ -30,12 +30,12 @@ class GateTests(unittest.TestCase):
     def test_strict_catches_forbidden_lines_and_honors_explicit_allowances(self):
         (self.root / "src/clean.sh").write_text(
             "#!/bin/bash\necho hello\n"
-            "# fristad:allow=omarchy-commands-paths attribution to upstream v4.6.3: omarchy-theme-set\n",
+            "# fristad:allow=fristad-commands-paths attribution to upstream v4.6.3: fristad-theme-set\n",
             encoding="utf-8",
         )
         (self.root / ".github/scripts").mkdir(parents=True)
         (self.root / ".github/scripts/upstream-drift.py").write_text(
-            "# nominative repository: omarchy-pkgs\n",
+            "# nominative repository: fristad-pkgs\n",
             encoding="utf-8",
         )
         config, allowlist = gates.load_config(self.root)
@@ -43,10 +43,10 @@ class GateTests(unittest.TestCase):
         self.assertEqual(violations, [])
         self.assertEqual(allowed, 2)
 
-        (self.root / "src/bad.sh").write_text("exec /usr/bin/omarchy-theme-set\n", encoding="utf-8")
+        (self.root / "src/bad.sh").write_text("exec /usr/bin/fristad-theme-set\n", encoding="utf-8")
         violations, _ = gates.scan(self.root, config, allowlist)
         self.assertEqual(len(violations), 1)
-        self.assertEqual(violations[0].gate, "omarchy-commands-paths")
+        self.assertEqual(violations[0].gate, "fristad-commands-paths")
         self.assertEqual(violations[0].path, "src/bad.sh")
         self.assertEqual(violations[0].line, 1)
         with contextlib.redirect_stdout(io.StringIO()):
@@ -55,21 +55,21 @@ class GateTests(unittest.TestCase):
 
     def test_allowlist_requires_a_reason(self):
         (self.root / ".github/grep-gates/allowlist.txt").write_text(
-            "omarchy-commands-paths | src/bad.sh | .* | \n", encoding="utf-8"
+            "fristad-commands-paths | src/bad.sh | .* | \n", encoding="utf-8"
         )
         with self.assertRaises(ValueError):
             gates.load_config(self.root)
 
     def test_subtree_scope_and_self_exclusion(self):
         (self.root / "src/bad.conf").write_text(
-            "Server = https://pkgs.omarchy.org/stable/$arch\n", encoding="utf-8"
+            "Server = https://pkgs.fristad.org/stable/$arch\n", encoding="utf-8"
         )
         (self.root / ".github/grep-gates/example.txt").write_text(
-            "https://nightly.omarchy.org\n", encoding="utf-8"
+            "https://nightly.fristad.org\n", encoding="utf-8"
         )
         config, allowlist = gates.load_config(self.root)
         violations, _ = gates.scan(self.root, config, allowlist, subtree="src")
-        self.assertEqual({v.gate for v in violations}, {"omarchy-org-endpoints"})
+        self.assertEqual({v.gate for v in violations}, {"fristad-org-endpoints"})
         self.assertEqual(len(violations), 1)
 
 

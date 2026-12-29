@@ -10,19 +10,19 @@ stub_bin="$SUDO_TEST_ROOT/bin"
 test_home="$SUDO_TEST_HOME"
 runtime_dir="/run/user/$(id -u)"
 test_run_id="test-$BASHPID-$RANDOM"
-update_lock_name="omarchy-update-$test_run_id.lock"
-stay_awake_dir_name="omarchy-update-stay-awake-$test_run_id"
-trap 'rm -rf -- "$runtime_dir/$stay_awake_dir_name"; rm -f -- "$runtime_dir/$update_lock_name" "/tmp/omarchy-$(id -u)/$update_lock_name"; rm -rf -- "$boundary_tmp"' EXIT
-for command in omarchy-update omarchy-update-lock omarchy-update-stay-awake; do
+update_lock_name="fristad-update-$test_run_id.lock"
+stay_awake_dir_name="fristad-update-stay-awake-$test_run_id"
+trap 'rm -rf -- "$runtime_dir/$stay_awake_dir_name"; rm -f -- "$runtime_dir/$update_lock_name" "/tmp/fristad-$(id -u)/$update_lock_name"; rm -rf -- "$boundary_tmp"' EXIT
+for command in fristad-update fristad-update-lock fristad-update-stay-awake; do
   rm -f "$SUDO_TEST_ROOT/bin/$command"
   copy_boundary_file "bin/$command"
 done
 sed -i \
-  -e "s/omarchy-update\.lock/$update_lock_name/g" \
-  -e "s#state_dir=\"\$state_base/omarchy-update-stay-awake\"#state_dir=\"\$state_base/$stay_awake_dir_name\"#" \
-  "$SUDO_TEST_ROOT/bin/omarchy-update" \
-  "$SUDO_TEST_ROOT/bin/omarchy-update-lock" \
-  "$SUDO_TEST_ROOT/bin/omarchy-update-stay-awake"
+  -e "s/fristad-update\.lock/$update_lock_name/g" \
+  -e "s#state_dir=\"\$state_base/fristad-update-stay-awake\"#state_dir=\"\$state_base/$stay_awake_dir_name\"#" \
+  "$SUDO_TEST_ROOT/bin/fristad-update" \
+  "$SUDO_TEST_ROOT/bin/fristad-update-lock" \
+  "$SUDO_TEST_ROOT/bin/fristad-update-stay-awake"
 cat >"$SUDO_TEST_ROOT/mock/setpriv" <<'STUB'
 #!/bin/bash
 while [[ ${1:-} == --* ]]; do
@@ -57,60 +57,60 @@ SH
 }
 
 for command in \
-  omarchy-toggle-idle \
+  fristad-toggle-idle \
   pkexec \
   systemd-inhibit \
-  omarchy-update-pkg-prune \
-  omarchy-update-dev \
-  omarchy-update-legacy-mac-check \
-  omarchy-update-keyring \
-  omarchy-update-system-pkgs \
-  omarchy-update-apple-graphics \
-  omarchy-migrate \
-  omarchy-update-aur-pkgs \
-  omarchy-restart-browser \
-  omarchy-update-mise \
-  omarchy-update-orphan-pkgs \
-  omarchy-update-boot \
-  omarchy-hook \
-  omarchy-update-analyze-logs \
-  omarchy-restart-shell \
-  omarchy-shell \
-  omarchy-update-restart; do
+  fristad-update-pkg-prune \
+  fristad-update-dev \
+  fristad-update-legacy-mac-check \
+  fristad-update-keyring \
+  fristad-update-system-pkgs \
+  fristad-update-apple-graphics \
+  fristad-migrate \
+  fristad-update-aur-pkgs \
+  fristad-restart-browser \
+  fristad-update-mise \
+  fristad-update-orphan-pkgs \
+  fristad-update-boot \
+  fristad-hook \
+  fristad-update-analyze-logs \
+  fristad-restart-shell \
+  fristad-shell \
+  fristad-update-restart; do
   write_stub "$command" 'exit 0'
 done
-write_stub omarchy-update-available 'exit 1'
-write_stub omarchy-done 'exit 0'
+write_stub fristad-update-available 'exit 1'
+write_stub fristad-done 'exit 0'
 write_stub pkexec 'exec "$@"'
 ln -s ../bin/pkexec "$SUDO_TEST_ROOT/mock/pkexec"
 write_stub systemd-inhibit 'while [[ $1 == --* ]]; do shift; done; exec "$@"'
 ln -s ../bin/systemd-inhibit "$SUDO_TEST_ROOT/mock/systemd-inhibit"
 
-# omarchy-update should hold the lock before snapshotting, so a second update
+# fristad-update should hold the lock before snapshotting, so a second update
 # cannot even enter its pre-update snapshot.
 update_snapshot_marker="$test_tmp/update-snapshot-started"
-write_stub omarchy-snapshot 'echo started >"$TEST_MARKER"; sleep 0.8; exit 0'
+write_stub fristad-snapshot 'echo started >"$TEST_MARKER"; sleep 0.8; exit 0'
 
-OMARCHY_UPDATE_LOGGED=1 TEST_MARKER="$update_snapshot_marker" run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update" -y >"$test_tmp/update-first.out" 2>&1 &
+FRISTAD_UPDATE_LOGGED=1 TEST_MARKER="$update_snapshot_marker" run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update" -y >"$test_tmp/update-first.out" 2>&1 &
 update_pid=$!
 
 for _ in {1..50}; do
   [[ -f $update_snapshot_marker ]] && break
   sleep 0.05
 done
-[[ -f $update_snapshot_marker ]] || fail "first omarchy-update reached snapshot under lock"
+[[ -f $update_snapshot_marker ]] || fail "first fristad-update reached snapshot under lock"
 
 set +e
-OMARCHY_UPDATE_LOGGED=1 TEST_MARKER="$test_tmp/update-second-snapshot-started" run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update" -y >"$test_tmp/update-second.out" 2>&1
+FRISTAD_UPDATE_LOGGED=1 TEST_MARKER="$test_tmp/update-second-snapshot-started" run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update" -y >"$test_tmp/update-second.out" 2>&1
 update_second_status=$?
 set -e
 
 wait "$update_pid"
 
-[[ $update_second_status -ne 0 ]] || fail "second omarchy-update exits non-zero while update lock is held"
-grep -q "already running" "$test_tmp/update-second.out" || fail "second omarchy-update reports held update lock"
-[[ ! -f $test_tmp/update-second-snapshot-started ]] || fail "second omarchy-update did not snapshot while lock was held"
-pass "omarchy-update prevents overlapping top-level updates"
+[[ $update_second_status -ne 0 ]] || fail "second fristad-update exits non-zero while update lock is held"
+grep -q "already running" "$test_tmp/update-second.out" || fail "second fristad-update reports held update lock"
+[[ ! -f $test_tmp/update-second-snapshot-started ]] || fail "second fristad-update did not snapshot while lock was held"
+pass "fristad-update prevents overlapping top-level updates"
 
 # The PID is only a diagnostic; flock still decides whether the lock is held.
 # In particular, a rejected contender must leave the recorded PID intact.
@@ -120,7 +120,7 @@ grep -q "Update lock acquired by PID $owner_pid\." "$test_tmp/update-second.out"
   fail "contender reports the holder without overwriting its PID"
 # A stale PID in the file must not prevent the next acquisition.
 printf '999999999\n' >"$runtime_dir/$update_lock_name"
-run_with_lock_env "$stub_bin/omarchy-update-lock" run /bin/bash -c \
+run_with_lock_env "$stub_bin/fristad-update-lock" run /bin/bash -c \
   'read -r owner <"$XDG_RUNTIME_DIR/'"$update_lock_name"'"; [[ $owner == "$$" ]]' ||
   fail "free flock replaces a stale diagnostic PID"
 pass "update lock PID is diagnostic and survives rejected contenders"
@@ -128,15 +128,15 @@ pass "update lock PID is diagnostic and survives rejected contenders"
 # The sleep inhibitor deliberately outlives the step that starts it, so it must
 # not inherit the update lock. An update killed before restore_update_inhibitors
 # would otherwise leave the inhibitor holding the flock forever, blocking every
-# later update and silencing omarchy-migrate-notify, which reads the same lock.
+# later update and silencing fristad-migrate-notify, which reads the same lock.
 inhibit_pid_file="$test_tmp/inhibit-pid"
 keyring_marker="$test_tmp/keyring-started"
-write_stub omarchy-snapshot 'exit 0'
+write_stub fristad-snapshot 'exit 0'
 write_stub systemd-inhibit '[[ -z ${INHIBIT_PID_FILE:-} ]] || echo "$$" >"$INHIBIT_PID_FILE"; while [[ $1 == --* ]]; do shift; done; exec "$@"'
-write_stub omarchy-update-keyring 'echo started >"$TEST_MARKER"; sleep 1; exit 0'
+write_stub fristad-update-keyring 'echo started >"$TEST_MARKER"; sleep 1; exit 0'
 
-OMARCHY_UPDATE_LOGGED=1 TEST_MARKER="$keyring_marker" INHIBIT_PID_FILE="$inhibit_pid_file" \
-  run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update" -y >"$test_tmp/update-inhibit.out" 2>&1 &
+FRISTAD_UPDATE_LOGGED=1 TEST_MARKER="$keyring_marker" INHIBIT_PID_FILE="$inhibit_pid_file" \
+  run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update" -y >"$test_tmp/update-inhibit.out" 2>&1 &
 inhibit_update_pid=$!
 
 for _ in {1..100}; do
@@ -158,11 +158,11 @@ done
 wait "$inhibit_update_pid"
 
 (( inhibitor_holds_lock == 0 )) || fail "update keeps the update lock out of the sleep inhibitor it leaves running"
-pass "omarchy-update keeps the update lock out of its sleep inhibitor"
+pass "fristad-update keeps the update lock out of its sleep inhibitor"
 
 kill -0 "$inhibitor_pid" 2>/dev/null &&
   fail "update waits for its sleep inhibitor to stop before continuing"
-pass "omarchy-update waits for its sleep inhibitor to stop"
+pass "fristad-update waits for its sleep inhibitor to stop"
 
 if (( EUID != 0 )); then
   sudo_log="$SUDO_TEST_LOG"
@@ -178,9 +178,9 @@ if (( EUID != 0 )); then
   cat >"$terminal_driver" <<'SH'
 #!/bin/bash
 set -euo pipefail
-omarchy-update-stay-awake start
+fristad-update-stay-awake start
 [[ -s $XDG_RUNTIME_DIR/REPLACE_STAY_AWAKE_DIR/inhibit-pid ]]
-omarchy-update-stay-awake stop
+fristad-update-stay-awake stop
 [[ ! -e $XDG_RUNTIME_DIR/REPLACE_STAY_AWAKE_DIR/inhibit-pid ]]
 SH
   sed -i "s/REPLACE_STAY_AWAKE_DIR/$stay_awake_dir_name/g" "$terminal_driver"
@@ -191,7 +191,7 @@ SH
 
   grep -q -- '^sudo -b -- ' "$sudo_log" || fail "terminal inhibition runs its background command through sudo -b" "$(<"$sudo_log")"
   [[ ! -e $pkexec_marker ]] || fail "terminal sleep inhibition does not use pkexec"
-  run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update-stay-awake" stop
+  run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update-stay-awake" stop
   pass "terminal updates use sudo instead of Polkit for sleep inhibition"
 
   # A loaded CI VM can take seconds to spawn the helper's processes, so these
@@ -234,7 +234,7 @@ SH
   cat >"$delayed_terminal_driver" <<'SH'
 #!/bin/bash
 set +e
-omarchy-update-stay-awake start </dev/tty &
+fristad-update-stay-awake start </dev/tty &
 helper_pid=$!
 echo "$helper_pid" >"$DELAYED_HELPER_PID_FILE"
 wait "$helper_pid"
@@ -275,7 +275,7 @@ SH
   cat >"$delayed_graphical_driver" <<'SH'
 #!/bin/bash
 echo "$$" >"$DELAYED_HELPER_PID_FILE"
-exec omarchy-update-stay-awake start </dev/null
+exec fristad-update-stay-awake start </dev/null
 SH
   chmod +x "$delayed_graphical_driver"
   DELAYED_MARKER="$delayed_marker" DELAYED_HOLD="$delayed_hold" DELAYED_HELPER_PID_FILE="$delayed_graphical_helper_pid_file" \
@@ -300,10 +300,10 @@ fi
 
 # Update-owned Stay Awake state must be cleared before the restart helper can
 # reboot the machine, rather than relying on an EXIT trap during shutdown.
-write_stub omarchy-snapshot 'exit 0'
-write_stub omarchy-update-keyring 'exit 0'
-write_stub omarchy-toggle-idle '
-state_file="$SUDO_TEST_HOME/.local/state/omarchy/indicators/stay-awake"
+write_stub fristad-snapshot 'exit 0'
+write_stub fristad-update-keyring 'exit 0'
+write_stub fristad-toggle-idle '
+state_file="$SUDO_TEST_HOME/.local/state/fristad/indicators/stay-awake"
 case "$1" in
   stay-awake)
     mkdir -p "$(dirname "$state_file")"
@@ -313,66 +313,66 @@ case "$1" in
     rm -f "$state_file"
     ;;
 esac'
-write_stub omarchy-update-restart '
-state_file="$SUDO_TEST_HOME/.local/state/omarchy/indicators/stay-awake"
+write_stub fristad-update-restart '
+state_file="$SUDO_TEST_HOME/.local/state/fristad/indicators/stay-awake"
 if [[ ${1:-} == "--services-only" || ${EXPECT_STAY_AWAKE:-0} == "1" ]]; then
   [[ -f $state_file ]]
 else
   [[ ! -f $state_file ]]
 fi'
 
-rm -f "$test_home/.local/state/omarchy/indicators/stay-awake"
-OMARCHY_UPDATE_LOGGED=1 run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update" -y
-[[ ! -f $test_home/.local/state/omarchy/indicators/stay-awake ]] || fail "update clears its Stay Awake state before restart handling"
+rm -f "$test_home/.local/state/fristad/indicators/stay-awake"
+FRISTAD_UPDATE_LOGGED=1 run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update" -y
+[[ ! -f $test_home/.local/state/fristad/indicators/stay-awake ]] || fail "update clears its Stay Awake state before restart handling"
 
-mkdir -p "$test_home/.local/state/omarchy/indicators"
-touch "$test_home/.local/state/omarchy/indicators/stay-awake"
-OMARCHY_UPDATE_LOGGED=1 EXPECT_STAY_AWAKE=1 run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update" -y
-[[ -f $test_home/.local/state/omarchy/indicators/stay-awake ]] || fail "update preserves pre-existing Stay Awake state"
-pass "omarchy-update restores only its own Stay Awake state before restart handling"
+mkdir -p "$test_home/.local/state/fristad/indicators"
+touch "$test_home/.local/state/fristad/indicators/stay-awake"
+FRISTAD_UPDATE_LOGGED=1 EXPECT_STAY_AWAKE=1 run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update" -y
+[[ -f $test_home/.local/state/fristad/indicators/stay-awake ]] || fail "update preserves pre-existing Stay Awake state"
+pass "fristad-update restores only its own Stay Awake state before restart handling"
 
 # Model package replacement while the existing updater is still running:
 # start writes the old two-field state; the transaction installs the real new
 # helper, whose stop must clean that state before reboot handling.
-/usr/bin/cp "$stub_bin/omarchy-update-stay-awake" "$test_tmp/inhibitor-after-upgrade"
-write_stub omarchy-update-stay-awake '
+/usr/bin/cp "$stub_bin/fristad-update-stay-awake" "$test_tmp/inhibitor-after-upgrade"
+write_stub fristad-update-stay-awake '
 set -e
 [[ $1 == "start" ]]
 umask 022
 state="$XDG_RUNTIME_DIR/$LEGACY_STATE_NAME"
-mkdir -p "$state" "$SUDO_TEST_HOME/.local/state/omarchy/indicators"
-( exec {OMARCHY_UPDATE_LOCK_FD}>&-; exec sleep infinity ) &
+mkdir -p "$state" "$SUDO_TEST_HOME/.local/state/fristad/indicators"
+( exec {FRISTAD_UPDATE_LOCK_FD}>&-; exec sleep infinity ) &
 pid=$!
 printf "%s %s\n" "$pid" "$(awk '\''{ print $22 }'\'' /proc/$pid/stat)" >"$state/inhibit-pid"
 printf "%s:1:1\n" "$$" >"$state/idle-owner"
-/usr/bin/cp "$state/idle-owner" "$SUDO_TEST_HOME/.local/state/omarchy/indicators/stay-awake"'
-write_stub omarchy-update-system-pkgs '
-/usr/bin/cp "$INHIBITOR_AFTER_UPGRADE" "$OMARCHY_PATH/bin/omarchy-update-stay-awake"'
-write_stub omarchy-update-restart '
+/usr/bin/cp "$state/idle-owner" "$SUDO_TEST_HOME/.local/state/fristad/indicators/stay-awake"'
+write_stub fristad-update-system-pkgs '
+/usr/bin/cp "$INHIBITOR_AFTER_UPGRADE" "$FRISTAD_PATH/bin/fristad-update-stay-awake"'
+write_stub fristad-update-restart '
 if [[ $1 == "--reboot-only" ]]; then
-  [[ ! -e $SUDO_TEST_HOME/.local/state/omarchy/indicators/stay-awake ]] || exit 91
+  [[ ! -e $SUDO_TEST_HOME/.local/state/fristad/indicators/stay-awake ]] || exit 91
   [[ ! -e $XDG_RUNTIME_DIR/$LEGACY_STATE_NAME ]] || exit 92
   touch "$UPGRADE_RESTARTED"
 fi'
-rm -f "$test_home/.local/state/omarchy/indicators/stay-awake"
-OMARCHY_UPDATE_LOGGED=1 LEGACY_STATE_NAME="$stay_awake_dir_name" \
+rm -f "$test_home/.local/state/fristad/indicators/stay-awake"
+FRISTAD_UPDATE_LOGGED=1 LEGACY_STATE_NAME="$stay_awake_dir_name" \
   INHIBITOR_AFTER_UPGRADE="$test_tmp/inhibitor-after-upgrade" \
   UPGRADE_RESTARTED="$test_tmp/upgrade-restarted" \
-  run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update" -y
+  run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update" -y
 [[ -e $test_tmp/upgrade-restarted ]] || fail "first upgrade did not reach reboot handling"
 pass "first upgrade cleans old inhibitor state with the newly installed helper"
 
 # Stale cleanup state from a killed update must not override a Stay Awake choice
 # the user made afterward.
 stay_awake_helper_state="$runtime_dir/$stay_awake_dir_name"
-stay_awake_state="$test_home/.local/state/omarchy/indicators/stay-awake"
+stay_awake_state="$test_home/.local/state/fristad/indicators/stay-awake"
 mkdir -m 700 -p "$stay_awake_helper_state"
 mkdir -p "$(dirname "$stay_awake_state")"
 printf '%s\n' "123:456:789" >"$stay_awake_helper_state/idle-owner"
 chmod 600 "$stay_awake_helper_state/idle-owner"
 printf '%s\n' "user-choice" >"$stay_awake_state"
 
-run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update-stay-awake" stop
+run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update-stay-awake" stop
 [[ $(<"$stay_awake_state") == "user-choice" ]] ||
   fail "stale update ownership does not remove a newer Stay Awake choice"
 pass "stale update ownership preserves a newer Stay Awake choice"
@@ -385,7 +385,7 @@ mkdir -m 700 -p "$stay_awake_helper_state"
 printf '1 %s %s %s %032x\n' "$unrelated_pid" "$((unrelated_start_time + 1))" "$(id -u)" 1 >"$stay_awake_helper_state/inhibit-pid"
 chmod 600 "$stay_awake_helper_state/inhibit-pid"
 
-run_with_lock_env "$SUDO_TEST_ROOT/bin/omarchy-update-stay-awake" stop
+run_with_lock_env "$SUDO_TEST_ROOT/bin/fristad-update-stay-awake" stop
 kill -0 "$unrelated_pid" 2>/dev/null ||
   fail "stale inhibitor state does not terminate a reused PID"
 kill "$unrelated_pid"
@@ -394,15 +394,15 @@ pass "stale inhibitor state does not terminate a reused PID"
 
 # Without XDG_RUNTIME_DIR, the update lock lives in a private 0700 per-UID
 # directory instead of directly in world-writable /tmp, and refuses symlinks.
-env -u XDG_RUNTIME_DIR "$stub_bin/omarchy-update-lock" run /bin/bash -c \
-  '[[ -f "/tmp/omarchy-$EUID/'"$update_lock_name"'" ]] && [[ $(stat -Lc %a "/tmp/omarchy-$EUID") == "700" ]]' ||
+env -u XDG_RUNTIME_DIR "$stub_bin/fristad-update-lock" run /bin/bash -c \
+  '[[ -f "/tmp/fristad-$EUID/'"$update_lock_name"'" ]] && [[ $(stat -Lc %a "/tmp/fristad-$EUID") == "700" ]]' ||
   fail "update lock falls back to a private 0700 per-UID directory when XDG_RUNTIME_DIR is unset"
 pass "update lock falls back to a private 0700 per-UID directory when XDG_RUNTIME_DIR is unset"
 
 symlink_runtime="$test_tmp/symlink-runtime"
 mkdir -m 700 "$symlink_runtime"
 ln -s "$test_tmp/symlink-target" "$symlink_runtime/$update_lock_name"
-if XDG_RUNTIME_DIR="$symlink_runtime" "$stub_bin/omarchy-update-lock" run true >/dev/null 2>&1; then
+if XDG_RUNTIME_DIR="$symlink_runtime" "$stub_bin/fristad-update-lock" run true >/dev/null 2>&1; then
   fail "update lock refuses a symlinked lock path"
 fi
 [[ ! -e $test_tmp/symlink-target ]] || fail "update lock does not create symlink targets"
@@ -412,7 +412,7 @@ pass "update lock refuses a symlinked lock path"
 rm -f "$symlink_runtime/$update_lock_name"
 mkfifo "$symlink_runtime/$update_lock_name"
 fifo_status=0
-timeout 5 env XDG_RUNTIME_DIR="$symlink_runtime" "$stub_bin/omarchy-update-lock" run true >/dev/null 2>&1 || fifo_status=$?
+timeout 5 env XDG_RUNTIME_DIR="$symlink_runtime" "$stub_bin/fristad-update-lock" run true >/dev/null 2>&1 || fifo_status=$?
 (( fifo_status == 1 )) || fail "update lock refuses a FIFO without hanging" "status $fifo_status"
 pass "update lock refuses a FIFO promptly"
 
@@ -420,14 +420,14 @@ pass "update lock refuses a FIFO promptly"
 shared_runtime="$test_tmp/shared-runtime"
 mkdir -m 777 "$shared_runtime"
 chmod 777 "$shared_runtime"
-if XDG_RUNTIME_DIR="$shared_runtime" "$stub_bin/omarchy-update-lock" run true >/dev/null 2>&1; then
+if XDG_RUNTIME_DIR="$shared_runtime" "$stub_bin/fristad-update-lock" run true >/dev/null 2>&1; then
   fail "update lock rejects a world-writable runtime directory"
 fi
 [[ ! -e $shared_runtime/$update_lock_name ]] || fail "rejected runtime directory receives no lock file"
 chmod 700 "$shared_runtime"
 linked_runtime="$test_tmp/linked-runtime"
 ln -s "$shared_runtime" "$linked_runtime"
-if XDG_RUNTIME_DIR="$linked_runtime" "$stub_bin/omarchy-update-lock" run true >/dev/null 2>&1; then
+if XDG_RUNTIME_DIR="$linked_runtime" "$stub_bin/fristad-update-lock" run true >/dev/null 2>&1; then
   fail "update lock rejects a symlinked runtime directory"
 fi
 pass "update lock requires a private non-symlink runtime directory"
@@ -435,10 +435,10 @@ pass "update lock requires a private non-symlink runtime directory"
 # A notification action has no terminal. During an update, a terminal opened
 # for the switch would cover the updater's reboot prompt, so the offer goes back
 # up instead, and the terminal opens only once no update holds the lock.
-write_stub omarchy-launch-floating-terminal-with-presentation 'touch "$CHROME_SWITCH_LAUNCHED"'
-write_stub omarchy-notification-wait 'exit 0'
-write_stub omarchy-notification-send 'printf "%s\n" "$*" >>"$CHROME_SWITCH_NOTIFIED"'
-write_stub omarchy-i18n 'printf "%s\n" "$1"'
+write_stub fristad-launch-floating-terminal-with-presentation 'touch "$CHROME_SWITCH_LAUNCHED"'
+write_stub fristad-notification-wait 'exit 0'
+write_stub fristad-notification-send 'printf "%s\n" "$*" >>"$CHROME_SWITCH_NOTIFIED"'
+write_stub fristad-i18n 'printf "%s\n" "$1"'
 PATH="$stub_bin:$PATH" ROOT="$ROOT" python3 - "$test_tmp" <<'PY'
 import fcntl
 import os
@@ -455,11 +455,11 @@ env = dict(os.environ, XDG_RUNTIME_DIR=str(runtime), CHROME_SWITCH_LAUNCHED=str(
 
 def switch():
     return subprocess.run(
-        [os.environ['ROOT'] + '/bin/omarchy-default-browser-switch-to-chrome'],
+        [os.environ['ROOT'] + '/bin/fristad-default-browser-switch-to-chrome'],
         stdin=subprocess.DEVNULL, capture_output=True, env=env, timeout=5,
     )
 
-with (runtime / 'omarchy-update.lock').open('w') as lock:
+with (runtime / 'fristad-update.lock').open('w') as lock:
     fcntl.flock(lock, fcntl.LOCK_EX)
     held = switch()
     assert held.returncode == 0, held.stderr.decode()
@@ -468,7 +468,7 @@ with (runtime / 'omarchy-update.lock').open('w') as lock:
     assert len(sent) == 2, f'expected the running-update notice and the offer, got {sent}'
     assert 'update.alreadyRunning' in sent[0] and '--transient' in sent[0], 'the running-update notice must not come back after the reboot'
     assert '--sticky' in sent[1] and 'default.chromeOffer' in sent[1], 'the offer did not go back up as a sticky card'
-    assert 'omarchy-default-browser-switch-to-chrome' in sent[1], 'the restored offer cannot start the switch'
+    assert 'fristad-default-browser-switch-to-chrome' in sent[1], 'the restored offer cannot start the switch'
     fcntl.flock(lock, fcntl.LOCK_UN)
 
 notified.unlink()
@@ -483,10 +483,10 @@ pass "Chrome notification action re-offers during an update instead of covering 
 # while Chromium is still the default, and fails, so it stays queued, while the
 # notification server is not up yet.
 offer_default="$test_tmp/offer-default"
-write_stub omarchy-cmd-default-browser "cat \"$offer_default\""
-write_stub omarchy-notification-wait "[[ ! -e \"$test_tmp/offer-no-server\" ]]"
+write_stub fristad-cmd-default-browser "cat \"$offer_default\""
+write_stub fristad-notification-wait "[[ ! -e \"$test_tmp/offer-no-server\" ]]"
 offer_sent="$test_tmp/offer-sent"
-offer() { CHROME_SWITCH_NOTIFIED="$offer_sent" PATH="$stub_bin:$ROOT/bin:$PATH" "$ROOT/bin/omarchy-default-browser-offer-chrome"; }
+offer() { CHROME_SWITCH_NOTIFIED="$offer_sent" PATH="$stub_bin:$ROOT/bin:$PATH" "$ROOT/bin/fristad-default-browser-offer-chrome"; }
 echo google-chrome.desktop >"$offer_default"
 offer || fail "the queued offer finishes when Chromium is no longer the default"
 [[ ! -e $offer_sent ]] || fail "the queued offer leaves a browser chosen since alone"
@@ -495,6 +495,6 @@ touch "$test_tmp/offer-no-server"
 offer && fail "the queued offer stays queued while the notification server is not up"
 rm "$test_tmp/offer-no-server"
 offer || fail "the queued offer finishes once shown"
-grep -q -- '--sticky' "$offer_sent" && grep -q 'omarchy-default-browser-switch-to-chrome' "$offer_sent" ||
+grep -q -- '--sticky' "$offer_sent" && grep -q 'fristad-default-browser-switch-to-chrome' "$offer_sent" ||
   fail "the queued offer is the sticky card that starts the switch"
 pass "the queued Chrome offer shows the switch card only while Chromium is still the default"

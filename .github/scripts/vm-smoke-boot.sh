@@ -40,7 +40,7 @@ ssh_smoke() {
 for _ in $(seq 1 150); do
   if ssh_smoke true 2>/dev/null; then
     echo "Boot smoke: SSH ready"
-    ssh_smoke 'set -e; echo "kernel: $(uname -r)"; for router in fristad omarchy; do if command -v "$router" >/dev/null 2>&1; then "$router" commands --check; break; fi; done'
+    ssh_smoke 'set -e; echo "kernel: $(uname -r)"; for router in fristad fristad; do if command -v "$router" >/dev/null 2>&1; then "$router" commands --check; break; fi; done'
     exit 0
   fi
   sleep 2

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Weekly upstream drift report for Fristad.
 
-Fetches changes from omacom/omarchy since the last successful run, summarizes
+Fetches changes from omacom/fristad since the last successful run, summarizes
 releases and notable merged PRs/commits as manual cherry-pick candidates, and
 opens a single GitHub issue with the window's provenance. Stale drift issues are
 closed with a pointer to the new one.
 
 There is no automatic upstream sync: Fristad pins its baseline at upstream
-v4.6.3 and cherry-picks deliberately, applying the s/omarchy/fristad/ rename.
+v4.6.3 and cherry-picks deliberately, applying the s/fristad/fristad/ rename.
 """
 
 import argparse
@@ -21,7 +21,7 @@ import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-UPSTREAM = "omacom/omarchy"
+UPSTREAM = "omacom/fristad"
 BASELINE = "v4.6.3"
 LABEL = "upstream-drift"
 TITLE_PREFIX = "Upstream drift:"
@@ -211,8 +211,8 @@ def render(since, until, changes, head_sha, prev_sha=None, limit=20):
         f"# {TITLE_PREFIX} {start} to {end}",
         "",
         f"Fristad is pinned to upstream baseline `{BASELINE}`. This is a manual "
-        "cherry-pick digest of `omacom/omarchy` changes, not an automatic sync. "
-        "For any patch you take, apply the `s/omarchy/fristad/` rename (#5) and "
+        "cherry-pick digest of `omacom/fristad` changes, not an automatic sync. "
+        "For any patch you take, apply the `s/fristad/fristad/` rename (#5) and "
         "verify it against our trimmed scope (#13).",
         "",
         f"- Window: `{start}` → `{end}`",
@@ -269,7 +269,7 @@ def render(since, until, changes, head_sha, prev_sha=None, limit=20):
         "## Triage checklist",
         "",
         "- [ ] Review candidates and pick only what fits Fristad's scope (#13)",
-        "- [ ] Cherry-pick manually, applying the `s/omarchy/fristad/` rename (#5)",
+        "- [ ] Cherry-pick manually, applying the `s/fristad/fristad/` rename (#5)",
         "- [ ] Run core CI, grep gates, and the release checklist (`.github/RELEASE.md`)",
         "- [ ] Close this issue once triaged (the next weekly run also closes stale drift issues)",
         "",

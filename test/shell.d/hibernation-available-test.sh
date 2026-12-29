@@ -9,7 +9,7 @@ trap 'rm -rf "$tmp_dir"' EXIT
 
 sys_power="$tmp_dir/power"
 swaps="$tmp_dir/swaps"
-resume_conf="$tmp_dir/omarchy_resume.conf"
+resume_conf="$tmp_dir/fristad_resume.conf"
 
 mkdir -p "$sys_power"
 
@@ -25,11 +25,11 @@ write_swaps() {
 }
 
 hibernation_available() {
-  OMARCHY_SYS_POWER_PATH="$sys_power" \
-    OMARCHY_SWAPS_PATH="$swaps" \
-    OMARCHY_RESUME_CONF_PATH="$resume_conf" \
-    OMARCHY_HIBERNATION_SWAP_FILE="$tmp_dir/swapfile" \
-    "$ROOT/bin/omarchy-hibernation-available"
+  FRISTAD_SYS_POWER_PATH="$sys_power" \
+    FRISTAD_SWAPS_PATH="$swaps" \
+    FRISTAD_RESUME_CONF_PATH="$resume_conf" \
+    FRISTAD_HIBERNATION_SWAP_FILE="$tmp_dir/swapfile" \
+    "$ROOT/bin/fristad-hibernation-available"
 }
 
 printf '%s\n' '6871947673' >"$sys_power/image_size"
@@ -124,8 +124,8 @@ SH
 chmod +x "$mock_bin"/*
 hibernation_encrypted() {
   PATH="$mock_bin:$PATH" SWAP_FILE_PATH="$tmp_dir/swapfile" ROOT_SOURCE="$1" \
-    OMARCHY_HIBERNATION_SWAP_FILE="$tmp_dir/swapfile" OMARCHY_FSTAB_PATH="$fstab" \
-    "$ROOT/bin/omarchy-hibernation-encrypted"
+    FRISTAD_HIBERNATION_SWAP_FILE="$tmp_dir/swapfile" FRISTAD_FSTAB_PATH="$fstab" \
+    "$ROOT/bin/fristad-hibernation-encrypted"
 }
 
 : >"$fstab"

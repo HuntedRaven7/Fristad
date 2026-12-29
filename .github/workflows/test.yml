@@ -31,7 +31,7 @@ jobs:
       - name: Check CLI command metadata
         run: |
           router=bin/fristad
-          [[ -x $router ]] || router=bin/omarchy
+          [[ -x $router ]] || router=bin/fristad
           "$router" commands --check
       - name: Run CLI suite
         run: bash .github/scripts/arch-ci-run.sh ./test/cli

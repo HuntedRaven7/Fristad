@@ -1,3 +1,3 @@
-echo "Ensure udisks2 is explicitly installed for omarchy-drive-automount"
+echo "Ensure udisks2 is explicitly installed for fristad-drive-automount"
 
-omarchy-pkg-add udisks2
+fristad-pkg-add udisks2

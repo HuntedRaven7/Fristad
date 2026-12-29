@@ -1,3 +1,3 @@
-echo "Leave the loaded-resource listing out of Pi's startup, under the Omarchy header"
+echo "Leave the loaded-resource listing out of Pi's startup, under the Fristad header"
 
-"$OMARCHY_PATH/bin/omarchy-agent-pi-defaults"
+"$FRISTAD_PATH/bin/fristad-agent-pi-defaults"

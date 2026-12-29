@@ -56,23 +56,23 @@ fs.writeFileSync(`${stage}/network/Panel.qml`, source)
 JS
   printf '#!/bin/bash\nexit 0\n' >"$stage/bin/noop"
   chmod +x "$stage/bin/noop"
-  for command in omarchy-dns omarchy-network-band; do
+  for command in fristad-dns fristad-network-band; do
     ln -s noop "$stage/bin/$command"
   done
   # Preview uses only synthetic details, never the host's SSID or addresses.
   # Normal assertions keep the details empty to exercise missing-route handling.
-  printf '#!/bin/bash\nif [[ -n ${NETWORK_TEST_PORTAL_IFACE:-} ]]; then\n  printf "portal_iface\\t%%s\\n" "$NETWORK_TEST_PORTAL_IFACE"\nfi\nif [[ -n ${NETWORK_TEST_PREVIEW:-} ]]; then\n  printf "type\\twifi\\niface\\ttest-wifi\\nssid\\tGuest Wi-Fi\\nip\\t192.0.2.10\\ngateway\\t192.0.2.1\\n"\nfi\n' >"$stage/bin/omarchy-network-status"
-  chmod +x "$stage/bin/omarchy-network-status"
-  printf '#!/bin/bash\nprintf "%%s\\n" "$*" >> "$NETWORK_TEST_WIFI_LOG"\n' >"$stage/bin/omarchy-network-wifi"
-  chmod +x "$stage/bin/omarchy-network-wifi"
-  printf '#!/bin/bash\nprintf "%%s\\n" "$@" >> "$NETWORK_TEST_BROWSER_LOG"\n' >"$stage/bin/omarchy-network-captive-portal"
-  chmod +x "$stage/bin/omarchy-network-captive-portal"
+  printf '#!/bin/bash\nif [[ -n ${NETWORK_TEST_PORTAL_IFACE:-} ]]; then\n  printf "portal_iface\\t%%s\\n" "$NETWORK_TEST_PORTAL_IFACE"\nfi\nif [[ -n ${NETWORK_TEST_PREVIEW:-} ]]; then\n  printf "type\\twifi\\niface\\ttest-wifi\\nssid\\tGuest Wi-Fi\\nip\\t192.0.2.10\\ngateway\\t192.0.2.1\\n"\nfi\n' >"$stage/bin/fristad-network-status"
+  chmod +x "$stage/bin/fristad-network-status"
+  printf '#!/bin/bash\nprintf "%%s\\n" "$*" >> "$NETWORK_TEST_WIFI_LOG"\n' >"$stage/bin/fristad-network-wifi"
+  chmod +x "$stage/bin/fristad-network-wifi"
+  printf '#!/bin/bash\nprintf "%%s\\n" "$@" >> "$NETWORK_TEST_BROWSER_LOG"\n' >"$stage/bin/fristad-network-captive-portal"
+  chmod +x "$stage/bin/fristad-network-captive-portal"
 }
 
 # run_panel <description>: run the staged fixture to completion.
 run_panel() {
   local output
-  output=$(HOME="$stage/home" OMARCHY_PATH="$ROOT" PATH="$stage/bin:$PATH" \
+  output=$(HOME="$stage/home" FRISTAD_PATH="$ROOT" PATH="$stage/bin:$PATH" \
     NETWORK_TEST_BROWSER_LOG="$stage/browser.log" NETWORK_TEST_NMCLI_LOG="$stage/nmcli.log" \
     NETWORK_TEST_WIFI_LOG="$stage/wifi.log" \
     timeout 30 quickshell -p "$stage" --no-color 2>&1) || fail "$1 fixture exits cleanly" "$output"
@@ -85,12 +85,12 @@ run_panel() {
 stage_panel captive-portal
 run_panel "network portal"
 [[ -f $stage/browser.log ]] || fail "portal action launches the browser"
-[[ $(<"$stage/browser.log") == "http://ping.omacom.io/nm-check.txt" ]] || fail "portal opens exactly one fixed HTTP URL"
+[[ $(<"$stage/browser.log") == "http://ping.archlinux.org/nm-check.txt" ]] || fail "portal opens exactly one fixed HTTP URL"
 pass "network portal, recovery, disabled checks, outage, disconnect, keyboard navigation, and browser argv work in QML"
 
 stage_panel multi-nic-portal
 NETWORK_TEST_PORTAL_IFACE=eth1 run_panel "network multi-NIC portal"
-[[ -f $stage/browser.log && $(<"$stage/browser.log") == "http://ping.omacom.io/nm-check.txt" ]] ||
+[[ -f $stage/browser.log && $(<"$stage/browser.log") == "http://ping.archlinux.org/nm-check.txt" ]] ||
   fail "multi-NIC portal action launches the captive portal URL" "$(cat "$stage/browser.log" 2>/dev/null || true)"
 pass "network panel surfaces sign-in when a second link reports portal under global Limited state"
 
@@ -117,11 +117,11 @@ pass "network keeps Wi-Fi through OWE transition scan churn, reads the in-use ac
 stage_panel live-rows
 run_panel "network live rows"
 grep -qx "connect --interface test-wifi -- Guest" "$stage/wifi.log" ||
-  fail "network panel routes direct connect through omarchy-network-wifi" "$(cat "$stage/wifi.log")"
+  fail "network panel routes direct connect through fristad-network-wifi" "$(cat "$stage/wifi.log")"
 grep -qx "disconnect -- test-wifi" "$stage/wifi.log" ||
-  fail "network panel routes disconnect through omarchy-network-wifi" "$(cat "$stage/wifi.log")"
+  fail "network panel routes disconnect through fristad-network-wifi" "$(cat "$stage/wifi.log")"
 grep -qx "connect --interface test-wifi -- Cafe" "$stage/wifi.log" ||
-  fail "network panel routes second connect through omarchy-network-wifi" "$(cat "$stage/wifi.log")"
+  fail "network panel routes second connect through fristad-network-wifi" "$(cat "$stage/wifi.log")"
 grep -q "Home" "$stage/wifi.log" &&
-  fail "network panel does not spawn omarchy-network-wifi for an already-connected SSID" "$(cat "$stage/wifi.log")"
+  fail "network panel does not spawn fristad-network-wifi for an already-connected SSID" "$(cat "$stage/wifi.log")"
 pass "network rows follow connects, drops, saves and forgets made outside the panel, with the cursor on its network"

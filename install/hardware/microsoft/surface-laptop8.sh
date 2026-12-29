@@ -1,8 +1,8 @@
 # Microsoft Surface Laptop 8 (13.8-inch and 15-inch, Snapdragon X2 Elite) board-specific setup.
 
-mkinitcpio_dir=${OMARCHY_SURFACE_LAPTOP8_MKINITCPIO_DIR:-/etc/mkinitcpio.conf.d}
+mkinitcpio_dir=${FRISTAD_SURFACE_LAPTOP8_MKINITCPIO_DIR:-/etc/mkinitcpio.conf.d}
 
-if omarchy-hw-aarch64-qualcomm && omarchy-hw-match-device-tree microsoft,surface-laptop-8-13p8 microsoft,surface-laptop-8-15; then
+if fristad-hw-aarch64-qualcomm && fristad-hw-match-device-tree microsoft,surface-laptop-8-13p8 microsoft,surface-laptop-8-15; then
   echo "Detected Microsoft Surface Laptop 8, applying board-specific support..."
 
   # Bring up the panel and the keyboard before disk unlock. As in
@@ -11,7 +11,7 @@ if omarchy-hw-aarch64-qualcomm && omarchy-hw-match-device-tree microsoft,surface
   # - msm needs the GPU and its clock and power controllers before the panel
   #   comes up, and none of these is a module dependency of it.
   # - The display waits for the pmic_glink alternate-mode bridges and the USB4
-  #   host mux, which thunderbolt_qcom registers from linux-omarchy 7.3-5 (in
+  #   host mux, which thunderbolt_qcom registers from linux-fristad 7.3-5 (in
   #   thunderbolt before that); the panel waits for its PWM backlight.
   # - pmic_glink runs on the SOCCP, which the boot firmware starts and
   #   qcom_q6v5_pas attaches to. Unlike the Surface Pro 11, the panel needs it,
@@ -40,8 +40,8 @@ for firmware in \
   qcom/glymur/microsoft/mahua/qccdsp8480.mbn \
   qcom/glymur/microsoft/mahua/cdsp_dtbs.elf; do
   for suffix in '' .zst .xz; do
-    for directory in "${OMARCHY_SURFACE_LAPTOP8_FIRMWARE_ROOT:-/usr/lib/firmware}/updates" \
-      "${OMARCHY_SURFACE_LAPTOP8_FIRMWARE_ROOT:-/usr/lib/firmware}"; do
+    for directory in "${FRISTAD_SURFACE_LAPTOP8_FIRMWARE_ROOT:-/usr/lib/firmware}/updates" \
+      "${FRISTAD_SURFACE_LAPTOP8_FIRMWARE_ROOT:-/usr/lib/firmware}"; do
       if [[ -f $directory/$firmware$suffix ]]; then
         FILES+=("$directory/$firmware$suffix")
         break 2
@@ -54,12 +54,12 @@ CONF
 
   # Wi-Fi board data, audio, the device tree's hardware ID, sleep, touchpad and
   # the front camera's plumbing and tuning.
-  omarchy-pkg-add microsoft-surface-laptop-8-support
+  fristad-pkg-add microsoft-surface-laptop-8-support
 
   # An image's first boot runs this after boot loaded modules and finishes
   # without rebooting, so load the camera relay's loopback webcam now for
-  # omarchy-camera-tuning.
-  if [[ ${OMARCHY_IMAGE_DEFERRED_HARDWARE:-} == "1" ]] && omarchy-pkg-present microsoft-surface-laptop-8-support; then
+  # fristad-camera-tuning.
+  if [[ ${FRISTAD_IMAGE_DEFERRED_HARDWARE:-} == "1" ]] && fristad-pkg-present microsoft-surface-laptop-8-support; then
     sudo modprobe v4l2loopback || true
     sudo udevadm control --reload-rules || true
     sudo udevadm trigger --subsystem-match=dma_heap || true

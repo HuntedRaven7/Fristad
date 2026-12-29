@@ -22,7 +22,7 @@ ShellRoot {
 
   FileView {
     id: result
-    path: Quickshell.env("OMARCHY_QML_TEST_RESULT")
+    path: Quickshell.env("FRISTAD_QML_TEST_RESULT")
     printErrors: false
   }
 
