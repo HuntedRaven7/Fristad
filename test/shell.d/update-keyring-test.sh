@@ -25,7 +25,7 @@ mkdir -p "$stub_bin"
 # KEYRING_TEST_FRISTAD_TRUST   starting validity of Fristad's key: f (trusted), - (untrusted) or empty
 # KEYRING_TEST_FRISTAD_FIX     validity lsign leaves behind (default f)
 # KEYRING_TEST_MASTER_TRUST    validity of the default keyring's master key when pubring.kbx exists (u or empty)
-fristad_key=40DFB630FF42BCFFB047046CF0134EE680CAC571
+fristad_key=652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7
 fristad_key2=0C370F6E842C95CE724A651F8421F6BC798B6132
 alarm_key=68B3537F39A313B3E574D06777193F152BDBE6A6
 gnupg_dir="$test_tmp/gnupg"
@@ -42,7 +42,7 @@ done
 printf '\n' >>"$KEYRING_TEST_LOG"
 [[ $1 != "-n" ]] || shift
 
-fristad_key=40DFB630FF42BCFFB047046CF0134EE680CAC571
+fristad_key=652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7
 fristad_key2=0C370F6E842C95CE724A651F8421F6BC798B6132
 alarm_key=68B3537F39A313B3E574D06777193F152BDBE6A6
 trust_file="$KEYRING_TEST_DIR/alarm-trust"
@@ -564,7 +564,7 @@ KEYRING_TEST_PKG_MISSING=0 KEYRING_TEST_GPGCONF_STATUS=1 run_keyring >"$test_tmp
 
 grep -F "Keys are correct" "$test_tmp/populate.out" >/dev/null ||
   fail "update-keyring populates a missing keyring and reports success" "$(cat "$test_tmp/populate.out")"
-for expected in $'^wkd\tpkgs@fristad.org$' $'pacman-key\t--add' 'lsign-key' $'pkg-add\tfristad-keyring'; do
+for expected in $'^wkd\tpkgs@quinn.tarxz.zip$' $'pacman-key\t--add' 'lsign-key' $'pkg-add\tfristad-keyring'; do
   grep -Eq "$expected" "$log_file" ||
     fail "update-keyring populates a missing keyring and reports success" "$(cat "$log_file")"
 done
@@ -708,7 +708,7 @@ pass "update-keyring leaves a healthy pubring.kbx with an ultimately trusted mas
 printf 'real keyring\n' >"$gnupg_dir/pubring.gpg"
 printf 'stray keybox\n' >"$gnupg_dir/pubring.kbx"
 printf 'original trustdb\n' >"$gnupg_dir/trustdb.gpg"
-printf '40DFB630FF42BCFFB047046CF0134EE680CAC571:4:\n' >"$keyrings_dir/fristad-trusted"
+printf '652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7:4:\n' >"$keyrings_dir/fristad-trusted"
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
 if KEYRING_TEST_FRISTAD_TRUST=- KEYRING_TEST_POPULATE_STATUS=1 run_keyring >"$test_tmp/repair-pop-fail.out" 2>&1; then

@@ -17,7 +17,7 @@ Set the repository variable `FRISTAD_GREP_ENFORCE=1` as soon as the `fristad-*` 
 
 ## 1. Freeze
 
-- Pick the release version once the versioning scheme is settled (open blocker below); do not use upstream version numbers.
+- Pick the next `0.x` version (leading to `1.0`); do not use upstream version numbers.
 - Branch from `main`, record the exact commit SHA, upstream baseline `v4.6.3`, and any cherry-picked drift issues in the release issue for provenance.
 - Run core CI (`test/cli`, `test/shell --group=noncomp` shards, CLI metadata lint, grep gates in strict mode).
 - Confirm no upstream endpoints, `fristad-*` commands or paths, upstream signing keys, or dropped app/plugin/catalog references remain (`python3 .github/scripts/grep-gates.py --mode=strict`).
@@ -51,10 +51,13 @@ On a disposable x86_64 VM with LUKS + btrfs + Snapper, starting from the previou
 
 - Close the release issue, close any stale `upstream-drift` issue triaged into this release, and confirm the next weekly drift run opens a fresh digest.
 
+## Settled decisions (2026-12-29)
+
+- Versioning: own `0.x` → `1.0` numbering; never reuse upstream Omarchy version numbers.
+- Release cadence: when-ready — tag once the release checklist and test gates are green.
+
 ## Open blockers (awaiting a decision)
 
-- Versioning scheme: own `0.x`/`1.0` numbers, chosen before the v1 tag.
-- Release cadence: monthly minor plus patches, or when-ready.
 - Acceptance/graphical tests: keep, trim, or drop, and which ones belong in the local VM smoke.
 - CI runner capacity: how many concurrent Arch container shards and VM boot smoke jobs the repository can afford.
 

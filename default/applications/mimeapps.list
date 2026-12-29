@@ -1,5 +1,7 @@
 [Default Applications]
 
+inode/directory=org.gnome.Nautilus.desktop
+
 image/png=mpv.desktop
 image/jpeg=mpv.desktop
 image/gif=mpv.desktop

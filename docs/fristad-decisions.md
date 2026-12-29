@@ -8,7 +8,7 @@ The authoritative decisions log `workspace/fristad-hardfork/DECISIONS.md` is not
 - **China edition**: removed `default/regions/cn/`, China hotkeys and launchers, AliDNS resolver support, `fristad-region*` edition switching, region-marker handling in provisioning and pacman, and China-specific package/font entries. `default/regions/global/` remains the single launcher list and `fristad-hw-platform` reports only `x86`.
 - **ARM, Apple Silicon, Snapdragon**: removed all aarch64 platform package lists, pacman templates, platform predicates, ARM-only hardware fixups, ARM-only migrations and tests, keeping the x86_64 hardware-fixup subset (~46 scripts) and Intel Mac quirks. `fristad-lifecycle-dispatch` is kept as an x86 no-op dispatcher so its callers still work.
 - **i18n pipeline**: cut the 50-locale pipeline to `default/i18n/en/` only. `fristad-i18n` is English-only and the language/locale generators, translation manifests, locale registry, language picker and installer language steps are gone. Input-method tooling (fcitx5) is kept as user typing support, not translation infrastructure.
-- **Upstream endpoints**: removed geo, logs, speed, radio and ntp endpoint usage (`geo.fristad.org`, `logs.fristad.org`, `speed.fristad.org`, `radio.fristad.org`, `ntp.fristad.org`) and the commands/sudoers rules behind them. `fristad-disk-speedtest` is local-only and stays.
+- **Upstream endpoints**: removed geo, logs, speed, radio and ntp endpoint usage (`geo.omarchy.org`, `logs.omarchy.org`, `speed.omarchy.org`, `radio.omarchy.org`, `ntp.omarchy.org`) and the commands/sudoers rules behind them. `fristad-disk-speedtest` is local-only and stays.
 - **Skipped front-ends and deferred Secure Boot**: dropped `tobi-try` (try-fristad front-end) and `aether` (Aether theming GUI) from the base/preinstall lists. Removed `fristad-setup-security-secure-boot*`, the pinned Root CA, `fristad-boot-secure` from the base list, the Secure Boot menu row, and Epic's Secure Boot hint.
 - **CI i18n sync**: already removed in baseline commit `891f976`; no further CI changes here.
 
@@ -19,6 +19,15 @@ The authoritative decisions log `workspace/fristad-hardfork/DECISIONS.md` is not
 - Dormant Type 1 Secure Boot signing logic inside `bin/fristad-boot-sync` is left inert (its state is off and cannot be enabled without the removed setup command, package and Root CA). Fully unwinding it can be done as isolated cleanup after v1.
 - `default/i18n/plural.jq` is retained so an older installed `fristad-i18n` binary reading this checkout's English catalog still resolves plural forms.
 - `default/themed/neovim.lua.tpl` uses the unrelated `omacom/aether.nvim` Neovim colorscheme and was kept; only the Aether GUI package was dropped.
+
+## Settled after the 2026-12-29 plan PRs
+
+- **Gems package scope (#6)**: Gems builds only what Arch does not offer (Fristad core packages and non-Arch recipes); stock Arch Hyprland/Quickshell builds are used, with no upstream patch set carried.
+- **Default apps (#4)**: Nautilus (`org.gnome.Nautilus.desktop`) is the file manager, Neovim the editor.
+- **Shell bar features (#10)**: all 44 converted first-party built-in components stay for v1.
+- **Wallpapers and themes (#10)**: carry a similar theme set to upstream, with wallpapers sourced from real artists rather than AI-generated art. Asset sourcing and license verification remain a pre-v1 task.
+- **Versioning and cadence (#12)**: own `0.x` → `1.0` numbering, tagged when-ready.
+- **Security contact (#11)**: GitHub private vulnerability reporting only; no dedicated security email for v1.
 
 ## Open question for the coordinator
 

@@ -43,13 +43,11 @@ fcitx5-table-extra
 fd
 ffmpeg
 ffmpegthumbnailer
-folio
 fontconfig
 foot
 fzf
 ghostscript
 git
-gliff
 gnome-keyring
 gnome-themes-extra
 google-chrome
@@ -61,7 +59,6 @@ gvfs-mtp
 gvfs-nfs
 gvfs-smb
 herdr
-hype
 hyprland
 hyprland-guiutils
 hyprland-preview-share-picker
@@ -87,19 +84,15 @@ luarocks
 man-db
 mariadb-libs
 mise-bin
-monologue
 gnome-disk-utility
 nodejs
 noto-fonts
 noto-fonts-cjk-vf
 noto-fonts-emoji
 nss-mdns
+nautilus
 nvim
 obsidian
-omacalc
-omacut
-omaview
-omawrite
 fristad-nvim
 fristad-hyprland-titlebars
 # Stock power-profiles-daemon has no cppc_cpufreq driver, so profiles do nothing
@@ -109,14 +102,12 @@ fristad-screensaver
 # Upstream theme wallpapers, intros and loops are not installed: their
 # individual asset licenses are unverified. Themes without backgrounds get
 # one generated from their palette (fristad-theme-bg-generate).
-omasnap
 # OWE owns desktop video backgrounds and feeds the lock screen its frames.
 owe
 pacman-contrib
 pamixer
 papers
 pinta
-plain
 playwright-cli
 plocate
 # Draws the shutdown splash, and the unlock prompt in a systemd initramfs (Apple
@@ -132,7 +123,6 @@ qt6-multimedia
 qt6-svg
 qt6-wayland
 qtengine
-ttfx
 qemu-user-static-binfmt
 qrencode
 qt6-imageformats
@@ -141,7 +131,6 @@ ripgrep
 rtkit
 ruby
 seatd
-signed
 slurp
 socat
 starship

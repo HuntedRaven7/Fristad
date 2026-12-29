@@ -129,10 +129,13 @@ for installer in \
   fristad-install-editor-emacs; do
   ln -s fristad-test-installer "$mock_bin/$installer"
 done
-# fristad-install-camera can change flags depending on the host hardware.
+# fristad-install-video-decode and fristad-install-camera add flags on
+# Snapdragon hardware, so the real ones would make the copied flags file
+# depend on the machine running the test.
 for setup_command in \
   fristad-install-chromium-copy-url \
   fristad-install-chromium-ytdlp \
+  fristad-install-video-decode \
   fristad-install-camera \
   fristad-theme-set-browser; do
   ln -s fristad-test-setup-call "$mock_bin/$setup_command"
@@ -346,10 +349,9 @@ pass "picking an editor opens text files in it from every app"
 # The migration keeps a type the user pointed elsewhere themselves, and
 # replaces Fristad's own past defaults.
 rm -f "$mimeapps"
-printf '[Default Applications]\ntext/plain=nvim.desktop\ntext/xml=omawrite.desktop\ntext/x-tex=code.desktop\n' >"$mimeapps"
+printf '[Default Applications]\ntext/plain=nvim.desktop\ntext/xml=nvim.desktop\ntext/x-tex=code.desktop\n' >"$mimeapps"
 fristad-cmd-editor-mimetypes --unless-chosen
 grep -qxF "text/plain=fristad-launch-editor.desktop" "$mimeapps" || fail "the migration replaces Neovim, the old default"
-grep -qxF "text/xml=fristad-launch-editor.desktop" "$mimeapps" || fail "the migration replaces Plain, the newer default"
 grep -qxF "text/x-tex=code.desktop" "$mimeapps" || fail "the migration keeps a type the user chose"
 ! grep -qxF "text/x-tex=fristad-launch-editor.desktop" "$mimeapps" || fail "the migration doesn't add a second default for a chosen type"
 mkdir -p "$test_home/.local/share/applications"

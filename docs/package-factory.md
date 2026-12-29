@@ -99,6 +99,8 @@ Default source rule: if an AUR PKGBUILD is small and upstream-active, install it
 
 All three packages are built in Gems' `arch/<name>/PKGBUILD` with version pins in `sources.env`, built in Arch containers by `ci/build-arch.sh`, and published into the signed pacman database by `ci/publish-arch.sh`. Channel names are `stable` and `testing` (#7); installs default to `stable`, and `testing` is dogfooded first.
 
+**Settled (2026-12-29):** Gems builds only what Arch does not offer. Arch packages — including Hyprland, Quickshell and the stock `linux` kernel — come from public Arch mirrors; no upstream Fristad patch set is carried in Gems. Any "PENDING BLOCKER: stock Arch build vs Gems-patched build" rows in the inventory therefore resolve to stock Arch.
+
 ### `fristad`
 
 - **Role**: core distribution package. Owns `/usr/share/fristad` (themes, defaults, menu, i18n-free English strings), `/usr/bin/fristad` CLI and shell entrypoints, and the bundled theme set and bar/shell components (post #5/#10 rename).

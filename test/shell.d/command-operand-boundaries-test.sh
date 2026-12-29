@@ -216,29 +216,30 @@ setsid_argv=$(<"$setsid_calls")
   fail "launch-editor separates a graphical editor path from editor options" "$setsid_argv"
 pass "launch-editor separates a graphical editor path from editor options"
 
-# Plain, the default without a saved choice, runs inline for $EDITOR so the
-# caller waits for its window, and falls back to Neovim without a display.
+# Neovim is the default editor without a saved choice: it runs inline for
+# $EDITOR, is launched in a terminal window otherwise, and falls back to vi
+# without a display.
 rm -f "$fake_home/.local/state/fristad/defaults/editor"
-cat >"$mock_bin/plain" <<'STUB'
+cat >"$mock_bin/nvim" <<'STUB'
 #!/bin/bash
 
 : "${FRISTAD_TEST_EDITOR_CALLS:?}"
-printf '<plain>\n' >"$FRISTAD_TEST_EDITOR_CALLS"
+printf '<nvim>\n' >"$FRISTAD_TEST_EDITOR_CALLS"
 printf '<%s>\n' "$@" >>"$FRISTAD_TEST_EDITOR_CALLS"
 STUB
-chmod +x "$mock_bin/plain"
+chmod +x "$mock_bin/nvim"
 
 HOME="$fake_home" PATH="$mock_bin:$ROOT/bin:$PATH" WAYLAND_DISPLAY=wayland-1 FRISTAD_TEST_EDITOR_CALLS="$editor_calls" \
   "$ROOT/bin/fristad-launch-editor" --inline -cquit
 editor_argv=$(<"$editor_calls")
-[[ $editor_argv == $'<plain>\n<-->\n<-cquit>' ]] ||
-  fail "launch-editor runs Plain inline as the default editor" "$editor_argv"
+[[ $editor_argv == $'<nvim>\n<-->\n<-cquit>' ]] ||
+  fail "launch-editor runs Neovim inline as the default editor" "$editor_argv"
 
-HOME="$fake_home" PATH="$mock_bin:$ROOT/bin:$PATH" WAYLAND_DISPLAY=wayland-1 FRISTAD_TEST_SETSID_CALLS="$setsid_calls" \
+HOME="$fake_home" PATH="$mock_bin:$ROOT/bin:$PATH" WAYLAND_DISPLAY=wayland-1 FRISTAD_TEST_EDITOR_CALLS="$editor_calls" \
   "$ROOT/bin/fristad-launch-editor" -cquit
-setsid_argv=$(<"$setsid_calls")
-[[ $setsid_argv == $'<uwsm-app>\n<-->\n<plain>\n<-->\n<-cquit>' ]] ||
-  fail "launch-editor opens Plain as an app when not inline" "$setsid_argv"
+editor_argv=$(<"$editor_calls")
+[[ $editor_argv == $'<nvim>\n<-->\n<-cquit>' ]] ||
+  fail "launch-editor opens Neovim in a terminal when not inline" "$editor_argv"
 
 cat >"$mock_bin/vi" <<'STUB'
 #!/bin/bash
@@ -252,25 +253,16 @@ chmod +x "$mock_bin/vi"
 env -u WAYLAND_DISPLAY HOME="$fake_home" PATH="$mock_bin:$ROOT/bin:$PATH" FRISTAD_TEST_EDITOR_CALLS="$editor_calls" \
   "$ROOT/bin/fristad-launch-editor" --inline -cquit
 editor_argv=$(<"$editor_calls")
-[[ $editor_argv == $'<vi>\n<-->\n<-cquit>' ]] ||
-  fail "launch-editor uses vi for Plain without a display" "$editor_argv"
+[[ $editor_argv == $'<nvim>\n<-->\n<-cquit>' ]] ||
+  fail "launch-editor keeps Neovim without a display" "$editor_argv"
 
-# --terminal keeps the edit in the calling terminal: a window editor gives way
-# to vi, while a terminal editor is kept.
 HOME="$fake_home" PATH="$mock_bin:$ROOT/bin:$PATH" WAYLAND_DISPLAY=wayland-1 FRISTAD_TEST_EDITOR_CALLS="$editor_calls" \
   "$ROOT/bin/fristad-launch-editor" --terminal -cquit
 editor_argv=$(<"$editor_calls")
-[[ $editor_argv == $'<vi>\n<-->\n<-cquit>' ]] ||
-  fail "launch-editor --terminal uses vi in place of Plain" "$editor_argv"
-
-printf 'nvim\n' >"$fake_home/.local/state/fristad/defaults/editor"
-HOME="$fake_home" PATH="$mock_bin:$ROOT/bin:$PATH" WAYLAND_DISPLAY=wayland-1 FRISTAD_TEST_EDITOR_CALLS="$editor_calls" \
-  "$ROOT/bin/fristad-launch-editor" --terminal -cquit
-editor_argv=$(<"$editor_calls")
-[[ $editor_argv == $'<-->\n<-cquit>' ]] ||
-  fail "launch-editor --terminal keeps a terminal editor inline" "$editor_argv"
+[[ $editor_argv == $'<nvim>\n<-->\n<-cquit>' ]] ||
+  fail "launch-editor --terminal keeps Neovim inline" "$editor_argv"
 rm -f "$mock_bin/vi" "$fake_home/.local/state/fristad/defaults/editor"
-pass "launch-editor defaults to Plain, inline for \$EDITOR, and vi without a display or with --terminal"
+pass "launch-editor defaults to Neovim, inline for terminal editors and without a display"
 
 hook_calls="$test_tmp/hook-calls"
 hook_home="$test_tmp/hook-home"

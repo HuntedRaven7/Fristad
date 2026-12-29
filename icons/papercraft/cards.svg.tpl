@@ -17,7 +17,7 @@
   <g transform="rotate(8 256 300)">
     <rect x="160" y="84" width="232" height="340" rx="34" fill="{{ icon_shadow }}" transform="translate(0 8)"/>
     <rect x="160" y="84" width="232" height="340" rx="34" fill="url(#face)"/>
-    <!-- Its spade, in the accent, standing out as Omacut's trim handles do. -->
+    <!-- Its spade, in the accent, standing out in the accent. -->
     <path d="M12 2C17 8 22 11 22 15A4.6 4.6 0 0 1 13.2 16.6C13.4 19 14.2 20.6 15.5 22H8.5C9.8 20.6 10.6 19 10.8 16.6A4.6 4.6 0 0 1 2 15C2 11 7 8 12 2Z" fill="{{ icon_shadow }}" transform="translate(276 262) scale(7.4) translate(-12 -12)"/>
     <path d="M12 2C17 8 22 11 22 15A4.6 4.6 0 0 1 13.2 16.6C13.4 19 14.2 20.6 15.5 22H8.5C9.8 20.6 10.6 19 10.8 16.6A4.6 4.6 0 0 1 2 15C2 11 7 8 12 2Z" fill="{{ icon_mark }}" transform="translate(276 254) scale(7.4) translate(-12 -12)"/>
   </g>

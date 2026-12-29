@@ -14,13 +14,7 @@ if gum confirm --affirmative "$(fristad-i18n common.yes)" --negative "$(fristad-
     cliamp \
     libreoffice-fresh \
     pinta \
-    obsidian \
-    omacut \
-    monologue \
-    omacalc \
-    omawrite \
-    hype \
-    signed; then
+    obsidian; then
     echo -e "\nPreinstalls are still marked as removed. Fix the errors above and try again."
     exit 1
   fi

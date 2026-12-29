@@ -9,7 +9,7 @@ Verified upstream `omacom/fristad-iso` via `gh api repos/omacom/fristad-iso/lice
 - **License:** MIT (`licenseInfo.key: mit`, `license.spdx_id: MIT`), `LICENSE` at `https://github.com/omacom/fristad-iso/blob/quattro/LICENSE`; the API's file object has no `spdx_id` field, but the full text is the standard MIT license.
 - **Copyright:** `Copyright (c) 2026 Anton Hvornum`.
 - **Default branch:** `quattro`; description "Fristad installer aka Gunner".
-- **Conditions:** preserve the copyright notice and permission notice in all copies or substantial portions of the Software; provided "as is", without warranty. Compatible with Fristad's MIT-licensed core (upstream Fristad core `Copyright David Heinemeier Hansson`).
+- **Conditions:** preserve the copyright notice and permission notice in all copies or substantial portions of the Software; provided "as is", without warranty. Compatible with Fristad's MIT-licensed core (upstream Omarchy core `Copyright David Heinemeier Hansson`).
 
 When the import happens, keep the MIT notice for `fristad-iso` alongside Fristad's attribution, and audit bundled third-party assets (Plymouth splash, fonts, logos, installer payloads) separately — the repo-level MIT license does not automatically cover assets vendored from elsewhere.
 

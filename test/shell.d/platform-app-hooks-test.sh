@@ -38,7 +38,7 @@ cp "$ROOT/config/chromium-flags.conf" "$fristad_path/config/"
 for command in fristad-pkg-add fristad-pkg-aur-add fristad-pkg-drop fristad-install-gaming-gpu-lib32; do
   printf '#!/bin/bash\nprintf "%%s %%s\\n" "%s" "$*" >>"%s"\n' "$command" "$tmp/calls" >"$stub_bin/$command"
 done
-for command in fristad-install-chromium-copy-url fristad-install-chromium-ytdlp fristad-theme-set-browser setsid; do
+for command in fristad-install-chromium-copy-url fristad-install-chromium-ytdlp fristad-theme-set-browser fristad-flatpak-ensure-flathub flatpak setsid; do
   printf '#!/bin/bash\nexit 0\n' >"$stub_bin/$command"
 done
 printf '#!/bin/bash\n[[ -n ${STEAM_RUNNING:-} ]]\n' >"$stub_bin/pgrep"
@@ -66,7 +66,7 @@ run() {
 
 # On x86 no platform post-install hooks are registered, so browser installs
 # keep the shipped flags.
-for browser in chromium chrome brave-origin zen; do
+for browser in chrome brave brave-origin zen; do
   run x86 "$ROOT/bin/fristad-install-browser" "$browser" || fail "x86: $browser installs" "$(cat "$tmp/output")"
   ! grep -q '^post-install' "$tmp/calls" || fail "x86: a $browser install runs no hook" "$(cat "$tmp/calls")"
 done

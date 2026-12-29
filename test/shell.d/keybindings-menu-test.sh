@@ -419,6 +419,8 @@ grep -qP '→ Terminal\texec\tfristad-launch-terminal$' "$tmpdir"/cache/fristad/
   fail "a plugin iterating windows at load time does not wedge the keybindings scan (it stopped before the Terminal bind)"
 pass "a plugin iterating windows at load time does not wedge the keybindings scan"
 
+
+
 # A platform package names keys the way its keyboards print them. On a MacBook
 # XF86MonBrightnessUp/Down are the F2/F1 keys, so without the names the menu
 # shows rows like "SHIFT + XF86MonBrightnessUp". The menu reads them from the

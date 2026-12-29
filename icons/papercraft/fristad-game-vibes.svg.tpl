@@ -20,7 +20,7 @@
   <rect x="108" y="110" width="296" height="208" rx="16" fill="url(#main)"/>
   <path d="M200 150h16v16h-16zM296 150h16v16h-16zM216 166h16v16h-16zM280 166h16v16h-16zM200 182h112v16h-112zM184 198h32v16h-32zM232 198h48v16h-48zM296 198h32v16h-32zM168 214h176v16h-176zM168 230h16v16h-16zM200 230h112v16h-112zM328 230h16v16h-16zM168 246h16v16h-16zM200 246h16v16h-16zM296 246h16v16h-16zM328 246h16v16h-16zM216 262h32v16h-32zM264 262h32v16h-32z" fill="{{ icon_body }}" stroke="{{ icon_body }}" shape-rendering="crispEdges"/>
   <rect x="216" y="348" width="80" height="14" rx="7" fill="{{ icon_ink }}" opacity=".55"/>
-  <!-- Contacts, in the accent, standing out as Omacut's trim handles do. -->
+  <!-- Contacts, in the accent, standing out in the accent. -->
   <g fill="{{ icon_mark }}" clip-path="url(#edge)">
     <rect x="145" y="410" width="22" height="60" rx="5"/>
     <rect x="185" y="410" width="22" height="60" rx="5"/>

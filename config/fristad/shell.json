@@ -51,6 +51,9 @@
           "id": "fristad.keyboard-layout"
         },
         {
+          "id": "fristad.agents"
+        },
+        {
           "id": "fristad.bluetooth"
         },
         {
@@ -75,11 +78,10 @@
     "position": "bottom",
     "background": "auto",
     "pinned": [
-      "folio",
-      "fristad-browser",
+      "com.google.Chrome.desktop",
       "fristad-terminal",
-      "omacalc",
-      "omawrite",
+      "fristad-agent",
+      "com.discordapp.Discord.desktop",
       "cliamp",
       "Game Vibes"
     ]

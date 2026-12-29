@@ -517,12 +517,12 @@ printf '%s\n' "$1" >"$EDITOR_PATH_OUT"
 cat "$1" >"$EDITOR_TEXT_OUT"
 SH
 
-cat >"$TMPDIR/bin/omasnap" <<'SH'
+cat >"$TMPDIR/bin/xdg-open" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >"$OMASNAP_OUT"
+printf '%s\n' "$*" >"$XDG_OPEN_OUT"
 SH
 
-chmod +x "$TMPDIR/bin/wl-copy" "$TMPDIR/bin/wl-paste" "$TMPDIR/bin/wtype" "$TMPDIR/bin/fristad-launch-browser" "$TMPDIR/bin/fristad-launch-editor" "$TMPDIR/bin/omasnap"
+chmod +x "$TMPDIR/bin/wl-copy" "$TMPDIR/bin/wl-paste" "$TMPDIR/bin/wtype" "$TMPDIR/bin/fristad-launch-browser" "$TMPDIR/bin/fristad-launch-editor" "$TMPDIR/bin/xdg-open"
 
 capture_output=$(XDG_RUNTIME_DIR="$TMPDIR" XDG_STATE_HOME="$TMPDIR/state" PATH="$TMPDIR/bin:$PATH" "$ROOT/shell/plugins/clipboard/capture.sh")
 [[ $capture_output == '{"type":"text","text":"terminal copy"}' ]] || fail "clipboard capture records normal text events"
@@ -810,11 +810,11 @@ pass "clipboard open helper opens text entries in editor"
 [[ $(<"$TMPDIR/editor-path") == "$TMPDIR"/state/fristad/clipboard-open/clipboard.*.txt ]] || fail "clipboard open helper writes text entries to a temporary file"
 pass "clipboard open helper writes text entries to a temporary file"
 
-OMASNAP_OUT="$TMPDIR/omasnap" HOME="$TMPDIR/home" PATH="$TMPDIR/bin:$PATH" \
+XDG_OPEN_OUT="$TMPDIR/xdg-open" HOME="$TMPDIR/home" PATH="$TMPDIR/bin:$PATH" \
   "$ROOT/bin/fristad-clipboard-open" --history-index 2
 
-[[ $(<"$TMPDIR/omasnap") == "--notify $TMPDIR/image.png" ]] || fail "clipboard open helper opens image entries in Omasnap"
-pass "clipboard open helper opens image entries in Omasnap"
+[[ $(<"$TMPDIR/xdg-open") == "$TMPDIR/image.png" ]] || fail "clipboard open helper opens image entries through xdg-open"
+pass "clipboard open helper opens image entries through xdg-open"
 
 # History reads happen in a single jq call so a concurrent copy shifting array
 # indices between two reads cannot cause the wrong entry to be pasted or opened.

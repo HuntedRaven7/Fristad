@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# fristad:summary=Apply the current theme color to Chromium-family browsers, including Chrome Flatpak via the host policy
+# fristad:summary=Apply the current theme color to Chrome (Flatpak), Edge, and Brave
 # fristad:hidden=true
 
 source "$FRISTAD_PATH/install/helpers/browser-policy.sh"
@@ -65,23 +65,27 @@ while read -r name args; do
   running_args+="$args"$'\n'
 done < <(ps -eo comm=,args=)
 
-# Chrome installs as either binary name, so take whichever exists.
-chrome=google-chrome-stable
-fristad-cmd-present "$chrome" || chrome=google-chrome
-
 browsers_to_refresh=()
-for browser in chromium:chromium "chrome:$chrome" msedge:microsoft-edge-stable brave:brave; do
+for browser in msedge:microsoft-edge-stable brave:brave; do
   [[ -n ${running_names[${browser%%:*}]:-} ]] && fristad-cmd-present "${browser#*:}" && browsers_to_refresh+=("${browser#*:}")
 done
 # Match on the binary path: the running process is named plain "brave", and a
 # bare brave-origin pattern would also match the installer's own terminal.
 [[ $running_args == *"/opt/brave-origin-bin/"* ]] && fristad-cmd-present brave-origin && browsers_to_refresh+=(brave-origin)
 
+refresh_pids=()
+
+# Flatpak Chrome reads the host policy through --filesystem=host-etc; its
+# process runs /app/bin/chrome inside the sandbox.
+if [[ $running_args == *"/app/bin/chrome"* ]] && flatpak info com.google.Chrome >/dev/null 2>&1; then
+  flatpak run com.google.Chrome --refresh-platform-policy --no-startup-window &>/dev/null &
+  refresh_pids+=("$!")
+fi
+
 wait "$policy_pid" || failed=1
 
 # Refresh each running browser in parallel, so one slow launch doesn't
 # serialize the rest.
-refresh_pids=()
 for command in "${browsers_to_refresh[@]}"; do
   "$command" --refresh-platform-policy --no-startup-window &>/dev/null &
   refresh_pids+=("$!")

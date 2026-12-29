@@ -5,5 +5,23 @@
 # Keep this list short: it is an attribution escape hatch, not a second config.
 
 # Upstream repository and release names are nominative provenance, not commands.
-fristad-commands-paths | .github/scripts/upstream-drift.py | \bfristad-pkgs\b | Nominative upstream repository name in drift candidate links
-fristad-commands-paths | .github/RELEASE.md | \bfristad-pkgs\b | Nominative upstream repository name in provenance and cherry-pick notes
+omarchy-commands-paths | .github/scripts/upstream-drift.py | \bomarchy-pkgs\b | Nominative upstream repository name in drift candidate links
+omarchy-commands-paths | .github/RELEASE.md | \bomarchy-pkgs\b | Nominative upstream repository name in provenance and cherry-pick notes
+omarchy-commands-paths | scripts/rename-omarchy-to-fristad.sh | .* | Replay tool must name the upstream strings it rewrites
+
+# Historical names in provenance docs and test fixtures are not shipped features.
+omarchy-commands-paths | docs/migrations.md | \bomarchy-upgrade-to-quattro\b | Nominative name of the deleted upstream migration
+dropped-references | docs/fristad-fork-inventory.md | omacut | Nominative upstream ecosystem inventory
+dropped-references | docs/fristad-fork-inventory.md | omawrite | Nominative upstream ecosystem inventory
+dropped-references | docs/fristad-fork-inventory.md | omacalc | Nominative upstream ecosystem inventory
+dropped-references | docs/package-factory-inventory.csv | omacut | Inventory records excluded upstream packages for provenance
+dropped-references | docs/package-factory-inventory.csv | omawrite | Inventory records excluded upstream packages for provenance
+dropped-references | docs/package-factory-inventory.csv | omacalc | Inventory records excluded upstream packages for provenance
+dropped-references | docs/package-factory.md | 40DFB630FF42BCFFB047046CF0134EE680CAC571 | Nominative upstream key provenance
+upstream-keys | docs/package-factory.md | 40DFB630FF42BCFFB047046CF0134EE680CAC571 | Nominative warning against reusing the upstream signing key
+upstream-keys | docs/package-factory.md | 68B3537F39A313B3E574D06777193F152BDBE6A6 | Nominative reference to the retired ARM key
+dropped-references | test/** | omacut | Test fixtures use historical app names as opaque placeholders
+dropped-references | test/** | omawrite | Test fixtures use historical app names as opaque placeholders
+dropped-references | test/** | omacalc | Test fixtures use historical app names as opaque placeholders
+upstream-keys | test/** | 68B3537F39A313B3E574D06777193F152BDBE6A6 | Test fixtures use the historical Arch Linux ARM key as an opaque placeholder
+dropped-references | test/** | Omawrite | Test fixtures use historical app names as opaque placeholders

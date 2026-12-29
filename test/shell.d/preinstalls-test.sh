@@ -119,11 +119,7 @@ for package in "${restored[@]}"; do
 done
 pass "every preinstall is shipped in fristad-base.packages"
 
-for package in omacut monologue omacalc omawrite hype signed; do
-  grep -qxF "$package" <<<"$(printf '%s\n' "${restored[@]}")" ||
-    fail "preinstalls cover the Omacom apps" "$package is missing"
-done
-pass "preinstalls cover the Omacom apps"
+
 
 # The bindings key off the marker, so clearing it before the packages land would
 # point them at apps that never came back.
@@ -168,13 +164,10 @@ done
 [[ -f "$launchers/YouTube.desktop" ]] || fail "a launcher refresh keeps launchers an existing home already has"
 pass "the global launcher list installs exactly the launchers on its list"
 
-# Every shipped launcher is on some region's list, and every list names only
-# shipped launchers, so a new launcher can't silently never install.
+# Fristad ships one global launcher list; every entry must name a shipped
+# launcher so a renamed or dropped .desktop file cannot go unnoticed.
 shipped=$(cd "$ROOT/applications" && ls -- *.desktop | sed 's/\.desktop$//' | sort)
 listed() { sed -e 's/[[:space:]]*#.*//' -e '/^[[:space:]]*$/d' "$1" | sort; }
-[[ $(cat "$ROOT"/default/regions/*/applications | listed /dev/stdin | uniq) == "$shipped" ]] || fail "every shipped launcher is on some region's list"
-for list in "$ROOT"/default/regions/*/applications; do
-  unknown=$(comm -13 <(echo "$shipped") <(listed "$list"))
-  [[ -z $unknown ]] || fail "a regional launcher list names only shipped launchers" "$list: $unknown"
-done
+unknown=$(comm -13 <(echo "$shipped") <(listed "$ROOT/default/regions/global/applications"))
+[[ -z $unknown ]] || fail "the global launcher list names only shipped launchers" "$unknown"
 pass "launcher lists match the shipped launchers"

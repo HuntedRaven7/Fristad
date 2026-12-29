@@ -2,7 +2,7 @@
 
 This is the reference for writing migrations in Fristad core. It is not end-user documentation; user-facing update instructions belong in the README.
 
-Fristad is a fresh-install hardfork of Fristad v4.6.3. All upstream Fristad migrations and `fristad-upgrade-to-quattro` were removed: there is no supported in-place conversion of an existing Fristad install, so there is no legacy history for Fristad to replay. Only migrations written for Fristad's own changes live here.
+Fristad is a fresh-install hardfork of Omarchy v4.6.3. All upstream Omarchy migrations and `omarchy-upgrade-to-quattro` were removed: there is no supported in-place conversion of an existing Omarchy install, so there is no legacy history for Fristad to replay. Only migrations written for Fristad's own changes live here.
 
 ## How the mechanism works
 
@@ -26,7 +26,7 @@ When you add a new migration:
 
 - If the change is already reflected in the base install (for example, a new `/etc/skel` default), add its marker to `/etc/skel/.local/state/fristad/migrations/` in the same release so fresh installs skip it.
 - If the repair is only needed by machines upgrading from an earlier Fristad release, do not seed the marker; existing installs run it once through `ujust update`, and fresh installs skip it because their package state already matches.
-- Never seed markers for upstream Fristad migrations; those files no longer exist.
+- Never seed markers for upstream Omarchy migrations; those files no longer exist.
 
 ## When to write a migration
 

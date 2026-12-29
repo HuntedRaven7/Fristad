@@ -29,8 +29,8 @@ pty_script_pid=$!
 # the folder it shows.
 files_dir="$test_tmp/Pictures"
 mkdir -p "$files_dir"
-cp "$(command -v sleep)" "$stub_bin/folio"
-(cd "$files_dir" && exec "$stub_bin/folio" 30) &
+cp "$(command -v sleep)" "$stub_bin/nautilus"
+(cd "$files_dir" && exec "$stub_bin/nautilus" 30) &
 files_pid=$!
 
 # Children first: killing a parent reparents its children out of reach.
