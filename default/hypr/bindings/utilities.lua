@@ -115,6 +115,7 @@ o.bind("SUPER + CTRL + ALT + T", "Show time", "fristad-notification-time")
 o.bind("SUPER + CTRL + ALT + B", "Show battery remaining", "fristad-notification-battery")
 o.bind("SUPER + CTRL + ALT + W", "Toggle weather", "fristad-notification-weather")
 
+o.bind("SUPER + SHIFT + CTRL + A", "Agent", "fristad-agent --pick")
 o.bind("SUPER + CTRL + A", "Audio", { panel = "fristad.audio" })
 o.bind("SUPER + CTRL + B", "Bluetooth", { panel = "fristad.bluetooth" })
 o.bind("SUPER + CTRL + D", "Display", { panel = "fristad.monitor" })
@@ -122,6 +123,7 @@ o.bind("SUPER + CTRL + ALT + D", "Calendar", { panel = "fristad.clock" })
 o.bind("SUPER + CTRL + ALT + E", "World clock", { panel = "fristad.elsewhen" })
 o.bind("SUPER + CTRL + N", "Network", { panel = "fristad.network" })
 o.bind("SUPER + CTRL + P", "Power", { panel = "fristad.power" })
+o.bind("SUPER + CTRL + X", "Agents", { panel = "fristad.agents" })
 o.bind("SUPER + SHIFT + T", "Activity", { tui = "btop" })
 
 -- The letters above name a panel; the numbers count them. 1 is the leftmost
