@@ -28,7 +28,7 @@ The authoritative decisions log `workspace/fristad-hardfork/DECISIONS.md` is not
 - **Themes and wallpapers (#10)**: carry all 24 upstream Omarchy themes; ship no wallpapers or background/intro/loop asset packages (palette-generated backgrounds only).
 - **Versioning and cadence (#12)**: own `0.x` → `1.0` numbering, tagged when-ready.
 - **Security contact (#11)**: GitHub private vulnerability reporting only; no dedicated security email for v1.
-
-## Open question for the coordinator
-
-- Game Vibes Studio (`default/games/vibes-server.mjs`) still contains AI-agent game-generation code that calls `fristad-agent-*` and reads `default/agents/skills/fristad-make-game/SKILL.md`. Decide whether to strip the AI-generation path and keep the bundled games, or cut Game Vibes Studio outright.
+- **Game Vibes Studio (#13)**: cut outright — studio server, launcher, bundled studio games, menu rows and tests removed with the agent layer.
+- **mise in `ujust update` (#9)**: keep `mise up`, non-fatal.
+- **Orphan removal (#9)**: auto-remove native orphans only; exclude foreign/AUR packages.
+- **Acceptance/graphical tests (#12)**: keep `test/acceptance.d/` for VM-only release checks; core CI stays non-compositor tests.

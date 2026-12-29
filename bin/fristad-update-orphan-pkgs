@@ -7,7 +7,15 @@
 
 set -e
 
-mapfile -t orphans < <(pacman -Qtdq 2>/dev/null || true)
+# Only native orphans are auto-removed. Foreign (AUR/paru) packages are often
+# deliberately installed dependencies of other AUR packages that pacman cannot
+# see, so they are left alone.
+mapfile -t foreign < <(pacman -Qqm 2>/dev/null || true)
+mapfile -t native_orphans < <(pacman -Qtdq 2>/dev/null || true)
+orphans=()
+for pkg in "${native_orphans[@]}"; do
+  [[ " ${foreign[*]:-} " == *" $pkg "* ]] || orphans+=("$pkg")
+done
 (( ${#orphans[@]} )) || exit 0
 
 echo -e "\e[32m\n$(fristad-i18n update.orphans)\e[0m"

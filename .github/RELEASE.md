@@ -58,7 +58,7 @@ On a disposable x86_64 VM with LUKS + btrfs + Snapper, starting from the previou
 
 ## Open blockers (awaiting a decision)
 
-- Acceptance/graphical tests: keep, trim, or drop, and which ones belong in the local VM smoke.
+- Acceptance/graphical tests: kept for VM-only release checks (core CI stays non-compositor tests).
 - CI runner capacity: how many concurrent Arch container shards and VM boot smoke jobs the repository can afford.
 
 ## Deferred to other issues
