@@ -1,0 +1,286 @@
+name: Acceptance VM
+
+# Scripted end-to-end acceptance test (#36): install (pre-ISO script path until
+# #8 lands), first boot, `ujust update`, Snapper rollback, and a session-up
+# assertion after every stage. Runs on a schedule and before stable promotion
+# (#7) via workflow_dispatch or workflow_call.
+#
+# Weekly upstream drift detection lives in
+# .github/workflows/upstream-drift.yml (#12); this workflow references it in
+# its summary and does not duplicate the drift job.
+#
+# VM tech: QEMU/KVM in a stock Arch container on the runner, using a locally
+# supplied Fristad base.qcow2 (plus sibling vmlinuz/initrd/cmdline) or, for the
+# pre-ISO install stage, an Arch base image. No upstream VM image or mirror.
+
+on:
+  workflow_dispatch:
+    inputs:
+      image-url:
+        description: URL of base.qcow2 (sibling vmlinuz, initrd, cmdline must exist)
+        required: false
+      sha256:
+        description: Expected sha256 of base.qcow2
+        required: false
+      ssh-user:
+        description: Non-root owner user in the image
+        required: false
+        default: fristad
+      install-mode:
+        description: verify = validate a Fristad image; apply = run the pre-ISO install path on an Arch base
+        type: choice
+        required: false
+        default: verify
+        options: [verify, apply]
+      gems-channel:
+        description: Gems channel to exercise during the update stage
+        type: choice
+        required: false
+        default: testing
+        options: [testing, stable]
+  schedule:
+    - cron: '17 4 * * 0'
+  workflow_call:
+    inputs:
+      image-url:
+        type: string
+        required: false
+      sha256:
+        type: string
+        required: false
+      ssh-user:
+        type: string
+        required: false
+        default: fristad
+      install-mode:
+        type: string
+        required: false
+        default: verify
+      gems-channel:
+        type: string
+        required: false
+        default: testing
+
+permissions:
+  contents: read
+
+concurrency:
+  group: acceptance-vm
+  cancel-in-progress: false
+
+jobs:
+  acceptance:
+    name: install, boot, update and rollback
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    env:
+      IMAGE_URL: ${{ inputs.image-url || vars.FRISTAD_VM_IMAGE_URL }}
+      IMAGE_SHA256: ${{ inputs.sha256 }}
+      SSH_USER: ${{ inputs.ssh-user || 'fristad' }}
+      INSTALL_MODE: ${{ inputs.install-mode || 'verify' }}
+      GEMS_CHANNEL: ${{ inputs.gems-channel || 'testing' }}
+      GEMS_REPO_URL: ${{ vars.FRISTAD_GEMS_REPO_URL }}
+      GEMS_KEY_URL: ${{ vars.FRISTAD_GEMS_KEY_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check prerequisites
+        id: prereq
+        run: |
+          {
+            echo "## Acceptance VM"
+            echo ""
+            echo "Weekly upstream drift detection is a separate job: \`.github/workflows/upstream-drift.yml\` (#12)."
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -z ${IMAGE_URL:-} ]]; then
+            echo "::warning::No Fristad VM image configured (inputs.image-url or vars.FRISTAD_VM_IMAGE_URL); skipping acceptance stages."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ ${INSTALL_MODE:-verify} == "apply" && ( -z ${GEMS_REPO_URL:-} || -z ${GEMS_KEY_URL:-} ) ]]; then
+            echo "::error::install-mode=apply needs vars.FRISTAD_GEMS_REPO_URL and vars.FRISTAD_GEMS_KEY_URL."
+            exit 1
+          fi
+
+      - name: Fetch the VM image
+        if: steps.prereq.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/vm-image"
+          base=${IMAGE_URL%/*}
+          curl -fsS --retry 3 -o "$RUNNER_TEMP/vm-image/base.qcow2" "$IMAGE_URL"
+          for file in vmlinuz initrd cmdline; do
+            curl -fsS --retry 3 -o "$RUNNER_TEMP/vm-image/$file" "$base/$file"
+          done
+          if [[ -n ${IMAGE_SHA256:-} ]]; then
+            echo "$IMAGE_SHA256  $RUNNER_TEMP/vm-image/base.qcow2" | sha256sum -c -
+          fi
+          echo "Image: \`$IMAGE_URL\` (install mode: \`$INSTALL_MODE\`, channel: \`$GEMS_CHANNEL\`)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Write the acceptance runner
+        if: steps.prereq.outputs.skip != 'true'
+        run: |
+          cat > "$RUNNER_TEMP/acceptance-vm.sh" <<'ACCEPTANCE_EOF'
+          #!/bin/bash
+          # Runs inside a stock Arch QEMU container. Boots the supplied image
+          # over KVM, injects an SSH key via a systemd credential, and executes
+          # the install -> boot -> update -> rollback stages over SSH.
+          set -euo pipefail
+
+          if ! grep -qw landlock /sys/kernel/security/lsm 2>/dev/null; then
+            printf '#!/bin/sh\nexec /usr/bin/pacman --disable-sandbox "$@"\n' >/usr/local/bin/pacman
+            chmod 0755 /usr/local/bin/pacman
+          fi
+          printf 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n' >/etc/pacman.d/mirrorlist
+          for attempt in 1 2 3; do
+            pacman -Syu --noconfirm --needed qemu-system-x86 qemu-hw-display-virtio-gpu \
+              qemu-hw-display-virtio-vga qemu-img openssh sudo >/dev/null && break
+            (( attempt < 3 )) || exit 1
+            sleep 10
+          done
+
+          state=/state
+          user=${SSH_USER:-fristad}
+          home_dir="/home/$user"
+          creds=$(printf 'd %s/.ssh 0700 %s %s -\nf+ %s/.ssh/authorized_keys 0600 %s %s - %s\n' \
+            "$home_dir" "$user" "$user" "$home_dir" "$user" "$user" \
+            "$(cat "$state/id_ed25519.pub")" | base64 -w0)
+
+          qemu-img create -qf qcow2 -b /image/base.qcow2 -F qcow2 "$state/run.qcow2"
+          qemu-system-x86_64 -cpu host -enable-kvm -machine q35,accel=kvm \
+            -smp "${SMP:-4}" -m 8G \
+            -kernel /image/vmlinuz -initrd /image/initrd \
+            -append "$(cat /image/cmdline) systemd.tty.term.console=dumb" \
+            -uuid "$(cat /proc/sys/kernel/random/uuid)" \
+            -drive "file=$state/run.qcow2,format=qcow2,if=none,id=d0,cache=unsafe,discard=unmap" \
+            -device virtio-blk-pci,drive=d0 \
+            -smbios "type=11,value=io.systemd.credential.binary:tmpfiles.extra=$creds" \
+            -device virtio-vga -device virtio-rng-pci -display none \
+            -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:${PORT}-:22" -device virtio-net-pci,netdev=n0 \
+            -pidfile "$state/qemu.pid" -daemonize
+
+          ssh_run() {
+            ssh -i "$state/id_ed25519" -p "$PORT" -o BatchMode=yes -o IdentitiesOnly=yes \
+              -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null \
+              -o ConnectTimeout=5 -o LogLevel=ERROR "$user@127.0.0.1" "$@"
+          }
+
+          wait_for_ssh() {
+            for _ in $(seq 1 150); do
+              if ssh_run true 2>/dev/null; then
+                return 0
+              fi
+              sleep 2
+            done
+            echo "::error::VM did not answer SSH within 300 s" >&2
+            return 1
+          }
+
+          assert_session_up() {
+            echo "::group::Assert session up ($1)"
+            ssh_run 'set -euo pipefail
+              command -v fristad >/dev/null
+              fristad commands --check >/dev/null
+              systemctl is-active --quiet greetd || systemctl is-active --quiet display-manager
+              pgrep -x Hyprland >/dev/null
+              pgrep -x quickshell >/dev/null
+              echo "session-up: kernel $(uname -r), $(loginctl list-sessions --no-legend | wc -l) session(s)"'
+            echo "::endgroup::"
+            echo "- Stage \`$1\`: session up" >> "$SUMMARY"
+          }
+
+          reboot_vm() {
+            ssh_run 'sudo -n systemctl reboot' || true
+            sleep 5
+            wait_for_ssh
+          }
+
+          wait_for_ssh
+
+          # Stage 1: install (pre-ISO script path, or verify a supplied Fristad image).
+          echo "::group::Stage 1: install ($INSTALL_MODE)"
+          if [[ ${INSTALL_MODE:-verify} == "apply" ]]; then
+            ssh_run "bash -euo pipefail -s -- '$GEMS_REPO_URL' '$GEMS_KEY_URL' '$user'" \
+              <<'INSTALL_EOF' || { echo "::endgroup::"; exit 1; }
+          repo_url=$1
+          key_url=$2
+          install_user=$3
+          sudo -n pacman-key --init
+          curl -fsSL "$key_url" -o /tmp/gems-key.asc
+          sudo -n pacman-key --add /tmp/gems-key.asc
+          key_fp=$(gpg --show-keys --with-colons /tmp/gems-key.asc | awk -F: '/^fpr:/ {print $10; exit}')
+          [[ -n $key_fp ]] || { echo "no signing key fingerprint in $key_url" >&2; exit 1; }
+          sudo -n pacman-key --lsign-key "$key_fp"
+          printf '\n[gems]\nSigLevel = Required DatabaseOptional\nServer = %s\n' "$repo_url" |
+            sudo -n tee -a /etc/pacman.conf >/dev/null
+          sudo -n pacman -Sy --noconfirm
+          sudo -n pacman -S --noconfirm fristad-keyring fristad-settings fristad
+          sudo -n fristad apply system --install-user "$install_user" --first-install
+          INSTALL_EOF
+            reboot_vm
+          else
+            ssh_run 'set -euo pipefail
+              test -d /usr/share/fristad
+              command -v ujust >/dev/null
+              sudo -n snapper --csvout list-configs | grep -q "^root,"
+              fristad commands --check >/dev/null
+              echo "install verified: Fristad core, ujust and root Snapper config present"'
+          fi
+          echo "::endgroup::"
+          assert_session_up "install"
+
+          # Stage 2: first boot / desktop session.
+          assert_session_up "first-boot"
+
+          # Stage 3: take the pre-update snapshot, run ujust update, then reboot.
+          echo "::group::Stage 3: ujust update ($GEMS_CHANNEL)"
+          snap_id=$(ssh_run 'sudo -n snapper -c root create -c number -d acceptance-pre-update -p' |
+            tr -d ' \r\n')
+          [[ $snap_id =~ ^[0-9]+$ ]] || { echo "::error::Could not create a pre-update root snapshot" >&2; exit 1; }
+          echo "Pre-update root snapshot: $snap_id"
+          ssh_run "sudo -n -u '$user' -H env GEMS_CHANNEL='$GEMS_CHANNEL' bash -lc '
+            set -euo pipefail
+            ujust channel-set \"\$GEMS_CHANNEL\"
+            ujust update -y
+          '"
+          echo "::endgroup::"
+          reboot_vm
+          assert_session_up "ujust update"
+
+          # Stage 4: Snapper rollback to the exact pre-update root snapshot.
+          echo "::group::Stage 4: Snapper rollback to $snap_id"
+          ssh_run "sudo -n snapper -c root set-default '$snap_id'"
+          reboot_vm
+          ssh_run "[[ \$(sudo -n snapper -c root get-default) == '$snap_id' ]]" ||
+            { echo "::error::Snapper default is not snapshot $snap_id after reboot" >&2; exit 1; }
+          echo "::endgroup::"
+          assert_session_up "snapper rollback"
+          ACCEPTANCE_EOF
+
+      - name: Boot and run scripted acceptance stages
+        if: steps.prereq.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          sudo chmod 0666 /dev/kvm
+          state="$RUNNER_TEMP/vm-state"
+          mkdir -p "$state"
+          ssh-keygen -q -t ed25519 -N '' -C fristad-acceptance -f "$state/id_ed25519"
+          port=$(( 20000 + RANDOM % 10000 ))
+          docker run --rm --device /dev/kvm \
+            -e SMP="$(nproc)" -e PORT="$port" -e SSH_USER="$SSH_USER" \
+            -e INSTALL_MODE="$INSTALL_MODE" -e GEMS_CHANNEL="$GEMS_CHANNEL" \
+            -e GEMS_REPO_URL="$GEMS_REPO_URL" -e GEMS_KEY_URL="$GEMS_KEY_URL" \
+            -e SUMMARY="$GITHUB_STEP_SUMMARY" \
+            -v "$RUNNER_TEMP/vm-image:/image:ro" -v "$state:/state" \
+            -v "$RUNNER_TEMP/acceptance-vm.sh:/acceptance-vm.sh:ro" \
+            -v "$GITHUB_STEP_SUMMARY:$GITHUB_STEP_SUMMARY" \
+            ghcr.io/archlinux/archlinux:latest bash -euo pipefail /acceptance-vm.sh
+
+      - name: Summarise
+        if: always()
+        run: |
+          echo "Acceptance VM result: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
