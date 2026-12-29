@@ -6,7 +6,7 @@ name: Refresh CI QEMU image
 
 on:
   push:
-    branches: [quattro]
+    branches: [main]
     paths:
       - .github/ci-qemu/**
       - .github/workflows/ci-qemu-image.yml
@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: ci-qemu-image-${{ github.event.pull_request.number || 'quattro' }}
+  group: ci-qemu-image-${{ github.event.pull_request.number || 'main' }}
   cancel-in-progress: false
 
 permissions:
@@ -45,14 +45,14 @@ jobs:
           '
 
   publish:
-    if: github.repository == 'omacom/omarchy' && github.ref == 'refs/heads/quattro' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     permissions:
       contents: read
       packages: write
     env:
-      REGISTRY_IMAGE: ghcr.io/omacom/omarchy-ci-qemu
+      REGISTRY_IMAGE: ghcr.io/huntedraven7/fristad-ci-qemu
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -82,7 +82,7 @@ jobs:
           # public so fork PRs can pull it too; test.yml falls back until then.
           anonymous_config=$(mktemp -d "$RUNNER_TEMP/ci-qemu-anonymous.XXXXXX")
           if ! DOCKER_CONFIG="$anonymous_config" docker manifest inspect "$version" >/dev/null 2>&1; then
-            echo "::warning::Make the omacom/omarchy-ci-qemu GHCR package public so fork PRs can pull it without falling back to pacman."
+            echo "::warning::Make the huntedraven7/fristad-ci-qemu GHCR package public so fork PRs can pull it without falling back to pacman."
           fi
           rm -rf "$anonymous_config"
           docker tag omarchy-ci-qemu:candidate "$REGISTRY_IMAGE:latest"
