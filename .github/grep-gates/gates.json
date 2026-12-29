@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "skip_dirs": [".git", ".github/grep-gates"],
+  "skip_suffixes": [".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico", ".svg", ".woff", ".woff2", ".ttf", ".otf", ".zip", ".tar", ".gz", ".zst", ".qcow2", ".asc", ".sig"],
+  "gates": [
+    {
+      "id": "omarchy-org-endpoints",
+      "description": "No omarchy.org endpoints or email addresses",
+      "include": ["**/*"],
+      "exclude": [".github/scripts/test_*.py"],
+      "patterns": [
+        "(?i)(?:https?://|@)[a-z0-9.-]*\\bomarchy\\.org\\b"
+      ]
+    },
+    {
+      "id": "omarchy-commands-paths",
+      "description": "No omarchy-* commands, binaries, or paths",
+      "include": ["**/*"],
+      "exclude": [".github/scripts/test_*.py"],
+      "patterns": [
+        "\\bomarchy-[a-z0-9][a-z0-9._-]*\\b"
+      ]
+    },
+    {
+      "id": "upstream-keys",
+      "description": "No upstream signing keys, key fingerprints, or upstream key lookups",
+      "include": ["**/*"],
+      "exclude": [".github/scripts/test_*.py"],
+      "patterns": [
+        "-----BEGIN (?:PGP )?PUBLIC KEY BLOCK-----",
+        "(?i)\\b(?:40DFB630FF42BCFFB047046CF0134EE680CAC571|68B3537F39A313B3E574D06777193F152BDBE6A6)\\b",
+        "(?i)keys\\.openpgp\\.org/search\\?q=pkgs"
+      ]
+    },
+    {
+      "id": "dropped-references",
+      "description": "No references to dropped first-party apps, the plugin system, or catalogs",
+      "include": ["**/*"],
+      "exclude": [".github/scripts/test_*.py"],
+      "patterns": [
+        "(?i)\\b(?:omacut|omawrite|omacalc)\\b",
+        "(?i)\\bomarchy-(?:make-plugin|make-app|plugin[a-z0-9-]*|catalog[a-z0-9-]*|theme-catalog)\\b",
+        "(?i)\\b(?:plugins|catalogs|themes)\\.omarchy\\.org\\b",
+        "(?i)\\bshell/plugins/"
+      ]
+    }
+  ]
+}

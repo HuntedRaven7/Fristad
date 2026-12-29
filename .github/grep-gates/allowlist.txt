@@ -1,0 +1,9 @@
+# Explicit nominative/attribution allowlist for the source-tree gates.
+# Format: gate_id | path_glob | regex | reason
+# Every entry needs a reason. Prefer an inline marker on the single line that
+# needs an exception: `# fristad:allow=<gate-id> <reason>`.
+# Keep this list short: it is an attribution escape hatch, not a second config.
+
+# Upstream repository and release names are nominative provenance, not commands.
+omarchy-commands-paths | .github/scripts/upstream-drift.py | \bomarchy-pkgs\b | Nominative upstream repository name in drift candidate links
+omarchy-commands-paths | .github/RELEASE.md | \bomarchy-pkgs\b | Nominative upstream repository name in provenance and cherry-pick notes

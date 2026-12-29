@@ -27,8 +27,6 @@ on:
       - 'default/plymouth/**'
       - 'default/splash/**'
       - 'default/limine/**'
-      - 'default/i18n/**'
-
 permissions:
   contents: read
 
