@@ -11,6 +11,7 @@ if [[ -x /usr/bin/gum ]]; then
   export TEST_GUM=/usr/bin/gum
 else
   skip "packaged gum is not installed in this environment"
+  exit 0
 fi
 export XDG_RUNTIME_DIR="$boundary_tmp/runtime"
 mkdir -m 700 "$XDG_RUNTIME_DIR"
