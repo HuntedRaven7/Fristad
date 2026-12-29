@@ -90,6 +90,7 @@ ShellRoot {
   QtObject {
     id: mockShell
     property var pluginRegistry: mockPluginRegistry
+    property var barLayout: mockPluginRegistry
     property string defaultBarId: "fristad.bar"
     property string activeBarId: "fristad.bar"
     property var shellConfig: ({ version: 1, rev: 0 })
@@ -229,10 +230,6 @@ ShellRoot {
       mockPluginRegistry.inBarState = false
       mockShell.shellConfig = ({ version: 1, rev: 2 })
       assertTrue(!service.widgetActive, "removing from bar sets widgetActive false")
-
-      mockShell.activeBarId = "acme.bar"
-      assertTrue(service.widgetActive, "replacement bar sets widgetActive true")
-      assertTrue(!updateProc.running, "replacement bar does not re-poll while fresh")
 
       service.refresh()
       stage = 6

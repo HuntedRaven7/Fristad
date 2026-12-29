@@ -16,7 +16,6 @@ Item {
   id: root
 
   property var shell: null
-  property var manifest: null
 
   property bool opened: false
   property string connectionName: ""
@@ -63,7 +62,7 @@ Item {
 
   function dismiss() {
     if (root.shell && typeof root.shell.hide === "function")
-      root.shell.hide((root.manifest && root.manifest.id) || "fristad.speedtest")
+      root.shell.hide("fristad.speedtest")
     else close()
   }
 
@@ -193,7 +192,7 @@ Item {
     title: root.connectionName
     leftLabel: I18n.t("speedtest.download")
     rightLabel: I18n.t("speedtest.upload")
-    runAgainTooltip: I18n.t("speedtest.measureAgainVia").arg("speedtest.net")
+    runAgainTooltip: I18n.t("speedtest.measureAgainVia").arg("speed.fristad.org")
     running: root.running
     leftValue: root.downloadValue
     rightValue: root.uploadValue

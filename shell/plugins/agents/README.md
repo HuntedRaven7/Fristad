@@ -150,7 +150,7 @@ and the first one signed in that has a harness of its own becomes the default ag
 none was picked. An agent appears once it is enabled in settings and has
 recorded usage, on this machine or a synced one; a CLI installed
 mid-session shows up at the next refresh. Drop the widget with
-`fristad plugin disable fristad.agents`.
+`fristad bar remove fristad.agents`.
 
 ## Data
 

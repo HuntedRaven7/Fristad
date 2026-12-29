@@ -56,23 +56,13 @@ fristad dock unpin com.google.Chrome.desktop
 fristad refresh dock                 # back to the default settings and pinned apps
 ```
 
-## Customizing Built-In Plugins and Widgets
+## Customizing the Shell
 
-To customize a built-in bar widget, never edit `$FRISTAD_PATH/shell/plugins/`.
-Clone it into the user plugin directory instead:
-
-```bash
-fristad plugin clone fristad.workspaces
-# Edit ~/.config/fristad/plugins/<username>.workspaces/; saved changes reload automatically.
-```
-
-Cloning switches the bar to the cloned copy (e.g. `<username>.workspaces`),
-which is yours to edit and survives updates. Follow the fristad-make-plugin
-skill for the QML you write in it.
-
-Saving a file anywhere under `~/.config/fristad/plugins/` reloads plugin code
-automatically. If a change somehow fails to apply, force a reload with
-`fristad-shell shell reloadPlugins`.
+Built-in components live under `$FRISTAD_PATH/shell/plugins/` and are compiled
+into `fristad-shell`; edit the packaged checkout under your own version control
+rather than cloning a plugin. Arrange widgets with `fristad bar put`,
+`fristad bar move`, `fristad bar remove`, or by editing `~/.config/fristad/shell.json`.
+A change to the shell code takes effect on `fristad-restart-shell`.
 
 ## Idle and Lock
 

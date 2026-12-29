@@ -69,7 +69,7 @@ for tool in awk base64 basename cat chmod cksum cmp cp cut date dirname env find
 done
 
 for name in hyprctl fristad-shell pkill killall fristad-theme-set-browser-policy \
-  fristad-theme-set-splash-colors fristad-theme-set-herdr-machines fristad-theme-bg-cache fristad-hook; do
+  fristad-theme-set-splash-colors fristad-theme-bg-cache fristad-hook; do
   stub "$name"
 done
 # Never escalate: the browser policy hook would rewrite the system's policy.

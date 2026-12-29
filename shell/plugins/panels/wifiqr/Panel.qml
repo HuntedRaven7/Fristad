@@ -20,7 +20,6 @@ Item {
 
   property string fristadPath: Quickshell.env("FRISTAD_PATH")
   property var shell: null
-  property var manifest: null
 
   property bool opened: false
   property string iface: ""
@@ -97,7 +96,7 @@ Item {
 
   function dismiss() {
     if (root.shell && typeof root.shell.hide === "function")
-      root.shell.hide((root.manifest && root.manifest.id) || "fristad.wifiqr")
+      root.shell.hide("fristad.wifiqr")
     else close()
   }
 

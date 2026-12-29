@@ -14,7 +14,7 @@ description: >
 
 # Fristad Skill
 
-Manage [Fristad](https://github.com/HuntedRaven7/Fristad) Linux systems - a beautiful, fun, agentic Arch Linux distribution with Hyprland.
+Manage [Fristad](https://fristad.org/) Linux systems - a beautiful, fun, agentic Arch Linux distribution with Hyprland.
 
 This skill is for end-user customization on installed systems.
 It is not for contributing to Fristad source code.
@@ -149,7 +149,6 @@ Run `fristad --help` for the full list. The most common groups:
 | `fristad hyprland` | Windows, monitors, layouts | `fristad hyprland monitor scaling --monitor DP-1 1.5` |
 | `fristad display` | Text scaling everywhere | `fristad display text size 14` |
 | `fristad device` | Touchpad, touchscreen, keyboard top row | `fristad device touchpad off` |
-| `fristad plugin` | Manage/clone shell plugins | `fristad plugin clone fristad.clock` |
 | `fristad hook` | Install automation hooks | `fristad hook install theme-set <script>` |
 | `fristad install` / `remove` | Curated software installers | `fristad install browser firefox` |
 | `fristad pkg` | Package management | `fristad pkg add <pkg>` |
@@ -281,7 +280,7 @@ When user requests system changes:
 5. **Is it a package install?** Prefer a curated `fristad install ...` when one exists, else `fristad pkg add <pkgs...>` (or `fristad pkg aur add <pkgs...>` for AUR-only packages); see [`apps.md`](apps.md)
 6. **Is it which app opens something?** Use `fristad default ...` or `xdg-mime`; see [`apps.md`](apps.md)
 7. **Is it an environment variable?** `~/.bashrc` for terminals, `~/.config/uwsm/env.d/` for the desktop; see [`system.md`](system.md)
-8. **Is it built-in shell/plugin code?** Follow [`shell.md`](shell.md); clone it with `fristad plugin clone`, never edit the packaged copy
+8. **Is it built-in shell code?** Follow [`shell.md`](shell.md) and edit the packaged checkout under version control
 9. **Unsure if command exists?** Run `fristad commands` (or `fristad <group> --help` for one group)
 
 ### Reminder Requests

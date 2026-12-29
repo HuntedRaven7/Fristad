@@ -74,7 +74,7 @@ BarWidget {
     || Math.abs(savedTint - defaultTint) > 0.005
 
   // Visible only while the camera is actively streaming (or while the user
-  // still has this popup open), plus in `fristad agent look plugin` preview.
+  // still has this popup open).
   visible: previewMode || (tuningInstalled && (cameraActive || opened))
   implicitWidth: visible ? button.implicitWidth : 0
   implicitHeight: visible ? button.implicitHeight : 0

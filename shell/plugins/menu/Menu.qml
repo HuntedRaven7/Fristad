@@ -14,7 +14,6 @@ Item {
   // Injected by fristad-shell when this plugin is summoned.
   property string fristadPath: Quickshell.env("FRISTAD_PATH")
   property var shell: null
-  property var manifest: null
 
   // Plugin lifecycle hooks. The host calls open(payloadJson) after
   // `fristad-shell shell summon fristad.menu ...` and close() when hidden.
