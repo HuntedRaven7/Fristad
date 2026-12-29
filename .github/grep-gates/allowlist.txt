@@ -25,3 +25,6 @@ dropped-references | test/** | omawrite | Test fixtures use historical app names
 dropped-references | test/** | omacalc | Test fixtures use historical app names as opaque placeholders
 upstream-keys | test/** | 68B3537F39A313B3E574D06777193F152BDBE6A6 | Test fixtures use the historical Arch Linux ARM key as an opaque placeholder
 dropped-references | test/** | Omawrite | Test fixtures use historical app names as opaque placeholders
+omarchy-commands-paths | docs/theme-assets-audit.md | omarchy-themes-backgrounds | Nominative upstream package name in asset audit
+omarchy-commands-paths | docs/theme-assets-audit.md | omarchy-themes-intros | Nominative upstream package name in asset audit
+omarchy-commands-paths | docs/theme-assets-audit.md | omarchy-themes-loops | Nominative upstream package name in asset audit
