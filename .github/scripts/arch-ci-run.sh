@@ -30,7 +30,7 @@ exec docker run --rm \
         bash coreutils diffutils findutils gawk grep sed util-linux procps-ng \
         git perl jq ripgrep python python-gobject nodejs npm \
         libarchive lua imagemagick socat tmux libxkbcommon glib2 dbus \
-        sudo inetutils xdg-utils openssh pam systemd qt6-declarative qt6-base ttf-dejavu pacman && break
+        sudo inetutils xdg-utils openssh pam systemd qt6-declarative qt6-base qt6-svg ttf-dejavu pacman && break
       (( attempt < 3 )) || exit 1
       echo "pacman sync failed, attempt $attempt of 3" >&2
       sleep 10
@@ -42,6 +42,8 @@ exec docker run --rm \
     chown tester:tester /tmp/ci-home /run/user/1001
     chmod 700 /run/user/1001
     systemd-machine-id-setup
+    echo "en_US.UTF-8 UTF-8" >/etc/locale.gen
+    locale-gen >/dev/null
     exec setpriv --reuid=1001 --regid=1001 --clear-groups \
       env HOME=/tmp/ci-home USER=tester PATH="/usr/local/bin:/usr/bin:/bin" "$@"
   ' _ "$@"
