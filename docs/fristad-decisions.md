@@ -34,3 +34,17 @@ The authoritative decisions log `workspace/fristad-hardfork/DECISIONS.md` is not
 - **mise in `ujust update` (#9)**: keep `mise up`, non-fatal.
 - **Orphan removal (#9)**: auto-remove native orphans only; exclude foreign/AUR packages.
 - **Acceptance/graphical tests (#12)**: keep `test/acceptance.d/` for VM-only release checks; core CI stays non-compositor tests.
+
+## Settled in the second-phase issues (#27–#47)
+
+- **Identity (#27)**: Ewdard's pixel-art Fristad mark (`assets/fristad-logo.png`, purple `#8C42FB`, blue `#2F9FFB`) is the logo, Plymouth splash and greetd login emblem; upstream `OMARCHY` wordmark in `default/splash/ui/Logo.qml` replaced. Default bundled theme is Tokyo Night with its `splash_accent` retuned to Fristad purple.
+- **ujust catalogue (#28)** and **doctor (#29)**: curated verb-first recipes with legacy aliases; `fristad doctor` (`ujust doctor`) gives an 11-check report with `--quick`, `--json` and `--fix`.
+- **Backup/restore (#30)** and **update safety (#31)**: `ujust backup`/`restore` with versioned archive + manifest; `ujust update` runs a post-update health check with prompt-only one-command Snapper rollback.
+- **Hardware profiles (#32)**: 12 DMI-matched x86_64 vendor/model profiles in `install/hardware/profiles/registry.json`, applied via `bin/fristad-hw-profile`; README supported-hardware section generated from them.
+- **First-boot wizard (#33)**: gum-style wizard on first login (theme, Flatpak picks, dev tools, gaming, channel, browser, editor), skippable and re-runnable via `ujust first-boot`; records choices for backup/restore.
+- **CI gates (#34–#36, #47)**: deterministic theme preview regeneration + shell completions, migration fixture harness, asset CREDITS/license blocking gate, scripted acceptance VM workflow, warn-only lint with a rolling deduplicated lint issue, and strict rename gate.
+- **Bar (#37)**: `config/fristad/bar.toml` with per-widget toggles, clock format, `always`/`autohide` visibility, `opaque`/`glassy`/`none`/`floating-islands` styles, primary-monitor-only, logo/menu button, active window title, calendar, media-while-playing, bell/history/DND, CPU/RAM/temp → btop, and no updates indicator.
+- **Default apps (#39)** and **capture (#40)**: Nautilus + Ghostty/bash defaults with Neovim fallback, FlatPark remote alongside Flathub with ArtCraft launcher, boring-default gaps filled (`file-roller`, `gnome-calculator`, `gnome-text-editor`, `loupe`), Gradia chords, wf-recorder and cliphist integration.
+- **Display/power/focus (#41)**: `hyprsunset` night light (off/fixed/sunset), power-profiles-daemon switcher, font scaling + reduced motion, focus mode (DND + hide bar, restores prior state).
+- **Gaming (#44)**: opt-in `ujust setup-gaming` with Steam from Arch multilib, gamemode, MangoHud, driver and controller preflights; no gaming preinstalls.
+- **Contributing (#43)**: `CONTRIBUTING.md`, bug/feature/hardware issue templates, PR template; code of conduct decision pending.
