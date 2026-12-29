@@ -4,43 +4,43 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
-copy_boundary_file bin/omarchy-update
+copy_boundary_file bin/fristad-update
 test_tmp="$boundary_tmp"
 mkdir -p "$test_tmp/run/systemd/system"
 sed -i \
-  -e "s#/tmp/omarchy-update\.log#$test_tmp/update.log#" \
-  "$SUDO_TEST_ROOT/bin/omarchy-update"
+  -e "s#/tmp/fristad-update\.log#$test_tmp/update.log#" \
+  "$SUDO_TEST_ROOT/bin/fristad-update"
 sed -i \
   -e "s#/run/systemd/system#$test_tmp/run/systemd/system#g" \
-  "$SUDO_TEST_ROOT/bin/omarchy-update-keyring-wkd-sync"
+  "$SUDO_TEST_ROOT/bin/fristad-update-keyring-wkd-sync"
 stub_bin="$SUDO_TEST_ROOT/bin"
 
-# Every step omarchy-update runs, recorded in order with the unattended flag it
-# was handed. One of them can be told to fail. omarchy-update-available is here
+# Every step fristad-update runs, recorded in order with the unattended flag it
+# was handed. One of them can be told to fail. fristad-update-available is here
 # so a recheck after the update would show up as an unexpected step.
 steps=(
-  omarchy-update-lock
-  omarchy-update-requires-free-space
-  omarchy-update-confirm
-  omarchy-update-pkg-prune
-  omarchy-snapshot
-  omarchy-update-stay-awake
-  omarchy-update-boot
-  omarchy-update-keyring
-  omarchy-update-system-pkgs
-  omarchy-update-flatpaks
-  omarchy-update-aur-pkgs
-  omarchy-migrate
-  omarchy-restart-shell
-  omarchy-hook
-  omarchy-restart-browser
-  omarchy-update-mise
-  omarchy-update-orphan-pkgs
-  omarchy-update-analyze-logs
-  omarchy-done
-  omarchy-shell
-  omarchy-update-available
-  omarchy-update-restart
+  fristad-update-lock
+  fristad-update-requires-free-space
+  fristad-update-confirm
+  fristad-update-pkg-prune
+  fristad-snapshot
+  fristad-update-stay-awake
+  fristad-update-boot
+  fristad-update-keyring
+  fristad-update-system-pkgs
+  fristad-update-flatpaks
+  fristad-update-aur-pkgs
+  fristad-migrate
+  fristad-restart-shell
+  fristad-hook
+  fristad-restart-browser
+  fristad-update-mise
+  fristad-update-orphan-pkgs
+  fristad-update-analyze-logs
+  fristad-done
+  fristad-shell
+  fristad-update-available
+  fristad-update-restart
 )
 
 for step in "${steps[@]}"; do
@@ -49,18 +49,18 @@ for step in "${steps[@]}"; do
 #!/bin/bash
 step=${0##*/}
 # The pending check is a step of its own, so the order around the restart shows.
-if [[ ( $step == "omarchy-migrate" || $step == "omarchy-update-aur-pkgs" ) && ${1:-} == "--pending" ]]; then
+if [[ ( $step == "fristad-migrate" || $step == "fristad-update-aur-pkgs" ) && ${1:-} == "--pending" ]]; then
   step+=":--pending"
 fi
-printf '%s unattended=%s\n' "$step" "${OMARCHY_UPDATE_UNATTENDED:-}" >>"$STEP_LOG"
-[[ $step != "omarchy-migrate:--pending" || ${NO_PENDING:-} != 1 ]] || exit 1
-if [[ ${0##*/} == "omarchy-update-orphan-pkgs" ]]; then
+printf '%s unattended=%s\n' "$step" "${FRISTAD_UPDATE_UNATTENDED:-}" >>"$STEP_LOG"
+[[ $step != "fristad-migrate:--pending" || ${NO_PENDING:-} != 1 ]] || exit 1
+if [[ ${0##*/} == "fristad-update-orphan-pkgs" ]]; then
   printf '%s\n' "$@" >"$STEP_LOG.orphan-args"
 fi
-if [[ ${0##*/} == "omarchy-shell" ]]; then
+if [[ ${0##*/} == "fristad-shell" ]]; then
   printf '%s\n' "$*" >"$STEP_LOG.shell-args"
 fi
-if [[ ${0##*/} == "omarchy-update-analyze-logs" ]]; then
+if [[ ${0##*/} == "fristad-update-analyze-logs" ]]; then
   printf '%s\n' "$*" >"$STEP_LOG.analyze-args"
 fi
 [[ ${FAILING_STEP:-} != "$step" ]] || exit 1
@@ -68,15 +68,15 @@ STUB
   chmod +x "$stub_bin/$step"
 done
 
-# OMARCHY_UPDATE_LOGGED stands in for the script(1) wrapper the update re-execs
+# FRISTAD_UPDATE_LOGGED stands in for the script(1) wrapper the update re-execs
 # itself under; the stubbed lock reports itself already held.
 run_update() {
   : >"$test_tmp/steps"
   STEP_LOG="$test_tmp/steps" \
     FAILING_STEP="${FAILING_STEP:-}" \
-    OMARCHY_UPDATE_LOGGED=1 \
+    FRISTAD_UPDATE_LOGGED=1 \
     PATH="$stub_bin:$PATH" \
-    "$SUDO_TEST_ROOT/bin/omarchy-update" "$@" >"$test_tmp/out" 2>"$test_tmp/err"
+    "$SUDO_TEST_ROOT/bin/fristad-update" "$@" >"$test_tmp/out" 2>"$test_tmp/err"
 }
 
 steps_run() {
@@ -88,31 +88,31 @@ steps_run() {
 # Stay Awake bookends the work, so it is here twice.
 expected_steps() {
   printf '%s\n' \
-    omarchy-update-lock \
-    omarchy-update-requires-free-space \
-    ${1:+omarchy-update-confirm} \
-    omarchy-update-pkg-prune \
-    omarchy-snapshot \
-    omarchy-update-stay-awake \
-    omarchy-update-keyring \
-    omarchy-update-system-pkgs \
-    omarchy-update-flatpaks \
-    omarchy-update-aur-pkgs:--pending \
-    omarchy-update-aur-pkgs \
-    omarchy-migrate:--pending \
-    ${2-omarchy-restart-shell} \
-    omarchy-migrate \
-    omarchy-update-orphan-pkgs \
-    omarchy-update-analyze-logs \
-    omarchy-done \
-    omarchy-shell \
-    omarchy-update-restart \
-    omarchy-hook \
-    omarchy-update-mise \
-    omarchy-restart-browser \
-    omarchy-update-boot \
-    omarchy-update-stay-awake \
-    omarchy-update-restart
+    fristad-update-lock \
+    fristad-update-requires-free-space \
+    ${1:+fristad-update-confirm} \
+    fristad-update-pkg-prune \
+    fristad-snapshot \
+    fristad-update-stay-awake \
+    fristad-update-keyring \
+    fristad-update-system-pkgs \
+    fristad-update-flatpaks \
+    fristad-update-aur-pkgs:--pending \
+    fristad-update-aur-pkgs \
+    fristad-migrate:--pending \
+    ${2-fristad-restart-shell} \
+    fristad-migrate \
+    fristad-update-orphan-pkgs \
+    fristad-update-analyze-logs \
+    fristad-done \
+    fristad-shell \
+    fristad-update-restart \
+    fristad-hook \
+    fristad-update-mise \
+    fristad-restart-browser \
+    fristad-update-boot \
+    fristad-update-stay-awake \
+    fristad-update-restart
 }
 
 run_update -y || fail "an update where everything works reports a failure"
@@ -121,7 +121,7 @@ diff <(expected_steps) <(steps_run) >"$test_tmp/order" ||
 pass "an update where every step works runs all of them, in order"
 [[ $(cat "$test_tmp/steps.orphan-args") == "-y" ]] || fail "an unattended update approves orphan removal"
 pass "an unattended update approves orphan removal"
-[[ $(cat "$test_tmp/steps.shell-args") == "-q omarchy.system-update clear" ]] ||
+[[ $(cat "$test_tmp/steps.shell-args") == "-q fristad.system-update clear" ]] ||
   fail "a finished update clears the shell update indicator" "$(cat "$test_tmp/steps.shell-args")"
 pass "a finished update clears the shell update indicator without rechecking"
 
@@ -138,12 +138,12 @@ pass "the update hands the log check the offset its own output starts at"
 
 analyzer_bin="$test_tmp/analyzer-bin"
 mkdir -p "$analyzer_bin"
-sed "s#/tmp/omarchy-update\.log#$test_tmp/analyze.log#" "$ROOT/bin/omarchy-update-analyze-logs" >"$analyzer_bin/omarchy-update-analyze-logs"
-grep -qF "$test_tmp/analyze.log" "$analyzer_bin/omarchy-update-analyze-logs" && ! grep -qF /tmp/omarchy-update.log "$analyzer_bin/omarchy-update-analyze-logs" ||
+sed "s#/tmp/fristad-update\.log#$test_tmp/analyze.log#" "$ROOT/bin/fristad-update-analyze-logs" >"$analyzer_bin/fristad-update-analyze-logs"
+grep -qF "$test_tmp/analyze.log" "$analyzer_bin/fristad-update-analyze-logs" && ! grep -qF /tmp/fristad-update.log "$analyzer_bin/fristad-update-analyze-logs" ||
   fail "the log check under test reads the test's log"
-printf '#!/bin/bash\nexit 1\n' >"$analyzer_bin/omarchy-hw-aarch64-apple"
+printf '#!/bin/bash\nexit 1\n' >"$analyzer_bin/fristad-hw-aarch64-apple"
 chmod +x "$analyzer_bin/"*
-analyze() { PATH="$analyzer_bin:$PATH" omarchy-update-analyze-logs "$@"; }
+analyze() { PATH="$analyzer_bin:$PATH" fristad-update-analyze-logs "$@"; }
 build="(4/9) Updating linux initcpios..."
 printf '%s\n' "$build" "==> Initcpio image generation successful" >"$test_tmp/analyze.log"
 switch_end=$(stat -c %s "$test_tmp/analyze.log")
@@ -155,12 +155,12 @@ for start in "" 999999 "a[0]"; do
 done
 pass "the log check reads only the update's own output, or all of it without a usable offset"
 
-grep -q '^omarchy-update-system-pkgs unattended=1$' "$test_tmp/steps" ||
+grep -q '^fristad-update-system-pkgs unattended=1$' "$test_tmp/steps" ||
   fail "-y does not mark the update unattended"
 run_update </dev/null || fail "a confirmed update reports a failure"
 diff <(expected_steps confirmed) <(steps_run) >"$test_tmp/order" ||
   fail "a confirmed update runs a different set of steps" "$(cat "$test_tmp/order")"
-grep -q '^omarchy-update-system-pkgs unattended=$' "$test_tmp/steps" ||
+grep -q '^fristad-update-system-pkgs unattended=$' "$test_tmp/steps" ||
   fail "an update a person confirmed is treated as unattended"
 pass "-y is what marks an update unattended, not the update itself"
 [[ $(cat "$test_tmp/steps.orphan-args") == "-y" ]] || fail "a confirmed update approves orphan removal"
@@ -174,10 +174,10 @@ pass "an update restarts the shell before migrating only when migrations are pen
 # Migrations ship with the packages the upgrade installs and are written against
 # them. Running them against what is still on disk is the failure this ordering
 # exists to prevent, so the update stops where the packages did.
-if FAILING_STEP=omarchy-update-system-pkgs run_update -y; then
+if FAILING_STEP=fristad-update-system-pkgs run_update -y; then
   fail "an update whose packages did not upgrade passes for a whole one"
 fi
-for step in omarchy-migrate omarchy-restart-shell omarchy-hook omarchy-update-aur-pkgs omarchy-update-restart; do
+for step in fristad-migrate fristad-restart-shell fristad-hook fristad-update-aur-pkgs fristad-update-restart; do
   if grep -q "^$step " "$test_tmp/steps"; then
     fail "a blocked package upgrade still runs $step"
   fi
@@ -186,13 +186,13 @@ pass "a blocked package upgrade stops the update before it migrates"
 
 # Optional tools may fail after system packages have already changed. Finish
 # AUR work, verify boot files and release Stay Awake before offering a reboot.
-FAILING_STEP=omarchy-update-mise run_update -y || fail "a failed mise update prevents system update completion"
+FAILING_STEP=fristad-update-mise run_update -y || fail "a failed mise update prevents system update completion"
 diff <(expected_steps) <(steps_run) >"$test_tmp/order" ||
   fail "a failed mise update skips later update steps" "$(cat "$test_tmp/order")"
 grep -q "ujust update" "$test_tmp/err" || fail "the tool update failure has no retry guidance"
 pass "a mise failure still finishes the update, offers a reboot and explains how to retry"
 
-FAILING_STEP=omarchy-update-aur-pkgs run_update -y || fail "a failed AUR update prevents system update completion"
+FAILING_STEP=fristad-update-aur-pkgs run_update -y || fail "a failed AUR update prevents system update completion"
 diff <(expected_steps) <(steps_run) >"$test_tmp/order" ||
   fail "a failed AUR update skips later update steps" "$(cat "$test_tmp/order")"
 grep -q "ujust update" "$test_tmp/err" || fail "the AUR update failure has no retry guidance"
@@ -224,7 +224,7 @@ case "$*" in
   *) exit 1 ;;
 esac
 SH
-cat >"$restart_bin/omarchy-i18n" <<'SH'
+cat >"$restart_bin/fristad-i18n" <<'SH'
 #!/bin/bash
 printf '%s\n' "$1"
 SH
@@ -237,21 +237,21 @@ chmod +x "$restart_bin"/*
 
 : >"$test_tmp/restart-prompts"
 HOME="$restart_home" \
-  OMARCHY_KERNEL_MODULES_PATH="$test_tmp/modules" \
+  FRISTAD_KERNEL_MODULES_PATH="$test_tmp/modules" \
   RESTART_PROMPTS="$test_tmp/restart-prompts" \
   PATH="$restart_bin:$ROOT/bin:$PATH" \
-  "$ROOT/bin/omarchy-update-restart" --reboot-only >/dev/null
+  "$ROOT/bin/fristad-update-restart" --reboot-only >/dev/null
 grep -q "update.hyprlandReboot" "$test_tmp/restart-prompts" ||
-  fail "omarchy-update-restart offers a reboot when a later Hyprland PID runs a deleted binary" "$(cat "$test_tmp/restart-prompts")"
-pass "omarchy-update-restart checks every Hyprland PID for a deleted executable"
+  fail "fristad-update-restart offers a reboot when a later Hyprland PID runs a deleted binary" "$(cat "$test_tmp/restart-prompts")"
+pass "fristad-update-restart checks every Hyprland PID for a deleted executable"
 
 # Exercise the service phase an older updater executes after replacing its package.
 restart_with_marker="$test_tmp/restart-with-marker"
-sed "s#/var/lib/omarchy/first-update#$test_tmp/first-update#" "$ROOT/bin/omarchy-update-restart" >"$restart_with_marker"
+sed "s#/var/lib/fristad/first-update#$test_tmp/first-update#" "$ROOT/bin/fristad-update-restart" >"$restart_with_marker"
 sudo true
-STEP_LOG="$test_tmp/steps" HOME="$restart_home" OMARCHY_UPDATE_LOGGED=0 bash "$restart_with_marker" --services-only >/dev/null
+STEP_LOG="$test_tmp/steps" HOME="$restart_home" FRISTAD_UPDATE_LOGGED=0 bash "$restart_with_marker" --services-only >/dev/null
 [[ ! -e $test_tmp/first-update ]] || fail "a standalone service restart marks the system updated"
-STEP_LOG="$test_tmp/steps" HOME="$restart_home" OMARCHY_UPDATE_LOGGED=1 bash "$restart_with_marker" --services-only >/dev/null
+STEP_LOG="$test_tmp/steps" HOME="$restart_home" FRISTAD_UPDATE_LOGGED=1 bash "$restart_with_marker" --services-only >/dev/null
 [[ -f $test_tmp/first-update ]] || fail "the post-upgrade service phase leaves no shared completion marker"
 pass "only the update's service restart phase records first-update completion"
 
@@ -312,8 +312,8 @@ rm -f "$wkd_state"
 WKD_LOG="$wkd_log" WKD_STATE="$wkd_state" WKD_TIMER_ACTIVE=1 WKD_SERVICE_MODE=oneshot-then-done \
   run_update -y || fail "update succeeds after waiting for an active wkd-sync oneshot run"
 stop_line=$(grep -n '^systemctl:stop archlinux-keyring-wkd-sync.timer$' "$test_tmp/steps" | cut -d: -f1 || true)
-keyring_line=$(grep -n '^omarchy-update-keyring ' "$test_tmp/steps" | cut -d: -f1 || true)
-aur_line=$(grep -n '^omarchy-update-aur-pkgs ' "$test_tmp/steps" | cut -d: -f1 || true)
+keyring_line=$(grep -n '^fristad-update-keyring ' "$test_tmp/steps" | cut -d: -f1 || true)
+aur_line=$(grep -n '^fristad-update-aur-pkgs ' "$test_tmp/steps" | cut -d: -f1 || true)
 start_line=$(grep -n '^systemctl:start archlinux-keyring-wkd-sync.timer$' "$test_tmp/steps" | cut -d: -f1 || true)
 [[ -n $stop_line && -n $keyring_line && -n $aur_line && -n $start_line ]] &&
   (( stop_line < keyring_line && aur_line < start_line )) ||
@@ -345,12 +345,12 @@ pass "update retries restarting wkd-sync timer in cleanup if the first restart f
 : >"$wkd_log"
 rm -f "$wkd_state"
 WKD_LOG="$wkd_log" WKD_STATE="$wkd_state" WKD_TIMER_ACTIVE=1 WKD_SERVICE_MODE=inactive \
-  FAILING_STEP=omarchy-update-system-pkgs run_update -y && fail "failed system-pkgs should fail update"
+  FAILING_STEP=fristad-update-system-pkgs run_update -y && fail "failed system-pkgs should fail update"
 grep -qx 'systemctl start archlinux-keyring-wkd-sync.timer' "$wkd_log" ||
   fail "update restores a paused wkd-sync timer even when the update fails" "$(cat "$wkd_log")"
 pass "update restores a paused wkd-sync timer on failure"
 
-# Extra arguments to omarchy-update-pkg-prune are a usage error and must not prune.
+# Extra arguments to fristad-update-pkg-prune are a usage error and must not prune.
 prune_bin="$test_tmp/prune-bin"
 mkdir -p "$prune_bin"
 cat >"$prune_bin/sudo" <<'SH'
@@ -364,11 +364,11 @@ chmod +x "$prune_bin/sudo"
 prune_status=0
 PRUNE_SUDO_LOG="$test_tmp/prune-sudo.log" \
   PATH="$prune_bin:$PATH" \
-  "$ROOT/bin/omarchy-update-pkg-prune" --bogus >"$test_tmp/prune.out" 2>"$test_tmp/prune.err" || prune_status=$?
+  "$ROOT/bin/fristad-update-pkg-prune" --bogus >"$test_tmp/prune.out" 2>"$test_tmp/prune.err" || prune_status=$?
 (( prune_status == 2 )) ||
-  fail "omarchy-update-pkg-prune rejects extra arguments with exit 2" "status $prune_status: $(<"$test_tmp/prune.err")"
-[[ $(<"$test_tmp/prune.err") == "Usage: omarchy-update-pkg-prune" ]] ||
-  fail "omarchy-update-pkg-prune prints usage to stderr on extra arguments" "$(<"$test_tmp/prune.err")"
+  fail "fristad-update-pkg-prune rejects extra arguments with exit 2" "status $prune_status: $(<"$test_tmp/prune.err")"
+[[ $(<"$test_tmp/prune.err") == "Usage: fristad-update-pkg-prune" ]] ||
+  fail "fristad-update-pkg-prune prints usage to stderr on extra arguments" "$(<"$test_tmp/prune.err")"
 [[ ! -s $test_tmp/prune-sudo.log ]] ||
-  fail "omarchy-update-pkg-prune does not invoke sudo on extra arguments" "$(<"$test_tmp/prune-sudo.log")"
-pass "omarchy-update-pkg-prune rejects extra arguments without invoking sudo"
+  fail "fristad-update-pkg-prune does not invoke sudo on extra arguments" "$(<"$test_tmp/prune-sudo.log")"
+pass "fristad-update-pkg-prune rejects extra arguments without invoking sudo"

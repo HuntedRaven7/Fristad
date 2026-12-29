@@ -15,22 +15,22 @@ cat >"$stub_bin/pacman" <<'SH'
 shift
 case "${TEST_PACKAGES:-fristad}" in
   fristad) [[ $* == "fristad fristad-settings" ]] ;;
-  pre-rename) [[ $* == "omarchy omarchy-settings" ]] ;;
+  pre-rename) [[ $* == "fristad fristad-settings" ]] ;;
   *) exit 1 ;;
 esac
 SH
 chmod +x "$stub_bin/pacman"
 
-cat >"$stub_bin/omarchy-version-channel" <<'SH'
+cat >"$stub_bin/fristad-version-channel" <<'SH'
 #!/bin/bash
 printf '%s\n' "${TEST_VERSION_CHANNEL:-unknown}"
 SH
-chmod +x "$stub_bin/omarchy-version-channel"
+chmod +x "$stub_bin/fristad-version-channel"
 
 current_channel() {
   TEST_PACKAGES="${1:-fristad}" TEST_VERSION_CHANNEL="${2:-unknown}" \
     PATH="$stub_bin:$ROOT/bin:$PATH" \
-    "$ROOT/bin/omarchy-channel-current"
+    "$ROOT/bin/fristad-channel-current"
 }
 
 [[ $(current_channel fristad stable) == "stable" ]] || fail "current channel detects stable"
@@ -41,7 +41,7 @@ current_channel() {
 pass "current channel reports stable, testing, or unknown"
 
 version_channel() {
-  OMARCHY_PACMAN_CONF="$1" "$ROOT/bin/omarchy-version-channel"
+  FRISTAD_PACMAN_CONF="$1" "$ROOT/bin/fristad-version-channel"
 }
 
 cat >"$test_tmp/stable.conf" <<'CONF'

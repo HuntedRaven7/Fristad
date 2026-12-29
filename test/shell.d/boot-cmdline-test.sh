@@ -4,25 +4,25 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-boot-cmdline writes each named group of kernel parameters in the
-# format of every boot loader omarchy-boot-backend says is managed. A Limine
+# fristad-boot-cmdline writes each named group of kernel parameters in the
+# format of every boot loader fristad-boot-backend says is managed. A Limine
 # machine must get exactly the drop-in its leaves wrote by hand before.
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin"
-cat >"$tmp/bin/omarchy-boot-backend" <<'SH'
+cat >"$tmp/bin/fristad-boot-backend" <<'SH'
 #!/bin/bash
 printf '%s\n' $BOOT_MANAGED
 SH
-chmod +x "$tmp/bin/omarchy-boot-backend"
+chmod +x "$tmp/bin/fristad-boot-backend"
 
 limine=$tmp/limine-entry-tool.d
 cmdline=$tmp/cmdline.d
 
 boot_cmdline() {
   BOOT_MANAGED=$managed PATH="$tmp/bin:$ROOT/bin:$PATH" \
-    OMARCHY_BOOT_LIMINE_DROPINS="$limine" OMARCHY_BOOT_CMDLINE_DIR="$cmdline" \
-    omarchy-boot-cmdline "$@"
+    FRISTAD_BOOT_LIMINE_DROPINS="$limine" FRISTAD_BOOT_CMDLINE_DIR="$cmdline" \
+    fristad-boot-cmdline "$@"
 }
 
 managed=limine

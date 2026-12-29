@@ -4,12 +4,12 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-boot-rebuild on systemd-boot builds an initramfs per installed kernel
+# fristad-boot-rebuild on systemd-boot builds an initramfs per installed kernel
 # and stores it as a boot image. --initramfs PKGBASE=FILE stores a given one
 # for that kernel instead (the installer's, from its root image) and touches
 # $STORE/prebuilt-initramfs so --prebuilt rebuilds it in the background after
 # the first boot; every other kernel still builds, and so does that one when the
-# file is missing. omarchy-boot-switch install passes --initramfs through, and
+# file is missing. fristad-boot-switch install passes --initramfs through, and
 # confirm schedules --prebuilt on active live boots.
 
 test_tmp=$(mktemp -d)
@@ -28,7 +28,7 @@ done
 echo "mkinitcpio $kver" >>"$CALLS"
 printf 'built for %s\n' "$kver" >"$out"
 SH
-cat >"$test_tmp/bin/omarchy-boot-sync" <<'SH'
+cat >"$test_tmp/bin/fristad-boot-sync" <<'SH'
 #!/bin/bash
 if [[ $1 == "import" ]]; then
   echo "import $2 $3 $(<"$5")" >>"$CALLS"
@@ -36,7 +36,7 @@ else
   echo "$1" >>"$CALLS"
 fi
 SH
-cat >"$test_tmp/bin/omarchy-boot-backend" <<'SH'
+cat >"$test_tmp/bin/fristad-boot-backend" <<'SH'
 #!/bin/bash
 echo systemd-boot
 SH
@@ -46,7 +46,7 @@ cat >"$test_tmp/bin/pacman" <<'SH'
 SH
 chmod +x "$test_tmp/bin/"*
 
-for kernel in linux-omarchy:7.2.1 linux-lts:6.12.9; do
+for kernel in linux-fristad:7.2.1 linux-lts:6.12.9; do
   mkdir -p "$test_tmp/modules/${kernel#*:}"
   echo "${kernel%%:*}" >"$test_tmp/modules/${kernel#*:}/pkgbase"
   touch "$test_tmp/modules/${kernel#*:}/.owned"
@@ -56,33 +56,33 @@ printf 'from the image\n' >"$test_tmp/prebuilt.img"
 
 rebuild() {
   : >"$test_tmp/calls"
-  env PATH="$test_tmp/bin:$PATH" CALLS="$test_tmp/calls" OMARCHY_BOOT_MODULES="$test_tmp/modules" \
-    OMARCHY_BOOT_MKINITCPIO="$test_tmp/bin/mkinitcpio" OMARCHY_BOOT_HOOKS_DIR="$test_tmp/hooks" \
-    OMARCHY_BOOT_STORE="$test_tmp/store" OMARCHY_BOOT_REBUILD_LOCK="$test_tmp/rebuild.lock" \
-    OMARCHY_PACMAN_LOCK="$test_tmp/pacman.lck" OMARCHY_PACMAN_LOCAL_DB="$test_tmp/pacman-local" \
-    bash "$ROOT/bin/omarchy-boot-rebuild" "$@" >"$test_tmp/out" 2>&1
+  env PATH="$test_tmp/bin:$PATH" CALLS="$test_tmp/calls" FRISTAD_BOOT_MODULES="$test_tmp/modules" \
+    FRISTAD_BOOT_MKINITCPIO="$test_tmp/bin/mkinitcpio" FRISTAD_BOOT_HOOKS_DIR="$test_tmp/hooks" \
+    FRISTAD_BOOT_STORE="$test_tmp/store" FRISTAD_BOOT_REBUILD_LOCK="$test_tmp/rebuild.lock" \
+    FRISTAD_PACMAN_LOCK="$test_tmp/pacman.lck" FRISTAD_PACMAN_LOCAL_DB="$test_tmp/pacman-local" \
+    bash "$ROOT/bin/fristad-boot-rebuild" "$@" >"$test_tmp/out" 2>&1
 }
 
 rebuild || fail "a rebuild runs" "$(cat "$test_tmp/out")"
-[[ $(sort "$test_tmp/calls") == $(printf '%s\n' "import linux-lts 6.12.9 built for 6.12.9" "import linux-omarchy 7.2.1 built for 7.2.1" \
+[[ $(sort "$test_tmp/calls") == $(printf '%s\n' "import linux-lts 6.12.9 built for 6.12.9" "import linux-fristad 7.2.1 built for 7.2.1" \
   "mkinitcpio 6.12.9" "mkinitcpio 7.2.1" sync | sort) ]] || fail "every kernel builds and is imported" "$(cat "$test_tmp/calls")"
 pass "without --initramfs every installed kernel builds its initramfs"
 
-rebuild --initramfs "linux-omarchy=$test_tmp/prebuilt.img" || fail "a rebuild with a pre-built initramfs runs" "$(cat "$test_tmp/out")"
-grep -qx "import linux-omarchy 7.2.1 from the image" "$test_tmp/calls" || fail "the given initramfs is stored for its kernel" "$(cat "$test_tmp/calls")"
+rebuild --initramfs "linux-fristad=$test_tmp/prebuilt.img" || fail "a rebuild with a pre-built initramfs runs" "$(cat "$test_tmp/out")"
+grep -qx "import linux-fristad 7.2.1 from the image" "$test_tmp/calls" || fail "the given initramfs is stored for its kernel" "$(cat "$test_tmp/calls")"
 ! grep -qx "mkinitcpio 7.2.1" "$test_tmp/calls" || fail "the kernel with a given initramfs doesn't build one" "$(cat "$test_tmp/calls")"
 grep -qx "import linux-lts 6.12.9 built for 6.12.9" "$test_tmp/calls" || fail "another kernel still builds" "$(cat "$test_tmp/calls")"
 [[ $(tail -1 "$test_tmp/calls") == sync ]] || fail "the images are published" "$(cat "$test_tmp/calls")"
 [[ -s $test_tmp/prebuilt.img ]] || fail "the given initramfs is left in place"
 pass "--initramfs stores the given initramfs for that kernel only"
 
-rebuild --initramfs "linux-omarchy=$test_tmp/prebuilt.img" linux-omarchy || fail "a rebuild of one kernel runs" "$(cat "$test_tmp/out")"
-[[ $(<"$test_tmp/calls") == $(printf '%s\n' "import linux-omarchy 7.2.1 from the image" sync) ]] ||
+rebuild --initramfs "linux-fristad=$test_tmp/prebuilt.img" linux-fristad || fail "a rebuild of one kernel runs" "$(cat "$test_tmp/out")"
+[[ $(<"$test_tmp/calls") == $(printf '%s\n' "import linux-fristad 7.2.1 from the image" sync) ]] ||
   fail "a rebuild of one kernel with a given initramfs only imports it" "$(cat "$test_tmp/calls")"
 pass "--initramfs works with a kernel list"
 
-rebuild --initramfs "linux-omarchy=$test_tmp/missing.img" || fail "a rebuild with a missing initramfs runs" "$(cat "$test_tmp/out")"
-grep -qx "import linux-omarchy 7.2.1 built for 7.2.1" "$test_tmp/calls" || fail "a missing initramfs is built instead" "$(cat "$test_tmp/calls")"
+rebuild --initramfs "linux-fristad=$test_tmp/missing.img" || fail "a rebuild with a missing initramfs runs" "$(cat "$test_tmp/out")"
+grep -qx "import linux-fristad 7.2.1 built for 7.2.1" "$test_tmp/calls" || fail "a missing initramfs is built instead" "$(cat "$test_tmp/calls")"
 grep -q "missing; building one" "$test_tmp/out" || fail "a missing initramfs is reported" "$(cat "$test_tmp/out")"
 pass "a missing pre-built initramfs falls back to mkinitcpio"
 
@@ -92,7 +92,7 @@ rebuild --initramfs "linux-zen=$test_tmp/prebuilt.img" || fail "a rebuild naming
 grep -q "linux-zen isn't installed" "$test_tmp/out" || fail "the unused initramfs is reported" "$(cat "$test_tmp/out")"
 pass "a pre-built initramfs for a kernel that isn't installed is ignored"
 
-for bad in "" linux-omarchy "=$test_tmp/prebuilt.img" "linux-omarchy="; do
+for bad in "" linux-fristad "=$test_tmp/prebuilt.img" "linux-fristad="; do
   if rebuild --initramfs "$bad"; then
     fail "--initramfs '$bad' is refused"
   fi
@@ -100,20 +100,20 @@ done
 pass "--initramfs needs PKGBASE=FILE"
 
 mkdir -p "$test_tmp/modules/7.2.2"
-echo linux-omarchy >"$test_tmp/modules/7.2.2/pkgbase"
+echo linux-fristad >"$test_tmp/modules/7.2.2/pkgbase"
 printf 'old kernel\n' >"$test_tmp/modules/7.2.2/vmlinuz"
 rebuild --pacman-install <<<"usr/lib/modules/7.2.1/vmlinuz" ||
   fail "the pacman rebuild runs after a kernel downgrade" "$(cat "$test_tmp/out")"
-[[ $(<"$test_tmp/calls") == $(printf '%s\n' "mkinitcpio 7.2.1" "import linux-omarchy 7.2.1 built for 7.2.1" sync) ]] ||
+[[ $(<"$test_tmp/calls") == $(printf '%s\n' "mkinitcpio 7.2.1" "import linux-fristad 7.2.1 built for 7.2.1" sync) ]] ||
   fail "the pacman rebuild imports only the installed version, not the restored running kernel" "$(cat "$test_tmp/calls")"
 pass "the pacman rebuild imports only the installed kernel after a downgrade"
 
-# omarchy-boot-switch install hands its --initramfs options to the rebuild.
+# fristad-boot-switch install hands its --initramfs options to the rebuild.
 awk '
   /^[a-z_]+\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-boot-switch" >"$test_tmp/functions"
+' "$ROOT/bin/fristad-boot-switch" >"$test_tmp/functions"
 
 install_fresh_with() {
   bash -c '
@@ -124,8 +124,8 @@ install_fresh_with() {
     findmnt() { [[ $* != *FSTYPE* ]] || echo vfat; }
     stat() { echo btrfs; }
     mountpoint() { return 1; }
-    omarchy-boot-backend() { echo systemd-boot; }
-    omarchy-boot-partitions() { :; }
+    fristad-boot-backend() { echo systemd-boot; }
+    fristad-boot-partitions() { :; }
     create_store() { :; }
     adopt_cmdline() { :; }
     install_loader() { :; }
@@ -133,8 +133,8 @@ install_fresh_with() {
     state_set() { :; }
     systemctl() { :; }
     systemd-detect-virt() { return 1; }
-    omarchy-boot-sync() { :; }
-    omarchy-boot-rebuild() { printf "%s\n" "rebuild $*" >"$dir/rebuild"; }
+    fristad-boot-sync() { :; }
+    fristad-boot-rebuild() { printf "%s\n" "rebuild $*" >"$dir/rebuild"; }
     shift
     install_fresh --no-efi-register --no-fallback "$@"
   ' _ "$test_tmp" "$@"
@@ -144,19 +144,19 @@ mkdir -p "$test_tmp/esp"
 printf 'loader\n' >"$test_tmp/loader.efi"
 install_fresh_with || fail "an install without --initramfs runs"
 [[ $(<"$test_tmp/rebuild") == "rebuild " ]] || fail "an install without --initramfs rebuilds every kernel" "$(cat "$test_tmp/rebuild")"
-install_fresh_with --initramfs "linux-omarchy=/var/lib/omarchy-iso/prebuilt-initramfs.img" --prefer linux-lts ||
+install_fresh_with --initramfs "linux-fristad=/var/lib/fristad-iso/prebuilt-initramfs.img" --prefer linux-lts ||
   fail "an install with --initramfs runs"
-[[ $(<"$test_tmp/rebuild") == "rebuild --initramfs linux-omarchy=/var/lib/omarchy-iso/prebuilt-initramfs.img" ]] ||
+[[ $(<"$test_tmp/rebuild") == "rebuild --initramfs linux-fristad=/var/lib/fristad-iso/prebuilt-initramfs.img" ]] ||
   fail "an install passes --initramfs to the rebuild" "$(cat "$test_tmp/rebuild")"
-if install_fresh_with --initramfs linux-omarchy 2>/dev/null; then
+if install_fresh_with --initramfs linux-fristad 2>/dev/null; then
   fail "an install refuses --initramfs without a file"
 fi
-pass "omarchy-boot-switch install passes --initramfs to the rebuild"
+pass "fristad-boot-switch install passes --initramfs to the rebuild"
 
 # Importing a pre-built initramfs touches $STORE/prebuilt-initramfs; --prebuilt
 # rebuilds and clears the marker, and is a no-op once cleared or while pacman runs.
 rm -f "$test_tmp/store/prebuilt-initramfs"
-rebuild --initramfs "linux-omarchy=$test_tmp/prebuilt.img" || fail "rebuild with pre-built initramfs runs" "$(cat "$test_tmp/out")"
+rebuild --initramfs "linux-fristad=$test_tmp/prebuilt.img" || fail "rebuild with pre-built initramfs runs" "$(cat "$test_tmp/out")"
 [[ -e $test_tmp/store/prebuilt-initramfs ]] || fail "importing a pre-built initramfs creates the marker"
 touch "$test_tmp/pacman.lck"
 rebuild --prebuilt || fail "--prebuilt defers cleanly while pacman holds db.lck" "$(cat "$test_tmp/out")"
@@ -179,11 +179,11 @@ exec "$test_tmp/bin/mkinitcpio" "\$@"
 SH
 chmod +x "$test_tmp/bin/mkinitcpio-overlap"
 : >"$test_tmp/calls"
-env PATH="$test_tmp/bin:$PATH" CALLS="$test_tmp/calls" OMARCHY_BOOT_MODULES="$test_tmp/modules" \
-  OMARCHY_BOOT_MKINITCPIO="$test_tmp/bin/mkinitcpio-overlap" OMARCHY_BOOT_HOOKS_DIR="$test_tmp/hooks" \
-  OMARCHY_BOOT_STORE="$test_tmp/store" OMARCHY_BOOT_REBUILD_LOCK="$test_tmp/rebuild.lock" \
-  OMARCHY_PACMAN_LOCK="$test_tmp/pacman.lck" OMARCHY_PACMAN_LOCAL_DB="$test_tmp/pacman-local" \
-  bash "$ROOT/bin/omarchy-boot-rebuild" --prebuilt >"$test_tmp/out" 2>&1 ||
+env PATH="$test_tmp/bin:$PATH" CALLS="$test_tmp/calls" FRISTAD_BOOT_MODULES="$test_tmp/modules" \
+  FRISTAD_BOOT_MKINITCPIO="$test_tmp/bin/mkinitcpio-overlap" FRISTAD_BOOT_HOOKS_DIR="$test_tmp/hooks" \
+  FRISTAD_BOOT_STORE="$test_tmp/store" FRISTAD_BOOT_REBUILD_LOCK="$test_tmp/rebuild.lock" \
+  FRISTAD_PACMAN_LOCK="$test_tmp/pacman.lck" FRISTAD_PACMAN_LOCAL_DB="$test_tmp/pacman-local" \
+  bash "$ROOT/bin/fristad-boot-rebuild" --prebuilt >"$test_tmp/out" 2>&1 ||
   fail "--prebuilt defers cleanly when pacman starts mid-build" "$(cat "$test_tmp/out")"
 rm -f "$test_tmp/pacman.lck"
 ! grep -q '^import ' "$test_tmp/calls" && [[ -e $test_tmp/store/prebuilt-initramfs ]] ||
@@ -200,9 +200,9 @@ run_confirm() {
     source "$1/functions"
     dir=$1
     STORE=$1/store
-    OMARCHY_PROVISIONING_KEY=$PROV_KEY
+    FRISTAD_PROVISIONING_KEY=$PROV_KEY
     live_root() { ((IS_LIVE)); }
-    omarchy-boot-sync() { :; }
+    fristad-boot-sync() { :; }
     systemd-run() { printf "%s\n" "$*" >"$dir/scheduled"; }
     confirm
   ' _ "$test_tmp"
@@ -216,6 +216,6 @@ touch "$test_tmp/prov-key"
 run_confirm 1 "$test_tmp/prov-key"
 [[ ! -e $test_tmp/scheduled ]] || fail "unprovisioned roots do not schedule pre-built initramfs rebuild" "$(cat "$test_tmp/scheduled")"
 run_confirm 1 "$test_tmp/no-key"
-grep -q -- '/usr/bin/omarchy-boot-rebuild --prebuilt' "$test_tmp/scheduled" ||
+grep -q -- '/usr/bin/fristad-boot-rebuild --prebuilt' "$test_tmp/scheduled" ||
   fail "active live boot schedules background --prebuilt rebuild" "$(cat "$test_tmp/scheduled" 2>/dev/null || true)"
-pass "omarchy-boot-switch confirm schedules background rebuild for pre-built initramfs"
+pass "fristad-boot-switch confirm schedules background rebuild for pre-built initramfs"

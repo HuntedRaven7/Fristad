@@ -6,8 +6,8 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
 # Resume device: the real command, with every system path it writes moved into
 # a scratch directory, so these cases run without hibernation on the machine.
-# The kernel parameters go through the real omarchy-boot-cmdline and
-# omarchy-boot-rebuild on a Limine machine, pointed at the scratch directory.
+# The kernel parameters go through the real fristad-boot-cmdline and
+# fristad-boot-rebuild on a Limine machine, pointed at the scratch directory.
 rtmp=$(mktemp -d)
 trap 'rm -rf "$rtmp"' EXIT
 mkdir -p "$rtmp/bin" "$rtmp/sys" "$rtmp/sleep"
@@ -17,13 +17,13 @@ sed -e "s|/sys/power/|$rtmp/sys/|g" \
   -e "s|/swap/swapfile|$rtmp/swapfile|g" \
   -e "s|/usr/lib/systemd/system-sleep|$rtmp/sleep|g" \
   -e "s|/etc/systemd/system|$rtmp/systemd|g" \
-  -e "s|/var/lib/omarchy|$rtmp/var-lib|g" \
-  "$ROOT/bin/omarchy-hibernation-setup" >"$rtmp/setup"
+  -e "s|/var/lib/fristad|$rtmp/var-lib|g" \
+  "$ROOT/bin/fristad-hibernation-setup" >"$rtmp/setup"
 
-for command in omarchy-hw-aarch64-apple omarchy-hw-aarch64 omarchy-sleep-disabled omarchy-cmd-missing gum; do
+for command in fristad-hw-aarch64-apple fristad-hw-aarch64 fristad-sleep-disabled fristad-cmd-missing gum; do
   printf '#!/bin/bash\nexit 1\n' >"$rtmp/bin/$command"
 done
-printf '#!/bin/bash\necho limine\n' >"$rtmp/bin/omarchy-boot-backend"
+printf '#!/bin/bash\necho limine\n' >"$rtmp/bin/fristad-boot-backend"
 printf '#!/bin/bash\nexit 0\n' >"$rtmp/bin/swaplabel"
 printf '#!/bin/bash\necho "$*" >>"${SYSTEMCTL_LOG:-/dev/null}"\n' >"$rtmp/bin/systemctl"
 printf '#!/bin/bash\n[[ $1 == --show ]] && echo "$SWAP_FILE_PATH"\nexit 0\n' >"$rtmp/bin/swapon"
@@ -52,7 +52,7 @@ SH
 cat >"$rtmp/bin/limine-mkinitcpio" <<'SH'
 #!/bin/bash
 case ${REBUILD_RESULT:-ok} in
-  skip) echo "==> ERROR: mkinitcpio failed for kernel 7.2.8-9-omarchy, skipping." >&2 ;;
+  skip) echo "==> ERROR: mkinitcpio failed for kernel 7.2.8-9-fristad, skipping." >&2 ;;
   interrupt) kill -TERM "$PPID"; exit 0 ;;
 esac
 if [[ -f $DROP_IN ]]; then
@@ -78,14 +78,14 @@ machine() {
   : >"$rtmp/rebuilds"
   if (($#)); then
     mkdir -p "$rtmp/limine-entry-tool.d" "$rtmp/mkinitcpio.conf.d"
-    printf 'HOOKS+=(resume)\n' >"$rtmp/mkinitcpio.conf.d/omarchy_resume.conf"
+    printf 'HOOKS+=(resume)\n' >"$rtmp/mkinitcpio.conf.d/fristad_resume.conf"
     printf '%s\n' "$1" >"$drop_in"
   fi
 }
 
 setup() {
   env PATH="$rtmp/bin:$ROOT/bin:$PATH" SYSTEMCTL_LOG="$rtmp/systemctl" SWAP_FILE_PATH="$rtmp/swapfile" SWAP_SOURCE="$SWAP_SOURCE" SWAP_UUID="${SWAP_UUID-$uuid}" \
-    OMARCHY_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" OMARCHY_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
+    FRISTAD_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" FRISTAD_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
     DROP_IN="$drop_in" REBUILD_LOG="$rtmp/rebuilds" REBUILD_RESULT="${REBUILD_RESULT:-ok}" \
     bash "$rtmp/setup" "$@" >"$rtmp/out" 2>&1
 }
@@ -137,15 +137,15 @@ printf '# Btrfs swapfile for system hibernation\n%s\tnone\tswap\tdefaults,pri=0\
 rm -rf "$rtmp/systemd" && mkdir -p "$rtmp/systemd" && : >"$rtmp/systemctl"
 SWAP_SOURCE="/dev/nvme0n1p2[/@]" setup || fail "setup converts an always-on swapfile" "$(<"$rtmp/out")"
 grep -Fqx "$rtmp/swapfile none swap noauto,pri=0 0 0" "$rtmp/fstab" &&
-  [[ -f $rtmp/systemd/omarchy-hibernate-swap.service && -f $rtmp/systemd/systemd-logind.service.d/10-omarchy-hibernate-swap.conf ]] &&
-  grep -Fqx "enable omarchy-hibernate-swap.service" "$rtmp/systemctl" ||
+  [[ -f $rtmp/systemd/fristad-hibernate-swap.service && -f $rtmp/systemd/systemd-logind.service.d/10-fristad-hibernate-swap.conf ]] &&
+  grep -Fqx "enable fristad-hibernate-swap.service" "$rtmp/systemctl" ||
   fail "setup keeps an always-on swapfile for hibernation alone" "$(cat "$rtmp/fstab" "$rtmp/systemctl" "$rtmp/out")"
 pass "setup keeps an always-on swapfile for hibernation alone"
 
 machine "$uuid_line"
 printf '%s none swap defaults,pri=0 0 0\n' "$rtmp/swapfile" >"$rtmp/fstab"
 rm -rf "$rtmp/systemd" && mkdir -p "$rtmp/systemd"
-if OMARCHY_PATH="$rtmp/missing" SWAP_SOURCE="/dev/nvme0n1p2[/@]" setup; then
+if FRISTAD_PATH="$rtmp/missing" SWAP_SOURCE="/dev/nvme0n1p2[/@]" setup; then
   fail "setup reports a swapfile it could not set aside" "$(<"$rtmp/out")"
 fi
 grep -Fqx "$rtmp/swapfile none swap defaults,pri=0 0 0" "$rtmp/fstab" ||
@@ -159,11 +159,11 @@ mkdir -p "$rtmp/limine-entry-tool.d"
 printf '%s\n' "$uuid_line" >"$drop_in"
 SWAP_SOURCE="/dev/nvme0n1p2[/@]" LOOKUP=fail setup --force --no-rebuild ||
   fail "a failed offset lookup does not abort unattended setup" "$(<"$rtmp/out")"
-[[ ! -e $rtmp/mkinitcpio.conf.d/omarchy_resume.conf && ! -s $rtmp/rebuilds && $(<"$drop_in") == "$uuid_line" ]] ||
+[[ ! -e $rtmp/mkinitcpio.conf.d/fristad_resume.conf && ! -s $rtmp/rebuilds && $(<"$drop_in") == "$uuid_line" ]] ||
   fail "a failed offset lookup leaves no hook, no rebuild and the drop-in as it was" "$(<"$rtmp/out")"
 SWAP_SOURCE="" SWAP_UUID="" setup --force --no-rebuild ||
   fail "a failed device lookup does not abort unattended setup" "$(<"$rtmp/out")"
-[[ ! -e $rtmp/mkinitcpio.conf.d/omarchy_resume.conf && ! -s $rtmp/rebuilds && $(<"$drop_in") == "$uuid_line" ]] ||
+[[ ! -e $rtmp/mkinitcpio.conf.d/fristad_resume.conf && ! -s $rtmp/rebuilds && $(<"$drop_in") == "$uuid_line" ]] ||
   fail "a failed device lookup leaves no hook, no rebuild and the drop-in as it was" "$(<"$rtmp/out")"
 SWAP_SOURCE="/dev/nvme0n1p2[/@]" setup --force || fail "setup after the lookup recovers" "$(<"$rtmp/out")"
 [[ $(tail -n1 "$rtmp/rebuilds") == "$uuid_line" ]] || fail "the retry rebuilds with the resume parameters" "$(<"$rtmp/rebuilds")"
@@ -211,25 +211,25 @@ pass "setup leaves device-mapper and hand-edited drop-ins alone"
 
 # An ARM computer is set up like any other when its owner asks. No installer
 # sets hibernation up by itself.
-printf '#!/bin/bash\nexit 0\n' >"$rtmp/bin/omarchy-hw-aarch64"
+printf '#!/bin/bash\nexit 0\n' >"$rtmp/bin/fristad-hw-aarch64"
 machine
 SWAP_SOURCE="/dev/mapper/root[/@]" setup --force --no-rebuild || fail "setup on an ARM computer" "$(<"$rtmp/out")"
 [[ -f $drop_in && $(<"$drop_in") == 'KERNEL_CMDLINE[default]+=" resume=/dev/mapper/root resume_offset=4242"' ]] ||
   fail "setup sets hibernation up on an ARM computer" "$(<"$rtmp/out")"
 grep -Fqx "$rtmp/swapfile none swap noauto,pri=0 0 0" "$rtmp/fstab" &&
-  [[ -f $rtmp/systemd/omarchy-hibernate-swap.service && -f $rtmp/systemd/systemd-logind.service.d/10-omarchy-hibernate-swap.conf ]] ||
+  [[ -f $rtmp/systemd/fristad-hibernate-swap.service && -f $rtmp/systemd/systemd-logind.service.d/10-fristad-hibernate-swap.conf ]] ||
   fail "fresh setup keeps the swapfile for hibernation alone" "$(cat "$rtmp/fstab" "$rtmp/out")"
-printf '#!/bin/bash\nexit 1\n' >"$rtmp/bin/omarchy-hw-aarch64"
+printf '#!/bin/bash\nexit 1\n' >"$rtmp/bin/fristad-hw-aarch64"
 pass "an ARM computer gets hibernation when its owner asks"
 
 # Removing hibernation must also drop the resume parameters (Limine's drop-in
-# here, through omarchy-boot-cmdline) and pending rebuild marker so a later setup writes a fresh offset for the new swapfile.
+# here, through fristad-boot-cmdline) and pending rebuild marker so a later setup writes a fresh offset for the new swapfile.
 sed -e "s|/etc/mkinitcpio.conf.d|$rtmp/mkinitcpio.conf.d|g" \
   -e "s|/etc/fstab|$rtmp/fstab|g" \
   -e "s|SWAP_SUBVOLUME=\"/swap\"|SWAP_SUBVOLUME=\"$rtmp/swap\"|g" \
   -e "s|/etc/systemd/system|$rtmp/systemd|g" \
-  -e "s|/var/lib/omarchy|$rtmp/var-lib|g" \
-  "$ROOT/bin/omarchy-hibernation-remove" >"$rtmp/remove"
+  -e "s|/var/lib/fristad|$rtmp/var-lib|g" \
+  "$ROOT/bin/fristad-hibernation-remove" >"$rtmp/remove"
 printf '#!/bin/bash\nexit 0\n' >"$rtmp/bin/gum"
 printf '#!/bin/bash\nexit 0\n' >"$rtmp/bin/swapoff"
 chmod +x "$rtmp/bin/gum" "$rtmp/bin/swapoff"
@@ -237,16 +237,16 @@ machine "$uuid_line"
 mkdir -p "$rtmp/var-lib"
 : >"$rtmp/var-lib/hibernation-resume-rebuild"
 mkdir -p "$rtmp/systemd/systemd-logind.service.d"
-: >"$rtmp/systemd/omarchy-hibernate-swap.service"
-: >"$rtmp/systemd/systemd-logind.service.d/10-omarchy-hibernate-swap.conf"
+: >"$rtmp/systemd/fristad-hibernate-swap.service"
+: >"$rtmp/systemd/systemd-logind.service.d/10-fristad-hibernate-swap.conf"
 env PATH="$rtmp/bin:$ROOT/bin:$PATH" SWAP_FILE_PATH="$rtmp/swap/swapfile" DROP_IN="$drop_in" REBUILD_LOG="$rtmp/rebuilds" \
-  OMARCHY_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" OMARCHY_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
+  FRISTAD_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" FRISTAD_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
   bash "$rtmp/remove" >"$rtmp/out" 2>&1 || fail "hibernation remove succeeds" "$(<"$rtmp/out")"
-[[ ! -e $rtmp/mkinitcpio.conf.d/omarchy_resume.conf && ! -e $drop_in && ! -e $rtmp/var-lib/hibernation-resume-rebuild ]] ||
+[[ ! -e $rtmp/mkinitcpio.conf.d/fristad_resume.conf && ! -e $drop_in && ! -e $rtmp/var-lib/hibernation-resume-rebuild ]] ||
   fail "hibernation remove deletes resume hook, Limine drop-in, and pending rebuild marker"
 [[ $(<"$rtmp/rebuilds") == "built-without-drop-in" ]] ||
   fail "hibernation remove deletes resume.conf before rebuilding the boot image" "$(<"$rtmp/rebuilds")"
-[[ ! -e $rtmp/systemd/omarchy-hibernate-swap.service && ! -e $rtmp/systemd/systemd-logind.service.d/10-omarchy-hibernate-swap.conf ]] ||
+[[ ! -e $rtmp/systemd/fristad-hibernate-swap.service && ! -e $rtmp/systemd/systemd-logind.service.d/10-fristad-hibernate-swap.conf ]] ||
   fail "hibernation remove deletes what turns the swapfile on to hibernate"
 pass "hibernation remove cleans up the Limine resume drop-in and rebuild marker"
 
@@ -255,7 +255,7 @@ machine
 mkdir -p "$rtmp/limine-entry-tool.d"
 printf '%s\n' "$uuid_line" >"$drop_in"
 env PATH="$rtmp/bin:$ROOT/bin:$PATH" SWAP_FILE_PATH="$rtmp/swap/swapfile" DROP_IN="$drop_in" REBUILD_LOG="$rtmp/rebuilds" \
-  OMARCHY_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" OMARCHY_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
+  FRISTAD_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" FRISTAD_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
   bash "$rtmp/remove" >"$rtmp/out" 2>&1 || fail "hibernation remove repairs a half-removed machine" "$(<"$rtmp/out")"
 [[ ! -e $drop_in && $(<"$rtmp/rebuilds") == "built-without-drop-in" ]] ||
   fail "hibernation remove deletes a leftover resume.conf before rebuilding" "$(<"$rtmp/rebuilds")"
@@ -272,7 +272,7 @@ exec /usr/bin/rm "$@"
 SH
 chmod +x "$rtmp/bin/rm"
 if env PATH="$rtmp/bin:$ROOT/bin:$PATH" SWAP_FILE_PATH="$rtmp/swap/swapfile" DROP_IN="$drop_in" REBUILD_LOG="$rtmp/rebuilds" \
-  OMARCHY_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" OMARCHY_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
+  FRISTAD_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" FRISTAD_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
   bash "$rtmp/remove" >"$rtmp/out" 2>&1; then
   rm -f "$rtmp/bin/rm"
   fail "hibernation remove reports failure when resume.conf cannot be deleted"
@@ -287,7 +287,7 @@ machine
 mkdir -p "$rtmp/var-lib"
 : >"$rtmp/var-lib/hibernation-resume-rebuild"
 env PATH="$rtmp/bin:$ROOT/bin:$PATH" SWAP_FILE_PATH="$rtmp/swap/swapfile" DROP_IN="$drop_in" REBUILD_LOG="$rtmp/rebuilds" \
-  OMARCHY_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" OMARCHY_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
+  FRISTAD_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" FRISTAD_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
   bash "$rtmp/remove" >"$rtmp/out" 2>&1 || fail "hibernation remove retries when only rebuild marker remains" "$(<"$rtmp/out")"
 [[ ! -e $rtmp/var-lib/hibernation-resume-rebuild && $(<"$rtmp/rebuilds") == "built-without-drop-in" ]] ||
   fail "hibernation remove clears a leftover rebuild marker and rebuilds" "$(<"$rtmp/rebuilds")"
@@ -300,7 +300,7 @@ mkdir -p "$rtmp/swap"
 : >"$rtmp/swap/swapfile"
 printf '# Btrfs swapfile for system hibernation\n%s none swap defaults,pri=0 0 0\n' "$rtmp/swap/swapfile" >"$rtmp/fstab"
 env PATH="$rtmp/bin:$ROOT/bin:$PATH" SWAP_FILE_PATH="$rtmp/swap/swapfile" DROP_IN="$drop_in" REBUILD_LOG="$rtmp/rebuilds" \
-  OMARCHY_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" OMARCHY_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
+  FRISTAD_BOOT_LIMINE_DROPINS="$rtmp/limine-entry-tool.d" FRISTAD_BOOT_CMDLINE_DIR="$rtmp/cmdline.d" \
   bash "$rtmp/remove" >"$rtmp/out" 2>&1 || fail "hibernation remove cleans up partial swapfile/fstab setup" "$(<"$rtmp/out")"
 [[ ! -e $rtmp/swap/swapfile && ! -s $rtmp/rebuilds ]] ||
   fail "hibernation remove deletes partial swapfile without unnecessary rebuild" "$(<"$rtmp/out")"

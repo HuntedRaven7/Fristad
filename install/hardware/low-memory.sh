@@ -9,10 +9,10 @@
 # zram slot without overflowing to disk swap or tripping oomd's swap limit),
 # and raise vm.swappiness to 100 so cold app.slice pages compress into zram
 # while session.slice stays pinned in RAM (MemorySwapMax=0).
-meminfo=${OMARCHY_MEMINFO:-/proc/meminfo}
-sysctl_dir=${OMARCHY_SYSCTL_DIR:-/etc/sysctl.d}
-zram_dir=${OMARCHY_ZRAM_DIR:-/etc/systemd/zram-generator.conf.d}
-systemd_dir=${OMARCHY_SYSTEMD_DIR:-/etc/systemd}
+meminfo=${FRISTAD_MEMINFO:-/proc/meminfo}
+sysctl_dir=${FRISTAD_SYSCTL_DIR:-/etc/sysctl.d}
+zram_dir=${FRISTAD_ZRAM_DIR:-/etc/systemd/zram-generator.conf.d}
+systemd_dir=${FRISTAD_SYSTEMD_DIR:-/etc/systemd}
 # 9 GiB catches 8 GiB machines (whose MemTotal reads ~7.3-7.9 GiB), whose
 # desktop memory floors are scaled down; 17 GiB catches 16 GiB machines, which
 # get the compressed-swap profile; 32 GiB and up keep the default.
@@ -46,30 +46,30 @@ if (( total_kib <= low_memory_kib )); then
     esac
     mkdir -p "$dir"
     printf '# <=8 GiB machines: see install/hardware/low-memory.sh.\n[%s]\nMemoryMin=12.5%%\n' "$section" |
-      write_atomic "$dir/zz-omarchy-low-memory.conf"
+      write_atomic "$dir/zz-fristad-low-memory.conf"
   done
 else
-  rm -f "$systemd_dir"/system/{user.slice,user-.slice,user@.service}.d/zz-omarchy-low-memory.conf \
-    "$systemd_dir/user/session.slice.d/zz-omarchy-low-memory.conf"
+  rm -f "$systemd_dir"/system/{user.slice,user-.slice,user@.service}.d/zz-fristad-low-memory.conf \
+    "$systemd_dir/user/session.slice.d/zz-fristad-low-memory.conf"
 fi
 
 if (( total_kib <= zram_profile_kib )); then
   mkdir -p "$zram_dir" "$sysctl_dir"
 
-  # Named to sort after 90-omarchy.conf and 99-omarchy-sysctl.conf.
-  write_atomic "$zram_dir/95-omarchy-low-memory.conf" <<'CONF'
+  # Named to sort after 90-fristad.conf and 99-fristad-sysctl.conf.
+  write_atomic "$zram_dir/95-fristad-low-memory.conf" <<'CONF'
 # <=16 GiB machines: full-RAM zstd zram; see install/hardware/low-memory.sh.
 [zram0]
 zram-size = ram
 compression-algorithm = zstd
 CONF
 
-  write_atomic "$sysctl_dir/zz-omarchy-low-memory.conf" <<'CONF'
+  write_atomic "$sysctl_dir/zz-fristad-low-memory.conf" <<'CONF'
 # <=16 GiB machines: compress cold app.slice pages to RAM-backed zram instead of
 # evicting executable page cache to disk (session.slice has MemorySwapMax=0);
 # see install/hardware/low-memory.sh.
 vm.swappiness=100
 CONF
 else
-  rm -f "$zram_dir/95-omarchy-low-memory.conf" "$sysctl_dir/zz-omarchy-low-memory.conf"
+  rm -f "$zram_dir/95-fristad-low-memory.conf" "$sysctl_dir/zz-fristad-low-memory.conf"
 fi

@@ -8,9 +8,9 @@ trap 'rm -rf "$test_tmp"' EXIT
 mock_bin="$test_tmp/bin"
 call_log="$test_tmp/calls.log"
 mkdir -p "$mock_bin"
-export PATH="$mock_bin:$PATH" CALL_LOG="$call_log" OMARCHY_PATH="$ROOT"
+export PATH="$mock_bin:$PATH" CALL_LOG="$call_log" FRISTAD_PATH="$ROOT"
 export HYPRLAND_INSTANCE_SIGNATURE="test-session"
-export EXPECTED_PATH="$PATH" EXPECTED_OMARCHY_PATH="$OMARCHY_PATH"
+export EXPECTED_PATH="$PATH" EXPECTED_FRISTAD_PATH="$FRISTAD_PATH"
 
 cat >"$mock_bin/systemd-run" <<'SH'
 #!/bin/bash
@@ -40,18 +40,18 @@ trap 'rm -f "$CALL_LOG.inhibited"' EXIT
 "$@"
 SH
 
-for command in uwsm omarchy-state omarchy-hyprland-window-close-all omarchy-osd omarchy-shell omarchy-notification-send sleep timeout systemctl; do
+for command in uwsm fristad-state fristad-hyprland-window-close-all fristad-osd fristad-shell fristad-notification-send sleep timeout systemctl; do
   cat >"$mock_bin/$command" <<'SH'
 #!/bin/bash
 
 command=${0##*/}
 printf '%s %s\n' "$command" "$*" >>"$CALL_LOG"
 case $command in
-  omarchy-osd)
-    [[ $PATH == "$EXPECTED_PATH" && $OMARCHY_PATH == "$EXPECTED_OMARCHY_PATH" && $HYPRLAND_INSTANCE_SIGNATURE == "test-session" ]] || exit 38
+  fristad-osd)
+    [[ $PATH == "$EXPECTED_PATH" && $FRISTAD_PATH == "$EXPECTED_FRISTAD_PATH" && $HYPRLAND_INSTANCE_SIGNATURE == "test-session" ]] || exit 38
     touch "$CALL_LOG.environment"
     ;;
-  omarchy-hyprland-window-close-all)
+  fristad-hyprland-window-close-all)
     if [[ ${BLOCK_WINDOW_CLOSE:-false} == "true" ]]; then
       /usr/bin/sleep 10
     fi
@@ -64,12 +64,12 @@ case $command in
       /usr/bin/sleep 0.3
     fi
     ;;
-  omarchy-shell)
+  fristad-shell)
     if [[ $1 == "shell" && $2 == "showShutdownCover" && -n ${SHUTDOWN_COVER_MS:-} ]]; then
       echo "$SHUTDOWN_COVER_MS"
     fi
     ;;
-  omarchy-notification-send)
+  fristad-notification-send)
     [[ ${FAIL_NOTIFICATION:-false} != "true" ]] || exit 42
     ;;
   timeout)
@@ -101,14 +101,14 @@ run_power_command() {
 
   : >"$call_log"
   rm -f "$CALL_LOG.grace" "$CALL_LOG.worker" "$CALL_LOG.environment"
-  "$ROOT/bin/omarchy-system" "$action"
+  "$ROOT/bin/fristad-system" "$action"
 }
 
 # The OSD waits so a quick exit doesn't flash it, and the exit never waits for the OSD.
 assert_delayed_osd() {
   local label="$1" exit_line osd_line
   exit_line=$(grep -n -m1 -E '^(systemctl|uwsm) ' "$CALL_LOG" | cut -d: -f1)
-  osd_line=$(grep -n -m1 '^omarchy-osd ' "$CALL_LOG" | cut -d: -f1)
+  osd_line=$(grep -n -m1 '^fristad-osd ' "$CALL_LOG" | cut -d: -f1)
   grep -q '^sleep 2$' "$CALL_LOG" && (( exit_line < osd_line )) || fail "$label shows its OSD only after the exit request"
 }
 
@@ -117,65 +117,65 @@ for action in reboot logout; do
   (( $(wc -l <"$call_log") == 1 )) || fail "$action preparation runs outside the launching terminal"
   [[ -s $CALL_LOG.worker ]] || fail "$action schedules its worker"
   grep -q -- '--property=RuntimeMaxSec=30s' "$CALL_LOG" || fail "$action bounds the worker lifetime"
-  PATH=/stale/bin OMARCHY_PATH=/stale/checkout HYPRLAND_INSTANCE_SIGNATURE=stale /bin/bash "$CALL_LOG.worker" || fail "$action worker succeeds"
+  PATH=/stale/bin FRISTAD_PATH=/stale/checkout HYPRLAND_INSTANCE_SIGNATURE=stale /bin/bash "$CALL_LOG.worker" || fail "$action worker succeeds"
   [[ -f $CALL_LOG.environment ]] || fail "$action forwards the caller environment over stale manager values"
-  grep -q '^timeout 2s omarchy-hyprland-window-close-all --wait$' "$CALL_LOG" || fail "$action waits for application exit with a deadline"
+  grep -q '^timeout 2s fristad-hyprland-window-close-all --wait$' "$CALL_LOG" || fail "$action waits for application exit with a deadline"
   assert_delayed_osd "$action"
   rm -f "$CALL_LOG.grace"
   BLOCK_WINDOW_CLOSE=true bash "$CALL_LOG.worker" || fail "$action proceeds after the close deadline"
-  ! grep -q '^omarchy-notification-send ' "$CALL_LOG" || fail "$action does not report a close timeout as failure"
+  ! grep -q '^fristad-notification-send ' "$CALL_LOG" || fail "$action does not report a close timeout as failure"
   : >"$call_log"
   rm -f "$CALL_LOG.grace"
   if FAIL_EXIT=true bash "$CALL_LOG.worker"; then
     fail "$action propagates a rejected exit request"
   fi
-  grep -q "^omarchy-notification-send -u critical ${action^} failed " "$CALL_LOG" || fail "$action reports a rejected exit request"
-  ! grep -q '^omarchy-osd ' "$CALL_LOG" || fail "$action shows no OSD when the exit is rejected quickly"
-  grep -q '^omarchy-shell -q osd close$' "$CALL_LOG" || fail "$action closes its OSD when the exit is rejected"
+  grep -q "^fristad-notification-send -u critical ${action^} failed " "$CALL_LOG" || fail "$action reports a rejected exit request"
+  ! grep -q '^fristad-osd ' "$CALL_LOG" || fail "$action shows no OSD when the exit is rejected quickly"
+  grep -q '^fristad-shell -q osd close$' "$CALL_LOG" || fail "$action closes its OSD when the exit is rejected"
   if [[ $action == "logout" ]]; then
     ! grep -q 'showShutdownCover\|hideShutdownCover' "$CALL_LOG" || fail "logout does not show or hide the shutdown cover"
   else
-    grep -q '^omarchy-shell shell showShutdownCover$' "$CALL_LOG" || fail "$action shows the shutdown cover"
-    ! grep -q '^omarchy-shell -q shell hideShutdownCover$' "$CALL_LOG" || fail "$action skips hiding the cover when the shell did not show one"
+    grep -q '^fristad-shell shell showShutdownCover$' "$CALL_LOG" || fail "$action shows the shutdown cover"
+    ! grep -q '^fristad-shell -q shell hideShutdownCover$' "$CALL_LOG" || fail "$action skips hiding the cover when the shell did not show one"
   fi
   pass "$action waits outside the launching terminal and delays its OSD"
 done
 
 run_power_command shutdown || fail "shutdown service is scheduled"
 grep -q '^systemd-run --user --collect --quiet --property=Type=exec --property=RuntimeMaxSec=30s .* shutdown --execute$' "$CALL_LOG" || fail "shutdown uses a bounded service outside the launching terminal"
-PATH=/stale/bin OMARCHY_PATH=/stale/checkout HYPRLAND_INSTANCE_SIGNATURE=stale /bin/bash "$CALL_LOG.worker" || fail "protected shutdown succeeds"
+PATH=/stale/bin FRISTAD_PATH=/stale/checkout HYPRLAND_INSTANCE_SIGNATURE=stale /bin/bash "$CALL_LOG.worker" || fail "protected shutdown succeeds"
 [[ -f $CALL_LOG.environment ]] || fail "shutdown forwards the caller environment over stale manager values"
 grep -q '^systemd-inhibit --what=sleep:idle:handle-lid-switch .* --mode=block .* --inhibited$' "$CALL_LOG" || fail "shutdown blocks sleep and lid handling"
 inhibit_line=$(grep -n '^systemd-inhibit ' "$CALL_LOG" | cut -d: -f1)
-osd_line=$(grep -n '^omarchy-osd ' "$CALL_LOG" | cut -d: -f1)
+osd_line=$(grep -n '^fristad-osd ' "$CALL_LOG" | cut -d: -f1)
 (( inhibit_line < osd_line )) || fail "inhibition precedes preparation"
-grep -q '^omarchy-state clear re\*-required$' "$CALL_LOG" || fail "shutdown clears restart state"
-grep -q '^timeout 2s omarchy-hyprland-window-close-all --wait$' "$CALL_LOG" || fail "shutdown waits for applications with a deadline"
+grep -q '^fristad-state clear re\*-required$' "$CALL_LOG" || fail "shutdown clears restart state"
+grep -q '^timeout 2s fristad-hyprland-window-close-all --wait$' "$CALL_LOG" || fail "shutdown waits for applications with a deadline"
 assert_delayed_osd shutdown
 grep -q '^systemctl poweroff --no-wall$' "$CALL_LOG" || fail "poweroff runs after the grace period while inhibited"
 [[ ! -f $CALL_LOG.inhibited ]] || fail "accepted poweroff releases inhibition"
-! grep -q '^omarchy-notification-send ' "$CALL_LOG" || fail "successful shutdown sends no failure notification"
+! grep -q '^fristad-notification-send ' "$CALL_LOG" || fail "successful shutdown sends no failure notification"
 pass "shutdown stays inhibited through preparation and the poweroff request"
 
 : >"$call_log"
 rm -f "$CALL_LOG.grace" "$CALL_LOG.poweroff"
 # Dev link/unlink can leave the user manager pointing at a removed checkout.
-OMARCHY_PATH="$test_tmp/removed-checkout" bash "$CALL_LOG.worker" || fail "shutdown uses its own script when the service environment is stale"
+FRISTAD_PATH="$test_tmp/removed-checkout" bash "$CALL_LOG.worker" || fail "shutdown uses its own script when the service environment is stale"
 [[ -f $CALL_LOG.poweroff ]] || fail "shutdown reaches poweroff with a stale service environment"
 [[ ! -f $CALL_LOG.inhibited ]] || fail "shutdown releases inhibition with a stale service environment"
-! grep -q '^omarchy-notification-send ' "$CALL_LOG" || fail "stale service environment sends no failure notification"
+! grep -q '^fristad-notification-send ' "$CALL_LOG" || fail "stale service environment sends no failure notification"
 pass "shutdown uses its own script when the service environment is stale"
 
 : >"$call_log"
 rm -f "$CALL_LOG.grace" "$CALL_LOG.poweroff"
 BLOCK_WINDOW_CLOSE=true bash "$CALL_LOG.worker" || fail "shutdown proceeds while window closing is blocked"
 [[ -f $CALL_LOG.poweroff ]] || fail "poweroff follows the window-close deadline"
-! grep -q '^omarchy-notification-send ' "$CALL_LOG" || fail "shutdown does not report a close timeout as failure"
+! grep -q '^fristad-notification-send ' "$CALL_LOG" || fail "shutdown does not report a close timeout as failure"
 pass "blocked window closing cannot prevent poweroff"
 
 for action in reboot shutdown logout; do
   : >"$call_log"
-  if FAIL_SYSTEMD_RUN=true "$ROOT/bin/omarchy-system" "$action"; then
+  if FAIL_SYSTEMD_RUN=true "$ROOT/bin/fristad-system" "$action"; then
     fail "$action aborts when scheduling fails"
   fi
 
@@ -195,7 +195,7 @@ for failure in FAIL_INHIBIT FAIL_POWEROFF; do
   if (( status != expected_status )); then
     fail "$failure propagates to the service"
   fi
-  grep -q '^omarchy-notification-send -u critical Shutdown failed Could not complete shutdown. Please try again.$' "$CALL_LOG" || fail "$failure notifies the user"
+  grep -q '^fristad-notification-send -u critical Shutdown failed Could not complete shutdown. Please try again.$' "$CALL_LOG" || fail "$failure notifies the user"
   [[ ! -f $CALL_LOG.inhibited ]] || fail "$failure releases inhibition"
   if [[ $failure == "FAIL_INHIBIT" ]]; then
     (( $(wc -l <"$call_log") == 2 )) || fail "inhibitor failure leaves applications alone"
@@ -214,10 +214,10 @@ for action in logout reboot shutdown; do
   for route in "$action" "system $action"; do
     : >"$call_log"
     read -ra args <<<"$route"
-    "$ROOT/bin/omarchy" "${args[@]}" || fail "$route dispatches"
-    grep -q "omarchy-system $action --execute$" "$call_log" || fail "$route forwards the action"
+    "$ROOT/bin/fristad" "${args[@]}" || fail "$route dispatches"
+    grep -q "fristad-system $action --execute$" "$call_log" || fail "$route forwards the action"
     : >"$call_log"
-    "$ROOT/bin/omarchy" "${args[@]}" --help >/dev/null || fail "$route help succeeds"
+    "$ROOT/bin/fristad" "${args[@]}" --help >/dev/null || fail "$route help succeeds"
     [[ ! -s $call_log ]] || fail "$route help never schedules a session exit"
   done
   pass "$action aliases and system routes forward the action safely"
@@ -225,17 +225,17 @@ done
 
 for action in logout reboot shutdown; do
   : >"$call_log"
-  "$ROOT/bin/omarchy-system" "$action" --help >/dev/null || fail "direct $action help succeeds"
-  if "$ROOT/bin/omarchy-system" "$action" --typo >/dev/null 2>&1; then
+  "$ROOT/bin/fristad-system" "$action" --help >/dev/null || fail "direct $action help succeeds"
+  if "$ROOT/bin/fristad-system" "$action" --typo >/dev/null 2>&1; then
     fail "direct $action rejects an unknown mode"
   fi
-  if "$ROOT/bin/omarchy-system" "$action" --execute unexpected >/dev/null 2>&1; then
+  if "$ROOT/bin/fristad-system" "$action" --execute unexpected >/dev/null 2>&1; then
     fail "direct $action rejects extra arguments"
   fi
   [[ ! -s $call_log ]] || fail "direct $action help and invalid arguments never schedule an exit"
   pass "direct $action help and invalid arguments are safe"
 done
-"$ROOT/bin/omarchy" system lock --help | grep -q 'omarchy-system-lock' || fail "system lock remains routed to its own command"
+"$ROOT/bin/fristad" system lock --help | grep -q 'fristad-system-lock' || fail "system lock remains routed to its own command"
 pass "existing system subcommands keep their routes"
 
 cat >"$mock_bin/busctl" <<'SH'
@@ -249,19 +249,19 @@ run_power_command firmware || fail "firmware reboot service is scheduled"
 if FIRMWARE_SETUP=no bash "$CALL_LOG.worker"; then
   fail "firmware reboot fails without firmware setup support"
 fi
-! grep -q 'omarchy-hyprland-window-close-all' "$CALL_LOG" || fail "unsupported firmware reboot leaves applications open"
+! grep -q 'fristad-hyprland-window-close-all' "$CALL_LOG" || fail "unsupported firmware reboot leaves applications open"
 ! grep -q 'showShutdownCover' "$CALL_LOG" || fail "unsupported firmware reboot never shows the shutdown cover"
-grep -q '^omarchy-notification-send -u critical Reboot to BIOS failed ' "$CALL_LOG" || fail "unsupported firmware reboot is reported"
+grep -q '^fristad-notification-send -u critical Reboot to BIOS failed ' "$CALL_LOG" || fail "unsupported firmware reboot is reported"
 : >"$call_log"
 rm -f "$CALL_LOG.fade" "$CALL_LOG.grace"
 FIRMWARE_SETUP=yes SHUTDOWN_COVER_MS=400 bash "$CALL_LOG.worker" || fail "supported firmware reboot waits for the shutdown cover fade before rebooting"
-grep -q '^omarchy-shell shell showShutdownCover$' "$CALL_LOG" || fail "firmware reboot shows the shutdown cover"
-! grep -q '^sleep 2$' "$CALL_LOG" && ! grep -q '^omarchy-osd ' "$CALL_LOG" || fail "firmware reboot skips the delayed OSD when the shutdown cover is shown"
+grep -q '^fristad-shell shell showShutdownCover$' "$CALL_LOG" || fail "firmware reboot shows the shutdown cover"
+! grep -q '^sleep 2$' "$CALL_LOG" && ! grep -q '^fristad-osd ' "$CALL_LOG" || fail "firmware reboot skips the delayed OSD when the shutdown cover is shown"
 grep -q '^systemctl reboot --firmware-setup --no-wall$' "$CALL_LOG" || fail "firmware reboot asks for the firmware setup"
 : >"$call_log"
 rm -f "$CALL_LOG.fade" "$CALL_LOG.grace"
 if FIRMWARE_SETUP=yes SHUTDOWN_COVER_MS=400 FAIL_EXIT=true bash "$CALL_LOG.worker"; then
   fail "rejected firmware reboot with cover propagates failure"
 fi
-grep -q '^omarchy-shell -q shell hideShutdownCover$' "$CALL_LOG" || fail "rejected exit hides the shutdown cover when shown"
+grep -q '^fristad-shell -q shell hideShutdownCover$' "$CALL_LOG" || fail "rejected exit hides the shutdown cover when shown"
 pass "firmware reboot checks support before closing applications"

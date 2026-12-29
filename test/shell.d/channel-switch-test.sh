@@ -9,13 +9,13 @@ trap 'rm -rf "$test_tmp"' EXIT
 root="$test_tmp/root"
 mkdir -p "$root/bin" "$root/default/pacman" "$root/install/helpers" "$test_tmp/home"
 
-cp "$ROOT/bin/omarchy-channel-set" "$root/bin/"
+cp "$ROOT/bin/fristad-channel-set" "$root/bin/"
 cp "$ROOT/install/helpers/pacman.sh" "$root/install/helpers/"
-cat >"$root/bin/omarchy-update" <<'SH'
+cat >"$root/bin/fristad-update" <<'SH'
 #!/bin/bash
 printf "update %s\n" "$*" >>"$LOG"
 SH
-chmod +x "$root/bin/omarchy-update"
+chmod +x "$root/bin/fristad-update"
 : >"$root/default/pacman/pacman-stable.conf"
 : >"$root/default/pacman/mirrorlist-stable"
 : >"$root/default/pacman/pacman-testing.conf"
@@ -31,14 +31,14 @@ write_stub() {
   chmod +x "$stub_bin/$name"
 }
 
-write_stub omarchy-hw-platform '#!/bin/bash
+write_stub fristad-hw-platform '#!/bin/bash
 echo x86
 '
-write_stub omarchy-refresh-pacman '#!/bin/bash
+write_stub fristad-refresh-pacman '#!/bin/bash
 printf "refresh %s\n" "$*" >>"$LOG"
 [[ ${TEST_REFRESH_FAIL:-0} != 1 ]]
 '
-write_stub omarchy-snapshot '#!/bin/bash
+write_stub fristad-snapshot '#!/bin/bash
 printf "snapshot %s\n" "$*" >>"$LOG"
 exit "${TEST_SNAPSHOT_RC:-0}"
 '
@@ -48,22 +48,22 @@ printf "sudo %s\n" "$*" >>"$LOG"
 '
 write_stub pacman '#!/bin/bash
 [[ $1 == "-Qq" ]] || exit 1
-[[ $2 != "omarchy" ]]
+[[ $2 != "fristad" ]]
 '
-write_stub omarchy-update '#!/bin/bash
+write_stub fristad-update '#!/bin/bash
 printf "update %s\n" "$*" >>"$LOG"
 '
 
 run_channel() {
   : >"$log"
-  LOG="$log" OMARCHY_PATH="$root" OMARCHY_UPDATE_LOGGED=1 HOME="$test_tmp/home" \
-    PATH="$stub_bin:$ROOT/bin:$PATH" "$root/bin/omarchy-channel-set" "$@" >"$test_tmp/out" 2>"$test_tmp/err"
+  LOG="$log" FRISTAD_PATH="$root" FRISTAD_UPDATE_LOGGED=1 HOME="$test_tmp/home" \
+    PATH="$stub_bin:$ROOT/bin:$PATH" "$root/bin/fristad-channel-set" "$@" >"$test_tmp/out" 2>"$test_tmp/err"
 }
 
 if run_channel; then
   fail "missing channel argument must fail"
 fi
-grep -Fxq 'Usage: omarchy-channel-set [stable|testing]' "$test_tmp/out" ||
+grep -Fxq 'Usage: fristad-channel-set [stable|testing]' "$test_tmp/out" ||
   fail "usage message names stable and testing" "$(cat "$test_tmp/out")"
 [[ ! -s $log ]] || fail "invalid invocation must invoke no helpers" "$(cat "$log")"
 pass "missing channel argument is rejected before any work"
@@ -79,7 +79,7 @@ for channel in stable testing; do
   diff <(printf '%s\n' \
     "snapshot create" \
     "refresh $channel" \
-    "sudo env OMARCHY_UPDATE_PACMAN=1 pacman -S --needed --noconfirm fristad fristad-settings" \
+    "sudo env FRISTAD_UPDATE_PACMAN=1 pacman -S --needed --noconfirm fristad fristad-settings" \
     "update -y") "$log" ||
     fail "$channel switch did not take a snapshot, refresh, swap and hand off to the update" "$(cat "$log")"
   pass "$channel takes a pre-switch snapshot, refreshes, swaps packages and hands off to the update"

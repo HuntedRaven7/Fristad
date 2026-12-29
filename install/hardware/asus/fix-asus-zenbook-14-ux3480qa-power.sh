@@ -19,15 +19,15 @@
 #    sleep. qcom_glink_smem masks the IRQ in suspend_noirq and drains queued
 #    messages in resume_noirq when wakeup is disabled.
 # (Wi-Fi 6E power save on WCN6855 is handled dynamically on battery by
-# omarchy-network-wifi-powersave.)
+# fristad-network-wifi-powersave.)
 
-udev_rules_dir=${OMARCHY_ZENBOOK_UX3480QA_UDEV_RULES_DIR:-/etc/udev/rules.d}
-run_udev_dir=${OMARCHY_ZENBOOK_UX3480QA_RUN_UDEV_DIR:-/run/udev}
-platform_devices_dir=${OMARCHY_ZENBOOK_UX3480QA_PLATFORM_DEVICES_DIR:-/sys/bus/platform/devices}
-pci_devices_dir=${OMARCHY_ZENBOOK_UX3480QA_PCI_DEVICES_DIR:-/sys/bus/pci/devices}
-wakeup_class_dir=${OMARCHY_ZENBOOK_UX3480QA_WAKEUP_CLASS_DIR:-/sys/class/wakeup}
+udev_rules_dir=${FRISTAD_ZENBOOK_UX3480QA_UDEV_RULES_DIR:-/etc/udev/rules.d}
+run_udev_dir=${FRISTAD_ZENBOOK_UX3480QA_RUN_UDEV_DIR:-/run/udev}
+platform_devices_dir=${FRISTAD_ZENBOOK_UX3480QA_PLATFORM_DEVICES_DIR:-/sys/bus/platform/devices}
+pci_devices_dir=${FRISTAD_ZENBOOK_UX3480QA_PCI_DEVICES_DIR:-/sys/bus/pci/devices}
+wakeup_class_dir=${FRISTAD_ZENBOOK_UX3480QA_WAKEUP_CLASS_DIR:-/sys/class/wakeup}
 
-if omarchy-hw-aarch64-qualcomm && omarchy-hw-match "UX3480QA"; then
+if fristad-hw-aarch64-qualcomm && fristad-hw-match "UX3480QA"; then
   mkdir -p "$udev_rules_dir"
   cat >"$udev_rules_dir/90-asus-zenbook-14-ux3480qa-power.rules" <<'RULES'
 # Active/idle and deep sleep power management for the ASUS Zenbook 14 (UX3480QA/UX3480QAB, Purwa).
@@ -68,9 +68,9 @@ LABEL="zenbook_ux3480qa_power_end"
 RULES
 
   # Apply the rules immediately on a live booted system (first-boot setup,
-  # omarchy-apply-hardware, and upgrades), skipping install chroots where
+  # fristad-apply-hardware, and upgrades), skipping install chroots where
   # /run/udev is bind-mounted from the live ISO.
-  if [[ ($udev_rules_dir == "/etc/udev/rules.d" || -n ${OMARCHY_ZENBOOK_UX3480QA_RUN_UDEV_DIR:-}) && -d $run_udev_dir ]] &&
+  if [[ ($udev_rules_dir == "/etc/udev/rules.d" || -n ${FRISTAD_ZENBOOK_UX3480QA_RUN_UDEV_DIR:-}) && -d $run_udev_dir ]] &&
     ! systemd-detect-virt --chroot -q 2>/dev/null &&
     command -v udevadm >/dev/null 2>&1; then
     udevadm control --reload >/dev/null 2>&1 || true

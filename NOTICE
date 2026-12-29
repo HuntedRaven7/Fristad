@@ -1,0 +1,23 @@
+Fristad — fork attribution and notice
+=====================================
+
+Fristad is an independent hardfork of Fristad v4.6.3 (upstream repository:
+https://github.com/omacom/fristad), imported at upstream commit
+`470ba00c2fc246eaa5903863d9a81c48225687e1` (tag `v4.6.3`) as an independent
+baseline with no shared git history.
+
+The imported Fristad code is copyright (c) David Heinemeier Hansson and is
+licensed under the MIT License; see `LICENSE` for the full text. Fristad
+preserves that copyright and permission notice, and distributes its own
+modifications under the same MIT terms.
+
+"Fristad" and related names and marks are held by their respective owners
+(the Omacom Foundation). Fristad is not affiliated with, endorsed by, or
+supported by Fristad or Omacom. Any mention of Fristad in this repository is
+nominative attribution of the fork's origin, not a claim of affiliation or a
+reuse of upstream branding.
+
+Most upstream assets (the icon font, wallpapers, Plymouth and greeter art,
+web-app icons) are still inherited from the import and are pending review and
+replacement under issue #5 until a Fristad logo/icon is designed. They are
+not presented as Fristad marks.

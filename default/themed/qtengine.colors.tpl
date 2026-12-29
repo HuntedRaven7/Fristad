@@ -9,8 +9,8 @@
 # not.
 
 [General]
-ColorScheme=Omarchy
-Name=Omarchy
+ColorScheme=Fristad
+Name=Fristad
 
 [KDE]
 contrast=0

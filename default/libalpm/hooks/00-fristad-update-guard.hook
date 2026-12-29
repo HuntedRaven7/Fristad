@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = *
+
+[Action]
+Description = Reminding about ujust update...
+When = PreTransaction
+Depends = fristad
+Exec = /usr/bin/fristad-update-pacman-guard

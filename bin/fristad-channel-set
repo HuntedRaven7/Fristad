@@ -1,0 +1,69 @@
+#!/bin/bash
+
+# fristad:summary=Switch the Gems package channel (stable or testing).
+# fristad:args=<stable|testing>
+# fristad:requires-sudo=true
+
+set -euo pipefail
+
+# Exit on a signal even while a child survives it, so the switch never runs on.
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+usage() { echo "Usage: fristad-channel-set [stable|testing]"; }
+fail() { echo "Error: $*" >&2; exit 1; }
+
+(( $# == 1 )) || { usage; exit 1; }
+
+channel="$1"
+case "$channel" in
+  stable | testing) ;;
+  *)
+    echo "Unknown channel: $channel" >&2
+    usage >&2
+    exit 1
+    ;;
+esac
+
+source "$FRISTAD_PATH/install/helpers/pacman.sh"
+platform=$(fristad-hw-platform) || fail "Cannot tell this machine's platform; nothing changed."
+templates=$(fristad_pacman_templates "$platform") || exit 1
+[[ -f $templates/pacman-$channel.conf && -f $templates/mirrorlist-$channel ]] ||
+  fail "Fristad has no $channel channel for $platform; nothing changed."
+
+# Fristad core packages are called fristad/fristad-settings on new installs;
+# keep working on a pre-rename install until it is replaced.
+packages=(fristad fristad-settings)
+if pacman -Qq fristad >/dev/null 2>&1; then
+  packages=(fristad fristad-settings)
+fi
+
+# sudo remembers a password per terminal and script(1) opens a new one, so start
+# the update's log here: the update this hands off to then asks no second time.
+if [[ -z ${FRISTAD_UPDATE_LOGGED:-} ]]; then
+  if [[ ${SHELL@a} == *x* ]]; then
+    printf -v script_command 'export SHELL=%q; ' "$SHELL"
+  else
+    script_command='unset SHELL; '
+  fi
+  script_command+="$(printf '%q ' "$0" "$@"); exit \$?"
+  exec env FRISTAD_UPDATE_LOGGED=1 SHELL=/usr/bin/bash script -qefc "$script_command" "/tmp/fristad-update.log"
+fi
+
+trap 'echo -e "\nThe channel switch did not complete. Review the error above, then rerun: fristad-channel-set '"$channel"'" >&2' ERR
+
+# Switching back from testing can downgrade Fristad packages, and the Arch side
+# rolls forward regardless. Take a bootable rollback point before touching
+# pacman.conf; 127 means Snapper is deliberately absent.
+fristad-snapshot create || (($? == 127)) ||
+  echo -e "\e[33mNo pre-switch Snapper snapshot was created.\e[0m" >&2
+
+fristad-refresh-pacman "$channel"
+# refresh-pacman already ran -Syyuu against the new channel; this ensures both
+# core packages are present on the selected channel.
+sudo env FRISTAD_UPDATE_PACMAN=1 pacman -S --needed --noconfirm "${packages[@]}"
+
+# The switch was already confirmed, but the user is still here: keep the
+# reboot prompt interactive.
+FRISTAD_UPDATE_UNATTENDED=0 "$FRISTAD_PATH/bin/fristad-update" -y

@@ -32,7 +32,7 @@ SH
 chmod +x "$stub_bin/checkupdates"
 
 run_checker() {
-  PATH="$stub_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/omarchy-update-available"
+  PATH="$stub_bin:$ROOT/bin:$PATH" bash "$ROOT/bin/fristad-update-available"
 }
 
 capture_checker() {

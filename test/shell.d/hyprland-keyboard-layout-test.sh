@@ -7,14 +7,14 @@ require_command xkbcli
 
 resolved_input_for() {
   local module="$1"
-  OMARCHY_PATH="$ROOT" OMARCHY_MODULE="$module" OMARCHY_VCONSOLE="${2-}" lua - <<'LUA'
-package.path = os.getenv("OMARCHY_PATH") .. "/?.lua;" .. package.path
+  FRISTAD_PATH="$ROOT" FRISTAD_MODULE="$module" FRISTAD_VCONSOLE="${2-}" lua - <<'LUA'
+package.path = os.getenv("FRISTAD_PATH") .. "/?.lua;" .. package.path
 
-local vconsole = os.getenv("OMARCHY_VCONSOLE")
+local vconsole = os.getenv("FRISTAD_VCONSOLE")
 local real_open = io.open
 
 io.open = function(path, mode)
-  if path:match("/omarchy/keyboard%-layouts$") then
+  if path:match("/fristad/keyboard%-layouts$") then
     local selected = os.getenv("TEST_KEYBOARD_SELECTION")
     if not selected then return nil end
     local file = io.tmpfile()
@@ -23,7 +23,7 @@ io.open = function(path, mode)
     return file
   end
 
-  if path == "/etc/omarchy/input-method" then
+  if path == "/etc/fristad/input-method" then
     local preference = os.getenv("TEST_INPUT_PREFERENCE")
     if not preference then return nil end
     local file = io.tmpfile()
@@ -36,7 +36,7 @@ io.open = function(path, mode)
     return real_open(path, mode)
   end
 
-  -- An unset OMARCHY_VCONSOLE reaches Lua as "", never nil, so the cases that
+  -- An unset FRISTAD_VCONSOLE reaches Lua as "", never nil, so the cases that
   -- ask for a missing /etc/vconsole.conf need the empty string to fail the open.
   if not vconsole or vconsole == "" then
     return nil
@@ -59,7 +59,7 @@ hl = {
 
 o = { window = function() end }
 
-require(os.getenv("OMARCHY_MODULE"))
+require(os.getenv("FRISTAD_MODULE"))
 LUA
 }
 
@@ -74,7 +74,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 # default/splash/layouts, with the greeter's own export reading a fixture.
 greeter_vconsole=$test_tmp/vconsole.conf
 sed -n '/^while IFS=/,/^done/p' "$ROOT/default/splash/greeter" |
-  sed -e "s|/etc/vconsole.conf|$greeter_vconsole|" -e "s|/usr/share/omarchy|$ROOT|" >"$test_tmp/greeter-layouts.sh"
+  sed -e "s|/etc/vconsole.conf|$greeter_vconsole|" -e "s|/usr/share/fristad|$ROOT|" >"$test_tmp/greeter-layouts.sh"
 grep -qF "$ROOT/default/splash/layouts $greeter_vconsole" "$test_tmp/greeter-layouts.sh" ||
   fail "the greeter's layouts are read from the fixture" "$(cat "$test_tmp/greeter-layouts.sh")"
 
@@ -109,7 +109,7 @@ assert_greeter_input() {
   assert_resolved_input resolved_greeter_input "$@"
 }
 
-base_options="omarchy:shift_caps_compose"
+base_options="fristad:shift_caps_compose"
 toggle_options="$base_options,grp:alts_toggle"
 
 assert_input "missing vconsole.conf falls back to us" "[us] [] [$base_options]"
@@ -142,7 +142,7 @@ assert_input "a us variant that can't type latin still gets a plain us in front"
 XKBVARIANT=,rus
 '
 
-caps=$(xkbcli compile-keymap --include "$ROOT/etc/xkb" --include-defaults --layout us,ru --options omarchy:shift_caps_compose | grep -A5 'key <CAPS>')
+caps=$(xkbcli compile-keymap --include "$ROOT/etc/xkb" --include-defaults --layout us,ru --options fristad:shift_caps_compose | grep -A5 'key <CAPS>')
 [[ $caps == *"Caps_Lock,"*"Multi_key ]"* && $caps == *"LockMods(modifiers=Lock),"*"NoAction() ]"* ]] ||
   fail "Shift + Caps Lock composes without toggling Caps Lock" "$caps"
 pass "Shift + Caps Lock composes without toggling Caps Lock"
@@ -156,20 +156,20 @@ XKBVARIANT=phonetic
 XKBOPTIONS=grp:alts_toggle
 '
 
-hooks_conf="$ROOT/etc/mkinitcpio.conf.d/omarchy_hooks.conf"
+hooks_conf="$ROOT/etc/mkinitcpio.conf.d/p-fristad-hooks.conf"
 input_lua="$ROOT/default/hypr/input.lua"
 
 hooks_layouts=$(awk -F')' '/\) ;;$/ { gsub(/[[:space:]|]+/, "\n", $1); print $1 }' "$hooks_conf" | grep '^[a-z]\+$' | sort)
 lua_layouts=$(sed -n '/^local non_latin_layouts =/,+1p' "$input_lua" | grep -o '"[^"]*"' | tr -d '"' | tr ' ' '\n' | grep '^[a-z]\+$' | sort)
 
-[[ -n $hooks_layouts ]] || fail "non-latin layout list is readable from omarchy_hooks.conf"
+[[ -n $hooks_layouts ]] || fail "non-latin layout list is readable from p-fristad-hooks.conf"
 
 [[ $hooks_layouts == "$lua_layouts" ]] ||
   fail "non-latin layout lists stay in sync" "$(diff <(echo "$hooks_layouts") <(echo "$lua_layouts"))"
 pass "non-latin layout lists stay in sync with the initramfs hook"
 
 kmscon_sh="$ROOT/install/provisioning/kmscon.sh"
-kmscon_layouts=$(sed -n '/^omarchy_keymap_xkb() {/,/^}/p' "$kmscon_sh" | awk -F')' '/ \| ua\)$/ { gsub(/[[:space:]|]+/, "\n", $1); print $1 }' | grep '^[a-z]\+$' | sort)
+kmscon_layouts=$(sed -n '/^fristad_keymap_xkb() {/,/^}/p' "$kmscon_sh" | awk -F')' '/ \| ua\)$/ { gsub(/[[:space:]|]+/, "\n", $1); print $1 }' | grep '^[a-z]\+$' | sort)
 
 [[ $hooks_layouts == "$kmscon_layouts" ]] ||
   fail "kmscon non-latin layout list stays in sync" "$(diff <(echo "$hooks_layouts") <(echo "$kmscon_layouts"))"
@@ -191,11 +191,11 @@ assert_input "existing US + Serbian Latin keeps the desktop toggle shortcut" "[u
 assert_input "Serbian Latin + US keeps the desktop toggle shortcut" "[rs,us] [latin,] [$toggle_options]" $'XKBLAYOUT=rs,us\nXKBVARIANT=latin,\n'
 assert_input "Serbian Cyrillic gets US first and a layout toggle on the desktop" "[us,rs] [,] [$toggle_options]" $'XKBLAYOUT=rs\n'
 
-altgr_calls=$(OMARCHY_PATH="$ROOT" lua - <<'LUA'
-package.path = os.getenv("OMARCHY_PATH") .. "/?.lua;" .. package.path
+altgr_calls=$(FRISTAD_PATH="$ROOT" lua - <<'LUA'
+package.path = os.getenv("FRISTAD_PATH") .. "/?.lua;" .. package.path
 local real_open = io.open
 io.open = function(path, mode)
-  if path:match("/omarchy/keyboard%-layouts$") then
+  if path:match("/fristad/keyboard%-layouts$") then
     local f = io.tmpfile(); f:write("XKBLAYOUT=de,de\nXKBVARIANT=nodeadkeys,nodeadkeys\n"); f:seek("set"); return f
   elseif path:match("/fcitx5/profile$") then
     local f = io.tmpfile(); f:write("[Groups/0/Items/0]\nName=keyboard-de-nodeadkeys\n"); f:seek("set"); return f

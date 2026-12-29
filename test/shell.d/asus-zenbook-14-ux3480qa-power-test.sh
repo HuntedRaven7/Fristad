@@ -10,11 +10,11 @@ trap 'rm -rf "$test_tmp"' EXIT
 mock_bin="$test_tmp/bin"
 mkdir -p "$mock_bin"
 
-cat >"$mock_bin/omarchy-hw-aarch64-qualcomm" <<'SH'
+cat >"$mock_bin/fristad-hw-aarch64-qualcomm" <<'SH'
 #!/bin/bash
 exit 0
 SH
-cat >"$mock_bin/omarchy-hw-match" <<'SH'
+cat >"$mock_bin/fristad-hw-match" <<'SH'
 #!/bin/bash
 [[ ${1:-} == "UX3480QA" ]]
 SH
@@ -56,11 +56,11 @@ chroot_log="$test_tmp/chroot-udevadm.log"
 : >"$chroot_log"
 PATH="$mock_bin:$ROOT/bin:$PATH" \
   TEST_IN_CHROOT=1 TEST_UDEVADM_LOG="$chroot_log" \
-  OMARCHY_ZENBOOK_UX3480QA_UDEV_RULES_DIR="$chroot_udev" \
-  OMARCHY_ZENBOOK_UX3480QA_RUN_UDEV_DIR="$run_udev" \
-  OMARCHY_ZENBOOK_UX3480QA_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
-  OMARCHY_ZENBOOK_UX3480QA_PCI_DEVICES_DIR="$sysfs/pci/devices" \
-  OMARCHY_ZENBOOK_UX3480QA_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
+  FRISTAD_ZENBOOK_UX3480QA_UDEV_RULES_DIR="$chroot_udev" \
+  FRISTAD_ZENBOOK_UX3480QA_RUN_UDEV_DIR="$run_udev" \
+  FRISTAD_ZENBOOK_UX3480QA_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
+  FRISTAD_ZENBOOK_UX3480QA_PCI_DEVICES_DIR="$sysfs/pci/devices" \
+  FRISTAD_ZENBOOK_UX3480QA_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
   bash -eE -c 'source "$1"' bash "$ROOT/install/hardware/asus/fix-asus-zenbook-14-ux3480qa-power.sh"
 [[ ! -s $chroot_log ]] || fail "chroot install must skip live udevadm calls" "$(cat "$chroot_log")"
 pass "chroot install writes rules without calling udevadm"
@@ -71,11 +71,11 @@ live_log="$test_tmp/live-udevadm.log"
 : >"$live_log"
 PATH="$mock_bin:$ROOT/bin:$PATH" \
   TEST_IN_CHROOT=0 TEST_UDEVADM_LOG="$live_log" \
-  OMARCHY_ZENBOOK_UX3480QA_UDEV_RULES_DIR="$live_udev" \
-  OMARCHY_ZENBOOK_UX3480QA_RUN_UDEV_DIR="$run_udev" \
-  OMARCHY_ZENBOOK_UX3480QA_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
-  OMARCHY_ZENBOOK_UX3480QA_PCI_DEVICES_DIR="$sysfs/pci/devices" \
-  OMARCHY_ZENBOOK_UX3480QA_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
+  FRISTAD_ZENBOOK_UX3480QA_UDEV_RULES_DIR="$live_udev" \
+  FRISTAD_ZENBOOK_UX3480QA_RUN_UDEV_DIR="$run_udev" \
+  FRISTAD_ZENBOOK_UX3480QA_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
+  FRISTAD_ZENBOOK_UX3480QA_PCI_DEVICES_DIR="$sysfs/pci/devices" \
+  FRISTAD_ZENBOOK_UX3480QA_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
   bash -eE -c 'source "$1"' bash "$ROOT/install/hardware/asus/fix-asus-zenbook-14-ux3480qa-power.sh"
 grep -qxF "control --reload" "$live_log" || fail "live run must reload udev" "$(cat "$live_log")"
 grep -qxF "trigger --action=change --sysname-match=a200000.usb --subsystem-match=platform" "$live_log" ||

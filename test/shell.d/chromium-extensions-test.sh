@@ -54,7 +54,7 @@ crx_policy=$ROOT/default/chromium/policies/chrome-extensions.json
 for extension_dir in "$ROOT"/default/chromium/extensions/*/; do
   name=$(basename "$extension_dir")
   crx=$crx_dir/$name.crx
-  [[ -f $crx ]] || fail "the $name extension ships a CRX for Chrome" "run omarchy-dev-pack-chrome-extensions"
+  [[ -f $crx ]] || fail "the $name extension ships a CRX for Chrome" "run fristad-dev-pack-chrome-extensions"
 
   expected=$test_tmp/crx-expected/$name
   shipped=$test_tmp/crx-shipped/$name
@@ -66,15 +66,15 @@ for extension_dir in "$ROOT"/default/chromium/extensions/*/; do
   # fails on the zip instead.
   bsdtar -xf "$crx" -C "$shipped"
   diff -r "$expected" "$shipped" >/dev/null ||
-    fail "$name.crx matches its source" "run omarchy-dev-pack-chrome-extensions after bumping the version in $name/manifest.json"
+    fail "$name.crx matches its source" "run fristad-dev-pack-chrome-extensions after bumping the version in $name/manifest.json"
 
   app=$(grep -F "/$name.crx'" "$crx_dir/updates.xml") || fail "updates.xml offers $name.crx"
-  [[ $app =~ appid=\'([a-p]{32})\'.*codebase=\'file:///usr/share/omarchy/default/chromium/crx/$name\.crx\'\ version=\'([^\']+)\' ]] ||
-    fail "updates.xml offers $name.crx from the installed Omarchy tree" "$app"
+  [[ $app =~ appid=\'([a-p]{32})\'.*codebase=\'file:///usr/share/fristad/default/chromium/crx/$name\.crx\'\ version=\'([^\']+)\' ]] ||
+    fail "updates.xml offers $name.crx from the installed Fristad tree" "$app"
   id=${BASH_REMATCH[1]}
   [[ ${BASH_REMATCH[2]} == "$(jq -r .version "$expected/manifest.json")" ]] ||
     fail "updates.xml offers $name at its manifest version"
-  jq -e --arg id "$id" '.ExtensionSettings[$id] | .installation_mode == "force_installed" and .update_url == "file:///usr/share/omarchy/default/chromium/crx/updates.xml"' "$crx_policy" >/dev/null ||
+  jq -e --arg id "$id" '.ExtensionSettings[$id] | .installation_mode == "force_installed" and .update_url == "file:///usr/share/fristad/default/chromium/crx/updates.xml"' "$crx_policy" >/dev/null ||
     fail "Chrome's policy installs $name from updates.xml"
   extension_manifest[$id]=$extension_dir/manifest.json
 done
@@ -118,10 +118,10 @@ done
 pass "each native messaging host admits exactly the bundled extension that talks to it"
 
 # Chromium ships in the base packages, so fresh installs do not go through
-# omarchy-install-browser and mark every migration as already applied. The user
+# fristad-install-browser and mark every migration as already applied. The user
 # install has to register the hosts itself.
 home="$test_tmp/home"
-HOME="$home" XDG_CONFIG_HOME="$home/.config" OMARCHY_PATH="$ROOT" PATH="$ROOT/bin:$PATH" \
+HOME="$home" XDG_CONFIG_HOME="$home/.config" FRISTAD_PATH="$ROOT" PATH="$ROOT/bin:$PATH" \
   bash -euo pipefail -c 'source "$ROOT/install/user/chromium.sh"' ||
   fail "the user install registers the Chromium native messaging hosts"
 
@@ -132,7 +132,7 @@ for template in "$ROOT"/default/chromium/native-messaging-hosts/*.json; do
     [[ -f $installed ]] || fail "a fresh install registers native host $host for $profile"
     path=$(jq -r .path "$installed")
     [[ $path == "$ROOT/bin/"* && -x $path ]] ||
-      fail "native host $host for $profile runs an Omarchy host command" "path: $path"
+      fail "native host $host for $profile runs an Fristad host command" "path: $path"
     [[ $(jq -c .allowed_origins "$installed") == "$(jq -c .allowed_origins "$template")" ]] ||
       fail "native host $host for $profile admits the bundled extension"
   done
@@ -151,9 +151,9 @@ pass "a fresh install starts a browser that has no profile yet on the system tit
 home="$test_tmp/repair-home"
 flags_file=$home/.config/brave-origin-flags.conf
 mkdir -p "$home/.config"
-printf -- '--force-dark-mode\n--load-extension=/home/me/my-extension,/usr/share/omarchy/default/chromium/extensions/copy-url --ozone-platform=wayland' >"$flags_file"
+printf -- '--force-dark-mode\n--load-extension=/home/me/my-extension,/usr/share/fristad/default/chromium/extensions/copy-url --ozone-platform=wayland' >"$flags_file"
 repair() {
-  HOME="$home" OMARCHY_PATH="$ROOT" PATH="$ROOT/bin:$PATH" "$ROOT/bin/omarchy-install-browser-extensions" "$@"
+  HOME="$home" FRISTAD_PATH="$ROOT" PATH="$ROOT/bin:$PATH" "$ROOT/bin/fristad-install-browser-extensions" "$@"
 }
 if repair --check brave-origin; then
   fail "a browser missing bundled extensions is reported stale"
@@ -225,7 +225,7 @@ printf '{"browser":{"custom_chrome_frame":true}}\n' >"$chrome/Profile 1/Preferen
 printf '{"extensions":{}}\n' >"$chrome/Profile 2/Preferences"
 printf '{"browser":{}}\n' >"$brave/Default/Preferences"
 ln -s "host-12345" "$brave/SingletonLock"
-set_title_bar() { env -u XDG_CONFIG_HOME HOME="$title_bar_home" "$ROOT/bin/omarchy-install-chromium-system-title-bar"; }
+set_title_bar() { env -u XDG_CONFIG_HOME HOME="$title_bar_home" "$ROOT/bin/fristad-install-chromium-system-title-bar"; }
 
 status=0
 running=$(set_title_bar) || status=$?

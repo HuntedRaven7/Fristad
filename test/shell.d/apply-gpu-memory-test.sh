@@ -4,13 +4,13 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-apply-gpu-memory raises the GPU's share of RAM for an AMD APU or
+# fristad-apply-gpu-memory raises the GPU's share of RAM for an AMD APU or
 # Intel graphics on xe, and never beside an AMD GPU that isn't an APU (#21730).
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/bin"
-printf '#!/bin/bash\necho limine\n' >"$tmp/bin/omarchy-boot-backend"
-chmod +x "$tmp/bin/omarchy-boot-backend"
+printf '#!/bin/bash\necho limine\n' >"$tmp/bin/fristad-boot-backend"
+chmod +x "$tmp/bin/fristad-boot-backend"
 
 add_gpu() {
   local machine=$1 bdf=$2 vendor=$3 driver=$4
@@ -47,12 +47,12 @@ check_cap() {
   local limine=$tmp/$machine/limine cmdline=$tmp/$machine/cmdline
 
   printf 'MemTotal:       %d kB\n' $((ram_gib * 1024 * 1024)) >"$tmp/$machine/meminfo"
-  PATH="$tmp/bin:$ROOT/bin:$PATH" OMARCHY_PCI_DEVICES_PATH="$tmp/$machine/pci" OMARCHY_MEMINFO="$tmp/$machine/meminfo" \
-    OMARCHY_AMD_GPU_MEMORY_CONF="$limine/amd-gpu-memory.conf" OMARCHY_BOOT_CMDLINE_DIR="$cmdline" \
-    omarchy-apply-gpu-memory >/dev/null || fail "the GPU memory helper succeeds for $machine"
+  PATH="$tmp/bin:$ROOT/bin:$PATH" FRISTAD_PCI_DEVICES_PATH="$tmp/$machine/pci" FRISTAD_MEMINFO="$tmp/$machine/meminfo" \
+    FRISTAD_AMD_GPU_MEMORY_CONF="$limine/amd-gpu-memory.conf" FRISTAD_BOOT_CMDLINE_DIR="$cmdline" \
+    fristad-apply-gpu-memory >/dev/null || fail "the GPU memory helper succeeds for $machine"
 
-  actual=$(PATH="$tmp/bin:$ROOT/bin:$PATH" OMARCHY_BOOT_LIMINE_DROPINS="$limine" OMARCHY_BOOT_CMDLINE_DIR="$cmdline" \
-    omarchy-boot-cmdline get amd-gpu-memory)
+  actual=$(PATH="$tmp/bin:$ROOT/bin:$PATH" FRISTAD_BOOT_LIMINE_DROPINS="$limine" FRISTAD_BOOT_CMDLINE_DIR="$cmdline" \
+    fristad-boot-cmdline get amd-gpu-memory)
   [[ $actual == "$expected" ]] || fail "the GPU memory cap matches for $machine" "expected '$expected', got '$actual'"
 }
 

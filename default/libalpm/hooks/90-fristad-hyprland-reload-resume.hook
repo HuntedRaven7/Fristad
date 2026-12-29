@@ -1,0 +1,12 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = fristad-settings
+Target = fristad-settings-dev
+
+[Action]
+Description = Reloading Hyprland after Fristad settings update...
+When = PostTransaction
+Depends = fristad
+Exec = /usr/bin/fristad-hyprland-reload-guard resume

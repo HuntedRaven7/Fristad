@@ -9,7 +9,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 stub_bin="$test_tmp/bin"
 mkdir -p "$stub_bin"
 
-cat >"$stub_bin/omarchy-cmd-missing" <<'SH'
+cat >"$stub_bin/fristad-cmd-missing" <<'SH'
 #!/bin/bash
 [[ $1 != "flatpak" ]]
 SH
@@ -31,7 +31,7 @@ chmod +x "$stub_bin/"*
 run_step() {
   FLATPAK_LOG="$test_tmp/flatpak.log" \
     PATH="$stub_bin:$ROOT/bin:$PATH" \
-    bash "$ROOT/bin/omarchy-update-flatpaks" >"$test_tmp/out" 2>"$test_tmp/err"
+    bash "$ROOT/bin/fristad-update-flatpaks" >"$test_tmp/out" 2>"$test_tmp/err"
 }
 
 : >"$test_tmp/flatpak.log"

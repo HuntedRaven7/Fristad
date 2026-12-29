@@ -1,1 +1,1 @@
-omarchy-input-method configure --seed
+fristad-input-method configure --seed
