@@ -1,0 +1,230 @@
+name: Lint warnings and asset credits gate
+
+# Warn-only lint checks (#47): shellcheck + shfmt on bash `fristad-*` scripts,
+# qmllint on shell QML, Hyprland config parse, and bar.toml schema validation
+# when a bar.toml exists. Findings never block a merge; lint.py keeps one
+# deduplicated rolling issue and closes it when clean.
+#
+# The asset credits/license gate (#36, #47) is intentionally blocking and runs
+# as its own job here. Blocking rename gates live in .github/workflows/test.yml
+# via .github/scripts/grep-gates.py.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: lint-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Warn-only linters and rolling issue
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Write the Arch lint runner
+        run: |
+          cat > "$RUNNER_TEMP/lint-run.sh" <<'LINT_EOF'
+          #!/bin/bash
+          set -euo pipefail
+
+          # Stock Arch container: matches the toolchain used by ./test/shell and
+          # gives us qmllint + Quickshell qmltypes without upstream images.
+          if ! grep -qw landlock /sys/kernel/security/lsm 2>/dev/null; then
+            printf '#!/bin/sh\nexec /usr/bin/pacman --disable-sandbox "$@"\n' >/usr/local/bin/pacman
+            chmod 0755 /usr/local/bin/pacman
+          fi
+          printf 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n' >/etc/pacman.d/mirrorlist
+          for attempt in 1 2 3; do
+            pacman -Syu --noconfirm --needed \
+              bash coreutils findutils gawk grep sed python lua shellcheck shfmt \
+              qt6-declarative quickshell && break
+            (( attempt < 3 )) || exit 1
+            echo "pacman sync failed, attempt $attempt of 3" >&2
+            sleep 10
+          done
+
+          out=${LINT_OUT:-/lint-out}
+          mkdir -p "$out"
+          : > "$out/shellcheck.txt"
+          : > "$out/shfmt.diff"
+          : > "$out/qmllint.txt"
+          : > "$out/hyprland.txt"
+          : > "$out/bar-toml.txt"
+
+          # 1. shellcheck + shfmt on bash fristad-* scripts (warn-only).
+          mapfile -t scripts < <(find bin -maxdepth 1 -type f -name 'fristad-*' -print0 |
+            xargs -0 -r grep -l '^#!/bin/bash' | sort)
+          if (( ${#scripts[@]} > 0 )); then
+            shellcheck -f gcc "${scripts[@]}" >"$out/shellcheck.txt" 2>/dev/null || true
+            shfmt -i 2 -ci -d "${scripts[@]}" >"$out/shfmt.diff" 2>/dev/null || true
+          fi
+
+          # 2. qmllint on shell QML, with the checkout exposed as `qs`.
+          qml_bin=""
+          if [[ -x /usr/lib/qt6/bin/qmllint ]]; then
+            qml_bin=/usr/lib/qt6/bin/qmllint
+          elif command -v qmllint >/dev/null 2>&1; then
+            qml_bin=$(command -v qmllint)
+          fi
+          if [[ -n $qml_bin && -d /usr/lib/qt6/qml/Quickshell ]]; then
+            import_root=$(mktemp -d)
+            ln -s /src/shell "$import_root/qs"
+            mapfile -t qml_files < <(find /src/shell -name '*.qml' -type f | sort)
+            "$qml_bin" --json "$out/qmllint.json" -I "$import_root" -I /usr/lib/qt6/qml \
+              "${qml_files[@]}" >"$out/qmllint.stderr" 2>&1 || true
+            python3 - "$out/qmllint.json" "$out/qmllint.txt" "$import_root/qs" <<'PY'
+          import json, os, sys
+
+          report, dst, shell_link = sys.argv[1], sys.argv[2], sys.argv[3]
+          if not os.path.isfile(report) or os.path.getsize(report) == 0:
+              print("lint: qmllint produced no JSON report; skipping QML findings", file=sys.stderr)
+              sys.exit(0)
+          root = os.path.dirname(os.path.realpath(shell_link))
+          # Same Qt/Quickshell qmltypes metadata false positives filtered by
+          # test/shell.d/qmllint-test.sh; they cannot be suppressed inline.
+          known = {
+            ("shell/shell.qml", "import", "PostReloadHook was not found. Did you add all imports and dependencies?"),
+            ("shell/plugins/bar/widgets/Tray.qml", "import", "SectionArea was not found. Did you add all imports and dependencies?"),
+          }
+          lines = []
+          for entry in json.load(open(report, encoding="utf-8")).get("files", []):
+              rel = os.path.relpath(os.path.realpath(entry["filename"]), root)
+              for warning in entry.get("warnings", []):
+                  wid = warning.get("id", "")
+                  msg = warning.get("message", "")
+                  if (rel, wid, msg) in known:
+                      continue
+                  lines.append(f"{rel}:{warning.get('line', 0)}:{warning.get('column', 0)}: [{wid}] {msg}")
+          with open(dst, "a", encoding="utf-8") as fh:
+              fh.write("\n".join(lines) + ("\n" if lines else ""))
+          PY
+          else
+            echo "lint: qmllint or Quickshell qmltypes unavailable; skipping QML lint" >&2
+          fi
+
+          # 3. Hyprland config parse: luac -p for Lua configs, brace/key check for .conf.
+          for file in config/hypr/*.lua default/hypr/*.lua; do
+            [[ -f $file ]] || continue
+            luac -p "$file" 2>&1 |
+              sed -E "s|^luac: .*:([0-9]+): (.*)$|$file:\\1:0: \\2|" >>"$out/hyprland.txt" || true
+          done
+          for file in config/hypr/*.conf; do
+            [[ -f $file ]] || continue
+            python3 - "$file" >>"$out/hyprland.txt" <<'PY'
+          import sys
+
+          path = sys.argv[1]
+          depth = 0
+          with open(path, encoding="utf-8", errors="replace") as fh:
+              for lineno, raw in enumerate(fh, 1):
+                  line = raw.split("#", 1)[0].strip()
+                  if not line:
+                      continue
+                  if line.startswith("}"):
+                      depth -= 1
+                      if depth < 0:
+                          print(f"{path}:{lineno}:0: unmatched closing brace in Hyprland config")
+                          depth = 0
+                      continue
+                  if line.endswith("{"):
+                      depth += 1
+                      continue
+                  if "=" not in line:
+                      print(f"{path}:{lineno}:0: expected 'key = value' in Hyprland config")
+          if depth:
+              print(f"{path}:0:0: unclosed block in Hyprland config ({depth} level(s))")
+          PY
+          done
+
+          # 4. bar.toml schema validation, only if a bar.toml exists.
+          mapfile -t bar_files < <(find . -path ./.git -prune -o -type f -name 'bar.toml' -print | sort)
+          if (( ${#bar_files[@]} == 0 )); then
+            echo "lint: no bar.toml present; skipping schema validation" >&2
+          else
+            python3 - "${bar_files[@]}" >>"$out/bar-toml.txt" <<'PY'
+          import sys, tomllib
+
+          POSITIONS = {"top", "bottom", "left", "right"}
+          for path in sys.argv[1:]:
+              try:
+                  with open(path, encoding="utf-8") as fh:
+                      data = tomllib.loads(fh.read())
+              except (OSError, tomllib.TOMLDecodeError) as exc:
+                  print(f"{path}:0:0: invalid TOML: {exc}")
+                  continue
+              bar = data.get("bar")
+              if bar is None:
+                  continue
+              if not isinstance(bar, dict):
+                  print(f"{path}:1:0: [bar] must be a table")
+                  continue
+              if "position" in bar and str(bar["position"]).lower() not in POSITIONS:
+                  print(f"{path}:1:0: [bar].position must be one of {', '.join(sorted(POSITIONS))}")
+              for key in ("size-horizontal", "size-vertical", "height", "width"):
+                  if key in bar and (not isinstance(bar[key], (int, float)) or isinstance(bar[key], bool) or bar[key] <= 0):
+                      print(f"{path}:1:0: [bar].{key} must be a positive number")
+              for key, value in bar.items():
+                  if key.endswith("-alpha") and isinstance(value, (int, float)) and not 0 <= value <= 1:
+                      print(f"{path}:1:0: [bar].{key} must be between 0 and 1")
+                  if key.startswith("modules-") and not isinstance(value, (list, str)):
+                      print(f"{path}:1:0: [bar].{key} must be a list of module names")
+          PY
+          fi
+          LINT_EOF
+
+      - name: Run warn-only linters in an Arch container
+        run: |
+          mkdir -p "$RUNNER_TEMP/lint-out"
+          docker run --rm \
+            -v "$PWD:/src" -w /src \
+            -v "$RUNNER_TEMP/lint-run.sh:/lint-run.sh:ro" \
+            -e LINT_OUT=/lint-out \
+            -v "$RUNNER_TEMP/lint-out:/lint-out" \
+            ghcr.io/archlinux/archlinux:latest bash -euo pipefail /lint-run.sh
+
+      - name: Update rolling lint issue
+        run: |
+          python3 .github/scripts/lint.py \
+            --findings "$RUNNER_TEMP/lint-out/shellcheck.txt" \
+            --findings "$RUNNER_TEMP/lint-out/shfmt.diff" \
+            --findings "$RUNNER_TEMP/lint-out/qmllint.txt" \
+            --findings "$RUNNER_TEMP/lint-out/hyprland.txt" \
+            --findings "$RUNNER_TEMP/lint-out/bar-toml.txt" \
+            --commit "$GITHUB_SHA" \
+            --run-url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            --output "$RUNNER_TEMP/lint-body.md"
+
+  credits-gate:
+    name: Asset credits and license gate (blocking)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Test credits gate logic
+        run: python3 -m unittest discover -s .github/scripts -p 'test_*.py' -v
+      - name: Check credits for added or changed assets
+        run: |
+          base=HEAD~1
+          if [[ -n ${GITHUB_BASE_REF:-} ]]; then
+            git fetch --no-tags --depth=1 origin "$GITHUB_BASE_REF"
+            base="origin/$GITHUB_BASE_REF"
+          fi
+          python3 .github/scripts/credits-gate.py --base "$base" --head HEAD
