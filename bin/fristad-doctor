@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # fristad:summary=Check system health (pacman, Gems, Flatpak, paru, config, services, snapshots, disk) and offer fixes
-# fristad:args=[--fix] [--yes] [--json] [--list] [check...]
+# fristad:args=[--quick] [--fix] [--yes] [--json] [--list] [check...]
 # fristad:examples=fristad doctor | fristad doctor --fix | fristad doctor --json
 
 # A paste-able health report for a rolling Arch system with Fristad packages
@@ -52,7 +52,7 @@ disk_path=${FRISTAD_DOCTOR_DISK_PATH:-/}
 snapper_conf=${FRISTAD_DOCTOR_SNAPPER_CONF:-/etc/snapper/configs/root}
 
 usage() {
-  echo "Usage: fristad-doctor [--fix] [--yes] [--json] [--list] [check...]"
+  echo "Usage: fristad-doctor [--quick] [--fix] [--yes] [--json] [--list] [check...]"
   echo "Checks: ${CHECKS[*]}"
   echo "Exit codes: 0 ok, 1 warnings, 2 failures, 3 usage error"
 }
@@ -462,6 +462,7 @@ while (( $# > 0 )); do
     --fix) fix=true ;;
     --yes) yes=true ;;
     --json) json=true ;;
+    --quick) selected=(pacman-db pacman-locks gems-repo gems-key disk-space) ;;
     --list) list=true ;;
     -h | --help)
       usage
