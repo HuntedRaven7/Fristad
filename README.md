@@ -62,6 +62,8 @@ An official Fristad installer ISO does not exist yet; it comes in a later phase.
    This applies system configuration, hardware fixups (including NVIDIA when detected), greetd autologin, Snapper snapshots, and the default package set including the Chrome, Gradia, and Discord Flatpaks.
 5. Reboot and log in to the Hyprland desktop, then run `ujust update` to take a Snapper snapshot and bring the system up to date.
 
+On first login, the skippable first-boot wizard sets up your theme, Flatpak apps, development tools, gaming, Gems channel, and default browser/editor; re-run it any time with `ujust first-boot`.
+
 ## Updating
 
 `ujust update` is the intended update path. It creates a Snapper snapshot, updates Arch packages from the public mirrors and Fristad packages from Gems, updates Flatpaks and AUR packages via `paru`, runs pending migrations, and prompts for a reboot when needed.
