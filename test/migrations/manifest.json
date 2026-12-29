@@ -1,0 +1,120 @@
+{
+  "version": 1,
+  "path_rewrites": {
+    "1795081508.sh": [
+      ["/sys/firmware/efi", "{ROOT}/sys/firmware/efi"]
+    ],
+    "1795509904.sh": [
+      ["/usr/lib/systemd/zram-generator.conf.d/90-fristad.conf", "{ROOT}/usr/lib/systemd/zram-generator.conf.d/90-fristad.conf"],
+      ["/sys/block/zram0/comp_algorithm", "{ROOT}/sys/block/zram0/comp_algorithm"],
+      ["/sys/block/zram0/disksize", "{ROOT}/sys/block/zram0/disksize"]
+    ],
+    "1795834060.sh": [
+      ["/etc/initcpio/install/fristad-splash", "{ROOT}/etc/initcpio/install/fristad-splash"],
+      ["/var/lib/fristad/migrations/1795834060", "{ROOT}/var/lib/fristad/migrations/1795834060"],
+      ["/etc/mkinitcpio.conf.d/fristad_hooks.conf.pacnew", "{ROOT}/etc/mkinitcpio.conf.d/fristad_hooks.conf.pacnew"],
+      ["source <(cat -- /etc/mkinitcpio.conf /etc/mkinitcpio.conf.d/*.conf 2>/dev/null)", "source <(cat -- {ROOT}/etc/mkinitcpio.conf {ROOT}/etc/mkinitcpio.conf.d/*.conf 2>/dev/null)"],
+      [". /etc/vconsole.conf 2>/dev/null", ". {ROOT}/etc/vconsole.conf 2>/dev/null"],
+      ["tail -c 1 /etc/vconsole.conf", "tail -c 1 {ROOT}/etc/vconsole.conf"]
+    ],
+    "1796052061.sh": [
+      ["/usr/lib/systemd/system/nvidia-powerd.service", "{ROOT}/usr/lib/systemd/system/nvidia-powerd.service"],
+      ["/sys/bus/acpi/devices/NVDA0820:", "{ROOT}/sys/bus/acpi/devices/NVDA0820:"]
+    ]
+  },
+  "global": {
+    "expect_log": [
+      "fristad-pkg-add gliff"
+    ],
+    "expect_markers": [
+      "1784401744.sh",
+      "1784476564.sh",
+      "1786391100.sh",
+      "1791542175.sh",
+      "1791621765.sh",
+      "1795081508.sh",
+      "1795509904.sh",
+      "1795834060.sh",
+      "1796052061.sh"
+    ]
+  },
+  "fixtures": [
+    {
+      "name": "2027.01-tmux",
+      "version": "2027.01",
+      "description": "Config-level tmux repair plus the no-op hardware/package migrations",
+      "target_migrations": ["1784401744.sh", "1791542175.sh", "1796052061.sh"],
+      "env": {
+        "STUB_PKG_MISSING": "0",
+        "STUB_HW_MATCH": "0"
+      },
+      "expect": {
+        "home/.config/tmux/tmux.conf": "set -ag terminal-features \"xterm-kitty:extkeys\"\n# Pane Controls\nbind -n M-Enter split-window -v -c \"#{pane_current_path}\"\nbind -n M-S-Enter split-window -h -c \"#{pane_current_path}\"\nbind -n M-Escape kill-pane\n\n"
+      },
+      "expect_log": [
+        "fristad-restart-tmux",
+        "fristad-pkg-add gliff"
+      ]
+    },
+    {
+      "name": "2027.01-vconsole",
+      "version": "2027.01",
+      "description": "Non-Latin keyboard layout kept out of mkinitcpio FILES, plus the later plymouth no-op",
+      "target_migrations": ["1784476564.sh", "1791621765.sh"],
+      "env": {
+        "STUB_BOOT_BACKEND": "none"
+      },
+      "expect": {
+        "etc/mkinitcpio.conf.d/fristad_hooks.conf": "HOOKS=(base udev autodetect modconf block filesystems keyboard fsck)\n"
+      },
+      "expect_absent": [
+        "var/lib/fristad/migrations/1784476564.rebuild-pending"
+      ]
+    },
+    {
+      "name": "2027.01-brcmfmac",
+      "version": "2027.01",
+      "description": "Intel Mac Broadcom firmware-supplicant disable appended idempotently",
+      "target_migrations": ["1786391100.sh"],
+      "env": {
+        "STUB_LSPCI_OUTPUT": "14e4:43ba Broadcom Inc. BCM4363"
+      },
+      "expect": {
+        "etc/modprobe.d/brcmfmac.conf": "\n# Broadcom's firmware supplicant and authenticator fail the WPA four-way\n# handshake on Apple hardware, which surfaces as a rejected password. Disable\n# both so wpa_supplicant performs the handshake instead.\noptions brcmfmac feature_disable=0x82000\n"
+      },
+      "expect_log": [
+        "fristad-state set reboot-required"
+      ]
+    },
+    {
+      "name": "2027.01-zram",
+      "version": "2027.01",
+      "description": "zram swappiness tuning applied once the settings drop-in is present",
+      "target_migrations": ["1795509904.sh"],
+      "env": {
+        "STUB_SYSCTL_SWAPPINESS": "100",
+        "STUB_SYSCTL_VFS_PRESSURE": "50"
+      },
+      "expect": {
+        "usr/lib/systemd/zram-generator.conf.d/90-fristad.conf": "[zram0]\ncompression-algorithm = lzo-rle\n"
+      },
+      "expect_log": [
+        "sysctl -q -w vm.swappiness=1"
+      ]
+    },
+    {
+      "name": "2027.01-boot-splash",
+      "version": "2027.01",
+      "description": "Boot splash and greetd packages installed; EFI Direct Boot entry no-op",
+      "target_migrations": ["1795081508.sh", "1795834060.sh"],
+      "expect": {
+        "etc/initcpio/install/fristad-splash": "# Stand-in for the packaged boot splash hook in the fixture root.\n",
+        "var/lib/fristad/migrations/1795834060": ""
+      },
+      "expect_log": [
+        "fristad-pkg-add sway seatd wlroots0.20 greetd",
+        "fristad-theme-set-splash"
+      ]
+    }
+  ]
+}

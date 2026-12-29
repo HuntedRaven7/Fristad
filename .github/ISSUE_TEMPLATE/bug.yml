@@ -1,24 +1,70 @@
-name: Bug
-description: Report a validated bug -- NOT FOR SUPPORT REQUESTS
+name: Bug report
+description: Report a reproducible bug in Fristad (not for support requests)
+title: "[Bug]: "
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Fristad is an independent open source project; please attach reproducible details so the bug can be fixed.
+        Thanks for helping improve Fristad. Use this form only for a reproducible bug; for questions and ideas use [Discussions](https://github.com/HuntedRaven7/Fristad/discussions). Never report a security vulnerability here — use [private GitHub security advisories](https://github.com/HuntedRaven7/Fristad/security/advisories/new).
 
   - type: input
-    id: system-details
+    id: version
+    attributes:
+      label: Fristad version and channel
+      description: Paste the output of `fristad-version` and `fristad-version-channel` (CalVer stable like 2027.01, or testing).
+      placeholder: "2027.01 / stable"
+    validations:
+      required: true
+
+  - type: input
+    id: system
     attributes:
       label: System details
-      placeholder: e.g. AMD 9950X, NVIDIA 5090, Fristad 0.1.0
+      description: CPU, GPU, laptop/desktop model, and whether NVIDIA or Secure Boot is involved.
+      placeholder: e.g. Intel Xeon, NVIDIA RTX 4070, Framework 16, Secure Boot off
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Doctor / debug output
+      description: |
+        Run `fristad-debug --print --no-sudo` and paste the output (also saved to `/tmp/fristad-debug.log`), or attach the log file. Redact any private hostnames or usernames before posting. Include `journalctl -b -p 4..1` if the issue happened at login or during an update.
+      render: text
     validations:
       required: true
 
   - type: textarea
     id: steps
     attributes:
-      label: What's wrong?
-      description: Describe the issue, include steps to recreate it, and attach relevant logs if possible.
+      label: Steps to reproduce
+      description: Numbered steps, the command or UI action that triggers the bug, and what you expected to happen.
     validations:
       required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened
+      description: Exact error message, screenshot, or log excerpt showing the failure.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Did a recent update introduce this?
+      options:
+        - "Yes"
+        - "No"
+        - "Unsure"
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Workaround or snapshot rollback
+      description: Did booting a previous Snapper snapshot or switching channels avoid the problem? Anything else you tried?
