@@ -84,7 +84,7 @@ fristad-base.packages,gliff,fristad-pkgs-only,dropped-oma (#4),— (excluded fro
 fristad-base.packages,gnome-keyring,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,gnome-themes-extra,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,google-chrome,Flatpak,active,Flathub preinstall: com.google.Chrome,AUR 159.0.8154.112-1; in pkgs.fristad.org (159.0.8154.112-1)
-fristad-base.packages,greetd,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.10.3-2 vs fristad 0.10.3-2.1; in pkgs.fristad.org (0.10.3-2.1)
+fristad-base.packages,greetd,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/0.10.3-2 vs fristad 0.10.3-2.1; in pkgs.fristad.org (0.10.3-2.1); settled: stock Arch (#6)
 fristad-base.packages,grim,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,gpu-screen-recorder,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,gum,Arch repo,active,public Arch mirrors (extra),
@@ -93,7 +93,7 @@ fristad-base.packages,gvfs-nfs,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,gvfs-smb,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,herdr,AUR,cut-agent-layer (#13),— (excluded from Fristad),AUR 0.9.5-1; in pkgs.fristad.org (0.9.5-1)
 fristad-base.packages,hype,AUR,dropped-oma (#4),— (excluded from Fristad),AUR 2.0.4-1; in pkgs.fristad.org (0.7.1-2)
-fristad-base.packages,hyprland,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.57.2-2 vs fristad 0.57.2-12.1; in pkgs.fristad.org (0.57.2-12.1)
+fristad-base.packages,hyprland,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/0.57.2-2 vs fristad 0.57.2-12.1; in pkgs.fristad.org (0.57.2-12.1); settled: stock Arch (#6)
 fristad-base.packages,hyprland-guiutils,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,hyprland-preview-share-picker,fristad-pkgs-only,active,Gems: adapt PKGBUILD from omacom/fristad-pkgs,in pkgs.fristad.org (0.3.1.r3.g90ee200-1)
 fristad-base.packages,hyprpicker,Arch repo,active,public Arch mirrors (extra),
@@ -105,7 +105,7 @@ fristad-base.packages,inxi,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,networkmanager,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,jq,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,kernel-modules-hook,Arch repo,active,public Arch mirrors (extra),
-fristad-base.packages,kmscon,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/10.1.0-1 vs fristad 10.1.3-2; in pkgs.fristad.org (10.1.3-2)
+fristad-base.packages,kmscon,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/10.1.0-1 vs fristad 10.1.3-2; in pkgs.fristad.org (10.1.3-2); settled: stock Arch (#6)
 fristad-base.packages,lazygit,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,less,Arch repo,active,public Arch mirrors (core),
 fristad-base.packages,libsecret,Arch repo,active,public Arch mirrors (core),
@@ -165,7 +165,7 @@ fristad-base.packages,ttfx,AUR,dropped-oma (#4),— (excluded from Fristad),AUR 
 fristad-base.packages,qemu-user-static-binfmt,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,qrencode,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,qt6-imageformats,Arch repo,active,public Arch mirrors (extra),
-fristad-base.packages,quickshell,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.3.2-1 vs fristad 0.3.2.r7.g2b4501a-15; in pkgs.fristad.org (0.3.2.r7.g2b4501a-15)
+fristad-base.packages,quickshell,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/0.3.2-1 vs fristad 0.3.2.r7.g2b4501a-15; in pkgs.fristad.org (0.3.2.r7.g2b4501a-15); settled: stock Arch (#6)
 fristad-base.packages,ripgrep,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,rtkit,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,ruby,Arch repo,active,public Arch mirrors (extra),
@@ -198,7 +198,7 @@ fristad-base.packages,whois,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,wireless-regdb,Arch repo,active,public Arch mirrors (core),
 fristad-base.packages,wireplumber,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,wl-clipboard,Arch repo,active,public Arch mirrors (extra),
-fristad-base.packages,wlroots0.20,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.20.2-1 vs fristad 0.20.2-1.2; in pkgs.fristad.org (0.20.2-1.2)
+fristad-base.packages,wlroots0.20,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/0.20.2-1 vs fristad 0.20.2-1.2; in pkgs.fristad.org (0.20.2-1.2); settled: stock Arch (#6)
 fristad-base.packages,wtype,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,woff2-font-awesome,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,xdg-desktop-portal-gtk,Arch repo,active,public Arch mirrors (extra),
@@ -207,7 +207,7 @@ fristad-base.packages,xdg-terminal-exec,Arch repo,active,public Arch mirrors (ex
 fristad-base.packages,xdg-user-dirs,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,xorg-xrandr,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,yay,AUR,replaced-by-paru (#6),— (excluded from Fristad),AUR 13.1.1-1; in pkgs.fristad.org (13.1.0-1)
-fristad-base.packages,yt-dlp,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/2026.11.23-1 vs fristad 2026.12.12-1; in pkgs.fristad.org (2026.12.12-1)
+fristad-base.packages,yt-dlp,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/2026.11.23-1 vs fristad 2026.12.12-1; in pkgs.fristad.org (2026.12.12-1); settled: stock Arch (#6)
 fristad-base.packages,zbar,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,zoxide,Arch repo,active,public Arch mirrors (extra),
 fristad-other-aarch64.packages,vulkan-panfrost,Arch repo,cut-arm (#13),— (excluded from Fristad),
@@ -234,7 +234,7 @@ fristad-other-aarch64.packages,asus-zenbook-14-ux3480qa-audio,fristad-pkgs-only,
 fristad-other-aarch64.packages,asus-zenbook-a14-ux3407na-support,fristad-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.fristad.org; ARM/family repo or upstream-only
 fristad-other-aarch64.packages,asus-zenbook-a16-firmware,fristad-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.fristad.org; ARM/family repo or upstream-only
 fristad-other-aarch64.packages,asus-zenbook-a16-support,fristad-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.fristad.org; ARM/family repo or upstream-only
-fristad-other.packages,intel-media-driver,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/26.3.5-1 vs fristad 26.3.5-1.1; in pkgs.fristad.org (26.3.5-1.1)
+fristad-other.packages,intel-media-driver,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/26.3.5-1 vs fristad 26.3.5-1.1; in pkgs.fristad.org (26.3.5-1.1); settled: stock Arch (#6)
 fristad-other.packages,libva-intel-driver,Arch repo,active,public Arch mirrors (extra),
 fristad-other.packages,libva-nvidia-driver,Arch repo,active,public Arch mirrors (extra),
 fristad-other.packages,libvpl,Arch repo,active,public Arch mirrors (extra),
@@ -245,12 +245,12 @@ fristad-other.packages,amdsmi,Arch repo,active,public Arch mirrors (extra),
 fristad-other.packages,rocminfo,Arch repo,active,public Arch mirrors (extra),
 fristad-other.packages,rocm-smi-lib,Arch repo,active,public Arch mirrors (extra),
 fristad-other.packages,linux-fristad-nvidia-open,fristad-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.fristad.org (1:7.3.11-1)
-fristad-other.packages,nvidia-utils,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/620.73.04-1 vs fristad 620.85.02-2; in pkgs.fristad.org (620.85.02-2)
+fristad-other.packages,nvidia-utils,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/620.73.04-1 vs fristad 620.85.02-2; in pkgs.fristad.org (620.85.02-2); settled: stock Arch (#6)
 fristad-other.packages,linux-fristad-nvidia-580xx,fristad-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.fristad.org (1:7.3.11-1)
 fristad-other.packages,nvidia-580xx-dkms,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from fristad-pkgs),AUR 580.196.11-3; in pkgs.fristad.org (580.196.11-4)
 fristad-other.packages,nvidia-580xx-utils,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from fristad-pkgs),AUR 580.196.11-3; in pkgs.fristad.org (580.196.11-4)
 fristad-other.packages,nvidia-container-toolkit,Arch repo,active,public Arch mirrors (extra),
-fristad-other.packages,intel-lpmd,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.1.0-4 vs fristad 0.1.1.r0.gb35a559-2; in pkgs.fristad.org (0.1.1.r0.gb35a559-2)
+fristad-other.packages,intel-lpmd,Arch repo,active,public Arch mirrors (extra),upstream override: Arch extra/0.1.0-4 vs fristad 0.1.1.r0.gb35a559-2; in pkgs.fristad.org (0.1.1.r0.gb35a559-2); settled: stock Arch (#6)
 fristad-other.packages,thermald,Arch repo,active,public Arch mirrors (extra),
 fristad-other.packages,sof-firmware,Arch repo,active,public Arch mirrors (extra),
 fristad-other.packages,intel-ipu7-camera,fristad-pkgs-only,active,Gems: adapt PKGBUILD from omacom/fristad-pkgs,in pkgs.fristad.org (1.0.6-7)

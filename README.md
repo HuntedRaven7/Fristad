@@ -28,17 +28,37 @@ The imported Fristad code is MIT-licensed; see `LICENSE` (copyright David Heinem
 
 An official Fristad installer ISO does not exist yet; it comes in a later phase. Until then, the supported v1 install path is a manual install on top of a fresh Arch Linux base:
 
-1. Boot a current Arch Linux live medium and install a minimal Arch base on a btrfs root with an EFI system partition. Set up LUKS encryption if you want it, create your non-root owner user (with `sudo` access), and boot into the installed system with network access.
-2. Configure `/etc/pacman.d/mirrorlist` from the [public Arch mirrors](https://archlinux.org/mirrors/). Import the published Gems signing key with `pacman-key`, add the Gems `stable` repository to `/etc/pacman.conf`, and install `fristad-keyring` so pacman trusts Fristad packages on future updates. Fristad does not operate its own Arch mirror.
-3. Install the Fristad core packages from Gems stable: `fristad`, `fristad-settings`, and `fristad-keyring`. The `fristad` package provides the desktop tree under `/usr/share/fristad` and sets `FRISTAD_PATH`.
-4. Run the root system setup for your owner user:
+1. Boot a current Arch Linux live medium and install a minimal Arch base on a btrfs root with an EFI system partition. Set up LUKS encryption if you want it, create your non-root owner user (with `sudo` access), and boot into the installed system with network access. Configure `/etc/pacman.d/mirrorlist` from the [public Arch mirrors](https://archlinux.org/mirrors/). Fristad does not operate its own Arch mirror.
+2. Import the published Gems signing key (fingerprint `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`) so pacman trusts the signed `gems.db` database:
+
+   ```bash
+   curl -fsSL https://edward.tarxz.zip/gems/repo.gpg.asc -o /tmp/gems-key.asc
+   sudo pacman-key --add /tmp/gems-key.asc
+   sudo pacman-key --lsign-key 652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7
+   ```
+
+3. Add the Gems `stable` repository above `[core]` in `/etc/pacman.conf` (`sudoedit /etc/pacman.conf`), then install the Fristad core packages from Gems stable:
+
+   ```ini
+   [gems]
+   SigLevel = Required DatabaseOptional
+   Server = https://edward.tarxz.zip/gems/arch/stable
+   ```
+
+   ```bash
+   sudo pacman -Sy
+   sudo pacman -S fristad-keyring fristad-settings fristad
+   ```
+
+   `fristad-keyring` keeps the Gems signing key trusted on future updates, and `fristad` provides the desktop tree under `/usr/share/fristad` and sets `FRISTAD_PATH`.
+4. Run the root system setup for your owner user (replace `<your-user>` with the non-root user you created):
 
    ```bash
    sudo fristad apply system --install-user <your-user> --first-install
    ```
 
    This applies system configuration, hardware fixups (including NVIDIA when detected), greetd autologin, Snapper snapshots, and the default package set including the Chrome, Gradia, and Discord Flatpaks.
-5. Reboot and log in to the Hyprland desktop.
+5. Reboot and log in to the Hyprland desktop, then run `ujust update` to take a Snapper snapshot and bring the system up to date.
 
 ## Updating
 
