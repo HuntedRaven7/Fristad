@@ -1,0 +1,74 @@
+name: Previews and completions
+
+# Theme previews are the storefront for bundled themes, and shell completions
+# make the fristad-* command surface and ujust catalogue discoverable. Regenerate
+# previews in CI and fail on visual drift; check generated completions too.
+# Pixel data is compared rather than raw PNG bytes because ImageMagick writes
+# creation timestamps into PNG metadata.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preview-check:
+    name: Regenerate previews and verify completions
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install image and shell tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends imagemagick fontconfig fonts-liberation zsh fish
+      - name: Regenerate theme previews
+        run: python3 scripts/generate-theme-wallpapers.py --preview-only
+      - name: Fail on preview drift
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          def pixels(data):
+              return hashlib.sha256(subprocess.check_output(["magick", "png:-", "RGB:-"], input=data)).hexdigest()
+
+          drifted = []
+          missing = []
+          for theme in sorted(p for p in Path("themes").iterdir() if (p / "colors.toml").is_file()):
+              rel = f"{theme.name}/preview.png"
+              regenerated = theme / "preview.png"
+              if not regenerated.is_file():
+                  missing.append(rel)
+                  continue
+              committed = subprocess.check_output(["git", "show", f"HEAD:themes/{rel}"])
+              if pixels(committed) != pixels(regenerated.read_bytes()):
+                  drifted.append(rel)
+
+          if missing or drifted:
+              for rel in missing:
+                  print(f"::error::missing committed preview: themes/{rel}")
+              for rel in drifted:
+                  print(f"::error::stale preview: themes/{rel}")
+              print("Run: python3 scripts/generate-theme-wallpapers.py --preview-only")
+              sys.exit(1)
+          print("All theme previews match their committed pixel data.")
+          PY
+      - name: Check generated completions
+        run: |
+          python3 scripts/generate-completions.py --check
+          bash -n completions/fristad.bash
+          zsh -n completions/fristad.zsh
+          fish -n completions/fristad.fish
