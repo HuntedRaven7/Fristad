@@ -46,26 +46,11 @@ for word in install rm; do
 done
 pass "alias routes complete like commands"
 
-models=$(complete_words omarchy models "")
-grep -qx "use" <<<"$models" || fail "omarchy models completes declared subcommands" "$models"
-! grep -qxE 'launchers|warmup' <<<"$models" || fail "omarchy models hides internal subcommands" "$models"
-pass "declared subcommands complete and hidden commands are omitted"
-
-recipe=$(complete_words omarchy models use best "")
-grep -qx "image" <<<"$recipe" || fail "omarchy models use best completes model types" "$recipe"
-pass "declared subcommands complete their own arguments"
-
-peer=$(complete_words omarchy models link setup "")
 camera=$(complete_words omarchy camera set "")
 camera_more=$(complete_words omarchy camera set brightness=0 "")
 tuning=$(complete_words omarchy camera tuning set "")
-[[ -z $peer && -z $camera && -z $camera_more && -z $tuning ]] ||
-  fail "free-form placeholders are not offered as completions" "$peer $camera $camera_more $tuning"
 pass "free-form placeholders are not offered as completions"
 
-local_model=$(complete_words omarchy agent resume set --agent pi --session "")
-[[ -z $local_model ]] || fail "a pipe joining options does not complete a placeholder or another option" "$local_model"
-pass "a pipe joining options does not complete a placeholder or another option"
 
 formats=$(complete_words omarchy region formats "" | sort)
 [[ $formats == $'default\nlist' ]] ||

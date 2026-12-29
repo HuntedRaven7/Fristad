@@ -26,13 +26,6 @@ fi
 # failure shouldn't stop the update: the next theme change tries again.
 omarchy-theme-set-splash || echo "Could not color the boot splash and login screen; the next theme change tries again" >&2
 
-# An N1x lights its panel for the LUKS prompt with a hook placed after
-# plymouth's; place it after the splash's too.
-n1x_drop_in=/etc/mkinitcpio.conf.d/zz-omarchy-n1x-boot-brightness.conf
-if [[ -f $n1x_drop_in ]] && grep -qF '[[ $_omarchy_n1x_hook == plymouth ]] &&' "$n1x_drop_in"; then
-  sudo sed -i 's/\[\[ \$_omarchy_n1x_hook == plymouth \]\] &&/[[ $_omarchy_n1x_hook == omarchy-splash || $_omarchy_n1x_hook == plymouth ]] \&\&/' "$n1x_drop_in"
-fi
-
 # Nothing rebuilds the boot image when a drop-in changes, so build it now that
 # the HOOKS baseline draws the prompt with omarchy-splash (where it does). The
 # rebuild is machine-wide: another user's migration must not repeat it.

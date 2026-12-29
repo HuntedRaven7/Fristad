@@ -999,6 +999,7 @@ configure_timezone() {
       ln -sf "/usr/share/zoneinfo/$timezone" /etc/localtime 2>&1 || true
   fi
   configure_wireless_regdom
+}
 # The install's hardware step found only the UTC placeholder, which names no
 # country, so the wireless regulatory domain comes from the owner's timezone
 # here. No reboot follows setup, so the radios get it now the way udev applies

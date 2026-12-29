@@ -488,31 +488,14 @@ first_gpg_line=$(grep -nE $'^sudo\tgpg\t' "$log_file" | cut -d: -f1 | head -1 ||
   fail "update-keyring runs pacman-key --init before gpg when /etc/pacman.d/gnupg is missing" "$(cat "$log_file")"
 pass "update-keyring runs pacman-key --init before gpg when /etc/pacman.d/gnupg is missing"
 
-# An aarch64 machine keeps Arch Linux ARM's keyring current alongside Arch's.
-: >"$log_file"
-rm -f "$test_tmp/list-calls"
-for platform in aarch64-apple aarch64; do
-  : >"$log_file"
-  rm -f "$test_tmp/list-calls"
-  KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=$platform run_keyring >"$test_tmp/arm.out"
-  grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tarchlinuxarm-keyring$' "$log_file" ||
-    fail "update-keyring also refreshes Arch Linux ARM's keyring on $platform" "$(cat "$log_file")"
-done
-: >"$log_file"
-rm -f "$test_tmp/list-calls"
-KEYRING_TEST_ARM=1 run_keyring >"$test_tmp/x86.out"
-grep -Eq $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring$' "$log_file" ||
-  fail "x86 refreshes only Arch's keyring, even with Arch Linux ARM's installed" "$(cat "$log_file")"
-pass "aarch64 machines also refresh Arch Linux ARM's keyring where it is installed, x86 never"
-
 # The platform package's list adds the installed keyrings it names, such as a
 # platform repository's own, with no platform branch here.
-printf '%s\n' '# Example' '' example-keyring archlinuxarm-keyring other-keyring example-keyring >"$platform_keyrings"
+printf '%s\n' '# Example' '' example-keyring other-keyring example-keyring >"$platform_keyrings"
 printf 'final-keyring' >>"$platform_keyrings"
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64-apple KEYRING_TEST_INSTALLED="example-keyring final-keyring" KEYRING_TEST_SYNC="example-keyring final-keyring other-keyring archlinuxarm-keyring" run_keyring >"$test_tmp/platform.out"
-grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tarchlinuxarm-keyring\texample-keyring\tfinal-keyring$' "$log_file" ||
+KEYRING_TEST_INSTALLED="example-keyring final-keyring" KEYRING_TEST_SYNC="example-keyring final-keyring other-keyring" run_keyring >"$test_tmp/platform.out"
+grep -Eq $'^sudo\tpacman\t-S\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\texample-keyring\tfinal-keyring$' "$log_file" ||
   fail "update-keyring refreshes the installed keyrings the platform names, once each" "$(cat "$log_file")"
 pass "update-keyring refreshes the installed keyrings the platform names, once each"
 
@@ -626,78 +609,6 @@ if grep -F "Keys are correct" "$test_tmp/verify.out" >/dev/null; then
   fail "update-keyring fails when the final key check fails" "$(cat "$test_tmp/verify.out")"
 fi
 pass "update-keyring fails when the final key check fails"
-
-# x86 never asks after Arch Linux ARM's key.
-: >"$log_file"
-rm -f "$test_tmp/list-calls"
-KEYRING_TEST_ALARM_TRUST= run_keyring >"$test_tmp/x86-alarm.out"
-if grep -Eq "archlinuxarm|$alarm_key" "$log_file"; then
-  fail "update-keyring leaves Arch Linux ARM's key alone on x86" "$(cat "$log_file")"
-fi
-pass "update-keyring leaves Arch Linux ARM's key alone on x86"
-
-# aarch64 with the key trusted: nothing is bootstrapped again.
-: >"$log_file"
-rm -f "$test_tmp/list-calls"
-KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64 run_keyring >"$test_tmp/arm-ok.out"
-if grep -Eq $'pacman-key\t--(populate|add|lsign-key)\t(archlinuxarm|'"$alarm_key"'|.*/'"$alarm_key"'\.asc)' "$log_file"; then
-  fail "update-keyring does not re-bootstrap a trusted Arch Linux ARM key" "$(cat "$log_file")"
-fi
-pass "update-keyring does not re-bootstrap a trusted Arch Linux ARM key"
-
-# aarch64, package installed but never populated: populate it from the package
-# before the refresh, whose packages that key signs.
-: >"$log_file"
-rm -f "$test_tmp/list-calls"
-KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64 KEYRING_TEST_ALARM_TRUST= run_keyring >"$test_tmp/arm-populate.out"
-grep -F "Keys are correct" "$test_tmp/arm-populate.out" >/dev/null ||
-  fail "update-keyring populates an installed Arch Linux ARM keyring" "$(cat "$test_tmp/arm-populate.out")"
-populate_line=$(grep -nE $'^sudo\tpacman-key\t--populate\tarchlinuxarm$' "$log_file" | cut -d: -f1 || true)
-refresh_line=$(grep -nE $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tarchlinuxarm-keyring$' "$log_file" | cut -d: -f1 || true)
-[[ -n $populate_line && -n $refresh_line ]] && (( populate_line < refresh_line )) ||
-  fail "update-keyring populates an installed Arch Linux ARM keyring before the refresh" "$(cat "$log_file")"
-pass "update-keyring populates an installed Arch Linux ARM keyring before the refresh"
-
-# aarch64, package missing and the key only imported by pacman's prompt: add
-# the copy Omarchy ships, sign it, then install the package with the refresh.
-: >"$log_file"
-rm -f "$test_tmp/list-calls"
-KEYRING_TEST_PLATFORM=aarch64 KEYRING_TEST_ALARM_TRUST=- run_keyring >"$test_tmp/arm-recv.out"
-grep -F "Keys are correct" "$test_tmp/arm-recv.out" >/dev/null ||
-  fail "update-keyring bootstraps a missing Arch Linux ARM keyring" "$(cat "$test_tmp/arm-recv.out")"
-for expected in $'^sudo\tpacman-key\t--add\t'"$ROOT/default/pacman/keys/$alarm_key"'\.asc$' \
-  $'^sudo\tpacman-key\t--lsign-key\t'"$alarm_key"'$' \
-  $'^sudo\tpacman\t-Sy\t--needed\t--noconfirm\tarchlinux-keyring\tomarchy-keyring\tarchlinuxarm-keyring$'; do
-  grep -Eq "$expected" "$log_file" ||
-    fail "update-keyring bootstraps a missing Arch Linux ARM keyring" "$(cat "$log_file")"
-done
-pass "update-keyring bootstraps a missing Arch Linux ARM keyring"
-
-# A key that cannot be added stops before signing anything or touching
-# archlinux-keyring.
-: >"$log_file"
-rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_PLATFORM=aarch64 KEYRING_TEST_ALARM_TRUST= KEYRING_TEST_ALARM_ADD_STATUS=1 \
-  run_keyring >"$test_tmp/arm-recv-fail.out" 2>&1; then
-  fail "update-keyring fails when the Arch Linux ARM key cannot be added"
-fi
-if grep -Eq $'lsign-key\t'"$alarm_key"$'|\tarchlinux-keyring(\t|$)' "$log_file"; then
-  fail "update-keyring fails when the Arch Linux ARM key cannot be added" "$(cat "$log_file")"
-fi
-pass "update-keyring fails when the Arch Linux ARM key cannot be added"
-
-# A key that is present but still not trusted at the end must not pass: that
-# is the state pacman reports as "unknown trust".
-: >"$log_file"
-rm -f "$test_tmp/list-calls"
-if KEYRING_TEST_ARM=1 KEYRING_TEST_PLATFORM=aarch64 KEYRING_TEST_ALARM_TRUST=- KEYRING_TEST_ALARM_FIX=- \
-  run_keyring >"$test_tmp/arm-untrusted.out" 2>&1; then
-  fail "update-keyring fails while the Arch Linux ARM key is untrusted"
-fi
-if grep -F "Keys are correct" "$test_tmp/arm-untrusted.out" >/dev/null; then
-  fail "update-keyring fails while the Arch Linux ARM key is untrusted" "$(cat "$test_tmp/arm-untrusted.out")"
-fi
-pass "update-keyring fails while the Arch Linux ARM key is untrusted"
 
 [[ ! -s $test_tmp/unexpected ]] || fail "update-keyring calls pacman only to look up a platform keyring" "$(cat "$test_tmp/unexpected")"
 pass "update-keyring calls pacman only to look up a platform keyring, after a sync"
@@ -846,11 +757,6 @@ pass "update-keyring --local repairs untrusted Arch and Omarchy keyrings offline
 
 : >"$log_file"
 rm -f "$test_tmp/list-calls"
-KEYRING_TEST_PLATFORM=aarch64 KEYRING_TEST_ARM=1 KEYRING_TEST_ALARM_TRUST=- run_keyring --local >"$test_tmp/local-arm.out" 2>&1 ||
-  fail "update-keyring --local populates an untrusted Arch Linux ARM keyring on aarch64" "$(cat "$test_tmp/local-arm.out")"
-grep -Fq $'sudo\t-n\tpacman-key\t--populate\tarchlinuxarm' "$log_file" ||
-  fail "update-keyring --local did not populate archlinuxarm on aarch64" "$(cat "$log_file")"
-pass "update-keyring --local populates an untrusted Arch Linux ARM keyring on aarch64"
 
 : >"$log_file"
 rm -f "$test_tmp/list-calls"

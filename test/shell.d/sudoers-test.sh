@@ -17,7 +17,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 # drop-in needs a row: the grant it carries is reviewed here or nowhere.
 declare -A expected=(
   [omarchy-chromium-claude]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-install-chromium-claude ""'
-  [omarchy-dns]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-dns Cloudflare, /usr/bin/omarchy-dns Google, /usr/bin/omarchy-dns AliDNS, /usr/bin/omarchy-dns DHCP'
+  [omarchy-dns]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-dns Cloudflare, /usr/bin/omarchy-dns Google, /usr/bin/omarchy-dns DHCP'
   [omarchy-locale-generate]="%wheel ALL=(root) NOPASSWD: $(jq -rs 'add | keys | map("/usr/bin/omarchy-locale-generate " + .) | join(", ")' "$registry" "$ROOT/default/i18n/regions.json")"
   [omarchy-network-speedtest]='%wheel ALL=(root) NOPASSWD: /usr/bin/iw ^dev [A-Za-z0-9_][A-Za-z0-9_.-]* scan abort$'
   [omarchy-passwd-tries]='Defaults passwd_tries=10'

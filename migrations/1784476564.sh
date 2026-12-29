@@ -30,8 +30,6 @@ rebuild=()
 backends=$(omarchy-boot-backend --managed 2>/dev/null || true)
 if [[ -n $backends && $backends != "none" ]]; then
   rebuild=(omarchy-boot-rebuild)
-elif omarchy-hw-aarch64-apple && [[ -x $mkinitcpio_cmd ]]; then
-  rebuild=("$mkinitcpio_cmd" -P)
 fi
 
 if (( needs_edit )); then

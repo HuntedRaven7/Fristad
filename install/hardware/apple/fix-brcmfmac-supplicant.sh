@@ -19,13 +19,6 @@
 # from the T2 era on. The BCM4360 in 2013-2015 Macs is deliberately absent: it
 # runs the out-of-tree wl driver, which never reads a brcmfmac option.
 #
-# Apple Silicon is excluded even though its BCM4387 is in that list: there the
-# firmware supplicant is what works, and disabling it makes firmware commands
-# time out and breaks scanning entirely.
-if omarchy-hw-aarch64-apple; then
-  return 0
-fi
-
 sys_vendor="$(cat /sys/class/dmi/id/sys_vendor 2>/dev/null || true)"
 
 if omarchy-hw-pci 106b:1801 106b:1802 ||

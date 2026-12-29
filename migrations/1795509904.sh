@@ -26,9 +26,9 @@ if [[ $cur_swappiness == "1" && $cur_vfs_pressure != "50" ]] && (( zram_ready ==
   exit 0
 fi
 
-# Apply only the two sysctl keys this update changes so later drop-ins (such as
-# zz-omarchy-gb10-memory.conf) keep their live values. Fail if sudo or sysctl
-# fails so the migration stays pending instead of being marked complete.
+# Apply only the two sysctl keys this update changes so later drop-ins keep
+# their live values. Fail if sudo or sysctl fails so the migration stays
+# pending instead of being marked complete.
 sysctl_updates=()
 if [[ $cur_swappiness != "1" ]]; then
   sysctl_updates+=(vm.swappiness=1)

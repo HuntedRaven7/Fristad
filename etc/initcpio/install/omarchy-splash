@@ -67,7 +67,7 @@ build() {
   # I2C/SMBus controllers they sit on, and Intel pinctrl for their GPIO IRQs.
   # Combine into one pattern so all_modules scans /usr/lib/modules once.
   add_checked_modules \
-    '/drivers/(hid/(i2c-hid|intel-thc-hid)/|input/(mouse|rmi4)/|mfd/intel-lpss|dma/idma64|i2c/busses/i2c-(designware|i801|piix4|amd-mp2|qcom-geni)|pinctrl/intel/)'
+    '/drivers/(hid/(i2c-hid|intel-thc-hid)/|input/(mouse|rmi4)/|mfd/intel-lpss|dma/idma64|i2c/busses/i2c-(designware|i801|piix4|amd-mp2)|pinctrl/intel/)'
 
   # The font a shown password is drawn in (ui/Splash.qml), at its own path.
   if [[ -f $font ]]; then

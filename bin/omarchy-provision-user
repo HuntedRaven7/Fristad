@@ -116,7 +116,7 @@ XDG_CURRENT_DESKTOP= xdg-mime default google-chrome.desktop \
 if (( first_install )); then
   mkdir -p "$state_dir/migrations"
   # One touch for all of them: a basename and a touch per migration were over
-  # 500 processes, 1.4s on an N1x.
+  # 500 processes.
   migrations=("$OMARCHY_PATH"/migrations/*.sh)
   if [[ -f ${migrations[0]} ]]; then
     migrations=("${migrations[@]##*/}")

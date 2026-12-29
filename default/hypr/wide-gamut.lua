@@ -1,15 +1,15 @@
--- On Apple Silicon, Apple's wide-gamut displays show sRGB oversaturated: the
--- built-in panel, the Pro Display XDR, the Studio Display and the Studio XDR.
--- macOS matches colors to them itself, so the Mac's display controller sends
--- their native gamut, and Asahi's driver has no Colorspace property to say the
--- signal is sRGB. Have Hyprland map sRGB into the gamut their EDID reports,
+-- Apple's wide-gamut displays (the Pro Display XDR, the Studio Display and the
+-- Studio XDR) show sRGB oversaturated when the display controller sends their
+-- native gamut with no Colorspace property to say the signal is sRGB. Have
+-- Hyprland map sRGB into the gamut their EDID reports,
 -- and keep it from signalling a wide gamut: it labels that gamut BT.2020, so
 -- it would otherwise ask the display for BT.2020, which a display or the
 -- kernel can turn down, leaving the screen black. Other monitors get sRGB,
 -- Hyprland's default: they map the signal themselves, and mapping it twice
 -- washes the colors out.
 --
--- A workaround for the Asahi display driver: remove it once that handles color.
+-- A workaround for displays whose controller sends native gamut without
+-- saying the signal is sRGB.
 --
 -- Every monitor rule goes through hl.monitor, from the config and from the
 -- bin/ commands' hyprctl eval alike, so wrap it. The rule for every monitor
@@ -192,88 +192,86 @@ local function decided(output)
   return edid_default and "default" or cm
 end
 
-if o.shell_succeeds(o.shell_quote(paths.omarchy_path .. "/bin/omarchy-hw-aarch64-apple")) then
-  local monitor = hl.monitor
+local monitor = hl.monitor
 
-  local function apply(rule)
-    local output = rule.output
-    if rule.cm ~= nil then
-      chosen[output] = rule.cm
-      return monitor(copy(rule, user_output(output), rule.cm, false))
-    end
-    local cm, edid_default = cm_for(output)
-    given[output] = edid_default and "default" or cm
-    return monitor(copy(rule, user_output(output), cm, edid_default))
+local function apply(rule)
+  local output = rule.output
+  if rule.cm ~= nil then
+    chosen[output] = rule.cm
+    return monitor(copy(rule, user_output(output), rule.cm, false))
   end
-
-  -- Copies the rules for every monitor, merged as Hyprland merges them.
-  local function send_copy(output)
-    copied[output] = true
-    return monitor(copy(shared, output, shared.cm or "edid", shared.cm == nil))
-  end
-
-  hl.monitor = function(rule)
-    if type(rule) ~= "table" or type(rule.output) ~= "string" then
-      return monitor(rule)
-    end
-
-    local output = rule.output
-    if output ~= "" then
-      -- hl.monitor merges into the output's existing rule, so the replay does
-      -- too: an earlier mode survives a later call that sets only the scale.
-      local entry = {}
-      for i, earlier in ipairs(named) do
-        if earlier.output == output then
-          entry = table.remove(named, i)
-          break
-        end
-      end
-      for key, value in pairs(rule) do
-        entry[key] = value
-      end
-      named[#named + 1] = entry
-      return apply(entry)
-    end
-
-    shared = shared or {}
-    for key, value in pairs(rule) do
-      shared[key] = value
-    end
-    local result = apply(shared)
-    for _, output in ipairs(panel_outputs()) do
-      send_copy(output)
-    end
-    for _, prefix in ipairs(apple_displays) do
-      send_copy(copy_output(prefix))
-    end
-    for _, earlier in ipairs(named) do
-      apply(earlier)
-    end
-    return result
-  end
-
-  -- A rule loaded before its monitor was plugged in couldn't see which
-  -- display it was for, so check again when one arrives. Hyprland moves a
-  -- re-sent rule to the end, so once one changes, every rule after it is
-  -- re-sent too and the order that decides which wins stays the same. A
-  -- built-in panel connected after the rules loaded gets its copy first.
-  hl.on("monitor.added", function(added)
-    local name = added and added.name
-    local description = added and added.description or ""
-    local changed = false
-    for _, output in ipairs(shared and panel_outputs() or {}) do
-      if not copied[output] then
-        send_copy(output)
-        changed = true
-      end
-    end
-    for _, rule in ipairs(named) do
-      local prefix = desc_prefix(rule.output)
-      local matches = rule.output == name or (prefix and starts_with(description, prefix))
-      if changed or (matches and rule.cm == nil and decided(rule.output) ~= given[rule.output]) then
-        changed = true
-        apply(rule)
-      end
-    end
-  end)
+  local cm, edid_default = cm_for(output)
+  given[output] = edid_default and "default" or cm
+  return monitor(copy(rule, user_output(output), cm, edid_default))
 end
+
+-- Copies the rules for every monitor, merged as Hyprland merges them.
+local function send_copy(output)
+  copied[output] = true
+  return monitor(copy(shared, output, shared.cm or "edid", shared.cm == nil))
+end
+
+hl.monitor = function(rule)
+  if type(rule) ~= "table" or type(rule.output) ~= "string" then
+    return monitor(rule)
+  end
+
+  local output = rule.output
+  if output ~= "" then
+    -- hl.monitor merges into the output's existing rule, so the replay does
+    -- too: an earlier mode survives a later call that sets only the scale.
+    local entry = {}
+    for i, earlier in ipairs(named) do
+      if earlier.output == output then
+        entry = table.remove(named, i)
+        break
+      end
+    end
+    for key, value in pairs(rule) do
+      entry[key] = value
+    end
+    named[#named + 1] = entry
+    return apply(entry)
+  end
+
+  shared = shared or {}
+  for key, value in pairs(rule) do
+    shared[key] = value
+  end
+  local result = apply(shared)
+  for _, output in ipairs(panel_outputs()) do
+    send_copy(output)
+  end
+  for _, prefix in ipairs(apple_displays) do
+    send_copy(copy_output(prefix))
+  end
+  for _, earlier in ipairs(named) do
+    apply(earlier)
+  end
+  return result
+end
+
+-- A rule loaded before its monitor was plugged in couldn't see which
+-- display it was for, so check again when one arrives. Hyprland moves a
+-- re-sent rule to the end, so once one changes, every rule after it is
+-- re-sent too and the order that decides which wins stays the same. A
+-- built-in panel connected after the rules loaded gets its copy first.
+hl.on("monitor.added", function(added)
+  local name = added and added.name
+  local description = added and added.description or ""
+  local changed = false
+  for _, output in ipairs(shared and panel_outputs() or {}) do
+    if not copied[output] then
+      send_copy(output)
+      changed = true
+    end
+  end
+  for _, rule in ipairs(named) do
+    local prefix = desc_prefix(rule.output)
+    local matches = rule.output == name or (prefix and starts_with(description, prefix))
+    if changed or (matches and rule.cm == nil and decided(rule.output) ~= given[rule.output]) then
+      changed = true
+      apply(rule)
+    end
+  end
+end)

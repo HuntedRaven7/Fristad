@@ -1,9 +1,4 @@
-# The NVIDIA N1x laptop's on-package GPU (10de:2e06) is handled by
-# install/hardware/n1x.sh: whether the GPU may drive the panel depends on the
-# system firmware and on the DKMS build, and there are no 32-bit libraries.
-if omarchy-hw-aarch64-n1x; then
-  echo "NVIDIA N1x platform detected; GPU driver policy is owned by hardware/n1x.sh"
-elif omarchy-hw-nvidia; then
+if omarchy-hw-nvidia; then
   # No 32-bit libraries here. Only Steam and the other game launchers run
   # 32-bit code, and their installers add the driver's
   # (omarchy-install-gaming-gpu-lib32). Installed with the driver, they and
@@ -13,7 +8,7 @@ elif omarchy-hw-nvidia; then
   if omarchy-hw-nvidia-gsp; then
     has_gsp=1
     PACKAGES=(linux-omarchy-nvidia-open nvidia-utils libva-nvidia-driver)
-  elif omarchy-hw-nvidia-without-gsp && omarchy-hw-x86; then
+  elif omarchy-hw-nvidia-without-gsp; then
     installed_r580=()
     for pkg in nvidia-580xx-dkms linux-omarchy-nvidia-580xx linux-omarchy-eevdf-nvidia-580xx linux-omarchy-muqss-nvidia-580xx; do
       if omarchy-pkg-present "$pkg"; then
@@ -36,9 +31,6 @@ elif omarchy-hw-nvidia; then
     exit 0
   fi
 
-  # Local models run in Podman, which reaches the GPU through the CDI spec the
-  # container toolkit writes.
-  PACKAGES+=(nvidia-container-toolkit)
 
   OMARCHY_PKG_DEFER=1 omarchy-pkg-add "${PACKAGES[@]}"
 

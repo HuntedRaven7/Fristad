@@ -46,11 +46,7 @@ else
   ESP="" BOOT="" PARTITIONS_ERROR=${partitions:-omarchy-boot-partitions failed}
 fi
 # The EFI architecture names the loader and the firmware's fallback path.
-if omarchy-hw-aarch64; then
-  EFI_ARCH=aa64
-else
-  EFI_ARCH=x64
-fi
+EFI_ARCH=x64
 LOADER_SOURCE=/usr/lib/systemd/boot/efi/systemd-boot$EFI_ARCH.efi
 LOADER_PATH="\\EFI\\systemd\\systemd-boot$EFI_ARCH.efi"
 FALLBACK=EFI/BOOT/BOOT${EFI_ARCH^^}.EFI
@@ -274,11 +270,7 @@ esp_space_needed() {
 # --available asks only this, without root, so the menu offers the switch
 # wherever it could ever happen and --check explains the rest.
 machine_fits() {
-  if omarchy-hw-aarch64-apple; then
-    problem "Apple Silicon boots through m1n1 and its own platform package, not Limine."
-  elif ! omarchy-hw-x86 && ! omarchy-hw-aarch64; then
-    problem "Only x86 and aarch64 machines move to systemd-boot."
-  fi
+  omarchy-hw-x86 || problem "Fristad runs on x86_64 only."
   [[ -d /sys/firmware/efi ]] || problem "This machine boots in BIOS mode; systemd-boot needs UEFI."
   if grep -qi apple /sys/class/dmi/id/sys_vendor 2>/dev/null || omarchy-pkg-present linux-t2; then
     problem "Intel Macs keep Limine: their firmware needs testing with systemd-boot first."

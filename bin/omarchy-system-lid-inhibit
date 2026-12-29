@@ -6,8 +6,8 @@
 
 # systemd-logind treats a closed lid as docked only when an external display is
 # on a connector type it lists (HDMI, DisplayPort, DVI, VGA...). USB-C displays
-# arrive on "USB" connectors on Apple Silicon, and on "Unknown" ones from drivers
-# with no type for theirs (nvidia-drm before 615.78.08-3 on the N1x). Left alone,
+# arrive on "Unknown" connectors from drivers
+# with no type for theirs. Left alone,
 # logind suspends a laptop still in use on one. Holding its handle-lid-switch
 # inhibitor while such a display is in use leaves the lid to Omarchy's
 # clamshell handling, as HandleLidSwitchDocked=ignore would. Once released, a

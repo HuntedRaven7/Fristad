@@ -150,7 +150,6 @@ if [[ ${1:-} == "-y" ]] || omarchy-update-confirm; then
 
   # Preserve the established development-checkout update ordering.
   omarchy-update-dev
-  omarchy-update-legacy-mac-check
   ensure_update_authorization
   pause_keyring_wkd_sync
   omarchy-update-keyring
@@ -161,7 +160,6 @@ if [[ ${1:-} == "-y" ]] || omarchy-update-confirm; then
   ensure_update_authorization
   omarchy-update-system-pkgs
   ensure_update_authorization
-  omarchy-update-apple-graphics
 
   # Migrations call the shell over IPC, so give them one running current code.
   ensure_update_authorization

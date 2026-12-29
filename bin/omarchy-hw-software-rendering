@@ -6,7 +6,7 @@ is a GPU, and 2 when the renderer can't be read. --print also writes the GL
 renderer's name.
 
 Mesa falls back to llvmpipe when it has no driver for the GPU behind the
-display: Macs whose GPU Asahi doesn't drive, most VMs, or a GPU driver that
+display: most VMs, or a GPU driver that
 failed to load. Hyprland classifies its own renderer the same way (the names
 below are the ones it matches since hyprwm/Hyprland#16343) but exposes that to
 neither config nor hyprctl, so ask Mesa directly, on the DRM device the running
@@ -94,7 +94,7 @@ def render_node_of(card, sysfs):
 def pick_node(nodes, sysfs="/sys/class/drm", environ=os.environ):
     # Hyprland renders on its primary GPU's render node when it has one, and on
     # the display node when it doesn't (a display-only KMS driver). A
-    # display-only primary, as on Apple Silicon, renders on the one render
+    # display-only primary renders on the one render
     # node there is.
     render_nodes = sorted((node for node in nodes if os.path.basename(node).startswith("renderD")), key=node_number)
     cards = sorted((node for node in nodes if os.path.basename(node).startswith("card")), key=node_number)

@@ -55,9 +55,7 @@ replaced="$test_tmp/replaced"
 # Every case says which platform it runs on (x86 unless it sets PLATFORM), and
 # which boot package entrypoints are installed (none unless it sets
 # LIFECYCLE_ROOT), rather than inherit the machine running the suite.
-for platform in x86 aarch64-apple; do
-  fake_platform "$test_tmp/$platform" "$platform"
-done
+fake_platform "$test_tmp/x86" x86
 mkdir -p "$test_tmp/no-boot-package"
 # Root ignores both fixtures and would ask the machine's own boot package, so
 # as root the cases before the platform ones get a dispatcher that registers
@@ -349,65 +347,11 @@ run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "a clean upgrade runs more than one pacman transaction"
 pass "a clean upgrade runs a single pacman transaction"
 
-# A platform whose boot package owns files no package does vouches for a
-# takeover before anything moves. Only a boot package's answer lets it through.
-require_platform_fixtures "the platform's say over a takeover"
-
-boot_package="$test_tmp/boot-package"
-mkdir -p "$boot_package/usr/lib/omarchy/mac-boot"
-cat >"$boot_package/usr/lib/omarchy/mac-boot/update-takeover" <<SH
-#!/bin/bash
-printf '%s\\n' "\$@" >"$test_tmp/vouched"
-exit "\$(cat "$test_tmp/takeover-status")"
-SH
-chmod 755 "$boot_package/usr/lib/omarchy/mac-boot/update-takeover"
-chmod -R go-w "$boot_package"
-
+# x86 takes over as before, asking no platform entrypoint.
 fresh_work
 echo "ours" >"$stray"
 write_report omarchy-settings "$stray"
-echo 0 >"$test_tmp/takeover-status"
-rm -f "$test_tmp/vouched"
-PLATFORM=aarch64-apple LIFECYCLE_ROOT="$boot_package" run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
-  fail "a takeover the boot package vouches for goes ahead" "$(cat "$test_tmp/err")"
-[[ ! -e $stray && -f $replaced$stray && $(cat "$test_tmp/vouched") == "$stray" ]] ||
-  fail "the boot package is asked about exactly the files that move"
-pass "apple: a takeover the boot package vouches for goes ahead"
-
-fresh_work
-echo "ours" >"$stray"
-write_report omarchy-settings "$stray"
-echo 1 >"$test_tmp/takeover-status"
-if PLATFORM=aarch64-apple LIFECYCLE_ROOT="$boot_package" run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
-  fail "a takeover the boot package refuses stops the upgrade"
-fi
-[[ -f $stray && ! -e $replaced$stray && $(cat "$test_tmp/attempts") == 1 ]] ||
-  fail "a refused takeover moves nothing and retries nothing"
-grep -Fq "$stray" "$test_tmp/err" || fail "a refused takeover names the files it keeps" "$(cat "$test_tmp/err")"
-pass "apple: a takeover the boot package refuses moves nothing"
-
-# A Mac without its boot package, or with one too old to answer, keeps the files.
-older="$test_tmp/older-boot-package"
-mkdir -p "$older/usr/lib/omarchy/mac-boot" "$older/var/lib/pacman/local/omarchy-mac-boot-20260921-10"
-for root in "$test_tmp/no-boot-package" "$older"; do
-  fresh_work
-  echo "ours" >"$stray"
-  write_report omarchy-settings "$stray"
-  if PLATFORM=aarch64-apple LIFECYCLE_ROOT="$root" run_update >"$test_tmp/out" 2>"$test_tmp/err"; then
-    fail "a Mac whose boot package can't answer keeps the files" "$root"
-  fi
-  [[ -f $stray && ! -e $replaced$stray ]] || fail "a Mac whose boot package can't answer moves nothing" "$root"
-  grep -Fq omarchy-mac-boot "$test_tmp/err" || fail "the refusal names the boot package" "$(cat "$test_tmp/err")"
-done
-pass "apple: a Mac whose boot package can't answer keeps the files"
-
-# x86 with Mac entrypoints on disk still takes over as before, asking no one.
-fresh_work
-echo "ours" >"$stray"
-write_report omarchy-settings "$stray"
-echo 1 >"$test_tmp/takeover-status"
-rm -f "$test_tmp/vouched"
-LIFECYCLE_ROOT="$boot_package" run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
+run_update >"$test_tmp/out" 2>"$test_tmp/err" ||
   fail "x86 takes over as before" "$(cat "$test_tmp/err")"
-[[ ! -e $stray && ! -e $test_tmp/vouched ]] || fail "x86 asks no boot package"
+[[ ! -e $stray ]] || fail "x86 moves the stray file"
 pass "x86 takes over as before, asking no boot package"
