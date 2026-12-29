@@ -28,12 +28,18 @@ exec docker run --rm \
     for attempt in 1 2 3; do
       pacman -Syu --noconfirm --needed \
         bash coreutils diffutils findutils gawk grep sed util-linux procps-ng \
-        perl jq ripgrep python python-gobject nodejs npm \
+        git perl jq ripgrep python python-gobject nodejs npm \
         libarchive lua imagemagick socat tmux libxkbcommon glib2 dbus \
-        xdg-utils openssh pacman && break
+        xdg-utils openssh pam systemd qt6-declarative ttf-dejavu pacman && break
       (( attempt < 3 )) || exit 1
       echo "pacman sync failed, attempt $attempt of 3" >&2
       sleep 10
     done
-    exec "$@"
+    # Tests expect a non-root owner user (root bypasses chmod-based guards).
+    # Use the runner UID so /src stays writable without chowning host files.
+    useradd -m -u 1001 -s /bin/bash tester
+    mkdir -p /tmp/ci-home
+    chown tester:tester /tmp/ci-home
+    exec setpriv --reuid=1001 --regid=1001 --clear-groups \
+      env HOME=/tmp/ci-home USER=tester PATH="/usr/local/bin:/usr/bin:/bin" "$@"
   ' _ "$@"

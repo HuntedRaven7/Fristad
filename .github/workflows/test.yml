@@ -1,7 +1,8 @@
 name: CI
 
 # Core CI for one maintainer + agents: CLI metadata lint, CLI suite, the
-# non-compositor shell suites sharded on the runner, and source-tree grep gates.
+# non-compositor shell suites sharded in a stock Arch container, and source-tree
+# grep gates.
 # Compositor/acceptance tests need a real desktop session and are run from a
 # locally supplied Fristad VM image via .github/workflows/vm-smoke.yml (see
 # .github/RELEASE.md). No upstream VM image, mirror, or endpoint is used.
@@ -34,9 +35,7 @@ jobs:
           [[ -x $router ]] || router=bin/fristad
           "$router" commands --check
       - name: Run CLI suite
-        env:
-          CI: "1"
-        run: bash ./test/cli
+        run: bash .github/scripts/arch-ci-run.sh ./test/cli
 
   shell:
     name: shell (${{ matrix.shard }})
@@ -51,9 +50,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run non-compositor shell tests
-        env:
-          CI: "1"
-        run: bash ./test/shell --group=noncomp --shard=${{ matrix.shard }}
+        run: bash .github/scripts/arch-ci-run.sh ./test/shell --group=noncomp --shard=${{ matrix.shard }}
 
   grep-gates:
     name: Source-tree gates
