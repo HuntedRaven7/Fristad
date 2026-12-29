@@ -1,8 +1,0 @@
-#!/bin/bash
-
-# omarchy:summary=Ensure the Flathub remote is configured
-# omarchy:hidden=true
-
-if ! flatpak remotes --columns=name | grep -qx flathub; then
-  flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-fi

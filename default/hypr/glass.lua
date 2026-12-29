@@ -10,7 +10,7 @@ return function()
     return
   end
 
-  local no_animations_flag = io.open(paths.state_home .. "/omarchy/toggles/hypr/no-animations.lua", "r")
+  local no_animations_flag = io.open(paths.state_home .. "/fristad/toggles/hypr/no-animations.lua", "r")
   local animations_off = no_animations_flag ~= nil
   if no_animations_flag then
     no_animations_flag:close()

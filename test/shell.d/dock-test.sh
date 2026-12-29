@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-export OMARCHY_PATH="$ROOT"
+export FRISTAD_PATH="$ROOT"
 
 require_command lua
 
@@ -42,7 +42,7 @@ const items = dock.buildItems(['chromium', 'Alacritty'], [
   app('signal', 1),
   app('chromium', 2),
   app('signal', 3),
-  app('org.omarchy.agent', 4, { hasEntry: false }),
+  app('org.fristad.agent', 4, { hasEntry: false }),
   app('foot', 5, { workspaceId: -98 })
 ])
 assertDeepEqual(
@@ -96,20 +96,20 @@ assertDeepEqual(
 
 const terminalEntries = [
   { id: 'nvim', execString: 'nvim %F', command: ['nvim', '%F'], runInTerminal: true },
-  { id: 'HEY TUI', execString: 'xdg-terminal-exec --app-id=org.omarchy.hey -e hey tui', command: ['xdg-terminal-exec', '--app-id=org.omarchy.hey', '-e', 'hey', 'tui'], runInTerminal: false },
+  { id: 'HEY TUI', execString: 'xdg-terminal-exec --app-id=org.fristad.hey -e hey tui', command: ['xdg-terminal-exec', '--app-id=org.fristad.hey', '-e', 'hey', 'tui'], runInTerminal: false },
   { id: 'btop', execString: '/usr/bin/btop', command: ['/usr/bin/btop'], runInTerminal: true }
 ]
-assertEqual(dock.claimingEntryId('org.omarchy.nvim', terminalEntries), 'nvim', 'dock gives Neovim launched by the TUI launcher its own entry')
-assertEqual(dock.claimingEntryId('org.omarchy.btop', terminalEntries), 'btop', 'dock matches a terminal entry by its program name')
+assertEqual(dock.claimingEntryId('org.fristad.nvim', terminalEntries), 'nvim', 'dock gives Neovim launched by the TUI launcher its own entry')
+assertEqual(dock.claimingEntryId('org.fristad.btop', terminalEntries), 'btop', 'dock matches a terminal entry by its program name')
 
-const standIns = ['omarchy-terminal', 'omarchy-browser']
-assertEqual(dock.standInKey('foot', ['System', 'TerminalEmulator'], standIns), 'omarchy-terminal', 'a pinned Terminal claims the terminal it opened')
-assertEqual(dock.standInKey('google-chrome', ['Network', 'WebBrowser'], standIns), 'omarchy-browser', 'a pinned Browser claims the browser it opened')
-assertEqual(dock.standInKey('foot', ['TerminalEmulator'], ['foot', 'omarchy-terminal']), 'foot', 'a terminal pinned itself keeps its own windows')
+const standIns = ['fristad-terminal', 'fristad-browser']
+assertEqual(dock.standInKey('foot', ['System', 'TerminalEmulator'], standIns), 'fristad-terminal', 'a pinned Terminal claims the terminal it opened')
+assertEqual(dock.standInKey('google-chrome', ['Network', 'WebBrowser'], standIns), 'fristad-browser', 'a pinned Browser claims the browser it opened')
+assertEqual(dock.standInKey('foot', ['TerminalEmulator'], ['foot', 'fristad-terminal']), 'foot', 'a terminal pinned itself keeps its own windows')
 assertEqual(dock.standInKey('foot', ['TerminalEmulator'], []), 'foot', 'an unpinned Terminal claims nothing')
 assertEqual(dock.standInKey('YouTube', ['Network'], standIns), 'YouTube', 'a web app keeps its own windows')
-assertEqual(dock.claimingEntryId('org.omarchy.hey', terminalEntries), 'HEY TUI', 'dock matches an entry that hands the terminal its app id')
-assertEqual(dock.claimingEntryId('org.omarchy.agent', terminalEntries), '', 'dock leaves an app id no entry claims unclaimed')
+assertEqual(dock.claimingEntryId('org.fristad.hey', terminalEntries), 'HEY TUI', 'dock matches an entry that hands the terminal its app id')
+assertEqual(dock.claimingEntryId('org.fristad.agent', terminalEntries), '', 'dock leaves an app id no entry claims unclaimed')
 assertEqual(dock.claimingEntryId('Alacritty', terminalEntries), '', 'dock leaves a terminal of its own to its own entry')
 
 const webAppEntries = [
@@ -121,10 +121,10 @@ assertEqual(dock.webAppEntryId('chrome-app.zoom.us__wc_join_123-Default', webApp
 assertEqual(dock.webAppEntryId('chrome-hey.com__-Default', webAppEntries), '', 'dock leaves a web app on another host unclaimed')
 assertEqual(dock.webAppEntryId('google-chrome', webAppEntries), '', 'dock leaves a browser window to the browser')
 
-assertDeepEqual(dock.iconCandidates('omarchy-agent', 'omarchy-agent'), ['omarchy-agent'], 'dock uses the claiming entry icon when it has one')
-assertDeepEqual(dock.iconCandidates('', 'org.omarchy.terminal'), ['org.omarchy.terminal', 'terminal', 'omarchy'], 'dock tries the suffix then Omarchy icon for unclaimed org.omarchy windows')
-assertDeepEqual(dock.iconCandidates('', 'org.omarchy.omarchy'), ['org.omarchy.omarchy', 'omarchy'], 'dock does not repeat omarchy when the suffix is omarchy')
-assertDeepEqual(dock.iconCandidates('', 'Omarchy'), ['Omarchy', 'omarchy'], 'dock falls back to the omarchy icon for Omarchy windows')
+assertDeepEqual(dock.iconCandidates('fristad-agent', 'fristad-agent'), ['fristad-agent'], 'dock uses the claiming entry icon when it has one')
+assertDeepEqual(dock.iconCandidates('', 'org.fristad.terminal'), ['org.fristad.terminal', 'terminal', 'fristad'], 'dock tries the suffix then Fristad icon for unclaimed org.fristad windows')
+assertDeepEqual(dock.iconCandidates('', 'org.fristad.fristad'), ['org.fristad.fristad', 'fristad'], 'dock does not repeat fristad when the suffix is fristad')
+assertDeepEqual(dock.iconCandidates('', 'Fristad'), ['Fristad', 'fristad'], 'dock falls back to the fristad icon for Fristad windows')
 assertDeepEqual(dock.iconCandidates('', 'xeyes'), ['xeyes'], 'dock leaves other unclaimed windows with their app id')
 assertDeepEqual(dock.iconCandidates('', ''), [], 'dock yields no candidates for an empty key')
 
@@ -209,7 +209,7 @@ const iconSourceFn = appLibraryQml.match(/function iconSource\(icon\) \{[\s\S]*?
 const iconForFn = dockQml.match(/function iconFor\(item\) \{[\s\S]*?\n  \}/)[0]
 const libState = {
   iconIndex: {
-    omarchy: '/user/icons/hicolor/scalable/apps/omarchy.svg',
+    fristad: '/user/icons/hicolor/scalable/apps/fristad.svg',
     cliamp: '/user/icons/hicolor/scalable/apps/cliamp.svg',
     'application-x-executable': '/user/icons/hicolor/scalable/apps/application-x-executable.svg'
   },
@@ -225,24 +225,24 @@ vm.runInNewContext(iconSourceFn, libCtx)
 const iconDockCtx = {
   DockModel: dock,
   root: { appLibrary: { iconSource: libCtx.iconSource } },
-  entryFor: item => item && item.key === 'omarchy-agent' ? { icon: 'omarchy-agent' } : null,
+  entryFor: item => item && item.key === 'fristad-agent' ? { icon: 'fristad-agent' } : null,
   Quickshell: libCtx.Quickshell
 }
 vm.runInNewContext(iconForFn, iconDockCtx)
 assertEqual(
-  iconDockCtx.iconFor({ key: 'org.omarchy.terminal' }),
-  'file:///user/icons/hicolor/scalable/apps/omarchy.svg?theme=3',
-  'dock gives an unclaimed org.omarchy.terminal window the themed omarchy icon'
+  iconDockCtx.iconFor({ key: 'org.fristad.terminal' }),
+  'file:///user/icons/hicolor/scalable/apps/fristad.svg?theme=3',
+  'dock gives an unclaimed org.fristad.terminal window the themed fristad icon'
 )
 assertEqual(
-  iconDockCtx.iconFor({ key: 'org.omarchy.cliamp' }),
+  iconDockCtx.iconFor({ key: 'org.fristad.cliamp' }),
   'file:///user/icons/hicolor/scalable/apps/cliamp.svg?theme=3',
-  'dock prefers a matching suffix icon for an unclaimed org.omarchy TUI window'
+  'dock prefers a matching suffix icon for an unclaimed org.fristad TUI window'
 )
 assertEqual(
-  iconDockCtx.iconFor({ key: 'Omarchy' }),
-  'file:///user/icons/hicolor/scalable/apps/omarchy.svg?theme=3',
-  'dock gives an unclaimed Omarchy window the themed omarchy icon'
+  iconDockCtx.iconFor({ key: 'Fristad' }),
+  'file:///user/icons/hicolor/scalable/apps/fristad.svg?theme=3',
+  'dock gives an unclaimed Fristad window the themed fristad icon'
 )
 assertEqual(
   iconDockCtx.iconFor({ key: 'xeyes' }),
@@ -263,7 +263,7 @@ const appsCtx = { appGrid, root: { shell: { hide(id) { hidden.push(id) } } } }
 vm.runInNewContext(['openApps', 'closeApps'].map(name =>
   dockQml.match(new RegExp(`function ${name}\\(\\) \\{[\\s\\S]*?\\n  \\}`))[0]).join('\n'), appsCtx)
 appsCtx.openApps()
-assert(appGrid.opened && hidden[0] === 'omarchy.menu', 'opening the app grid hides the root menu')
+assert(appGrid.opened && hidden[0] === 'fristad.menu', 'opening the app grid hides the root menu')
 
 const shellQml = fs.readFileSync(path.join(root, 'shell/shell.qml'), 'utf8')
 const scopedHide = shellQml.match(/_hide: (function\(requestedId\) \{[\s\S]*?\n      \}),/)[1]
@@ -271,7 +271,7 @@ const hideCtx = {
   key: 'local.dock',
   currentManifest: () => ({}),
   shell: {
-    pluginRegistry: { resolveEnabledId: id => ({ 'omarchy.dock': 'local.dock', 'omarchy.menu': 'local.menu' })[id] || id },
+    pluginRegistry: { resolveEnabledId: id => ({ 'fristad.dock': 'local.dock', 'fristad.menu': 'local.menu' })[id] || id },
     barPluginMayControl: () => false,
     hide(id) { hidden.push(id); return true }
   }
@@ -279,10 +279,10 @@ const hideCtx = {
 vm.runInNewContext(shellQml.match(/  function pluginOwnsTarget\(pluginId, requestedId\) \{[\s\S]*?\n  \}/)[0], hideCtx)
 hideCtx.shell.pluginOwnsTarget = hideCtx.pluginOwnsTarget
 const hideFromPlugin = vm.runInNewContext(`(${scopedHide})`, hideCtx)
-assert(hideFromPlugin('omarchy.menu') && hidden.at(-1) === 'local.menu', 'the active dock clone dismisses the enabled menu clone')
-assert(!hideFromPlugin('omarchy.osd'), 'the active dock clone cannot dismiss another plugin')
+assert(hideFromPlugin('fristad.menu') && hidden.at(-1) === 'local.menu', 'the active dock clone dismisses the enabled menu clone')
+assert(!hideFromPlugin('fristad.osd'), 'the active dock clone cannot dismiss another plugin')
 hideCtx.key = 'local.other'
-assert(!hideFromPlugin('omarchy.menu'), 'an unrelated plugin cannot dismiss the menu')
+assert(!hideFromPlugin('fristad.menu'), 'an unrelated plugin cannot dismiss the menu')
 
 const summonCtx = {
   startupDeferring: false,
@@ -290,113 +290,113 @@ const summonCtx = {
   openPanelIds: {},
   pendingPayloads: {},
   deliverIfLoaded() {},
-  firstPartyServiceFor: id => id === 'omarchy.dock' ? appsCtx : null,
+  firstPartyServiceFor: id => id === 'fristad.dock' ? appsCtx : null,
   isBarWidgetPanelPlugin: () => false,
   pluginRegistry: {
-    installedPlugins: { 'omarchy.menu': {} },
+    installedPlugins: { 'fristad.menu': {} },
     resolveEnabledId: id => id,
     isEnabled: () => true
   }
 }
 summonCtx.shell = summonCtx
 vm.runInNewContext(shellQml.match(/  function summon\(pluginId, payloadJson\) \{[\s\S]*?\n  \}/)[0], summonCtx)
-assert(summonCtx.summon('omarchy.menu', '{}') && !appGrid.opened, 'summoning the root menu closes the open app grid')
+assert(summonCtx.summon('fristad.menu', '{}') && !appGrid.opened, 'summoning the root menu closes the open app grid')
 
 JS
 
 home="$TMPDIR/home"
-mkdir -p "$home/.config/omarchy"
+mkdir -p "$home/.config/fristad"
 mock_bin="$TMPDIR/bin"
 mkdir -p "$mock_bin"
-printf '#!/bin/bash\nexit 0\n' >"$mock_bin/omarchy-shell"
-cp "$mock_bin/omarchy-shell" "$mock_bin/omarchy-restart-hyprctl"
-chmod +x "$mock_bin/omarchy-shell" "$mock_bin/omarchy-restart-hyprctl"
-omarchy_dock() { HOME="$home" XDG_STATE_HOME="$home/state" OMARCHY_PATH="$ROOT" PATH="$mock_bin:$ROOT/bin:$PATH" omarchy-dock "$@"; }
+printf '#!/bin/bash\nexit 0\n' >"$mock_bin/fristad-shell"
+cp "$mock_bin/fristad-shell" "$mock_bin/fristad-restart-hyprctl"
+chmod +x "$mock_bin/fristad-shell" "$mock_bin/fristad-restart-hyprctl"
+fristad_dock() { HOME="$home" XDG_STATE_HOME="$home/state" FRISTAD_PATH="$ROOT" PATH="$mock_bin:$ROOT/bin:$PATH" fristad-dock "$@"; }
 
-[[ $(omarchy_dock position) == "bottom" ]] || fail "dock position defaults to bottom"
-omarchy_dock position left >/dev/null
-jq -e '.dock.position == "left" and .version == 1' "$home/.config/omarchy/shell.json" >/dev/null ||
-  fail "dock position is saved" "$(cat "$home/.config/omarchy/shell.json")"
-[[ $(omarchy_dock position) == "left" ]] || fail "dock position reads back"
-if omarchy_dock position diagonal 2>/dev/null; then
+[[ $(fristad_dock position) == "bottom" ]] || fail "dock position defaults to bottom"
+fristad_dock position left >/dev/null
+jq -e '.dock.position == "left" and .version == 1' "$home/.config/fristad/shell.json" >/dev/null ||
+  fail "dock position is saved" "$(cat "$home/.config/fristad/shell.json")"
+[[ $(fristad_dock position) == "left" ]] || fail "dock position reads back"
+if fristad_dock position diagonal 2>/dev/null; then
   fail "dock position rejects anything but top, bottom, left, and right"
 fi
-pass "dock position is set and read through omarchy-dock"
+pass "dock position is set and read through fristad-dock"
 
-[[ $(omarchy_dock visibility) == "first-app" ]] || fail "dock visibility defaults to first-app"
-omarchy_dock visibility always >/dev/null
-jq -e '.dock.visibility == "always"' "$home/.config/omarchy/shell.json" >/dev/null ||
-  fail "dock visibility is saved" "$(cat "$home/.config/omarchy/shell.json")"
-[[ $(omarchy_dock visibility) == "always" ]] || fail "dock visibility reads back"
-if omarchy_dock visibility sometimes 2>/dev/null; then
+[[ $(fristad_dock visibility) == "first-app" ]] || fail "dock visibility defaults to first-app"
+fristad_dock visibility always >/dev/null
+jq -e '.dock.visibility == "always"' "$home/.config/fristad/shell.json" >/dev/null ||
+  fail "dock visibility is saved" "$(cat "$home/.config/fristad/shell.json")"
+[[ $(fristad_dock visibility) == "always" ]] || fail "dock visibility reads back"
+if fristad_dock visibility sometimes 2>/dev/null; then
   fail "dock visibility rejects anything but always, first-app, hidden, and off"
 fi
-omarchy_dock visibility first-app >/dev/null
+fristad_dock visibility first-app >/dev/null
 
-jq 'del(.dock.background) | .dock.backdrop = false' "$home/.config/omarchy/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/omarchy/shell.json"
-[[ $(omarchy_dock background) == "none" ]] || fail "a dock whose backdrop was turned off stays clear"
-jq 'del(.dock.backdrop)' "$home/.config/omarchy/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/omarchy/shell.json"
-[[ $(omarchy_dock background) == "auto" ]] || fail "a dock that never chose a background is auto"
-jq '.dock.backdrop = true' "$home/.config/omarchy/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/omarchy/shell.json"
-[[ $(omarchy_dock background) == "glassy" ]] || fail "a dock whose backdrop was turned on stays glassy"
-omarchy_dock background none >/dev/null
-[[ $(omarchy_dock background) == "none" ]] || fail "dock background turns clear and reads back"
-if omarchy_dock background fog 2>/dev/null; then
+jq 'del(.dock.background) | .dock.backdrop = false' "$home/.config/fristad/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/fristad/shell.json"
+[[ $(fristad_dock background) == "none" ]] || fail "a dock whose backdrop was turned off stays clear"
+jq 'del(.dock.backdrop)' "$home/.config/fristad/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/fristad/shell.json"
+[[ $(fristad_dock background) == "auto" ]] || fail "a dock that never chose a background is auto"
+jq '.dock.backdrop = true' "$home/.config/fristad/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/fristad/shell.json"
+[[ $(fristad_dock background) == "glassy" ]] || fail "a dock whose backdrop was turned on stays glassy"
+fristad_dock background none >/dev/null
+[[ $(fristad_dock background) == "none" ]] || fail "dock background turns clear and reads back"
+if fristad_dock background fog 2>/dev/null; then
   fail "dock background rejects anything but auto, glassy, and none"
 fi
-omarchy_dock background glassy >/dev/null
-[[ -f $home/state/omarchy/toggles/hypr/dock-glassy.lua ]] || fail "a glassy dock turns on Hyprland's blur behind it, where Hyprland reads it"
-omarchy_dock background none >/dev/null
-[[ ! -f $home/state/omarchy/toggles/hypr/dock-glassy.lua ]] || fail "a clear dock turns the blur behind it off"
-jq 'del(.dock.background)' "$home/.config/omarchy/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/omarchy/shell.json"
-omarchy_dock sync-glass
-[[ -f $home/state/omarchy/toggles/hypr/dock-glassy.lua ]] || fail "syncing a dock that never chose a background turns its blur on"
-jq '.dock.background = "none"' "$home/.config/omarchy/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/omarchy/shell.json"
-omarchy_dock sync-glass
-[[ ! -f $home/state/omarchy/toggles/hypr/dock-glassy.lua ]] || fail "syncing a hand-edited clear dock turns its blur off"
-omarchy_dock background glassy >/dev/null
-jq '.dock.visibility = "off"' "$home/.config/omarchy/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/omarchy/shell.json"
-omarchy_dock sync-glass
-[[ ! -f $home/state/omarchy/toggles/hypr/dock-glassy.lua ]] || fail "a dock turned off leaves Hyprland's blur off"
-jq '.dock.visibility = "first-app"' "$home/.config/omarchy/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/omarchy/shell.json"
-omarchy_dock sync-glass
-[[ -f $home/state/omarchy/toggles/hypr/dock-glassy.lua ]] || fail "a glassy dock turned back on gets its blur back"
-cp "$home/.config/omarchy/shell.json" "$TMPDIR/good.json" && echo '{' >"$home/.config/omarchy/shell.json"
-omarchy_dock sync-glass 2>/dev/null && fail "syncing an unreadable shell.json reports the failure"
-[[ -f $home/state/omarchy/toggles/hypr/dock-glassy.lua ]] || fail "syncing an unreadable shell.json leaves the blur as it was"
-mv "$TMPDIR/good.json" "$home/.config/omarchy/shell.json"
-omarchy_dock background none >/dev/null
-pass "dock visibility is set and read through omarchy-dock"
+fristad_dock background glassy >/dev/null
+[[ -f $home/state/fristad/toggles/hypr/dock-glassy.lua ]] || fail "a glassy dock turns on Hyprland's blur behind it, where Hyprland reads it"
+fristad_dock background none >/dev/null
+[[ ! -f $home/state/fristad/toggles/hypr/dock-glassy.lua ]] || fail "a clear dock turns the blur behind it off"
+jq 'del(.dock.background)' "$home/.config/fristad/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/fristad/shell.json"
+fristad_dock sync-glass
+[[ -f $home/state/fristad/toggles/hypr/dock-glassy.lua ]] || fail "syncing a dock that never chose a background turns its blur on"
+jq '.dock.background = "none"' "$home/.config/fristad/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/fristad/shell.json"
+fristad_dock sync-glass
+[[ ! -f $home/state/fristad/toggles/hypr/dock-glassy.lua ]] || fail "syncing a hand-edited clear dock turns its blur off"
+fristad_dock background glassy >/dev/null
+jq '.dock.visibility = "off"' "$home/.config/fristad/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/fristad/shell.json"
+fristad_dock sync-glass
+[[ ! -f $home/state/fristad/toggles/hypr/dock-glassy.lua ]] || fail "a dock turned off leaves Hyprland's blur off"
+jq '.dock.visibility = "first-app"' "$home/.config/fristad/shell.json" >"$TMPDIR/shell.json" && mv "$TMPDIR/shell.json" "$home/.config/fristad/shell.json"
+fristad_dock sync-glass
+[[ -f $home/state/fristad/toggles/hypr/dock-glassy.lua ]] || fail "a glassy dock turned back on gets its blur back"
+cp "$home/.config/fristad/shell.json" "$TMPDIR/good.json" && echo '{' >"$home/.config/fristad/shell.json"
+fristad_dock sync-glass 2>/dev/null && fail "syncing an unreadable shell.json reports the failure"
+[[ -f $home/state/fristad/toggles/hypr/dock-glassy.lua ]] || fail "syncing an unreadable shell.json leaves the blur as it was"
+mv "$TMPDIR/good.json" "$home/.config/fristad/shell.json"
+fristad_dock background none >/dev/null
+pass "dock visibility is set and read through fristad-dock"
 
-default_pins=$(jq -r '.dock.pinned[]' "$ROOT/config/omarchy/shell.json" | paste -sd " ")
-[[ -n $default_pins && $(omarchy_dock pinned | paste -sd " ") == "$default_pins" ]] || fail "dock pins start from the defaults"
-omarchy_dock unpin spotify >/dev/null
-omarchy_dock pin com.example.App.desktop >/dev/null
-omarchy_dock pin com.example.App >/dev/null
+default_pins=$(jq -r '.dock.pinned[]' "$ROOT/config/fristad/shell.json" | paste -sd " ")
+[[ -n $default_pins && $(fristad_dock pinned | paste -sd " ") == "$default_pins" ]] || fail "dock pins start from the defaults"
+fristad_dock unpin spotify >/dev/null
+fristad_dock pin com.example.App.desktop >/dev/null
+fristad_dock pin com.example.App >/dev/null
 jq -e '
   .dock.pinned[-1] == "com.example.App" and
   (.dock.pinned | index("spotify")) == null and
   (.dock.pinned | map(select(. == "com.example.App")) | length) == 1 and
   .dock.position == "left"
-' "$home/.config/omarchy/shell.json" >/dev/null ||
-  fail "dock pins and unpins apps once each" "$(cat "$home/.config/omarchy/shell.json")"
-pass "dock pins and unpins apps through omarchy-dock"
+' "$home/.config/fristad/shell.json" >/dev/null ||
+  fail "dock pins and unpins apps once each" "$(cat "$home/.config/fristad/shell.json")"
+pass "dock pins and unpins apps through fristad-dock"
 
-omarchy_dock pinned signal chromium.desktop signal >/dev/null
-[[ $(omarchy_dock pinned | paste -sd ' ') == "signal chromium" ]] ||
-  fail "dock pin order is set in one go" "$(cat "$home/.config/omarchy/shell.json")"
-pass "dock pin order is set through omarchy-dock pinned"
+fristad_dock pinned signal chromium.desktop signal >/dev/null
+[[ $(fristad_dock pinned | paste -sd ' ') == "signal chromium" ]] ||
+  fail "dock pin order is set in one go" "$(cat "$home/.config/fristad/shell.json")"
+pass "dock pin order is set through fristad-dock pinned"
 
 (
   home="$TMPDIR/sparse-home"
-  mkdir -p "$home/.config/omarchy"
-  config="$home/.config/omarchy/shell.json"
+  mkdir -p "$home/.config/fristad"
+  config="$home/.config/fristad/shell.json"
   printf '%s\n' '{"version":1,"dock":{"pinned":["foot"]}}' >"$config"
 
-  omarchy_dock pin signal >/dev/null
+  fristad_dock pin signal >/dev/null
   jq -e '.dock.pinned == ["foot", "signal"] and (has("bar") | not)' "$config" >/dev/null ||
     fail "pinning keeps the shell's fallback bar" "$(cat "$config")"
-  omarchy_dock position left >/dev/null
+  fristad_dock position left >/dev/null
   jq -e '.dock.position == "left" and (has("bar") | not)' "$config" >/dev/null ||
     fail "moving the dock keeps the shell's fallback bar" "$(cat "$config")"
 )
@@ -404,24 +404,24 @@ pass "dock edits keep the shell's fallback bar"
 
 dotfiles="$TMPDIR/dotfiles"
 mkdir -p "$dotfiles"
-mv "$home/.config/omarchy/shell.json" "$dotfiles/shell.json"
-ln -s "$dotfiles/shell.json" "$home/.config/omarchy/shell.json"
-omarchy_dock position right >/dev/null
-[[ -L $home/.config/omarchy/shell.json ]] || fail "a linked shell.json stays a link"
+mv "$home/.config/fristad/shell.json" "$dotfiles/shell.json"
+ln -s "$dotfiles/shell.json" "$home/.config/fristad/shell.json"
+fristad_dock position right >/dev/null
+[[ -L $home/.config/fristad/shell.json ]] || fail "a linked shell.json stays a link"
 jq -e '.dock.position == "right"' "$dotfiles/shell.json" >/dev/null ||
   fail "a linked shell.json is written where it points" "$(cat "$dotfiles/shell.json")"
-rm "$home/.config/omarchy/shell.json"
-mv "$dotfiles/shell.json" "$home/.config/omarchy/shell.json"
+rm "$home/.config/fristad/shell.json"
+mv "$dotfiles/shell.json" "$home/.config/fristad/shell.json"
 pass "dock settings write through a linked shell.json"
 
-omarchy_dock visibility always >/dev/null
-HOME="$home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" omarchy-refresh-dock >/dev/null
-jq -e --slurpfile defaults "$ROOT/config/omarchy/shell.json" '.dock == $defaults[0].dock' "$home/.config/omarchy/shell.json" >/dev/null ||
-  fail "dock refresh restores the default dock" "$(cat "$home/.config/omarchy/shell.json")"
-[[ $(omarchy_dock position) == "bottom" && $(omarchy_dock visibility) == "first-app" && $(omarchy_dock pinned | paste -sd " ") == "$default_pins" ]] ||
+fristad_dock visibility always >/dev/null
+HOME="$home" PATH="$mock_bin:$ROOT/bin:$PATH" FRISTAD_PATH="$ROOT" fristad-refresh-dock >/dev/null
+jq -e --slurpfile defaults "$ROOT/config/fristad/shell.json" '.dock == $defaults[0].dock' "$home/.config/fristad/shell.json" >/dev/null ||
+  fail "dock refresh restores the default dock" "$(cat "$home/.config/fristad/shell.json")"
+[[ $(fristad_dock position) == "bottom" && $(fristad_dock visibility) == "first-app" && $(fristad_dock pinned | paste -sd " ") == "$default_pins" ]] ||
   fail "dock refresh restores position, visibility, and pins"
-compgen -G "$home/.config/omarchy/shell.json.bak.*" >/dev/null || fail "dock refresh backs up the previous shell.json"
-pass "dock settings and pins are restored through omarchy-refresh-dock"
+compgen -G "$home/.config/fristad/shell.json.bak.*" >/dev/null || fail "dock refresh backs up the previous shell.json"
+pass "dock settings and pins are restored through fristad-refresh-dock"
 
 # Minimizing moves a window to the dock's hidden workspace without following
 # it, then focuses the workspace it left, so the next window opens there and
@@ -435,10 +435,10 @@ case "\$1" in
 esac
 STUB
 chmod +x "$mock_bin/hyprctl"
-minimize() { HOME="$home" PATH="$mock_bin:$ROOT/bin:$PATH" omarchy-hyprland-window-minimize "$@"; }
+minimize() { HOME="$home" PATH="$mock_bin:$ROOT/bin:$PATH" fristad-hyprland-window-minimize "$@"; }
 
 minimize 0xabc
-grep -qxF 'hl.dsp.window.tag({ tag = "+omarchy-minimized-from-3", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
+grep -qxF 'hl.dsp.window.tag({ tag = "+fristad-minimized-from-3", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
   fail "minimize remembers the workspace the window left" "$(cat "$TMPDIR/hyprctl.log")"
 grep -qxF 'hl.dsp.window.move({ workspace = "special:minimized", follow = false, window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
   fail "minimize moves the window to the dock's hidden workspace" "$(cat "$TMPDIR/hyprctl.log")"
@@ -446,7 +446,7 @@ grep -qF 'hl.dsp.focus({ workspace = "3" })' "$TMPDIR/hyprctl.log" ||
   fail "minimize focuses the workspace the window left" "$(cat "$TMPDIR/hyprctl.log")"
 : >"$TMPDIR/hyprctl.log"
 minimize
-grep -qF 'hl.dsp.window.tag({ tag = "+omarchy-minimized-from-5", window = "address:0xdef" })' "$TMPDIR/hyprctl.log" &&
+grep -qF 'hl.dsp.window.tag({ tag = "+fristad-minimized-from-5", window = "address:0xdef" })' "$TMPDIR/hyprctl.log" &&
   grep -qF 'address:0xdef' "$TMPDIR/hyprctl.log" && grep -qF 'hl.dsp.focus({ workspace = "5" })' "$TMPDIR/hyprctl.log" ||
   fail "minimize takes the active window when given none" "$(cat "$TMPDIR/hyprctl.log")"
 pass "minimize sends a window to the dock and keeps focus on its workspace"
@@ -454,15 +454,15 @@ pass "minimize sends a window to the dock and keeps focus on its workspace"
 cat >"$mock_bin/hyprctl" <<STUB
 #!/bin/bash
 case "\$1" in
-  clients) printf '[{"address":"0xabc","workspace":{"id":7},"tags":["omarchy-minimized-from-3"]}]\n' ;;
+  clients) printf '[{"address":"0xabc","workspace":{"id":7},"tags":["fristad-minimized-from-3"]}]\n' ;;
   dispatch) printf '%s\n' "\$2" >>"$TMPDIR/hyprctl.log" ;;
 esac
 STUB
 : >"$TMPDIR/hyprctl.log"
 minimize 0xabc
-grep -qxF 'hl.dsp.window.tag({ tag = "-omarchy-minimized-from-3", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
+grep -qxF 'hl.dsp.window.tag({ tag = "-fristad-minimized-from-3", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
   fail "minimize forgets the previous workspace" "$(cat "$TMPDIR/hyprctl.log")"
-grep -qxF 'hl.dsp.window.tag({ tag = "+omarchy-minimized-from-7", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
+grep -qxF 'hl.dsp.window.tag({ tag = "+fristad-minimized-from-7", window = "address:0xabc" })' "$TMPDIR/hyprctl.log" ||
   fail "minimize remembers the workspace it leaves this time" "$(cat "$TMPDIR/hyprctl.log")"
 pass "minimize remembers only the workspace the window is leaving"
 
@@ -479,25 +479,25 @@ STUB
 minimize
 grep -qxF 'hl.dsp.window.move({ workspace = "special:minimized", follow = false, window = "address:0x999" })' "$TMPDIR/hyprctl.log" ||
   fail "minimize sends a window to the dock while it is on" "$(cat "$TMPDIR/hyprctl.log")"
-omarchy_dock visibility off >/dev/null
+fristad_dock visibility off >/dev/null
 : >"$TMPDIR/hyprctl.log"
 minimize
 [[ ! -s $TMPDIR/hyprctl.log ]] || fail "minimize leaves windows alone while the dock is off" "$(cat "$TMPDIR/hyprctl.log")"
-omarchy_dock visibility first-app >/dev/null
+fristad_dock visibility first-app >/dev/null
 pass "minimize works only while the dock is on"
 
 cat >"$mock_bin/hyprctl" <<STUB
 #!/bin/bash
 case "\$1" in
-  clients) printf '[{"address":"0xabc","workspace":{"name":"special:minimized"},"tags":["omarchy-minimized-from-3"]},{"address":"0xdef","workspace":{"name":"2"},"tags":[]}]\n' ;;
+  clients) printf '[{"address":"0xabc","workspace":{"name":"special:minimized"},"tags":["fristad-minimized-from-3"]},{"address":"0xdef","workspace":{"name":"2"},"tags":[]}]\n' ;;
   dispatch) printf '%s\n' "\$2" >>"$TMPDIR/hyprctl.log" ;;
 esac
 STUB
 : >"$TMPDIR/hyprctl.log"
-omarchy_dock visibility off >/dev/null
+fristad_dock visibility off >/dev/null
 [[ $(cat "$TMPDIR/hyprctl.log") == 'hl.dsp.window.move({ workspace = "3", follow = false, window = "address:0xabc" })' ]] ||
   fail "turning the dock off returns minimized windows to their workspaces" "$(cat "$TMPDIR/hyprctl.log")"
-omarchy_dock visibility first-app >/dev/null
+fristad_dock visibility first-app >/dev/null
 pass "turning the dock off brings minimized windows back"
 
 require_quickshell "app grid context menu test"

@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-omarchy-flatpak-ensure-flathub
+fristad-flatpak-ensure-flathub
 
 for app in com.google.Chrome be.alexandervanhee.gradia com.discordapp.Discord; do
   if ! flatpak info "$app" >/dev/null 2>&1; then

@@ -2,20 +2,20 @@
 
 Read this before authoring or modifying laptop speaker tunings under `default/audio/tunings/`. Architecture details live in [`docs/audio-tuning.md`](../../docs/audio-tuning.md).
 
-## Author in Omarchy's Native Format
+## Author in Fristad's Native Format
 
-Always build and test tunings directly through `omarchy-audio-tuning` rather than dropping a standalone config into `~/.config/pipewire/filter-chain.conf.d/` or registering a WirePlumber smart filter.
+Always build and test tunings directly through `fristad-audio-tuning` rather than dropping a standalone config into `~/.config/pipewire/filter-chain.conf.d/` or registering a WirePlumber smart filter.
 
-- Standalone `filter-chain.conf.d/` fragments and WirePlumber smart filters appear as a second output in Quickshell's audio panel alongside the raw hardware sink, and bypass `omarchy-audio-sink-availability` and `omarchy-audio-output-sink`.
+- Standalone `filter-chain.conf.d/` fragments and WirePlumber smart filters appear as a second output in Quickshell's audio panel alongside the raw hardware sink, and bypass `fristad-audio-sink-availability` and `fristad-audio-output-sink`.
 - Each laptop tuning lives in `default/audio/tunings/<vendor>-<model>/` with two files: `tuning.conf` (metadata, hardware match, provenance, and electrical metrics) and `filter-chain.conf` (the PipeWire graph with `@SPEAKER_SINK@` as its target placeholder).
-- Install `lsp-plugins-lv2` with `omarchy-pkg-add lsp-plugins-lv2` before testing or verifying.
-- Apply and iterate locally with `omarchy-audio-tuning on --force`, then verify `omarchy-audio-tuning status` and confirm `omarchy-audio-sink-availability` reports the physical speaker sink as `0` (hidden) and `omarchy_speaker_tuning` as `1`.
+- Install `lsp-plugins-lv2` with `fristad-pkg-add lsp-plugins-lv2` before testing or verifying.
+- Apply and iterate locally with `fristad-audio-tuning on --force`, then verify `fristad-audio-tuning status` and confirm `fristad-audio-sink-availability` reports the physical speaker sink as `0` (hidden) and `fristad_speaker_tuning` as `1`.
 
 ## Required Graph Contract
 
 - Wire left and right biquad chains explicitly rather than letting PipeWire duplicate a mono graph; the final limiter is stereo and must track both channels together so bass transients do not shift the stereo image.
 - End every graph in `lsp-plugins-lv2` (`http://lsp-plug.in/plugins/lv2/limiter_stereo`) with `"alr" = 0` and `"boost" = 0` (both default to enabled and cause level-dependent tonal drift), `"th" = 0.891` (`-1.0 dBFS`), and `"g_in"` tuned for clean headroom.
-- Keep the exact node names and pinning properties: `capture.props` must set `node.name = "omarchy_speaker_tuning"` and `media.class = Audio/Sink` (`node.description = "Laptop Speakers"`), and `playback.props` must set `node.name = "omarchy_speaker_tuning_output"`, `node.passive = true`, `target.object = "@SPEAKER_SINK@"`, `node.dont-move = true`, `node.dont-fallback = true`, and `node.linger = true`.
+- Keep the exact node names and pinning properties: `capture.props` must set `node.name = "fristad_speaker_tuning"` and `media.class = Audio/Sink` (`node.description = "Laptop Speakers"`), and `playback.props` must set `node.name = "fristad_speaker_tuning_output"`, `node.passive = true`, `target.object = "@SPEAKER_SINK@"`, `node.dont-move = true`, `node.dont-fallback = true`, and `node.linger = true`.
 - Gate narrowly in `tuning.conf`: prefer `match_sku` (exact DMI `product_sku`, case-insensitive) over `match_dmi`, and use `match_command` when firmware or package preconditions also apply. Leave dots unescaped in `sink_pattern` because it is passed to `awk` as a string.
 
 ## Measuring with a Microphone
@@ -39,5 +39,5 @@ Every `tuning.conf` must record four measured electrical metrics before review: 
 
 ## Shipping and Tests
 
-- Add a SKU-gated migration with `omarchy-dev-add-migration --no-edit` following [`agents/skills/migrations.md`](migrations.md): exit `0` when the hardware does not match, exit `75` if `$OMARCHY_PATH/default/audio/tunings/<slug>/tuning.conf` is not installed yet, run `omarchy-pkg-add lsp-plugins-lv2`, check `pactl info >/dev/null 2>&1` and exit `75` if no audio session is running (so TTY/SSH updates defer cleanly to the next graphical login), skip with exit `0` if EasyEffects is active (preserving the user's existing DSP setup instead of blocking updates), and apply `omarchy-audio-tuning on`.
+- Add a SKU-gated migration with `fristad-dev-add-migration --no-edit` following [`agents/skills/migrations.md`](migrations.md): exit `0` when the hardware does not match, exit `75` if `$FRISTAD_PATH/default/audio/tunings/<slug>/tuning.conf` is not installed yet, run `fristad-pkg-add lsp-plugins-lv2`, check `pactl info >/dev/null 2>&1` and exit `75` if no audio session is running (so TTY/SSH updates defer cleanly to the next graphical login), skip with exit `0` if EasyEffects is active (preserving the user's existing DSP setup instead of blocking updates), and apply `fristad-audio-tuning on`.
 - Run the focused audio and migration tests before opening a PR: `test/shell.d/audio-test.sh`, `test/shell.d/audio-output-sink-test.sh`, `test/shell.d/audio-pactl-test.sh`, `test/shell.d/migrate-notify-test.sh`, and `test/shell.d/migrate-scope-test.sh`.

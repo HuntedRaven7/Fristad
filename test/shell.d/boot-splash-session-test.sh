@@ -87,7 +87,7 @@ signalled=$(sh -c '. "$1"; pidof() { echo 1 2 3 4 5; }; kill() { echo "$2"; }; s
   fail "stop signals the splash's processes in the initramfs and the real root, and no unit's" "signalled: $signalled"
 pass "stop signals the splash's processes in the initramfs and the real root, and no unit's"
 
-# With /usr/lib/omarchy-splash/no-kms present, wait_native settles on a
+# With /usr/lib/fristad-splash/no-kms present, wait_native settles on a
 # firmware framebuffer immediately (zero sleep calls) instead of waiting 8 s.
 rm -rf "$drm" "$dri"
 card card0 simple-framebuffer
@@ -96,7 +96,7 @@ touch "$nokms_marker"
 sed -n '/^find_cards() {/,/^devices=/p' "$ROOT/default/splash/session" |
   sed -e "s|/sys/class/drm|$drm|g" \
       -e "s|/dev/dri|$dri|g" \
-      -e "s|/usr/lib/omarchy-splash/no-kms|$nokms_marker|g" >"$test_tmp/wait-nokms.sh"
+      -e "s|/usr/lib/fristad-splash/no-kms|$nokms_marker|g" >"$test_tmp/wait-nokms.sh"
 picked=$(sh -c '
   run="$1"; sleeps=0
   sleep() { sleeps=$((sleeps + 1)); }
@@ -165,8 +165,8 @@ pass "wait_native waits for a connected native output and preserves firmware and
 standin_run=$test_tmp/standin/run
 mapper=$test_tmp/standin/mapper
 mkdir -p "$standin_run" "$mapper" "$test_tmp/standin/bin"
-sed -e "s|/run/omarchy-splash|$standin_run|g" \
-    -e "s|/usr/lib/omarchy-splash/stop|true|g" \
+sed -e "s|/run/fristad-splash|$standin_run|g" \
+    -e "s|/usr/lib/fristad-splash/stop|true|g" \
     -e "s|/dev/mapper|$mapper|g" "$ROOT/default/splash/plymouth" >"$test_tmp/standin/plymouth"
 cat >"$test_tmp/standin/bin/cryptsetup" <<SH
 #!/bin/sh
@@ -227,7 +227,7 @@ sed -n '/^write_output_conf() {/,/^}/p' "$ROOT/default/splash/session" |
       -e "s|/sys/class/graphics/fb0/virtual_size|$scale_root/sys/class/graphics/fb0/virtual_size|g" \
       -e "s|/sys/class/dmi/id/chassis_type|$scale_root/sys/class/dmi/id/chassis_type|g" \
       -e "s|/sys/firmware/devicetree/base/chassis-type|$scale_root/sys/firmware/devicetree/base/chassis-type|g" \
-      -e "s|/run/omarchy-splash-scale|$scale_root/omarchy-splash-scale|g" >"$test_tmp/output-conf.sh"
+      -e "s|/run/fristad-splash-scale|$scale_root/fristad-splash-scale|g" >"$test_tmp/output-conf.sh"
 grep -qF "$scale_root/sys/class/drm" "$test_tmp/output-conf.sh" ||
   fail "write_output_conf reads sysfs from the fixture"
 
@@ -247,7 +247,7 @@ run_output_conf() {
   stderr=$(sh -c 'run="$1"; devices="$2"; firmware=/dev/dri/card0; . "$3"; write_output_conf' \
     sh "$scale_root/run" "$dev" "$test_tmp/output-conf.sh" 2>&1 >/dev/null)
   [[ -z $stderr ]] || fail "write_output_conf writes no stderr on missing sysfs files" "$stderr"
-  printf '%s|%s\n' "$(cat "$scale_root/run/output.conf")" "$(cat "$scale_root/omarchy-splash-scale" 2>/dev/null || true)"
+  printf '%s|%s\n' "$(cat "$scale_root/run/output.conf")" "$(cat "$scale_root/fristad-splash-scale" 2>/dev/null || true)"
 }
 
 for m in 2880x1920 2880x1800 2256x1504 2560x1600 1600x2560; do
@@ -273,14 +273,14 @@ done
 printf '2880,1920\n' >"$scale_root/sys/class/graphics/fb0/virtual_size"
 [[ $(run_output_conf /dev/dri/card0 "" 10) == "output * scale 2|2880 1920 2" ]] ||
   fail "write_output_conf falls back to fb0 virtual_size"
-# Clears output.conf and removes omarchy-splash-scale on native KMS.
-[[ $(run_output_conf /dev/dri/card1 2880x1920 10) == "|" && ! -e "$scale_root/omarchy-splash-scale" ]] ||
+# Clears output.conf and removes fristad-splash-scale on native KMS.
+[[ $(run_output_conf /dev/dri/card1 2880x1920 10) == "|" && ! -e "$scale_root/fristad-splash-scale" ]] ||
   fail "write_output_conf clears output.conf and scale file on native KMS"
 pass "write_output_conf scales HiDPI displays on simpledrm, records W H SCALE, and clears on native KMS"
 
 # If stop writes $run/stopping while session is waiting for seatd to exit
 # after simpledrm is unbound, session exits immediately instead of stalling
-# omarchy-splash-stop.service for 3 seconds.
+# fristad-splash-stop.service for 3 seconds.
 sed -n '/^  # seatd-launch returns before/,/^  devices=\$native/p' "$ROOT/default/splash/session" |
   sed '$d' >"$test_tmp/seatd-wait.sh"
 grep -qF 'pidof seatd' "$test_tmp/seatd-wait.sh" || fail "extracted seatd wait loop from session"
@@ -300,7 +300,7 @@ pass "seatd wait loop exits immediately when stop sets stopping"
 
 # After switch_root the session's root is the emptied initramfs, where $run is
 # gone and stopping can't be seen. It ends instead of waiting for a GPU, which
-# holds omarchy-splash-stop.service until the stop kills it.
+# holds fristad-splash-stop.service until the stop kills it.
 rm -rf "$drm" "$dri"
 for gone_at in 0 1; do
   mkdir -p "$test_tmp/gone"

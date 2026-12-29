@@ -20,29 +20,29 @@ require_command jq
 TMPDIR=$(mktemp -d)
 
 parse_result=$(bash -c '
-  OMARCHY_PATH="$3"
+  FRISTAD_PATH="$3"
   source "$1"
   parse_url "$2"
-' bash "$ROOT/bin/omarchy-chromium-ytdlp-host" '{"url":"https://example.test/watch?v=\"quoted\"&name=a\\b"}' "$ROOT")
+' bash "$ROOT/bin/fristad-chromium-ytdlp-host" '{"url":"https://example.test/watch?v=\"quoted\"&name=a\\b"}' "$ROOT")
 
 [[ $parse_result == "https://example.test/watch?v=\"quoted\"&name=a\\b" ]] ||
   fail "yt-dlp native host parses escaped JSON URLs" "$parse_result"
 pass "yt-dlp native host parses escaped JSON URLs"
 
 bash -c '
-  OMARCHY_PATH="$3"
+  FRISTAD_PATH="$3"
   source "$1"
   valid_url "$2"
-' bash "$ROOT/bin/omarchy-chromium-ytdlp-host" "javascript:alert(1)" "$ROOT" &&
+' bash "$ROOT/bin/fristad-chromium-ytdlp-host" "javascript:alert(1)" "$ROOT" &&
   fail "yt-dlp native host rejects non-web URLs"
 pass "yt-dlp native host rejects non-web URLs"
 
 host_fn() {
-  OMARCHY_PATH="$ROOT" OMARCHY_YTDLP_DIR="${download_dir:-$TMPDIR}" bash -c '
+  FRISTAD_PATH="$ROOT" FRISTAD_YTDLP_DIR="${download_dir:-$TMPDIR}" bash -c '
     source "$1"
     shift
     "$@"
-  ' bash "$ROOT/bin/omarchy-chromium-ytdlp-host" "$@"
+  ' bash "$ROOT/bin/fristad-chromium-ytdlp-host" "$@"
 }
 
 download_dir="$TMPDIR/videos"
@@ -70,7 +70,7 @@ host_fn resolve_download_file "$download_dir/escape.mp4" &&
   fail "yt-dlp native host rejects a symlink that escapes the download dir"
 pass "yt-dlp native host rejects a symlink that escapes the download dir"
 
-host_fn resolve_download_file $'clip.mp4\nOMARCHY_FILE\t--include=not-a-file' &&
+host_fn resolve_download_file $'clip.mp4\nFRISTAD_FILE\t--include=not-a-file' &&
   fail "yt-dlp native host rejects a path containing control characters"
 pass "yt-dlp native host rejects a path containing control characters"
 
@@ -100,7 +100,7 @@ decoded_title=$(host_fn decode_title '"My Great Clip"')
   fail "yt-dlp native host shows the page title on the toast" "$decoded_title"
 pass "yt-dlp native host shows the page title on the toast"
 
-forged_title=$(host_fn decode_title '"Clip\nOMARCHY_FILE\tPlay me\t--include=not-a-file"')
+forged_title=$(host_fn decode_title '"Clip\nFRISTAD_FILE\tPlay me\t--include=not-a-file"')
 [[ $forged_title == "Clip" ]] ||
   fail "yt-dlp native host keeps only the readable part of a forged title" "$forged_title"
 pass "yt-dlp native host keeps only the readable part of a forged title"
@@ -123,7 +123,7 @@ plain_error=$(host_fn last_error $'ERROR: Video unavailable')
   fail "yt-dlp native host keeps an error line that has no download wrapper" "$plain_error"
 pass "yt-dlp native host keeps an error line that has no download wrapper"
 
-forged_error=$(host_fn last_error $'ERROR: HTTP Error 403: Forbidden\tOMARCHY_FILE\t--include=not-a-file')
+forged_error=$(host_fn last_error $'ERROR: HTTP Error 403: Forbidden\tFRISTAD_FILE\t--include=not-a-file')
 [[ $forged_error == "HTTP Error 403: Forbidden" ]] ||
   fail "yt-dlp native host keeps only the readable part of a forged error line" "$forged_error"
 pass "yt-dlp native host keeps only the readable part of a forged error line"
@@ -146,8 +146,8 @@ source "$1"
 filepath=""
 while IFS= read -r line; do
   case $line in
-  OMARCHY_FILE*)
-    resolved=$(resolve_download_file "${line#OMARCHY_FILE$'\t'}") || continue
+  FRISTAD_FILE*)
+    resolved=$(resolve_download_file "${line#FRISTAD_FILE$'\t'}") || continue
     filepath=$resolved
     ;;
   esac
@@ -159,22 +159,22 @@ EOF
 # last one and the real path lands on a line the loop ignores.
 poisoned=$(
   printf '%s\n' \
-    $'OMARCHY_FILE\t'"$good_file" \
-    $'OMARCHY_FILE\tPlay me\t--include=not-a-file' \
+    $'FRISTAD_FILE\t'"$good_file" \
+    $'FRISTAD_FILE\tPlay me\t--include=not-a-file' \
     $'\t'"$good_file" |
-    OMARCHY_PATH="$ROOT" OMARCHY_YTDLP_DIR="$download_dir" bash "$parse_script" "$ROOT/bin/omarchy-chromium-ytdlp-host"
+    FRISTAD_PATH="$ROOT" FRISTAD_YTDLP_DIR="$download_dir" bash "$parse_script" "$ROOT/bin/fristad-chromium-ytdlp-host"
 )
 
 [[ $poisoned == "$expected" ]] ||
-  fail "yt-dlp native host keeps a real file after a forged OMARCHY_FILE record" "$poisoned"
-pass "yt-dlp native host keeps a real file after a forged OMARCHY_FILE record"
+  fail "yt-dlp native host keeps a real file after a forged FRISTAD_FILE record" "$poisoned"
+pass "yt-dlp native host keeps a real file after a forged FRISTAD_FILE record"
 
 # Everything above tests the helpers in isolation. Drive the real download_url with
 # stubbed tools so the yt-dlp invocation and the toast's click command are covered
 # too: a record template that carried the title again would pass every test above.
 fake_root="$TMPDIR/fake"
 mkdir -p "$fake_root/bin" "$fake_root/default"
-# A real install root carries the i18n catalogs omarchy-i18n reads.
+# A real install root carries the i18n catalogs fristad-i18n reads.
 ln -s "$ROOT/default/i18n" "$fake_root/default/i18n"
 fake_dir="$TMPDIR/fake-videos"
 mkdir -p "$fake_dir"
@@ -193,37 +193,37 @@ fi
 for arg in "$@"; do
   if [[ $arg == "--no-simulate" ]]; then
     if [[ -n ${YTDLP_FAIL_DOWNLOAD:-} ]]; then
-      printf 'OMARCHY_PARTS\t616+251\n'
-      printf 'OMARCHY_PROG\tfinished\t616\t100.0%%\n'
+      printf 'FRISTAD_PARTS\t616+251\n'
+      printf 'FRISTAD_PROG\tfinished\t616\t100.0%%\n'
       printf 'ERROR: unable to download video data: HTTP Error 403: Forbidden\n' >&2
       exit 1
     fi
     if [[ -n ${YTDLP_PROGRESS:-} ]]; then
       # What YouTube serves: an HLS video whose first report is a bogus 100%,
       # then a separate audio stream. Paced past the host's redraw throttle.
-      printf 'OMARCHY_PARTS\t616+251\n'
+      printf 'FRISTAD_PARTS\t616+251\n'
       for record in 'downloading 616 100.0%' 'downloading 616   0.2%' 'downloading 616  50.0%' \
         'downloading 616  40.0%' 'finished 616 100.0%' 'downloading 251   0.0%' \
         'downloading 251  50.0%' 'finished 251 100.0%'; do
         read -r status format pct <<<"$record"
-        printf 'OMARCHY_PROG\t%s\t%s\t%s\n' "$status" "$format" "$pct"
+        printf 'FRISTAD_PROG\t%s\t%s\t%s\n' "$status" "$format" "$pct"
         sleep 0.3
       done
     fi
-    printf 'OMARCHY_FILE\t%s\n' "$YTDLP_FAKE_FILE"
-    [[ -n ${YTDLP_SKIP_TITLE:-} ]] || printf 'OMARCHY_TITLE\t%s\n' '"My Great Clip"'
+    printf 'FRISTAD_FILE\t%s\n' "$YTDLP_FAKE_FILE"
+    [[ -n ${YTDLP_SKIP_TITLE:-} ]] || printf 'FRISTAD_TITLE\t%s\n' '"My Great Clip"'
     exit 0
   fi
 done
 exit 0
 EOF
 
-cat >"$fake_root/bin/omarchy-notification-send" <<'EOF'
+cat >"$fake_root/bin/fristad-notification-send" <<'EOF'
 #!/bin/bash
 printf '%s\n' "$*" >>"$NOTIFY_ARGV_LOG"
 EOF
 
-cat >"$fake_root/bin/omarchy-osd" <<'EOF'
+cat >"$fake_root/bin/fristad-osd" <<'EOF'
 #!/bin/bash
 while (($#)); do
   [[ $1 == -p ]] && printf '%s\n' "$2" >>"${OSD_LOG:-/dev/null}"
@@ -231,17 +231,17 @@ while (($#)); do
 done
 EOF
 
-for stub in omarchy-shell ffmpeg; do
+for stub in fristad-shell ffmpeg; do
   printf '#!/bin/bash\nexit 0\n' >"$fake_root/bin/$stub"
 done
 chmod +x "$fake_root/bin/"*
 
 YTDLP_ARGV_LOG="$ytdlp_argv" NOTIFY_ARGV_LOG="$notify_argv" YTDLP_FAKE_FILE="$fake_file" \
-  OMARCHY_PATH="$fake_root" OMARCHY_YTDLP_DIR="$fake_dir" \
+  FRISTAD_PATH="$fake_root" FRISTAD_YTDLP_DIR="$fake_dir" \
   bash -c '
     source "$1"
     download_url "$2"
-  ' bash "$ROOT/bin/omarchy-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
+  ' bash "$ROOT/bin/fristad-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
 
 (($(grep -c -- '--no-exec-before-download' "$ytdlp_argv") == 2)) ||
   fail "yt-dlp native host disarms configured exec hooks on both yt-dlp runs" "$(cat "$ytdlp_argv")"
@@ -249,7 +249,7 @@ pass "yt-dlp native host disarms configured exec hooks on both yt-dlp runs"
 
 # The stub answers with a title record whatever it is asked for, so assert the request
 # as well as the reply: without this the template could be dropped and nothing notice.
-grep -qF -- $'OMARCHY_TITLE\t%(title)j' "$ytdlp_argv" ||
+grep -qF -- $'FRISTAD_TITLE\t%(title)j' "$ytdlp_argv" ||
   fail "yt-dlp native host asks for the title JSON-encoded" "$(cat "$ytdlp_argv")"
 pass "yt-dlp native host asks for the title JSON-encoded"
 
@@ -261,7 +261,7 @@ grep -q -- '--restrict-filenames' "$ytdlp_argv" &&
   fail "yt-dlp native host keeps spaces in the saved filename" "$(cat "$ytdlp_argv")"
 pass "yt-dlp native host keeps spaces in the saved filename"
 
-grep -qF -- $'OMARCHY_FILE\t%(title)s' "$ytdlp_argv" &&
+grep -qF -- $'FRISTAD_FILE\t%(title)s' "$ytdlp_argv" &&
   fail "yt-dlp native host never prints the title into the file record" "$(cat "$ytdlp_argv")"
 pass "yt-dlp native host never prints the title into the file record"
 
@@ -277,11 +277,11 @@ pass "yt-dlp native host toasts the page title, not the sanitised filename"
 : >"$notify_argv"
 : >"$ytdlp_argv"
 YTDLP_ARGV_LOG="$ytdlp_argv" NOTIFY_ARGV_LOG="$notify_argv" YTDLP_FAKE_FILE="$fake_file" \
-  YTDLP_SKIP_TITLE=1 OMARCHY_PATH="$fake_root" OMARCHY_YTDLP_DIR="$fake_dir" \
+  YTDLP_SKIP_TITLE=1 FRISTAD_PATH="$fake_root" FRISTAD_YTDLP_DIR="$fake_dir" \
   bash -c '
     source "$1"
     download_url "$2"
-  ' bash "$ROOT/bin/omarchy-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
+  ' bash "$ROOT/bin/fristad-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
 
 grep -qF -- "Download complete Real_Clip [id]" "$notify_argv" ||
   fail "yt-dlp native host falls back to the filename when no title record arrives" "$(cat "$notify_argv")"
@@ -291,11 +291,11 @@ pass "yt-dlp native host falls back to the filename when no title record arrives
 # with a bogus 100%. The OSD shows them as one bar that only moves forward.
 osd_log="$TMPDIR/osd-log"
 YTDLP_ARGV_LOG="$ytdlp_argv" NOTIFY_ARGV_LOG="$notify_argv" YTDLP_FAKE_FILE="$fake_file" \
-  YTDLP_PROGRESS=1 OSD_LOG="$osd_log" OMARCHY_PATH="$fake_root" OMARCHY_YTDLP_DIR="$fake_dir" \
+  YTDLP_PROGRESS=1 OSD_LOG="$osd_log" FRISTAD_PATH="$fake_root" FRISTAD_YTDLP_DIR="$fake_dir" \
   bash -c '
     source "$1"
     download_url "$2"
-  ' bash "$ROOT/bin/omarchy-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
+  ' bash "$ROOT/bin/fristad-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
 
 shown=$(paste -sd' ' "$osd_log")
 [[ $shown == "0 45 90 95 100" ]] ||
@@ -303,22 +303,22 @@ shown=$(paste -sd' ' "$osd_log")
 pass "yt-dlp native host shows video and audio as one bar that only moves forward"
 
 # The stub replays progress records whatever it is asked for, so assert the requests.
-grep -qF -- $'video:OMARCHY_PARTS\t%(format_id)s' "$ytdlp_argv" ||
+grep -qF -- $'video:FRISTAD_PARTS\t%(format_id)s' "$ytdlp_argv" ||
   fail "yt-dlp native host asks which streams make up the download" "$(cat "$ytdlp_argv")"
 pass "yt-dlp native host asks which streams make up the download"
 
-grep -qF -- $'download:OMARCHY_PROG\t%(progress.status)s\t%(info.format_id)s\t%(progress._percent_str)s' "$ytdlp_argv" ||
+grep -qF -- $'download:FRISTAD_PROG\t%(progress.status)s\t%(info.format_id)s\t%(progress._percent_str)s' "$ytdlp_argv" ||
   fail "yt-dlp native host tags each progress report with its status and stream" "$(cat "$ytdlp_argv")"
 pass "yt-dlp native host tags each progress report with its status and stream"
 
 # A download that dies partway must say why instead of only repeating the URL.
 : >"$notify_argv"
 YTDLP_ARGV_LOG="$ytdlp_argv" NOTIFY_ARGV_LOG="$notify_argv" YTDLP_FAIL_DOWNLOAD=1 \
-  OMARCHY_PATH="$fake_root" OMARCHY_YTDLP_DIR="$fake_dir" \
+  FRISTAD_PATH="$fake_root" FRISTAD_YTDLP_DIR="$fake_dir" \
   bash -c '
     source "$1"
     download_url "$2"
-  ' bash "$ROOT/bin/omarchy-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
+  ' bash "$ROOT/bin/fristad-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
 
 grep -qF -- "Download failed HTTP Error 403: Forbidden" "$notify_argv" ||
   fail "yt-dlp native host toasts why a failed download failed" "$(cat "$notify_argv")"
@@ -327,11 +327,11 @@ pass "yt-dlp native host toasts why a failed download failed"
 # So must a page yt-dlp refuses before any download starts.
 : >"$notify_argv"
 YTDLP_ARGV_LOG="$ytdlp_argv" NOTIFY_ARGV_LOG="$notify_argv" YTDLP_FAIL_SIMULATE=1 \
-  OMARCHY_PATH="$fake_root" OMARCHY_YTDLP_DIR="$fake_dir" \
+  FRISTAD_PATH="$fake_root" FRISTAD_YTDLP_DIR="$fake_dir" \
   bash -c '
     source "$1"
     download_url "$2"
-  ' bash "$ROOT/bin/omarchy-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
+  ' bash "$ROOT/bin/fristad-chromium-ytdlp-host" "https://example.test/watch" >/dev/null 2>&1
 
 grep -qF -- "No video found for download [youtube] abc: Video unavailable" "$notify_argv" ||
   fail "yt-dlp native host toasts why yt-dlp found no video" "$(cat "$notify_argv")"

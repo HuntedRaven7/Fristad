@@ -12,7 +12,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 for platform in aarch64-apple aarch64-qualcomm aarch64 x86; do
   fake_platform "$test_tmp/platforms/$platform" "$platform"
 done
-# omarchy-settings without the runtime package: no detector on PATH.
+# fristad-settings without the runtime package: no detector on PATH.
 mkdir -p "$test_tmp/platforms/no-detector/bin"
 # A device tree naming both Apple and Qualcomm, which the detector refuses.
 fake_platform "$test_tmp/platforms/contradiction" aarch64-apple
@@ -20,8 +20,8 @@ printf '%s\0' apple,j416c qcom,x1e80100 >"$test_tmp/platforms/contradiction/proc
 
 etc="$test_tmp/etc"
 
-omarchy_hooks="base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt filesystems fsck omarchy-snapshot-overlay omarchy-restore"
-omarchy_hooks_nvidia=${omarchy_hooks/ kms / omarchy-kms }
+fristad_hooks="base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt filesystems fsck fristad-snapshot-overlay fristad-restore"
+fristad_hooks_nvidia=${fristad_hooks/ kms / fristad-kms }
 apple_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck"
 nvidia_modules="nvidia nvidia_modeset nvidia_uvm nvidia_drm"
 
@@ -41,12 +41,12 @@ fi
 SH
 chmod +x "$test_tmp/modinfo"
 # The system's tools, less the boot splash's runtime, which the baseline checks
-# for before naming omarchy-splash, and less an installed Omarchy's commands:
+# for before naming fristad-splash, and less an installed Fristad's commands:
 # the host's sway, Quickshell or platform detector must not decide it. Every
 # fixture has the runtime unless a case takes it away.
 mkdir -p "$test_tmp/tools"
 ln -s /usr/bin/* "$test_tmp/tools/"
-rm -f "$test_tmp/tools/sway" "$test_tmp/tools/seatd-launch" "$test_tmp/tools/quickshell" "$test_tmp"/tools/omarchy-*
+rm -f "$test_tmp/tools/sway" "$test_tmp/tools/seatd-launch" "$test_tmp/tools/quickshell" "$test_tmp"/tools/fristad-*
 for fixture in "$test_tmp"/platforms/*; do
   cp "$test_tmp/modinfo" "$fixture/bin/"
   for command in sway seatd-launch quickshell; do
@@ -56,7 +56,7 @@ for fixture in "$test_tmp"/platforms/*; do
 done
 
 # mkinitcpio's stock mkinitcpio.conf, which the baseline replaces, plus every
-# drop-in Omarchy ships.
+# drop-in Fristad ships.
 new_etc() {
   rm -rf "$etc"
   mkdir -p "$etc/mkinitcpio.conf.d"
@@ -96,7 +96,7 @@ compose() {
 
   local path="$fixture/bin:$ROOT/bin:$test_tmp/tools"
   [[ $1 != "no-detector" ]] || path="$fixture/bin:$test_tmp/tools"
-  KERNELVERSION=6.99.0-test OMARCHY_PROC_ROOT="$fixture/proc" PATH="$path" "$BASH" -c '
+  KERNELVERSION=6.99.0-test FRISTAD_PROC_ROOT="$fixture/proc" PATH="$path" "$BASH" -c '
     . "$1" || exit 1
     printf "HOOKS=%s\nMODULES=%s\nFILES=%s\n" "${HOOKS[*]}" "${MODULES[*]}" "${FILES[*]}"
   ' -- "$config"
@@ -124,11 +124,11 @@ assert_hooks() {
 # Each platform starts from its own baseline, whatever mkinitcpio.conf says.
 new_etc
 assert_hooks "Apple Silicon starts from the systemd baseline" aarch64-apple "$apple_hooks"
-assert_hooks "plain aarch64 starts from the Omarchy baseline" aarch64 "$omarchy_hooks"
-assert_hooks "x86 starts from the Omarchy baseline" x86 "$omarchy_hooks"
-assert_hooks "without the detector the Omarchy baseline stays" no-detector "$omarchy_hooks"
+assert_hooks "plain aarch64 starts from the Fristad baseline" aarch64 "$fristad_hooks"
+assert_hooks "x86 starts from the Fristad baseline" x86 "$fristad_hooks"
+assert_hooks "without the detector the Fristad baseline stays" no-detector "$fristad_hooks"
 rm "$test_tmp/platforms/x86/bin/seatd-launch"
-assert_hooks "Plymouth draws the prompt on x86" x86 "$omarchy_hooks"
+assert_hooks "Plymouth draws the prompt on x86" x86 "$fristad_hooks"
 cp "$test_tmp/platforms/x86/bin/sway" "$test_tmp/platforms/x86/bin/seatd-launch"
 
 if composed=$(compose contradiction 2>"$test_tmp/contradiction.err"); then
@@ -164,13 +164,13 @@ for platform in aarch64-apple no-detector; do
 done
 new_etc
 sed -i "s/^HOOKS=.*/HOOKS=(base udev autodetect modconf block encrypt filesystems fsck)/" "$etc/mkinitcpio.conf"
-assert_hooks "busybox encrypt off Apple Silicon still gets the Omarchy baseline" x86 "$omarchy_hooks"
+assert_hooks "busybox encrypt off Apple Silicon still gets the Fristad baseline" x86 "$fristad_hooks"
 new_etc
 sed -i "s/^HOOKS=.*/HOOKS=(base udev autodetect modconf kms keyboard keymap consolefont block filesystems fsck)/" "$etc/mkinitcpio.conf"
 assert_hooks "a Mac with a stock busybox line and no asahi hook gets the systemd baseline" aarch64-apple "$apple_hooks"
 
-# A platform fragment sorts after the baseline and before omarchy_hooks.conf,
-# as omarchy-mac-boot's 90- drop-ins do. Its hooks must reach the image.
+# A platform fragment sorts after the baseline and before fristad_hooks.conf,
+# as fristad-mac-boot's 90- drop-ins do. Its hooks must reach the image.
 new_etc
 drop_in 90-platform-fragment.conf <<'CONF'
 _fragment_hooks=()
@@ -184,58 +184,58 @@ CONF
 assert_hooks "a platform fragment's hooks survive on Apple Silicon" aarch64-apple \
   "base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block platform-firmware filesystems fsck platform-late"
 assert_hooks "a platform fragment's hooks survive on plain aarch64" aarch64 \
-  "base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
 assert_hooks "a platform fragment's hooks survive on x86" x86 \
-  "base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
 
-# The NVIDIA filter still runs after the fragment and swaps only kms for omarchy-kms.
+# The NVIDIA filter still runs after the fragment and swaps only kms for fristad-kms.
 drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
 assert_hooks "the NVIDIA filter keeps a platform fragment's hooks" x86 \
-  "base udev keyboard autodetect plymouth microcode modconf omarchy-kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf fristad-kms keymap consolefont block encrypt platform-firmware filesystems fsck fristad-snapshot-overlay fristad-restore platform-late"
 
 # Existing x86 configurations build the image they built before the baseline
 # moved: the same HOOKS, MODULES and FILES.
 new_etc
 assert_composed "a machine without hardware drop-ins is unchanged" x86 \
-  "$omarchy_hooks" "thunderbolt" ""
+  "$fristad_hooks" "thunderbolt" ""
 
 new_etc
 drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
-assert_composed "early nvidia_drm swaps kms for omarchy-kms" x86 \
-  "$omarchy_hooks_nvidia" "$nvidia_modules thunderbolt" ""
+assert_composed "early nvidia_drm swaps kms for fristad-kms" x86 \
+  "$fristad_hooks_nvidia" "$nvidia_modules thunderbolt" ""
 
 new_etc
 drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
-drop_in omarchy_resume.conf <<<"HOOKS+=(resume)"
-drop_in 99-omarchy-provisioning-key.conf <<<"FILES+=(/etc/omarchy/provisioning.key)"
-assert_composed "NVIDIA with hibernation and a provisioning key keeps omarchy-kms" x86 \
-  "$omarchy_hooks_nvidia resume" "$nvidia_modules thunderbolt" "/etc/omarchy/provisioning.key"
+drop_in fristad_resume.conf <<<"HOOKS+=(resume)"
+drop_in 99-fristad-provisioning-key.conf <<<"FILES+=(/etc/fristad/provisioning.key)"
+assert_composed "NVIDIA with hibernation and a provisioning key keeps fristad-kms" x86 \
+  "$fristad_hooks_nvidia resume" "$nvidia_modules thunderbolt" "/etc/fristad/provisioning.key"
 
 new_etc
 drop_in apple-t2.conf <<<"MODULES+=(t2bce_vhci? usbhid hid_apple hid_generic xhci_pci xhci_hcd)"
 assert_composed "a T2 Mac is unchanged" x86 \
-  "$omarchy_hooks" "t2bce_vhci? usbhid hid_apple hid_generic xhci_pci xhci_hcd thunderbolt" ""
+  "$fristad_hooks" "t2bce_vhci? usbhid hid_apple hid_generic xhci_pci xhci_hcd thunderbolt" ""
 
 new_etc
 drop_in macbook_spi_modules.conf <<<"MODULES=(applespi intel_lpss_pci spi_pxa2xx_platform)"
 assert_composed "an SPI keyboard MacBook is unchanged" x86 \
-  "$omarchy_hooks" "applespi intel_lpss_pci spi_pxa2xx_platform thunderbolt" ""
+  "$fristad_hooks" "applespi intel_lpss_pci spi_pxa2xx_platform thunderbolt" ""
 
 new_etc
 drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
 drop_in surface_device_modules.conf <<<"MODULES=(pinctrl_tigerlake surface_aggregator surface_aggregator_registry surface_aggregator_hub surface_hid_core surface_hid surface_kbd intel_lpss_pci 8250_dw)"
-assert_composed "a Surface keeps iGPU KMS via omarchy-kms even if nvidia.conf is present" x86 \
-  "$omarchy_hooks_nvidia" "pinctrl_tigerlake surface_aggregator surface_aggregator_registry surface_aggregator_hub surface_hid_core surface_hid surface_kbd intel_lpss_pci 8250_dw thunderbolt" ""
+assert_composed "a Surface keeps iGPU KMS via fristad-kms even if nvidia.conf is present" x86 \
+  "$fristad_hooks_nvidia" "pinctrl_tigerlake surface_aggregator surface_aggregator_registry surface_aggregator_hub surface_hid_core surface_hid surface_kbd intel_lpss_pci 8250_dw thunderbolt" ""
 
 
 # Snapdragon and other aarch64 machines build the same image as x86, whatever
 # systemd line their mkinitcpio.conf starts from.
 for platform in aarch64; do
   new_etc
-  drop_in omarchy_resume.conf <<<"HOOKS+=(resume)"
-  drop_in 99-omarchy-provisioning-key.conf <<<"FILES+=(/etc/omarchy/provisioning.key)"
+  drop_in fristad_resume.conf <<<"HOOKS+=(resume)"
+  drop_in 99-fristad-provisioning-key.conf <<<"FILES+=(/etc/fristad/provisioning.key)"
   assert_composed "$platform with hibernation and a provisioning key is unchanged" "$platform" \
-    "$omarchy_hooks resume" "thunderbolt" "/etc/omarchy/provisioning.key"
+    "$fristad_hooks resume" "thunderbolt" "/etc/fristad/provisioning.key"
 done
 
 # A Snapdragon laptop's internal keyboard on I2C needs the I2C HID transport
@@ -244,22 +244,22 @@ done
 # builds it as a module, and nowhere else.
 new_etc
 KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "a Snapdragon laptop early-loads i2c-hid-of for its keyboard" aarch64-qualcomm \
-  "$omarchy_hooks" "i2c-hid-of thunderbolt" ""
+  "$fristad_hooks" "i2c-hid-of thunderbolt" ""
 new_etc
 KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "a machine without a device tree leaves i2c-hid-of out" x86 \
-  "$omarchy_hooks" "thunderbolt" ""
+  "$fristad_hooks" "thunderbolt" ""
 new_etc
 KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "a device-tree machine that isn't Snapdragon leaves i2c-hid-of out" aarch64 \
-  "$omarchy_hooks" "thunderbolt" ""
+  "$fristad_hooks" "thunderbolt" ""
 new_etc
 KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "without the runtime's detector i2c-hid-of stays out" no-detector \
-  "$omarchy_hooks" "thunderbolt" ""
+  "$fristad_hooks" "thunderbolt" ""
 new_etc
 KERNEL_MODULES="thunderbolt i2c-hid-of" assert_composed "an Apple Silicon Mac leaves i2c-hid-of out" aarch64-apple \
   "$apple_hooks" "thunderbolt" "$mount_events"
 new_etc
 KERNEL_MODULES="thunderbolt" KERNEL_BUILTINS="i2c-hid-of" assert_composed "a kernel with i2c-hid-of built in leaves it out" aarch64-qualcomm \
-  "$omarchy_hooks" "thunderbolt" ""
+  "$fristad_hooks" "thunderbolt" ""
 
 # thunderbolt is early-loaded only where the kernel builds it as a module. A
 # systemd initramfs writes MODULES into modules-load.d as they are, so neither
@@ -269,15 +269,15 @@ assert_composed "Apple Silicon early-loads the Aurora kernel's thunderbolt modul
   "$apple_hooks" "thunderbolt" "$mount_events"
 new_etc
 KERNEL_MODULES="" assert_composed "a plain aarch64 kernel without thunderbolt leaves it out" aarch64 \
-  "$omarchy_hooks" "" ""
+  "$fristad_hooks" "" ""
 new_etc
 KERNEL_MODULES="" KERNEL_BUILTINS=thunderbolt assert_composed "a kernel with thunderbolt built in leaves it out" x86 \
-  "$omarchy_hooks" "" ""
+  "$fristad_hooks" "" ""
 
 # Apple Silicon's boot package ships mkinitcpio drop-ins 90- to 94- that sort
 # after the HOOKS baseline and add the Asahi firmware and systemd unlock hooks
-# to it. The fixtures match omarchy-mac-boot/files/etc/mkinitcpio.conf.d in
-# omacom/omarchy-mac-pkgs (MIT): 91- to 94- from 4399105 and 90-omarchy-mac.conf
+# to it. The fixtures match fristad-mac-boot/files/etc/mkinitcpio.conf.d in
+# omacom/fristad-mac-pkgs (MIT): 91- to 94- from 4399105 and 90-fristad-mac.conf
 # from 072fae3. The encryption drop-in leaves a line carrying busybox encrypt
 # alone, since that is a Mac unlocked through cryptdevice=, so the baseline must
 # give a Mac the systemd line. No kernel modules here: the HID drop-in adds
@@ -287,7 +287,7 @@ touch "$mac_plymouth_hook"
 
 mac_etc() {
   new_etc
-  cp "$ROOT"/test/shell.d/fixtures/omarchy-mac-boot-mkinitcpio/*.conf "$etc/mkinitcpio.conf.d/"
+  cp "$ROOT"/test/shell.d/fixtures/fristad-mac-boot-mkinitcpio/*.conf "$etc/mkinitcpio.conf.d/"
   sed -i "s|/usr/lib/initcpio/install/plymouth|$mac_plymouth_hook|g" \
     "$etc/mkinitcpio.conf.d"/*.conf
   sed -i "s/^HOOKS=.*/HOOKS=($1)/" "$etc/mkinitcpio.conf"
@@ -298,7 +298,7 @@ mac_files() {
 }
 
 # The HOOKS the M1 Pro builds its encrypted image from today.
-mac_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block asahi omarchy-vendorfw omarchy-mac-encrypt sd-encrypt filesystems fsck"
+mac_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block asahi fristad-vendorfw fristad-mac-encrypt sd-encrypt filesystems fsck"
 alarm_systemd="base systemd autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck"
 alarm_busybox="base udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck"
 
@@ -323,26 +323,26 @@ KERNEL_MODULES="" assert_hooks "a busybox encrypt Mac keeps its own line with th
 
 legacy_encrypted_no_asahi="${legacy_encrypted/ asahi / }"
 mac_etc "$legacy_encrypted_no_asahi"
-KERNEL_MODULES="" assert_hooks "a busybox encrypt Mac without asahi still gains asahi and omarchy-vendorfw before filesystems" aarch64-apple \
-  "${legacy_encrypted_no_asahi/ filesystems / asahi omarchy-vendorfw filesystems }"
+KERNEL_MODULES="" assert_hooks "a busybox encrypt Mac without asahi still gains asahi and fristad-vendorfw before filesystems" aarch64-apple \
+  "${legacy_encrypted_no_asahi/ filesystems / asahi fristad-vendorfw filesystems }"
 
-# An Asahi Arch Linux ARM install (omacom/omarchy-mac-pkgs#65) carries early
-# asahi without busybox encrypt; 90-omarchy-mac.conf still pairs asahi with
-# omarchy-vendorfw once before encryption/filesystems, and late/existing hooks
-# normalize to the same layout. 00-omarchy-hooks.conf preserves an asahi line,
-# so 93-omarchy-mac-plymouth adds plymouth when the plymouth hook is installed.
+# An Asahi Arch Linux ARM install (omacom/fristad-mac-pkgs#65) carries early
+# asahi without busybox encrypt; 90-fristad-mac.conf still pairs asahi with
+# fristad-vendorfw once before encryption/filesystems, and late/existing hooks
+# normalize to the same layout. 00-fristad-hooks.conf preserves an asahi line,
+# so 93-fristad-mac-plymouth adds plymouth when the plymouth hook is installed.
 alarm_asahi="base asahi udev autodetect microcode modconf kms keyboard keymap consolefont block filesystems fsck"
 mac_etc "$alarm_asahi"
-KERNEL_MODULES="" assert_hooks "an Asahi ALARM Mac with early asahi gets asahi and omarchy-vendorfw before encryption" aarch64-apple "$mac_hooks"
+KERNEL_MODULES="" assert_hooks "an Asahi ALARM Mac with early asahi gets asahi and fristad-vendorfw before encryption" aarch64-apple "$mac_hooks"
 rm -f "$mac_plymouth_hook"
 mac_etc "$alarm_asahi"
-KERNEL_MODULES="" assert_hooks "an Asahi ALARM Mac without plymouth still gets asahi and omarchy-vendorfw before encryption" aarch64-apple "${mac_hooks/ plymouth / }"
+KERNEL_MODULES="" assert_hooks "an Asahi ALARM Mac without plymouth still gets asahi and fristad-vendorfw before encryption" aarch64-apple "${mac_hooks/ plymouth / }"
 touch "$mac_plymouth_hook"
 
 late_asahi="base systemd autodetect microcode modconf kms keyboard sd-vconsole block filesystems asahi fsck"
 mac_etc "$late_asahi"
-KERNEL_MODULES="" assert_hooks "a Mac with late asahi normalizes asahi and omarchy-vendorfw once before encryption" aarch64-apple "$mac_hooks"
+KERNEL_MODULES="" assert_hooks "a Mac with late asahi normalizes asahi and fristad-vendorfw once before encryption" aarch64-apple "$mac_hooks"
 
 existing_sd_encrypt="base systemd asahi autodetect microcode modconf kms keyboard sd-vconsole block sd-encrypt filesystems fsck"
 mac_etc "$existing_sd_encrypt"
-KERNEL_MODULES="" assert_hooks "a Mac with asahi and sd-encrypt gets omarchy-vendorfw before encryption" aarch64-apple "$mac_hooks"
+KERNEL_MODULES="" assert_hooks "a Mac with asahi and sd-encrypt gets fristad-vendorfw before encryption" aarch64-apple "$mac_hooks"

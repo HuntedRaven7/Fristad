@@ -3,7 +3,7 @@
 set -euo pipefail
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-script=$ROOT/bin/omarchy-disk-speedtest
+script=$ROOT/bin/fristad-disk-speedtest
 
 tmp=$(mktemp -d)
 shm_before=$(mktemp)
@@ -47,7 +47,7 @@ STUB
 cat > "$tmp/bin/df" <<'STUB'
 #!/bin/bash
 echo "Avail"
-echo "${OMARCHY_TEST_AVAIL_MB:-10000}"
+echo "${FRISTAD_TEST_AVAIL_MB:-10000}"
 STUB
 
 cat > "$tmp/bin/lsblk" <<'STUB'
@@ -86,7 +86,7 @@ STUB
 chmod +x "$tmp/bin/findmnt" "$tmp/bin/df" "$tmp/bin/lsblk" "$tmp/bin/dd"
 
 list_shm_files() {
-  find /dev/shm -maxdepth 1 -type f -name 'omarchy-disk-speedtest-*.src' 2>/dev/null | sort
+  find /dev/shm -maxdepth 1 -type f -name 'fristad-disk-speedtest-*.src' 2>/dev/null | sort
 }
 
 run_and_kill() {
@@ -153,7 +153,7 @@ run_and_kill KILL 137
 mkdir -p "$tmp/low-space"
 list_shm_files > "$shm_before"
 status=0
-out=$(OMARCHY_TEST_AVAIL_MB=100 PATH="$tmp/bin:$PATH" "$script" "$tmp/low-space" 2>&1) || status=$?
+out=$(FRISTAD_TEST_AVAIL_MB=100 PATH="$tmp/bin:$PATH" "$script" "$tmp/low-space" 2>&1) || status=$?
 list_shm_files > "$shm_after"
 (( status == 1 )) && [[ $out == *"Need at least"* ]] || fail "rejects target with insufficient free space" "status $status: $out"
 [[ -z $(find "$tmp/low-space" -maxdepth 1 -name 'disk-speedtest-*.dat' 2>/dev/null) ]] || fail "low-space preflight leaves no disk scratch files"

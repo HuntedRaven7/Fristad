@@ -20,7 +20,7 @@ export XDG_CURRENT_DESKTOP=Hyprland
 export PATH="$mock_bin:$ROOT/bin:$PATH"
 unset BROWSER
 
-for command in flatpak firefox omarchy-notification-send update-desktop-database; do
+for command in flatpak firefox fristad-notification-send update-desktop-database; do
   printf '#!/bin/bash\n' >"$mock_bin/$command"
 done
 chmod +x "$mock_bin"/*
@@ -32,36 +32,36 @@ for browser in com.google.Chrome firefox; do
     "$browser" "$exec_line" >"$test_tmp/system/applications/$browser.desktop"
 done
 
-cp "$ROOT/applications/omarchy-browser.desktop" "$applications/"
+cp "$ROOT/applications/fristad-browser.desktop" "$applications/"
 cp "$ROOT/config/hyprland-mimeapps.list" "$XDG_CONFIG_HOME/"
 
-grep -qxF "Exec=omarchy-launch-browser %U" "$applications/omarchy-browser.desktop" ||
-  fail "the link entry opens links through omarchy-launch-browser"
-pass "the link entry opens links through omarchy-launch-browser"
+grep -qxF "Exec=fristad-launch-browser %U" "$applications/fristad-browser.desktop" ||
+  fail "the link entry opens links through fristad-launch-browser"
+pass "the link entry opens links through fristad-launch-browser"
 
-omarchy-default-browser firefox || fail "setting the default browser succeeds behind the link entry"
+fristad-default-browser firefox || fail "setting the default browser succeeds behind the link entry"
 grep -qxF "x-scheme-handler/https=firefox.desktop" "$XDG_CONFIG_HOME/mimeapps.list" ||
   fail "setting the default browser records it in mimeapps.list" "$(cat "$XDG_CONFIG_HOME/mimeapps.list")"
-[[ $(omarchy-cmd-default-browser) == "firefox.desktop" ]] ||
-  fail "the default browser is the one behind the link entry" "actual: $(omarchy-cmd-default-browser)"
-[[ $(omarchy-default-browser) == "firefox" ]] || fail "the default browser reads back by name"
+[[ $(fristad-cmd-default-browser) == "firefox.desktop" ]] ||
+  fail "the default browser is the one behind the link entry" "actual: $(fristad-cmd-default-browser)"
+[[ $(fristad-default-browser) == "firefox" ]] || fail "the default browser reads back by name"
 pass "setting the default browser keeps the link entry in front of it"
 
-[[ $(xdg-mime query default x-scheme-handler/https) == "omarchy-browser.desktop" ]] ||
+[[ $(xdg-mime query default x-scheme-handler/https) == "fristad-browser.desktop" ]] ||
   fail "xdg-open sends links to the link entry"
 if command -v gio >/dev/null; then
   gio_default=$(gio mime x-scheme-handler/https)
   gio_default=${gio_default%%$'\n'*}
-  [[ $gio_default == *"omarchy-browser.desktop"* ]] ||
+  [[ $gio_default == *"fristad-browser.desktop"* ]] ||
     fail "the desktop portal sends links to the link entry" "$gio_default"
 fi
 pass "xdg-open and the desktop portal send links to the link entry"
 
-omarchy-default-browser chrome || fail "changing the default browser succeeds behind the link entry"
-[[ $(omarchy-cmd-default-browser) == "com.google.Chrome.desktop" ]] || fail "a change of default browser takes effect"
+fristad-default-browser chrome || fail "changing the default browser succeeds behind the link entry"
+[[ $(fristad-cmd-default-browser) == "com.google.Chrome.desktop" ]] || fail "a change of default browser takes effect"
 pass "a change of default browser takes effect"
 
 rm "$XDG_CONFIG_HOME/mimeapps.list"
-[[ $(omarchy-cmd-default-browser) != "omarchy-browser.desktop" ]] ||
+[[ $(fristad-cmd-default-browser) != "fristad-browser.desktop" ]] ||
   fail "the link entry is never taken for the browser, which would launch itself"
 pass "the link entry is never taken for the browser"

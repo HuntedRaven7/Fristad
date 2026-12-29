@@ -5,9 +5,6 @@
   "apps": {
     "label": "Apps"
   },
-  "learn": {
-    "label": "Learn"
-  },
   "appearance": {
     "label": "Appearance"
   },
@@ -25,6 +22,9 @@
   },
   "update": {
     "label": "Update"
+  },
+  "learn": {
+    "label": "Learn"
   },
   "system": {
     "label": "System"
@@ -47,6 +47,12 @@
   "system.logout": {
     "label": "Logout"
   },
+  "system.snapshots": {
+    "label": "Snapshots"
+  },
+  "system.snapshots.restore": {
+    "label": "Restore This Snapshot"
+  },
   "system.reboot": {
     "label": "Reboot"
   },
@@ -57,17 +63,11 @@
   "system.shutdown": {
     "label": "Shutdown"
   },
-  "system.snapshots": {
-    "label": "Snapshots"
-  },
-  "system.snapshots.restore": {
-    "label": "Restore This Snapshot"
-  },
   "learn.keybindings": {
     "label": "Keybindings"
   },
-  "learn.omarchy": {
-    "label": "Omarchy"
+  "learn.fristad": {
+    "label": "Fristad"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -180,6 +180,51 @@
   "appearance.top-bar.position.right": {
     "label": "Right Bar"
   },
+  "appearance.dock": {
+    "label": "Dock"
+  },
+  "appearance.dock.visibility": {
+    "label": "Dock Visibility"
+  },
+  "appearance.dock.visibility.always": {
+    "label": "Show Dock"
+  },
+  "appearance.dock.visibility.first-app": {
+    "label": "Hide Dock on App"
+  },
+  "appearance.dock.visibility.hidden": {
+    "label": "Hide Dock"
+  },
+  "appearance.dock.visibility.off": {
+    "label": "Disable Dock"
+  },
+  "appearance.dock.background": {
+    "label": "Dock Background"
+  },
+  "appearance.dock.background.auto": {
+    "label": "Auto Dock"
+  },
+  "appearance.dock.background.glassy": {
+    "label": "Glassy Dock"
+  },
+  "appearance.dock.background.clear": {
+    "label": "Clear Dock"
+  },
+  "appearance.dock.position": {
+    "label": "Dock Position"
+  },
+  "appearance.dock.position.top": {
+    "label": "Top Dock"
+  },
+  "appearance.dock.position.bottom": {
+    "label": "Bottom Dock"
+  },
+  "appearance.dock.position.left": {
+    "label": "Left Dock"
+  },
+  "appearance.dock.position.right": {
+    "label": "Right Dock"
+  },
   "appearance.windows": {
     "label": "Windows"
   },
@@ -246,51 +291,6 @@
   "appearance.branding.screensaver.default": {
     "label": "Restore Default"
   },
-  "appearance.dock": {
-    "label": "Dock"
-  },
-  "appearance.dock.background": {
-    "label": "Dock Background"
-  },
-  "appearance.dock.background.auto": {
-    "label": "Auto Dock"
-  },
-  "appearance.dock.background.clear": {
-    "label": "Clear Dock"
-  },
-  "appearance.dock.background.glassy": {
-    "label": "Glassy Dock"
-  },
-  "appearance.dock.position": {
-    "label": "Dock Position"
-  },
-  "appearance.dock.position.top": {
-    "label": "Top Dock"
-  },
-  "appearance.dock.position.bottom": {
-    "label": "Bottom Dock"
-  },
-  "appearance.dock.position.left": {
-    "label": "Left Dock"
-  },
-  "appearance.dock.position.right": {
-    "label": "Right Dock"
-  },
-  "appearance.dock.visibility": {
-    "label": "Dock Visibility"
-  },
-  "appearance.dock.visibility.always": {
-    "label": "Show Dock"
-  },
-  "appearance.dock.visibility.first-app": {
-    "label": "Hide Dock on App"
-  },
-  "appearance.dock.visibility.hidden": {
-    "label": "Hide Dock"
-  },
-  "appearance.dock.visibility.off": {
-    "label": "Disable Dock"
-  },
   "appearance.workspace-layout": {
     "label": "Workspace Layout",
     "title": "Default Workspace Layout"
@@ -356,8 +356,7 @@
     "label": "Capture"
   },
   "trigger.capture.screenshot": {
-    "label": "Screenshot",
-    "description": "Gradia"
+    "label": "Screenshot"
   },
   "trigger.capture.screenrecord.stop": {
     "label": "Stop Screenrecording"
@@ -469,6 +468,157 @@
   "trigger.tests.disk-speedtest": {
     "label": "Disk Speed Test"
   },
+  "setup.default": {
+    "label": "Defaults"
+  },
+  "setup.default.browser": {
+    "label": "Browser",
+    "title": "Default Browser"
+  },
+  "setup.default.browser.chromium": {
+    "label": "Chromium"
+  },
+  "setup.default.browser.chrome": {
+    "label": "Chrome"
+  },
+  "setup.default.browser.brave": {
+    "label": "Brave"
+  },
+  "setup.default.browser.brave-origin": {
+    "label": "Brave Origin"
+  },
+  "setup.default.browser.edge": {
+    "label": "Edge"
+  },
+  "setup.default.browser.firefox": {
+    "label": "Firefox"
+  },
+  "setup.default.browser.zen": {
+    "label": "Zen"
+  },
+  "setup.default.browser.ladybird": {
+    "label": "Ladybird"
+  },
+  "setup.default.dictation": {
+    "label": "Dictation",
+    "title": "Default Dictation"
+  },
+  "setup.default.dictation.hex": {
+    "label": "Hex"
+  },
+  "setup.default.dictation.superwhisper": {
+    "label": "Superwhisper"
+  },
+  "setup.default.dictation.voxtype": {
+    "label": "Voxtype"
+  },
+  "setup.default.terminal": {
+    "label": "Terminal",
+    "title": "Default Terminal"
+  },
+  "setup.default.terminal.alacritty": {
+    "label": "Alacritty"
+  },
+  "setup.default.terminal.foot": {
+    "label": "Foot"
+  },
+  "setup.default.terminal.ghostty": {
+    "label": "Ghostty"
+  },
+  "setup.default.terminal.kitty": {
+    "label": "Kitty"
+  },
+  "setup.default.editor": {
+    "label": "Editor",
+    "title": "Default Editor"
+  },
+  "setup.default.editor.plain": {
+    "label": "Plain"
+  },
+  "setup.default.editor.neovim": {
+    "label": "Neovim"
+  },
+  "setup.default.editor.vscode": {
+    "label": "VSCode"
+  },
+  "setup.default.editor.cursor": {
+    "label": "Grok Build"
+  },
+  "setup.default.editor.zed": {
+    "label": "Zed"
+  },
+  "setup.default.editor.sublime": {
+    "label": "Sublime Text"
+  },
+  "setup.default.editor.helix": {
+    "label": "Helix"
+  },
+  "setup.default.editor.vim": {
+    "label": "Vim"
+  },
+  "setup.default.editor.emacs": {
+    "label": "Emacs"
+  },
+  "setup.plugin": {
+    "label": "Plugins"
+  },
+  "setup.plugin.enable": {
+    "label": "Enable Plugin"
+  },
+  "setup.plugin.disable": {
+    "label": "Disable Plugin"
+  },
+  "setup.plugin.add": {
+    "label": "Add Plugin"
+  },
+  "setup.plugin.clone": {
+    "label": "Clone Plugin"
+  },
+  "setup.plugin.remove": {
+    "label": "Remove Plugin"
+  },
+  "setup.security": {
+    "label": "Security"
+  },
+  "setup.git": {
+    "label": "Git"
+  },
+  "setup.config": {
+    "label": "Config"
+  },
+  "setup.security.fingerprint": {
+    "label": "Fingerprint"
+  },
+  "setup.security.fido2": {
+    "label": "Fido2"
+  },
+  "setup.security.sshd": {
+    "label": "SSHD"
+  },
+  "setup.security.ssh-agent": {
+    "label": "SSH Agent"
+  },
+  "setup.security.sudoless-docker": {
+    "label": "Sudoless Docker"
+  },
+  "setup.security.passwordless-sudo": {
+    "label": "Passwordless Sudo"
+  },
+  "setup.security.passwordless-login": {
+    "label": "Passwordless Login"
+  },
+  "setup.security.secure-boot": {
+    "label": "Secure Boot"
+  },
+  "setup.config.hyprland": {
+    "label": "Hyprland"
+  },
+  "setup.config.hyprsunset": {
+    "label": "Hyprsunset"
+  },
+  "setup.config.xcompose": {
+    "label": "XCompose"
+  },
   "setup.keyboard": {
     "label": "Keyboard"
   },
@@ -533,151 +683,6 @@
   },
   "setup.network.qr": {
     "label": "QR Code"
-  },
-  "setup.default": {
-    "label": "Defaults"
-  },
-  "setup.default.browser": {
-    "label": "Browser",
-    "title": "Default Browser"
-  },
-  "setup.default.browser.chrome": {
-    "label": "Chrome (Flatpak)"
-  },
-  "setup.default.browser.brave": {
-    "label": "Brave"
-  },
-  "setup.default.browser.brave-origin": {
-    "label": "Brave Origin"
-  },
-  "setup.default.browser.edge": {
-    "label": "Edge"
-  },
-  "setup.default.browser.firefox": {
-    "label": "Firefox"
-  },
-  "setup.default.browser.zen": {
-    "label": "Zen"
-  },
-  "setup.default.browser.ladybird": {
-    "label": "Ladybird"
-  },
-  "setup.default.dictation": {
-    "label": "Dictation",
-    "title": "Default Dictation"
-  },
-  "setup.default.dictation.hex": {
-    "label": "Hex"
-  },
-  "setup.default.dictation.superwhisper": {
-    "label": "Superwhisper"
-  },
-  "setup.default.dictation.voxtype": {
-    "label": "Voxtype"
-  },
-  "setup.default.terminal": {
-    "label": "Terminal",
-    "title": "Default Terminal"
-  },
-  "setup.default.terminal.alacritty": {
-    "label": "Alacritty"
-  },
-  "setup.default.terminal.foot": {
-    "label": "Foot"
-  },
-  "setup.default.terminal.ghostty": {
-    "label": "Ghostty"
-  },
-  "setup.default.terminal.kitty": {
-    "label": "Kitty"
-  },
-  "setup.default.editor": {
-    "label": "Editor",
-    "title": "Default Editor"
-  },
-  "setup.default.editor.neovim": {
-    "label": "Neovim"
-  },
-  "setup.default.editor.vscode": {
-    "label": "VSCode"
-  },
-  "setup.default.editor.cursor": {
-    "label": "Grok Build"
-  },
-  "setup.default.editor.zed": {
-    "label": "Zed"
-  },
-  "setup.default.editor.sublime": {
-    "label": "Sublime Text"
-  },
-  "setup.default.editor.helix": {
-    "label": "Helix"
-  },
-  "setup.default.editor.vim": {
-    "label": "Vim"
-  },
-  "setup.default.editor.emacs": {
-    "label": "Emacs"
-  },
-  "setup.plugin": {
-    "label": "Plugins"
-  },
-  "setup.plugin.enable": {
-    "label": "Enable Plugin"
-  },
-  "setup.plugin.disable": {
-    "label": "Disable Plugin"
-  },
-  "setup.plugin.add": {
-    "label": "Add Plugin"
-  },
-  "setup.plugin.clone": {
-    "label": "Clone Plugin"
-  },
-  "setup.plugin.remove": {
-    "label": "Remove Plugin"
-  },
-  "setup.security": {
-    "label": "Security"
-  },
-  "setup.config": {
-    "label": "Config"
-  },
-  "setup.security.fingerprint": {
-    "label": "Fingerprint"
-  },
-  "setup.security.fido2": {
-    "label": "Fido2"
-  },
-  "setup.security.sshd": {
-    "label": "SSHD"
-  },
-  "setup.security.ssh-agent": {
-    "label": "SSH Agent"
-  },
-  "setup.security.sudoless-docker": {
-    "label": "Sudoless Docker"
-  },
-  "setup.security.passwordless-sudo": {
-    "label": "Passwordless Sudo"
-  },
-  "setup.security.passwordless-login": {
-    "label": "Passwordless Login"
-  },
-  "setup.git": {
-    "label": "Git"
-  },
-  "setup.config.hyprland": {
-    "label": "Hyprland"
-  },
-  "setup.config.hyprsunset": {
-    "label": "Hyprsunset"
-  },
-  "setup.config.xcompose": {
-    "label": "XCompose"
-  },
-  "remove.factory-reset": {
-    "label": "Factory Reset"
   },
   "install.package": {
     "label": "Package"
@@ -763,8 +768,11 @@
   "install.preinstalls": {
     "label": "Preinstalls"
   },
+  "install.browser.chromium": {
+    "label": "Chromium"
+  },
   "install.browser.chrome": {
-    "label": "Chrome (Flatpak)"
+    "label": "Chrome"
   },
   "install.browser.edge": {
     "label": "Edge"
@@ -787,11 +795,26 @@
   "install.service.1password": {
     "label": "1Password"
   },
+  "install.service.bitwarden": {
+    "label": "Bitwarden"
+  },
   "install.service.dropbox": {
     "label": "Dropbox"
   },
   "install.service.dingtalk": {
     "label": "DingTalk"
+  },
+  "install.service.microsoft": {
+    "label": "Microsoft"
+  },
+  "install.service.nordvpn": {
+    "label": "NordVPN"
+  },
+  "install.service.notion": {
+    "label": "Notion"
+  },
+  "install.service.once": {
+    "label": "ONCE"
   },
   "install.service.signal": {
     "label": "Signal"
@@ -804,21 +827,6 @@
   },
   "install.service.wechat": {
     "label": "WeChat"
-  },
-  "install.service.nordvpn": {
-    "label": "NordVPN"
-  },
-  "install.service.notion": {
-    "label": "Notion"
-  },
-  "install.service.once": {
-    "label": "ONCE"
-  },
-  "install.service.bitwarden": {
-    "label": "Bitwarden"
-  },
-  "install.service.microsoft": {
-    "label": "Microsoft"
   },
   "install.editor.vscode": {
     "label": "VSCode"
@@ -877,18 +885,6 @@
   "install.ai.desktop.lm-studio": {
     "label": "LM Studio"
   },
-  "install.ai.cli.ollama": {
-    "label": "Ollama"
-  },
-  "install.cli.cloudflare": {
-    "label": "Cloudflare"
-  },
-  "install.cli.github": {
-    "label": "GitHub"
-  },
-  "install.cli.hunk": {
-    "label": "Hunk"
-  },
   "install.ai.cli.claude": {
     "label": "Claude Code"
   },
@@ -945,6 +941,24 @@
   },
   "install.ai.cli.qwen": {
     "label": "Qwen Code"
+  },
+  "install.ai.cli.ollama": {
+    "label": "Ollama"
+  },
+  "install.cli.basecamp": {
+    "label": "Basecamp"
+  },
+  "install.cli.cloudflare": {
+    "label": "Cloudflare"
+  },
+  "install.cli.github": {
+    "label": "GitHub"
+  },
+  "install.cli.hey": {
+    "label": "HEY"
+  },
+  "install.cli.hunk": {
+    "label": "Hunk"
   },
   "install.ai.desktop.openclaw": {
     "label": "OpenClaw"
@@ -1127,6 +1141,9 @@
     "label": "Security",
     "title": "Remove"
   },
+  "remove.factory-reset": {
+    "label": "Factory Reset"
+  },
   "remove.security.fingerprint": {
     "label": "Fingerprint"
   },
@@ -1142,8 +1159,11 @@
   "remove.ai.desktop.hermes": {
     "label": "Hermes Desktop"
   },
+  "remove.browser.chromium": {
+    "label": "Chromium"
+  },
   "remove.browser.chrome": {
-    "label": "Chrome (Flatpak)"
+    "label": "Chrome"
   },
   "remove.browser.edge": {
     "label": "Edge"
@@ -1205,18 +1225,6 @@
   "remove.ai.desktop.lm-studio": {
     "label": "LM Studio"
   },
-  "remove.ai.cli.ollama": {
-    "label": "Ollama"
-  },
-  "remove.cli.cloudflare": {
-    "label": "Cloudflare"
-  },
-  "remove.cli.github": {
-    "label": "GitHub"
-  },
-  "remove.cli.hunk": {
-    "label": "Hunk"
-  },
   "remove.ai.cli.claude": {
     "label": "Claude Code"
   },
@@ -1273,6 +1281,24 @@
   },
   "remove.ai.cli.qwen": {
     "label": "Qwen Code"
+  },
+  "remove.ai.cli.ollama": {
+    "label": "Ollama"
+  },
+  "remove.cli.basecamp": {
+    "label": "Basecamp"
+  },
+  "remove.cli.cloudflare": {
+    "label": "Cloudflare"
+  },
+  "remove.cli.github": {
+    "label": "GitHub"
+  },
+  "remove.cli.hey": {
+    "label": "HEY"
+  },
+  "remove.cli.hunk": {
+    "label": "Hunk"
   },
   "remove.ai.desktop.openclaw": {
     "label": "OpenClaw"
@@ -1392,8 +1418,8 @@
   "remove.development.elixir.phoenix": {
     "label": "Phoenix"
   },
-  "update.omarchy": {
-    "label": "Omarchy"
+  "update.fristad": {
+    "label": "Fristad"
   },
   "update.channel": {
     "label": "Channel"

@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-SCRIPT="$ROOT/bin/omarchy-setup-security-passwordless-login"
+SCRIPT="$ROOT/bin/fristad-setup-security-passwordless-login"
 
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
@@ -14,14 +14,14 @@ STUBS="$test_tmp/stubs"
 LOG_DIR="$test_tmp/logs"
 SLOTS_DIR="$test_tmp/luks-slots"
 mkdir -p "$FAKE_ROOT/etc/mkinitcpio.conf.d" "$FAKE_ROOT/etc/systemd/system" \
-  "$FAKE_ROOT/var/lib/omarchy" "$FAKE_ROOT/run/lock" "$FAKE_ROOT/proc" \
+  "$FAKE_ROOT/var/lib/fristad" "$FAKE_ROOT/run/lock" "$FAKE_ROOT/proc" \
   "$STUBS" "$LOG_DIR" "$SLOTS_DIR"
 
 # Simulate a LUKS2 root device with user passphrase in slot 0.
 reset_fixture() {
   rm -rf "$FAKE_ROOT" "$LOG_DIR" "$SLOTS_DIR"
   mkdir -p "$FAKE_ROOT/etc/mkinitcpio.conf.d" "$FAKE_ROOT/etc/systemd/system" \
-    "$FAKE_ROOT/var/lib/omarchy" "$FAKE_ROOT/run/lock" "$FAKE_ROOT/proc" \
+    "$FAKE_ROOT/var/lib/fristad" "$FAKE_ROOT/run/lock" "$FAKE_ROOT/proc" \
     "$LOG_DIR" "$SLOTS_DIR"
   printf 'user-passphrase' >"$SLOTS_DIR/0"
   printf 'cryptdevice=UUID=11111111-2222-3333-4444-555555555555:root root=/dev/mapper/root\n' >"$FAKE_ROOT/proc/cmdline"
@@ -152,25 +152,25 @@ case "$action" in
 esac
 STUB
 
-cat >"$STUBS/omarchy-boot-backend" <<'STUB'
+cat >"$STUBS/fristad-boot-backend" <<'STUB'
 #!/bin/bash
 printf '%s\n' "${TEST_BOOT_BACKEND:-limine}"
 STUB
 
-cat >"$STUBS/omarchy-boot-rebuild" <<'STUB'
+cat >"$STUBS/fristad-boot-rebuild" <<'STUB'
 #!/bin/bash
 echo "rebuild" >>"$LOG_DIR/rebuild.log"
 [[ ${TEST_REBUILD_FAIL:-0} == "1" ]] && exit 1
 exit 0
 STUB
 
-cat >"$STUBS/omarchy-boot-cmdline" <<'STUB'
+cat >"$STUBS/fristad-boot-cmdline" <<'STUB'
 #!/bin/bash
 echo "$*" >>"$LOG_DIR/cmdline.log"
 exit 0
 STUB
 
-cat >"$STUBS/omarchy-shell" <<'STUB'
+cat >"$STUBS/fristad-shell" <<'STUB'
 #!/bin/bash
 echo "$*" >>"$LOG_DIR/refresh.log"
 exit 0
@@ -217,7 +217,7 @@ chmod +x "$STUBS"/* "$SCRIPT"
 run_cmd() {
   env \
     PATH="$STUBS:$PATH" \
-    OMARCHY_PASSWORDLESS_LOGIN_TEST_ROOT="$FAKE_ROOT" \
+    FRISTAD_PASSWORDLESS_LOGIN_TEST_ROOT="$FAKE_ROOT" \
     SLOTS_DIR="$SLOTS_DIR" \
     LOG_DIR="$LOG_DIR" \
     "$SCRIPT" "$@"
@@ -234,9 +234,9 @@ pass "interactive menu offers exactly Next boot, Next 3 boots, Always"
 # Next boot enabled state + single boot expiry
 run_cmd --active || fail "Next boot marks passwordless login active"
 [[ -f $FAKE_ROOT/crypto_keyfile.bin ]] || fail "Next boot creates keyfile"
-[[ -f $FAKE_ROOT/etc/mkinitcpio.conf.d/99-omarchy-passwordless-login.conf ]] || fail "Next boot writes mkinitcpio drop-in"
-[[ -f $FAKE_ROOT/etc/systemd/system/omarchy-passwordless-login-expire.service ]] || fail "Next boot installs expiry service"
-[[ -L $FAKE_ROOT/etc/systemd/system/multi-user.target.wants/omarchy-passwordless-login-expire.service ]] || fail "Next boot enables expiry service"
+[[ -f $FAKE_ROOT/etc/mkinitcpio.conf.d/99-fristad-passwordless-login.conf ]] || fail "Next boot writes mkinitcpio drop-in"
+[[ -f $FAKE_ROOT/etc/systemd/system/fristad-passwordless-login-expire.service ]] || fail "Next boot installs expiry service"
+[[ -L $FAKE_ROOT/etc/systemd/system/multi-user.target.wants/fristad-passwordless-login-expire.service ]] || fail "Next boot enables expiry service"
 [[ -f $SLOTS_DIR/1 ]] || fail "Next boot enrolls LUKS key slot 1"
 (( $(wc -l <"$LOG_DIR/rebuild.log") == 1 )) || fail "Next boot rebuilds boot images once"
 
@@ -246,9 +246,9 @@ if run_cmd --active; then
   fail "Next boot deactivates on its first boot"
 fi
 [[ ! -e $FAKE_ROOT/crypto_keyfile.bin ]] || fail "Next boot expiry removes keyfile"
-[[ ! -e $FAKE_ROOT/etc/mkinitcpio.conf.d/99-omarchy-passwordless-login.conf ]] || fail "Next boot expiry removes mkinitcpio drop-in"
-[[ ! -e $FAKE_ROOT/etc/systemd/system/omarchy-passwordless-login-expire.service ]] || fail "Next boot expiry removes systemd unit"
-[[ ! -e $FAKE_ROOT/var/lib/omarchy/passwordless-login ]] || fail "Next boot expiry removes state file"
+[[ ! -e $FAKE_ROOT/etc/mkinitcpio.conf.d/99-fristad-passwordless-login.conf ]] || fail "Next boot expiry removes mkinitcpio drop-in"
+[[ ! -e $FAKE_ROOT/etc/systemd/system/fristad-passwordless-login-expire.service ]] || fail "Next boot expiry removes systemd unit"
+[[ ! -e $FAKE_ROOT/var/lib/fristad/passwordless-login ]] || fail "Next boot expiry removes state file"
 [[ ! -e $SLOTS_DIR/1 && -f $SLOTS_DIR/0 ]] || fail "Next boot expiry revokes only the boot key slot and keeps slot 0"
 (( $(wc -l <"$LOG_DIR/rebuild.log") == 2 )) || fail "Next boot expiry rebuilds boot images"
 pass "Next boot unlocks one boot and revokes itself cleanly on that boot"
@@ -258,12 +258,12 @@ reset_fixture
 TEST_GUM_CHOICE="Next 3 boots" run_cmd >/dev/null
 run_cmd __boot-tick >/dev/null
 run_cmd --active || fail "Next 3 boots stays active after boot 1"
-grep -q '^REMAINING=2$' "$FAKE_ROOT/var/lib/omarchy/passwordless-login" || fail "boot 1 decrements remaining to 2"
+grep -q '^REMAINING=2$' "$FAKE_ROOT/var/lib/fristad/passwordless-login" || fail "boot 1 decrements remaining to 2"
 (( $(wc -l <"$LOG_DIR/rebuild.log") == 1 )) || fail "boot 1 does not rebuild boot images"
 
 run_cmd __boot-tick >/dev/null
 run_cmd --active || fail "Next 3 boots stays active after boot 2"
-grep -q '^REMAINING=1$' "$FAKE_ROOT/var/lib/omarchy/passwordless-login" || fail "boot 2 decrements remaining to 1"
+grep -q '^REMAINING=1$' "$FAKE_ROOT/var/lib/fristad/passwordless-login" || fail "boot 2 decrements remaining to 1"
 (( $(wc -l <"$LOG_DIR/rebuild.log") == 1 )) || fail "boot 2 does not rebuild boot images"
 
 run_cmd __boot-tick >/dev/null
@@ -278,19 +278,19 @@ pass "Next 3 boots counts down across 3 boots and revokes on the 3rd boot"
 reset_fixture
 TEST_GUM_CHOICE="Always" run_cmd >/dev/null
 run_cmd --active || fail "Always activates passwordless login"
-[[ ! -e $FAKE_ROOT/etc/systemd/system/omarchy-passwordless-login-expire.service ]] || fail "Always installs no expiry unit"
+[[ ! -e $FAKE_ROOT/etc/systemd/system/fristad-passwordless-login-expire.service ]] || fail "Always installs no expiry unit"
 run_cmd __boot-tick >/dev/null
 run_cmd --active || fail "Always survives boot ticks"
 
 # Switching Always -> 1 adds the expiry unit even if the loader is now unmanaged.
 TEST_BOOT_BACKEND=none run_cmd 1 >/dev/null
-[[ -f $FAKE_ROOT/etc/systemd/system/omarchy-passwordless-login-expire.service ]] || fail "switching Always to 1 installs expiry unit"
+[[ -f $FAKE_ROOT/etc/systemd/system/fristad-passwordless-login-expire.service ]] || fail "switching Always to 1 installs expiry unit"
 [[ ! -e $SLOTS_DIR/2 ]] || fail "switching duration reuses existing LUKS key slot"
 (( $(wc -l <"$LOG_DIR/rebuild.log") == 1 )) || fail "switching duration does not rebuild initramfs unnecessarily"
 
 # Switching 1 -> Always removes the expiry unit
 run_cmd always >/dev/null
-[[ ! -e $FAKE_ROOT/etc/systemd/system/omarchy-passwordless-login-expire.service ]] || fail "switching 1 to Always removes expiry unit"
+[[ ! -e $FAKE_ROOT/etc/systemd/system/fristad-passwordless-login-expire.service ]] || fail "switching 1 to Always removes expiry unit"
 
 # Re-running with no args disables it even if the loader is now unmanaged.
 TEST_BOOT_BACKEND=none run_cmd >/dev/null
@@ -304,22 +304,22 @@ pass "Always installs no expiry unit, duration switching reuses slot, and re-run
 reset_fixture
 printf 'rd.luks.name=11111111-2222-3333-4444-555555555555=root root=/dev/mapper/root\n' >"$FAKE_ROOT/proc/cmdline"
 run_cmd always >/dev/null
-grep -q '^set omarchy-passwordless-login rd\.luks\.key=11111111-2222-3333-4444-555555555555=/crypto_keyfile\.bin$' "$LOG_DIR/cmdline.log" ||
+grep -q '^set fristad-passwordless-login rd\.luks\.key=11111111-2222-3333-4444-555555555555=/crypto_keyfile\.bin$' "$LOG_DIR/cmdline.log" ||
   fail "sd-encrypt sets rd.luks.key kernel parameter" "$(<"$LOG_DIR/cmdline.log")"
 run_cmd --disable >/dev/null
-grep -q '^unset omarchy-passwordless-login$' "$LOG_DIR/cmdline.log" ||
+grep -q '^unset fristad-passwordless-login$' "$LOG_DIR/cmdline.log" ||
   fail "sd-encrypt unsets rd.luks.key kernel parameter on disable" "$(<"$LOG_DIR/cmdline.log")"
 pass "sd-encrypt configures and clears rd.luks.key cmdline drop-ins"
 
-# 5. Rollback when omarchy-boot-rebuild fails during enable
+# 5. Rollback when fristad-boot-rebuild fails during enable
 reset_fixture
 if TEST_REBUILD_FAIL=1 run_cmd 1 >/dev/null 2>&1; then
-  fail "enable fails when omarchy-boot-rebuild fails"
+  fail "enable fails when fristad-boot-rebuild fails"
 fi
 [[ ! -e $FAKE_ROOT/crypto_keyfile.bin ]] || fail "rollback removes keyfile"
-[[ ! -e $FAKE_ROOT/etc/mkinitcpio.conf.d/99-omarchy-passwordless-login.conf ]] || fail "rollback removes mkinitcpio drop-in"
-[[ ! -e $FAKE_ROOT/var/lib/omarchy/passwordless-login ]] || fail "rollback removes state file"
-[[ ! -e $FAKE_ROOT/etc/systemd/system/omarchy-passwordless-login-expire.service ]] || fail "rollback removes expiry unit"
+[[ ! -e $FAKE_ROOT/etc/mkinitcpio.conf.d/99-fristad-passwordless-login.conf ]] || fail "rollback removes mkinitcpio drop-in"
+[[ ! -e $FAKE_ROOT/var/lib/fristad/passwordless-login ]] || fail "rollback removes state file"
+[[ ! -e $FAKE_ROOT/etc/systemd/system/fristad-passwordless-login-expire.service ]] || fail "rollback removes expiry unit"
 [[ ! -e $SLOTS_DIR/1 && -f $SLOTS_DIR/0 ]] || fail "rollback revokes enrolled key slot and preserves slot 0"
 pass "failed boot-image rebuild rolls back LUKS slot and all files"
 
@@ -370,13 +370,13 @@ pass "wrong disk passphrase prints error and rolls back cleanly"
 # --disable and inactive clicks to setup.
 reset_fixture
 run_cmd 1 >/dev/null
-grep -qxF -- "-q omarchy.indicators refresh" "$LOG_DIR/refresh.log" ||
+grep -qxF -- "-q fristad.indicators refresh" "$LOG_DIR/refresh.log" ||
   fail "enabling refreshes the bar indicator" "$(<"$LOG_DIR/refresh.log")"
 : >"$LOG_DIR/refresh.log"
 disable_out=$(run_cmd --disable)
 [[ $disable_out == "Disabling passwordless login..."$'\n'* ]] ||
   fail "--disable prints a status line before prompting" "$disable_out"
-grep -qxF -- "-q omarchy.indicators refresh" "$LOG_DIR/refresh.log" ||
+grep -qxF -- "-q fristad.indicators refresh" "$LOG_DIR/refresh.log" ||
   fail "disabling refreshes the bar indicator" "$(<"$LOG_DIR/refresh.log")"
 pass "enable and disable push bar indicator refreshes"
 
@@ -390,7 +390,7 @@ missing_err=$(run_cmd --disable 2>&1) && fail "disable fails when keyfile is mis
 [[ $missing_err == *"sudo cryptsetup luksKillSlot /dev/nvme0n1p2 1"* ]] ||
   fail "missing-keyfile error prints manual luksKillSlot recovery command" "$missing_err"
 run_cmd --active || fail "state stays active when enrolled slot could not be revoked"
-[[ -f $FAKE_ROOT/var/lib/omarchy/passwordless-login ]] || fail "state file is preserved until slot is revoked"
+[[ -f $FAKE_ROOT/var/lib/fristad/passwordless-login ]] || fail "state file is preserved until slot is revoked"
 
 # Same if keyfile was replaced with unrelated bytes while slot 1 is still active.
 printf 'wrong-keyfile-bytes' >"$FAKE_ROOT/crypto_keyfile.bin"
@@ -405,7 +405,7 @@ run_cmd --disable >/dev/null
 if run_cmd --active; then
   fail "disable succeeds after manual slot revocation"
 fi
-[[ ! -e $FAKE_ROOT/var/lib/omarchy/passwordless-login ]] || fail "state file is cleared once slot is confirmed gone"
+[[ ! -e $FAKE_ROOT/var/lib/fristad/passwordless-login ]] || fail "state file is cleared once slot is confirmed gone"
 pass "missing or replaced keyfile refuses to clear state until the enrolled LUKS slot is revoked"
 
 run_node_test <<'JS'
@@ -417,7 +417,7 @@ const button = { granted: true, bar: { run: command => launched.push(command) } 
 press(button)
 assertDeepEqual(
   launched,
-  ['omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-passwordless-login --disable'],
+  ['fristad-launch-floating-terminal-with-presentation fristad-setup-security-passwordless-login --disable'],
   'active indicator click opens disable flow'
 )
 launched.length = 0

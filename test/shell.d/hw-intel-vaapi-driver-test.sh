@@ -26,7 +26,7 @@ write_pci_devices() {
 }
 
 vaapi_driver() {
-  OMARCHY_PCI_DEVICES_PATH="$tmp_dir/devices" "$ROOT/bin/omarchy-hw-intel-vaapi-driver"
+  FRISTAD_PCI_DEVICES_PATH="$tmp_dir/devices" "$ROOT/bin/fristad-hw-intel-vaapi-driver"
 }
 
 assert_driver() {
@@ -53,18 +53,18 @@ assert_install_queue() (
   local description=$1
   local expected=$2
 
-  export OMARCHY_PCI_DEVICES_PATH="$tmp_dir/devices"
-  export OMARCHY_PKG_QUEUE_FILE="$tmp_dir/queue"
-  : >"$OMARCHY_PKG_QUEUE_FILE"
+  export FRISTAD_PCI_DEVICES_PATH="$tmp_dir/devices"
+  export FRISTAD_PKG_QUEUE_FILE="$tmp_dir/queue"
+  : >"$FRISTAD_PKG_QUEUE_FILE"
 
   # A missing defer flag must fail the test before the helper can invoke pacman.
-  omarchy-pkg-add() {
-    [[ ${OMARCHY_PKG_DEFER:-} == "1" ]] || return 1
-    "$ROOT/bin/omarchy-pkg-add" "$@"
+  fristad-pkg-add() {
+    [[ ${FRISTAD_PKG_DEFER:-} == "1" ]] || return 1
+    "$ROOT/bin/fristad-pkg-add" "$@"
   }
 
   PATH="$ROOT/bin:$PATH" source "$ROOT/install/hardware/intel/video-acceleration.sh"
-  [[ $(<"$OMARCHY_PKG_QUEUE_FILE") == "$expected" ]] ||
+  [[ $(<"$FRISTAD_PKG_QUEUE_FILE") == "$expected" ]] ||
     fail "$description" "expected queued packages: ${expected@Q}"
   pass "$description"
 )

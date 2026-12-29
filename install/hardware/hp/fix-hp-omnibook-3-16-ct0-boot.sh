@@ -1,8 +1,8 @@
 # Disk unlock on the HP OmniBook 3 16-ct0 (Snapdragon 7c-class C1, sc7280).
 
-mkinitcpio_dir=${OMARCHY_OMNIBOOK_3_16_CT0_MKINITCPIO_DIR:-/etc/mkinitcpio.conf.d}
+mkinitcpio_dir=${FRISTAD_OMNIBOOK_3_16_CT0_MKINITCPIO_DIR:-/etc/mkinitcpio.conf.d}
 
-if omarchy-hw-aarch64-qualcomm && omarchy-hw-match-device-tree hp,omnibook-3-16-ct0; then
+if fristad-hw-aarch64-qualcomm && fristad-hw-match-device-tree hp,omnibook-3-16-ct0; then
   # The panel's backlight is a pwm-backlight driven by the PMIC's LPG, and the
   # display driver doesn't bind until both are up. mkinitcpio's kms hook picks
   # display drivers but not these, so only the installer's generic first image
