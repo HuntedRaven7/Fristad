@@ -13,7 +13,6 @@ if gum confirm --affirmative "$(omarchy-i18n common.yes)" --negative "$(omarchy-
   omarchy-restart-hyprctl
 
   omarchy-pkg-drop \
-    aether \
     cliamp \
     libreoffice-fresh \
     pinta \

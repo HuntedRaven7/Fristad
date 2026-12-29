@@ -1162,7 +1162,7 @@ fi
 assert_output_contains "wildcard input reports unknown command" "$output" "Unknown Omarchy command"
 
 # A dev-linked checkout runs bin/omarchy outside /usr/bin while separately
-# packaged binaries (such as omarchy-boot-secure) still live in /usr/bin.
+# packaged binaries (such as omarchy-boot-selftest) still live in /usr/bin.
 make_tmpdir DEV_BIN
 make_tmpdir SYS_BIN
 ln -s "$CLI" "$DEV_BIN/omarchy"
@@ -1182,9 +1182,9 @@ cat >"$SYS_BIN/omarchy-boot-rebuild" <<'EOF'
 echo "system-boot-rebuild args=[$*]"
 EOF
 
-cat >"$SYS_BIN/omarchy-boot-secure" <<'EOF'
+cat >"$SYS_BIN/omarchy-boot-selftest" <<'EOF'
 #!/bin/bash
-echo "system-boot-secure args=[$*]"
+echo "system-boot-selftest args=[$*]"
 EOF
 
 cat >"$SYS_BIN/omarchy-sys-probe" <<'EOF'
@@ -1196,21 +1196,21 @@ echo "system-probe args=[$*]"
 EOF
 
 chmod +x "$DEV_BIN/omarchy-boot-rebuild" \
-  "$SYS_BIN/omarchy-boot-rebuild" "$SYS_BIN/omarchy-boot-secure" "$SYS_BIN/omarchy-sys-probe"
+  "$SYS_BIN/omarchy-boot-rebuild" "$SYS_BIN/omarchy-boot-selftest" "$SYS_BIN/omarchy-sys-probe"
 
 output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot --help)
-assert_output_contains "dev-linked group help discovers packaged binaries in system bin" "$output" "omarchy boot secure"
+assert_output_contains "dev-linked group help discovers packaged binaries in system bin" "$output" "omarchy boot selftest"
 assert_output_contains "dev-linked group help keeps checkout metadata for duplicates" "$output" "Checkout boot rebuild"
 if [[ $output == *"Packaged boot rebuild"* ]]; then
   fail "dev-linked group help does not duplicate shadowed system binaries"
 fi
 pass "dev-linked group help does not duplicate shadowed system binaries"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot secure status)
-assert_output_contains "dev-linked router dispatches separately packaged system binaries" "$output" "system-boot-secure args=[status]"
+output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot selftest status)
+assert_output_contains "dev-linked router dispatches separately packaged system binaries" "$output" "system-boot-selftest args=[status]"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot secure --help)
-assert_output_contains "dev-linked command help resolves separately packaged system binaries" "$output" "omarchy-boot-secure"
+output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot selftest --help)
+assert_output_contains "dev-linked command help resolves separately packaged system binaries" "$output" "omarchy-boot-selftest"
 
 output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot rebuild --all)
 assert_output_contains "checkout binary overrides duplicate system binary" "$output" "checkout-boot-rebuild args=[--all]"
@@ -1224,23 +1224,23 @@ fi
 pass "a shadowed system binary does not leak stale aliases"
 
 OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" commands --json |
-  jq -e '([.commands[] | select(.binary == "omarchy-boot-secure")] | length == 1) and ([.commands[] | select(.binary == "omarchy-boot-rebuild" and .summary == "Checkout boot rebuild")] | length == 1)' >/dev/null ||
+  jq -e '([.commands[] | select(.binary == "omarchy-boot-selftest")] | length == 1) and ([.commands[] | select(.binary == "omarchy-boot-rebuild" and .summary == "Checkout boot rebuild")] | length == 1)' >/dev/null ||
   fail "commands --json merges system binaries with checkout precedence"
 pass "commands --json merges system binaries with checkout precedence"
 
 OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" commands --check >/dev/null
 pass "commands --check stays scoped to the checkout when compiled system binaries exist"
 
-cat >"$DEV_BIN/omarchy-boot-secure" <<'EOF'
+cat >"$DEV_BIN/omarchy-boot-selftest" <<'EOF'
 #!/bin/bash
 
-# omarchy:summary=Checkout Secure Boot override
-echo "checkout-boot-secure args=[$*]"
+# omarchy:summary=Checkout boot selftest override
+echo "checkout-boot-selftest args=[$*]"
 EOF
-chmod +x "$DEV_BIN/omarchy-boot-secure"
+chmod +x "$DEV_BIN/omarchy-boot-selftest"
 
-output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot secure status)
-assert_output_contains "a checkout binary of the same name overrides a system binary" "$output" "checkout-boot-secure args=[status]"
+output=$(OMARCHY_SYSTEM_BIN_DIR="$SYS_BIN" "$DEV_BIN/omarchy" boot selftest status)
+assert_output_contains "a checkout binary of the same name overrides a system binary" "$output" "checkout-boot-selftest args=[status]"
 
 make_tmpdir PACKAGED_BIN
 

@@ -93,8 +93,7 @@ state_set() { kv_set "$STORE/state" "$1" "$2"; }
 phase() { state_get phase; }
 
 # What the next login is told, and the boot that said it. The switch's own
-# notices are shown by the terminal omarchy-setup-security-secure-boot reopens
-# in; a snapshot restore's by omarchy-boot-notify, as the cli.json key under
+# notices are shown by omarchy-boot-notify, as the cli.json key under
 # boot.notice.
 notice() {
   state_set notice_id "$(date +%s)"
@@ -985,14 +984,6 @@ run_preflight() {
   fi
 }
 
-# The Secure Boot setup opens at the next login to say how the switch is
-# going: in the queue of the user who asked for it, through sudo too.
-queue_report() {
-  local as_user=()
-  [[ -z ${SUDO_USER:-} ]] || as_user=(runuser -u "$SUDO_USER" --)
-  "${as_user[@]}" omarchy-provision-next-boot add omarchy-setup-security-secure-boot-resume
-}
-
 case ${1:-} in
 confirm | revert | install | --apply) [[ -z $PARTITIONS_ERROR ]] || die "$PARTITIONS_ERROR" ;;
 esac
@@ -1040,7 +1031,6 @@ status)
 "" | --yes)
   if [[ $(phase) == "promoted" ]]; then
     as_root "$0" --apply
-    queue_report
     say "systemd-boot finishes taking over at the next boot."
     exit 0
   fi
@@ -1050,7 +1040,7 @@ status)
   fi
   if [[ ${1:-} != "--yes" ]]; then
     cat <<EOF
-Omarchy moves to systemd-boot, the boot loader a Secure Boot machine needs.
+Omarchy moves to systemd-boot, the boot loader with Snapper snapshot integration.
 Snapshots work as before: pick one from the boot menu (hold Space while the
 machine starts) or from System > Snapshots, and restore it from there.
 
@@ -1065,7 +1055,6 @@ EOF
   fi
   as_root "$0" --apply
   say "\nsystemd-boot is ready for its trial boot. Reboot to start it; if it doesn't come up, a reset brings back Limine."
-  queue_report
   if [[ ${1:-} != "--yes" ]] && gum confirm "Reboot now?"; then
     omarchy-system reboot
   fi

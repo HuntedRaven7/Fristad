@@ -2,7 +2,6 @@
 # The ISO builder also reads this file when constructing the offline mirror.
 
 adwaita-cursors
-aether
 alsa-utils
 asdcontrol
 avahi
@@ -101,7 +100,6 @@ omacalc
 omacut
 omaview
 omawrite
-omarchy-boot-secure
 omarchy-nvim
 omarchy-hyprland-titlebars
 # Stock power-profiles-daemon has no cppc_cpufreq driver, so profiles do nothing
@@ -155,7 +153,6 @@ tesseract-data-eng
 tldr
 tree-sitter-cli
 tmux
-tobi-try
 ttf-jetbrains-mono-nerd-basic
 tzupdate
 udisks2
