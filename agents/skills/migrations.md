@@ -1,8 +1,8 @@
 # Fristad migrations
 
-Read this before creating or changing migrations under `migrations/`.
+Read [`docs/migrations.md`](../../docs/migrations.md) for the full Fristad migration authoring guide, including skel marker seeding and fresh-install rules.
 
-Fristad migrations are one-time repair scripts for existing installs. They are
+Fristad migrations are one-time repair scripts for existing Fristad installs. All upstream Fristad migrations were removed; existing Fristad installs are not converted in place. They are
 used when a package update needs to change state that pacman cannot safely own by
 itself.
 
@@ -67,9 +67,9 @@ fristad-migrate
 The notifier never runs migrations silently in the background.
 
 This is what covers users who did not run the update themselves: someone who
-bypassed the pacman guard with `sudo env FRISTAD_ALLOW_DIRECT_PACMAN=1 pacman
--Syu`, and any second user on the machine, whose migration markers are per-user
-and therefore still missing after another user updated.
+ran a direct `sudo pacman -Syu` after the warn-only pacman guard, and any second
+user on the machine, whose migration markers are per-user and therefore still
+missing after another user updated.
 
 Login is the only trigger on purpose. Watching the packaged migration directory
 also fires during a normal `fristad update`, which prompts for migrations that
@@ -165,10 +165,4 @@ rm ~/.local/state/fristad/migrations/<migration>.sh
 fristad-migrate
 ```
 
-Don't add a test for a migration under `test/`. It runs once per machine and is frozen once it ships, so the test stops guarding anything. If a migration needs logic worth testing, put that logic in a `bin/` command the migration calls and test the command. Tests of `fristad-migrate`, the login notifier, and `fristad-upgrade-legacy` stay.
-
-Fristad 4.0 is upgraded through `bin/fristad-upgrade-legacy`, not through the
-normal migration runner. Do not add compatibility migrations for old installer
-layouts; put pre-4 package-layout transition work in the upgrade command instead.
-
-Clearing a privileged file that a retired installer left on disk is the exception, and belongs in a migration whether or not that installer was part of a package layout transition. The upgrade command only runs on a machine still making the 3 to 4 crossing, so anything put there never reaches an install that crossed already, and it never runs at all for an installer that was retired on its own — while the file the installer wrote is still sitting on those machines. The upgrade command finishes by running `fristad-migrate` (`run_post_upgrade_migrations`), so one migration reaches every population; a copy in the upgrade command would only be a second copy of the same predicate to keep correct. Such a migration must name the defect it clears and match what the old installer actually produced before deleting it. Leave safe administrator-authored files alone; if one still contains the vulnerable privileged action, preserve it under an inactive name rather than discarding custom content or leaving the action executable. A user config that depends on the same retired compatibility path may be repaired in that migration when doing so eliminates an overlapping migration, but only by matching and replacing the exact legacy path while preserving the rest of the file.
+Don't add a test for a migration under `test/`. It runs once per machine and is frozen once it ships, so the test stops guarding anything. If a migration needs logic worth testing, put that logic in a `bin/` command the migration calls and test the command. Tests of `fristad-migrate`, the login notifier, and the update pipeline stay.

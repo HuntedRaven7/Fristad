@@ -2,7 +2,7 @@ SNAPPER_CONFIG_PATH="${FRISTAD_SNAPPER_CONFIG_PATH:-/etc/snapper/configs/root}"
 SNAPPER_CONF_PATH="${FRISTAD_SNAPPER_CONF_PATH:-/etc/conf.d/snapper}"
 template="${FRISTAD_SNAPPER_TEMPLATE:-${FRISTAD_PATH:-/usr/share/fristad}/default/snapper/root}"
 
-echo "Configuring Fristad Snapper snapshot retention"
+echo "Configuring Fristad Snapper snapshot retention (keep 5, pre-update only)"
 
 if [[ ! -f $SNAPPER_CONFIG_PATH ]]; then
   mkdir -p "$(dirname "$SNAPPER_CONFIG_PATH")"

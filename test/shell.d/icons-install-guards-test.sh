@@ -3,7 +3,7 @@
 set -euo pipefail
 
 # fristad-icons-install feeds a pasted URL to git and a name derived from it to
-# rm, as fristad-theme-install does, and shares its guards. They are exercised
+# rm, with its own guards. They are exercised
 # here with git stubbed, so a guard that stopped working shows up as a clone
 # that should never have been reached.
 

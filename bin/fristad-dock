@@ -9,7 +9,7 @@
 # fristad:subcommand=pin <desktop-id> — Keep an app in the dock
 # fristad:subcommand=unpin <desktop-id> — Remove an app from the dock
 # fristad:subcommand=defaults — Restore the default dock settings and pinned apps
-# fristad:examples=fristad dock position left | fristad dock visibility always | fristad dock pin folio
+# fristad:examples=fristad dock position left | fristad dock visibility always | fristad dock pin com.google.Chrome.desktop
 
 set -euo pipefail
 

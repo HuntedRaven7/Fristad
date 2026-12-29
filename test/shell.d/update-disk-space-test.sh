@@ -71,12 +71,10 @@ for command in \
   fristad-toggle-idle \
   pkexec \
   systemd-inhibit \
-  fristad-update-dev \
   fristad-update-pkg-prune \
-  fristad-update-legacy-mac-check \
   fristad-update-keyring \
   fristad-update-system-pkgs \
-  fristad-update-apple-graphics \
+  fristad-update-flatpaks \
   fristad-migrate \
   fristad-update-aur-pkgs \
   fristad-restart-browser \

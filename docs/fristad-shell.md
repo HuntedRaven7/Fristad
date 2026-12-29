@@ -2,7 +2,7 @@
 
 A single long-running [Quickshell](https://quickshell.org/) instance
 that hosts the Fristad desktop. The bar, panels, overlays, menus, and
-services all run inside as plugins. Hyprland autostart launches the
+services all run inside as first-party components. Hyprland autostart launches the
 shell via `fristad-launch-shell`; restart it with `fristad-restart-shell`.
 On a new login the launcher also starts the startup cover, a short-lived
 instance of its own (`shell/startup-cover.qml`).
@@ -14,93 +14,31 @@ IPC is the canonical way for CLIs to talk to a running shell —
 (`-q` makes it quiet best-effort; `FRISTAD_SHELL_IPC_TIMEOUT` bounds the
 wait).
 
-## Plugin manifest
+## Built-in components
 
-```json
-{
-  "schemaVersion": 1,
-  "id": "my.org.cool-clock",
-  "name": "Cool clock",
-  "version": "1.0.0",
-  "author": "You",
-  "description": "A clock that does cool things",
-  "kinds": ["bar-widget"],
-  "entryPoints": { "barWidget": "Widget.qml" },
-  "barWidget": {
-    "displayName": "Cool clock",
-    "category": "Time",
-    "allowMultiple": false,
-    "defaultSection": "left",
-    "defaults": { "format": "HH:mm" },
-    "schema": [
-      { "key": "format", "type": "string", "label": "Format" }
-    ]
-  }
-}
-```
+The shell compiles its own components from a static table in
+[`shell/services/ShellComponents.qml`](../shell/services/ShellComponents.qml).
+There is no plugin loader, no manifest scanning, and no user plugin directory:
+the bar, services, panels, overlays, and menus all ship as first-party QML.
 
-`kinds` (a manifest may declare more than one):
-
-| Kind         | What it is                                  |
-|--------------|---------------------------------------------|
-| `bar-widget` | Component the active bar drops into a section |
-| `bar`        | Full bar option that can replace `fristad.bar` |
+| Kind         | What it is                                     |
+|--------------|------------------------------------------------|
+| `bar-widget` | Component the bar drops into a section          |
 | `panel`      | Floating window (e.g. OSD)                     |
 | `overlay`    | Fullscreen overlay (e.g. background picker)    |
 | `menu`       | Summoned menu surface                          |
 | `service`    | Headless singleton, no UI                      |
 
-Only one full bar option is active at a time. The built-in `fristad.bar` is
-used when `bar.id` is omitted or when a selected third-party bar cannot load.
-Panels, overlays, and menus are loaded when summoned. Plugins can set the top-level manifest key `keepLoaded: true` to survive between summons, and to keep a service mounted across plugin hot-reload (so `fristad.lock` is not destroyed while Hyprland still holds the session lock). The kept service instance is not replaced, so changes to its code take effect on a shell restart. First-party services are loaded at startup.
+Services start at login. Panels, overlays, and menus load when summoned; a
+component marked `keepLoaded` in the static table stays alive between summons
+(so `fristad.lock` is not destroyed while Hyprland still holds the session
+lock). Entry points are QML `Item`s exposing `open(payloadJson)` and `close()`
+for summon/hide; the host injects `fristadPath` and `shell` as properties.
 
-Entry points are QML `Item`s. Panel, overlay, and menu entry points expose `open(payloadJson)` and `close()` for summon/hide; on load the host injects `fristadPath`, `shell`, `manifest`, and the registries (`pluginRegistry` / `barWidgetRegistry`) as properties. Built-in plugins receive the trusted host objects. Third-party plugins receive capability-scoped facades instead: ordinary plugins may look up and control only their own service and lifecycle, built-in clones retain narrow source-specific configuration and UI compatibility, menu plugins receive an application-library facade, and plugins can read detached scalar bar state. A full-bar plugin additionally receives detached bar configuration and widget-catalog snapshots, narrow proxies for the non-authentication services used by built-in bar widgets, and lifecycle control over configured non-authentication UI plugins. Authentication capabilities are stamped from trusted first-party manifests, authentication services are kept out of the host's public service map and QML object tree, and third-party registry/configuration snapshots can be changed only locally without mutating host state. The facades are API boundaries, not same-process QML sandboxes: a visual widget shares the host bar's scene and can walk its parent hierarchy to ordinary host objects. Sensitive state must not rely on the facade alone for isolation.
-
-A third-party replacement bar can render registered widget components, but widgets it hosts receive a service-less entry facade. Allowing the bar to manufacture an own-service facade for an arbitrary widget would also let it retrieve that plugin's live service object. Service-backed third-party widgets therefore retain their full integration only under the trusted built-in bar; a replacement bar may still provide their target-scoped lifecycle and settings operations.
-
-Full schema: [`shell/services/PluginRegistry.qml`](../shell/services/PluginRegistry.qml).
-
-## Installing a third-party plugin
-
-A plugin is a **git repo** with a `manifest.json` at its root. Adding one
-clones it straight into `~/.config/fristad/plugins/<id>/`; updating is a
-fast-forward pull:
-
-```bash
-fristad plugin add https://github.com/acme/fristad-weather.git
-fristad plugin update                # fetches, shows a diff, fast-forwards
-fristad plugin remove acme.weather
-```
-
-**Setup › Plugins** offers Enable, Disable, Add, Clone, and Remove. Enable and
-Disable include built-ins as well as installed plugins. Clone is limited to
-built-ins, while Remove is limited to installed plugins since a built-in has
-no checkout to delete. Add, Clone, and Remove open a terminal so their warning,
-editor, confirmation, and output stay visible.
-
-Cloning `fristad.clock`, for example, creates and switches to
-`~/.config/fristad/plugins/<username>.clock/` (e.g. `dhh.clock`), names it
-`My Clock`, and preserves the built-in IPC identity so existing shortcuts keep
-working. The username prefix keeps a shared clone from colliding with anyone
-else's. Saving files in any installed plugin reloads its code automatically,
-and removing an active clone switches back to its built-in source.
-
-For a bar widget, on and off means its place in the bar. Everything else is
-loaded by default when it is built in, so `shell.json` records only the
-deviation: a third-party plugin you added under `plugins[]`, a built-in you
-switched off under `disabledPlugins[]`. A full bar has no off state: enabling
-one replaces the active bar, and it is therefore never offered under Disable.
-Bar widgets may set `barWidget.defaultSection` to `left`, `centerBegin`, `centerEnd`, `tray`, or `right`; widgets that omit it default to `centerEnd`, beside the center box rather than in it. A manifest's `center` means beside the clock and lands in `centerEnd` too, so a new widget never pushes the clock off center.
-
-Plugins run as **unsandboxed code** inside `fristad-shell`. Adding warns you before cloning, plugins land disabled so you can review the code before `fristad plugin enable`, and updates show a diff before touching anything. Commands confirm in a terminal even when given arguments; without one they refuse rather than guess. Add `--yes` to skip every prompt (the path for scripts and agents). The scoped interfaces remove direct access to authentication services and avoid handing generic cross-plugin service factories to replacement bars, but visual plugins can still traverse ordinary objects in their shared QML scene. Plugin code also has the same user-level file and process access as the shell.
-
-You can still install by hand: drop a plugin into
-`~/.config/fristad/plugins/<id>/`, run `fristad-shell shell rescanPlugins`, then
-`fristad plugin enable <id>`. A bar widget starts in its declared default
-section; enabling a full bar replaces the one in use. `fristad bar` drives the
-bar from the CLI — `use | reset | defaults | position | background | put |
-move | set | get`, with placement flags such as `--section` and `--index`.
-The lower-level IPC methods remain available through `fristad-shell shell ...`.
+`fristad bar` drives the bar from the CLI — `defaults | position | background |
+put | move | remove | set | get`, with placement flags such as `--section` and
+`--index`. The lower-level IPC methods remain available through
+`fristad-shell shell ...`.
 
 ## Keeping the clock current
 
@@ -108,17 +46,17 @@ The clock's `WallClock` moves only on its next whole-minute tick (whole-second w
 
 `OnClockChange=yes` makes the user manager wait on a `timerfd` created with `TFD_TIMER_CANCEL_ON_SET`. The kernel cancels that timerfd when `CLOCK_REALTIME` jumps against `CLOCK_MONOTONIC`, which a resume from suspend, an NTP step, `settimeofday` and `timedatectl set-time` all do. `OnTimezoneChange=yes` fires when `/etc/localtime` is replaced or relinked, which `timedatectl set-timezone` and `ln -sf` both do. The timer starts the service, which runs `fristad-shell -q fristad.clock resync`.
 
-`resync` makes the label's `WallClock` and the calendar's re-read the time and arm their next tick from now. Unlike `refresh`, it leaves a month the user is browsing in the calendar where it is. A plugin with a clock of its own can register an IPC method that does the same and have a user unit call it.
+`resync` makes the label's `WallClock` and the calendar's re-read the time and arm their next tick from now. Unlike `refresh`, it leaves a month the user is browsing in the calendar where it is. A built-in component can register an IPC method that does the same and have a user unit call it.
 
 ## Elsewhen
 
-Elsewhen (`fristad.elsewhen`), the world clock, is a first-party plugin in `shell/plugins/panels/elsewhen/`; [`elsewhen.md`](elsewhen.md) covers how it works. It shipped as the separate `elsewhen` package under the id `omacom.elsewhen` until it moved in. New installs place it immediately after the clock, before Weather; the placement migration uses `fristad bar put fristad.elsewhen --after fristad.clock`, which preserves an existing placement and uses Elsewhen's normal right-side placement if the clock is absent. With no shell to ask, as in an update from a TTY, it skips the placement rather than failing the update. A later migration renames existing `omacom.elsewhen` entries in `shell.json`, keeping their settings, and removes the retired package and any dev-checkout link to its `/usr/share/fristad` path, leaving links and checkouts the user made alone.
+Elsewhen (`fristad.elsewhen`), the world clock, is a built-in component in `shell/plugins/panels/elsewhen/`; [`elsewhen.md`](elsewhen.md) covers how it works. It shipped as the separate `elsewhen` package under the id `omacom.elsewhen` until it moved in. New installs place it immediately after the clock, before Weather; the placement migration uses `fristad bar put fristad.elsewhen --after fristad.clock`, which preserves an existing placement and uses Elsewhen's normal right-side placement if the clock is absent. With no shell to ask, as in an update from a TTY, it skips the placement rather than failing the update. A later migration renames existing `omacom.elsewhen` entries in `shell.json`, keeping their settings, and removes the retired package and any dev-checkout link to its `/usr/share/fristad` path, leaving links and checkouts the user made alone.
 
 ## IPC
 
 The shell exposes a `shell` target (the host also registers
-`image-selector`) plus targets registered by individual plugins, named
-for the plugin rather than for where it appears: `background`, `osd`,
+`image-selector`) plus targets registered by individual built-in components, named
+for the component rather than for where it appears: `background`, `osd`,
 `media`, `notifications`, and per-widget targets such as `fristad.clock`
 or `fristad.power`. There is no `bar` target.
 
@@ -126,29 +64,23 @@ or `fristad.power`. There is no `bar` target.
 |---------------------------------------|---------------------------------|
 | `ping`                                | health check                    |
 | `desktopReady`                       | whether the bar and wallpaper are up |
-| `summon <id> <payloadJson>`           | load + open a plugin            |
+| `summon <id> <payloadJson>`           | load + open a built-in component |
 | `hide <id>`                           | close a previously-summoned     |
 | `toggle <id> <payloadJson>`           | summon if closed, hide if open  |
 | `togglePanelAt <section> <index>`     | toggle the panel at a bar position; any center section counts `centerBegin`, `center` and `centerEnd` as one |
-| `call <id> <method> <arg>`            | call an already-loaded plugin   |
-| `rescanPlugins`                       | re-walk plugin dirs and hot-reload plugin code |
+| `call <id> <method> <arg>`            | call an already-loaded component |
 | `reloadConfig`                        | reload shell.json               |
 | `applyTheme <colorsB64> <shellB64>`   | push theme colors + shell.toml  |
 | `toggleBarTransparency`               | cycle the bar background from clear to glassy to opaque |
 | `cycleInput <next\|back>`             | switch to the next or previous input method or layout (Super+I, Super+Shift+I); `not running` without the input reader |
-| `setPluginEnabled <id> <"true"\|…>`   | flip enabled bit (`ok` / `unknown`) |
-| `enablePlugin <id> <placementJson>`   | enable and place in one mutation |
 | `putBarWidget <id> <placementJson>`   | place a widget only where absent (`fristad bar put`) |
 | `moveBarWidget <id> <placementJson>`  | move a configured widget        |
+| `removeBarWidget <id>`                | remove a widget from the bar     |
 | `setBarWidget <id> <key> <valueJson> <selectorJson>` | set an inline widget option |
-| `listPlugins`                         | JSON of every discovered plugin |
 | `listShellConfig`                     | effective shell.json as JSON    |
 | `debugBarGeometry`                    | bar geometry dump for debugging |
 | `debugBarWidgetSpans`                 | stretches of the bar that hold widgets |
 
-`setPluginEnabled` takes a string; only literal `"true"` enables. Methods
-answer on stdout with exit 0 — `ok` on success, `unknown` or an error
-string on a miss.
 
 ## shell.json
 
@@ -160,7 +92,6 @@ string on a miss.
     "lock": 300
   },
   "bar": {
-    "id": "fristad.bar",
     "position": "top",
     "background": "none",
     "layout": {
@@ -170,32 +101,21 @@ string on a miss.
       "centerEnd":   [ { "id": "fristad.weather" } ],
       "right":       [ { "id": "fristad.audio" } ]
     }
-  },
-  "plugins": [
-    { "id": "community.weather-extra" }
-  ]
+  }
 }
 ```
 
 Rules:
 
-1. The active bar option is `bar.id`. Omit it or set it to `fristad.bar` for
-   the built-in bar; set it to a plugin whose manifest declares `kind: "bar"`
-   to replace the full bar.
-2. Every plugin instance is one entry — `bar.layout.<section>` for
-   bar widgets, `plugins[]` for everything else.
-   The sections are `left`, `centerBegin`, `center`, `centerEnd`, `tray`
-   and `right`. `tray` is
+1. Bar widgets live in `bar.layout.<section>`. The sections are `left`,
+   `centerBegin`, `center`, `centerEnd`, `tray` and `right`. `tray` is
    drawn inside the tray's drawer, after the app icons, and shows only while
    `fristad.tray` is on the bar; it cannot hold the tray itself.
-3. Settings are inline on the entry. No `config:` sub-object, no
+2. Settings are inline on the entry. No `config:` sub-object, no
    merge layers.
-4. Built-in bar widget ids are namespaced (`fristad.clock`, `fristad.audio`, …).
-5. Third-party enabled ⇔ present; for full bar options that means `bar.id`.
-   First-party non-bar plugins are enabled unless listed in `disabledPlugins[]`.
-6. `barWidget.allowMultiple: true` in the manifest permits multiple instances.
-7. `idle.screensaver` and `idle.lock` are seconds since user idle began.
-8. `version: 1` is required.
+3. Built-in widget ids are namespaced (`fristad.clock`, `fristad.audio`, …).
+4. `idle.screensaver` and `idle.lock` are seconds since user idle began.
+5. `version: 1` is required.
 
 The bar's sections run along it in the order `left`, `centerBegin`, `center`, `centerEnd`, `right`. `center` is a box in the middle of the bar whose widgets are centered as one group; `centerBegin` and `centerEnd` hang off its two edges and move out as it grows. An empty box takes no room, so the two meet in the middle of the bar. While a widget is dragged, the other widgets make room for it where it would land, and it gives up its own room unless it would land back there; the box shows as an outline, or a line across the bar when empty, that it can be dropped into or beside, and grows to take in a widget that would land in it. A drop within the bar's thickness of an empty box's middle lands in it. The tray's drawer, which opens while a widget is dragged, holds the tray section the same way: it shows as an outline, or a line when empty, and a drop over it, or within half the bar's thickness of it, lands in it. A layout written from elsewhere during a drag (`fristad bar move`, a hand edit) that moves widgets about makes the drag let go, and the layout stays as written.
 
@@ -211,7 +131,7 @@ overrides like `fristad display text size` survive theme switches.
 
 ## Theme tokens
 
-Shell and plugin QML must qualify the palette singleton because Qt 6.12 introduces its own `Color` type. Import `qs.Commons` with an alias and use `Commons.Color` for palette properties and signal connections:
+Shell QML must qualify the palette singleton because Qt 6.12 introduces its own `Color` type. Import `qs.Commons` with an alias and use `Commons.Color` for palette properties and signal connections:
 
 ```qml
 import QtQuick
@@ -223,7 +143,7 @@ Rectangle {
 }
 ```
 
-The unqualified import can remain for `Style`, `Util`, and `Border`. Existing third-party plugins that use bare `Color` must make the same change; fixing the host shell does not change a plugin's import scope.
+The unqualified import can remain for `Style`, `Util`, and `Border`.
 
 See [`theming.md`](theming.md) for the full theme/template workflow,
 including generated `*.tpl` files, gradient helpers, and shell border syntax.
@@ -427,11 +347,11 @@ A panel with a camera cutout (a notch) at its top keeps a top bar out of it: the
 
 A panel matches a screen whose connector name starts with `connector` and whose mode, as `hyprctl monitors` reports it, is `width` x `height` physical pixels, at any scale; `top` is the physical rows the cutout covers. On such a panel, `[bar] notch-height` (logical pixels, not scaled with the font) sets the floor by hand. The bar reads the file when the shell starts and whenever it changes; a file installed where its directory didn't exist yet (the platform root itself, on a first install) is read at the next shell start.
 
-Until Hyprland reports a screen's mode, a top bar there waits to appear if a description names the screen's connector, unless the logical size times Qt's whole-number scale already matches a panel. It then appears at its floor rather than growing once windows are laid out, and never guesses a floor for a panel nothing describes. After two seconds without a mode it appears without a floor. Notifications clear the bar as thick as it is on their screen. A plugin's `shell.bar` gives the same through `barSizeFor(screenName)` and the `barSizes` map (screen name to thickness); its `barSize` stays the configured size, which the widgets are drawn at.
+Until Hyprland reports a screen's mode, a top bar there waits to appear if a description names the screen's connector, unless the logical size times Qt's whole-number scale already matches a panel. It then appears at its floor rather than growing once windows are laid out, and never guesses a floor for a panel nothing describes. After two seconds without a mode it appears without a floor. Notifications clear the bar as thick as it is on their screen. A widget's `shell.bar` gives the same through `barSizeFor(screenName)` and the `barSizes` map (screen name to thickness); its `barSize` stays the configured size, which the widgets are drawn at.
 
 ## Custom bar modules
 
-If a full plugin is overkill, declare a one-off module inline in
+If a built-in widget is overkill, declare a one-off module inline in
 `bar.layout.<section>`:
 
 ```json
@@ -465,4 +385,4 @@ Widgets in the tray section grow from the edge the tray keeps its pinned icons a
 
 Put content that grows, such as a drawer or a peek, on the side away from that edge so whatever is already showing keeps its place under the pointer.
 
-A widget keeps running when it moves to another section, whether dragged or moved by a config write: each bar surface keeps one instance per layout entry and hands it to the section that shows it. A drag moves the very instance dragged; a config written elsewhere says nothing of which of two identical entries moved, so those two may trade instances. Its `fixedEdge` and `settings` change in place, so bind to them rather than reading them once. A widget is built again only when it is added to the layout, when its component changes (its plugin is reloaded or swapped), when the bar turns between horizontal and vertical, and, for a custom module, when its entry changes.
+A widget keeps running when it moves to another section, whether dragged or moved by a config write: each bar surface keeps one instance per layout entry and hands it to the section that shows it. A drag moves the very instance dragged; a config written elsewhere says nothing of which of two identical entries moved, so those two may trade instances. Its `fixedEdge` and `settings` change in place, so bind to them rather than reading them once. A widget is built again only when it is added to the layout, when the bar turns between horizontal and vertical, and, for a custom module, when its entry changes.

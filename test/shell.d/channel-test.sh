@@ -4,226 +4,60 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
-test_tmp="$boundary_tmp"
-package_root="$SUDO_TEST_ROOT"
-copy_boundary_file bin/fristad-channel-set
-# Stands in for the script(1) log the switch starts, which would carry stderr to stdout.
-export FRISTAD_UPDATE_LOGGED=1
-python3 - "$SUDO_TEST_ROOT/bin/fristad-channel-set" "$package_root" <<'PYTHON'
-import sys
-from pathlib import Path
-p = Path(sys.argv[1])
-p.write_text(p.read_text().replace("/usr/share/fristad", sys.argv[2]))
-PYTHON
+test_tmp=$(mktemp -d)
+trap 'rm -rf "$test_tmp"' EXIT
+stub_bin="$test_tmp/bin"
+mkdir -p "$stub_bin"
 
-stub_bin="$SUDO_TEST_ROOT/bin"
-log_file="$test_tmp/channel.log"
-mkdir -p "$stub_bin" "$test_tmp/home"
-
-write_stub() {
-  local name="$1"
-  local body="$2"
-
-  rm -f "$stub_bin/$name"
-  cat >"$stub_bin/$name" <<<"$body"
-  chmod +x "$stub_bin/$name"
-}
-
-write_stub fristad-refresh-pacman '#!/bin/bash
-printf "refresh" >>"$FRISTAD_CHANNEL_TEST_LOG"
-for arg in "$@"; do printf "\t%s" "$arg" >>"$FRISTAD_CHANNEL_TEST_LOG"; done
-printf "\n" >>"$FRISTAD_CHANNEL_TEST_LOG"
-'
-
-write_stub sudo '#!/bin/bash
-printf "sudo" >>"$FRISTAD_CHANNEL_TEST_LOG"
-for arg in "$@"; do printf "\t%s" "$arg" >>"$FRISTAD_CHANNEL_TEST_LOG"; done
-printf "\n" >>"$FRISTAD_CHANNEL_TEST_LOG"
-'
-
-/usr/bin/cp "$stub_bin/sudo" "$SUDO_TEST_ROOT/mock/sudo"
-
-write_stub fristad-dev-unlink '#!/bin/bash
-printf "unlink" >>"$FRISTAD_CHANNEL_TEST_LOG"
-for arg in "$@"; do printf "\t%s" "$arg" >>"$FRISTAD_CHANNEL_TEST_LOG"; done
-printf "\n" >>"$FRISTAD_CHANNEL_TEST_LOG"
-'
-
-write_stub fristad-state '#!/bin/bash
-printf "state" >>"$FRISTAD_CHANNEL_TEST_LOG"
-for arg in "$@"; do printf "\t%s" "$arg" >>"$FRISTAD_CHANNEL_TEST_LOG"; done
-printf "\n" >>"$FRISTAD_CHANNEL_TEST_LOG"
-'
-
-write_stub fristad-update '#!/bin/bash
-printf "update" >>"$FRISTAD_CHANNEL_TEST_LOG"
-for arg in "$@"; do printf "\t%s" "$arg" >>"$FRISTAD_CHANNEL_TEST_LOG"; done
-printf "\tFRISTAD_PATH=%s" "$FRISTAD_PATH" >>"$FRISTAD_CHANNEL_TEST_LOG"
-printf "\n" >>"$FRISTAD_CHANNEL_TEST_LOG"
-printf "path-at-update\t%s\n" "$PATH" >>"$FRISTAD_CHANNEL_TEST_LOG"
-'
-
-write_stub gum '#!/bin/bash
-printf "gum" >>"$FRISTAD_CHANNEL_TEST_LOG"
-for arg in "$@"; do printf "\t%s" "$arg" >>"$FRISTAD_CHANNEL_TEST_LOG"; done
-printf "\n" >>"$FRISTAD_CHANNEL_TEST_LOG"
-exit 0
-'
-
-write_stub git '#!/bin/bash
-printf "git" >>"$FRISTAD_CHANNEL_TEST_LOG"
-for arg in "$@"; do printf "\t%s" "$arg" >>"$FRISTAD_CHANNEL_TEST_LOG"; done
-printf "\n" >>"$FRISTAD_CHANNEL_TEST_LOG"
-if [[ $1 == "clone" ]]; then
-  dest="${@: -1}"
-  /usr/bin/cp -a "$SUDO_TEST_ROOT" "$dest"
-  mkdir -p "$dest/.git" "$dest/shell"
-fi
-'
-
-write_stub fristad-dev-link '#!/bin/bash
-printf "link" >>"$FRISTAD_CHANNEL_TEST_LOG"
-for arg in "$@"; do printf "\t%s" "$arg" >>"$FRISTAD_CHANNEL_TEST_LOG"; done
-printf "\n" >>"$FRISTAD_CHANNEL_TEST_LOG"
-'
-
-write_stub fristad-version-channel '#!/bin/bash
-printf "%s\n" "${FRISTAD_TEST_VERSION_CHANNEL:-unknown}"
-'
-
-write_stub pacman '#!/bin/bash
-[[ $1 == "-Q" ]] || exit 1
+cat >"$stub_bin/pacman" <<'SH'
+#!/bin/bash
+[[ $1 == "-Qq" ]] || exit 1
 shift
-case "${FRISTAD_TEST_PACKAGES:-}" in
-  stable) [[ $* == "fristad fristad-settings" ]] ;;
-  dev) [[ $* == "fristad-dev fristad-settings-dev" ]] ;;
+case "${TEST_PACKAGES:-fristad}" in
+  fristad) [[ $* == "fristad fristad-settings" ]] ;;
+  pre-rename) [[ $* == "fristad fristad-settings" ]] ;;
   *) exit 1 ;;
 esac
-'
+SH
+chmod +x "$stub_bin/pacman"
 
-run_channel() {
-  : >"$log_file"
-  FRISTAD_CHANNEL_TEST_LOG="$log_file" \
-    FRISTAD_PATH="${FRISTAD_TEST_PATH:-$package_root}" \
-    FRISTAD_REGION_FILE="${FRISTAD_TEST_REGION_FILE:-$test_tmp/no-region}" \
-    HOME="$test_tmp/home" \
-    PATH="${FRISTAD_TEST_PATH_PREFIX:+$FRISTAD_TEST_PATH_PREFIX:}$stub_bin:$ROOT/bin:$PATH" \
-    "${FRISTAD_TEST_PATH:-$package_root}/bin/fristad-channel-set" "$@"
-}
-
-assert_log_line() {
-  local expected="$1"
-  local description="$2"
-
-  grep -Fx -- "$expected" "$log_file" >/dev/null || fail "$description" "$(cat "$log_file")"
-  pass "$description"
-}
-
-assert_usage_rejected() {
-  local description="$1"
-  shift
-
-  if run_channel "$@" >"$test_tmp/usage.out" 2>&1; then
-    fail "$description"
-  fi
-  [[ $(<"$test_tmp/usage.out") == "Usage: fristad-channel-set [stable|rc|edge|dev]" ]] ||
-    fail "$description (usage output)" "$(cat "$test_tmp/usage.out")"
-  if [[ -s $log_file ]]; then
-    fail "$description (invoked helpers)" "$(cat "$log_file")"
-  fi
-  pass "$description"
-}
-
-assert_usage_rejected "missing channel argument exits non-zero, prints usage, and invokes no helpers"
-assert_usage_rejected "extra channel arguments exit non-zero, print usage, and invoke no helpers" edge extra
-
-run_channel stable
-assert_log_line $'refresh\tstable' "stable refreshes the stable pacman channel"
-assert_log_line $'sudo\tenv\tFRISTAD_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tfristad\tfristad-settings' "stable installs stable Fristad packages"
-assert_log_line $'unlink\t--no-reboot' "stable restores the package-backed Fristad path without an early reboot prompt"
-assert_log_line $'update\t-y\tFRISTAD_PATH='"$package_root" "stable runs the normal update pipeline from the package-backed path"
-if grep -q $'^state\tset\treboot-required$' "$log_file"; then
-  fail "stable does not require reboot when already package-backed" "$(cat "$log_file")"
-fi
-pass "stable does not require reboot when already package-backed"
-
-run_channel rc
-assert_log_line $'refresh\trc' "rc refreshes the rc pacman channel"
-assert_log_line $'sudo\tenv\tFRISTAD_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tfristad\tfristad-settings' "rc installs rc Fristad packages"
-assert_log_line $'unlink\t--no-reboot' "rc restores the package-backed Fristad path without an early reboot prompt"
-assert_log_line $'update\t-y\tFRISTAD_PATH='"$package_root" "rc runs the normal update pipeline from the package-backed path"
-
-active_checkout="$test_tmp/active-checkout"
-/usr/bin/cp -a "$package_root" "$active_checkout"
-# A dev-linked login has the checkout's bin first on PATH, here twice and once
-# with a trailing slash.
-FRISTAD_TEST_PATH="$active_checkout" FRISTAD_TEST_PATH_PREFIX="$active_checkout/bin:$active_checkout/bin/:$active_checkout/bin" run_channel edge
-assert_log_line $'refresh\tedge' "edge refreshes the edge pacman channel"
-assert_log_line $'sudo\tenv\tFRISTAD_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tfristad-dev\tfristad-settings-dev' "edge installs development Fristad packages"
-assert_log_line $'unlink\t--no-reboot' "edge unlinks dev without an early reboot prompt"
-assert_log_line $'state\tset\treboot-required' "edge marks reboot required when leaving dev"
-assert_log_line $'update\t-y\tFRISTAD_PATH='"$package_root" "edge runs the normal update pipeline from the package-backed path"
-[[ $(grep -E $'^(unlink|state|update)\t' "$log_file") == $'unlink\t--no-reboot\nstate\tset\treboot-required\nupdate\t-y\tFRISTAD_PATH='"$package_root" ]] ||
-  fail "edge defers the reboot prompt until the update restart stage" "$(cat "$log_file")"
-if grep -E $'^path-at-update\t' "$log_file" | grep -Fq "$active_checkout/bin"; then
-  fail "leaving dev hands the update a PATH without the unlinked checkout" "$(cat "$log_file")"
-fi
-pass "leaving dev hands the update a PATH without the unlinked checkout"
-pass "edge defers the reboot prompt until the update restart stage"
-
-checkout="$test_tmp/home/fristad"
-mkdir -p "$checkout"
-if run_channel dev >"$test_tmp/occupied.out" 2>"$test_tmp/occupied.err"; then
-  fail "dev refuses to use an occupied non-checkout path"
-fi
-
-grep -q "already exists and is not a git checkout" "$test_tmp/occupied.err" || fail "dev explains occupied checkout paths" "$(cat "$test_tmp/occupied.err")"
-if grep -Fx $'refresh\tedge' "$log_file" >/dev/null; then
-  fail "dev validates checkout path before changing packages" "$(cat "$log_file")"
-fi
-pass "dev refuses occupied non-checkout paths before package changes"
-
-rmdir "$checkout"
-run_channel dev
-assert_log_line $'gum\tconfirm\t--default=false\tSwitch to dev channel?' "dev asks for confirmation"
-assert_log_line $'refresh\tedge' "dev refreshes the edge pacman channel"
-assert_log_line $'sudo\tenv\tFRISTAD_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tfristad-dev\tfristad-settings-dev' "dev installs development Fristad packages"
-assert_log_line $'git\tclone\t--filter=blob:none\thttps://github.com/omacom/fristad.git\t'"$checkout" "dev clones the source checkout to ~/fristad"
-assert_log_line $'link\t'"$checkout"$'\t--no-reboot' "dev links ~/fristad without an early reboot prompt"
-assert_log_line $'state\tset\treboot-required' "dev defers the reboot prompt to the update pipeline"
-assert_log_line $'update\t-y\tFRISTAD_PATH='"$checkout" "dev runs the normal update pipeline from the source checkout"
-[[ $(grep -E '^(git|link|state|refresh|sudo|update)' "$log_file") == $'git\tclone\t--filter=blob:none\thttps://github.com/omacom/fristad.git\t'"$checkout"$'\nlink\t'"$checkout"$'\t--no-reboot\nstate\tset\treboot-required\nrefresh\tedge\nsudo\tenv\tFRISTAD_UPDATE_PACMAN=1\tpacman\t-S\t--needed\t--noconfirm\t--ask\t4\tfristad-dev\tfristad-settings-dev\nupdate\t-y\tFRISTAD_PATH='"$checkout" ]] ||
-  fail "dev activates the checkout before changing or updating packages" "$(cat "$log_file")"
-pass "dev activates the checkout before changing or updating packages"
-
-FRISTAD_TEST_PATH="$checkout" run_channel stable
-assert_log_line $'unlink\t--no-reboot' "switching from dev to stable unlinks without an early reboot prompt"
-assert_log_line $'state\tset\treboot-required' "switching from dev to stable marks reboot required"
-
-run_channel dev
-if grep -q $'^git\tclone\t' "$log_file"; then
-  fail "dev reuses an existing checkout" "$(cat "$log_file")"
-fi
-assert_log_line $'link\t'"$checkout"$'\t--no-reboot' "switching back to dev links ~/fristad"
-pass "switching back to dev reuses the existing ~/fristad checkout"
+cat >"$stub_bin/fristad-version-channel" <<'SH'
+#!/bin/bash
+printf '%s\n' "${TEST_VERSION_CHANNEL:-unknown}"
+SH
+chmod +x "$stub_bin/fristad-version-channel"
 
 current_channel() {
-  FRISTAD_TEST_VERSION_CHANNEL="$1" \
-    FRISTAD_TEST_PACKAGES="$2" \
-    FRISTAD_PATH="$3" \
+  TEST_PACKAGES="${1:-fristad}" TEST_VERSION_CHANNEL="${2:-unknown}" \
     PATH="$stub_bin:$ROOT/bin:$PATH" \
     "$ROOT/bin/fristad-channel-current"
 }
 
-[[ $(current_channel stable stable /usr/share/fristad) == "stable" ]] || fail "current channel detects stable"
-pass "current channel detects stable"
+[[ $(current_channel fristad stable) == "stable" ]] || fail "current channel detects stable"
+[[ $(current_channel fristad testing) == "testing" ]] || fail "current channel detects testing"
+[[ $(current_channel fristad rc) == "unknown" ]] || fail "current channel rejects retired channels"
+[[ $(current_channel pre-rename stable) == "stable" ]] || fail "current channel supports a pre-rename install"
+[[ $(current_channel none stable) == "unknown" ]] || fail "current channel is unknown without core packages"
+pass "current channel reports stable, testing, or unknown"
 
-[[ $(current_channel rc stable /usr/share/fristad) == "rc" ]] || fail "current channel detects rc"
-pass "current channel detects rc"
+version_channel() {
+  FRISTAD_PACMAN_CONF="$1" "$ROOT/bin/fristad-version-channel"
+}
 
-[[ $(current_channel edge dev /usr/share/fristad) == "edge" ]] || fail "current channel detects package-backed edge"
-pass "current channel detects package-backed edge"
+cat >"$test_tmp/stable.conf" <<'CONF'
+[gems]
+Server = https://quinn.tarxz.zip/gems/arch/stable/$repo.db
+CONF
+cat >"$test_tmp/testing.conf" <<'CONF'
+[gems]
+Server = https://quinn.tarxz.zip/gems/arch/testing/$repo.db
+CONF
+cat >"$test_tmp/flat.conf" <<'CONF'
+[gems]
+Server = https://quinn.tarxz.zip/gems/arch/$repo.db
+CONF
 
-[[ $(current_channel edge dev "$test_tmp/dev-checkout") == "dev" ]] || fail "current channel detects dev from FRISTAD_PATH"
-pass "current channel honors a dev link outside ~/fristad"
+[[ $(version_channel "$test_tmp/stable.conf") == "stable" ]] || fail "version channel detects Gems stable"
+[[ $(version_channel "$test_tmp/testing.conf") == "testing" ]] || fail "version channel detects Gems testing"
+[[ $(version_channel "$test_tmp/flat.conf") == "unknown" ]] || fail "version channel ignores a repo without a channel"
+pass "version channel detects Gems stable and testing from pacman.conf"

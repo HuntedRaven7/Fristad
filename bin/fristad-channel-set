@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# fristad:summary=Set the Fristad package channel.
-# fristad:args=<stable|rc|edge|dev>
+# fristad:summary=Set the Fristad Gems package channel.
+# fristad:args=<stable|testing|dev>
 # fristad:requires-sudo=true
 
 set -euo pipefail
@@ -11,7 +11,7 @@ trap 'exit 129' HUP
 trap 'exit 130' INT
 trap 'exit 143' TERM
 
-usage() { echo "Usage: fristad-channel-set [stable|rc|edge|dev]"; }
+usage() { echo "Usage: fristad-channel-set [stable|testing|dev]"; }
 fail() { echo "Error: $*" >&2; exit 1; }
 
 confirm_dev() {
@@ -52,9 +52,9 @@ link_dev_checkout() {
   done
 
   # The checkout's own channel refresh runs next, from its own templates.
-  if [[ ! -f $checkout/${templates#"$FRISTAD_PATH"/}/pacman-$pacman_channel.conf ||
-    ! -f $checkout/${templates#"$FRISTAD_PATH"/}/mirrorlist-$pacman_channel ]]; then
-    fail "Update the checkout before switching to dev; it has no $pacman_channel templates for $platform."
+  if [[ ! -f $checkout/default/pacman/pacman-$pacman_channel.conf ||
+    ! -f $checkout/default/pacman/mirrorlist ]]; then
+    fail "Update the checkout before switching to dev; it has no $pacman_channel templates."
   fi
 
   fristad-dev-link "$checkout" --no-reboot
@@ -71,16 +71,12 @@ case "$channel" in
     pacman_channel=stable
     packages=(fristad fristad-settings)
     ;;
-  rc)
-    pacman_channel=rc
+  testing)
+    pacman_channel=testing
     packages=(fristad fristad-settings)
     ;;
-  edge)
-    pacman_channel=edge
-    packages=(fristad-dev fristad-settings-dev)
-    ;;
   dev)
-    pacman_channel=edge
+    pacman_channel=testing
     packages=(fristad-dev fristad-settings-dev)
     ;;
   *)
@@ -90,13 +86,12 @@ case "$channel" in
     ;;
 esac
 
-# A channel this machine's platform has no templates for is refused before
-# anything changes (install/helpers/pacman.sh).
+# A channel without templates is refused before anything changes
+# (install/helpers/pacman.sh).
 source "$FRISTAD_PATH/install/helpers/pacman.sh"
-platform=$(fristad-hw-platform) || fail "Cannot tell this machine's platform; nothing changed."
-templates=$(fristad_pacman_templates "$platform") || exit 1
-[[ -f $templates/pacman-$pacman_channel.conf && -f $templates/mirrorlist-$pacman_channel ]] ||
-  fail "Fristad has no $pacman_channel channel for $platform; nothing changed."
+templates=$(fristad_pacman_templates)
+[[ -f $templates/pacman-$pacman_channel.conf && -f $templates/mirrorlist ]] ||
+  fail "Fristad has no $pacman_channel channel; nothing changed."
 
 # sudo remembers a password per terminal and script(1) opens a new one, so start
 # the update's log here: the update this hands off to then asks no second time.

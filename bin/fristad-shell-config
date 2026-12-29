@@ -12,9 +12,7 @@ fail() {
 }
 
 refresh_shell_config() {
-  if ! fristad-shell shell reloadConfig >/dev/null 2>&1; then
-    fristad-shell -q shell rescanPlugins >/dev/null 2>&1 || true
-  fi
+  fristad-shell shell reloadConfig >/dev/null 2>&1 || true
 }
 
 source_file() {
@@ -26,7 +24,7 @@ source_file() {
 }
 
 # jq pipeline that normalizes shell.json into a well-shaped object with
-# version=1, a plugins array, and, when it has a bar,
+# version=1 and, when it has a bar,
 # bar.layout.{left,centerBegin,center,centerEnd,right} arrays. Every mutation
 # pipes through this. A file without a bar keeps none, so the shell's fallback
 # bar stays.
@@ -45,7 +43,6 @@ NORMALIZE='
     else
       del(.bar)
     end
-  | .plugins = (.plugins | array_or_empty)
 '
 
 # Apply a jq program to the source file and atomically write the result to the

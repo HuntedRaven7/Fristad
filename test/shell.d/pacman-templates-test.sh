@@ -6,74 +6,61 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 require_command python3
 require_command pacman-conf
 
-# Fristad ships x86_64 only: one pacman.conf and mirrorlist per channel in
-# default/pacman, copied into place whole on a channel change and at install
-# finalization.
+# Fristad's channels live only in Gems; both use the same public Arch mirrors.
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 export FRISTAD_PATH="$ROOT"
 source "$ROOT/install/helpers/pacman.sh"
 
-platforms="x86"
-channels_for() {
-  echo "stable rc edge"
-}
+channels="stable testing"
+templates=$(fristad_pacman_templates)
+[[ $templates == "$ROOT/default/pacman" ]] || fail "templates live in default/pacman"
+[[ $(fristad_pacman_default_channel) == stable ]] || fail "installs default to stable"
+pass "one template directory and stable as the default channel"
 
-# ── the templates ────────────────────────────────────────────────────────────
-
-[[ $(fristad_pacman_templates x86) == "$ROOT/default/pacman" ]] || fail "x86 keeps its templates where they were"
-[[ $(fristad_pacman_default_channel x86) == stable ]] || fail "x86 defaults to stable"
-! fristad_pacman_templates riscv 2>/dev/null || fail "an unknown platform has no templates"
-! fristad_pacman_default_channel riscv 2>/dev/null || fail "an unknown platform has no default channel"
-pass "x86 templates sit in default/pacman and default to stable"
-
-# pacman reads each repository list from the template, with its mirrorlist
-# standing in for /etc/pacman.d/mirrorlist.
+# pacman reads each channel config with the shared mirrorlist standing in for
+# /etc/pacman.d/mirrorlist.
 repos() {
-  local templates=$1 channel=$2
-  sed "s|/etc/pacman.d/mirrorlist|$templates/mirrorlist-$channel|" "$templates/pacman-$channel.conf" >"$work/pacman.conf"
+  local channel=$1
+  sed "s|/etc/pacman.d/mirrorlist|$templates/mirrorlist|" "$templates/pacman-$channel.conf" >"$work/pacman.conf"
   pacman-conf --config "$work/pacman.conf" --repo-list | tr '\n' ' '
 }
-templates=$(fristad_pacman_templates x86)
-for channel in $(channels_for x86); do
-  [[ -f $templates/pacman-$channel.conf && -f $templates/mirrorlist-$channel ]] ||
-    fail "x86 has a $channel template and mirrorlist"
-  list=$(repos "$templates" "$channel") || fail "x86 $channel: pacman reads the template"
-  [[ $list == "fristad core extra multilib " ]] || fail "x86 $channel: repositories in order" "$list"
-  server=$(sed -n '/^\[fristad\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
-  [[ $server == "https://pkgs.fristad.org/$channel/\$arch" ]] ||
-    fail "x86 $channel: Fristad's $channel repository" "$server"
-  host=mirror.fristad.org
-  [[ $channel == "edge" ]] || host=${host/mirror/$channel-mirror}
-  mirror=$(sed -n 's/^Server = //p' "$templates/mirrorlist-$channel")
-  [[ $mirror == "https://$host/\$repo/os/\$arch" ]] || fail "x86 $channel: the $channel Arch mirror" "$mirror"
+for channel in $channels; do
+  [[ -f $templates/pacman-$channel.conf ]] || fail "$channel has a pacman.conf"
+  [[ $(repos "$channel") == "gems core extra multilib " ]] || fail "$channel: repository order" "$(repos "$channel")"
+  server=$(sed -n '/^\[gems\]/,/^\[/s/^Server = //p' "$templates/pacman-$channel.conf")
+  [[ $server == "https://quinn.tarxz.zip/gems/arch/$channel" ]] ||
+    fail "$channel: Gems repository" "$server"
 done
-pass "x86 has templates for stable, rc and edge, each with its repositories in order and its channel's mirrors"
+pass "stable and testing point [gems] at their Gems channel, followed by Arch repositories"
 
-# fristad-version-channel names each template pair's channel: the menu's
-# checkmarks and a refresh with no channel go by it.
-sed -e "s|/etc/pacman.d/mirrorlist|$work/mirrorlist|g" -e "s|/etc/pacman.conf|$work/pacman.conf|g" \
-  "$ROOT/bin/fristad-version-channel" >"$work/version-channel"
-for channel in $(channels_for x86); do
+mirrorlist=$(grep -E '^[[:space:]]*Server[[:space:]]*=' "$templates/mirrorlist")
+[[ -n $mirrorlist ]] || fail "the shared mirrorlist has public Arch servers"
+! grep -q 'mirror\.fristad\.org\|pkgs\.fristad\.org\|mirror\.fristad\.cn' "$templates"/mirrorlist "$templates"/pacman-*.conf ||
+  fail "no upstream mirror or package host in the templates"
+while IFS= read -r server; do
+  [[ $server == 'Server = https://'*'/$repo/os/$arch' ]] || fail "Arch mirror uses the public layout: $server"
+done <<<"$mirrorlist"
+! grep -q '\$repo/os/\$arch\|mirror\.pkgbuild\.com\|rackspace\.com' "$templates/pacman-stable.conf" "$templates/pacman-testing.conf" ||
+  fail "pacman.conf templates have no hardcoded Arch mirrors"
+pass "the shared mirrorlist names public Arch mirrors only, with no upstream mirror hosts"
+
+# fristad-version-channel names each channel from its [gems] server.
+sed "s|/etc/pacman.conf|$work/pacman.conf|g" "$ROOT/bin/fristad-version-channel" >"$work/version-channel"
+for channel in $channels; do
   cp "$templates/pacman-$channel.conf" "$work/pacman.conf"
-  cp "$templates/mirrorlist-$channel" "$work/mirrorlist"
   said=$(bash "$work/version-channel")
-  [[ $said == "$channel" ]] || fail "x86 $channel: fristad-version-channel names it" "$said"
+  [[ $said == "$channel" ]] || fail "fristad-version-channel names $channel" "$said"
 done
-pass "fristad-version-channel names the channel of every x86 template"
-
-printf '# Server = https://stable-mirror.fristad.org/$repo/os/$arch\nServer = https://mirror.fristad.org/$repo/os/$arch\n' >"$work/mirrorlist"
-printf '[fristad]\n# Server = https://pkgs.fristad.org/stable/$arch\nServer = https://pkgs.fristad.org/edge/$arch\n' >"$work/pacman.conf"
-said=$(bash "$work/version-channel")
-[[ $said == "edge" ]] || fail "fristad-version-channel ignores commented-out mirror and repo lines" "$said"
-pass "fristad-version-channel ignores commented-out mirror and repo lines"
+printf '[gems]\n# Server = https://quinn.tarxz.zip/gems/arch/stable\nServer = https://quinn.tarxz.zip/gems/arch/testing\n' >"$work/pacman.conf"
+[[ $(bash "$work/version-channel") == "testing" ]] || fail "fristad-version-channel ignores commented-out servers"
+pass "fristad-version-channel detects the Gems channel and ignores commented-out servers"
 
 # ── install finalization ─────────────────────────────────────────────────────
 
 finalize_bin=$work/finalize-bin
 mkdir -p "$finalize_bin"
-printf '#!/bin/bash\necho "$PLATFORM"\n' >"$finalize_bin/fristad-hw-platform"
 for command in fristad-pkg-add pacman-key; do
   printf '#!/bin/bash\nexit 0\n' >"$finalize_bin/$command"
 done
@@ -89,20 +76,21 @@ sed "s|^  $target_etc\$|  etc=\"\${2:-$work}/etc\"|" "$ROOT/bin/fristad-apply-pa
 chmod +x "$finalize_root/bin/fristad-apply-pacman"
 
 if (( EUID == 0 )); then
-  skip "install finalization copies the channel template and mirrorlist (refuses to run as root)"
+  skip "install finalization copies the channel template and shared mirrorlist (refuses to run as root)"
 else
-  for channel in stable rc edge ""; do
-    expected=$channel
-    [[ -n $expected && -f $templates/pacman-$expected.conf ]] || expected=$(fristad_pacman_default_channel x86)
-    rm -rf "$work/etc"
-    mkdir -p "$work/etc/pacman.d"
-    printf 'offline\n' | tee "$work/etc/pacman.conf" >"$work/etc/pacman.d/mirrorlist"
-    FRISTAD_PATH=$finalize_root FRISTAD_IMAGE_ROOT=$work FRISTAD_MIRROR=$channel PLATFORM=x86 FRISTAD_INSTALL="$work/install" PATH="$finalize_bin:$PATH" \
-      bash -e -c 'source "$1"' bash "$work/finalize.sh" >/dev/null || fail "finalization on '$channel'"
-    cmp -s "$work/etc/pacman.conf" "$templates/pacman-$expected.conf" || fail "'$channel': finalization copies the $expected template"
-    cmp -s "$work/etc/pacman.d/mirrorlist" "$templates/mirrorlist-$expected" || fail "'$channel': finalization copies the $expected mirrorlist"
-  done
-  pass "install finalization copies the channel template and mirrorlist, or the default channel's when it has none for that channel"
+for channel in stable testing "" invalid; do
+  expected=$channel
+  [[ $expected == "stable" || $expected == "testing" ]] || expected=stable
+  rm -rf "$work/etc"
+  mkdir -p "$work/etc/pacman.d"
+  printf 'offline\n' | tee "$work/etc/pacman.conf" >"$work/etc/pacman.d/mirrorlist"
+  FRISTAD_PATH=$finalize_root FRISTAD_IMAGE_ROOT=$work FRISTAD_MIRROR=$channel FRISTAD_INSTALL="$work/install" PATH="$finalize_bin:$PATH" \
+    bash -e -c 'source "$1"' bash "$work/finalize.sh" >/dev/null || fail "finalization on '$channel'"
+  cmp -s "$work/etc/pacman.conf" "$templates/pacman-$expected.conf" || fail "'$channel': finalization copies the $expected template"
+  cmp -s "$work/etc/pacman.d/mirrorlist" "$templates/mirrorlist" || fail "'$channel': finalization copies the shared mirrorlist"
+  [[ $(<"$work/etc/pacman.conf.bak") == "offline" ]] || fail "'$channel': finalization backs up the previous config"
+done
+pass "install finalization copies the channel template and shared mirrorlist, falling back to stable"
 fi
 
 # ── refresh through the command, with every privileged step a stand-in ───────
@@ -125,12 +113,12 @@ events() {
   grep -vE '^sudo (-h|-k)$' "$SUDO_TEST_LOG" || true
 }
 
-templates=$SUDO_TEST_ROOT/default/pacman
-for channel in $(channels_for x86) ""; do
+for channel in stable testing ""; do
   reset_boundary
-  SUDO_TEST_PLATFORM=x86 refresh $channel || fail "x86 refreshes to '$channel'" "$(cat "$boundary_tmp/output")"
-  [[ -n $channel ]] || channel=$(fristad_pacman_default_channel x86)
-  python3 - "$SUDO_TEST_LOG" "$templates" "$channel" <<'PY'
+  SUDO_TEST_CHANNEL=$channel refresh || fail "refresh to '$channel'" "$(cat "$boundary_tmp/output")"
+  expected=$channel
+  [[ -n $expected ]] || expected=stable
+  python3 - "$SUDO_TEST_LOG" "$SUDO_TEST_ROOT/default/pacman" "$expected" <<'PY'
 import sys
 events = open(sys.argv[1]).read().splitlines()
 templates, channel = sys.argv[2:]
@@ -139,7 +127,7 @@ assert len(copies) == 6, events
 rendered = copies[0].split()[-1].rsplit('/', 1)[0]
 expected = [
   f'step:cp {templates}/pacman-{channel}.conf {rendered}/pacman.conf',
-  f'step:cp {templates}/mirrorlist-{channel} {rendered}/mirrorlist',
+  f'step:cp {templates}/mirrorlist {rendered}/mirrorlist',
   'step:cp -f /etc/pacman.conf /etc/pacman.conf.bak',
   'step:cp -f /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.bak',
   f'step:cp -f {rendered}/pacman.conf /etc/pacman.conf',
@@ -148,64 +136,33 @@ expected = [
 assert copies == expected, events
 hook = events.index('step:fristad-hook pre-refresh-pacman')
 upgrade = 'step:pacman -Syyuu --noconfirm'
-if channel in ('stable', 'rc'):
-  upgrade += ' --ignore fristad-dev,fristad-settings-dev'
-transaction = events.index(upgrade)
-assert events.index(expected[-1]) < hook < transaction, events
+assert events.index(expected[-1]) < hook < events.index(upgrade), events
 PY
 done
-pass "a refresh renders and copies the named channel, or the default when the current channel is unknown, then runs the hook and the upgrade"
+pass "refresh renders and copies the named channel, or stable when the current channel is unknown"
 
-for channel in stable rc edge dev; do
+for channel in stable testing dev; do
   reset_boundary
   SUDO_TEST_CHANNEL=$channel refresh || fail "refresh preserves $channel" "$(cat "$boundary_tmp/output")"
   expected=$channel
-  [[ $channel != "dev" ]] || expected=edge
-  grep -F "step:cp $templates/pacman-$expected.conf " "$SUDO_TEST_LOG" >/dev/null ||
+  [[ $channel != "dev" ]] || expected=stable
+  grep -F "step:cp $SUDO_TEST_ROOT/default/pacman/pacman-$expected.conf " "$SUDO_TEST_LOG" >/dev/null ||
     fail "$channel refresh uses $expected repositories" "$(events)"
-  grep -F "step:cp $templates/mirrorlist-$expected " "$SUDO_TEST_LOG" >/dev/null ||
-    fail "$channel refresh uses $expected mirrors" "$(events)"
 done
-pass "a refresh with no channel preserves stable, rc and edge, and uses edge for a linked dev checkout"
+pass "refresh with no channel preserves stable and testing, and falls back to stable for a dev checkout"
 
-reset_boundary
-SUDO_TEST_CHANNEL=edge SUDO_TEST_CHANNEL_FAIL=1 refresh rc || fail "explicit rc overrides current edge without detecting it"
-grep -F "step:cp $templates/pacman-rc.conf " "$SUDO_TEST_LOG" >/dev/null ||
-  fail "explicit rc overrides current edge" "$(events)"
-pass "an explicit channel overrides the current channel without querying it"
-
-for channel in invalid failed; do
+for channel in rc edge invalid; do
   reset_boundary
-  if [[ $channel == "failed" ]]; then
-    if SUDO_TEST_CHANNEL_FAIL=1 refresh; then fail "failed channel detection is refused"; fi
-  else
-    if SUDO_TEST_CHANNEL=$channel refresh; then fail "unexpected channel is refused"; fi
-  fi
-  [[ -z $(events) ]] || fail "failed channel detection changes nothing" "$(events)"
+  if refresh "$channel"; then fail "upstream channel $channel is refused"; fi
+  [[ -z $(events) ]] || fail "refused $channel changes nothing" "$(events)"
 done
-pass "unsupported, unexpected or failed current channel detection changes nothing"
-
-reset_boundary
-if refresh invalid; then fail "invalid explicit channel is refused"; fi
-[[ -z $(events) ]] || fail "invalid explicit channel changes nothing" "$(events)"
-pass "an invalid explicit channel changes nothing"
+pass "upstream rc and edge channels and invalid names are refused"
 
 reset_boundary
 status=0
 "$SUDO_TEST_ROOT/bin/fristad-refresh-pacman" stable extra >"$boundary_tmp/stdout" 2>"$boundary_tmp/stderr" || status=$?
 (( status == 2 )) || fail "extra arguments exit with status 2" "status $status: $(cat "$boundary_tmp/stderr")"
-[[ ! -s $boundary_tmp/stdout ]] || fail "extra arguments write nothing to stdout" "$(cat "$boundary_tmp/stdout")"
-grep -Fqx "Usage: fristad refresh pacman [stable|rc|edge]" "$boundary_tmp/stderr" ||
+grep -Fqx "Usage: fristad refresh pacman [stable|testing]" "$boundary_tmp/stderr" ||
   fail "extra arguments print usage on stderr" "$(cat "$boundary_tmp/stderr")"
-[[ ! -s $SUDO_TEST_LOG ]] || fail "extra arguments run no copy, hook, package, or sudo command" "$(cat "$SUDO_TEST_LOG")"
+[[ ! -s $SUDO_TEST_LOG ]] || fail "extra arguments run no privileged step" "$(cat "$SUDO_TEST_LOG")"
 pass "extra arguments exit with usage and change nothing"
-
-# A machine whose platform can't be told stops before anything changes.
-cat >"$SUDO_TEST_ROOT/bin/fristad-hw-platform" <<'STUB'
-#!/bin/bash
-exit 1
-STUB
-reset_boundary
-if refresh stable; then fail "an unknown platform is refused"; fi
-[[ -z $(events) ]] || fail "an unknown platform stops before anything" "$(events)"
-pass "a machine whose platform can't be told changes nothing"

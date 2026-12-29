@@ -1,11 +1,11 @@
 #!/bin/bash
 
-# fristad:summary=Remove Dropbox and its bar plugin.
+# fristad:summary=Remove Dropbox and its bar widget.
 # fristad:requires-sudo=true
 
 echo "Removing Dropbox..."
 dropbox-cli stop 2>/dev/null || true
-fristad-plugin-disable fristad.dropbox
+fristad-bar remove fristad.dropbox
 fristad-pkg-drop dropbox dropbox-cli python-gpgme nautilus-dropbox
 
 # Other tray apps need libappindicator too, and naming a required package fails the whole removal

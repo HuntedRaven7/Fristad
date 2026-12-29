@@ -30,7 +30,7 @@ Options:
 Examples:
   fristad-shell shell ping
   fristad-shell -q fristad.indicators refresh
-  fristad-shell shell listPlugins
+  fristad-shell shell toggle fristad.menu
   fristad-shell shell toggle fristad.menu '{"menu":"root"}'
 USAGE
   exit 0

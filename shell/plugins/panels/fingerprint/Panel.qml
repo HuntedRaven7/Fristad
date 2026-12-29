@@ -22,7 +22,6 @@ Item {
   id: root
 
   property var shell: null
-  property var manifest: null
 
   property bool opened: false
   // Fades the whole panel out after the sign-off.
@@ -59,7 +58,7 @@ Item {
 
   function dismiss() {
     if (root.shell && typeof root.shell.hide === "function")
-      root.shell.hide((root.manifest && root.manifest.id) || "fristad.fingerprint")
+      root.shell.hide("fristad.fingerprint")
     else close()
   }
 

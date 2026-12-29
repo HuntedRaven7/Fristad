@@ -445,10 +445,9 @@ printf '%s\n' "$*" >> "$DICTATION_LOG"
 SH
 chmod +x "$test_tmp/bin/fristad-shell"
 export XDG_DATA_HOME="$test_tmp/data"
-mkdir -p "$HOME/.local/bin" "$XDG_DATA_HOME/superwhisper/app" "$XDG_DATA_HOME/superwhisper/models" "$XDG_CONFIG_HOME/fristad/plugins" "$HOME/.agents/skills" "$HOME/.claude/skills"
+mkdir -p "$HOME/.local/bin" "$XDG_DATA_HOME/superwhisper/app" "$XDG_DATA_HOME/superwhisper/models" "$HOME/.agents/skills" "$HOME/.claude/skills"
 ln -s /usr/bin/superwhisper "$HOME/.local/bin/superwhisper"
 ln -s /opt/superwhisper "$XDG_DATA_HOME/superwhisper/app/current"
-ln -s /opt/superwhisper/assets/fristad-plugin/superwhisper-panel "$XDG_CONFIG_HOME/fristad/plugins/superwhisper-panel"
 ln -s /opt/superwhisper/assets/agent-skill/superwhisper "$HOME/.agents/skills/superwhisper"
 ln -s /custom/skill "$HOME/.claude/skills/superwhisper"
 printf '%s\n' retained > "$XDG_DATA_HOME/superwhisper/models/model"
@@ -459,7 +458,7 @@ fi
 [[ -L $HOME/.local/bin/superwhisper && $(cat "$config") == "superwhisper" ]] || fail "failed removal preserves selection and links"
 fristad-remove-dictation-superwhisper
 [[ ! -e $config ]] || fail "Superwhisper removal clears its selection"
-for link in "$HOME/.local/bin/superwhisper" "$XDG_DATA_HOME/superwhisper/app/current" "$XDG_CONFIG_HOME/fristad/plugins/superwhisper-panel" "$HOME/.agents/skills/superwhisper"; do
+for link in "$HOME/.local/bin/superwhisper" "$XDG_DATA_HOME/superwhisper/app/current" "$HOME/.agents/skills/superwhisper"; do
   [[ ! -L $link ]] || fail "Superwhisper removal unlinks packaged integration"
 done
 [[ $(readlink "$HOME/.claude/skills/superwhisper") == "/custom/skill" ]] || fail "custom skills are preserved"

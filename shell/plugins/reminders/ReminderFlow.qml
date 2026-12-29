@@ -11,7 +11,6 @@ Item {
 
   property string fristadPath: Quickshell.env("FRISTAD_PATH")
   property var shell: null
-  property var manifest: null
 
   property bool opened: false
   property string step: "minutes"
@@ -51,7 +50,7 @@ Item {
   function dismiss() {
     root.opened = false
     if (root.shell && typeof root.shell.hide === "function")
-      root.shell.hide((root.manifest && root.manifest.id) || "fristad.reminders")
+      root.shell.hide("fristad.reminders")
   }
 
   function toggle() {

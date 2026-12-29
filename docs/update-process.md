@@ -1,347 +1,101 @@
 # Fristad update process
 
-This document describes the intended update behavior now that Fristad is
-package-backed. It covers the blessed update path plus what happens when a user attempts to
-bypass it:
+Fristad is a mutable Arch distribution: Arch packages come from public Arch mirrors and Fristad packages come from Gems on the active channel (`stable` by default, `testing` opt-in). There is no frozen Arch mirror and no upstream Fristad mirror. Rolling Arch breakage is handled by Snapper pre-update snapshots and rollback, not by pinning the Arch side.
 
-1. `fristad update` — the blessed interactive Fristad update flow.
-2. `sudo pacman -Syu` — guarded by Fristad and aborted with instructions unless
-   the user explicitly bypasses the guard.
+The user-facing update path is `ujust update`, backed by `fristad-update` (`fristad-update` after the rename). Raw `pacman -Syu` warns only and never blocks.
 
-The design goal is:
+## ujust recipe surface
 
-- `fristad update` owns the visible update pipeline: package transaction,
-  migrations, post-update hooks, update-state refresh, and restart checks.
-- Migrations run per-user after pacman finishes, because they may need `$HOME`,
-  DBus/session state, a graphical session, sudo, or user interaction.
-- Users who bypass `fristad update` are nudged back by the pacman guard; if they
-  explicitly bypass it, their session is notified when migrations are pending.
+`justfile` imports `ujust.d/*.just`, which wraps core `fristad-*` commands (`fristad-*` in the pre-rename baseline):
+
+| Recipe | Wraps |
+| --- | --- |
+| `ujust update` | `fristad-update` — full update pipeline |
+| `ujust update-check` | `fristad-update-available` — shell update indicator check |
+| `ujust channel` | `fristad-channel-current` |
+| `ujust channel-set <stable\|testing>` | `fristad-channel-set` |
+| `ujust channel-stable` / `ujust channel-testing` | `fristad-channel-set <channel>` |
+| `ujust theme` | `fristad-theme-switcher` |
+| `ujust theme-set <name>` | `fristad-theme-set` |
+| `ujust theme-list` | `fristad-theme-list` |
+| `ujust theme-install <url>` | `fristad-theme-install` |
+| `ujust theme-update` | `fristad-theme-update` |
+| `ujust migrate` | `fristad-migrate` |
+| `ujust snapshot-create` | `fristad-snapshot create` |
+| `ujust snapshots` / `ujust snapshot-restore ...` | `fristad-snapshot` |
+
+The shell update indicator and the menu's Update row launch `ujust update`. `just`, `ujust`, `paru` and the Flatpak preinstalls ship through Gems (#6).
 
 ## State and coordination files
 
 | Path | Owner | Purpose |
 | --- | --- | --- |
-| `${XDG_RUNTIME_DIR}/fristad-update.lock` | user | Prevent overlapping update runs. Owned by `fristad-update-lock`; compatibility wrappers inherit/respect it. If no runtime directory is available, the helper uses the validated mode-0700 `/tmp/fristad-$UID/` fallback. |
-| `${XDG_RUNTIME_DIR}/fristad-update-stay-awake/` | user | Private mode-0700 inhibitor coordination state. If no runtime directory is available, the helper uses the validated mode-0700 `/tmp/fristad-$UID/` fallback. |
-| `/tmp/fristad-update.log` | user | Transcript of `fristad update`, used by `fristad-update-analyze-logs`. |
-| `~/.local/state/fristad/current/` | user | Generated active theme, selected theme name, and current background symlink. |
-| `~/.local/state/fristad/migrations/` | user | Per-user migration markers. |
+| `${XDG_RUNTIME_DIR}/fristad-update.lock` | user | Prevent overlapping update runs. Owned by `fristad-update-lock`; falls back to a validated mode-0700 `/tmp/fristad-$UID/` when no runtime directory exists. |
+| `${XDG_RUNTIME_DIR}/fristad-update-stay-awake/` | user | Private mode-0700 inhibitor coordination state. |
+| `/tmp/fristad-update.log` | user | Transcript of the update, used by `fristad-update-analyze-logs`. |
+| `~/.local/state/fristad/current/` | user | Generated active theme, selected theme name, background symlink. |
+| `~/.local/state/fristad/migrations/` | user | Per-user migration markers (`docs/migrations.md`). |
 | `~/.local/state/fristad/reboot-required` | user | Optional reboot marker checked by `fristad-update-restart`. |
-| `~/.local/state/fristad/restart-*-required` | user | Optional service/app restart markers checked by `fristad-update-restart`. The shell needs no marker: it is restarted unconditionally after every update. |
 
-## Migration layout
-
-See [`migrations.md`](../agents/skills/migrations.md) for the full migration model, authoring
-guidelines, and troubleshooting notes.
-
-Migrations live in:
+## Update flow: `ujust update`
 
 ```text
-migrations/*.sh
+ujust update
+  └─ fristad-update
+       ├─ transcript logging through script(1) → /tmp/fristad-update.log
+       ├─ fristad-update-lock
+       ├─ fristad-update-requires-free-space (10 GiB on /, FRISTAD_UPDATE_FORCE=1 bypasses)
+       ├─ confirm unless -y, then authorize sudo once and refresh its timestamp
+       ├─ fristad-update-pkg-prune (paccache -rk2, before the snapshot)
+       ├─ fristad-snapshot create (Snapper pre-update snapshot, keeps 5)
+       ├─ fristad-update-stay-awake start
+       ├─ fristad-update-keyring (archlinux-keyring + fristad-keyring)
+       ├─ fristad-update-system-pkgs (public Arch mirrors + Gems)
+       ├─ fristad-update-flatpaks (Chrome, Gradia, Discord)
+       ├─ fristad-update-aur-pkgs (paru, only when eligible AUR packages exist)
+       ├─ fristad-restart-shell if migrations are pending, then fristad-migrate
+       ├─ fristad-update-orphan-pkgs -y
+       ├─ fristad-update-analyze-logs
+       ├─ fristad-done mark first-update; clear the shell update indicator
+       ├─ fristad-update-restart --services-only
+       ├─ fristad-hook post-update; fristad-update-mise
+       ├─ fristad-restart-browser --quiet
+       ├─ fristad-update-boot (platform boot verification)
+       ├─ fristad-update-stay-awake stop
+       └─ fristad-update-restart --reboot-only
 ```
 
-They run as the current user through:
+The `-y` flag (for example `ujust update -y`) skips confirmation and suppresses interactive prompts while still requiring sudo authorization. Mise and AUR failures warn and do not skip boot verification or the reboot prompt. If the platform's boot verification fails, the update exits non-zero without offering a reboot.
 
-```bash
-fristad-migrate
-```
+## Raw pacman: warn only
 
-Completion state is per-user:
+`default/libalpm/hooks/00-fristad-update-guard.hook` runs `fristad-update-pacman-guard` before package upgrades. Direct `pacman -Syu` prints a warning pointing at `ujust update` and continues; there is no `AbortOnFail` and no bypass environment variable to copy. Internal update-owned transactions set `FRISTAD_UPDATE_PACMAN=1` so the guard stays quiet.
 
-```text
-~/.local/state/fristad/migrations/<migration filename>
-```
+Users who bypass `ujust update` own the consequences: no pre-update snapshot, no Flatpak/AUR step, no post-update hook, and no migration run for other users on the machine. The login-time `fristad-migrate-notify.service` still checks `fristad-migrate --pending` and prompts each user whose migration markers are missing.
 
-Every user gets a chance to run every migration. Migrations run as the user;
-privileged work should invoke the appropriate helper or privilege prompt.
-Migrations must be idempotent; if one user already applied a machine-wide repair,
-the migration should no-op for other users.
+## Snapshots and rollback
 
-When invoked by the update, migrations share its single sudo authorization. The standalone migration runner has its own security changes in the migration-boundary PR; this update change does not establish that standalone boundary. Historical migrations remain strictly ordered.
+`default/snapper/root` configures root-only Snapper with `NUMBER_LIMIT="5"` and `TIMELINE_CREATE="no"`. `install/config/snapper.sh` installs it, disables `snapper-timeline.timer`, and enables `snapper-cleanup.timer` plus `limine-snapper-sync.service` on Limine. `ujust update` and `ujust channel-set` take a bootable pre-change snapshot before touching packages; 127 from `fristad-snapshot` means Snapper is deliberately absent and the step is skipped quietly, while Snapper installed without a config fails loudly so an update never pretends to have a rollback point.
 
-For watchers and diagnostics, `fristad-migrate --pending` prints pending
-migration names and exits `0` when any are pending. When no migrations are
-pending, it prints nothing and exits non-zero.
+- **Limine**: `limine-snapper-sync` publishes Snapper snapshots in the boot menu; `limine-snapper-restore` restores them. `etc/limine-entry-tool.d/fristad-defaults.conf` sets `MAX_SNAPSHOT_ENTRIES=6` to cover the window between creating the sixth snapshot and cleanup returning to 5.
+- **systemd-boot / UKI**: `default/boot/snapper/20-fristad-boot` pins each new root snapshot to the boot image current when it was taken and triggers `fristad-boot-sync.service`, which publishes its entry. `fristad-snapshot create` waits for the entry before the update proceeds. `ujust snapshots`, `ujust snapshot-restore` and `fristad-snapshot boot NUMBER` manage those entries.
+- **Factory reset**: `@factory` is a separate top-level Btrfs subvolume, not a Snapper snapshot, so the keep-5 cleanup never prunes it; `fristad-system-factory-reset` clones it to recreate a clean root.
 
-## Raw pacman guard
+Markers live in `$HOME`, outside the snapshotted root. A rollback can therefore leave a migration marked complete even though its root-side changes were reverted; see [`docs/migrations.md`](migrations.md) for the idempotency requirement this implies.
 
-The `fristad` package installs an ALPM pre-transaction hook alongside its guard
-binary:
+## Channels and downgrade policy
 
-```text
-/usr/share/libalpm/hooks/00-fristad-update-guard.hook
-/usr/bin/fristad-update-pacman-guard
-```
+`ujust channel` prints `stable` or `testing`; `ujust channel-set <stable|testing>` (or `ujust channel-stable` / `ujust channel-testing`) switches the Gems repository section using the platform's pacman templates, takes a pre-switch Snapper snapshot, refreshes with `pacman -Syyuu`, ensures the core Fristad packages are installed, and hands off to the update.
 
-It triggers on package upgrades and runs:
+Channels exist only in Gems. The Arch side is rolling public mirrors on every channel. Switching from `testing` back to `stable` downgrades Fristad packages to the exact artifacts promoted to stable; Arch packages do not downgrade to a frozen snapshot. Use the pre-switch Snapper snapshot (or `ujust snapshot-restore` / Limine restore) if a downgrade breaks the system.
 
-```bash
-fristad-update-pacman-guard
-```
+## Update-available indicator
 
-The guard detects direct pacman system-upgrade commands like `pacman -Syu` or
-`pacman --sync --refresh --sysupgrade`. If the upgrade was not launched by an
-Fristad update command, the hook exits non-zero with `AbortOnFail`, which stops
-the transaction before packages are changed.
+The `fristad.system-update` shell service runs `fristad-update-available` on startup, every six hours, and when NetworkManager reaches full connectivity if no check has succeeded recently. Clicking the indicator launches `ujust update`.
 
-`fristad-update-system-pkgs`, `fristad-refresh-pacman`, `fristad-reinstall-pkgs`,
-and `fristad-channel-set` run pacman through the hidden `fristad-update-pacman`
-helper (the v4 upgrader sets `FRISTAD_UPDATE_PACMAN=1` directly):
+`fristad-update-available` runs `checkupdates --nocolor` against all configured repositories (public Arch mirrors plus the active Gems channel). Any pending package lights the indicator — on a rolling Arch system, a kernel or Mesa update matters as much as a Fristad package update. Exit codes: `0` with the update list on stdout, `1` when up to date, `2` on a check failure so the shell keeps its previous indicator state. No upstream Fristad endpoints or dev-checkout fetches are consulted.
 
-```bash
-sudo env FRISTAD_UPDATE_PACMAN=1 systemd-run --scope --quiet --collect pacman ...
-```
+## Open product questions
 
-so the guard allows Fristad-owned update flows. The `systemd-run --scope`
-wrapper registers the transaction as a PID 1 scope: upgrading systemd reexecs
-the system and user managers mid-transaction, and a pacman left inside a
-user-session scope can be SIGKILLed by that reexec. On unbooted systems (such
-as the installer chroot) the helper runs pacman directly. A user can intentionally bypass
-the guard with:
-
-```bash
-sudo env FRISTAD_ALLOW_DIRECT_PACMAN=1 pacman -Syu
-```
-
-The guard does not start `fristad update` itself because pacman is already in a
-transaction setup path; it only aborts with instructions.
-
-The `fristad` package also installs ALPM hooks for `fristad-settings` / `fristad-settings-dev` installs and upgrades. The pre-transaction hook runs `fristad-hyprland-reload-guard pause` to disable live Hyprland config reloads while `/usr/share/fristad/default/hypr/**` is replaced. The post-transaction hook runs `fristad-hyprland-reload-guard resume`, forces one `hyprctl reload`, and restores the session's previous `misc.disable_autoreload` and `debug.suppress_errors` values. A session whose Hyprland binary the same transaction replaced is left paused with errors hidden instead: it predates the new config, and both settings go away when it restarts on the new binary.
-
-## Path 1: `fristad update`
-
-High-level flow:
-
-```text
-fristad-update
-  ├─ ensure transcript logging through script(1) → /tmp/fristad-update.log
-  ├─ fristad-update-lock
-  │    └─ acquire the update lock and run fristad-update inside it
-  ├─ fristad-update-requires-free-space
-  │    └─ abort below the configured free-space threshold on /
-  ├─ confirm unless -y
-  ├─ authorize sudo once, then keep the timestamp fresh in the background
-  ├─ fristad-update-pkg-prune
-  │    └─ trim the pacman cache to two versions per package, deliberately
-  │       before the snapshot since the cache lives on the snapshotted subvolume
-  ├─ create snapper snapshot (skipped silently without snapper; snapper
-  │  installed but unconfigured fails the snapshot loudly, pointing at
-  │  install/config/snapper.sh, and the update continues without one)
-  ├─ fristad-update-stay-awake start
-  ├─ run system-package updates
-  ├─ pair Apple Silicon graphics packages with linux-aurora 7.3 or later
-  ├─ restart the shell when migrations are pending, so they reach current code
-  ├─ run migrations
-  ├─ automatically remove orphan packages and run log analysis
-  ├─ clear the shell update indicator: the update just installed what it showed
-  ├─ restart marked services and the shell
-  ├─ run the post-update hook, then update mise tools (a failed tool update
-  │  warns and the update continues)
-  ├─ update AUR packages (a failed AUR update warns and the update continues)
-  ├─ fristad-update-boot, then stop the keepalive
-  │    └─ the platform's boot package proves the boot files boot the updated system
-  ├─ fristad-update-stay-awake stop
-  │    └─ release the sleep inhibitor and restore shell idle state, if changed
-  └─ offer the unprivileged reboot prompt, only when the boot files were verified
-```
-
-Important behavior:
-
-- `fristad update`, `fristad-refresh-pacman` and `fristad-channel-set` are ordinary scripts that run with the caller's environment, so hooks and mise see the user's own PATH. They gain no privilege of their own beyond the `sudo` calls they make.
-- In dev-link mode, `fristad update` fast-forwards the active checkout from its configured upstream before changing system packages or running migrations.
-- Sudo behaves as it does everywhere else: one password is good for 10 minutes in the same terminal (`etc/sudoers.d/fristad-sudo-timeout`), and no Fristad command invalidates it. The update asks once right after confirmation (it runs inside `script`'s own pseudo-terminal, so a password typed in the calling terminal does not carry in), then a background keepalive refreshes the timestamp every minute so long downloads, migrations, hooks, AUR builds, and mise never outlast it. If the keepalive cannot refresh (for example after an NTP clock step or a revoked temporary passwordless sudo grant invalidates sudo's timestamp), it warns, sends a critical sticky desktop notification, and records the loss so the next privileged step boundary re-authenticates before starting work, clearing the notification once re-authenticated or when the update exits. Failed re-authentication stops a required step. If authorization fails for AUR updates, the updater skips them and continues to boot verification. Every step shares that authorization, and the keepalive stops after the boot check. The authorization runs a command rather than `sudo -v`, so passwordless sudo still needs no prompt. Stay-awake reuses a cached authorization non-interactively when it has no terminal, rather than asking through polkit.
-- AUR packages build against the upgraded system, so they run after it, under the same authorization as everything else.
-- Sleep inhibition authenticates before detaching, drops the held command back to the caller, and closes both update lock descriptors before the persistent process starts. Cleanup accepts only caller-owned, mode-0600, single-link state and revalidates the recorded PID, process start time, owner, and random token immediately before every signal.
-- Channel switching swaps the `fristad`/`fristad-dev` pair with a direct `pacman -S`, since the refresh before it can already have installed an older release without this tree's helpers, then hands off to the destination's own `fristad update`.
-- `-y` exports `FRISTAD_UPDATE_UNATTENDED=1` and suppresses Fristad confirmation prompts. Conflict handoff reports and skips instead of blocking. Orphan packages are automatically removed during every update. Privileged commands still require the one sudo authorization.
-- The free-space requirement uses a 10 GiB threshold and stops the update before
-  confirmation when it is not met. If free space cannot be determined, the
-  check is silently skipped. Set `FRISTAD_UPDATE_FORCE=1` to bypass the check.
-- `fristad update` checks/runs migrations in the same visible terminal via
-  `fristad-migrate` after pacman finishes.
-- A failure should leave enough output in `/tmp/fristad-update.log` and the
-  terminal transcript to debug.
-- The boot check is the [lifecycle dispatch](lifecycle-dispatch.md) operation `update-verify`, a no-op on platforms whose boot chain needs no handling of its own, x86 included: nothing runs and nothing asks for root. It is the last sudo-capable step, after AUR packages, so it also covers the initramfs rebuilds they trigger. When it fails, the update finishes its remaining steps, then exits non-zero without the reboot prompt: the update is not finished. A machine without its platform's boot package at all predates it: the update warns that its boot files were not verified and finishes. There is no check before the packages change: where `fristad-hw-platform` can't tell the platform, the update installs its packages, and the update then fails verification, without the reboot prompt.
-
-## Path 2: direct `sudo pacman -Syu` attempt
-
-High-level flow:
-
-```text
-sudo pacman -Syu
-  ├─ pre-transaction guard aborts and tells the user to run fristad update
-  └─ if explicitly bypassed, upgrades fristad and related packages
-  └─ at that user's next login
-       ├─ graphical-session.target starts
-       ├─ fristad-migrate-notify.service starts after it
-       ├─ fristad-migrate-notify checks fristad-migrate --pending
-       ├─ if this user has missing migration state, show notification
-       └─ click opens terminal: fristad-migrate
-```
-
-Login is deliberately the only trigger. A watcher on the packaged migration
-directory cannot distinguish a bypassed `pacman -Syu` from the package
-transaction inside a normal `fristad update`, so it fired notifications for
-migrations that `fristad-migrate` was about to apply in the visible update
-terminal. The retired unit was `fristad-update-user-notify.path`.
-
-Retiring that watcher through a migration cannot come in time for the update
-that retires it: pacman writes the migration directory, the watcher fires, and
-only then does `fristad-migrate` reach the migration that stops it. So the
-notifier also refuses to run while `fristad update` holds its
-`$XDG_RUNTIME_DIR/fristad-update.lock`, which covers the stale watcher and any
-trigger added later — during an update, every pending migration is by
-definition already being applied a step away. It checks again after waiting for
-the notification server, since that wait is long enough for an update to start
-underneath it.
-
-The notifier reads only its own user's runtime directory. When `XDG_RUNTIME_DIR` is unset, `fristad-update-lock` falls back to `/tmp/fristad-$UID/fristad-update.lock` in a validated mode-0700 directory; the notifier does not probe that fallback. An update started without a runtime directory can therefore leave a redundant migration toast, while never trusting a shared `/tmp` lock.
-
-Suppression is why `fristad-update-stay-awake` starts its sleep inhibitor with
-the lock descriptor closed. That inhibitor outlives the step that starts it, so
-an update killed before cleanup would otherwise leave it holding the flock
-indefinitely — blocking later updates and, now that the notifier reads the same
-lock, silencing migration notifications at every login.
-
-Fallbacks:
-
-- `fristad-provision-first-run` enables `fristad-migrate-notify.service`, which also
-  covers users created after install: their per-user migration markers are
-  missing, so their first login prompts them to run every shipped migration.
-- The package ships `fristad-update-user-notify.service` as a symlink onto
-  `fristad-migrate-notify.service`. Users set up before the rename hold an
-  absolute `graphical-session.target.wants` symlink to the old path, and the
-  migration that repoints it only runs for users who run an update — the
-  opposite of who the notifier is for. The alias can be dropped once installs
-  have run migration `1785095882`.
-- The notifier is ordered after `graphical-session.target`, so an action that
-  launches through `uwsm-app` cannot block the target that gates UWSM's app
-  daemon.
-- The notifier waits for a live notification server before sending, because
-  `graphical-session.target` can be reached before the shell claims
-  `org.freedesktop.Notifications`.
-- The notifier is only a prompt. It does not run migrations in the background.
-- A session that is already open when another user updates is not re-checked;
-  it picks the migrations up at its next login, or whenever that user runs
-  `fristad-migrate` or `fristad update`.
-- Direct pacman updates do not run `fristad-hook post-update` unless the user
-  explicitly runs that hook; without a package-update marker, the only pending
-  state we can derive is missing per-user migration markers.
-
-## Shell update indicator
-
-The `fristad.system-update` shell service runs:
-
-```bash
-fristad-update-available
-```
-
-`fristad-update-available` checks the active Fristad sources for updates:
-
-- new upstream commits for the active dev-linked checkout
-- `fristad-dev`, when installed
-- otherwise `fristad`, when installed
-- any repository package until the installation's first `fristad update` has upgraded the system. A machine installed from older media needs that first update even when Fristad's own package is current. The updater records completion in `/var/lib/fristad/first-update` before restarting the shell. Every account can read it. The checker also honors per-user markers from earlier updates.
-
-The dev check fetches the checkout's configured upstream before comparing it with `HEAD`. If the fetch fails, the checker still reports updates already known from the remote-tracking ref.
-
-Exit codes:
-
-- `0` — Fristad updates are available; stdout is the update list.
-- `1` — no Fristad updates are available; stdout says Fristad is up to date.
-- `2` — a package update check or dev checkout fetch failed and there are no known updates. The shell keeps its previous indicator state.
-
-The `fristad.system-update` shell service runs this check once per session on startup, every six hours, and when NetworkManager reaches full connectivity if no check has succeeded yet or six hours have elapsed. Bar widgets on every monitor read that shared state. Clicking the update icon launches `fristad-update` in a floating terminal.
-
-## Channels and versions
-
-Updates install whatever the active channel points at. `fristad-channel-set
-<stable|rc|edge|dev>` switches channels: the three package channels select
-which pacman repo the mirrorlist points at (and swap between the `fristad` and
-`fristad-dev` packages through a guard-allowed pacman run), while `dev` links
-the runtime to a git checkout via the dev-link mechanism, after which
-`fristad update` fast-forwards that checkout instead of upgrading a package.
-The refresh before that swap ignores `fristad-dev` and `fristad-settings-dev` on stable and rc, so an old build of them still listed in those repositories can't replace an edge machine's tree before the swap installs the release.
-Channel switching runs the `pre-refresh-pacman` hook once, during its refresh
-step, after the package config is re-synced and before the refresh transaction. It does not run if the switch fails earlier.
-
-Every platform has its own pacman.conf and mirrorlist for each channel it offers (x86_64 and aarch64 stable, rc and edge; Apple Silicon too, below), and a channel change or install finalization copies them into place whole, the same way on every platform (`install/helpers/pacman.sh`); a channel change backs up the old pair first. x86_64's are `default/pacman/pacman-<channel>.conf` and `mirrorlist-<channel>`; Snapdragon and other aarch64 machines use `default/pacman/aarch64/`, the same files with Arch Linux ARM's repositories and Fristad's mirror of them for that channel (`mirror.archlinuxarm.org`, `mirror.archlinuxarm.org`, `mirror.archlinuxarm.org`), Fristad's repository ahead of Arch Linux ARM's, as x86_64 puts it ahead of Arch's (migration 1791403252 reorders existing machines the same way, and a refresh can then move a package Fristad also publishes to Fristad's build, downgrading it if that build is older); Apple Silicon uses `default/pacman/aarch64-apple/`, which puts Fristad ahead of Arch Linux ARM. Apple Silicon has stable, rc and edge templates (its rc and stable use `gems.invalid/<channel>` and `arm-<channel>-geo.mirror.pkgbuild.com`); its packages reach rc by promotion from edge, and stable by promotion from rc. A channel change refuses a channel without both files for the platform before anything changes. On aarch64, `fristad-channel-set` refuses to link a dev checkout without `bin/fristad-hw-platform` and `install/helpers/pacman.sh`, whose own refresh would write the x86_64 templates. `fristad-reinstall-pkgs` resets to the platform's default channel (`fristad_pacman_default_channel`: stable, or edge on Apple Silicon) and installs its default packages; install finalization does the same when the install's channel has no templates for the platform.
-
-There is no version file at runtime. `fristad-version` derives the version from
-`pacman -Q` on whichever package is installed, or reports `dev (<hash>)` for a
-linked checkout, and `fristad-version-channel` sniffs the mirrorlist and
-pacman.conf to answer which channel is active.
-
-## Update-related binaries
-
-This inventory is intentionally opinionated. Some commands are useful as stable
-leaf commands; others exist mostly because the old update flow accreted small
-scripts.
-
-| Binary | Current purpose | Keep? / Question |
-| --- | --- | --- |
-| `fristad-update` | Public user command. Adds transcript logging, confirmation, snapshot, and restart checks around the locked, sleep-inhibited update pipeline. | **Keep.** This is the blessed entry point and orchestrates the update pipeline. |
-| `fristad-update-lock` | Hidden command wrapper that holds the per-user update lock while its child runs. | **Keep internal/hidden.** Isolates update concurrency and lock descriptor handling. |
-| `fristad-update-stay-awake` | Hidden helper that starts or stops update-owned sleep and idle inhibition, restoring only the state it changed. | **Keep internal/hidden.** Keeps inhibitor ownership and cleanup together. |
-| `fristad-update-status` | Hidden compatibility helper that clears the shell update indicator. `fristad-update` clears it directly now; an update started by an older `fristad-update` still calls this after its upgrade. | **Temporary.** Keep only for updates started before the change. |
-| `fristad-update-confirm` | Gum confirmation copy for `fristad update`. | **Question.** Could be inlined into `fristad-update`; separate file only helps keep copy isolated. |
-| `fristad-update-dev` | Fast-forwards the active dev-linked checkout from its configured upstream; no-ops for package-backed installs. | **Keep.** Runs before package updates so a checkout conflict stops the update before system mutation. |
-| `fristad-update-keyring` | Ensures Fristad keyring and Arch keyring (and Arch Linux ARM keyring on aarch64, where installed) are current before the main transaction. | **Keep, but review.** It uses targeted `pacman -Sy` for keyring bootstrapping; acceptable for this special case but should remain tightly scoped. |
-| `fristad-update-system-pkgs` | Runs `fristad-update-pacman -Syu --noconfirm` with `--overwrite '/usr/share/fristad/*'`, capturing stderr to a report file; on failure it execs `fristad-update-system-pkgs-when-conflicted`. | **Keep for now.** Small leaf command, clear/testable. |
-| `fristad-update-system-pkgs-when-conflicted` | Hidden conflict handler: quarantines unowned conflicting files under `/var/lib/fristad/replaced`, retries the upgrade once, restores files the upgrade didn't claim, and hands package-vs-package conflicts to an interactive pacman run (never under `-y`). | **Keep internal/hidden.** Keeps conflict recovery out of the happy path. |
-| `fristad-update-pkg-prune` | Trims the pacman cache to two versions per package (`paccache -rk2`) before the snapshot, keeping the offline downgrade path while capping snapshot growth. | **Keep internal/hidden.** |
-| `fristad-update-requires-free-space` | Aborts the update below a 10 GiB free-space threshold on `/`; silently skipped when free space cannot be determined; `FRISTAD_UPDATE_FORCE=1` bypasses. | **Keep internal/hidden.** |
-| `fristad-migrate` | Public migration command. Waits for pacman, then runs all pending migrations for the current user. Supports `--pending`. | **Keep.** This replaces the discarded `fristad-update-user-finalize` name and no longer needs `--force`. |
-| `fristad-update-pacman-guard` | ALPM pre-transaction guard that aborts direct `pacman -Syu` style upgrades unless Fristad set `FRISTAD_UPDATE_PACMAN=1` or the user explicitly set `FRISTAD_ALLOW_DIRECT_PACMAN=1`. | **Keep internal/hidden.** This is what nudges users back to `fristad update`. |
-| `fristad-update-pacman` | Hidden helper that runs a guard-approved pacman transaction as a PID 1 scope (`systemd-run --scope`) so a mid-transaction systemd reexec cannot kill it; runs pacman directly when not booted under systemd. | **Keep internal/hidden.** Single place that owns how Fristad invokes pacman for system mutation. |
-| `fristad-migrate-notify` | Internal login-time notification helper. Uses `fristad-migrate --pending` and shows a notification only when this user has pending migrations. | **Keep internal/hidden.** Clear name now that the public command is `fristad-migrate`. |
-| `fristad-update-user-notify` | Hidden compatibility wrapper for `fristad-migrate-notify`. | **Temporary.** Keep only for old callers. |
-| `fristad-update-available` | Update checker for the shell widget. The update itself clears the widget instead of rechecking. | **Keep.** Could eventually be renamed `fristad-update-check`, but current name matches widget semantics. |
-| `fristad-update-aur-pkgs` | Updates locally built foreign AUR packages with `yay -Sua` (ignoring repo-origin foreign packages) if any exist and AUR is reachable. | **Question.** Fristad is package-backed now, but users may still install AUR packages. Keep for now. |
-| `fristad-update-mise` | Runs `MISE_MINIMUM_RELEASE_AGE=0 mise up` for mise-managed tools — the override of mise's release-age cooldown is the point. | **Keep.** Mise-managed tools are intentionally part of the blessed update path. |
-| `fristad-update-orphan-pkgs` | Lists orphans and prompts before removal unless passed `-y`, as the update pipeline does; standalone noninteractive mode only reports. | **Keep for now.** Automates cleanup during updates and supports standalone review. |
-| `fristad-update-analyze-logs` | Scans `/tmp/fristad-update.log` for known failure patterns, currently initramfs generation. | **Keep/expand.** Useful safety net; should grow only for high-signal checks. |
-| `fristad-update-boot` | Hidden helper that runs the platform's `update-verify` lifecycle operation through `fristad-lifecycle-dispatch`, with `sudo` only when the platform implements it. | **Keep internal/hidden.** Keeps platform boot checks out of the pipeline and stubbable in tests. |
-| `fristad-update-restart` | Restarts components selected by `restart-*-required` markers, always restarts the shell, and prompts for reboot after kernel/Hyprland updates. Internal phase flags let the update finish sudo-capable restarts before user hooks and defer only the unprivileged reboot prompt. | **Keep.** Important final step; may eventually include service-restart checks. |
-| `fristad-update-firmware` | Manual firmware update command using fwupd. Not part of the normal update pipeline. | **Keep separate.** Firmware is not a routine system update step. |
-| `fristad-update-time` | Restarts `systemd-timesyncd`. | **Question.** Not really an update command. Consider renaming/moving under system/time maintenance. |
-
-## Closed decisions
-
-1. **Migrations run per-user from the update pipeline**
-   - `fristad update` runs `fristad-migrate` after pacman finishes.
-   - Package-time migration runners do not apply migrations inside pacman.
-   - Every user has per-user migration markers, and migrations must be
-     idempotent when they repair machine-wide state.
-
-2. **Migration notification naming**
-   - The real helper is `fristad-migrate-notify`, started by
-     `fristad-migrate-notify.service`.
-   - `fristad-update-user-notify` remains only as a hidden compatibility wrapper.
-
-3. **Update pipeline ownership**
-   - `fristad-update` owns the full update pipeline now.
-
-4. **Mise remains in the blessed update path**
-   - `fristad-update-mise` intentionally runs as part of `fristad update`.
-
-5. **Orphan cleanup stays in the update path for now**
-   - It is prompt-only and never removes packages noninteractively.
-
-6. **Direct pacman user follow-up is based on actual migration state**
-   - Direct `sudo pacman -Syu` no longer uses a fake user-update marker.
-   - User notifications are shown only when `fristad-migrate --pending` finds
-     missing per-user migration state.
-
-## Remaining concerns
-
-1. **Pacman guard scope**
-   - The guard detects direct pacman sysupgrade invocations and allows Fristad
-     commands that set `FRISTAD_UPDATE_PACMAN=1`.
-   - We may regret blocking some legitimate package-manager frontends or
-     maintenance flows. Keep an eye on what should be allowed versus redirected
-     to `fristad update`.
-
-2. **Pacnew/pacsave handling is still missing**
-   - Package-backed Fristad should warn about or help process `.pacnew` and
-     `.pacsave` files after updates.
+- Should the `fristad-update-mise` step be kept, trimmed, or cut from `ujust update`? It currently runs `MISE_MINIMUM_RELEASE_AGE=0 mise up` as a non-fatal step.
+- How aggressive should orphan removal (`pacman -Qtdq` + `fristad-pkg-drop`) be with paru/AUR-installed dependencies, given that `paru` may leave AUR dependency chains that look like orphans to pacman?

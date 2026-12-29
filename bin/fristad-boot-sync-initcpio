@@ -8,10 +8,9 @@
 # fristad-settings installs its initcpio hooks under /etc/initcpio/ rather than
 # /usr/lib/initcpio/ so routine settings updates do not trip
 # 90-mkinitcpio-install.hook when those files are byte-identical. This helper
-# hashes the Fristad initcpio hooks, the boot splash files fristad-splash copies
-# into the image and /etc/mkinitcpio.conf.d/*.conf after an fristad-settings
-# upgrade and calls fristad-boot-rebuild only when the content actually
-# changed.
+# hashes the Fristad initcpio hooks, the login and shutdown screen files and
+# /etc/mkinitcpio.conf.d/*.conf after an fristad-settings upgrade and calls
+# fristad-boot-rebuild only when the content actually changed.
 
 set -euo pipefail
 

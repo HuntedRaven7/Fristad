@@ -124,13 +124,13 @@ sets="$home/.config/fristad/icons"
 mkdir -p "$state" "$apps"
 mv "$next" "$state/theme"
 mkdir -p "$state/theme/icons"
-printf 'shipped\n' >"$state/theme/icons/hype.svg"
+printf 'shipped\n' >"$state/theme/icons/mpv.svg"
 printf 'spoof\n' >"$state/theme/icons/custom-app.svg"
-printf 'mine\n' >"$apps/omacut.svg"
+printf 'mine\n' >"$apps/custom-mine.svg"
 mkdir -p "$sets/papercraft"
-printf '<svg>{{ icon_main }}</svg>\n' >"$sets/papercraft/plain.svg.tpl"
-printf 'drawn\n' >"$sets/papercraft/gliff.svg"
-ln -s "$test_tmp/gone/omacalc.svg" "$apps/omacalc.svg"
+printf '<svg>{{ icon_main }}</svg>\n' >"$sets/papercraft/nvim.svg.tpl"
+printf 'drawn\n' >"$sets/papercraft/custom-drawn.svg"
+ln -s "$test_tmp/gone/foot.svg" "$apps/foot.svg"
 mkdir -p "$test_tmp/stubs"
 printf '#!/bin/bash\nexit 0\n' >"$test_tmp/stubs/fristad-notification-send"
 chmod +x "$test_tmp/stubs/fristad-notification-send"
@@ -143,12 +143,12 @@ for tpl in "$ROOT"/icons/papercraft/*.tpl; do
   [[ -f $state/icons/$name ]] || fail "every app icon template renders ($name)"
   [[ $(<"$state/icons/$name") != *"{{"* ]] || fail "every app icon template resolves all its colors ($name)"
 done
-[[ $(<"$state/icons/hype.svg") != "shipped" && ! -e $apps/custom-app.svg ]] || fail "a theme supplies the icons' colors and no icons of its own"
-[[ $(<"$state/icons/plain.svg") == "<svg>#"* && -L $apps/plain.svg ]] || fail "a user's icon template lies over the built-in set's"
-[[ $(<"$state/icons/gliff.svg") == "drawn" ]] || fail "a user's finished icon replaces the built-in set's template"
-[[ $(readlink "$apps/omawrite.svg") == "$state/icons/omawrite.svg" ]] || fail "app icons link over the packaged ones"
-[[ $(<"$apps/omacut.svg") == "mine" ]] || fail "app icons leave an icon the user put there"
-[[ $(readlink "$apps/omacalc.svg") == "$state/icons/omacalc.svg" ]] || fail "app icons replace a dangling link at their name"
+[[ $(<"$state/icons/mpv.svg") != "shipped" && ! -e $apps/custom-app.svg ]] || fail "a theme supplies the icons' colors and no icons of its own"
+[[ $(<"$state/icons/nvim.svg") == "<svg>#"* && -L $apps/nvim.svg ]] || fail "a user's icon template lies over the built-in set's"
+[[ $(<"$state/icons/custom-drawn.svg") == "drawn" ]] || fail "a user's finished icon replaces the built-in set's template"
+[[ $(readlink "$apps/obsidian.svg") == "$state/icons/obsidian.svg" ]] || fail "app icons link over the packaged ones"
+[[ $(<"$apps/custom-mine.svg") == "mine" ]] || fail "app icons leave an icon the user put there"
+[[ $(readlink "$apps/foot.svg") == "$state/icons/foot.svg" ]] || fail "app icons replace a dangling link at their name"
 [[ -s $state/icons.revision ]] || fail "app icons tell the shell they changed"
 pass "the icon set renders after the switch and links into the user's icon theme"
 
@@ -164,8 +164,8 @@ done
 icons icons-set Mine
 [[ $(icons icons-current) == "Mine" && $(icons icons-current --id) == "mine" ]] || fail "an icon set is picked by the name it is listed under"
 [[ $(<"$apps/custom-app.svg") == "<svg>#"* && $(<"$apps/mpv.svg") == "fixed" ]] || fail "a user's icon set draws any app, themed or as it is"
-[[ ! -e $state/icons/omawrite.svg && ! -L $apps/omawrite.svg ]] || fail "switching icon sets takes the last set's icons away"
-[[ $(<"$apps/omacut.svg") == "mine" ]] || fail "switching icon sets leaves an icon the user put there"
+[[ ! -e $state/icons/obsidian.svg && ! -L $apps/obsidian.svg ]] || fail "switching icon sets takes the last set's icons away"
+[[ $(<"$apps/custom-mine.svg") == "mine" ]] || fail "switching icon sets leaves an icon the user put there"
 pass "an icon set is picked apart from the theme and draws any app"
 
 # A set cloned from a git repo holds whatever its author pushed, so its
@@ -183,7 +183,7 @@ pass "a cloned icon set contributes only its own icon files"
 # Original is the set with nothing in it, so every app shows its own icon.
 icons icons-set Original
 [[ -z $(ls "$state/icons") && ! -e $apps/custom-app.svg && ! -e $apps/mpv.svg ]] || fail "the Original icon set brings every app's own icon back"
-[[ $(<"$apps/omacut.svg") == "mine" ]] || fail "the Original icon set leaves an icon the user put there"
+[[ $(<"$apps/custom-mine.svg") == "mine" ]] || fail "the Original icon set leaves an icon the user put there"
 ! icons icons-set "No Such Set" >/dev/null 2>&1 || fail "an icon set that isn't there is refused"
 ! icons icons-set "../themes" >/dev/null 2>&1 || fail "an icon set name can't climb out of the sets dir"
 [[ $(icons icons-current --id) == "original" ]] || fail "a refused icon set leaves the current one in use"
@@ -214,7 +214,7 @@ sleep 0.3
 printf 'arcade\n' >"$state/icons.name"
 exec 8>&-
 wait "$waiting"
-[[ $(<"$state/icons/folio.svg") == *crispEdges* ]] || fail "a waiting draw reads the icon set once it holds the lock"
+[[ $(<"$state/icons/mpv.svg") == *crispEdges* ]] || fail "a waiting draw reads the icon set once it holds the lock"
 pass "a draw that waited its turn draws the icon set that is current"
 
 # Only a set cloned from a git repo is pulled on update: not one the user wrote
@@ -232,7 +232,7 @@ pass "updating icon sets pulls only the ones cloned from git"
 # Removing the set in use falls back to the default one.
 icons icons-set Mine
 icons icons-remove Mine >/dev/null
-[[ ! -d $sets/mine && $(icons icons-current --id) == "papercraft" && -L $apps/omawrite.svg && ! -e $apps/custom-app.svg ]] || fail "removing the icon set in use falls back to the default"
+[[ ! -d $sets/mine && $(icons icons-current --id) == "papercraft" && -L $apps/obsidian.svg && ! -e $apps/custom-app.svg ]] || fail "removing the icon set in use falls back to the default"
 ! icons icons-remove "../themes" >/dev/null 2>&1 || fail "removing an icon set can't climb out of the sets dir"
 pass "removing the icon set in use falls back to the default"
 
@@ -323,8 +323,8 @@ pass "removing an icon set never wipes one picked at the same moment"
 
 printf 'accent = "nope"\nbackground = "#1a1b26"\nforeground = "#a9b1d6"\n' >"$state/theme/colors.toml"
 set_icons
-[[ ! -e $state/icons/omawrite.svg && ! -L $apps/omawrite.svg ]] || fail "a theme that can't draw app icons brings the packaged ones back"
-[[ $(<"$state/icons/gliff.svg") == "drawn" ]] || fail "an icon that needs no colors stays under a theme that can't draw the rest"
+[[ ! -e $state/icons/obsidian.svg && ! -L $apps/obsidian.svg ]] || fail "a theme that can't draw app icons brings the packaged ones back"
+[[ $(<"$state/icons/custom-drawn.svg") == "drawn" ]] || fail "an icon that needs no colors stays under a theme that can't draw the rest"
 pass "a theme that can't draw app icons brings the packaged ones back"
 
 # Explicitly empty palette keys fall back instead of resolving to empty strings.

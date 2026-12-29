@@ -1,15 +1,15 @@
 #!/bin/bash
 
-# fristad:summary=Restore channel pacman defaults in an installed target
-# fristad:args=<stable|rc|edge> [target-root] | --render <stable|rc|edge> <output-dir> [target-root]
+# fristad:summary=Restore the channel's pacman defaults in an installed target
+# fristad:args=<stable|testing> [target-root] | --render <stable|testing> <output-dir> [target-root]
 # fristad:requires-sudo=true
 # fristad:hidden=true
 
 set -euo pipefail
 
 usage() {
-  echo "Usage: fristad-apply-pacman <stable|rc|edge> [target-root]" >&2
-  echo "       fristad-apply-pacman --render <stable|rc|edge> <output-dir> [target-root]" >&2
+  echo "Usage: fristad-apply-pacman <stable|testing> [target-root]" >&2
+  echo "       fristad-apply-pacman --render <stable|testing> <output-dir> [target-root]" >&2
   exit 1
 }
 
@@ -29,21 +29,20 @@ else
 fi
 
 case "$channel" in
-  stable|rc|edge) ;;
+  stable|testing) ;;
   *) echo "Invalid pacman channel: $channel" >&2; exit 1 ;;
 esac
 
-# Each platform has its own channel templates (install/helpers/pacman.sh).
+# Both channels share the public Arch mirrorlist; only the Gems server changes.
 source "$FRISTAD_PATH/install/helpers/pacman.sh"
-platform=$(fristad-hw-platform)
-templates=$(fristad_pacman_templates "$platform")
-if [[ ! -f $templates/pacman-$channel.conf || ! -f $templates/mirrorlist-$channel ]]; then
-  echo "Fristad has no $channel channel for $platform." >&2
+templates=$(fristad_pacman_templates)
+if [[ ! -f $templates/pacman-$channel.conf || ! -f $templates/mirrorlist ]]; then
+  echo "Fristad has no $channel pacman template." >&2
   exit 1
 fi
 
 # Build both files before replacing either. Explicit refreshes retain backups;
-# ordinary updates do not call this command or enforce regional defaults.
+# ordinary updates do not call this command or enforce channel defaults.
 if [[ -n $render_dir ]]; then
   staging="$render_dir"
 else
@@ -51,7 +50,7 @@ else
   trap 'rm -rf "$staging"' EXIT
 fi
 cp "$templates/pacman-$channel.conf" "$staging/pacman.conf"
-cp "$templates/mirrorlist-$channel" "$staging/mirrorlist"
+cp "$templates/mirrorlist" "$staging/mirrorlist"
 
 if [[ -z $render_dir ]]; then
   mkdir -p "$etc/pacman.d"

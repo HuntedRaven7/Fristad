@@ -1,14 +1,13 @@
 # Fristad bar
 
 This is the Quickshell implementation of the Fristad status bar. It is
-shipped as a first-party plugin of [`fristad-shell`](../../README.md), the
+shipped as a built-in component of [`fristad-shell`](../../README.md), the
 long-running shell host. The bar is mounted at startup and lives inside
 the shell for its whole session.
 
-- `manifest.json` declares the plugin (`id: fristad.bar`, `kind: bar`) and points at `Bar.qml` as the entry point.
 - `Bar.qml` is Fristad-owned bar engine code, loaded by the fristad-shell host. Users should not edit it directly.
-- `widgets/` holds simple first-party bar widgets with sibling manifests.
-- Feature plugins such as `../panels/audio/`, `../panels/network/`, `../panels/power/`, and `../agents/` provide richer popup bar plugins.
+- `widgets/` holds simple built-in bar widgets.
+- Feature components such as `../panels/audio/`, `../panels/network/`, `../panels/power/`, and `../agents/` provide richer popup bar widgets.
 - The bar receives its config from the host shell as a `barConfig` property; the host loads it from `~/.config/fristad/shell.json` (or `config/fristad/shell.json` when the user has no file).
 - `fristad bar position` updates only the user shell.json file.
 
@@ -16,7 +15,7 @@ the shell for its whole session.
 
 The bar config lives under the `bar:` key of [`~/.config/fristad/shell.json`](../../../docs/fristad-shell.md#shelljson). Out of the box the shell uses [`config/fristad/shell.json`](../../../config/fristad/shell.json). Once you customize anything via the bar gestures, `fristad bar ...`, or by editing shell.json directly, your file is canonical — there is no deep-merge.
 
-The bar is configured directly on the bar itself: drag empty bar space (or click-and-hold) to move the bar to another screen edge, double-left-click empty center-bar space to cycle the bar background from clear to glassy to opaque, and drag widgets to reorder them. The `fristad bar position`, `fristad bar background`, `fristad bar move`, and `fristad bar set` commands do the same from scripts. Enable or disable widgets with `fristad plugin enable` and `fristad plugin disable` (widget ids come from `fristad plugin list`).
+The bar is configured directly on the bar itself: drag empty bar space (or click-and-hold) to move the bar to another screen edge, double-left-click empty center-bar space to cycle the bar background from clear to glassy to opaque, and drag widgets to reorder them. The `fristad bar position`, `fristad bar background`, `fristad bar move`, and `fristad bar set` commands do the same from scripts. Add, move or remove widgets with `fristad bar put`, `fristad bar move`, and `fristad bar remove`.
 
 Example `shell.json` (bar subtree only shown):
 
@@ -179,12 +178,9 @@ Widgets receive `bar` (the shell root), `moduleName` (string), and `settings` (o
 - `bar.showTooltip(target, text)` / `bar.hideTooltip(target)` — shared tooltip popup
 - `bar.requestPopout(owner)` / `bar.releasePopout(owner)` — one-popup-at-a-time coordinator
 
-First-party bar widgets are manifest-backed just like third-party widgets.
-Simple widgets carry sibling manifests such as `widgets/Workspaces.manifest.json`;
-richer popup plugins live in feature directories such as `../panels/audio/`,
-`../panels/network/`, and `../agents/`; and feature plugins such as
-`fristad.menu` and `fristad.media` declare their bar-widget entry points in their own
-`manifest.json`. Bar layout ids are namespaced, e.g. `fristad.audio`,
-`fristad.network`, and `fristad.clock`.
-
-Third-party widgets ship as separate plugins under `~/.config/fristad/plugins/<plugin-id>/` with their own `manifest.json` declaring `kinds: ["bar-widget"]` and a `barWidget` entry point. See the [shell reference](../../../docs/fristad-shell.md#plugin-manifest) for the manifest schema. Rescan, enable, and place third-party plugins with `fristad-shell shell rescanPlugins`, `fristad plugin enable`, and `fristad bar move`.
+All bar widgets are built-in components listed in
+[`shell/services/ShellComponents.qml`](../../services/ShellComponents.qml).
+Simple widgets live in `widgets/`; richer popup widgets live in feature
+directories such as `../panels/audio/`, `../panels/network/`, and `../agents/`.
+Bar layout ids are namespaced, e.g. `fristad.audio`, `fristad.network`, and
+`fristad.clock`. Place them with `fristad bar put` and `fristad bar move`.

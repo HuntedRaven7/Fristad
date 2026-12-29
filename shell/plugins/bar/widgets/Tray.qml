@@ -941,7 +941,7 @@ BarWidget {
 
     Component.onCompleted: root.sectionHost = sectionArea
     // The bar can tear this area down after the widget itself is gone
-    // (a plugin rescan destroys them in its own order), so unregister
+    // (a bar reload destroys them in its own order), so unregister
     // only while the widget is still there to unregister from.
     Component.onDestruction: if (root && root.sectionHost === sectionArea) root.sectionHost = null
   }

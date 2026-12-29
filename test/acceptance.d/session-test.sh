@@ -12,16 +12,11 @@ pass "compositor reports a monitor"
 # The Fristad shell is running and responsive
 wait_until "fristad-shell responds to ping" 60 fristad-shell shell ping
 
-# Core shell plugins are loaded
-plugins=$(fristad-shell shell listPlugins)
-for plugin in \
-  fristad.audio fristad.background fristad.bar fristad.bluetooth \
-  fristad.clipboard fristad.emojis fristad.menu \
-  fristad.monitor fristad.network fristad.notifications fristad.power \
-  fristad.reminders fristad.weather; do
-  [[ $plugins == *"$plugin"* ]] || fail "shell plugin is loaded: $plugin" "loaded plugins: $plugins"
-  pass "shell plugin is loaded: $plugin"
-done
+# The shell answers config IPC with the built-in bar layout
+config=$(fristad-shell shell listShellConfig)
+jq -e '.bar.layout | type == "object"' <<<"$config" >/dev/null ||
+  fail "shell reports its bar layout" "config: $config"
+pass "shell reports its bar layout"
 
 # The bar and background are actually on screen
 wait_until "bar layer is on screen" 30 layer_on_screen "fristad-bar"

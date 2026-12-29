@@ -1,0 +1,99 @@
+name: Local VM boot smoke
+
+# Boots a locally supplied Fristad VM image in QEMU on the runner's KVM and
+# checks that it comes up to SSH and a usable CLI. This replaces the upstream
+# QEMU VM shards: the image URL is ours (a release artifact or a local build
+# from the deferred ISO phase #8), never an upstream image or mirror.
+#
+# Not a required PR check: run it manually or from the release checklist
+# (.github/RELEASE.md) once an x86_64 Fristad VM image exists.
+
+on:
+  workflow_dispatch:
+    inputs:
+      image-url:
+        description: URL of the Fristad base.qcow2 (sibling vmlinuz, initrd, cmdline must exist)
+        required: false
+      sha256:
+        description: Expected sha256 of base.qcow2
+        required: false
+      ssh-user:
+        description: SSH user in the image
+        required: true
+        default: fristad
+  workflow_call:
+    inputs:
+      image-url:
+        type: string
+        required: true
+      sha256:
+        type: string
+        required: false
+      ssh-user:
+        type: string
+        required: false
+        default: fristad
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vm-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  boot-smoke:
+    name: boot and CLI smoke
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    env:
+      IMAGE_URL: ${{ inputs.image-url || vars.FRISTAD_VM_IMAGE_URL }}
+      IMAGE_SHA256: ${{ inputs.sha256 }}
+      SSH_USER: ${{ inputs.ssh-user || 'fristad' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Fetch the local Fristad VM image
+        run: |
+          set -euo pipefail
+          if [[ -z $IMAGE_URL ]]; then
+            echo "::error::No Fristad VM image URL supplied (inputs.image-url or vars.FRISTAD_VM_IMAGE_URL)."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/vm-image"
+          base=${IMAGE_URL%/*}
+          curl -fsS --retry 3 -o "$RUNNER_TEMP/vm-image/base.qcow2" "$IMAGE_URL"
+          for file in vmlinuz initrd cmdline; do
+            curl -fsS --retry 3 -o "$RUNNER_TEMP/vm-image/$file" "$base/$file"
+          done
+          if [[ -n ${IMAGE_SHA256:-} ]]; then
+            echo "$IMAGE_SHA256  $RUNNER_TEMP/vm-image/base.qcow2" | sha256sum -c -
+          fi
+          echo "Fristad VM image: $IMAGE_URL" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Boot the image in QEMU and run smoke checks
+        run: |
+          set -euo pipefail
+          sudo chmod 0666 /dev/kvm
+          state="$RUNNER_TEMP/vm-state"
+          mkdir -p "$state"
+          port=$(( 20000 + RANDOM % 10000 ))
+          ssh-keygen -q -t ed25519 -N '' -C fristad-vm-smoke -f "$state/id_ed25519"
+          home_dir="/home/$SSH_USER"
+          creds=$(printf 'd %s/.ssh 0700 %s %s -\nf+ %s/.ssh/authorized_keys 0600 %s %s - %s\n' \
+            "$home_dir" "$SSH_USER" "$SSH_USER" "$home_dir" "$SSH_USER" "$SSH_USER" \
+            "$(cat "$state/id_ed25519.pub")" | base64 -w0)
+
+          docker run --rm --device /dev/kvm \
+            -v "$RUNNER_TEMP/vm-image:/image:ro" -v "$state:/state" \
+            -v "$PWD/.github/scripts/vm-smoke-boot.sh:/vm-smoke-boot.sh:ro" \
+            -e SMP="$(nproc)" -e PORT="$port" -e SSH_USER="$SSH_USER" -e CREDS="$creds" \
+            ghcr.io/archlinux/archlinux:latest \
+            bash -euo pipefail /vm-smoke-boot.sh
+
+      - name: Summarise
+        if: always()
+        run: |
+          echo "Local VM boot smoke: ${{ job.status }}" >>"$GITHUB_STEP_SUMMARY"

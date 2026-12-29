@@ -70,7 +70,7 @@ chmod +x "$commands/retint" "$commands/noop"
 for command in "$ROOT"/bin/fristad-restart-* "$ROOT"/bin/fristad-theme-set-* fristad-hook fristad-theme-bg-cache; do
   ln -sf retint "$commands/${command##*/}"
 done
-for command in fristad-theme-set-templates fristad-theme-set-herdr-machines; do
+for command in fristad-theme-set-templates; do
   ln -sf noop "$commands/$command"
 done
 cat >"$commands/fristad-notification-send" <<'STUB'

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# fristad:summary=Remove a user-installed theme
+# fristad:summary=Remove a user-added theme
 # fristad:args=[theme-name]
 # fristad:examples=fristad theme remove "My Theme"
 
@@ -35,7 +35,7 @@ fi
 # Check if theme exists before attempting removal
 if [[ ! -d $THEME_PATH ]]; then
   if [[ -d $FRISTAD_PATH/themes/$THEME_NAME ]]; then
-    echo "Error: Theme '$THEME_NAME' comes with Fristad and cannot be removed."
+    echo "Error: Theme '$THEME_NAME' is bundled with Fristad and cannot be removed."
   else
     echo "Error: Theme '$THEME_NAME' not found."
   fi

@@ -42,4 +42,4 @@ Renders the Tailscale mark natively as a theme-colored 3×3 dot grid, matching t
 
 ## Add to the bar
 
-This widget ships as first-party plugin `fristad.tailscale`. Add it with `fristad plugin enable fristad.tailscale`, then place it with `fristad bar move fristad.tailscale` if desired.
+This widget ships as a built-in component `fristad.tailscale`. Add it with `fristad bar put fristad.tailscale`, then place it with `fristad bar move fristad.tailscale` if desired.

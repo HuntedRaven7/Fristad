@@ -2,16 +2,15 @@
 
 # fristad:summary=Configure the bar and its widget layout
 # fristad:group=bar
-# fristad:subcommand=use <id> — Use a bar option as the active bar
-# fristad:subcommand=reset — Return to the built-in Fristad bar
 # fristad:subcommand=defaults — Restore the default bar and service widgets
 # fristad:subcommand=position [top|bottom|left|right] — Set the bar position, or print it when given none
 # fristad:subcommand=background [opaque|glassy|none|cycle] — Set the bar background, or print it when given none
 # fristad:subcommand=put <id> [placement] — Put a widget on the bar, leaving one already there where it is
 # fristad:subcommand=move <id> [placement] — Move a widget within or between sections
+# fristad:subcommand=remove <id> — Remove a widget from the bar
 # fristad:subcommand=set <id> <key> <value> [--json] [placement] — Set a per-widget option
 # fristad:subcommand=get <id> <key> — Print a per-widget option
-# fristad:examples=fristad bar use local.neon-bar | fristad bar put fristad.keyboard-layout --after fristad.clock | fristad bar move fristad.weather --section centerBegin --index 0 | fristad bar set fristad.clock format HH:mm
+# fristad:examples=fristad bar put fristad.keyboard-layout --after fristad.clock | fristad bar move fristad.weather --section centerBegin --index 0 | fristad bar set fristad.clock format HH:mm
 
 set -euo pipefail
 
@@ -21,8 +20,6 @@ usage() {
   cat <<USAGE
 Usage: fristad bar <command> [args...]
 
-  use <id>                             Use a bar option as the active bar
-  reset                                Return to the built-in Fristad bar
   defaults                             Restore the default bar and service widgets
   position [top|bottom|left|right]     Bar position; prints the current one
                                        when given none
@@ -34,6 +31,7 @@ Usage: fristad bar <command> [args...]
   put <id> [placement]                 Put a widget on the bar, leaving one
                                        that is already there where it is
   move <id> [placement]                Move a widget within or between sections
+  remove <id>                          Remove a widget from the bar
   set <id> <key> <value> [--json] [placement]
                                        Set a per-widget option
   get <id> <key>                       Print a per-widget option
@@ -51,15 +49,12 @@ Placement:
 The center section is the box in the middle of the bar: its widgets are
 centered as one group. centerBegin and centerEnd hang off the box's two edges.
 
-Enable and disable widgets with 'fristad plugin enable' and
-'fristad plugin disable'.
-
-'put' places a widget the way 'plugin enable' does, but leaves one that is
-already on the bar where it is, and falls back to the widget's usual spot when
---before / --after names a widget the bar does not carry.
+Widgets are built into the shell; add, move or remove them with 'put', 'move',
+and 'remove'. 'put' leaves a widget that is already on the bar where it is and
+falls back to the widget's usual spot when --before / --after names a widget the
+bar does not carry.
 
 Examples:
-  fristad bar use local.neon-bar
   fristad bar put fristad.keyboard-layout --after fristad.clock
   fristad bar move fristad.media left
   fristad bar move fristad.weather --section centerBegin --index 0
@@ -68,12 +63,6 @@ USAGE
 }
 
 # ------------------------------------------------------------------ validation
-
-bar_option_exists() {
-  fristad-plugin-catalog | jq -e --arg id "$1" '
-    any(.[]; (.kinds | index("bar")) and .barPath != null and .id == $id)
-  ' >/dev/null
-}
 
 validate_section() {
   [[ $1 =~ ^(left|centerBegin|center|centerEnd|tray|right)$ ]] ||
@@ -159,23 +148,6 @@ placement_json() {
 
 # -------------------------------------------------------------------- commands
 
-cmd_use() {
-  local plugin="${1:-}"
-  [[ -n $plugin ]] || fail "bar option id is required"
-  (( $# == 1 )) || fail "use takes a single bar option id"
-  if [[ $plugin == "default" || $plugin == "built-in" ]]; then
-    plugin="fristad.bar"
-  fi
-  bar_option_exists "$plugin" || fail "$plugin is not a known bar option; run 'fristad plugin list'"
-
-  if [[ $plugin == "fristad.bar" ]]; then
-    commit "$NORMALIZE | del(.bar.id)"
-  else
-    commit "$NORMALIZE | .bar.id = \$plugin" --arg plugin "$plugin"
-  fi
-  echo "Using $plugin as the active bar"
-}
-
 cmd_defaults() {
   (( $# == 0 )) || fail "defaults does not take arguments"
 
@@ -192,7 +164,7 @@ cmd_defaults() {
   done
 
   # This remains one file mutation so it also works during the headless
-  # Fristad upgrade and cannot race the shell's in-memory config.
+  # Quattro upgrade and cannot race the shell's in-memory config.
   commit "$NORMALIZE
     | .bar = \$defaults[0].bar
     | def entry_id: if type == \"object\" then (.id // \"\" | tostring) else tostring end;
@@ -298,24 +270,21 @@ sync_glass() {
   fristad-restart-hyprctl
 }
 
+# Default placement for the built-in widgets that do not use centerEnd.
+# Mirrors widgetMetadata in shell/services/ShellComponents.qml.
 bar_widget_default_section() {
-  local catalog
-  catalog=$(fristad-plugin-catalog 2>/dev/null) || {
-    echo "centerEnd"
-    return 0
-  }
-  # A manifest's center means beside the clock, which is centerEnd.
-  jq -r --arg id "$1" '
-    map(select(.id == $id))[0].barWidget.defaultSection // "centerEnd"
-    | if IN("left", "centerBegin", "centerEnd", "tray", "right") then . else "centerEnd" end
-  ' <<<"$catalog"
+  case "$1" in
+    fristad.active-window) echo "left" ;;
+    fristad.keyboard-layout|fristad.camera|fristad.dropbox|fristad.elsewhen|fristad.mv7plus|fristad.tailscale) echo "right" ;;
+    *) echo "centerEnd" ;;
+  esac
 }
 
 # Asks the shell to place a widget, waiting out one still coming up. Answers 0
 # with the reply in PUT_RESULT, 1 when there was no definitive answer to act
 # on (no shell, or one that never settled). A 1 is carried on from: the caller
 # treats it as done, so a shell that cannot be asked must not fail the update
-# (HuntedRaven7/Fristad#13301).
+# (omacom/fristad#13301).
 PUT_RESULT=""
 SHELL_ANSWERED=0
 ask_to_put() {
@@ -395,7 +364,7 @@ cmd_put() {
     ask_to_put "$id" "$(placement_json)" || return 0
   fi
 
-  [[ $PUT_RESULT != "unknown" ]] || fail "$id is not a known widget; run 'fristad plugin list'"
+  [[ $PUT_RESULT != "unknown" ]] || fail "$id is not a known bar widget"
   [[ $PUT_RESULT == "ok" ]] || fail "$PUT_RESULT"
   # Says nothing about whether it had to be placed: a widget already on the bar
   # is left where it is, and both outcomes are the same answer to the caller.
@@ -463,6 +432,17 @@ cmd_set() {
   echo "Set $key on $id"
 }
 
+cmd_remove() {
+  local id="${1:-}"
+  [[ -n $id ]] || fail "remove requires a widget id"
+  (( $# == 1 )) || fail "remove takes a single widget id"
+
+  local result
+  result=$(fristad-shell shell removeBarWidget "$id")
+  [[ $result == "ok" ]] || fail "$result"
+  echo "Removed $id"
+}
+
 # Prints the option from the first instance of the widget on the bar, raw for a
 # string and as JSON otherwise, and fails when no instance sets it.
 cmd_get() {
@@ -513,6 +493,9 @@ case "$command" in
     ;;
   move)
     cmd_move "$@"
+    ;;
+  remove)
+    cmd_remove "$@"
     ;;
   set)
     cmd_set "$@"

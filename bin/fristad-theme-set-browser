@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# fristad:summary=Apply the current theme color to Chromium, Chrome, Edge, and Brave
+# fristad:summary=Apply the current theme color to Chromium-family browsers, including Chrome Flatpak via the host policy
 # fristad:hidden=true
 
 source "$FRISTAD_PATH/install/helpers/browser-policy.sh"

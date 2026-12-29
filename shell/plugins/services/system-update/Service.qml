@@ -15,12 +15,10 @@ Item {
   property bool retryOnFailure: false
   property bool checkInvalidated: false
   readonly property int checkIntervalMs: 21600000
-  // First-party services stay loaded when the widget is removed from the bar;
-  // stop background polling unless the widget is placed in the default bar, a
-  // replacement bar is active, or this service is a local clone.
-  readonly property bool widgetActive: !!shell && (!shell.pluginRegistry
-    || shell.activeBarId !== shell.defaultBarId
-    || (!!shell.shellConfig && shell.pluginRegistry.inBar("fristad.system-update")))
+  // The service stays loaded when the widget is removed from the bar; stop
+  // background polling unless the widget is placed on the bar.
+  readonly property bool widgetActive: !!shell && !!shell.shellConfig
+    && (!shell.barLayout || shell.barLayout.inBar("fristad.system-update"))
 
   function needsRefresh() {
     if (lastCheckedMs === 0) return true

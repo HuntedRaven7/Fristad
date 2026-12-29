@@ -106,8 +106,9 @@ fristad-hyprland-titlebars
 # on ARM laptops. Back to stock once upstream merges MR !236 and !239.
 fristad-power-profiles-daemon
 fristad-screensaver
-fristad-themes-intros
-fristad-themes-loops
+# Upstream theme wallpapers, intros and loops are not installed: their
+# individual asset licenses are unverified. Themes without backgrounds get
+# one generated from their palette (fristad-theme-bg-generate).
 omasnap
 # OWE owns desktop video backgrounds and feeds the lock screen its frames.
 owe

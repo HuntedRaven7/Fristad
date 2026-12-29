@@ -195,7 +195,7 @@ QS_PID=$!
 
 ready=0
 for _ in {1..150}; do
-  if FRISTAD_PATH="$test_root" "$ROOT/bin/fristad-shell" shell listPlugins 2>/dev/null | jq -e 'length > 0' >/dev/null 2>&1; then
+  if FRISTAD_PATH="$test_root" "$ROOT/bin/fristad-shell" shell listShellConfig 2>/dev/null | jq -e '.bar.layout? != null' >/dev/null 2>&1; then
     ready=1
     break
   fi

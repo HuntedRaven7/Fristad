@@ -39,12 +39,10 @@ pass "feature flags still complete their actions"
 re=$(complete_words fristad re)
 grep -qx reboot <<<"$re" || fail "fristad re completes the reboot alias" "$re"
 grep -qx restart <<<"$re" || fail "fristad re still completes restart" "$re"
-# Some commands spell a single route as fristad:alias=.
-plugin=$(complete_words fristad plugin "")
-for word in install rm; do
-  grep -qx "$word" <<<"$plugin" || fail "fristad plugin completes the $word alias" "$plugin"
-done
-pass "alias routes complete like commands"
+# Declared subcommands are offered too.
+bar=$(complete_words fristad bar "")
+grep -qx remove <<<"$bar" || fail "fristad bar completes the remove subcommand" "$bar"
+pass "declared subcommands complete like commands"
 
 camera=$(complete_words fristad camera set "")
 camera_more=$(complete_words fristad camera set brightness=0 "")

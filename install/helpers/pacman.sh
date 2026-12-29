@@ -1,25 +1,14 @@
-# Pacman repository templates. Fristad ships x86_64 only: default/pacman holds
-# the pacman.conf and mirrorlist for every channel, copied into place whole.
+# Pacman repository templates. Fristad's channels live only in Gems:
+# default/pacman/pacman-<stable|testing>.conf selects the Gems channel, while
+# default/pacman/mirrorlist is shared by both for public Arch mirrors.
 # Sourcing this file only defines functions; it never changes the system.
 
-# The directory holding x86's pacman-<channel>.conf and mirrorlist-<channel>.
-# A channel without both files isn't offered.
+# The directory holding the channel pacman configs and the shared mirrorlist.
 fristad_pacman_templates() {
-  case ${1:-} in
-    x86 | generic) echo "$FRISTAD_PATH/default/pacman" ;;
-    *)
-      echo "Error: Unknown platform '${1:-}'." >&2
-      return 1
-      ;;
-  esac
+  echo "$FRISTAD_PATH/default/pacman"
 }
 
+# The channel a machine takes when none is named: Gems stable.
 fristad_pacman_default_channel() {
-  case ${1:-} in
-    x86 | generic) echo stable ;;
-    *)
-      echo "Error: Unknown platform '${1:-}'." >&2
-      return 1
-      ;;
-  esac
+  echo stable
 }
