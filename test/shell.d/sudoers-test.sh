@@ -16,7 +16,6 @@ trap 'rm -rf "$test_tmp"' EXIT
 # drop-in needs a row: the grant it carries is reviewed here or nowhere.
 declare -A expected=(
   [omarchy-dns]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-dns Cloudflare, /usr/bin/omarchy-dns Google, /usr/bin/omarchy-dns DHCP'
-  [omarchy-network-speedtest]='%wheel ALL=(root) NOPASSWD: /usr/bin/iw ^dev [A-Za-z0-9_][A-Za-z0-9_.-]* scan abort$'
   [omarchy-passwd-tries]='Defaults passwd_tries=10'
   [omarchy-sudo-no-lecture]='Defaults lecture=never'
   [omarchy-sudo-timeout]='Defaults timestamp_timeout=10'
@@ -105,19 +104,6 @@ omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone /etc/localtime
 omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone America//New_York
 omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-ntp false
 omarchy-tzupdate|refuse|/usr/bin/tzupdate|
-omarchy-network-speedtest|permit|/usr/bin/iw|dev wlan0 scan abort
-omarchy-network-speedtest|permit|/usr/bin/iw|dev wlP4p1s0 scan abort
-omarchy-network-speedtest|permit|/usr/bin/iw|dev wlp0s20f3 scan abort
-omarchy-network-speedtest|permit|/usr/bin/iw|dev wifi_0.1-a scan abort
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan trigger
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan abort extra
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev -wlan0 scan abort
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev .wlan0 scan abort
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev ../wlan0 scan abort
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev wlan0 set power_save off
-omarchy-network-speedtest|refuse|/usr/bin/iw|reg set US
-omarchy-network-speedtest|refuse|/usr/bin/iw|
 ROWS
 pass "the timezone rule admits zone names and refuses everything else"
 pass "the speed test rule admits only scan abort on valid interface names"

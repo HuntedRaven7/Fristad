@@ -3,18 +3,16 @@
 # omarchy:summary=Show or set the location used for weather reports
 #
 # State lives in ~/.local/state/omarchy/settings/weather.json as
-# {"name": ..., "latitude": ..., "longitude": ..., "country": ...}. A missing
-# file means the location is auto-detected by geo.omarchy.org, which answers in
-# this shape. Coordinates make the weather panel exact; a hand-written
-# {"name": "Malibu"} alone works too. A two-letter ISO 3166-1 country code is
-# what the panel picks metric or imperial units from, so a pinned place keeps
-# its own units when wttr.in cannot be reached.
+# {"name": ..., "latitude": ..., "longitude": ..., "country": ...}. Coordinates
+# make the weather panel exact; a hand-written {"name": "Malibu"} alone works
+# too. A two-letter ISO 3166-1 country code is what the panel picks metric or
+# imperial units from, so a pinned place keeps its own units when wttr.in
+# cannot be reached.
 #
-#   (no args)           the current location: the stored name, or the
-#                       IP-detected city when nothing is set
+#   (no args)           the stored location name, if any
 #   --set <name> [lat,lon] [--country <code>]
 #                       store a location
-#   --clear             return to IP auto-detect
+#   --clear             clear the stored location
 
 LOC_FILE="$HOME/.local/state/omarchy/settings/weather.json"
 COORDS_PATTERN='^(-?[0-9]+(\.[0-9]+)?),(-?[0-9]+(\.[0-9]+)?)$'
@@ -25,9 +23,6 @@ case "${1:-}" in
 "")
   name=""
   [[ -f $LOC_FILE ]] && name=$(jq -r '.name // "" | if type == "string" then . else "" end' "$LOC_FILE" 2>/dev/null)
-  if [[ -z $name ]]; then
-    name=$(curl -fsS --max-time 4 https://geo.omarchy.org/ 2>/dev/null | jq -r '.name // empty' 2>/dev/null)
-  fi
   [[ -n $name ]] && echo "$name"
   ;;
 --set)
