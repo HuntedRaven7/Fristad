@@ -15,6 +15,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 # (which sudoers reads as "any arguments"), widens a grant and fails here. A new
 # drop-in needs a row: the grant it carries is reviewed here or nowhere.
 declare -A expected=(
+  [fristad-chromium-claude]='%wheel ALL=(root) NOPASSWD: /usr/bin/fristad-install-chromium-claude ""'
   [fristad-dns]='%wheel ALL=(root) NOPASSWD: /usr/bin/fristad-dns Cloudflare, /usr/bin/fristad-dns Google, /usr/bin/fristad-dns DHCP'
   [fristad-passwd-tries]='Defaults passwd_tries=10'
   [fristad-sudo-no-lecture]='Defaults lecture=never'
@@ -104,8 +105,12 @@ fristad-tzupdate|refuse|/usr/bin/timedatectl|set-timezone /etc/localtime
 fristad-tzupdate|refuse|/usr/bin/timedatectl|set-timezone America//New_York
 fristad-tzupdate|refuse|/usr/bin/timedatectl|set-ntp false
 fristad-tzupdate|refuse|/usr/bin/tzupdate|
+fristad-chromium-claude|permit|/usr/bin/fristad-install-chromium-claude|
+fristad-chromium-claude|refuse|/usr/bin/fristad-install-chromium-claude|--anything
+fristad-chromium-claude|refuse|/usr/bin/fristad-install-chromium-claude|/etc/shadow
 ROWS
 pass "the timezone rule admits zone names and refuses everything else"
+pass "the Claude extension rule admits the helper with no arguments and nothing else"
 pass "the speed test rule admits only scan abort on valid interface names"
 
 # --- Root halves resolve helpers from a trusted PATH ---
@@ -275,6 +280,28 @@ fristad-theme-browser|fristad-theme-set-browser-policy|1c2027|sudo /usr/bin/fris
 ROWS
 pass "helpers take the passwordless sudo grant where it reaches and polkit elsewhere"
 
+# The Claude extension installer takes no arguments and exits before elevating
+# once this machine already has the extension seeded, so it is only probed
+# where it would still elevate.
+claude_extension_elevation() {
+  : >"$test_tmp/elevation"
+  STUB_DROPIN="${1:+$sudoers_dir/$1}" ELEVATION_LOG="$test_tmp/elevation" PATH="$stub_bin:$PATH" \
+    bash "$ROOT/bin/fristad-install-chromium-claude" </dev/null >/dev/null 2>&1 || true
+  cat "$test_tmp/elevation"
+}
+if [[ -f /usr/share/chromium/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json &&
+  -f /usr/share/google-chrome/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json &&
+  -f /usr/share/microsoft-edge/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json ]]; then
+  skip "the Claude extension is already seeded here; skipping its elevation check"
+else
+  got=$(claude_extension_elevation fristad-chromium-claude)
+  [[ $got == "sudo /usr/bin/fristad-install-chromium-claude" ]] ||
+    fail "the Claude extension installer takes the passwordless grant without a terminal" "got: $got"
+  got=$(claude_extension_elevation "")
+  [[ $got == "pkexec /usr/bin/fristad-install-chromium-claude" ]] ||
+    fail "the Claude extension installer falls back to polkit without the grant" "got: $got"
+  pass "the Claude extension installer takes the passwordless grant and polkit elsewhere"
+fi
 
 # expect_rejected <drop-in> <command> [args...]
 expect_rejected() {

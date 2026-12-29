@@ -27,6 +27,7 @@ panel fristad.clock
 panel fristad.elsewhen
 panel fristad.network
 panel fristad.power
+panel fristad.agents
 audio raise
 audio lower
 audio mute-toggle

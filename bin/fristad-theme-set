@@ -566,6 +566,10 @@ visible_theme_commands=(
 other_theme_commands=(
   fristad-theme-set-gnome
   fristad-theme-set-qt
+  fristad-theme-set-pi
+  fristad-theme-set-claude
+  fristad-theme-set-hermes
+  fristad-theme-set-t3code
   fristad-theme-set-herdr-app
   fristad-theme-set-browser
   fristad-theme-set-splash

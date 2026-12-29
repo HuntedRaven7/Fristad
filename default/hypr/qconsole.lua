@@ -14,6 +14,21 @@ local box = 2
 
 local CONSOLE = "special:qconsole"
 
+-- Seed the console with the default agent the first time it opens, rather than
+-- at boot, so nothing is running until it is wanted. The exec rule has to pin
+-- the workspace itself: Hyprland only tags a spawn with the workspace it came
+-- from while misc.initial_workspace_tracking is on, and looknfeel turns it off.
+-- Fristad ships without a default agent, so --pick offers the choice instead
+-- of an empty console that explains nothing. One that has to be installed
+-- first does so in a floating terminal and then moves into the console; see
+-- fristad-default-agent. A console created by moving a window onto it is not
+-- empty, and is left alone.
+hl.on("workspace.created", function(ws)
+  if ws and ws.name == CONSOLE and ws.is_empty then
+    hl.exec_cmd("fristad-agent --pick", { workspace = CONSOLE .. " silent" })
+  end
+end)
+
 -- Dimming only applies while a special workspace is open, so the console gets
 -- its separation from the workspace underneath without costing anything the
 -- rest of the time.
