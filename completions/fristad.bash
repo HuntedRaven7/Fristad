@@ -5,7 +5,7 @@ _fristad_generated_complete() {
   local path="${path_words[*]}"
   local words=""
   case "$path" in
-    "") words="agent ascii audio background bar battery bluetooth boot branding brightness camera capture channel cmd commands crash debug default dev device dictation disk display dns dock drive file font games hibernation hook hw hyprland icons install kernel launch logout menu migrate models monitor network notification openclaw osd pkg plugin power powerprofiles reboot refresh reinstall reminder remove restart rollcall runs screenrecord screenshot setup share shell show shutdown snapshot sudo system tailscale theme toggle transcode tui up update version voxtype weather webapp windows" ;;
+    "") words="agent ascii audio background backup bar battery bluetooth boot branding brightness camera capture channel clipboard cmd commands crash debug default dev device dictation disk display dns dock doctor drive file focus font games hibernation hook hw hyprland icons install kernel launch logout menu migrate models monitor network nightlight notification openclaw osd pkg plugin power powerprofiles reboot reduced refresh reinstall reminder remove restart restore rollcall runs screenrecord screenshot setup share shell show shutdown snapshot sudo system tailscale theme toggle transcode tui up update version voxtype weather webapp windows" ;;
     'agent') words="account crash instructions look make prompt resume usage" ;;
     'agent account') words="add copy list remove rename threshold use" ;;
     'agent account add') words="--check --events --reauth" ;;
@@ -46,6 +46,7 @@ _fristad_generated_complete() {
     'audio source switch') words="" ;;
     'audio tuning') words="--force" ;;
     'background') words="" ;;
+    'backup') words="--force --include-secrets --output" ;;
     'bar') words="--json" ;;
     'battery') words="limit present status" ;;
     'battery limit') words="--shell" ;;
@@ -78,6 +79,8 @@ _fristad_generated_complete() {
     'channel') words="current set" ;;
     'channel current') words="" ;;
     'channel set') words="" ;;
+    'clipboard') words="history" ;;
+    'clipboard history') words="--clear --decode --list" ;;
     'cmd') words="missing present" ;;
     'cmd missing') words="" ;;
     'cmd present') words="" ;;
@@ -130,16 +133,20 @@ _fristad_generated_complete() {
     'display text size') words="" ;;
     'dns') words="" ;;
     'dock') words="" ;;
+    'doctor') words="--fix --json --list --quick --yes" ;;
     'drive') words="info password select" ;;
     'drive info') words="" ;;
     'drive password') words="--login" ;;
     'drive select') words="" ;;
     'file') words="select" ;;
     'file select') words="--directory --extensions --multiple --title" ;;
-    'font') words="cjk current list set" ;;
+    'focus') words="mode" ;;
+    'focus mode') words="" ;;
+    'font') words="cjk current list scale set" ;;
     'font cjk') words="" ;;
     'font current') words="" ;;
     'font list') words="" ;;
+    'font scale') words="" ;;
     'font set') words="" ;;
     'games') words="retro" ;;
     'games retro') words="cores install" ;;
@@ -152,7 +159,7 @@ _fristad_generated_complete() {
     'hibernation setup') words="--force --no-rebuild" ;;
     'hook') words="install" ;;
     'hook install') words="" ;;
-    'hw') words="asus dell display elgato external facetimehd framework16 hybrid intel laptop match nvidia platform razer recover software surface touchpad touchscreen vm vulkan webcam x86" ;;
+    'hw') words="asus dell display elgato external facetimehd framework16 hybrid intel laptop match nvidia platform profile razer recover software surface touchpad touchscreen vm vulkan webcam x86" ;;
     'hw asus') words="expertbook rog zenbook" ;;
     'hw asus expertbook') words="b9406" ;;
     'hw asus expertbook b9406') words="" ;;
@@ -185,6 +192,7 @@ _fristad_generated_complete() {
     'hw nvidia without') words="gsp" ;;
     'hw nvidia without gsp') words="" ;;
     'hw platform') words="" ;;
+    'hw profile') words="--apply --check --detect --list" ;;
     'hw razer') words="" ;;
     'hw recover') words="internal" ;;
     'hw recover internal') words="monitor" ;;
@@ -245,7 +253,7 @@ _fristad_generated_complete() {
     'icons set') words="" ;;
     'icons switcher') words="" ;;
     'icons update') words="" ;;
-    'install') words="ai and app browser camera chromium cli dev dev-env dictation docker editor font gaming hermes openclaw preinstalls service terminal" ;;
+    'install') words="ai and app artcraft browser camera chromium cli dev dev-env dictation docker editor font gaming hermes openclaw preinstalls service terminal" ;;
     'install ai') words="chatgpt claude cli herdr hermes openclaw t3" ;;
     'install ai chatgpt') words="" ;;
     'install ai claude') words="" ;;
@@ -258,6 +266,7 @@ _fristad_generated_complete() {
     'install and') words="launch" ;;
     'install and launch') words="" ;;
     'install app') words="" ;;
+    'install artcraft') words="--all" ;;
     'install browser') words="" ;;
     'install camera') words="" ;;
     'install chromium') words="claude copy ytdlp" ;;
@@ -377,6 +386,8 @@ _fristad_generated_complete() {
     'network qr') words="--meta" ;;
     'network status') words="--verbose" ;;
     'network wifi') words="--json --known --rescan" ;;
+    'nightlight') words="schedule" ;;
+    'nightlight schedule') words="" ;;
     'notification') words="battery dismiss send time weather" ;;
     'notification battery') words="" ;;
     'notification dismiss') words="" ;;
@@ -399,13 +410,16 @@ _fristad_generated_complete() {
     'pkg remove') words="" ;;
     'plugin') words="disable" ;;
     'plugin disable') words="" ;;
-    'power') words="present" ;;
+    'power') words="present profile" ;;
     'power present') words="" ;;
+    'power profile') words="" ;;
     'powerprofiles') words="init list set" ;;
     'powerprofiles init') words="" ;;
     'powerprofiles list') words="--active-state" ;;
     'powerprofiles set') words="" ;;
     'reboot') words="" ;;
+    'reduced') words="motion" ;;
+    'reduced motion') words="" ;;
     'refresh') words="applications chromium config dock herdr hyprland hyprsunset limine pacman shell tmux" ;;
     'refresh applications') words="" ;;
     'refresh chromium') words="" ;;
@@ -496,14 +510,16 @@ _fristad_generated_complete() {
     'restart trackpad') words="" ;;
     'restart wifi') words="" ;;
     'restart xcompose') words="" ;;
+    'restore') words="--dry-run --force --no-packages" ;;
     'rollcall') words="--json --list" ;;
     'runs') words="browser" ;;
     'runs browser') words="" ;;
-    'screenrecord') words="--fullscreen --resolution --status --stop-recording --webcam-device --webcam-size --with-desktop-audio --with-microphone-audio --with-webcam" ;;
+    'screenrecord') words="--fullscreen --resolution --status --stop-recording --toggle-audio --webcam-device --webcam-size --with-desktop-audio --with-microphone-audio --with-webcam" ;;
     'screenshot') words="" ;;
-    'setup') words="factory git hostname input keyboard security" ;;
+    'setup') words="factory gaming git hostname input keyboard security" ;;
     'setup factory') words="reset" ;;
     'setup factory reset') words="" ;;
+    'setup gaming') words="--yes" ;;
     'setup git') words="--email --name" ;;
     'setup hostname') words="" ;;
     'setup input') words="" ;;
@@ -577,7 +593,7 @@ _fristad_generated_complete() {
     'tui remove') words="all" ;;
     'tui remove all') words="" ;;
     'up') words="" ;;
-    'update') words="analyze aur available confirm firmware flatpaks keyring mise orphan pkg restart system time" ;;
+    'update') words="analyze aur available confirm firmware flatpaks health keyring mise orphan pkg restart system time" ;;
     'update analyze') words="logs" ;;
     'update analyze logs') words="" ;;
     'update aur') words="pkgs" ;;
@@ -586,6 +602,7 @@ _fristad_generated_complete() {
     'update confirm') words="" ;;
     'update firmware') words="" ;;
     'update flatpaks') words="" ;;
+    'update health') words="--json --no-reboot --post-update" ;;
     'update keyring') words="--local" ;;
     'update mise') words="" ;;
     'update orphan') words="pkgs" ;;
@@ -628,7 +645,7 @@ complete -F _fristad_generated_complete fristad
 _fristad_ujust_complete() {
   local cur="${COMP_WORDS[COMP_CWORD]}"
   if (( COMP_CWORD == 1 )); then
-    mapfile -t COMPREPLY < <(compgen -W "channel channel-set channel-stable channel-testing migrate snapshot-create snapshots snapshot-restore theme theme-set theme-list theme-install theme-update update update-check" -- "$cur")
+    mapfile -t COMPREPLY < <(compgen -W "backup channel channel-set channel-stable channel-testing doctor fix-doctor first-boot setup-gaming setup-flathub install-app install-package install-aur browse-aur install-browser install-font restore create-snapshot list-snapshots boot-snapshot restore-snapshot migrate pick-theme set-theme list-themes install-theme update-themes update-health update update-check" -- "$cur")
   else
     COMPREPLY=()
   fi

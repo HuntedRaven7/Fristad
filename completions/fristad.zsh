@@ -4,7 +4,7 @@ _fristad_generated() {
   local -a candidates
   local path="${(j: :)words[2,CURRENT-1]}"
   case "$path" in
-    "") candidates=( 'agent:Launch the default coding agent in a terminal' 'ascii:Render text as ASCII art in the font the Fristad logo is drawn in' 'audio' 'background:Open the Fristad background switcher' 'bar:Configure the bar and its widget layout' 'battery' 'bluetooth:Control Bluetooth power, scanning, pairing, and devices' 'boot' 'branding' 'brightness' 'camera:Control the tuned webcam'\''s live image settings' 'capture' 'channel' 'cmd' 'commands:List all commands' 'crash' 'debug:Print debugging information' 'default' 'dev' 'device' 'dictation:Record dictation with the configured backend' 'disk' 'display' 'dns:Show or configure the system DNS provider' 'dock:Configure the app dock' 'drive' 'file' 'font' 'games' 'hibernation' 'hook:Run a named hook from ~/.config/fristad/hooks/<name> and ~/.config/fristad/hooks/<name>.d/.' 'hw' 'hyprland' 'icons' 'install' 'kernel:Show, list, or set the kernel that boots by default' 'launch' 'logout:Log out, reboot, reboot to the BIOS, or shut down after closing applications' 'menu:Control the Fristad menu (toggle / summon / close / refresh)' 'migrate:Run pending Fristad migrations.' 'models:Run open models on this machine for your agents' 'monitor' 'network' 'notification' 'openclaw' 'osd:Show the Fristad Quickshell on-screen display' 'pkg' 'plugin' 'power' 'powerprofiles' 'reboot:Log out, reboot, reboot to the BIOS, or shut down after closing applications' 'refresh' 'reinstall:Reinstall Fristad packages and reset default configs' 'reminder:Set and show lightweight desktop notification reminders' 'remove' 'restart' 'rollcall:Check that this machine'\''s hardware works - Wi-Fi, Bluetooth, audio, panel, touchpad, graphics, battery and services' 'runs' 'screenrecord:Start or stop screen recording' 'screenshot:Take a screenshot with Gradia' 'setup' 'share:Share clipboard, files, or folders with LocalSend' 'shell:Send an IPC call to the running Fristad shell' 'show' 'shutdown:Log out, reboot, reboot to the BIOS, or shut down after closing applications' 'snapshot:Create, list, boot into or restore system snapshots' 'sudo' 'system:Log out, reboot, reboot to the BIOS, or shut down after closing applications' 'tailscale' 'theme' 'toggle:Toggle Fristad features between enabled and disabled' 'transcode:Transcode pictures and videos for sharing' 'tui' 'up:Update Fristad and system packages' 'update:Update Fristad and system packages' 'version:Print the installed Fristad version' 'voxtype' 'weather' 'webapp' 'windows' ) ;;
+    "") candidates=( 'agent:Launch the default coding agent in a terminal' 'ascii:Render text as ASCII art in the font the Fristad logo is drawn in' 'audio' 'background:Open the Fristad background switcher' 'backup:Create a versioned archive of Fristad config, theme and packages' 'bar:Configure the bar and its widget layout' 'battery' 'bluetooth:Control Bluetooth power, scanning, pairing, and devices' 'boot' 'branding' 'brightness' 'camera:Control the tuned webcam'\''s live image settings' 'capture' 'channel' 'clipboard' 'cmd' 'commands:List all commands' 'crash' 'debug:Print debugging information' 'default' 'dev' 'device' 'dictation:Record dictation with the configured backend' 'disk' 'display' 'dns:Show or configure the system DNS provider' 'dock:Configure the app dock' 'doctor:Check system health (pacman, Gems, Flatpak, paru, config, services, snapshots, disk) and offer fixes' 'drive' 'file' 'focus' 'font' 'games' 'hibernation' 'hook:Run a named hook from ~/.config/fristad/hooks/<name> and ~/.config/fristad/hooks/<name>.d/.' 'hw' 'hyprland' 'icons' 'install' 'kernel:Show, list, or set the kernel that boots by default' 'launch' 'logout:Log out, reboot, reboot to the BIOS, or shut down after closing applications' 'menu:Control the Fristad menu (toggle / summon / close / refresh)' 'migrate:Run pending Fristad migrations.' 'models:Run open models on this machine for your agents' 'monitor' 'network' 'nightlight' 'notification' 'openclaw' 'osd:Show the Fristad Quickshell on-screen display' 'pkg' 'plugin' 'power' 'powerprofiles' 'reboot:Log out, reboot, reboot to the BIOS, or shut down after closing applications' 'reduced' 'refresh' 'reinstall:Reinstall Fristad packages and reset default configs' 'reminder:Set and show lightweight desktop notification reminders' 'remove' 'restart' 'restore:Restore Fristad config, theme and packages from a backup archive' 'rollcall:Check that this machine'\''s hardware works - Wi-Fi, Bluetooth, audio, panel, touchpad, graphics, battery and services' 'runs' 'screenrecord:Start or stop screen recording' 'screenshot:Take a screenshot with Gradia' 'setup' 'share:Share clipboard, files, or folders with LocalSend' 'shell:Send an IPC call to the running Fristad shell' 'show' 'shutdown:Log out, reboot, reboot to the BIOS, or shut down after closing applications' 'snapshot:Create, list, boot into or restore system snapshots' 'sudo' 'system:Log out, reboot, reboot to the BIOS, or shut down after closing applications' 'tailscale' 'theme' 'toggle:Toggle Fristad features between enabled and disabled' 'transcode:Transcode pictures and videos for sharing' 'tui' 'up:Update Fristad and system packages' 'update:Update Fristad and system packages' 'version:Print the installed Fristad version' 'voxtype' 'weather' 'webapp' 'windows' ) ;;
     'agent') candidates=( 'account' 'crash:Diagnose a crashed process with the default coding agent' 'instructions:Link every agent harness'\''s global instructions to ~/.agents/AGENTS.md' 'look' 'make:Have an agent make a new theme, plugin, app, or game' 'prompt:Launch the default coding agent with a prompt' 'resume:Resume a coding agent session once on the next login' 'usage' '--agent' '--app-id' '--continue' '--inline' '--local-model' '--pick' '--provider' '--session' ) ;;
     'agent account') candidates=( 'add:Sign in to an agent subscription' 'copy:Copy subscription account logins to another Fristad machine over SSH' 'list:List Claude, Codex, and Grok subscription accounts and their limits' 'remove:Forget an agent sign-in, handing a Claude, Codex, or Grok account'\''s sessions to another' 'rename:Rename a Claude, Codex, or Grok subscription account' 'threshold:Set how full a Claude, Codex, or Grok account gets before Fristad offers to switch' 'use:Choose which Claude, Codex, or Grok account sessions use' ) ;;
     'agent account add') candidates=( '--check' '--events' '--reauth' ) ;;
@@ -45,6 +45,7 @@ _fristad_generated() {
     'audio source switch') candidates=(  ) ;;
     'audio tuning') candidates=( '--force' ) ;;
     'background') candidates=(  ) ;;
+    'backup') candidates=( '--force' '--include-secrets' '--output' ) ;;
     'bar') candidates=( '--json' ) ;;
     'battery') candidates=( 'limit:Manage the battery charge limit (80% cap, 100% once, or full)' 'present:Returns true if a battery is present on the system.' 'status:Returns a formatted battery status string with percentage and power draw/charge.' ) ;;
     'battery limit') candidates=( '--shell' ) ;;
@@ -67,7 +68,7 @@ _fristad_generated() {
     'camera tuning') candidates=( '--force' ) ;;
     'capture') candidates=( 'qr:Decode a QR code from a screenshot region' 'screenrecording:Start or stop screen recording' 'screenshot:Take a screenshot with Gradia' 'text:Extract text from a screenshot region with OCR' 'webcam' ) ;;
     'capture qr') candidates=(  ) ;;
-    'capture screenrecording') candidates=( 'with' '--fullscreen' '--resolution' '--status' '--stop-recording' '--webcam-device' '--webcam-size' '--with-desktop-audio' '--with-microphone-audio' '--with-webcam' ) ;;
+    'capture screenrecording') candidates=( 'with' '--fullscreen' '--resolution' '--status' '--stop-recording' '--toggle-audio' '--webcam-device' '--webcam-size' '--with-desktop-audio' '--with-microphone-audio' '--with-webcam' ) ;;
     'capture screenrecording with') candidates=( 'webcam:Pick a webcam and start a screen recording with it' ) ;;
     'capture screenrecording with webcam') candidates=(  ) ;;
     'capture screenshot') candidates=(  ) ;;
@@ -77,6 +78,8 @@ _fristad_generated() {
     'channel') candidates=( 'current:Print the active Gems package channel' 'set:Set the Fristad Gems package channel.' ) ;;
     'channel current') candidates=(  ) ;;
     'channel set') candidates=(  ) ;;
+    'clipboard') candidates=( 'history:Search the cliphist clipboard history and copy a past entry' ) ;;
+    'clipboard history') candidates=( '--clear' '--decode' '--list' ) ;;
     'cmd') candidates=( 'missing:Check whether any required commands are missing' 'present:Check whether all required commands are available' ) ;;
     'cmd missing') candidates=(  ) ;;
     'cmd present') candidates=(  ) ;;
@@ -129,16 +132,20 @@ _fristad_generated() {
     'display text size') candidates=(  ) ;;
     'dns') candidates=(  ) ;;
     'dock') candidates=(  ) ;;
+    'doctor') candidates=( '--fix' '--json' '--list' '--quick' '--yes' ) ;;
     'drive') candidates=( 'info:Print drive information such as size, model, and mount details' 'password:Set a new password for an encrypted drive, or with --login for the system disk and your login together' 'select:Select a drive from a list with info that includes space and brand. Used by fristad-drive-password.' ) ;;
     'drive info') candidates=(  ) ;;
     'drive password') candidates=( '--login' ) ;;
     'drive select') candidates=(  ) ;;
     'file') candidates=( 'select:Pick files with the desktop file chooser' ) ;;
     'file select') candidates=( '--directory' '--extensions' '--multiple' '--title' ) ;;
-    'font') candidates=( 'cjk:Show or set the glyph forms for Chinese, Japanese, and Korean text' 'current:Show current monospace font' 'list:List available monospace fonts' 'set:Set the system monospace font' ) ;;
+    'focus') candidates=( 'mode:Toggle focus mode (silence notifications and hide the bar), restoring prior state on exit' ) ;;
+    'focus mode') candidates=(  ) ;;
+    'font') candidates=( 'cjk:Show or set the glyph forms for Chinese, Japanese, and Korean text' 'current:Show current monospace font' 'list:List available monospace fonts' 'scale:Scale text across the shell, GTK, Qt and terminals together' 'set:Set the system monospace font' ) ;;
     'font cjk') candidates=(  ) ;;
     'font current') candidates=(  ) ;;
     'font list') candidates=(  ) ;;
+    'font scale') candidates=(  ) ;;
     'font set') candidates=(  ) ;;
     'games') candidates=( 'retro' ) ;;
     'games retro') candidates=( 'cores:List installed RetroArch core names' 'install:Create a desktop launcher for a RetroArch game' ) ;;
@@ -151,7 +158,7 @@ _fristad_generated() {
     'hibernation setup') candidates=( '--force' '--no-rebuild' ) ;;
     'hook') candidates=( 'install:Install a hook into ~/.config/fristad/hooks/<type>.d/' ) ;;
     'hook install') candidates=(  ) ;;
-    'hw') candidates=( 'asus' 'dell' 'display:Print the most likely display backlight device.' 'elgato' 'external' 'facetimehd:Detect a Broadcom FaceTime HD PCIe webcam (14e4 -1570).' 'framework16:Detect whether the computer is a Framework Laptop 16.' 'hybrid' 'intel:Detect whether the computer has an Intel CPU.' 'laptop:Returns true when running on a laptop (has a lid or laptop chassis).' 'match:Match against the computer'\''s DMI product name or product family (case-insensitive).' 'nvidia:Detect whether the computer has an NVIDIA GPU.' 'platform:Print the hardware platform - x86' 'razer:Detect whether the computer is a Razer laptop.' 'recover' 'software' 'surface:Detect whether the computer is a Microsoft Surface device.' 'touchpad:Print the detected Hyprland touchpad or trackpad device name' 'touchscreen:Print the detected Hyprland touchscreen or tablet device name' 'vm:Returns true when running in a virtual machine.' 'vulkan:Detect whether Vulkan is available.' 'webcam:Check whether a webcam is available' 'x86:Detect whether the CPU is x86_64.' ) ;;
+    'hw') candidates=( 'asus' 'dell' 'display:Print the most likely display backlight device.' 'elgato' 'external' 'facetimehd:Detect a Broadcom FaceTime HD PCIe webcam (14e4 -1570).' 'framework16:Detect whether the computer is a Framework Laptop 16.' 'hybrid' 'intel:Detect whether the computer has an Intel CPU.' 'laptop:Returns true when running on a laptop (has a lid or laptop chassis).' 'match:Match against the computer'\''s DMI product name or product family (case-insensitive).' 'nvidia:Detect whether the computer has an NVIDIA GPU.' 'platform:Print the hardware platform - x86' 'profile:Detect and apply the hardware profile for this machine' 'razer:Detect whether the computer is a Razer laptop.' 'recover' 'software' 'surface:Detect whether the computer is a Microsoft Surface device.' 'touchpad:Print the detected Hyprland touchpad or trackpad device name' 'touchscreen:Print the detected Hyprland touchscreen or tablet device name' 'vm:Returns true when running in a virtual machine.' 'vulkan:Detect whether Vulkan is available.' 'webcam:Check whether a webcam is available' 'x86:Detect whether the CPU is x86_64.' ) ;;
     'hw asus') candidates=( 'expertbook' 'rog:Detect whether the computer is an Asus ROG machine.' 'zenbook' ) ;;
     'hw asus expertbook') candidates=( 'b9406:Detect ASUS ExpertBook B9406 series laptops on Intel Panther Lake.' ) ;;
     'hw asus expertbook b9406') candidates=(  ) ;;
@@ -184,6 +191,7 @@ _fristad_generated() {
     'hw nvidia without') candidates=( 'gsp:Detect whether the computer has an NVIDIA GPU without GSP firmware (Maxwell/Pascal/Volta).' ) ;;
     'hw nvidia without gsp') candidates=(  ) ;;
     'hw platform') candidates=(  ) ;;
+    'hw profile') candidates=( '--apply' '--check' '--detect' '--list' ) ;;
     'hw razer') candidates=(  ) ;;
     'hw recover') candidates=( 'internal' ) ;;
     'hw recover internal') candidates=( 'monitor:Clear the internal-monitor-disable toggle if no external display is connected.' ) ;;
@@ -244,7 +252,7 @@ _fristad_generated() {
     'icons set') candidates=(  ) ;;
     'icons switcher') candidates=(  ) ;;
     'icons update') candidates=(  ) ;;
-    'install') candidates=( 'ai' 'and' 'app:Install a packaged app, surfacing the install in a floating terminal' 'browser:Install a supported browser' 'camera:Let Chromium use the cameras of Intel IPU7 laptops' 'chromium' 'cli' 'dev' 'dev-env:Install a supported development environment' 'dictation' 'docker' 'editor' 'font:Install a Nerd Font package and switch the system to it' 'gaming' 'hermes' 'openclaw' 'preinstalls:Restore the preinstalled Fristad applications (web apps, TUIs, and selected packages).' 'service' 'terminal:Install one of the approved terminals and set it as the default for Fristad (Super + Return etc).' ) ;;
+    'install') candidates=( 'ai' 'and' 'app:Install a packaged app, surfacing the install in a floating terminal' 'artcraft:Install the ArtCraft Launcher (or the full suite) from FlatPark' 'browser:Install a supported browser' 'camera:Let Chromium use the cameras of Intel IPU7 laptops' 'chromium' 'cli' 'dev' 'dev-env:Install a supported development environment' 'dictation' 'docker' 'editor' 'font:Install a Nerd Font package and switch the system to it' 'gaming' 'hermes' 'openclaw' 'preinstalls:Restore the preinstalled Fristad applications (web apps, TUIs, and selected packages).' 'service' 'terminal:Install one of the approved terminals and set it as the default for Fristad (Super + Return etc).' ) ;;
     'install ai') candidates=( 'chatgpt:Install the ChatGPT desktop app' 'claude:Install the Claude desktop app' 'cli:Install a coding agent'\''s CLI' 'herdr:Install the Herdr desktop app from its official installer' 'hermes:Install the Hermes desktop app' 'openclaw:Install the OpenClaw agent platform and its Control UI web app' 't3' ) ;;
     'install ai chatgpt') candidates=(  ) ;;
     'install ai claude') candidates=(  ) ;;
@@ -257,6 +265,7 @@ _fristad_generated() {
     'install and') candidates=( 'launch:Install a packaged app and launch it once it finishes' ) ;;
     'install and launch') candidates=(  ) ;;
     'install app') candidates=(  ) ;;
+    'install artcraft') candidates=( '--all' ) ;;
     'install browser') candidates=(  ) ;;
     'install camera') candidates=(  ) ;;
     'install chromium') candidates=( 'claude:Install the Claude extension for Chromium-based browsers' 'copy' 'ytdlp:Install the native messaging host for the yt-dlp Chromium extension' ) ;;
@@ -376,6 +385,8 @@ _fristad_generated() {
     'network qr') candidates=( '--meta' ) ;;
     'network status') candidates=( '--verbose' ) ;;
     'network wifi') candidates=( '--json' '--known' '--rescan' ) ;;
+    'nightlight') candidates=( 'schedule:Configure the hyprsunset night light schedule and per-monitor temperatures' ) ;;
+    'nightlight schedule') candidates=(  ) ;;
     'notification') candidates=( 'battery:Show the current battery status notification' 'dismiss:Dismiss a notification by summary substring. Used by the first-run notifications to dismiss them after clicking for action.' 'send:Send an Fristad desktop notification' 'time:Show the current time and date notification' 'weather:Toggle the current weather panel' ) ;;
     'notification battery') candidates=(  ) ;;
     'notification dismiss') candidates=(  ) ;;
@@ -398,13 +409,16 @@ _fristad_generated() {
     'pkg remove') candidates=(  ) ;;
     'plugin') candidates=( 'disable:Disable a shell plugin' ) ;;
     'plugin disable') candidates=(  ) ;;
-    'power') candidates=( 'present:Returns true if external power is connected.' ) ;;
+    'power') candidates=( 'present:Returns true if external power is connected.' 'profile:Show or set the power profile (performance, balanced, power-saver)' ) ;;
     'power present') candidates=(  ) ;;
+    'power profile') candidates=(  ) ;;
     'powerprofiles') candidates=( 'init:Set the correct power profile on boot based on current AC/battery state.' 'list:Returns a list of all the available power profiles on the system.' 'set:Set and remember the power profile for AC or battery use' ) ;;
     'powerprofiles init') candidates=(  ) ;;
     'powerprofiles list') candidates=( '--active-state' ) ;;
     'powerprofiles set') candidates=(  ) ;;
     'reboot') candidates=(  ) ;;
+    'reduced') candidates=( 'motion:Reduce motion across Hyprland, the shell, GTK and Qt' ) ;;
+    'reduced motion') candidates=(  ) ;;
     'refresh') candidates=( 'applications:Ensure default application launchers are installed.' 'chromium:Refresh the ~/.config/chromium-flags.conf file from the Fristad defaults.' 'config:Copy a shipped user config from $FRISTAD_PATH/config into ~/.config (backs up your version).' 'dock:Reset the dock to the Fristad default settings and pinned apps (backs up your shell.json).' 'herdr:Overwrite the user herdr config with the Fristad default and reload herdr.' 'hyprland:Overwrite all the user Hyprland Lua configs in ~/.config/hypr with the Fristad defaults.' 'hyprsunset:Overwrite the user config for hyprsunset with the Fristad default and restart the service.' 'limine:Overwrite the user config for the Limine bootloader and rebuild it.' 'pacman:Overwrite /etc/pacman with public Arch mirrors and the Gems channel, then update all packages.' 'shell:Reset shell.json to Fristad defaults' 'tmux:Overwrite the user tmux config with the Fristad default and reload tmux.' ) ;;
     'refresh applications') candidates=(  ) ;;
     'refresh chromium') candidates=(  ) ;;
@@ -495,14 +509,16 @@ _fristad_generated() {
     'restart trackpad') candidates=(  ) ;;
     'restart wifi') candidates=(  ) ;;
     'restart xcompose') candidates=(  ) ;;
+    'restore') candidates=( '--dry-run' '--force' '--no-packages' ) ;;
     'rollcall') candidates=( '--json' '--list' ) ;;
     'runs') candidates=( 'browser:Returns true if a browser has windows open, web apps included.' ) ;;
     'runs browser') candidates=(  ) ;;
-    'screenrecord') candidates=( '--fullscreen' '--resolution' '--status' '--stop-recording' '--webcam-device' '--webcam-size' '--with-desktop-audio' '--with-microphone-audio' '--with-webcam' ) ;;
+    'screenrecord') candidates=( '--fullscreen' '--resolution' '--status' '--stop-recording' '--toggle-audio' '--webcam-device' '--webcam-size' '--with-desktop-audio' '--with-microphone-audio' '--with-webcam' ) ;;
     'screenshot') candidates=(  ) ;;
-    'setup') candidates=( 'factory' 'git:Set the name and email for your git commits, and sign in to GitHub' 'hostname:Rename this computer, as it shows up on the network' 'input:Select input methods for Japanese, Korean, or Chinese typing' 'keyboard:Select the keyboard layouts available for switching' 'security' ) ;;
+    'setup') candidates=( 'factory' 'gaming:Opt in to gaming - Steam from Arch multilib, gamemode, MangoHud, 32-bit drivers and controller support' 'git:Set the name and email for your git commits, and sign in to GitHub' 'hostname:Rename this computer, as it shows up on the network' 'input:Select input methods for Japanese, Korean, or Chinese typing' 'keyboard:Select the keyboard layouts available for switching' 'security' ) ;;
     'setup factory') candidates=( 'reset:Factory-reset this machine back to its freshly-installed state' ) ;;
     'setup factory reset') candidates=(  ) ;;
+    'setup gaming') candidates=( '--yes' ) ;;
     'setup git') candidates=( '--email' '--name' ) ;;
     'setup hostname') candidates=(  ) ;;
     'setup input') candidates=(  ) ;;
@@ -576,7 +592,7 @@ _fristad_generated() {
     'tui remove') candidates=( 'all:Remove all TUIs installed via fristad-tui-install.' ) ;;
     'tui remove all') candidates=(  ) ;;
     'up') candidates=(  ) ;;
-    'update') candidates=( 'analyze' 'aur' 'available:Check whether Fristad or Arch package updates are available.' 'confirm:Prompt for confirmation before starting an update' 'firmware:Update system firmware using fwupd' 'flatpaks:Update Fristad'\''s Flatpak preinstalls (Chrome, Gradia, Discord)' 'keyring:Ensure the Fristad and Arch keyring packages are installed and populated' 'mise:Update mise-managed tools' 'orphan' 'pkg' 'restart:Prompt for required reboot or service restarts after updates' 'system' 'time:Restart system time synchronization' ) ;;
+    'update') candidates=( 'analyze' 'aur' 'available:Check whether Fristad or Arch package updates are available.' 'confirm:Prompt for confirmation before starting an update' 'firmware:Update system firmware using fwupd' 'flatpaks:Update Fristad'\''s Flatpak preinstalls (Chrome, Gradia, Discord, ArtCraft)' 'health:Check post-update health and offer a one-command Snapper rollback' 'keyring:Ensure the Fristad and Arch keyring packages are installed and populated' 'mise:Update mise-managed tools' 'orphan' 'pkg' 'restart:Prompt for required reboot or service restarts after updates' 'system' 'time:Restart system time synchronization' ) ;;
     'update analyze') candidates=( 'logs:Check the update log for known failure conditions' ) ;;
     'update analyze logs') candidates=(  ) ;;
     'update aur') candidates=( 'pkgs:Update AUR packages if any are installed' ) ;;
@@ -585,6 +601,7 @@ _fristad_generated() {
     'update confirm') candidates=(  ) ;;
     'update firmware') candidates=(  ) ;;
     'update flatpaks') candidates=(  ) ;;
+    'update health') candidates=( '--json' '--no-reboot' '--post-update' ) ;;
     'update keyring') candidates=( '--local' ) ;;
     'update mise') candidates=(  ) ;;
     'update orphan') candidates=( 'pkgs:Review and optionally remove orphaned system packages after updates' ) ;;
@@ -628,7 +645,7 @@ fi
 
 _fristad_ujust() {
   local -a recipes
-  recipes=( 'channel:Show the active Gems channel' 'channel-set:Switch the Gems channel (stable or testing), taking a snapshot first' 'channel-stable:Use the stable Gems channel' 'channel-testing:Use the testing Gems channel' 'migrate:Run pending per-user Fristad migrations' 'snapshot-create:Create a bootable pre-update Snapper snapshot' 'snapshots:List bootable Snapper snapshots' 'snapshot-restore:Restore a Snapper snapshot' 'theme:Pick a bundled or installed theme' 'theme-set:Apply a theme by name' 'theme-list:List available themes' 'theme-install:Install an extra theme from a git repository' 'theme-update:Update extra themes installed from git' 'update:Update Fristad and system packages (the intended update path)' 'update-check:Check whether Fristad or Arch updates are available' )
+  recipes=( 'backup:Back up Fristad config, theme and installed packages for a reinstall' 'channel:Show the active Gems channel' 'channel-set:Switch the Gems channel (stable or testing), taking a snapshot first' 'channel-stable:Use the stable Gems channel' 'channel-testing:Use the testing Gems channel' 'doctor:Check system health (pacman, Gems, Flatpak, paru, config, services, snapshots, disk)' 'fix-doctor:Apply safe fixes for issues reported by doctor' 'first-boot:Re-run the first-boot setup wizard' 'setup-gaming:Opt in to gaming - Steam (Arch multilib), gamemode, MangoHud, 32-bit drivers and controller support' 'setup-flathub:Ensure the Flathub remote is configured for Flatpak apps' 'install-app:Install a curated app from Arch packages in a floating terminal' 'install-package:Install Arch packages by name' 'install-aur:Install AUR packages through the configured AUR helper' 'browse-aur:Browse and install AUR packages interactively' 'install-browser:Install a supported browser' 'install-font:Install a Nerd Font package and switch the system to it' 'restore:Restore Fristad config, theme and packages from a backup archive' 'create-snapshot:Create a bootable pre-update Snapper snapshot' 'list-snapshots:List bootable Snapper snapshots' 'boot-snapshot:Boot into a specific Snapper snapshot' 'restore-snapshot:Restore a Snapper snapshot (interactive if no number is given)' 'migrate:Run pending per-user Fristad migrations' 'pick-theme:Pick a bundled or installed theme interactively' 'set-theme:Apply a theme by name' 'list-themes:List available themes' 'install-theme:Install an extra theme from a git repository' 'update-themes:Update extra themes installed from git' 'update-health:Check post-update health and offer a Snapper rollback if something broke' 'update:Update Fristad and system packages (the intended update path)' 'update-check:Check whether Fristad or Arch updates are available' )
   _describe 'ujust recipe' recipes
 }
 if (( $+functions[compdef] )); then

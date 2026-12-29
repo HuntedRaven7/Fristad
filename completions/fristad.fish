@@ -7,6 +7,7 @@ function __fristad_generated_complete
             printf '%s\n' 'ascii'
             printf '%s\n' 'audio'
             printf '%s\n' 'background'
+            printf '%s\n' 'backup'
             printf '%s\n' 'bar'
             printf '%s\n' 'battery'
             printf '%s\n' 'bluetooth'
@@ -16,6 +17,7 @@ function __fristad_generated_complete
             printf '%s\n' 'camera'
             printf '%s\n' 'capture'
             printf '%s\n' 'channel'
+            printf '%s\n' 'clipboard'
             printf '%s\n' 'cmd'
             printf '%s\n' 'commands'
             printf '%s\n' 'crash'
@@ -28,8 +30,10 @@ function __fristad_generated_complete
             printf '%s\n' 'display'
             printf '%s\n' 'dns'
             printf '%s\n' 'dock'
+            printf '%s\n' 'doctor'
             printf '%s\n' 'drive'
             printf '%s\n' 'file'
+            printf '%s\n' 'focus'
             printf '%s\n' 'font'
             printf '%s\n' 'games'
             printf '%s\n' 'hibernation'
@@ -46,6 +50,7 @@ function __fristad_generated_complete
             printf '%s\n' 'models'
             printf '%s\n' 'monitor'
             printf '%s\n' 'network'
+            printf '%s\n' 'nightlight'
             printf '%s\n' 'notification'
             printf '%s\n' 'openclaw'
             printf '%s\n' 'osd'
@@ -54,11 +59,13 @@ function __fristad_generated_complete
             printf '%s\n' 'power'
             printf '%s\n' 'powerprofiles'
             printf '%s\n' 'reboot'
+            printf '%s\n' 'reduced'
             printf '%s\n' 'refresh'
             printf '%s\n' 'reinstall'
             printf '%s\n' 'reminder'
             printf '%s\n' 'remove'
             printf '%s\n' 'restart'
+            printf '%s\n' 'restore'
             printf '%s\n' 'rollcall'
             printf '%s\n' 'runs'
             printf '%s\n' 'screenrecord'
@@ -221,6 +228,10 @@ function __fristad_generated_complete
             printf '%s\n' '--force'
         case background
             return
+        case backup
+            printf '%s\n' '--force'
+            printf '%s\n' '--include-secrets'
+            printf '%s\n' '--output'
         case bar
             printf '%s\n' '--json'
         case battery
@@ -295,6 +306,7 @@ function __fristad_generated_complete
             printf '%s\n' '--resolution'
             printf '%s\n' '--status'
             printf '%s\n' '--stop-recording'
+            printf '%s\n' '--toggle-audio'
             printf '%s\n' '--webcam-device'
             printf '%s\n' '--webcam-size'
             printf '%s\n' '--with-desktop-audio'
@@ -319,6 +331,12 @@ function __fristad_generated_complete
             return
         case channel set
             return
+        case clipboard
+            printf '%s\n' 'history'
+        case clipboard history
+            printf '%s\n' '--clear'
+            printf '%s\n' '--decode'
+            printf '%s\n' '--list'
         case cmd
             printf '%s\n' 'missing'
             printf '%s\n' 'present'
@@ -454,6 +472,12 @@ function __fristad_generated_complete
             return
         case dock
             return
+        case doctor
+            printf '%s\n' '--fix'
+            printf '%s\n' '--json'
+            printf '%s\n' '--list'
+            printf '%s\n' '--quick'
+            printf '%s\n' '--yes'
         case drive
             printf '%s\n' 'info'
             printf '%s\n' 'password'
@@ -471,16 +495,23 @@ function __fristad_generated_complete
             printf '%s\n' '--extensions'
             printf '%s\n' '--multiple'
             printf '%s\n' '--title'
+        case focus
+            printf '%s\n' 'mode'
+        case focus mode
+            return
         case font
             printf '%s\n' 'cjk'
             printf '%s\n' 'current'
             printf '%s\n' 'list'
+            printf '%s\n' 'scale'
             printf '%s\n' 'set'
         case font cjk
             return
         case font current
             return
         case font list
+            return
+        case font scale
             return
         case font set
             return
@@ -525,6 +556,7 @@ function __fristad_generated_complete
             printf '%s\n' 'match'
             printf '%s\n' 'nvidia'
             printf '%s\n' 'platform'
+            printf '%s\n' 'profile'
             printf '%s\n' 'razer'
             printf '%s\n' 'recover'
             printf '%s\n' 'software'
@@ -605,6 +637,11 @@ function __fristad_generated_complete
             return
         case hw platform
             return
+        case hw profile
+            printf '%s\n' '--apply'
+            printf '%s\n' '--check'
+            printf '%s\n' '--detect'
+            printf '%s\n' '--list'
         case hw razer
             return
         case hw recover
@@ -757,6 +794,7 @@ function __fristad_generated_complete
             printf '%s\n' 'ai'
             printf '%s\n' 'and'
             printf '%s\n' 'app'
+            printf '%s\n' 'artcraft'
             printf '%s\n' 'browser'
             printf '%s\n' 'camera'
             printf '%s\n' 'chromium'
@@ -804,6 +842,8 @@ function __fristad_generated_complete
             return
         case install app
             return
+        case install artcraft
+            printf '%s\n' '--all'
         case install browser
             return
         case install camera
@@ -1136,6 +1176,10 @@ function __fristad_generated_complete
             printf '%s\n' '--json'
             printf '%s\n' '--known'
             printf '%s\n' '--rescan'
+        case nightlight
+            printf '%s\n' 'schedule'
+        case nightlight schedule
+            return
         case notification
             printf '%s\n' 'battery'
             printf '%s\n' 'dismiss'
@@ -1204,7 +1248,10 @@ function __fristad_generated_complete
             return
         case power
             printf '%s\n' 'present'
+            printf '%s\n' 'profile'
         case power present
+            return
+        case power profile
             return
         case powerprofiles
             printf '%s\n' 'init'
@@ -1217,6 +1264,10 @@ function __fristad_generated_complete
         case powerprofiles set
             return
         case reboot
+            return
+        case reduced
+            printf '%s\n' 'motion'
+        case reduced motion
             return
         case refresh
             printf '%s\n' 'applications'
@@ -1467,6 +1518,10 @@ function __fristad_generated_complete
             return
         case restart xcompose
             return
+        case restore
+            printf '%s\n' '--dry-run'
+            printf '%s\n' '--force'
+            printf '%s\n' '--no-packages'
         case rollcall
             printf '%s\n' '--json'
             printf '%s\n' '--list'
@@ -1479,6 +1534,7 @@ function __fristad_generated_complete
             printf '%s\n' '--resolution'
             printf '%s\n' '--status'
             printf '%s\n' '--stop-recording'
+            printf '%s\n' '--toggle-audio'
             printf '%s\n' '--webcam-device'
             printf '%s\n' '--webcam-size'
             printf '%s\n' '--with-desktop-audio'
@@ -1488,6 +1544,7 @@ function __fristad_generated_complete
             return
         case setup
             printf '%s\n' 'factory'
+            printf '%s\n' 'gaming'
             printf '%s\n' 'git'
             printf '%s\n' 'hostname'
             printf '%s\n' 'input'
@@ -1497,6 +1554,8 @@ function __fristad_generated_complete
             printf '%s\n' 'reset'
         case setup factory reset
             return
+        case setup gaming
+            printf '%s\n' '--yes'
         case setup git
             printf '%s\n' '--email'
             printf '%s\n' '--name'
@@ -1695,6 +1754,7 @@ function __fristad_generated_complete
             printf '%s\n' 'confirm'
             printf '%s\n' 'firmware'
             printf '%s\n' 'flatpaks'
+            printf '%s\n' 'health'
             printf '%s\n' 'keyring'
             printf '%s\n' 'mise'
             printf '%s\n' 'orphan'
@@ -1718,6 +1778,10 @@ function __fristad_generated_complete
             return
         case update flatpaks
             return
+        case update health
+            printf '%s\n' '--json'
+            printf '%s\n' '--no-reboot'
+            printf '%s\n' '--post-update'
         case update keyring
             printf '%s\n' '--local'
         case update mise
@@ -1791,18 +1855,33 @@ function __fristad_generated_complete
 end
 complete -c fristad -f -a '(__fristad_generated_complete (commandline -opc))'
 
+complete -c ujust -f -n '__fish_use_subcommand' -a 'backup' -d 'Back up Fristad config, theme and installed packages for a reinstall'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel' -d 'Show the active Gems channel'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel-set' -d 'Switch the Gems channel (stable or testing), taking a snapshot first'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel-stable' -d 'Use the stable Gems channel'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel-testing' -d 'Use the testing Gems channel'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'doctor' -d 'Check system health (pacman, Gems, Flatpak, paru, config, services, snapshots, disk)'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'fix-doctor' -d 'Apply safe fixes for issues reported by doctor'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'first-boot' -d 'Re-run the first-boot setup wizard'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'setup-gaming' -d 'Opt in to gaming: Steam (Arch multilib), gamemode, MangoHud, 32-bit drivers and controller support'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'setup-flathub' -d 'Ensure the Flathub remote is configured for Flatpak apps'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'install-app' -d 'Install a curated app from Arch packages in a floating terminal'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'install-package' -d 'Install Arch packages by name'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'install-aur' -d 'Install AUR packages through the configured AUR helper'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'browse-aur' -d 'Browse and install AUR packages interactively'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'install-browser' -d 'Install a supported browser'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'install-font' -d 'Install a Nerd Font package and switch the system to it'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'restore' -d 'Restore Fristad config, theme and packages from a backup archive'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'create-snapshot' -d 'Create a bootable pre-update Snapper snapshot'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'list-snapshots' -d 'List bootable Snapper snapshots'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'boot-snapshot' -d 'Boot into a specific Snapper snapshot'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'restore-snapshot' -d 'Restore a Snapper snapshot (interactive if no number is given)'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'migrate' -d 'Run pending per-user Fristad migrations'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'snapshot-create' -d 'Create a bootable pre-update Snapper snapshot'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'snapshots' -d 'List bootable Snapper snapshots'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'snapshot-restore' -d 'Restore a Snapper snapshot'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'theme' -d 'Pick a bundled or installed theme'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'theme-set' -d 'Apply a theme by name'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'theme-list' -d 'List available themes'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'theme-install' -d 'Install an extra theme from a git repository'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'theme-update' -d 'Update extra themes installed from git'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'pick-theme' -d 'Pick a bundled or installed theme interactively'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'set-theme' -d 'Apply a theme by name'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'list-themes' -d 'List available themes'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'install-theme' -d 'Install an extra theme from a git repository'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'update-themes' -d 'Update extra themes installed from git'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'update-health' -d 'Check post-update health and offer a Snapper rollback if something broke'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update' -d 'Update Fristad and system packages (the intended update path)'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update-check' -d 'Check whether Fristad or Arch updates are available'
