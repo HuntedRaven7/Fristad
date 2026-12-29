@@ -79,8 +79,8 @@ run_update aarch64-apple "$tmp/passing"
 (( status == 0 )) || fail "apple: an update whose boot check passes reports success" "status $status: $(cat "$tmp/err")"
 [[ $(cat "$tmp/boot-ran") == "update-verify" ]] || fail "apple: verify runs once" "$(cat "$tmp/boot-ran")"
 aur=$(at 'step:omarchy-update-aur-pkgs') verify=$(at 'sudo omarchy-lifecycle-dispatch update-verify') hook=$(at 'step:omarchy-hook post-update')
-[[ -n $aur && -n $verify && -n $hook ]] && (( hook < aur && aur < verify )) ||
-  fail "apple: verify follows AUR" "$(cat "$SUDO_TEST_LOG")"
+[[ -n $aur && -n $verify && -n $hook ]] && (( aur < hook && hook < verify )) ||
+  fail "apple: verify follows AUR and the post-update hook" "$(cat "$SUDO_TEST_LOG")"
 ! grep -q '^sudo -k$' "$SUDO_TEST_LOG" ||
   fail "apple: verification shares the update's authorization" "$(cat "$SUDO_TEST_LOG")"
 reboot_offered || fail "apple: a verified update offers the reboot"
