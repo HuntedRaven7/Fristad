@@ -27,9 +27,10 @@ exec docker run --rm \
     printf "Server = https://geo.mirror.pkgbuild.com/\$repo/os/\$arch\n" >/etc/pacman.d/mirrorlist
     for attempt in 1 2 3; do
       pacman -Syu --noconfirm --needed \
-        bash coreutils findutils gawk grep sed util-linux procps-ng \
-        jq ripgrep python nodejs npm \
-        libarchive lua imagemagick socat tmux libxkbcommon glib2 dbus pacman >/dev/null && break
+        bash coreutils diffutils findutils gawk grep sed util-linux procps-ng \
+        perl jq ripgrep python python-gi nodejs npm \
+        libarchive lua imagemagick socat tmux libxkbcommon glib2 dbus \
+        xdg-utils openssh pacman >/dev/null && break
       (( attempt < 3 )) || exit 1
       echo "pacman sync failed, attempt $attempt of 3" >&2
       sleep 10

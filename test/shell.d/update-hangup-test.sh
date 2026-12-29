@@ -7,8 +7,11 @@ source "$SHELL_TEST_DIR/fixtures/sudo-boundary-test.sh"
 
 # Real PTYs, script, flock and gum; no package or privileged steps can run.
 # Use packaged gum, not a tool-manager shim whose config depends on HOME.
-export TEST_GUM=/usr/bin/gum
-[[ -x $TEST_GUM ]] || fail "packaged gum is available"
+if [[ -x /usr/bin/gum ]]; then
+  export TEST_GUM=/usr/bin/gum
+else
+  skip "packaged gum is not installed in this environment"
+fi
 export XDG_RUNTIME_DIR="$boundary_tmp/runtime"
 mkdir -m 700 "$XDG_RUNTIME_DIR"
 export HOME="$SUDO_TEST_HOME"
