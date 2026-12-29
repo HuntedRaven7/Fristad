@@ -14,17 +14,17 @@ mkdir -p "$mock_bin" "$test_home/.local/bin" "$test_home/.cargo/bin"
 
 cat >"$mock_bin/mise" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$OMARCHY_TEST_MISE_LOG"
+printf '%s\n' "$*" >>"$FRISTAD_TEST_MISE_LOG"
 SH
 chmod +x "$mock_bin/mise"
 
 export HOME="$test_home"
-export OMARCHY_TEST_MISE_LOG="$mise_log"
+export FRISTAD_TEST_MISE_LOG="$mise_log"
 export PATH="$mock_bin:$ROOT/bin:$PATH"
 
 touch "$test_home/.local/bin/uv" "$test_home/.local/bin/uvx" "$test_home/.cargo/bin/uv"
 : >"$mise_log"
-bash "$ROOT/bin/omarchy-remove-dev-env" python >/dev/null
+bash "$ROOT/bin/fristad-remove-dev-env" python >/dev/null
 grep -Fx 'uninstall python --all' "$mise_log" >/dev/null || fail "Python removal uninstalls mise Python"
 grep -Fx 'rm -g python' "$mise_log" >/dev/null || fail "Python removal removes the global Python declaration"
 grep -q 'uv' "$mise_log" && fail "Python removal does not remove the independent uv tool"

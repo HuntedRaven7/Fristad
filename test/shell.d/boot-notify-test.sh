@@ -12,11 +12,11 @@ test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
 mkdir -p "$test_tmp/bin"
-for cmd in omarchy-notification-wait omarchy-notification-send; do
+for cmd in fristad-notification-wait fristad-notification-send; do
   printf '#!/bin/bash\necho "%s $*" >>"%s/calls"\n' "$cmd" "$test_tmp" >"$test_tmp/bin/$cmd"
 done
-printf '#!/bin/bash\necho "$*"\n' >"$test_tmp/bin/omarchy-i18n"
-# omarchy-boot-confirm: queued for as many checks as $test_tmp/queued holds,
+printf '#!/bin/bash\necho "$*"\n' >"$test_tmp/bin/fristad-i18n"
+# fristad-boot-confirm: queued for as many checks as $test_tmp/queued holds,
 # then it writes its notice and is done.
 cat >"$test_tmp/bin/systemctl" <<SH
 #!/bin/bash
@@ -24,7 +24,7 @@ cat >"$test_tmp/bin/systemctl" <<SH
 left=\$(cat "$test_tmp/queued" 2>/dev/null || echo 0)
 if ((left > 0)); then
   echo \$((left - 1)) >"$test_tmp/queued"
-  echo "42 omarchy-boot-confirm.service start waiting"
+  echo "42 fristad-boot-confirm.service start waiting"
 elif [[ -f $test_tmp/next-notice ]]; then
   mv "$test_tmp/next-notice" "$test_tmp/store/state"
 fi
@@ -33,8 +33,8 @@ chmod +x "$test_tmp/bin/"*
 echo 'BOOT_IMAGE=/vmlinuz root=UUID=1 rootflags=subvol=@ rw' >"$test_tmp/cmdline"
 
 notify() {
-  env PATH="$test_tmp/bin:$PATH" OMARCHY_BOOT_STORE="$test_tmp/store" XDG_STATE_HOME="$test_tmp/state" \
-    OMARCHY_PROC_CMDLINE="$test_tmp/cmdline" bash "$ROOT/bin/omarchy-boot-notify"
+  env PATH="$test_tmp/bin:$PATH" FRISTAD_BOOT_STORE="$test_tmp/store" XDG_STATE_HOME="$test_tmp/state" \
+    FRISTAD_PROC_CMDLINE="$test_tmp/cmdline" bash "$ROOT/bin/fristad-boot-notify"
 }
 
 notify || fail "the notifier exits cleanly without a boot store"
@@ -50,14 +50,14 @@ notify || fail "the notifier runs again"
 ! grep -q notification-send "$test_tmp/calls" || fail "a notice is shown only once"
 pass "a waiting notice is shown once"
 
-# A login that beats omarchy-boot-confirm, still queued behind
+# A login that beats fristad-boot-confirm, still queued behind
 # graphical.target, waits for the notice it writes.
 printf 'notice_id=8\nnotice_key=restoreFailed\nnotice_arg=why\n' >"$test_tmp/next-notice"
 echo 1 >"$test_tmp/queued"
 : >"$test_tmp/calls"
 notify || fail "the notifier waits for a queued confirm"
 grep -q 'notification-send.*boot.notice.restoreFailed' "$test_tmp/calls" || fail "the notice confirm writes after the login is shown" "$(cat "$test_tmp/calls")"
-pass "a login before omarchy-boot-confirm ran still gets this boot's notice"
+pass "a login before fristad-boot-confirm ran still gets this boot's notice"
 
 # The boot loader switch reports in the setup terminal it reopens, not here.
 printf 'notice_id=9\nnotice_key=finishInstallFailed\nnotice_arg=\n' >"$test_tmp/store/state"

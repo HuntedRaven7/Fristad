@@ -1,0 +1,283 @@
+list_file,package,category,status,source_assignment,notes
+omarchy-aarch64-apple.packages,omarchy-mac,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-aarch64-apple.packages,omarchy-mac-boot,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-aarch64-apple.packages,aurora-bless,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-aarch64-apple.packages,avd-fw,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-aarch64-apple.packages,libva-v4l2_request-avd,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-aarch64-apple.packages,widevine,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-aarch64-apple.packages,wf-recorder,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-gb10.packages,linux-omarchy-nvidia-open,omarchy-pkgs-only,stock-linux (#6); cut-arm (#13),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-aarch64-gb10.packages,nvidia-utils,Arch repo,cut-arm (#13),— (excluded from Fristad),upstream override: Arch extra/620.73.04-1 vs omarchy 620.85.02-2; in pkgs.omarchy.org (620.85.02-2)
+omarchy-aarch64-gb10.packages,libva-nvidia-driver,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-gb10.packages,nvidia-container-toolkit,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-gb10.packages,rdma-core,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-gb10.packages,nsight-compute,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-gb10.packages,nsight-systems,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-n1x.packages,linux-omarchy,omarchy-pkgs-only,stock-linux (#6); cut-arm (#13),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-aarch64-n1x.packages,linux-omarchy-headers,omarchy-pkgs-only,stock-linux (#6); cut-arm (#13),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-aarch64-n1x.packages,linux-omarchy-nvidia-open,omarchy-pkgs-only,stock-linux (#6); cut-arm (#13),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-aarch64-n1x.packages,nvidia-utils,Arch repo,cut-arm (#13),— (excluded from Fristad),upstream override: Arch extra/620.73.04-1 vs omarchy 620.85.02-2; in pkgs.omarchy.org (620.85.02-2)
+omarchy-aarch64-n1x.packages,libva-nvidia-driver,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-n1x.packages,nvidia-container-toolkit,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-n1x.packages,pciutils,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-qualcomm.packages,linux-firmware-qcom,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-qualcomm.packages,qcom-firmware-extract,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),in pkgs.omarchy.org (1-8)
+omarchy-aarch64-qualcomm.packages,systemd-ukify,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-qualcomm.packages,systemd-stub-omarchy,omarchy-pkgs-only,stock-linux (#6); cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-aarch64-qualcomm.packages,vulkan-freedreno,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64-qualcomm.packages,pipewire-libcamera,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64.packages,zram-generator,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64.packages,pipewire-jack,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-aarch64.packages,gst-plugin-pipewire,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-base.packages,adwaita-cursors,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,aether,AUR,cut-agent-layer (#13),— (excluded from Fristad),AUR 5.3.0-1; in pkgs.omarchy.org (5.3.0-2)
+omarchy-base.packages,alsa-utils,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,asdcontrol,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (1:0.6.0-3)
+omarchy-base.packages,avahi,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,base-devel,Arch repo,active,public Arch mirrors (core),
+omarchy-base.packages,bash-completion,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,bat,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,bluez,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,bluez-tools,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,bluez-utils,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,bolt,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,brightnessctl,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,btop,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,cliamp,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 3.1.0-1; in pkgs.omarchy.org (3.1.0-1)
+omarchy-base.packages,cmake,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,crun,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,cups,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,cups-filters,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,cups-pk-helper,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,ddcutil,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,disktree-bin,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 0.11.0-1; in pkgs.omarchy.org (0.11.0-3)
+omarchy-base.packages,docker,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,docker-buildx,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,docker-compose,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,dosfstools,Arch repo,active,public Arch mirrors (core),
+omarchy-base.packages,dotnet-runtime,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,exfatprogs,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,expac,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,eza,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fakeroot,Arch repo,active,public Arch mirrors (core),
+omarchy-base.packages,fantasi,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (0.3.4-1)
+omarchy-base.packages,fastfetch,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fcitx5,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fcitx5-chewing,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fcitx5-chinese-addons,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fcitx5-gtk,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fcitx5-hangul,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fcitx5-mozc,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fcitx5-qt,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fcitx5-table-extra,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fd,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,ffmpeg,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,ffmpegthumbnailer,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,flowtunes,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (0.4.1-1)
+omarchy-base.packages,folio,AUR,dropped-oma (#4),— (excluded from Fristad),AUR 25.02-1; in pkgs.omarchy.org (0.8.7-1)
+omarchy-base.packages,fontconfig,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,foot,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,fzf,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,ghostscript,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,git,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,gliff,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (0.5.3-1)
+omarchy-base.packages,gnome-keyring,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,gnome-themes-extra,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,google-chrome,Flatpak,active,Flathub preinstall: com.google.Chrome,AUR 159.0.8154.112-1; in pkgs.omarchy.org (159.0.8154.112-1)
+omarchy-base.packages,greetd,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.10.3-2 vs omarchy 0.10.3-2.1; in pkgs.omarchy.org (0.10.3-2.1)
+omarchy-base.packages,grim,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,gpu-screen-recorder,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,gum,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,gvfs-mtp,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,gvfs-nfs,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,gvfs-smb,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,herdr,AUR,cut-agent-layer (#13),— (excluded from Fristad),AUR 0.9.5-1; in pkgs.omarchy.org (0.9.5-1)
+omarchy-base.packages,hype,AUR,dropped-oma (#4),— (excluded from Fristad),AUR 2.0.4-1; in pkgs.omarchy.org (0.7.1-2)
+omarchy-base.packages,hyprland,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.57.2-2 vs omarchy 0.57.2-12.1; in pkgs.omarchy.org (0.57.2-12.1)
+omarchy-base.packages,hyprland-guiutils,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,hyprland-preview-share-picker,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (0.3.1.r3.g90ee200-1)
+omarchy-base.packages,hyprpicker,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,hyprsunset,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,imagemagick,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,inetutils,Arch repo,active,public Arch mirrors (core),
+omarchy-base.packages,inotify-tools,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,inxi,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,networkmanager,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,jq,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,kernel-modules-hook,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,kmscon,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/10.1.0-1 vs omarchy 10.1.3-2; in pkgs.omarchy.org (10.1.3-2)
+omarchy-base.packages,lazygit,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,less,Arch repo,active,public Arch mirrors (core),
+omarchy-base.packages,libsecret,Arch repo,active,public Arch mirrors (core),
+omarchy-base.packages,libvips,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,libyaml,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,libreoffice-fresh,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,localsend,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 1.19.1-1; in pkgs.omarchy.org (1.19.1-1)
+omarchy-base.packages,lua51,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,luarocks,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,man-db,Arch repo,active,public Arch mirrors (core),
+omarchy-base.packages,maplemono-nf-cn-basic,omarchy-pkgs-only,cut-china-i18n (#13),— (excluded from Fristad),in pkgs.omarchy.org (7.9-1)
+omarchy-base.packages,mariadb-libs,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,mise-bin,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 2026.12.21-1; in pkgs.omarchy.org (2026.12.20-1)
+omarchy-base.packages,monologue,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (0.4.1-1)
+omarchy-base.packages,gnome-disk-utility,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,nodejs,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,noto-fonts,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,noto-fonts-cjk-vf,AUR,cut-china-i18n (#13),— (excluded from Fristad),AUR 20220126-5; in pkgs.omarchy.org (2.004-1)
+omarchy-base.packages,noto-fonts-emoji,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,nss-mdns,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,nvim,Arch repo (virtual),active,public Arch mirrors (extra/neovim (provides nvim)),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-base.packages,obsidian,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,omacalc,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (0.4.2-1)
+omarchy-base.packages,omacut,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (0.8.4-1)
+omarchy-base.packages,omaview,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (0.1.2-1)
+omarchy-base.packages,omawrite,AUR,dropped-oma (#4),— (excluded from Fristad),AUR 0.5.0-1; in pkgs.omarchy.org (0.7.9-1)
+omarchy-base.packages,omarchy-boot-secure,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (1.1.9-1)
+omarchy-base.packages,omarchy-nvim,omarchy-pkgs-only,upstream-omarchy-asset (#5/#10),— (excluded from Fristad),in pkgs.omarchy.org (2026.9.21-8)
+omarchy-base.packages,omarchy-hyprland-titlebars,omarchy-pkgs-only,upstream-omarchy-asset (#5/#10),— (excluded from Fristad),in pkgs.omarchy.org (0.7.4-1.1)
+omarchy-base.packages,omarchy-local-ai,omarchy-pkgs-only,cut-agent-layer (#13),— (excluded from Fristad),in pkgs.omarchy.org (0.22.0-1)
+omarchy-base.packages,omarchy-power-profiles-daemon,omarchy-pkgs-only,arm-only-package (#13),— (excluded from Fristad),in pkgs.omarchy.org (0.30-10)
+omarchy-base.packages,omarchy-screensaver,omarchy-pkgs-only,upstream-omarchy-asset (#5/#10),— (excluded from Fristad),in pkgs.omarchy.org (1.3.1-1)
+omarchy-base.packages,omarchy-themes-intros,omarchy-pkgs-only,upstream-omarchy-asset (#5/#10),— (excluded from Fristad),in pkgs.omarchy.org (2026.12.03-1)
+omarchy-base.packages,omarchy-themes-loops,omarchy-pkgs-only,upstream-omarchy-asset (#5/#10),— (excluded from Fristad),in pkgs.omarchy.org (2026.11.30-1)
+omarchy-base.packages,omasnap,AUR,dropped-oma (#4),— (excluded from Fristad),AUR 1.27.0-1; in pkgs.omarchy.org (1.27.0-1)
+omarchy-base.packages,owe,AUR,upstream-omarchy-asset (#5/#10),— (excluded from Fristad),AUR 0.2.10-1; in pkgs.omarchy.org (0.2.20-2)
+omarchy-base.packages,pacman-contrib,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,pamixer,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,papers,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,pi-coding-agent,AUR,cut-agent-layer (#13),— (excluded from Fristad),AUR 1.12.0-2; in pkgs.omarchy.org (1.12.0-1)
+omarchy-base.packages,pinta,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,plain,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (0.4.2-1)
+omarchy-base.packages,playwright-cli,AUR,cut-agent-layer (#13),— (excluded from Fristad),AUR 0.1.27-1; in pkgs.omarchy.org (0.1.27-1)
+omarchy-base.packages,plocate,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,plymouth,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,podman,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,postgresql-libs,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,python-gobject,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,python-poetry-core,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,qt6-base,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,qt6-declarative,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,qt6-multimedia,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,qt6-svg,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,qt6-wayland,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,qtengine,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 0.2.4-1; in pkgs.omarchy.org (0.2.4-10)
+omarchy-base.packages,ttfx,AUR,dropped-oma (#4),— (excluded from Fristad),AUR 0.5.1-1; in pkgs.omarchy.org (0.5.1-2)
+omarchy-base.packages,qemu-user-static-binfmt,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,qrencode,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,qt6-imageformats,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,quickshell,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.3.2-1 vs omarchy 0.3.2.r7.g2b4501a-15; in pkgs.omarchy.org (0.3.2.r7.g2b4501a-15)
+omarchy-base.packages,ripgrep,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,rtkit,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,ruby,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,seatd,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,signed,AUR,dropped-oma (#4),— (excluded from Fristad),AUR 0.3.2-1; in pkgs.omarchy.org (0.3.2-4)
+omarchy-base.packages,slurp,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,socat,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,starship,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,superwhisper-bin,omarchy-pkgs-only,cut-agent-layer (#13),— (excluded from Fristad),in pkgs.omarchy.org (1:1.5.1-1)
+omarchy-base.packages,sway,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,system-config-printer,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,terminus-font,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,tesseract,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,tesseract-data-eng,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,tldr,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,tree-sitter-cli,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,tmux,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,tobi-try,omarchy-pkgs-only,cut-agent-layer (#13),— (excluded from Fristad),in pkgs.omarchy.org (1.10.1-3)
+omarchy-base.packages,ttf-jetbrains-mono-nerd-basic,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (3.5.1-2)
+omarchy-base.packages,tzupdate,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 3.1.0-1; in pkgs.omarchy.org (3.1.0-3)
+omarchy-base.packages,udisks2,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,ufw,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,ufw-docker,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 251123-1; in pkgs.omarchy.org (251123-2)
+omarchy-base.packages,unzip,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,usage,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,uv,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,uwsm,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,vi,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 1:070224-9; in pkgs.omarchy.org (1:070224-9)
+omarchy-base.packages,whois,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,wireless-regdb,Arch repo,active,public Arch mirrors (core),
+omarchy-base.packages,wireplumber,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,wl-clipboard,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,wlroots0.20,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.20.2-1 vs omarchy 0.20.2-1.2; in pkgs.omarchy.org (0.20.2-1.2)
+omarchy-base.packages,wtype,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,woff2-font-awesome,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,xdg-desktop-portal-gtk,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,xdg-desktop-portal-hyprland,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,xdg-terminal-exec,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,xdg-user-dirs,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,xorg-xrandr,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,yay,AUR,replaced-by-paru (#6),— (excluded from Fristad),AUR 13.1.1-1; in pkgs.omarchy.org (13.1.0-1)
+omarchy-base.packages,yt-dlp,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/2026.11.23-1 vs omarchy 2026.12.12-1; in pkgs.omarchy.org (2026.12.12-1)
+omarchy-base.packages,zbar,Arch repo,active,public Arch mirrors (extra),
+omarchy-base.packages,zoxide,Arch repo,active,public Arch mirrors (extra),
+omarchy-other-aarch64.packages,vulkan-panfrost,Arch repo,cut-arm (#13),— (excluded from Fristad),
+omarchy-other-aarch64.packages,iptsd,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,microsoft-surface-pro-11-sensors,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,microsoft-surface-pro-11-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,microsoft-surface-snapdragon-addresses,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,microsoft-surface-laptop-7-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,microsoft-surface-laptop-8-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,microsoft-surface-pro-12th-edition-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,samsung-galaxy-book4-edge-14-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,raspberry-pi-4-bluetooth-firmware,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,acer-aspire-16-ai-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,hp-omnibook-3-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,hp-omnibook-3-16-ct0-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,hp-omnibook-ultra-14-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,hp-omnibook-ultra-14-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,anduril-bluechip-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,asus-proart-p14-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,asus-proart-p16-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,asus-proart-pz13-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,asus-zenbook-a16-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,asus-zenbook-14-ux3480qa-audio,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,asus-zenbook-a14-ux3407na-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,asus-zenbook-a16-firmware,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other-aarch64.packages,asus-zenbook-a16-support,omarchy-pkgs-only,cut-arm (#13),— (excluded from Fristad),not in x86_64 pkgs.omarchy.org; ARM/family repo or upstream-only
+omarchy-other.packages,intel-media-driver,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/26.3.5-1 vs omarchy 26.3.5-1.1; in pkgs.omarchy.org (26.3.5-1.1)
+omarchy-other.packages,libva-intel-driver,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,libva-nvidia-driver,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,libvpl,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,vpl-gpu-rt,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,vulkan-intel,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,vulkan-radeon,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,amdsmi,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,rocminfo,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,rocm-smi-lib,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,linux-omarchy-nvidia-open,omarchy-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-other.packages,nvidia-utils,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/620.73.04-1 vs omarchy 620.85.02-2; in pkgs.omarchy.org (620.85.02-2)
+omarchy-other.packages,linux-omarchy-nvidia-580xx,omarchy-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-other.packages,nvidia-580xx-dkms,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 580.196.11-3; in pkgs.omarchy.org (580.196.11-4)
+omarchy-other.packages,nvidia-580xx-utils,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 580.196.11-3; in pkgs.omarchy.org (580.196.11-4)
+omarchy-other.packages,nvidia-container-toolkit,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,intel-lpmd,Arch repo,active,PENDING BLOCKER: stock Arch build vs Gems-patched build,upstream override: Arch extra/0.1.0-4 vs omarchy 0.1.1.r0.gb35a559-2; in pkgs.omarchy.org (0.1.1.r0.gb35a559-2)
+omarchy-other.packages,thermald,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,sof-firmware,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,intel-ipu7-camera,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (1.0.6-7)
+omarchy-other.packages,intel-ipu7-drivers-dkms,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (1.0.6-7)
+omarchy-other.packages,linux-omarchy-ipu7,omarchy-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-other.packages,lsp-plugins-lv2,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,pipewire-libcamera,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,linux-omarchy-v4l2loopback,omarchy-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-other.packages,v4l2loopback-dkms,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,v4l2loopback-utils,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,v4l2-relayd,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 0.2.0-1; in pkgs.omarchy.org (0.2.0-4)
+omarchy-other.packages,ath12k-board-fallback,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (1-5)
+omarchy-other.packages,broadcom-wl-dkms,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,apple-bcm-firmware-fetcher,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (1-2)
+omarchy-other.packages,apple-t2-audio-config,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (0.4.r21.ga973d53-2)
+omarchy-other.packages,linux-t2,omarchy-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.6.arch1-5)
+omarchy-other.packages,linux-t2-headers,omarchy-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.6.arch1-5)
+omarchy-other.packages,t2fanrd,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (r21.01df44d-2)
+omarchy-other.packages,facetimehd-dkms,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 0.7.2-1; in pkgs.omarchy.org (0.7.2.r61.g4159eef-1)
+omarchy-other.packages,facetimehd-firmware-fetcher,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (1-3)
+omarchy-other.packages,macbook12-spi-driver-dkms,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 0+git.315-1; in pkgs.omarchy.org (0+git.315-2)
+omarchy-other.packages,asusctl,Arch repo,active,public Arch mirrors (extra),
+omarchy-other.packages,dell-xps-touchpad-haptics,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (1.0.0-8)
+omarchy-other.packages,qmk-hid,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from omarchy-pkgs),AUR 0.1.11-3; in pkgs.omarchy.org (0.1.13-2)
+omarchy-other.packages,linux-omarchy-openrazer,omarchy-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-other.packages,openrazer-driver,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (3.12.5.20261128-1)
+omarchy-other.packages,linux-omarchy-xpadneo,omarchy-pkgs-only,stock-linux (#6),— (excluded from Fristad),in pkgs.omarchy.org (1:7.3.11-1)
+omarchy-other.packages,xpadneo,omarchy-pkgs-only,active,Gems: adapt PKGBUILD from omacom/omarchy-pkgs,in pkgs.omarchy.org (0.10.5-2)
+omarchy-other.packages,linux-firmware-marvell,Arch repo,active,public Arch mirrors (core),
+omarchy-x86_64-only.packages,omarchy-boot-secure,omarchy-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.omarchy.org (1.1.9-1)

@@ -1,0 +1,8 @@
+[Unit]
+Description=Publish Fristad boot images and snapshot boot entries
+RequiresMountsFor=/var/lib/fristad/boot /boot /efi
+ConditionPathExists=/var/lib/fristad/boot/state
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/fristad-boot-sync sync

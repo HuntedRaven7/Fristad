@@ -1,4 +1,4 @@
 cat <<EOF |
-command=$HOME/.local/share/omarchy/bin/example
+command=$HOME/.local/share/fristad/bin/example
 EOF
-  sudo tee /etc/omarchy/example.conf
+  sudo tee /etc/fristad/example.conf

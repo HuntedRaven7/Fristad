@@ -5,38 +5,38 @@ source "$(dirname "$0")/base-test.sh"
 require_command jq
 
 TEST_HOME=$(mktemp -d)
-FAKE_OMARCHY=$(mktemp -d)
-trap 'rm -rf "$TEST_HOME" "$FAKE_OMARCHY"' EXIT
+FAKE_FRISTAD=$(mktemp -d)
+trap 'rm -rf "$TEST_HOME" "$FAKE_FRISTAD"' EXIT
 
-mkdir -p "$FAKE_OMARCHY/bin"
+mkdir -p "$FAKE_FRISTAD/bin"
 
-cat >"$FAKE_OMARCHY/bin/omarchy-agent-usage-good" <<'EOF'
+cat >"$FAKE_FRISTAD/bin/fristad-agent-usage-good" <<'EOF'
 #!/bin/bash
 echo '{"schemaVersion":1,"id":"good","name":"Good Agent","totalPrompts":3}'
 EOF
 
-cat >"$FAKE_OMARCHY/bin/omarchy-agent-usage-noisy" <<'EOF'
+cat >"$FAKE_FRISTAD/bin/fristad-agent-usage-noisy" <<'EOF'
 #!/bin/bash
 echo "this is not json"
 EOF
 
-cat >"$FAKE_OMARCHY/bin/omarchy-agent-usage-skipped" <<'EOF'
+cat >"$FAKE_FRISTAD/bin/fristad-agent-usage-skipped" <<'EOF'
 #!/bin/bash
 echo '{"id":"skipped"}'
 EOF
 
 # The updater itself lives in the same namespace as the collectors it globs.
-cat >"$FAKE_OMARCHY/bin/omarchy-agent-usage-update" <<'EOF'
+cat >"$FAKE_FRISTAD/bin/fristad-agent-usage-update" <<'EOF'
 #!/bin/bash
 echo '{"id":"update"}'
 EOF
 
-chmod +x "$FAKE_OMARCHY/bin/"omarchy-agent-usage-*
+chmod +x "$FAKE_FRISTAD/bin/"fristad-agent-usage-*
 
-usage_dir="$TEST_HOME/.local/state/omarchy/agents/usage"
+usage_dir="$TEST_HOME/.local/state/fristad/agents/usage"
 
-HOME="$TEST_HOME" OMARCHY_PATH="$FAKE_OMARCHY" XDG_STATE_HOME="" \
-  "$ROOT/bin/omarchy-agent-usage-update" --except skipped 2>/dev/null && fail "update reports a failing collector"
+HOME="$TEST_HOME" FRISTAD_PATH="$FAKE_FRISTAD" XDG_STATE_HOME="" \
+  "$ROOT/bin/fristad-agent-usage-update" --except skipped 2>/dev/null && fail "update reports a failing collector"
 pass "update reports a failing collector"
 
 [[ $(jq -r '.name' "$usage_dir/good.json") == "Good Agent" ]] ||
@@ -55,8 +55,8 @@ pass "update skips agents excluded with --except"
   fail "update does not treat itself as a collector"
 pass "update does not treat itself as a collector"
 
-HOME="$TEST_HOME" OMARCHY_PATH="$FAKE_OMARCHY" XDG_STATE_HOME="" \
-  "$ROOT/bin/omarchy-agent-usage-update" skipped 2>/dev/null ||
+HOME="$TEST_HOME" FRISTAD_PATH="$FAKE_FRISTAD" XDG_STATE_HOME="" \
+  "$ROOT/bin/fristad-agent-usage-update" skipped 2>/dev/null ||
   fail "update succeeds when the requested collectors all pass"
 pass "update succeeds when the requested collectors all pass"
 
@@ -65,8 +65,8 @@ pass "update succeeds when the requested collectors all pass"
 pass "update with agent arguments only runs the named collectors"
 
 rm -rf "$usage_dir"
-if output=$(HOME="$TEST_HOME" OMARCHY_PATH="$FAKE_OMARCHY" XDG_STATE_HOME="" \
-  "$ROOT/bin/omarchy-agent-usage-update" --except '' 2>&1); then
+if output=$(HOME="$TEST_HOME" FRISTAD_PATH="$FAKE_FRISTAD" XDG_STATE_HOME="" \
+  "$ROOT/bin/fristad-agent-usage-update" --except '' 2>&1); then
   fail "update refuses an empty --except"
 fi
 [[ $output == "--except needs an agent" && ! -e $usage_dir/good.json ]] ||
@@ -78,7 +78,7 @@ pass "update refuses an empty --except before collecting anything"
 POOL="$TEST_HOME/pool"
 mkdir -p "$POOL/bin" "$POOL/running"
 for i in 1 2 3 4 5 6; do
-  cat >"$POOL/bin/omarchy-agent-usage-slow$i" <<COLLECTOR
+  cat >"$POOL/bin/fristad-agent-usage-slow$i" <<COLLECTOR
 #!/bin/bash
 touch "$POOL/running/\$\$"
 ls "$POOL/running" | wc -l >>"$POOL/counts"
@@ -88,11 +88,11 @@ rm "$POOL/running/\$\$"
 echo '{"id":"slow$i"}'
 COLLECTOR
 done
-chmod +x "$POOL/bin/"omarchy-agent-usage-*
+chmod +x "$POOL/bin/"fristad-agent-usage-*
 
 rm -rf "$usage_dir"
-HOME="$TEST_HOME" OMARCHY_PATH="$POOL" XDG_STATE_HOME="" \
-  "$ROOT/bin/omarchy-agent-usage-update" 2>/dev/null &&
+HOME="$TEST_HOME" FRISTAD_PATH="$POOL" XDG_STATE_HOME="" \
+  "$ROOT/bin/fristad-agent-usage-update" 2>/dev/null &&
   fail "update reports a collector that failed while others waited their turn"
 most=$(sort -n "$POOL/counts" | tail -1)
 written=$(find "$usage_dir" -name 'slow*.json' | wc -l)
@@ -100,8 +100,8 @@ written=$(find "$usage_dir" -name 'slow*.json' | wc -l)
   fail "update runs two collectors at a time and still runs them all" "most at once: $most, records: $written"
 pass "update runs two collectors at a time and still runs them all"
 
-HOME="$TEST_HOME" OMARCHY_PATH="$POOL" XDG_STATE_HOME="" \
-  "$ROOT/bin/omarchy-agent-usage-update" --except slow1 2>/dev/null ||
+HOME="$TEST_HOME" FRISTAD_PATH="$POOL" XDG_STATE_HOME="" \
+  "$ROOT/bin/fristad-agent-usage-update" --except slow1 2>/dev/null ||
   fail "update succeeds when every collector that waited its turn passed"
 pass "update succeeds when every collector that waited its turn passed"
 
@@ -109,23 +109,23 @@ pass "update succeeds when every collector that waited its turn passed"
 # do the scanning, so they have to inherit that.
 IDLE="$TEST_HOME/idle"
 mkdir -p "$IDLE/bin"
-cat >"$IDLE/bin/omarchy-agent-usage-idle" <<COLLECTOR
+cat >"$IDLE/bin/fristad-agent-usage-idle" <<COLLECTOR
 #!/bin/bash
 chrt -p \$\$ >"$IDLE/cpu"
 ionice -p \$\$ >"$IDLE/io"
 echo '{"id":"idle"}'
 COLLECTOR
 # The alert after them holds the lock account commands wait on, so it must not.
-cat >"$IDLE/bin/omarchy-agent-account-state" <<STATE
+cat >"$IDLE/bin/fristad-agent-account-state" <<STATE
 #!/bin/bash
 chrt -p \$\$ >"$IDLE/\$1"
 STATE
 chmod +x "$IDLE/bin/"*
-mkdir -p "$TEST_HOME/.local/state/omarchy/agents/accounts"
-touch "$TEST_HOME/.local/state/omarchy/agents/accounts/claude.json"
+mkdir -p "$TEST_HOME/.local/state/fristad/agents/accounts"
+touch "$TEST_HOME/.local/state/fristad/agents/accounts/claude.json"
 
-HOME="$TEST_HOME" OMARCHY_PATH="$IDLE" XDG_STATE_HOME="" \
-  "$ROOT/bin/omarchy-agent-usage-update" 2>/dev/null ||
+HOME="$TEST_HOME" FRISTAD_PATH="$IDLE" XDG_STATE_HOME="" \
+  "$ROOT/bin/fristad-agent-usage-update" 2>/dev/null ||
   fail "update runs a collector at idle priority"
 [[ $(<"$IDLE/cpu") == *SCHED_IDLE* && $(<"$IDLE/io") == idle* ]] ||
   fail "update runs its collectors at idle CPU and I/O priority" "$(<"$IDLE/cpu") / $(<"$IDLE/io")"

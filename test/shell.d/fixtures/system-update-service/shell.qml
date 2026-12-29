@@ -5,10 +5,10 @@ import Quickshell.Io
 ShellRoot {
   id: root
 
-  readonly property string resultPath: Quickshell.env("OMARCHY_QML_TEST_RESULT")
-  readonly property string rootPath: Quickshell.env("OMARCHY_PATH")
-  readonly property string callsPath: Quickshell.env("OMARCHY_QML_TEST_CALLS")
-  readonly property string gatePath: Quickshell.env("OMARCHY_QML_TEST_HOLD_GATE")
+  readonly property string resultPath: Quickshell.env("FRISTAD_QML_TEST_RESULT")
+  readonly property string rootPath: Quickshell.env("FRISTAD_PATH")
+  readonly property string callsPath: Quickshell.env("FRISTAD_QML_TEST_CALLS")
+  readonly property string gatePath: Quickshell.env("FRISTAD_QML_TEST_HOLD_GATE")
 
   property var failures: []
   property var service: null
@@ -83,18 +83,18 @@ ShellRoot {
     id: mockPluginRegistry
     property bool inBarState: false
     function inBar(id) {
-      return id === "omarchy.system-update" && inBarState
+      return id === "fristad.system-update" && inBarState
     }
   }
 
   QtObject {
     id: mockShell
     property var pluginRegistry: mockPluginRegistry
-    property string defaultBarId: "omarchy.bar"
-    property string activeBarId: "omarchy.bar"
+    property string defaultBarId: "fristad.bar"
+    property string activeBarId: "fristad.bar"
     property var shellConfig: ({ version: 1, rev: 0 })
     function firstPartyServiceFor(id) {
-      return id === "omarchy.system-update" ? root.service : null
+      return id === "fristad.system-update" ? root.service : null
     }
   }
 
@@ -102,7 +102,7 @@ ShellRoot {
     id: mockBar
     property bool vertical: false
     property int barSize: 26
-    property string omarchyPath: root.rootPath
+    property string fristadPath: root.rootPath
     property string fontFamily: "monospace"
     property color foreground: "white"
     property color barForeground: "white"

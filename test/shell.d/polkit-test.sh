@@ -83,17 +83,17 @@ assertEqual(polkit.expectedLabel(cutPrompt, { program: longLine, label: 'Claude 
 assertEqual(polkit.expectedLabel("Authentication is needed to run `/usr/bin/pacman -S valkey' as the super user", { program: 'pacman -S valkey', label: 'Install Valkey', until: 1000 }, 500), 'Install Valkey', 'a bare program name matches the resolved path in the prompt')
 assertEqual(polkit.expectedLabel("Authentication is needed to run `/usr/bin/unpacman -S valkey' as the super user", { program: 'pacman -S valkey', label: 'Install Valkey', until: 1000 }, 500), '', 'a bare program name does not match a different program suffix')
 assertEqual(polkit.expectedLabel("Authentication is needed to run `/usr/bin/echo /usr/bin/pacman -S valkey' as the super user", { program: 'pacman -S valkey', label: 'Install Valkey', until: 1000 }, 500), '', 'a bare program name does not match when appearing inside arguments')
-const longExe = '/usr/share/omarchy/bin/omarchy-setup-security-fingerprint-enroll enroll right-index-finger'
+const longExe = '/usr/share/fristad/bin/fristad-setup-security-fingerprint-enroll enroll right-index-finger'
 const cutExePrompt = "Authentication is needed to run `" + longExe.slice(0, 38) + ' ... ' + longExe.slice(-37) + "' as the super user"
 assertEqual(
-  polkit.expectedLabel(cutExePrompt, { program: 'omarchy-setup-security-fingerprint-enroll enroll right-index-finger', label: 'Set up fingerprint authentication', until: 1000 }, 500),
+  polkit.expectedLabel(cutExePrompt, { program: 'fristad-setup-security-fingerprint-enroll enroll right-index-finger', label: 'Set up fingerprint authentication', until: 1000 }, 500),
   'Set up fingerprint authentication',
   'a bare program name matches even when pkexec cuts inside the executable name'
 )
-const badPrefixExe = '/usr/share/omarchy/bin/unomarchy-setup-security-fingerprint-enroll enroll right-index-finger'
+const badPrefixExe = '/usr/share/fristad/bin/unfristad-setup-security-fingerprint-enroll enroll right-index-finger'
 const cutBadPrefixPrompt = "Authentication is needed to run `" + badPrefixExe.slice(0, 38) + ' ... ' + badPrefixExe.slice(-37) + "' as the super user"
 assertEqual(
-  polkit.expectedLabel(cutBadPrefixPrompt, { program: 'omarchy-setup-security-fingerprint-enroll enroll right-index-finger', label: 'Set up fingerprint authentication', until: 1000 }, 500),
+  polkit.expectedLabel(cutBadPrefixPrompt, { program: 'fristad-setup-security-fingerprint-enroll enroll right-index-finger', label: 'Set up fingerprint authentication', until: 1000 }, 500),
   '',
   'a bare program name cut inside the executable still rejects a different program prefix'
 )
@@ -114,7 +114,7 @@ auth include system-auth
 )
 assert(
   polkit.fingerprintConfiguredFromPamConfig(`
-auth [success=1 default=ignore] pam_exec.so quiet /usr/bin/omarchy-hw-laptop-closed
+auth [success=1 default=ignore] pam_exec.so quiet /usr/bin/fristad-hw-laptop-closed
 auth sufficient pam_fprintd.so
 auth required pam_unix.so
 `),
@@ -291,7 +291,7 @@ const makeScope = () => {
 }
 JS
 
-# requester.py finds the agent a pkexec prompt comes from in OMARCHY_PROC_ROOT:
+# requester.py finds the agent a pkexec prompt comes from in FRISTAD_PROC_ROOT:
 # this user's pkexec running the prompt's command line, then up its parents.
 uid=$(id -u)
 proc_dir=$(mktemp -d)
@@ -309,7 +309,7 @@ fake_process() { # pid ppid comm uid [arguments...]
 }
 
 requester() {
-  OMARCHY_PROC_ROOT="$proc_dir" python3 "$ROOT/shell/plugins/polkit/requester.py" "$1"
+  FRISTAD_PROC_ROOT="$proc_dir" python3 "$ROOT/shell/plugins/polkit/requester.py" "$1"
 }
 
 long=(/usr/bin/pacman -S --noconfirm valkey redis-cli sidekiq-dashboard postgresql-libs)

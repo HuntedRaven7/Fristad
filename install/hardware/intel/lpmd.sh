@@ -2,23 +2,23 @@
 # Supported models: Alder Lake (151/154), Meteor Lake (170/172), Arrow Lake-U/H (181/197),
 # Raptor Lake (183/186/191), Lunar Lake (189), Panther Lake (204), Wildcat Lake (213)
 
-if omarchy-hw-intel && omarchy-battery-present; then
+if fristad-hw-intel && fristad-battery-present; then
   cpu_model=$(grep -m1 "^model\s*:" /proc/cpuinfo 2>/dev/null | cut -d: -f2 | tr -d ' ')
   if [[ $cpu_model =~ ^(151|154|170|172|181|183|186|189|191|197|204|213)$ ]]; then
-    if [[ -n ${OMARCHY_PKG_QUEUE_FILE:-} && -n ${OMARCHY_SERVICE_QUEUE_FILE:-} ]]; then
-      OMARCHY_PKG_DEFER=1 omarchy-pkg-add intel-lpmd
-      printf '%s\n' intel_lpmd.service >>"$OMARCHY_SERVICE_QUEUE_FILE"
+    if [[ -n ${FRISTAD_PKG_QUEUE_FILE:-} && -n ${FRISTAD_SERVICE_QUEUE_FILE:-} ]]; then
+      FRISTAD_PKG_DEFER=1 fristad-pkg-add intel-lpmd
+      printf '%s\n' intel_lpmd.service >>"$FRISTAD_SERVICE_QUEUE_FILE"
     else
-      omarchy-pkg-add intel-lpmd
+      fristad-pkg-add intel-lpmd
       sudo systemctl enable intel_lpmd.service
     fi
 
     # Models whose intel_lpmd config uses Mode=0 cgroup confinement can pin the
     # post-wake burst onto LP-E cores while the freshly resumed system still
     # reads as idle. Lunar Lake (189) switched to Mode=-1 in intel-lpmd
-    # 0.1.1.r0.gb35a559-1 (omacom/omarchy-pkgs#5662), and Arrow Lake-H (197),
+    # 0.1.1.r0.gb35a559-1 (HuntedRaven7/gems#5662), and Arrow Lake-H (197),
     # Panther Lake (204), and Wildcat Lake (213) switched to Mode=-1 in
-    # 0.1.1.r0.gb35a559-2 (omacom/omarchy-pkgs#5673). Keep installing the hook
+    # 0.1.1.r0.gb35a559-2 (HuntedRaven7/gems#5673). Keep installing the hook
     # only if a custom override or non--1 Mode is present, or a deferred install
     # still selects an older package on rc or stable.
     install_wake_boost=false
@@ -66,22 +66,22 @@ if omarchy-hw-intel && omarchy-battery-present; then
     fi
 
     if [[ $install_wake_boost == "true" ]]; then
-      install -Dm755 "$OMARCHY_PATH/default/systemd/system-sleep/omarchy-intel-lpmd-wake-boost" \
-        /usr/lib/systemd/system-sleep/omarchy-intel-lpmd-wake-boost
+      install -Dm755 "$FRISTAD_PATH/default/systemd/system-sleep/fristad-intel-lpmd-wake-boost" \
+        /usr/lib/systemd/system-sleep/fristad-intel-lpmd-wake-boost
     fi
 
     # Upstream intel-lpmd ships Meteor Lake-L/P/U/H (F6_M170) disabled by default
     # (BalancedDef=-1, PowersaverDef=-1); model 172 (Meteor Lake-S) has no F6_M172
     # upstream WLT Proxy profile and is left untouched. Point intel_lpmd at
-    # /etc/intel_lpmd/omarchy-mtl.xml (Mode=-1, BalancedDef=0, PowersaverDef=0)
+    # /etc/intel_lpmd/fristad-mtl.xml (Mode=-1, BalancedDef=0, PowersaverDef=0)
     # via -c so package upgrades never overwrite it and all TDP SKUs use it.
     # Flags mirror upstream intel_lpmd.service (--systemd --dbus-enable).
     if [[ $cpu_model == "170" ]]; then
       mkdir -p /etc/systemd/system/intel_lpmd.service.d
-      cat >/etc/systemd/system/intel_lpmd.service.d/10-omarchy-mtl.conf <<'CONF'
+      cat >/etc/systemd/system/intel_lpmd.service.d/10-fristad-mtl.conf <<'CONF'
 [Service]
 ExecStart=
-ExecStart=/usr/bin/intel_lpmd --systemd --dbus-enable -c /etc/intel_lpmd/omarchy-mtl.xml
+ExecStart=/usr/bin/intel_lpmd --systemd --dbus-enable -c /etc/intel_lpmd/fristad-mtl.xml
 CONF
     fi
   fi

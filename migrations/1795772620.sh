@@ -1,6 +1,6 @@
 echo "Install and enable intel-lpmd on Arrow Lake-U and Wildcat Lake Intel laptops"
 
-if ! omarchy-hw-intel || ! omarchy-battery-present; then
+if ! fristad-hw-intel || ! fristad-battery-present; then
   exit 0
 fi
 
@@ -9,7 +9,7 @@ if [[ ! $cpu_model =~ ^(181|213)$ ]]; then
   exit 0
 fi
 
-omarchy-pkg-add intel-lpmd
+fristad-pkg-add intel-lpmd
 
 if ! systemctl is-enabled --quiet intel_lpmd.service 2>/dev/null ||
   ! systemctl is-active --quiet intel_lpmd.service 2>/dev/null; then

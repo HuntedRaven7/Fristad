@@ -4,8 +4,8 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-boot-backend names the loader whose boot images Omarchy keeps: the
-# switch's phase once there is one, omarchy-boot-systemd on a machine installed
+# fristad-boot-backend names the loader whose boot images Fristad keeps: the
+# switch's phase once there is one, fristad-boot-systemd on a machine installed
 # with systemd-boot, and Limine's entry tool otherwise.
 
 tmp=$(mktemp -d)
@@ -15,14 +15,14 @@ mkdir -p "$tmp/bin" "$tmp/sys" "$tmp/store"
 for tool in bash cat sed tail; do
   ln -s "$(command -v "$tool")" "$tmp/sys/$tool"
 done
-ln -s "$ROOT/bin/omarchy-cmd-present" "$tmp/sys/omarchy-cmd-present"
+ln -s "$ROOT/bin/fristad-cmd-present" "$tmp/sys/fristad-cmd-present"
 # Not an Apple Silicon Mac, until the Mac case below says otherwise.
-printf '#!/bin/bash\nexit 1\n' >"$tmp/bin/omarchy-hw-aarch64-apple"
-chmod +x "$tmp/bin/omarchy-hw-aarch64-apple"
+printf '#!/bin/bash\nexit 1\n' >"$tmp/bin/fristad-hw-aarch64-apple"
+chmod +x "$tmp/bin/fristad-hw-aarch64-apple"
 
 backend() {
-  env PATH="$tmp/bin:$tmp/sys" OMARCHY_BOOT_STORE="$tmp/store" \
-    OMARCHY_BOOT_SYSTEMD_MARKER="$tmp/marker" "$ROOT/bin/omarchy-boot-backend" "$@" | paste -sd' ' -
+  env PATH="$tmp/bin:$tmp/sys" FRISTAD_BOOT_STORE="$tmp/store" \
+    FRISTAD_BOOT_SYSTEMD_MARKER="$tmp/marker" "$ROOT/bin/fristad-boot-backend" "$@" | paste -sd' ' -
 }
 
 [[ $(backend) == none ]] || fail "a machine with no boot tooling has none" "$(backend)"
@@ -46,15 +46,15 @@ rm "$tmp/store/state"
 
 # An Apple Silicon Mac has Limine's tools from its boot package, and boots
 # Limine only once it carries the gate marker.
-printf '#!/bin/bash\nexit 0\n' >"$tmp/bin/omarchy-hw-aarch64-apple"
-chmod +x "$tmp/bin/omarchy-hw-aarch64-apple"
-[[ $(OMARCHY_LIMINE_GATE="$tmp/limine.enabled" backend) == none ]] ||
-  fail "a Mac that has not activated Limine has none" "$(OMARCHY_LIMINE_GATE="$tmp/limine.enabled" backend)"
+printf '#!/bin/bash\nexit 0\n' >"$tmp/bin/fristad-hw-aarch64-apple"
+chmod +x "$tmp/bin/fristad-hw-aarch64-apple"
+[[ $(FRISTAD_LIMINE_GATE="$tmp/limine.enabled" backend) == none ]] ||
+  fail "a Mac that has not activated Limine has none" "$(FRISTAD_LIMINE_GATE="$tmp/limine.enabled" backend)"
 touch "$tmp/limine.enabled"
-[[ $(OMARCHY_LIMINE_GATE="$tmp/limine.enabled" backend) == limine ]] ||
-  fail "a Mac that activated Limine has limine" "$(OMARCHY_LIMINE_GATE="$tmp/limine.enabled" backend)"
+[[ $(FRISTAD_LIMINE_GATE="$tmp/limine.enabled" backend) == limine ]] ||
+  fail "a Mac that activated Limine has limine" "$(FRISTAD_LIMINE_GATE="$tmp/limine.enabled" backend)"
 
-ln -s "$ROOT/bin/omarchy-boot-backend" "$tmp/bin/omarchy-boot-backend"
+ln -s "$ROOT/bin/fristad-boot-backend" "$tmp/bin/fristad-boot-backend"
 cat >"$tmp/bin/sudo" <<'STUB'
 #!/bin/bash
 printf '%s\n' "$*" >>"$SUDO_LOG"
@@ -62,9 +62,9 @@ STUB
 chmod +x "$tmp/bin/sudo"
 
 refresh_limine() {
-  PATH="$tmp/bin:$tmp/sys" OMARCHY_BOOT_STORE="$tmp/store" OMARCHY_BOOT_SYSTEMD_MARKER="$tmp/marker" \
-    OMARCHY_LIMINE_GATE="$1" OMARCHY_PATH="$ROOT" SUDO_LOG="$tmp/sudo.log" \
-    "$ROOT/bin/omarchy-refresh-limine" >/dev/null
+  PATH="$tmp/bin:$tmp/sys" FRISTAD_BOOT_STORE="$tmp/store" FRISTAD_BOOT_SYSTEMD_MARKER="$tmp/marker" \
+    FRISTAD_LIMINE_GATE="$1" FRISTAD_PATH="$ROOT" SUDO_LOG="$tmp/sudo.log" \
+    "$ROOT/bin/fristad-refresh-limine" >/dev/null
 }
 
 refresh_limine "$tmp/inactive"
@@ -73,15 +73,15 @@ refresh_limine "$tmp/limine.enabled"
 grep -Fxq 'limine-update' "$tmp/sudo.log" || fail "Limine refresh updates the active loader"
 pass "Limine refresh only updates the active loader"
 
-printf '#!/bin/bash\nexit 1\n' >"$tmp/bin/omarchy-hw-aarch64-apple"
+printf '#!/bin/bash\nexit 1\n' >"$tmp/bin/fristad-hw-aarch64-apple"
 pass "an Apple Silicon Mac boots Limine only once it activated it"
 
 rm "$tmp/bin/limine-entry-tool"
 touch "$tmp/marker"
 [[ $(backend) == systemd-boot ]] || fail "a machine installed with systemd-boot boots it, store or not" "$(backend)"
-pass "omarchy-boot-systemd marks a machine installed with systemd-boot"
+pass "fristad-boot-systemd marks a machine installed with systemd-boot"
 
-# omarchy-boot-partitions names the ESP systemd-boot starts from and where the
+# fristad-boot-partitions names the ESP systemd-boot starts from and where the
 # boot images go: an XBOOTLDR partition at /boot on the ESP's disk beside an ESP
 # at /efi. fstab and the live mounts must agree and both be mounted; anything
 # it can't be sure of is refused rather than collapsed into one ESP, which
@@ -126,8 +126,8 @@ partitions() {
   shift 2
   printf '%s\n' "${mounts//@/$tmp/dev/}" >"$tmp/mounts"
   printf '%s\n' "$fstab" >"$tmp/fstab"
-  env PATH="$tmp/bin:$tmp/sys" MOUNTS="$tmp/mounts" PARTS="$tmp/parts" OMARCHY_BOOT_FSTAB="$tmp/fstab" \
-    OMARCHY_BOOT_DISK_BY="$tmp/disk" "$ROOT/bin/omarchy-boot-partitions" "$@" 2>/dev/null | tr '\t' ' ' || echo refused
+  env PATH="$tmp/bin:$tmp/sys" MOUNTS="$tmp/mounts" PARTS="$tmp/parts" FRISTAD_BOOT_FSTAB="$tmp/fstab" \
+    FRISTAD_BOOT_DISK_BY="$tmp/disk" "$ROOT/bin/fristad-boot-partitions" "$@" 2>/dev/null | tr '\t' ' ' || echo refused
 }
 split_fstab=$'UUID=E /efi vfat umask=0077 0 0\nUUID=X /boot vfat umask=0077 0 2'
 split_mounts=$'/efi vfat @esp\n/boot vfat @xbootldr'
@@ -141,7 +141,7 @@ split_mounts=$'/efi vfat @esp\n/boot vfat @xbootldr'
 [[ $(partitions "$split_mounts" "$split_fstab" --expect /efi /boot) == "/efi /boot" ]] || fail "the layout an installer names, where it is that"
 [[ $(partitions '' "$split_fstab" --fstab "$tmp/fstab" --devices) == "/efi /boot $tmp/dev/esp $tmp/dev/xbootldr" ]] ||
   fail "another root's fstab alone names both partitions and their devices" "$(partitions '' "$split_fstab" --fstab "$tmp/fstab" --devices)"
-pass "omarchy-boot-partitions finds an XBOOTLDR partition beside the ESP on its disk"
+pass "fristad-boot-partitions finds an XBOOTLDR partition beside the ESP on its disk"
 
 # Cases are "mounts|fstab|what", with \n between lines.
 split_fstab_line='UUID=E /efi vfat umask=0077 0 0\nUUID=X /boot vfat umask=0077 0 2'
@@ -168,6 +168,6 @@ for case in \
   mounts=${mounts//\\n/$'\n'} fstab=${fstab//\\n/$'\n'}
   expect=()
   [[ $label != *--expect* ]] || expect=(--expect /boot /efi)
-  [[ $(partitions "$mounts" "$fstab" "${expect[@]}") == refused ]] || fail "omarchy-boot-partitions refuses $label" "$(partitions "$mounts" "$fstab" "${expect[@]}")"
+  [[ $(partitions "$mounts" "$fstab" "${expect[@]}") == refused ]] || fail "fristad-boot-partitions refuses $label" "$(partitions "$mounts" "$fstab" "${expect[@]}")"
 done
-pass "omarchy-boot-partitions refuses what it can't be sure of instead of collapsing it into one ESP"
+pass "fristad-boot-partitions refuses what it can't be sure of instead of collapsing it into one ESP"

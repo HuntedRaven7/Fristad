@@ -10,11 +10,11 @@ trap 'rm -rf "$test_tmp"' EXIT
 mock_bin="$test_tmp/bin"
 mkdir -p "$mock_bin"
 
-cat >"$mock_bin/omarchy-hw-aarch64-qualcomm" <<'SH'
+cat >"$mock_bin/fristad-hw-aarch64-qualcomm" <<'SH'
 #!/bin/bash
 exit 0
 SH
-cat >"$mock_bin/omarchy-hw-match" <<'SH'
+cat >"$mock_bin/fristad-hw-match" <<'SH'
 #!/bin/bash
 [[ ${1:-} == "OmniBook 5 Laptop 14-he0" ]]
 SH
@@ -67,11 +67,11 @@ other_log="$test_tmp/other-udevadm.log"
 : >"$other_log"
 PATH="$mock_bin:$ROOT/bin:$PATH" \
   TEST_IN_CHROOT=0 TEST_UDEVADM_LOG="$other_log" \
-  OMARCHY_HP_OMNIBOOK_5_DMI_DIR="$dmi_other" \
-  OMARCHY_HP_OMNIBOOK_5_UDEV_RULES_DIR="$other_udev" \
-  OMARCHY_HP_OMNIBOOK_5_RUN_UDEV_DIR="$run_udev" \
-  OMARCHY_HP_OMNIBOOK_5_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
-  OMARCHY_HP_OMNIBOOK_5_PCI_DEVICES_DIR="$sysfs/pci/devices" \
+  FRISTAD_HP_OMNIBOOK_5_DMI_DIR="$dmi_other" \
+  FRISTAD_HP_OMNIBOOK_5_UDEV_RULES_DIR="$other_udev" \
+  FRISTAD_HP_OMNIBOOK_5_RUN_UDEV_DIR="$run_udev" \
+  FRISTAD_HP_OMNIBOOK_5_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
+  FRISTAD_HP_OMNIBOOK_5_PCI_DEVICES_DIR="$sysfs/pci/devices" \
   bash -eE -c 'source "$1"' bash "$ROOT/install/hardware/hp/fix-hp-omnibook-5-sleep.sh"
 [[ ! -e $other_udev/90-hp-omnibook-5-power.rules ]] || fail "non-8E33 board must skip udev rules"
 [[ ! -s $other_log ]] || fail "non-8E33 board must not call udevadm"
@@ -83,11 +83,11 @@ chroot_log="$test_tmp/chroot-udevadm.log"
 : >"$chroot_log"
 PATH="$mock_bin:$ROOT/bin:$PATH" \
   TEST_IN_CHROOT=1 TEST_UDEVADM_LOG="$chroot_log" \
-  OMARCHY_HP_OMNIBOOK_5_DMI_DIR="$dmi_match" \
-  OMARCHY_HP_OMNIBOOK_5_UDEV_RULES_DIR="$chroot_udev" \
-  OMARCHY_HP_OMNIBOOK_5_RUN_UDEV_DIR="$run_udev" \
-  OMARCHY_HP_OMNIBOOK_5_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
-  OMARCHY_HP_OMNIBOOK_5_PCI_DEVICES_DIR="$sysfs/pci/devices" \
+  FRISTAD_HP_OMNIBOOK_5_DMI_DIR="$dmi_match" \
+  FRISTAD_HP_OMNIBOOK_5_UDEV_RULES_DIR="$chroot_udev" \
+  FRISTAD_HP_OMNIBOOK_5_RUN_UDEV_DIR="$run_udev" \
+  FRISTAD_HP_OMNIBOOK_5_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
+  FRISTAD_HP_OMNIBOOK_5_PCI_DEVICES_DIR="$sysfs/pci/devices" \
   bash -eE -c 'source "$1"' bash "$ROOT/install/hardware/hp/fix-hp-omnibook-5-sleep.sh"
 [[ -f $chroot_udev/90-hp-omnibook-5-power.rules ]] || fail "chroot install must write udev rules"
 [[ ! -s $chroot_log ]] || fail "chroot install must skip live udevadm calls" "$(cat "$chroot_log")"
@@ -99,11 +99,11 @@ live_log="$test_tmp/live-udevadm.log"
 : >"$live_log"
 PATH="$mock_bin:$ROOT/bin:$PATH" \
   TEST_IN_CHROOT=0 TEST_UDEVADM_LOG="$live_log" \
-  OMARCHY_HP_OMNIBOOK_5_DMI_DIR="$dmi_match" \
-  OMARCHY_HP_OMNIBOOK_5_UDEV_RULES_DIR="$live_udev" \
-  OMARCHY_HP_OMNIBOOK_5_RUN_UDEV_DIR="$run_udev" \
-  OMARCHY_HP_OMNIBOOK_5_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
-  OMARCHY_HP_OMNIBOOK_5_PCI_DEVICES_DIR="$sysfs/pci/devices" \
+  FRISTAD_HP_OMNIBOOK_5_DMI_DIR="$dmi_match" \
+  FRISTAD_HP_OMNIBOOK_5_UDEV_RULES_DIR="$live_udev" \
+  FRISTAD_HP_OMNIBOOK_5_RUN_UDEV_DIR="$run_udev" \
+  FRISTAD_HP_OMNIBOOK_5_PLATFORM_DEVICES_DIR="$sysfs/platform/devices" \
+  FRISTAD_HP_OMNIBOOK_5_PCI_DEVICES_DIR="$sysfs/pci/devices" \
   bash -eE -c 'source "$1"' bash "$ROOT/install/hardware/hp/fix-hp-omnibook-5-sleep.sh"
 [[ -f $live_udev/90-hp-omnibook-5-power.rules ]] || fail "live run must write udev rules"
 grep -qxF "control --reload" "$live_log" || fail "live run must reload udev" "$(cat "$live_log")"

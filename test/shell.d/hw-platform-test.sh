@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-detector="$ROOT/bin/omarchy-hw-platform"
+detector="$ROOT/bin/fristad-hw-platform"
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
@@ -28,7 +28,7 @@ if (( EUID == 0 )) || unshare --user --map-root-user true 2>/dev/null; then
       mkdir -p "$fixture/sys/firmware/devicetree/base"
       cp "$fixture/proc/device-tree/compatible" "$fixture/sys/firmware/devicetree/base/compatible"
     fi
-    overridden=$(OMARCHY_PROC_ROOT="$fixture/proc" OMARCHY_SYS_ROOT="$fixture/sys" PATH="$fixture/bin:$ROOT/bin:$PATH" \
+    overridden=$(FRISTAD_PROC_ROOT="$fixture/proc" FRISTAD_SYS_ROOT="$fixture/sys" PATH="$fixture/bin:$ROOT/bin:$PATH" \
       "${root_runner[@]}" "$detector") || fail "root detects the live platform with a $platform fixture in its environment"
     [[ $overridden == "$live" ]] ||
       fail "root ignores a $platform fixture in its environment" "live: $live
@@ -41,7 +41,7 @@ fi
 
 # -p in the shebang is what keeps exported functions and BASH_ENV out, so an
 # ordinary Bash launch with a decoy -p argument is refused before it reads anything.
-for command in omarchy-hw-platform omarchy-hw-aarch64-apple omarchy-hw-apple-silicon omarchy-hw-aarch64-qualcomm omarchy-hw-aarch64-n1x omarchy-hw-n1x omarchy-hw-aarch64-gb10; do
+for command in fristad-hw-platform fristad-hw-aarch64-apple fristad-hw-apple-silicon fristad-hw-aarch64-qualcomm fristad-hw-aarch64-n1x fristad-hw-n1x fristad-hw-aarch64-gb10; do
   if /usr/bin/bash "$ROOT/bin/$command" -p >/dev/null 2>"$test_tmp/error"; then
     fail "$command refuses an ordinary Bash launch"
   fi
@@ -54,12 +54,12 @@ require_platform_fixtures "the platform fixtures"
 # The three platforms every caller is written against.
 for platform in aarch64-apple aarch64 x86; do
   fixture="$test_tmp/$platform"
-  actual=$(OMARCHY_PROC_ROOT="$fixture/proc" PATH="$fixture/bin:$ROOT/bin:$PATH" "$detector") ||
+  actual=$(FRISTAD_PROC_ROOT="$fixture/proc" PATH="$fixture/bin:$ROOT/bin:$PATH" "$detector") ||
     fail "the $platform fixture is detected"
   [[ $actual == "$platform" ]] || fail "the $platform fixture is detected" "actual: $actual"
 
   apple_status=0
-  OMARCHY_PROC_ROOT="$fixture/proc" PATH="$fixture/bin:$ROOT/bin:$PATH" "$ROOT/bin/omarchy-hw-aarch64-apple" || apple_status=$?
+  FRISTAD_PROC_ROOT="$fixture/proc" PATH="$fixture/bin:$ROOT/bin:$PATH" "$ROOT/bin/fristad-hw-aarch64-apple" || apple_status=$?
   if [[ $platform == "aarch64-apple" ]]; then
     (( apple_status == 0 )) || fail "the Apple predicate accepts the Apple fixture"
   else
@@ -71,9 +71,9 @@ done
 # Systemd and the shell run the predicate by absolute path with whatever PATH
 # they have; it must use the detector shipped beside it.
 fixture="$test_tmp/aarch64-apple"
-OMARCHY_PROC_ROOT="$fixture/proc" PATH="$fixture/bin:/usr/bin:/bin" "$ROOT/bin/omarchy-hw-aarch64-apple" ||
-  fail "the Apple predicate finds its detector without Omarchy on PATH"
-pass "the Apple predicate finds its detector without Omarchy on PATH"
+FRISTAD_PROC_ROOT="$fixture/proc" PATH="$fixture/bin:/usr/bin:/bin" "$ROOT/bin/fristad-hw-aarch64-apple" ||
+  fail "the Apple predicate finds its detector without Fristad on PATH"
+pass "the Apple predicate finds its detector without Fristad on PATH"
 
 stub_bin="$test_tmp/bin"
 mkdir -p "$stub_bin"
@@ -87,7 +87,7 @@ chmod +x "$stub_bin/uname"
 # $1 names a case directory holding proc/ and sys/ roots; $2 is the CPU.
 detect() {
   local case_dir="$test_tmp/cases/$1"
-  TEST_ARCH="${2:-aarch64}" OMARCHY_PROC_ROOT="$case_dir/proc" OMARCHY_SYS_ROOT="$case_dir/sys" \
+  TEST_ARCH="${2:-aarch64}" FRISTAD_PROC_ROOT="$case_dir/proc" FRISTAD_SYS_ROOT="$case_dir/sys" \
     PATH="$stub_bin:$ROOT/bin:$PATH" "$detector" 2>"$test_tmp/error"
 }
 
@@ -186,8 +186,8 @@ write_tree vendor-vs-none sys linux,dummy-virt
 expect_contradiction vendor-vs-none aarch64 "proc naming Apple while sysfs names nobody fails"
 expect_contradiction m1-pro x86_64 "an Apple device tree on an x86 CPU fails"
 expect_contradiction yoga-slim7x x86_64 "a Qualcomm device tree on an x86 CPU fails"
-if TEST_ARCH=x86_64 OMARCHY_PROC_ROOT="$test_tmp/cases/m1-pro/proc" PATH="$stub_bin:$ROOT/bin:$PATH" \
-  "$ROOT/bin/omarchy-hw-aarch64-apple" 2>/dev/null; then
+if TEST_ARCH=x86_64 FRISTAD_PROC_ROOT="$test_tmp/cases/m1-pro/proc" PATH="$stub_bin:$ROOT/bin:$PATH" \
+  "$ROOT/bin/fristad-hw-aarch64-apple" 2>/dev/null; then
   fail "the Apple predicate fails closed on contradictory identity"
 fi
 pass "contradictory identity fails with an explanation"
@@ -242,24 +242,24 @@ for family in n1x qualcomm gb10; do
   esac
   for case_name in "$yes" "$no"; do
     status=0
-    TEST_ARCH=aarch64 OMARCHY_PROC_ROOT="$test_tmp/cases/$case_name/proc" OMARCHY_SYS_ROOT="$test_tmp/cases/$case_name/sys" \
-      PATH="$stub_bin:$ROOT/bin:$PATH" "$ROOT/bin/omarchy-hw-aarch64-$family" 2>/dev/null || status=$?
+    TEST_ARCH=aarch64 FRISTAD_PROC_ROOT="$test_tmp/cases/$case_name/proc" FRISTAD_SYS_ROOT="$test_tmp/cases/$case_name/sys" \
+      PATH="$stub_bin:$ROOT/bin:$PATH" "$ROOT/bin/fristad-hw-aarch64-$family" 2>/dev/null || status=$?
     if [[ $case_name == "$yes" ]]; then
-      (( status == 0 )) || fail "omarchy-hw-aarch64-$family accepts $case_name"
+      (( status == 0 )) || fail "fristad-hw-aarch64-$family accepts $case_name"
     else
-      (( status != 0 )) || fail "omarchy-hw-aarch64-$family rejects $case_name"
+      (( status != 0 )) || fail "fristad-hw-aarch64-$family rejects $case_name"
     fi
   done
 done
-TEST_ARCH=aarch64 OMARCHY_PROC_ROOT="$test_tmp/cases/n1x-gpu/proc" OMARCHY_SYS_ROOT="$test_tmp/cases/n1x-gpu/sys" \
-  PATH="$stub_bin:$ROOT/bin:$PATH" "$ROOT/bin/omarchy-hw-n1x" || fail "the old omarchy-hw-n1x name still answers"
+TEST_ARCH=aarch64 FRISTAD_PROC_ROOT="$test_tmp/cases/n1x-gpu/proc" FRISTAD_SYS_ROOT="$test_tmp/cases/n1x-gpu/sys" \
+  PATH="$stub_bin:$ROOT/bin:$PATH" "$ROOT/bin/fristad-hw-n1x" || fail "the old fristad-hw-n1x name still answers"
 pass "the NVIDIA N1x and GB10 are platforms of their own, and Snapdragon, the N1x and the GB10 have predicates of their own"
 
 failing_uname="$test_tmp/failing-uname"
 mkdir -p "$failing_uname"
 printf '#!/bin/bash\nexit 1\n' >"$failing_uname/uname"
 chmod +x "$failing_uname/uname"
-if OMARCHY_PROC_ROOT="$test_tmp/cases/acpi/proc" PATH="$failing_uname:$PATH" "$detector" 2>"$test_tmp/error"; then
+if FRISTAD_PROC_ROOT="$test_tmp/cases/acpi/proc" PATH="$failing_uname:$PATH" "$detector" 2>"$test_tmp/error"; then
   fail "an unreadable CPU architecture fails instead of guessing generic"
 fi
 grep -Fq "cannot read the CPU architecture" "$test_tmp/error" || fail "an unreadable CPU architecture explains itself" "$(cat "$test_tmp/error")"
@@ -271,16 +271,16 @@ for platform in x86 aarch64 aarch64-apple; do
   fake_platform "$test_tmp/arch-$platform" "$platform"
   arch_path="$test_tmp/arch-$platform/bin:$ROOT/bin:$PATH"
   if [[ $platform == "x86" ]]; then
-    PATH=$arch_path omarchy-hw-x86 || fail "x86: omarchy-hw-x86 accepts it"
-    ! PATH=$arch_path omarchy-hw-aarch64 || fail "x86: omarchy-hw-aarch64 rejects it"
+    PATH=$arch_path fristad-hw-x86 || fail "x86: fristad-hw-x86 accepts it"
+    ! PATH=$arch_path fristad-hw-aarch64 || fail "x86: fristad-hw-aarch64 rejects it"
   else
-    PATH=$arch_path omarchy-hw-aarch64 || fail "$platform: omarchy-hw-aarch64 accepts it"
-    ! PATH=$arch_path omarchy-hw-x86 || fail "$platform: omarchy-hw-x86 rejects it"
+    PATH=$arch_path fristad-hw-aarch64 || fail "$platform: fristad-hw-aarch64 accepts it"
+    ! PATH=$arch_path fristad-hw-x86 || fail "$platform: fristad-hw-x86 rejects it"
   fi
 done
-pass "omarchy-hw-x86 and omarchy-hw-aarch64 split every platform by its CPU"
+pass "fristad-hw-x86 and fristad-hw-aarch64 split every platform by its CPU"
 
-# omarchy-hw-pci matches sysfs PCI IDs and class prefixes without invoking lspci.
+# fristad-hw-pci matches sysfs PCI IDs and class prefixes without invoking lspci.
 pci_root="$test_tmp/pci"
 mkdir -p "$pci_root/0000:00:02.0" "$pci_root/0000:00:1f.3" "$pci_root/0000:01:00.0"
 printf '0x8086\n' >"$pci_root/0000:00:02.0/vendor"
@@ -293,15 +293,15 @@ printf '0x14e4\n' >"$pci_root/0000:01:00.0/vendor"
 printf '0x1570\n' >"$pci_root/0000:01:00.0/device"
 printf '0x048000\n' >"$pci_root/0000:01:00.0/class"
 
-OMARCHY_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/omarchy-hw-pci" 14e4:1570 || fail "omarchy-hw-pci matches an exact vendor:device"
-! OMARCHY_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/omarchy-hw-pci" 14e4:43a0 || fail "omarchy-hw-pci rejects a missing device"
-OMARCHY_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/omarchy-hw-pci" --class 03 8086:* || fail "omarchy-hw-pci matches a vendor wildcard with class prefix"
-! OMARCHY_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/omarchy-hw-pci" --class 03 1002:* || fail "omarchy-hw-pci rejects an absent GPU vendor"
-OMARCHY_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/omarchy-hw-pci" --class 0401,0403 8086:* || fail "omarchy-hw-pci matches comma-separated class prefixes"
-! OMARCHY_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/omarchy-hw-pci" --class 0401,0403 14e4:* || fail "omarchy-hw-pci enforces class prefix"
-pass "omarchy-hw-pci matches PCI vendor/device IDs and classes from sysfs"
+FRISTAD_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/fristad-hw-pci" 14e4:1570 || fail "fristad-hw-pci matches an exact vendor:device"
+! FRISTAD_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/fristad-hw-pci" 14e4:43a0 || fail "fristad-hw-pci rejects a missing device"
+FRISTAD_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/fristad-hw-pci" --class 03 8086:* || fail "fristad-hw-pci matches a vendor wildcard with class prefix"
+! FRISTAD_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/fristad-hw-pci" --class 03 1002:* || fail "fristad-hw-pci rejects an absent GPU vendor"
+FRISTAD_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/fristad-hw-pci" --class 0401,0403 8086:* || fail "fristad-hw-pci matches comma-separated class prefixes"
+! FRISTAD_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/fristad-hw-pci" --class 0401,0403 14e4:* || fail "fristad-hw-pci enforces class prefix"
+pass "fristad-hw-pci matches PCI vendor/device IDs and classes from sysfs"
 
-# omarchy-hw-intel-sof matches only Intel SOF DSP classes (0x040100, 0x040380)
+# fristad-hw-intel-sof matches only Intel SOF DSP classes (0x040100, 0x040380)
 # and skips legacy Intel HD Audio (0x040300) and non-Intel audio controllers.
 sof_legacy="$test_tmp/pci-sof-legacy"
 sof_dsp="$test_tmp/pci-sof-dsp"
@@ -317,31 +317,31 @@ printf '0x1022\n' >"$sof_amd/0000:00:08.1/vendor"
 printf '0x15e2\n' >"$sof_amd/0000:00:08.1/device"
 printf '0x040380\n' >"$sof_amd/0000:00:08.1/class"
 
-PATH="$ROOT/bin:$PATH" OMARCHY_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/omarchy-hw-intel-sof" ||
-  fail "omarchy-hw-intel-sof matches Intel SOF audio (0x040380)"
-PATH="$ROOT/bin:$PATH" OMARCHY_PCI_DEVICES_PATH="$sof_dsp" "$ROOT/bin/omarchy-hw-intel-sof" ||
-  fail "omarchy-hw-intel-sof matches Intel DSP-only audio (0x040100)"
-! PATH="$ROOT/bin:$PATH" OMARCHY_PCI_DEVICES_PATH="$sof_legacy" "$ROOT/bin/omarchy-hw-intel-sof" ||
-  fail "omarchy-hw-intel-sof rejects legacy Intel HD Audio (0x040300)"
-! PATH="$ROOT/bin:$PATH" OMARCHY_PCI_DEVICES_PATH="$sof_amd" "$ROOT/bin/omarchy-hw-intel-sof" ||
-  fail "omarchy-hw-intel-sof rejects non-Intel audio (0x040380)"
-pass "omarchy-hw-intel-sof matches Intel SOF DSP classes and skips legacy HDA"
+PATH="$ROOT/bin:$PATH" FRISTAD_PCI_DEVICES_PATH="$pci_root" "$ROOT/bin/fristad-hw-intel-sof" ||
+  fail "fristad-hw-intel-sof matches Intel SOF audio (0x040380)"
+PATH="$ROOT/bin:$PATH" FRISTAD_PCI_DEVICES_PATH="$sof_dsp" "$ROOT/bin/fristad-hw-intel-sof" ||
+  fail "fristad-hw-intel-sof matches Intel DSP-only audio (0x040100)"
+! PATH="$ROOT/bin:$PATH" FRISTAD_PCI_DEVICES_PATH="$sof_legacy" "$ROOT/bin/fristad-hw-intel-sof" ||
+  fail "fristad-hw-intel-sof rejects legacy Intel HD Audio (0x040300)"
+! PATH="$ROOT/bin:$PATH" FRISTAD_PCI_DEVICES_PATH="$sof_amd" "$ROOT/bin/fristad-hw-intel-sof" ||
+  fail "fristad-hw-intel-sof rejects non-Intel audio (0x040380)"
+pass "fristad-hw-intel-sof matches Intel SOF DSP classes and skips legacy HDA"
 
-# omarchy-hw-dell-xps-haptic-touchpad matches both x86 (VEN_06CB:00) and
+# fristad-hw-dell-xps-haptic-touchpad matches both x86 (VEN_06CB:00) and
 # NVIDIA N1x (DELL06CB:00) Synaptics haptic touchpads on Dell XPS laptops.
 xps_bin="$test_tmp/xps-bin"
 non_xps_bin="$test_tmp/non-xps-bin"
 mkdir -p "$xps_bin" "$non_xps_bin" "$test_tmp/i2c-ven/i2c-VEN_06CB:00" "$test_tmp/i2c-dell/i2c-DELL06CB:00" "$test_tmp/i2c-empty"
-printf '#!/bin/bash\n[[ ${1:-} == "XPS" ]]\n' >"$xps_bin/omarchy-hw-match"
-printf '#!/bin/bash\nexit 1\n' >"$non_xps_bin/omarchy-hw-match"
-chmod +x "$xps_bin/omarchy-hw-match" "$non_xps_bin/omarchy-hw-match"
+printf '#!/bin/bash\n[[ ${1:-} == "XPS" ]]\n' >"$xps_bin/fristad-hw-match"
+printf '#!/bin/bash\nexit 1\n' >"$non_xps_bin/fristad-hw-match"
+chmod +x "$xps_bin/fristad-hw-match" "$non_xps_bin/fristad-hw-match"
 
-PATH="$xps_bin:$ROOT/bin:$PATH" OMARCHY_I2C_DEVICES_PATH="$test_tmp/i2c-ven" "$ROOT/bin/omarchy-hw-dell-xps-haptic-touchpad" ||
-  fail "omarchy-hw-dell-xps-haptic-touchpad matches i2c-VEN_06CB:00 on XPS"
-PATH="$xps_bin:$ROOT/bin:$PATH" OMARCHY_I2C_DEVICES_PATH="$test_tmp/i2c-dell" "$ROOT/bin/omarchy-hw-dell-xps-haptic-touchpad" ||
-  fail "omarchy-hw-dell-xps-haptic-touchpad matches i2c-DELL06CB:00 on XPS"
-! PATH="$xps_bin:$ROOT/bin:$PATH" OMARCHY_I2C_DEVICES_PATH="$test_tmp/i2c-empty" "$ROOT/bin/omarchy-hw-dell-xps-haptic-touchpad" ||
-  fail "omarchy-hw-dell-xps-haptic-touchpad rejects XPS without a Synaptics haptic touchpad"
-! PATH="$non_xps_bin:$ROOT/bin:$PATH" OMARCHY_I2C_DEVICES_PATH="$test_tmp/i2c-dell" "$ROOT/bin/omarchy-hw-dell-xps-haptic-touchpad" ||
-  fail "omarchy-hw-dell-xps-haptic-touchpad rejects non-XPS machines"
-pass "omarchy-hw-dell-xps-haptic-touchpad matches x86 and N1x Dell XPS haptic touchpads"
+PATH="$xps_bin:$ROOT/bin:$PATH" FRISTAD_I2C_DEVICES_PATH="$test_tmp/i2c-ven" "$ROOT/bin/fristad-hw-dell-xps-haptic-touchpad" ||
+  fail "fristad-hw-dell-xps-haptic-touchpad matches i2c-VEN_06CB:00 on XPS"
+PATH="$xps_bin:$ROOT/bin:$PATH" FRISTAD_I2C_DEVICES_PATH="$test_tmp/i2c-dell" "$ROOT/bin/fristad-hw-dell-xps-haptic-touchpad" ||
+  fail "fristad-hw-dell-xps-haptic-touchpad matches i2c-DELL06CB:00 on XPS"
+! PATH="$xps_bin:$ROOT/bin:$PATH" FRISTAD_I2C_DEVICES_PATH="$test_tmp/i2c-empty" "$ROOT/bin/fristad-hw-dell-xps-haptic-touchpad" ||
+  fail "fristad-hw-dell-xps-haptic-touchpad rejects XPS without a Synaptics haptic touchpad"
+! PATH="$non_xps_bin:$ROOT/bin:$PATH" FRISTAD_I2C_DEVICES_PATH="$test_tmp/i2c-dell" "$ROOT/bin/fristad-hw-dell-xps-haptic-touchpad" ||
+  fail "fristad-hw-dell-xps-haptic-touchpad rejects non-XPS machines"
+pass "fristad-hw-dell-xps-haptic-touchpad matches x86 and N1x Dell XPS haptic touchpads"

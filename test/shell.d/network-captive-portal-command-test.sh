@@ -42,7 +42,7 @@ if [[ -n ${TEST_CURL_FAIL_ON:-} && "$* $data" == *"$TEST_CURL_FAIL_ON"* ]]; then
   exit 1
 fi
 exit "${TEST_CURL_STATUS:-0}"'
-stub omarchy-launch-webapp 'printf "webapp %s\n" "$*" >> "$TEST_WEBAPP_LOG"
+stub fristad-launch-webapp 'printf "webapp %s\n" "$*" >> "$TEST_WEBAPP_LOG"
 if [[ -n ${TEST_LATE_OPEN:-} ]]; then
   echo "late window opened" >> "$TEST_LOG"
   : > "$TEST_LATE_OPEN"
@@ -62,7 +62,7 @@ if [[ -n ${TEST_WEBAPP_NO_WAIT:-} ]]; then exit 0; fi
 if [[ -n ${TEST_WEBAPP_BLOCKS:-} ]]; then exec -a captive-portal-test-browser /usr/bin/sleep 30; fi
 while [[ ! -e $TEST_CLOSED ]]; do /usr/bin/sleep 0.02; done
 exit 0'
-stub omarchy-notification-send 'printf "notify %s\n" "$*" >> "$TEST_LOG"'
+stub fristad-notification-send 'printf "notify %s\n" "$*" >> "$TEST_LOG"'
 stub sleep ':'
 stub flock 'if [[ $* == "8" && -n ${TEST_LATE_LOCK:-} && ! -e $TEST_LATE_LOCK ]]; then
   if /usr/bin/flock -n "$@"; then
@@ -78,7 +78,7 @@ stub hyprctl 'if [[ $1 == "clients" ]]; then
     while [[ -e $TEST_CLOSE_HOLD ]]; do /usr/bin/sleep 0.02; done
   fi
   looks=$(( $(cat "$TEST_LOOKS" 2>/dev/null || echo 0) + 1 )); echo "$looks" > "$TEST_LOOKS"
-  if [[ -e $TEST_CLOSED ]] || (( looks < ${TEST_WINDOW_AFTER:-1} )); then echo "[]"; else echo "[{\"class\":\"chrome-ping.omacom.io__nm-check.txt-Default\",\"pid\":0}]"; fi
+  if [[ -e $TEST_CLOSED ]] || (( looks < ${TEST_WINDOW_AFTER:-1} )); then echo "[]"; else echo "[{\"class\":\"chrome-ping.archlinux.org__nm-check.txt-Default\",\"pid\":0}]"; fi
 else
   printf "hyprctl %s\n" "$*" >> "$TEST_LOG"
   touch "$TEST_CLOSED"
@@ -102,7 +102,7 @@ run_portal() {
   rm -f "$stage/log" "$stage/webapp" "$stage/count" "$stage/closed" "$stage/looks" "$stage/pcount"
   TEST_LOG="$stage/log" TEST_WEBAPP_LOG="$stage/webapp" TEST_NMCLI_COUNT="$stage/count" TEST_CLOSED="$stage/closed" TEST_LOOKS="$stage/looks" TEST_PROFILE_COUNT="$stage/pcount" XDG_RUNTIME_DIR="$stage" \
     TEST_TAILSCALE_STATUS="$1" TEST_CURL_STATUS="${2:-0}" LC_ALL=C.UTF-8 \
-    OMARCHY_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/omarchy-network-captive-portal" "http://ping.omacom.io/nm-check.txt"
+    FRISTAD_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/fristad-network-captive-portal" "http://ping.archlinux.org/nm-check.txt"
 }
 
 assert_log_order() {
@@ -123,15 +123,15 @@ portal_opened() {
   done
   local line
   line=$(cat "$stage/webapp" 2>/dev/null)
-  [[ $line == *"webapp http://ping.omacom.io/nm-check.txt "* && \
-     $line == *"--user-data-dir=$stage/omarchy-captive-portal."* && \
+  [[ $line == *"webapp http://ping.archlinux.org/nm-check.txt "* && \
+     $line == *"--user-data-dir=$stage/fristad-captive-portal."* && \
      $line == *"--no-proxy-server"* && \
      $line == *"--disable-extensions"* && \
      $line == *"--password-store=basic"* && \
      $line == *"--disable-features=HttpsUpgrades,"* && \
      $line != *"--incognito"* ]]
 }
-close='hyprctl dispatch hl.dsp.window.close({ window = "class:^chrome-ping[.]omacom[.]io__.*$" })'
+close='hyprctl dispatch hl.dsp.window.close({ window = "class:^chrome-ping[.]archlinux[.]org__.*$" })'
 
 run_portal '{"ExitNodeStatus":{"ID":"node","Online":true}}'
 portal_opened || fail "opens an isolated portal window" "$(cat "$stage/webapp" 2>/dev/null)"
@@ -139,7 +139,7 @@ assert_log_order "$stage/log" "curl $toggle?enabled=false" "$close" "pauses exit
 assert_log_order "$stage/log" "$close" "curl $toggle?enabled=true" "restores exit node after closing portal"
 grep -qF "notify -g  Tailscale exit node restored" "$stage/log" || fail "notifies when exit node is restored" "$(<"$stage/log")"
 pass "pauses the exit node, opens an isolated portal window, then closes it and restores the node once online"
-! compgen -G "$stage/omarchy-captive-portal.*" >/dev/null || fail "cleans up the ephemeral portal profile on exit"
+! compgen -G "$stage/fristad-captive-portal.*" >/dev/null || fail "cleans up the ephemeral portal profile on exit"
 pass "cleans up the ephemeral portal profile on exit"
 [[ $(<"$stage/count") == 3 ]] || fail "re-checks until connectivity is full, then stops" "$(<"$stage/count")"
 pass "re-checks until connectivity is full, then stops"
@@ -182,7 +182,7 @@ rm -f "$stage/log" "$stage/webapp" "$stage/count" "$stage/closed" "$stage/looks"
 TEST_PROF_CALLS="$stage/prof_calls" ORIG_CURL="$stage/bin/curl" \
   TEST_LOG="$stage/log" TEST_WEBAPP_LOG="$stage/webapp" TEST_NMCLI_COUNT="$stage/count" TEST_CLOSED="$stage/closed" TEST_LOOKS="$stage/looks" XDG_RUNTIME_DIR="$stage" \
   TEST_TAILSCALE_STATUS='{"BackendState":"Running","ExitNodeStatus":null}' TEST_TAILSCALE_PREFS='{"CorpDNS":true,"WantRunning":true}' LC_ALL=C.UTF-8 \
-  OMARCHY_PATH="$ROOT" PATH="$stage/bin2:$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/omarchy-network-captive-portal" "http://ping.omacom.io/nm-check.txt"
+  FRISTAD_PATH="$ROOT" PATH="$stage/bin2:$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/fristad-network-captive-portal" "http://ping.archlinux.org/nm-check.txt"
 ! grep -qF '"CorpDNS":true' "$stage/log" || fail "does not overwrite a different Tailscale profile on cleanup" "$(<"$stage/log")"
 pass "does not overwrite a different Tailscale profile on cleanup"
 
@@ -205,14 +205,14 @@ TEST_WEBAPP_NO_WAIT=1 TEST_NMCLI_DELAY=0.1 TEST_NMCLI_PORTAL_CHECKS=100000 \
   TEST_TAILSCALE_PREFS='{"CorpDNS":true,"WantRunning":true}' \
   run_portal '{"BackendState":"Running","ExitNodeStatus":null}'
 grep -qF "curl $prefs {\"CorpDNS\":true,\"CorpDNSSet\":true}" "$stage/log" || fail "restores Tailscale when browser closes during the first check" "$(<"$stage/log")"
-! compgen -G "$stage/omarchy-captive-portal.*" >/dev/null || fail "cleans up profile after early browser close"
+! compgen -G "$stage/fristad-captive-portal.*" >/dev/null || fail "cleans up profile after early browser close"
 pass "restores Tailscale when browser closes during the first connectivity check"
 
 TEST_WEBAPP_CLOSE_AFTER=0.15 TEST_NMCLI_PORTAL_CHECKS=100000 \
   TEST_TAILSCALE_PREFS='{"CorpDNS":true,"WantRunning":true}' \
   run_portal '{"BackendState":"Running","ExitNodeStatus":null}'
 grep -qF "curl $prefs {\"CorpDNS\":true,\"CorpDNSSet\":true}" "$stage/log" || fail "restores Tailscale when the user closes the portal window manually" "$(<"$stage/log")"
-! compgen -G "$stage/omarchy-captive-portal.*" >/dev/null || fail "cleans up profile after manual window close"
+! compgen -G "$stage/fristad-captive-portal.*" >/dev/null || fail "cleans up profile after manual window close"
 pass "restores Tailscale and cleans up when the user closes the portal window manually"
 
 TEST_NMCLI_PORTAL_CHECKS=400 run_portal '{"ExitNodeStatus":{"ID":"node","Online":true}}'
@@ -256,14 +256,14 @@ TEST_LOG="$stage/log" TEST_WEBAPP_LOG="$stage/webapp" TEST_NMCLI_COUNT="$stage/c
   TEST_TAILSCALE_STATUS='{"BackendState":"Running","ExitNodeStatus":null}' TEST_TAILSCALE_PREFS='{"CorpDNS":true,"WantRunning":true}' \
   TEST_CURL_HOLD_FILE="$stage/curl-hold" TEST_CURL_HOLD_ON='"CorpDNS":false' TEST_CURL_READY_FILE="$stage/curl-ready" \
   TEST_NMCLI_DELAY=0.02 TEST_NMCLI_PORTAL_CHECKS=100000 TEST_WEBAPP_HOLD_FILE="$stage/win1-hold" TEST_WEBAPP_READY_FILE="$stage/win1-ready" \
-  LC_ALL=C.UTF-8 OMARCHY_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/omarchy-network-captive-portal" "http://ping.omacom.io/nm-check.txt" &
+  LC_ALL=C.UTF-8 FRISTAD_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/fristad-network-captive-portal" "http://ping.archlinux.org/nm-check.txt" &
 p1=$!
 wait_for_file "$stage/curl-ready"
 
 TEST_LOG="$stage/log" TEST_WEBAPP_LOG="$stage/webapp" TEST_NMCLI_COUNT="$stage/count" TEST_CLOSED="$stage/closed" TEST_LOOKS="$stage/looks" XDG_RUNTIME_DIR="$stage" \
   TEST_TAILSCALE_STATUS='{"BackendState":"Running","ExitNodeStatus":null}' TEST_TAILSCALE_PREFS='{"CorpDNS":true,"WantRunning":true}' \
   TEST_WEBAPP_HOLD_FILE="$stage/win2-hold" TEST_WEBAPP_READY_FILE="$stage/win2-ready" \
-  LC_ALL=C.UTF-8 OMARCHY_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/omarchy-network-captive-portal" "http://ping.omacom.io/nm-check.txt" &
+  LC_ALL=C.UTF-8 FRISTAD_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/fristad-network-captive-portal" "http://ping.archlinux.org/nm-check.txt" &
 p2=$!
 rm -f "$stage/curl-hold"
 wait_for_file "$stage/win1-ready"
@@ -275,7 +275,7 @@ wait "$p2"
 TEST_LOG="$stage/log" TEST_WEBAPP_LOG="$stage/webapp" TEST_NMCLI_COUNT="$stage/count" TEST_CLOSED="$stage/closed" TEST_LOOKS="$stage/looks" XDG_RUNTIME_DIR="$stage" \
   TEST_TAILSCALE_STATUS='{"BackendState":"Running","ExitNodeStatus":null}' TEST_TAILSCALE_PREFS='{"CorpDNS":true,"WantRunning":true}' \
   TEST_WEBAPP_HOLD_FILE="$stage/win3-hold" TEST_WEBAPP_READY_FILE="$stage/win3-ready" \
-  LC_ALL=C.UTF-8 OMARCHY_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/omarchy-network-captive-portal" "http://ping.omacom.io/nm-check.txt" &
+  LC_ALL=C.UTF-8 FRISTAD_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH" timeout 20 "$ROOT/bin/fristad-network-captive-portal" "http://ping.archlinux.org/nm-check.txt" &
 p3=$!
 wait_for_file "$stage/win3-ready"
 
@@ -292,7 +292,7 @@ wait "$p1" "$p3"
 grep -qF "curl $prefs {\"CorpDNS\":true,\"CorpDNSSet\":true}" "$stage/log" ||
   fail "restores Tailscale once the last portal window closes" "$(<"$stage/log")"
 (( $(wc -l <"$stage/webapp") == 3 )) || fail "all three clicks opened a portal window" "$(<"$stage/webapp")"
-! compgen -G "$stage/omarchy-captive-portal.*" >/dev/null || fail "cleans up session directory after all portal windows close"
+! compgen -G "$stage/fristad-captive-portal.*" >/dev/null || fail "cleans up session directory after all portal windows close"
 pass "keeps Tailscale paused across concurrent and repeated clicks until every portal window closes"
 
 (
@@ -301,15 +301,15 @@ pass "keeps Tailscale paused across concurrent and repeated clicks until every p
   export TEST_LOG="$stage/log" TEST_WEBAPP_LOG="$stage/webapp" TEST_NMCLI_COUNT="$stage/count"
   export TEST_CLOSED="$stage/closed" TEST_LOOKS="$stage/looks" XDG_RUNTIME_DIR="$stage"
   export TEST_TAILSCALE_STATUS='{"ExitNodeStatus":{"ID":"node","Online":true}}' TEST_NMCLI_PORTAL_CHECKS=0
-  export OMARCHY_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH"
+  export FRISTAD_PATH="$ROOT" PATH="$stage/bin:$ROOT/bin:$PATH"
 
   TEST_CLOSE_HOLD="$stage/close-hold" TEST_CLOSE_READY="$stage/close-ready" \
-    timeout 20 "$ROOT/bin/omarchy-network-captive-portal" "http://ping.omacom.io/nm-check.txt" &
+    timeout 20 "$ROOT/bin/fristad-network-captive-portal" "http://ping.archlinux.org/nm-check.txt" &
   first=$!
   wait_for_file "$stage/close-ready"
 
   TEST_LATE_LOCK="$stage/late-lock" TEST_LATE_OPEN="$stage/late-open" \
-    timeout 20 "$ROOT/bin/omarchy-network-captive-portal" "http://ping.omacom.io/nm-check.txt" &
+    timeout 20 "$ROOT/bin/fristad-network-captive-portal" "http://ping.archlinux.org/nm-check.txt" &
   second=$!
   wait_for_file "$stage/late-lock"
   if [[ $(<"$stage/late-lock") == "acquired" ]]; then

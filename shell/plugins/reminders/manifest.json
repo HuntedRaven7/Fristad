@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "id": "omarchy.reminders",
+  "id": "fristad.reminders",
   "name": "Reminders",
   "version": "1.0.0",
-  "author": "Omarchy",
+  "author": "Fristad",
   "description": "Interactive reminder setup flow",
   "kinds": [
     "overlay"

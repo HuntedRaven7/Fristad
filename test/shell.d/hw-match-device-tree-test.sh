@@ -4,17 +4,17 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-match="$ROOT/bin/omarchy-hw-match-device-tree"
+match="$ROOT/bin/fristad-hw-match-device-tree"
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
 bash -n "$match" || fail "hw-match-device-tree has valid syntax"
 
-# Root reads only the live device tree, as omarchy-hw-platform does.
+# Root reads only the live device tree, as fristad-hw-platform does.
 if (( EUID != 0 )) && unshare --user --map-root-user true 2>/dev/null; then
   mkdir -p "$test_tmp/root/proc/device-tree"
-  printf '%s\0' omarchy,no-such-board >"$test_tmp/root/proc/device-tree/compatible"
-  if OMARCHY_PROC_ROOT="$test_tmp/root/proc" unshare --user --map-root-user "$match" omarchy,no-such-board; then
+  printf '%s\0' fristad,no-such-board >"$test_tmp/root/proc/device-tree/compatible"
+  if FRISTAD_PROC_ROOT="$test_tmp/root/proc" unshare --user --map-root-user "$match" fristad,no-such-board; then
     fail "root ignores a fixture device tree in its environment"
   fi
   pass "root ignores a fixture device tree in its environment"
@@ -30,7 +30,7 @@ mkdir -p "$surface/proc/device-tree"
 printf '%s\0' microsoft,denali-oled microsoft,denali qcom,x1e80100 >"$surface/proc/device-tree/compatible"
 
 on_surface() {
-  OMARCHY_PROC_ROOT="$surface/proc" "$match" "$@"
+  FRISTAD_PROC_ROOT="$surface/proc" "$match" "$@"
 }
 
 on_surface microsoft,denali-oled || fail "hw-match-device-tree finds the first compatible string"
@@ -67,14 +67,14 @@ pass "hw-match-device-tree matches whole strings only"
 sysfs="$test_tmp/sysfs"
 mkdir -p "$sysfs/sys/firmware/devicetree/base" "$test_tmp/acpi/proc"
 printf '%s\0' asus,zenbook-a16-ux3607oa qcom,glymur >"$sysfs/sys/firmware/devicetree/base/compatible"
-OMARCHY_SYS_ROOT="$sysfs/sys" "$match" asus,zenbook-a16-ux3607oa ||
+FRISTAD_SYS_ROOT="$sysfs/sys" "$match" asus,zenbook-a16-ux3607oa ||
   fail "hw-match-device-tree reads the sysfs device tree fixture"
-OMARCHY_PROC_ROOT="$test_tmp/acpi/proc" OMARCHY_SYS_ROOT="$sysfs/sys" "$match" asus,zenbook-a16-ux3607oa ||
+FRISTAD_PROC_ROOT="$test_tmp/acpi/proc" FRISTAD_SYS_ROOT="$sysfs/sys" "$match" asus,zenbook-a16-ux3607oa ||
   fail "hw-match-device-tree falls back to sysfs when procfs shows no device tree"
-if OMARCHY_PROC_ROOT="$test_tmp/acpi/proc" "$match" asus,zenbook-a16-ux3607oa microsoft,denali-oled qcom,x1e80100; then
+if FRISTAD_PROC_ROOT="$test_tmp/acpi/proc" "$match" asus,zenbook-a16-ux3607oa microsoft,denali-oled qcom,x1e80100; then
   fail "hw-match-device-tree finds nothing on a machine without a device tree"
 fi
-if OMARCHY_IMAGE_ROOT="$test_tmp/acpi" "$match" asus,zenbook-a16-ux3607oa microsoft,denali-oled qcom,x1e80100; then
+if FRISTAD_IMAGE_ROOT="$test_tmp/acpi" "$match" asus,zenbook-a16-ux3607oa microsoft,denali-oled qcom,x1e80100; then
   fail "hw-match-device-tree reads no live device tree when an image root is named"
 fi
 pass "hw-match-device-tree follows the fixture roots"
@@ -82,15 +82,15 @@ pass "hw-match-device-tree follows the fixture roots"
 # A theme with a `hardware` file is offered, and is the starting theme, only on
 # the machine that file names.
 theme_command() {
-  HOME="$test_tmp/home" OMARCHY_PATH="$ROOT" PATH="$ROOT/bin:$PATH" OMARCHY_PROC_ROOT="$1/proc" "$ROOT/bin/omarchy-theme-$2"
+  HOME="$test_tmp/home" FRISTAD_PATH="$ROOT" PATH="$ROOT/bin:$PATH" FRISTAD_PROC_ROOT="$1/proc" "$ROOT/bin/fristad-theme-$2"
 }
 bluechip="$test_tmp/bluechip"
-mkdir -p "$bluechip/proc/device-tree" "$test_tmp/home/.config/omarchy/themes"
+mkdir -p "$bluechip/proc/device-tree" "$test_tmp/home/.config/fristad/themes"
 printf '%s\0' anduril,bluechip qcom,glymur >"$bluechip/proc/device-tree/compatible"
 
-[[ $(theme_command "$bluechip" list) == *"Anduril Bluechip"* ]] || fail "omarchy-theme-list offers a theme on the hardware it names"
-[[ $(theme_command "$bluechip" default) == anduril-bluechip ]] || fail "omarchy-theme-default starts a machine on the theme made for it"
-[[ $(theme_command "$surface" list) != *"Anduril Bluechip"* ]] || fail "omarchy-theme-list hides a theme made for other hardware"
-[[ $(theme_command "$surface" list) == *"Tokyo Night"* ]] || fail "omarchy-theme-list still offers the themes for every machine"
-[[ $(theme_command "$surface" default) != anduril-bluechip ]] || fail "omarchy-theme-default falls back to the region's theme on other hardware"
+[[ $(theme_command "$bluechip" list) == *"Anduril Bluechip"* ]] || fail "fristad-theme-list offers a theme on the hardware it names"
+[[ $(theme_command "$bluechip" default) == anduril-bluechip ]] || fail "fristad-theme-default starts a machine on the theme made for it"
+[[ $(theme_command "$surface" list) != *"Anduril Bluechip"* ]] || fail "fristad-theme-list hides a theme made for other hardware"
+[[ $(theme_command "$surface" list) == *"Tokyo Night"* ]] || fail "fristad-theme-list still offers the themes for every machine"
+[[ $(theme_command "$surface" default) != anduril-bluechip ]] || fail "fristad-theme-default falls back to the region's theme on other hardware"
 pass "a theme made for one machine is offered and seeded only there"

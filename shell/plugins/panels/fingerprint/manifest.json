@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "id": "omarchy.fingerprint",
+  "id": "fristad.fingerprint",
   "name": "Fingerprint",
   "version": "1.0.0",
-  "author": "Omarchy",
-  "description": "Full-screen fingerprint setup. Summon with: omarchy-shell shell summon omarchy.fingerprint",
+  "author": "Fristad",
+  "description": "Full-screen fingerprint setup. Summon with: fristad-shell shell summon fristad.fingerprint",
   "kinds": [
     "panel"
   ],

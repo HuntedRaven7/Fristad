@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# fristad:summary=Print the active Fristad mirror and package channel
+
+# Fristad uses public Arch mirrors plus Gems (issues #6, #7), so the channel
+# cannot be inferred from an upstream mirror hostname. It is recorded by the
+# installer or channel recipe in /etc/fristad/channel, or overridden for a
+# single call with FRISTAD_CHANNEL.
+channel=${FRISTAD_CHANNEL:-}
+if [[ -z $channel && -r /etc/fristad/channel ]]; then
+  channel=$(tr -d '[:space:]' </etc/fristad/channel)
+fi
+
+case $channel in
+  stable|rc|edge|testing) echo "$channel" ;;
+  *) echo "unknown" ;;
+esac

@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# omarchy:heredoc-expands paths=none -- review regression fixture
-sudo tee /etc/omarchy/review.conf >/dev/null <<EOF
+# fristad:heredoc-expands paths=none -- review regression fixture
+sudo tee /etc/fristad/review.conf >/dev/null <<EOF
 ExecStart=${target:-$HOME/.local/bin/payload}
 EOF

@@ -15,35 +15,35 @@
 # where an upgrade's may hold keys the user added.
 #
 # Root always uses the real /etc. Only a non-root test may move it under
-# OMARCHY_IMAGE_ROOT, as install/helpers/image-target.sh does.
+# FRISTAD_IMAGE_ROOT, as install/helpers/image-target.sh does.
 
-omarchy_pacman_keyring_init() {
+fristad_pacman_keyring_init() {
   local root=""
-  (( EUID == 0 )) || root=${OMARCHY_IMAGE_ROOT:-}
-  omarchy_pacman_keyring=$root/etc/pacman.d/gnupg
-  omarchy_pacman_keyring_next=$root/etc/pacman.d/gnupg.omarchy-next
+  (( EUID == 0 )) || root=${FRISTAD_IMAGE_ROOT:-}
+  fristad_pacman_keyring=$root/etc/pacman.d/gnupg
+  fristad_pacman_keyring_next=$root/etc/pacman.d/gnupg.fristad-next
 }
 
 # Every aarch64 platform but a Mac, whose image brings its keyrings, makes its
 # keyring at install, except in an image build, which leaves it to each
 # machine's first boot (install/helpers/image-target.sh).
-omarchy_pacman_keyring_wanted() {
+fristad_pacman_keyring_wanted() {
   local platform
-  platform=$(omarchy-hw-platform)
+  platform=$(fristad-hw-platform)
   [[ $platform == aarch64* && $platform != "aarch64-apple" ]] || return 1
-  source "$OMARCHY_PATH/install/helpers/image-target.sh"
-  ! { omarchy_image_init && omarchy_image_manifest_present; }
+  source "$FRISTAD_PATH/install/helpers/image-target.sh"
+  ! { fristad_image_init && fristad_image_manifest_present; }
 }
 
-omarchy_pacman_keyring_start() {
+fristad_pacman_keyring_start() {
   local next lock
-  [[ ${OMARCHY_FIRST_INSTALL:-0} == "1" ]] || return 0
-  omarchy_pacman_keyring_wanted || return 0
-  omarchy_pacman_keyring_init
-  next=$omarchy_pacman_keyring_next
+  [[ ${FRISTAD_FIRST_INSTALL:-0} == "1" ]] || return 0
+  fristad_pacman_keyring_wanted || return 0
+  fristad_pacman_keyring_init
+  next=$fristad_pacman_keyring_next
 
   # --populate reads the keyrings this package installs.
-  omarchy-pkg-add archlinuxarm-keyring
+  fristad-pkg-add archlinuxarm-keyring
 
   rm -rf "$next" "$next.done" "$next.log"
   mkdir -p "$(dirname "$next")"
@@ -61,10 +61,10 @@ omarchy_pacman_keyring_start() {
   exec {lock}>&-
 }
 
-omarchy_pacman_keyring_finish() {
+fristad_pacman_keyring_finish() {
   local next
-  omarchy_pacman_keyring_init
-  next=$omarchy_pacman_keyring_next
+  fristad_pacman_keyring_init
+  next=$fristad_pacman_keyring_next
 
   if [[ -e $next.lock ]]; then
     flock "$next.lock" true
@@ -72,8 +72,8 @@ omarchy_pacman_keyring_finish() {
   fi
 
   if [[ -e $next.done ]]; then
-    rm -rf "$omarchy_pacman_keyring"
-    mv "$next" "$omarchy_pacman_keyring"
+    rm -rf "$fristad_pacman_keyring"
+    mv "$next" "$fristad_pacman_keyring"
   else
     [[ ! -e $next ]] || rm -rf "$next"
     pacman-key --init

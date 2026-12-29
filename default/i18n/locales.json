@@ -6,7 +6,7 @@
     "locale": "en_US.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "da": {
     "name": "Dansk",
@@ -15,7 +15,7 @@
     "locale": "da_DK.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.dk/"
+    "site": "https://fristad.dk/"
   },
   "ar": {
     "name": "العربية",
@@ -25,7 +25,7 @@
     "direction": "rtl",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://omarchy.ae/"
+    "site": "https://fristad.ae/"
   },
   "fi": {
     "name": "Suomi",
@@ -34,7 +34,7 @@
     "locale": "fi_FI.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.fi/"
+    "site": "https://fristad.fi/"
   },
   "fr": {
     "name": "Français",
@@ -43,7 +43,7 @@
     "locale": "fr_FR.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.fr/"
+    "site": "https://fristad.fr/"
   },
   "el": {
     "name": "Ελληνικά",
@@ -52,7 +52,7 @@
     "locale": "el_GR.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.gr/"
+    "site": "https://fristad.gr/"
   },
   "hu": {
     "name": "Magyar",
@@ -61,7 +61,7 @@
     "locale": "hu_HU.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.hu/"
+    "site": "https://fristad.hu/"
   },
   "hi": {
     "name": "हिन्दी",
@@ -70,7 +70,7 @@
     "locale": "hi_IN.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://omarchy.in/"
+    "site": "https://fristad.in/"
   },
   "is": {
     "name": "Íslenska",
@@ -79,7 +79,7 @@
     "locale": "is_IS.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.is/"
+    "site": "https://fristad.is/"
   },
   "ja": {
     "name": "日本語",
@@ -88,7 +88,7 @@
     "locale": "ja_JP.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://omarchy.jp/"
+    "site": "https://fristad.jp/"
   },
   "ko": {
     "name": "한국어",
@@ -97,7 +97,7 @@
     "locale": "ko_KR.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://omarchy.kr/"
+    "site": "https://fristad.kr/"
   },
   "es-MX": {
     "name": "Español (México)",
@@ -106,7 +106,7 @@
     "locale": "es_MX.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://omarchy.mx/"
+    "site": "https://fristad.mx/"
   },
   "fil": {
     "name": "Filipino",
@@ -115,7 +115,7 @@
     "locale": "fil_PH.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://omarchy.ph/"
+    "site": "https://fristad.ph/"
   },
   "pt": {
     "name": "Português (Portugal)",
@@ -124,7 +124,7 @@
     "locale": "pt_PT.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.pt/"
+    "site": "https://fristad.pt/"
   },
   "sv": {
     "name": "Svenska",
@@ -133,7 +133,7 @@
     "locale": "sv_SE.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.se/"
+    "site": "https://fristad.se/"
   },
   "tr": {
     "name": "Türkçe",
@@ -142,7 +142,7 @@
     "locale": "tr_TR.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.tr/"
+    "site": "https://fristad.tr/"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -151,7 +151,7 @@
     "locale": "vi_VN.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://vi.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "ur": {
     "name": "اردو",
@@ -161,7 +161,7 @@
     "direction": "rtl",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://ur.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "bn": {
     "name": "বাংলা",
@@ -170,7 +170,7 @@
     "locale": "bn_BD.UTF-8",
     "decimal": ".",
     "zeroDigit": "০",
-    "site": "https://bn.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "ca": {
     "name": "Català",
@@ -179,7 +179,7 @@
     "locale": "ca_AD.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://ca.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "si": {
     "name": "සිංහල",
@@ -188,7 +188,7 @@
     "locale": "si_LK.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://si.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "ta": {
     "name": "தமிழ்",
@@ -197,7 +197,7 @@
     "locale": "ta_LK.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://ta.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "th": {
     "name": "ไทย",
@@ -206,7 +206,7 @@
     "locale": "th_TH.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://th.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "uz": {
     "name": "Oʻzbekcha",
@@ -215,7 +215,7 @@
     "locale": "uz_UZ.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://uz.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "it": {
     "name": "Italiano",
@@ -224,7 +224,7 @@
     "locale": "it_IT.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://it.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -233,7 +233,7 @@
     "locale": "zh_CN.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://zh.omarchy.org/",
+    "site": "https://github.com/HuntedRaven7/Fristad",
     "font": "Maple Mono NF CN"
   },
   "pl": {
@@ -243,7 +243,7 @@
     "locale": "pl_PL.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://pl.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "lt": {
     "name": "Lietuvių",
@@ -252,7 +252,7 @@
     "locale": "lt_LT.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://lt.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "ga": {
     "name": "Gaeilge",
@@ -261,7 +261,7 @@
     "locale": "ga_IE.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://ga.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "nl": {
     "name": "Nederlands",
@@ -270,7 +270,7 @@
     "locale": "nl_NL.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://nl.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "no": {
     "name": "Norsk",
@@ -279,7 +279,7 @@
     "locale": "nb_NO.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://omarchy.no/"
+    "site": "https://fristad.no/"
   },
   "ru": {
     "name": "Русский",
@@ -288,7 +288,7 @@
     "locale": "ru_RU.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://ru.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -297,7 +297,7 @@
     "locale": "id_ID.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://id.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "de": {
     "name": "Deutsch",
@@ -306,7 +306,7 @@
     "locale": "de_DE.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://de.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "sw": {
     "name": "Kiswahili",
@@ -315,7 +315,7 @@
     "locale": "sw_TZ.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://sw.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "fa": {
     "name": "فارسی",
@@ -325,7 +325,7 @@
     "direction": "rtl",
     "decimal": "٫",
     "zeroDigit": "۰",
-    "site": "https://fa.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "ms": {
     "name": "Bahasa Melayu",
@@ -334,7 +334,7 @@
     "locale": "ms_MY.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://ms.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "uk": {
     "name": "Українська",
@@ -343,7 +343,7 @@
     "locale": "uk_UA.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://uk.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "ro": {
     "name": "Română",
@@ -352,7 +352,7 @@
     "locale": "ro_RO.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://ro.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "cs": {
     "name": "Čeština",
@@ -361,7 +361,7 @@
     "locale": "cs_CZ.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://cs.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "sr": {
     "name": "Српски",
@@ -370,7 +370,7 @@
     "locale": "sr_RS.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://sr.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "he": {
     "name": "עברית",
@@ -380,7 +380,7 @@
     "direction": "rtl",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://he.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "bg": {
     "name": "Български",
@@ -389,7 +389,7 @@
     "locale": "bg_BG.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://bg.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "sk": {
     "name": "Slovenčina",
@@ -398,7 +398,7 @@
     "locale": "sk_SK.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://sk.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "hr": {
     "name": "Hrvatski",
@@ -407,7 +407,7 @@
     "locale": "hr_HR.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://hr.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "sl": {
     "name": "Slovenščina",
@@ -416,7 +416,7 @@
     "locale": "sl_SI.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://sl.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -425,7 +425,7 @@
     "locale": "zh_TW.UTF-8",
     "decimal": ".",
     "zeroDigit": "0",
-    "site": "https://zh-tw.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "et": {
     "name": "Eesti",
@@ -434,7 +434,7 @@
     "locale": "et_EE.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://et.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "lv": {
     "name": "Latviešu",
@@ -443,7 +443,7 @@
     "locale": "lv_LV.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://lv.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   },
   "pt-BR": {
     "name": "Português (Brasil)",
@@ -452,6 +452,6 @@
     "locale": "pt_BR.UTF-8",
     "decimal": ",",
     "zeroDigit": "0",
-    "site": "https://pt-br.omarchy.org/"
+    "site": "https://github.com/HuntedRaven7/Fristad"
   }
 }

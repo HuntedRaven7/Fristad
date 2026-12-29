@@ -5,7 +5,7 @@ set -euo pipefail
 # shellcheck source=test/shell.d/base-test.sh
 source "$(dirname "$0")/base-test.sh"
 
-SCRIPT="${ROOT:?}/bin/omarchy-setup-security-secure-boot"
+SCRIPT="${ROOT:?}/bin/fristad-setup-security-secure-boot"
 
 test_dir=$(mktemp -d)
 trap 'rm -rf "$test_dir"' EXIT
@@ -13,37 +13,37 @@ trap 'rm -rf "$test_dir"' EXIT
 stub_bin="$test_dir/bin"
 mkdir -p "$stub_bin"
 
-cat >"$stub_bin/omarchy-boot-backend" <<'STUB'
+cat >"$stub_bin/fristad-boot-backend" <<'STUB'
 #!/bin/bash
 printf '%s\n' "${FAKE_BACKEND:-systemd-boot}"
 STUB
 
-cat >"$stub_bin/omarchy-boot-switch" <<'STUB'
+cat >"$stub_bin/fristad-boot-switch" <<'STUB'
 #!/bin/bash
-printf 'omarchy-boot-switch %s\n' "$*" >>"${CALL_LOG:?}"
+printf 'fristad-boot-switch %s\n' "$*" >>"${CALL_LOG:?}"
 if [[ ${1:-} == "--check" && ${FAKE_SWITCH_CHECK_FAIL:-0} == "1" ]]; then
   echo "This machine can't move to systemd-boot yet:"
   exit 1
 fi
 STUB
 
-cat >"$stub_bin/omarchy-system" <<'STUB'
+cat >"$stub_bin/fristad-system" <<'STUB'
 #!/bin/bash
-printf 'omarchy-system %s\n' "$*" >>"${CALL_LOG:?}"
+printf 'fristad-system %s\n' "$*" >>"${CALL_LOG:?}"
 STUB
 
-cat >"$stub_bin/omarchy-provision-next-boot" <<'STUB'
+cat >"$stub_bin/fristad-provision-next-boot" <<'STUB'
 #!/bin/bash
-printf 'omarchy-provision-next-boot %s\n' "$*" >>"${CALL_LOG:?}"
+printf 'fristad-provision-next-boot %s\n' "$*" >>"${CALL_LOG:?}"
 STUB
 
-# omarchy-boot-confirm: still running for as many checks as FAKE_CONFIRM_BUSY
+# fristad-boot-confirm: still running for as many checks as FAKE_CONFIRM_BUSY
 # holds, after which it has finished the switch. A restart finishes it too
 # when FAKE_RESTART_FINISHES is set.
 cat >"$stub_bin/systemctl" <<'STUB'
 #!/bin/bash
 printf 'systemctl %s\n' "$*" >>"${CALL_LOG:?}"
-state=${OMARCHY_SECURE_BOOT_TEST_ROOT:?}/var/lib/omarchy/boot/state
+state=${FRISTAD_SECURE_BOOT_TEST_ROOT:?}/var/lib/fristad/boot/state
 case $1 in
 show)
   [[ -n ${FAKE_CONFIRM_BUSY:-} ]] || exit 0
@@ -75,17 +75,17 @@ elif [[ ${FAKE_WINDOWS_EFIBOOT:-0} == "placeholder" ]]; then
   echo 'Boot0001* Windows Boot Manager	VenHw(99e275e7-75a0-4b37-a2e6-c5385e6c00cb)57494e444f5753'
   echo 'Boot0002* Windows Boot Manager	HD(1,GPT,11111111-2222-3333-4444-555555555555,0x800,0x82000)/\EFI\Microsoft\Boot\bootmgfw.efi'
 else
-  echo "Boot0001* Omarchy Boot"
+  echo "Boot0001* Fristad Boot"
 fi
 STUB
 
-cat >"$stub_bin/omarchy-boot-secure" <<'STUB'
+cat >"$stub_bin/fristad-boot-secure" <<'STUB'
 #!/bin/bash
-printf 'omarchy-boot-secure %s\n' "$*" >>"${CALL_LOG:?}"
+printf 'fristad-boot-secure %s\n' "$*" >>"${CALL_LOG:?}"
 case "${1:-}" in
   --check)
     if [[ ${FAKE_CHECK_FAIL:-0} == "1" ]]; then
-      echo "Omarchy Secure Boot cannot be enabled on this machine:" >&2
+      echo "Fristad Secure Boot cannot be enabled on this machine:" >&2
       echo "  - No TPM 2.0 device found (/dev/tpmrm0)." >&2
       exit 1
     fi
@@ -93,68 +93,68 @@ case "${1:-}" in
   status)
     case "${FAKE_STATUS_MODE:-not-enrolled}" in
       not-enrolled)
-        echo "FAIL  omarchy config         secure_boot=off"
+        echo "FAIL  fristad config         secure_boot=off"
         echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=0"
-        echo "FAIL  omarchy CA in db       not enrolled"
+        echo "FAIL  fristad CA in db       not enrolled"
         exit 1
         ;;
       ca-enrolled)
-        echo "FAIL  omarchy config         secure_boot=off"
+        echo "FAIL  fristad config         secure_boot=off"
         echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=0"
-        echo "PASS  omarchy CA in db       SHA-256 9f3c1e74..."
+        echo "PASS  fristad CA in db       SHA-256 9f3c1e74..."
         exit 1
         ;;
       pass)
-        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "PASS  fristad config         secure_boot=enabled"
         echo "PASS  firmware secure boot   SecureBoot=1 SetupMode=0"
-        echo "PASS  omarchy CA in db       SHA-256 9f3c1e74..."
+        echo "PASS  fristad CA in db       SHA-256 9f3c1e74..."
         echo "PASS  ESP loader             /boot/EFI/systemd/systemd-bootx64.efi"
-        echo "PASS  ESP kernel             /boot/omarchy-a1b2c3d4/live/vmlinuz"
+        echo "PASS  ESP kernel             /boot/fristad-a1b2c3d4/live/vmlinuz"
         exit 0
         ;;
       sb-off)
-        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "PASS  fristad config         secure_boot=enabled"
         echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=0"
-        echo "PASS  omarchy CA in db       SHA-256 9f3c1e74..."
+        echo "PASS  fristad CA in db       SHA-256 9f3c1e74..."
         echo "PASS  ESP loader             /boot/EFI/systemd/systemd-bootx64.efi"
-        echo "PASS  ESP kernel             /boot/omarchy-a1b2c3d4/live/vmlinuz"
+        echo "PASS  ESP kernel             /boot/fristad-a1b2c3d4/live/vmlinuz"
         exit 1
         ;;
       sb-off-unsigned)
-        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "PASS  fristad config         secure_boot=enabled"
         echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=0"
-        echo "PASS  omarchy CA in db       SHA-256 9f3c1e74..."
+        echo "PASS  fristad CA in db       SHA-256 9f3c1e74..."
         echo "PASS  ESP loader             /boot/EFI/systemd/systemd-bootx64.efi"
-        echo "FAIL  ESP kernel             /boot/omarchy-a1b2c3d4/live/vmlinuz"
+        echo "FAIL  ESP kernel             /boot/fristad-a1b2c3d4/live/vmlinuz"
         exit 1
         ;;
       wiped)
-        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "PASS  fristad config         secure_boot=enabled"
         echo "FAIL  firmware secure boot   SecureBoot=0 SetupMode=1"
-        echo "FAIL  omarchy CA in db       SHA-256 9f3c1e74..."
+        echo "FAIL  fristad CA in db       SHA-256 9f3c1e74..."
         exit 1
         ;;
       attention)
-        echo "PASS  omarchy config         secure_boot=enabled"
+        echo "PASS  fristad config         secure_boot=enabled"
         echo "PASS  firmware secure boot   SecureBoot=1 SetupMode=0"
         echo "FAIL  IOMMU                  0/0 DMA groups"
         exit 1
         ;;
       error)
-        echo "omarchy-boot-secure: failed to read store" >&2
+        echo "fristad-boot-secure: failed to read store" >&2
         exit 2
         ;;
     esac
     ;;
   enable)
     if [[ ${FAKE_ENABLE_SETUP_MODE_FAIL:-0} == "1" ]]; then
-      echo "omarchy-boot-secure: firmware is still in Setup Mode after sbctl enroll-keys; PK enrollment did not complete" >&2
+      echo "fristad-boot-secure: firmware is still in Setup Mode after sbctl enroll-keys; PK enrollment did not complete" >&2
       exit 1
     fi
-    echo "Omarchy Secure Boot is configured."
+    echo "Fristad Secure Boot is configured."
     ;;
   disable)
-    echo "Omarchy Secure Boot entries removed."
+    echo "Fristad Secure Boot entries removed."
     ;;
 esac
 STUB
@@ -224,13 +224,13 @@ run_case() {
   local name=$1
   shift
   local root="$test_dir/$name/root"
-  mkdir -p "$root/var/lib/omarchy/boot" "$root/sys/class/dmi/id" "$root/proc/sys/kernel/random" "$root/dev/disk/by-partuuid"
+  mkdir -p "$root/var/lib/fristad/boot" "$root/sys/class/dmi/id" "$root/proc/sys/kernel/random" "$root/dev/disk/by-partuuid"
   : >"$root/dev/disk/by-partuuid/0ef67b06-aa10-4244-8f36-f9ea6bc51d10"
   echo "boot-id-1" >"$root/proc/sys/kernel/random/boot_id"
   : >"$test_dir/$name.calls"
   rm -f "$test_dir/$name.idx"
 
-  OMARCHY_SECURE_BOOT_TEST_ROOT="$root" \
+  FRISTAD_SECURE_BOOT_TEST_ROOT="$root" \
     CALL_LOG="$test_dir/$name.calls" \
     GUM_CONFIRM_IDX_FILE="$test_dir/$name.idx" \
     PATH="$stub_bin:$PATH" \
@@ -241,47 +241,47 @@ run_case() {
 out=$(run_case limine FAKE_BACKEND=limine FAKE_CONFIRM_ANSWERS=yes,yes)
 grep -q "Step 1 of 3" <<<"$out" || fail "Limine state introduces step 1"
 grep -q "can't be undone" <<<"$out" || fail "step 1 warns the switch is one-way"
-diff <(grep -E '^omarchy-(boot-switch|provision-next-boot|system) ' "$test_dir/limine.calls") - <<'EOF' ||
-omarchy-boot-switch --check
-omarchy-boot-switch --yes
-omarchy-system reboot
+diff <(grep -E '^fristad-(boot-switch|provision-next-boot|system) ' "$test_dir/limine.calls") - <<'EOF' ||
+fristad-boot-switch --check
+fristad-boot-switch --yes
+fristad-system reboot
 EOF
   fail "Limine state checks, switches and reboots, in that order"
-! grep -q "omarchy-boot-secure" "$test_dir/limine.calls" ||
+! grep -q "fristad-boot-secure" "$test_dir/limine.calls" ||
   fail "Limine state must not touch Secure Boot before the switch"
 
 run_case limine-declined FAKE_BACKEND=limine FAKE_CONFIRM_ANSWERS=no >/dev/null
-! grep -qE "omarchy-boot-switch --yes|omarchy-provision-next-boot" "$test_dir/limine-declined.calls" ||
+! grep -qE "fristad-boot-switch --yes|fristad-provision-next-boot" "$test_dir/limine-declined.calls" ||
   fail "declining the switch changes nothing and does not reopen the setup"
 
 if run_case limine-blocked FAKE_BACKEND=limine FAKE_SWITCH_CHECK_FAIL=1 >/dev/null; then
   fail "a failed switch check exits non-zero"
 fi
-! grep -qE "gum confirm|omarchy-boot-switch --yes|omarchy-provision-next-boot" "$test_dir/limine-blocked.calls" ||
+! grep -qE "gum confirm|fristad-boot-switch --yes|fristad-provision-next-boot" "$test_dir/limine-blocked.calls" ||
   fail "a failed switch check stops before asking"
 pass "Limine moves to systemd-boot as step 1"
 
 # 2. Switch mid-flight (trial on limine AND the trial boot on systemd-boot) prompts reboot; missing state delegates to --check
 root="$test_dir/trial-limine/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "phase=trial" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "phase=trial" >"$root/var/lib/fristad/boot/state"
 out=$(run_case trial-limine FAKE_BACKEND=limine FAKE_CONFIRM_ANSWERS=yes)
 grep -q "Reboot to start the systemd-boot trial" <<<"$out" ||
   fail "trial phase while still on limine offers reboot instead of restarting switch"
-! grep -q "omarchy-boot-switch" "$test_dir/trial-limine.calls" ||
+! grep -q "fristad-boot-switch" "$test_dir/trial-limine.calls" ||
   fail "trial phase must not re-run the switch"
-grep -qx "omarchy-system reboot" "$test_dir/trial-limine.calls" ||
+grep -qx "fristad-system reboot" "$test_dir/trial-limine.calls" ||
   fail "trial phase triggers reboot on confirm"
 
 root="$test_dir/promoted/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-printf 'phase=promoted\ntrial_boot_id=boot-id-1\n' >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+printf 'phase=promoted\ntrial_boot_id=boot-id-1\n' >"$root/var/lib/fristad/boot/state"
 out=$(run_case promoted FAKE_BACKEND=systemd-boot FAKE_CONFIRM_ANSWERS=yes)
 grep -q "Reboot once more to finish the switch" <<<"$out" ||
   fail "the trial boot instructs user to reboot once more"
-grep -qx "omarchy-provision-next-boot add omarchy-setup-security-secure-boot-resume" "$test_dir/promoted.calls" ||
+grep -qx "fristad-provision-next-boot add fristad-setup-security-secure-boot-resume" "$test_dir/promoted.calls" ||
   fail "the trial boot queues the setup to reopen"
-grep -qx "omarchy-system reboot" "$test_dir/promoted.calls" ||
+grep -qx "fristad-system reboot" "$test_dir/promoted.calls" ||
   fail "the trial boot triggers reboot on confirm"
 
 if out=$(run_case missing-state FAKE_BACKEND=systemd-boot FAKE_CHECK_FAIL=1 2>&1); then
@@ -289,15 +289,15 @@ if out=$(run_case missing-state FAKE_BACKEND=systemd-boot FAKE_CHECK_FAIL=1 2>&1
 fi
 ! grep -q "Bootloader switch in progress" <<<"$out" ||
   fail "missing boot state must not claim a switch is in progress"
-grep -qx "omarchy-boot-secure --check" "$test_dir/missing-state.calls" ||
-  fail "missing boot state delegates diagnosis to omarchy-boot-secure --check"
+grep -qx "fristad-boot-secure --check" "$test_dir/missing-state.calls" ||
+  fail "missing boot state delegates diagnosis to fristad-boot-secure --check"
 pass "Mid-flight trial/promoted switches prompt reboot and missing state delegates to --check"
 
 # 2b. The boot after the trial finishes the switch while the setup is already
 # open: it waits instead of offering the reboot that would cut the finish short.
 root="$test_dir/finishing/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-printf 'phase=promoted\ntrial_boot_id=boot-id-0\n' >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+printf 'phase=promoted\ntrial_boot_id=boot-id-0\n' >"$root/var/lib/fristad/boot/state"
 echo 2 >"$test_dir/busy"
 out=$(run_case finishing FAKE_CONFIRM_BUSY="$test_dir/busy" FAKE_CHECK_FAIL=1 2>&1) || true
 grep -q "Don't restart until it's done" <<<"$out" || fail "the setup says it is waiting for the finish"
@@ -306,49 +306,49 @@ grep -q "Don't restart until it's done" <<<"$out" || fail "the setup says it is 
 
 # A finish that failed says why and retries in place; it never asks for another reboot.
 root="$test_dir/finish-failed/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-printf 'phase=promoted\ntrial_boot_id=boot-id-0\nfinal_step=packages-started\nnotice_key=finishInstallFailed\nnotice_boot=boot-id-1\n' >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+printf 'phase=promoted\ntrial_boot_id=boot-id-0\nfinal_step=packages-started\nnotice_key=finishInstallFailed\nnotice_boot=boot-id-1\n' >"$root/var/lib/fristad/boot/state"
 mkdir -p "$root/var/lib/pacman"
 : >"$root/var/lib/pacman/db.lck"
 out=$(run_case finish-failed FAKE_CONFIRM_ANSWERS=yes FAKE_RESTART_FINISHES=1 FAKE_CHECK_FAIL=1 2>&1) || true
-grep -q "Installing omarchy-boot-systemd failed" <<<"$out" || fail "a failed finish says what failed" "$out"
+grep -q "Installing fristad-boot-systemd failed" <<<"$out" || fail "a failed finish says what failed" "$out"
 grep -q "sudo rm /var/lib/pacman/db.lck" <<<"$out" || fail "a pacman lock left behind is pointed out, for the user to remove" "$out"
-! grep -q "omarchy-provision-next-boot" "$test_dir/finish-failed.calls" ||
+! grep -q "fristad-provision-next-boot" "$test_dir/finish-failed.calls" ||
   fail "a retry that finishes the switch leaves nothing queued for it"
-! grep -qE "Reboot now|omarchy-system" "$test_dir/finish-failed.calls" || fail "a failed finish must not offer another reboot"
-grep -qx "omarchy-boot-switch --apply" "$test_dir/finish-failed.calls" &&
-  grep -qx "systemctl restart omarchy-boot-confirm.service" "$test_dir/finish-failed.calls" ||
+! grep -qE "Reboot now|fristad-system" "$test_dir/finish-failed.calls" || fail "a failed finish must not offer another reboot"
+grep -qx "fristad-boot-switch --apply" "$test_dir/finish-failed.calls" &&
+  grep -qx "systemctl restart fristad-boot-confirm.service" "$test_dir/finish-failed.calls" ||
   fail "retrying a failed finish refetches the package and runs the confirm again" "$(cat "$test_dir/finish-failed.calls")"
-grep -qx "omarchy-boot-secure --check" "$test_dir/finish-failed.calls" ||
+grep -qx "fristad-boot-secure --check" "$test_dir/finish-failed.calls" ||
   fail "a retry that finishes the switch carries on with the Secure Boot setup"
 
 # A notice an earlier boot left is not this boot's: a stale finishInterrupted
 # must not bring the reboot offer back.
 root="$test_dir/stale-notice/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-printf 'phase=promoted\ntrial_boot_id=boot-id-0\nfinal_step=packages\nnotice_key=finishInterrupted\nnotice_boot=boot-id-0\n' >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+printf 'phase=promoted\ntrial_boot_id=boot-id-0\nfinal_step=packages\nnotice_key=finishInterrupted\nnotice_boot=boot-id-0\n' >"$root/var/lib/fristad/boot/state"
 out=$(run_case stale-notice FAKE_CONFIRM_ANSWERS=no 2>&1) || true
 grep -q "This boot didn't finish it" <<<"$out" || fail "an earlier boot's notice is not given as this boot's reason" "$out"
 ! grep -q "Reboot now" "$test_dir/stale-notice.calls" || fail "an earlier boot's interrupted finish must not offer a reboot"
-grep -qx "omarchy-provision-next-boot add omarchy-setup-security-secure-boot-resume" "$test_dir/stale-notice.calls" ||
+grep -qx "fristad-provision-next-boot add fristad-setup-security-secure-boot-resume" "$test_dir/stale-notice.calls" ||
   fail "a declined retry keeps the setup queued for the next login"
 
 # A trial that fell back to Limine says so, then offers the switch again.
 root="$test_dir/trial-failed/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-printf 'phase=trial-failed\nnotice_key=trialFailed\n' >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+printf 'phase=trial-failed\nnotice_key=trialFailed\n' >"$root/var/lib/fristad/boot/state"
 out=$(run_case trial-failed FAKE_BACKEND=limine FAKE_CONFIRM_ANSWERS=no)
 grep -q "trial didn't come up" <<<"$out" && grep -q "Step 1 of 3" <<<"$out" ||
   fail "a failed trial is reported before the switch is offered again" "$out"
 pass "The setup waits for the finish, reports a failed one and retries it without a reboot"
 
-# 3. Preflight failure surfaces omarchy-boot-secure --check output and exits 1
+# 3. Preflight failure surfaces fristad-boot-secure --check output and exits 1
 if out=$(run_case preflight-fail FAKE_CHECK_FAIL=1 2>&1); then
   fail "preflight failure must exit non-zero"
 fi
 grep -q "No TPM 2.0 device found" <<<"$out" ||
-  fail "preflight failure preserves exact omarchy-boot-secure --check output"
-! grep -q "omarchy-system" "$test_dir/preflight-fail.calls" ||
+  fail "preflight failure preserves exact fristad-boot-secure --check output"
+! grep -q "fristad-system" "$test_dir/preflight-fail.calls" ||
   fail "preflight failure must not reboot"
 pass "Preflight failure surfaces exact check output without rebooting"
 
@@ -368,7 +368,7 @@ for spec in \
   write_efivar "$root" SetupMode 0
   out=$(run_case "vendor-$slug" FAKE_CONFIRM_ANSWERS=yes)
   grep -q "$expect" <<<"$out" || fail "vendor $slug shows expected UEFI guidance ($expect)"
-  grep -qx "omarchy-system firmware" "$test_dir/vendor-$slug.calls" ||
+  grep -qx "fristad-system firmware" "$test_dir/vendor-$slug.calls" ||
     fail "vendor $slug offers reboot to UEFI firmware"
 done
 
@@ -387,7 +387,7 @@ write_efivar "$root" SetupMode 0
 out=$(run_case win-block FAKE_WINDOWS_EFIBOOT=1 FAKE_CONFIRM_ANSWERS=no)
 grep -q "manage-bde -protectors -disable C: -RebootCount 0" <<<"$out" ||
   fail "Windows efibootmgr output triggers BitLocker warning without SIGPIPE loss"
-! grep -q "omarchy-system firmware" "$test_dir/win-block.calls" ||
+! grep -q "fristad-system firmware" "$test_dir/win-block.calls" ||
   fail "declining BitLocker confirmation must not reboot to firmware"
 
 root="$test_dir/win-stale/root"
@@ -405,13 +405,13 @@ echo "ASUSTeK COMPUTER INC." >"$root/sys/class/dmi/id/board_vendor"
 write_efivar "$root" SecureBoot 0
 write_efivar "$root" SetupMode 1
 out=$(run_case enable-setup FAKE_CONFIRM_ANSWERS=yes,yes)
-grep -qx "omarchy-boot-secure enable --yes" "$test_dir/enable-setup.calls" ||
-  fail "Setup Mode runs omarchy-boot-secure enable --yes"
+grep -qx "fristad-boot-secure enable --yes" "$test_dir/enable-setup.calls" ||
+  fail "Setup Mode runs fristad-boot-secure enable --yes"
 grep -q "Windows UEFI Mode" <<<"$out" ||
   fail "ASUS board receives post-enroll Windows UEFI Mode note"
-grep -qx "omarchy-provision-next-boot add omarchy-setup-security-secure-boot-resume" "$test_dir/enable-setup.calls" ||
+grep -qx "fristad-provision-next-boot add fristad-setup-security-secure-boot-resume" "$test_dir/enable-setup.calls" ||
   fail "Setup Mode enable queues the setup to reopen after the reboot"
-grep -qx "omarchy-system reboot" "$test_dir/enable-setup.calls" ||
+grep -qx "fristad-system reboot" "$test_dir/enable-setup.calls" ||
   fail "post-enroll confirm reboots"
 pass "Setup Mode enables Secure Boot and handles ASUS post-enroll note"
 
@@ -424,18 +424,18 @@ grep -q "already enrolled in firmware" <<<"$out" ||
   fail "already-enrolled CA notes firmware trust without asking to clear keys"
 ! grep -q "Enter UEFI Setup Mode" <<<"$out" ||
   fail "already-enrolled CA must not send user through UEFI key reset"
-grep -qx "omarchy-boot-secure enable --yes" "$test_dir/enable-ca-enrolled.calls" ||
+grep -qx "fristad-boot-secure enable --yes" "$test_dir/enable-ca-enrolled.calls" ||
   fail "already-enrolled CA proceeds directly to enable"
 grep -q "Reboot into UEFI settings and set Secure Boot to Enabled" <<<"$out" ||
   fail "User Mode re-enable with SecureBoot=0 instructs rebooting into UEFI settings"
-grep -qx "omarchy-system firmware" "$test_dir/enable-ca-enrolled.calls" ||
+grep -qx "fristad-system firmware" "$test_dir/enable-ca-enrolled.calls" ||
   fail "User Mode re-enable with SecureBoot=0 reboots into UEFI firmware"
 
 root="$test_dir/enable-ca-enrolled-sbon/root"
 write_efivar "$root" SecureBoot 1
 write_efivar "$root" SetupMode 0
 out=$(run_case enable-ca-enrolled-sbon FAKE_STATUS_MODE=ca-enrolled FAKE_CONFIRM_ANSWERS=yes,yes)
-grep -qx "omarchy-system reboot" "$test_dir/enable-ca-enrolled-sbon.calls" ||
+grep -qx "fristad-system reboot" "$test_dir/enable-ca-enrolled-sbon.calls" ||
   fail "User Mode enable with SecureBoot=1 already on uses a normal reboot"
 
 for layout in "var/lib/sbctl/keys" "usr/share/secureboot/keys"; do
@@ -449,15 +449,15 @@ for layout in "var/lib/sbctl/keys" "usr/share/secureboot/keys"; do
   out=$(run_case "enable-$slug" FAKE_CONFIRM_ANSWERS=yes,no)
   grep -q "Existing sbctl keys" <<<"$out" ||
     fail "User Mode with sbctl keys ($layout) notes append behavior"
-  grep -qx "omarchy-boot-secure enable --yes" "$test_dir/enable-$slug.calls" ||
+  grep -qx "fristad-boot-secure enable --yes" "$test_dir/enable-$slug.calls" ||
     fail "User Mode with sbctl keys ($layout) proceeds directly to enable"
 done
 pass "Already-enrolled CA and existing sbctl keys proceed directly to enable"
 
 # 8. Active status screen renders cleanly
 root="$test_dir/active/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 1
 write_efivar "$root" SetupMode 0
 out=$(run_case active FAKE_STATUS_MODE=pass FAKE_CHOOSE=Done)
@@ -467,8 +467,8 @@ pass "Active Secure Boot status renders cleanly"
 
 # 9. Configured but SecureBoot=0 requires CA + ESP loader + ESP kernel PASS before recommending UEFI toggle, and guards BitLocker
 root="$test_dir/enrolled-off/root"
-mkdir -p "$root/var/lib/omarchy/boot" "$root/sys/class/dmi/id"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot" "$root/sys/class/dmi/id"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 echo "ASUSTeK COMPUTER INC." >"$root/sys/class/dmi/id/board_vendor"
 write_efivar "$root" SecureBoot 0
 write_efivar "$root" SetupMode 0
@@ -476,23 +476,23 @@ out=$(run_case enrolled-off FAKE_STATUS_MODE=sb-off FAKE_CHOOSE="Reboot into UEF
 grep -q "Keys are enrolled — turn Secure Boot on in UEFI settings" <<<"$out" ||
   fail "enrolled-but-off state explains firmware toggle when boot files pass"
 grep -q "Windows UEFI Mode" <<<"$out" || fail "ASUS note shown when SecureBoot=0"
-grep -qx "omarchy-system firmware" "$test_dir/enrolled-off.calls" ||
-  fail "Reboot into UEFI settings triggers omarchy-system firmware"
+grep -qx "fristad-system firmware" "$test_dir/enrolled-off.calls" ||
+  fail "Reboot into UEFI settings triggers fristad-system firmware"
 
 root="$test_dir/enrolled-off-win/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 0
 write_efivar "$root" SetupMode 0
 out=$(run_case enrolled-off-win FAKE_STATUS_MODE=sb-off FAKE_WINDOWS_EFIBOOT=1 FAKE_CHOOSE="Reboot into UEFI settings" FAKE_CONFIRM_ANSWERS=no)
 grep -q "manage-bde -protectors -disable C: -RebootCount 0" <<<"$out" ||
   fail "Reboot into UEFI settings on configured-but-off warns about BitLocker"
-! grep -q "omarchy-system firmware" "$test_dir/enrolled-off-win.calls" ||
+! grep -q "fristad-system firmware" "$test_dir/enrolled-off-win.calls" ||
   fail "declining BitLocker confirmation on configured-but-off must not reboot to firmware"
 
 root="$test_dir/enrolled-off-unsigned/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 0
 write_efivar "$root" SetupMode 0
 out=$(run_case enrolled-off-unsigned FAKE_STATUS_MODE=sb-off-unsigned FAKE_CHOOSE=Done)
@@ -502,8 +502,8 @@ grep -q "Secure Boot needs attention" <<<"$out" ||
   fail "unsigned ESP kernel must never recommend enabling Secure Boot in UEFI"
 
 root="$test_dir/wiped-keys/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 0
 write_efivar "$root" SetupMode 1
 out=$(run_case wiped-keys FAKE_STATUS_MODE=wiped FAKE_CHOOSE=Done)
@@ -517,8 +517,8 @@ pass "Configured-but-off verifies boot files, guards BitLocker, and rejects wipe
 
 # 10. Attention branch (SecureBoot=1 with failing check) and fatal status error propagation
 root="$test_dir/attention/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 1
 write_efivar "$root" SetupMode 0
 out=$(run_case attention FAKE_STATUS_MODE=attention FAKE_CHOOSE=Done)
@@ -527,16 +527,16 @@ grep -q "IOMMU" <<<"$out" || fail "attention state prints failing check verbatim
 grep -q "2 of 3 checks passed" <<<"$out" || fail "attention state prints pass count"
 
 root="$test_dir/status-err/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 rc=0
 out=$(run_case status-err FAKE_STATUS_MODE=error 2>&1) || rc=$?
 (( rc == 2 )) || fail "status command failure must propagate exit code (got $rc)"
 grep -q "failed to read store" <<<"$out" || fail "status error output is preserved"
 
 root="$test_dir/sudo-err/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 if run_case sudo-err FAKE_SUDO_FAIL=1 >/dev/null 2>&1; then
   fail "sudo -v failure must exit non-zero"
 fi
@@ -544,21 +544,21 @@ pass "Attention diagnostics and fatal status/sudo errors propagate cleanly"
 
 # 11. Pending same-boot reboot after enrollment prompts to reboot
 root="$test_dir/pending-reboot/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
-echo "boot-id-1" >"$root/var/lib/omarchy/boot/.secure-boot-pending-reboot"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
+echo "boot-id-1" >"$root/var/lib/fristad/boot/.secure-boot-pending-reboot"
 write_efivar "$root" SecureBoot 0
 write_efivar "$root" SetupMode 0
 out=$(run_case pending-reboot FAKE_STATUS_MODE=sb-off FAKE_CONFIRM_ANSWERS=yes)
 grep -q "Reboot to activate Secure Boot" <<<"$out" ||
   fail "same-boot pending reboot instructs user to reboot first"
-grep -qx "omarchy-system reboot" "$test_dir/pending-reboot.calls" ||
-  fail "same-boot pending reboot triggers omarchy-system reboot"
+grep -qx "fristad-system reboot" "$test_dir/pending-reboot.calls" ||
+  fail "same-boot pending reboot triggers fristad-system reboot"
 
 # Firmware that stays in Setup Mode until it restarts still gets the reboot prompt, marker or not
 root="$test_dir/pending-setup-mode/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 0
 write_efivar "$root" SetupMode 1
 head -c 64 /dev/zero >"$root/sys/firmware/efi/efivars/PK-8be4df61-93ca-11d2-aa0d-00e098032b8c"
@@ -592,34 +592,34 @@ pass "Same-boot pending reboot guides user to reboot"
 
 # 12. Disable while SecureBoot=1 directs user to UEFI first; SecureBoot=0 runs disable --yes
 root="$test_dir/disable-sbon/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 1
 write_efivar "$root" SetupMode 0
 out=$(run_case disable-sbon FAKE_STATUS_MODE=pass FAKE_CHOOSE="Turn off Secure Boot" FAKE_CONFIRM_ANSWERS=yes)
 grep -q "Set Secure Boot to Disabled in UEFI settings" <<<"$out" ||
   fail "disable while SecureBoot=1 explains UEFI step"
-! grep -q "omarchy-boot-secure disable" "$test_dir/disable-sbon.calls" ||
-  fail "disable while SecureBoot=1 must not call omarchy-boot-secure disable"
-grep -qx "omarchy-system firmware" "$test_dir/disable-sbon.calls" ||
+! grep -q "fristad-boot-secure disable" "$test_dir/disable-sbon.calls" ||
+  fail "disable while SecureBoot=1 must not call fristad-boot-secure disable"
+grep -qx "fristad-system firmware" "$test_dir/disable-sbon.calls" ||
   fail "disable while SecureBoot=1 offers firmware reboot"
 
 root="$test_dir/disable-sboff/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 0
 write_efivar "$root" SetupMode 0
 out=$(run_case disable-sboff FAKE_STATUS_MODE=sb-off FAKE_CHOOSE="Turn off Secure Boot" FAKE_CONFIRM_ANSWERS=yes FAKE_WINDOWS_EFIBOOT=1)
 grep -q "manage-bde -protectors -disable C: -RebootCount 0" <<<"$out" ||
   fail "disable with Windows warns about BitLocker"
-grep -qx "omarchy-boot-secure disable --yes" "$test_dir/disable-sboff.calls" ||
-  fail "disable while SecureBoot=0 calls omarchy-boot-secure disable --yes"
+grep -qx "fristad-boot-secure disable --yes" "$test_dir/disable-sboff.calls" ||
+  fail "disable while SecureBoot=0 calls fristad-boot-secure disable --yes"
 pass "Disable respects firmware SecureBoot state"
 
 # 13. Cancel propagates 130 while non-130 gum choose error is not masked as cancel
 root="$test_dir/cancel/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 1
 write_efivar "$root" SetupMode 0
 rc=0
@@ -627,8 +627,8 @@ run_case cancel FAKE_STATUS_MODE=pass FAKE_CHOOSE=__CANCEL__ >/dev/null || rc=$?
 (( rc == 130 )) || fail "cancelling menu must exit 130 (got $rc)"
 
 root="$test_dir/choose-err/root"
-mkdir -p "$root/var/lib/omarchy/boot"
-echo "secure_boot=enabled" >"$root/var/lib/omarchy/boot/state"
+mkdir -p "$root/var/lib/fristad/boot"
+echo "secure_boot=enabled" >"$root/var/lib/fristad/boot/state"
 write_efivar "$root" SecureBoot 1
 write_efivar "$root" SetupMode 0
 rc=0

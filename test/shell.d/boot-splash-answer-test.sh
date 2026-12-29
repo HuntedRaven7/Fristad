@@ -19,7 +19,7 @@ echo "$session" >"$run/session.pid"
 touch "$run/ready"
 
 for script in plymouth answer; do
-  sed -e "s|/run/omarchy-splash|$run|g" -e 's|read -r -t 1|timed_read|' \
+  sed -e "s|/run/fristad-splash|$run|g" -e 's|read -r -t 1|timed_read|' \
     "$ROOT/default/splash/$script" >"$test_tmp/$script"
 done
 grep -q timed_read "$test_tmp/plymouth" || fail "the wait for an answer reads with a time limit"

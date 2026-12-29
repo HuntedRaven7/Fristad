@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(dirname "$0")/base-test.sh"
 
-installer="$ROOT/bin/omarchy-install-gaming-xbox-controllers"
+installer="$ROOT/bin/fristad-install-gaming-xbox-controllers"
 test_dir=$(mktemp -d)
 trap 'rm -rf "$test_dir"' EXIT
 
@@ -24,7 +24,7 @@ cat >"$stub_bin/usermod" <<'STUB'
 #!/bin/bash
 printf '%s\n' "$*" >>"${USERMOD_CALLS:?}"
 STUB
-cat >"$stub_bin/omarchy-pkg-add" <<'STUB'
+cat >"$stub_bin/fristad-pkg-add" <<'STUB'
 #!/bin/bash
 printf '%s\n' "$*" >>"${PKG_CALLS:?}"
 STUB
@@ -34,6 +34,19 @@ printf '%s\n' wheel
 STUB
 cat >"$stub_bin/lsmod" <<'STUB'
 #!/bin/bash
+STUB
+cat >"$stub_bin/fristad-apply-bluetooth-privacy" <<'STUB'
+#!/bin/bash
+exit 0
+STUB
+cat >"$stub_bin/pacman" <<'STUB'
+#!/bin/bash
+case "$1 $2" in
+  "-Qqo "*) echo linux-fristad ;;
+  "-Q linux-fristad") echo "linux-fristad 1.0" ;;
+  "-Si linux-fristad-xpadneo") echo "Depends On : linux-fristad=1.0" ;;
+  "-Si xpadneo") echo "Name : xpadneo" ;;
+esac
 STUB
 cat >"$stub_bin/gum" <<'STUB'
 #!/bin/bash

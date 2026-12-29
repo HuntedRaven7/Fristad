@@ -11,7 +11,7 @@
 
 set -euo pipefail
 
-# The internal speaker sink is unavailable while Omarchy keeps the DSP off.
+# The internal speaker sink is unavailable while Fristad keeps the DSP off.
 if [[ ! -e /etc/modprobe.d/qualcomm-adsp-nofw.conf ]]; then
-  omarchy-audio-tuning on
+  fristad-audio-tuning on
 fi
