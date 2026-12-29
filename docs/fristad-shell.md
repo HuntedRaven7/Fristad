@@ -129,6 +129,42 @@ machine-level `~/.config/fristad/shell.toml` is watched live by the
 shell and its keys win over the active theme's `shell.toml`, so
 overrides like `fristad display text size` survive theme switches.
 
+## bar.toml
+
+`~/.config/fristad/bar.toml` is the user-facing bar settings file; the shipped defaults live in `config/fristad/bar.toml`. It chooses the bar style, visibility, clock format, and which built-in widgets are shown, without touching `shell.json`. Colors, sizes, and fonts still come from the active theme's `shell.toml`. A missing, empty, or invalid file falls back to the built-in defaults safely: syntax errors use the full defaults, and an invalid individual value falls back to that key's default while valid keys still apply.
+
+```toml
+[appearance]
+# "opaque", "glassy", "none" (upstream transparent), or "floating-islands"
+style = "none"
+# "always" or "autohide" (top-edge reveal; fullscreen hides in both)
+visibility = "always"
+primary-monitor-only = true
+
+[clock]
+format = "dddd HH:mm"
+format-alt = "d MMMM 'W'ww yyyy"
+
+[widgets]
+menu = true
+workspaces = true
+active-window = true
+clock = true
+media = true
+system-monitor = true
+tray = true
+network = true
+bluetooth = true
+audio = true
+battery = true
+notifications = true
+power = true
+```
+
+All upstream bar styles are kept as user settings, alongside `floating-islands` (alias `islands`), which renders the same three widget groups as separated rounded pills with gaps, no full-width background, and no reserved exclusion zone so windows reach the screen edge behind them. Style changes are applied at the next shell start; widget toggles and clock format reload live. `autohide` tucks the bar off-screen until the pointer dwells at the top edge, and keeps it revealed while a bar panel is open. The bar is drawn on the primary monitor only and follows monitor hotplug and primary changes at runtime; `primary-monitor-only = false` restores a bar on every screen. There is deliberately no updates indicator.
+
+The default widget layout is left: Fristad logo/menu, workspaces, active window title; center: clock (click opens the calendar); right: MPRIS media (only while playing, click opens controls), CPU/RAM/temperature readout (click opens btop), tray, network, bluetooth, audio, battery, notification bell (click opens history and the do-not-disturb toggle), and power menu. The `battery` toggle controls the battery/power-profile panel (`fristad.power`), and `power` controls the session power menu (`fristad.power-menu`). If a user has their own `shell.json`, its `bar.layout` still arranges widgets and `bar.toml` toggles filter out disabled widgets; the updates indicator is never shown.
+
 ## Theme tokens
 
 Shell QML must qualify the palette singleton because Qt 6.12 introduces its own `Color` type. Import `qs.Commons` with an alias and use `Commons.Color` for palette properties and signal connections:

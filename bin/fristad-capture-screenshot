@@ -19,6 +19,7 @@ done
 
 # Gradia's Flatpak only has --filesystem=xdg-pictures, so captures must land
 # under Pictures for its editor to open them.
+[[ -f ~/.config/user-dirs.dirs ]] && source ~/.config/user-dirs.dirs
 screenshot_dir="${XDG_PICTURES_DIR:-$HOME/Pictures}/Screenshots"
 mkdir -p "$screenshot_dir"
 screenshot="$screenshot_dir/$(date '+%Y-%m-%d-%H-%M-%S').png"

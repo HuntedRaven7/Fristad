@@ -6,6 +6,16 @@ Fristad is an independent Arch Linux desktop distribution: a curated Hyprland an
 
 Fristad is a personal project made public. It is not affiliated with, endorsed by, or supported by Omacom or the Omarchy project.
 
+## Identity
+
+Fristad's mark is Ewdard's original pixel-art arch over a winding river, purple `#8C42FB` to blue `#2F9FFB` on black. It appears in the launcher icons, the Plymouth boot splash, the greetd login screen, and the generated theme previews. See [`docs/branding.md`](docs/branding.md) for the full asset list and palette.
+
+![Fristad default theme: Tokyo Night preview with the Fristad mark](themes/tokyo-night/preview.png)
+
+Fresh installs start on **Tokyo Night** (the bundled default in `default/regions/global/theme`, resolved by `fristad-theme-default`). The boot splash and greetd login screen take their background, foreground, accent and error colors from the active theme's splash palette (`/var/lib/fristad/login/colors`, with Tokyo Night's values on first boot before the first theme set), and draw Fristad's pixel F emblem and FRISTAD wordmark in that accent.
+
+![Fristad boot and login wordmark](default/plymouth/logo.png)
+
 ## What Fristad ships
 
 - **x86_64 only**, UEFI boot, and the stock Arch `linux` kernel (no custom kernel builds).

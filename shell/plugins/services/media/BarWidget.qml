@@ -24,9 +24,13 @@ BarWidget {
   function close() { popupOpen = false }
   property real maxLabelWidth: 180
 
-  visible: hasMedia
-  implicitWidth: hasMedia ? row.implicitWidth + Style.space(14) : 0
+  // Media is only on the bar while something is actually playing (issue #37).
+  // The popup follows it away when playback stops.
+  visible: isPlaying
+  implicitWidth: visible ? row.implicitWidth + Style.space(14) : 0
   implicitHeight: barSize
+
+  onIsPlayingChanged: if (!isPlaying && popupOpen) popupOpen = false
 
   Row {
     id: row
@@ -97,9 +101,9 @@ BarWidget {
       if (mouse.button === Qt.MiddleButton) {
         if (root.mediaService) root.mediaService.runAction("next", false)
       } else if (mouse.button === Qt.RightButton) {
-        root.popupOpen = !root.popupOpen
-      } else {
         if (root.mediaService) root.mediaService.runAction("playPause", false)
+      } else {
+        root.popupOpen = !root.popupOpen
       }
     }
     onWheel: function(wheel) {
@@ -111,14 +115,22 @@ BarWidget {
     onExited: if (root.bar) root.bar.hideTooltip(root)
   }
 
-  PopupCard {
-    id: popup
-    anchorItem: root
-    bar: root.bar
-    owner: root
-    open: root.popupOpen
-    contentWidth: popup.fittedContentWidth(Style.space(320))
-    contentHeight: popup.fittedContentHeight(column.implicitHeight)
+  Loader {
+    active: !!root.bar
+    sourceComponent: mediaPopup
+  }
+
+  Component {
+    id: mediaPopup
+
+    PopupCard {
+      id: popup
+      anchorItem: root
+      bar: root.bar
+      owner: root
+      open: root.popupOpen
+      contentWidth: popup.fittedContentWidth(Style.space(320))
+      contentHeight: popup.fittedContentHeight(column.implicitHeight)
 
     Column {
       id: column
@@ -328,6 +340,7 @@ BarWidget {
           }
         }
       }
+    }
     }
   }
 }
