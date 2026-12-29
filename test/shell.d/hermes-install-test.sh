@@ -13,10 +13,10 @@ runtime="$HERMES_HOME/hermes-agent"
 command="$HOME/.local/bin/hermes"
 mkdir -p "$test_tmp/bin" "$TEST_SEED/scripts" "$package/resources" "$HOME/.local/bin"
 
-for stub in omarchy-pkg-present systemctl systemd-run mise; do
+for stub in fristad-pkg-present systemctl systemd-run mise; do
   printf '#!/bin/bash\nexit 0\n' >"$test_tmp/bin/$stub"
 done
-printf '#!/bin/bash\nexit 1\n' >"$test_tmp/bin/omarchy-hw-aarch64"
+printf '#!/bin/bash\nexit 1\n' >"$test_tmp/bin/fristad-hw-aarch64"
 
 cat >"$TEST_SEED/scripts/install.sh" <<'SH'
 #!/bin/bash
@@ -66,7 +66,7 @@ chmod +x "$package/Hermes"
 touch "$package/resources/app.asar" "$package/chrome-sandbox"
 
 sed -e "s#/opt/hermes-desktop#$package#g" -e "s#/usr/share/hermes-desktop#$package#g" \
-  "$ROOT/bin/omarchy-install-hermes-cli" >"$test_tmp/bin/setup"
+  "$ROOT/bin/fristad-install-hermes-cli" >"$test_tmp/bin/setup"
 chmod +x "$test_tmp/bin/"*
 export PATH="$test_tmp/bin:$HOME/.local/bin:$PATH"
 

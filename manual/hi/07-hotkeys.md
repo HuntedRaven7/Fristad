@@ -8,7 +8,7 @@
 
 | प्लेन | वहाँ क्या रहता है | उदाहरण |
 | --- | --- | --- |
-| `Super + key` | सिस्टम: विंडो, वर्कस्पेस, लेआउट और कोर मेनू | `Super + Space` Omarchy मेनू, `Super + W` विंडो बंद करें, `Super + F` फुल स्क्रीन |
+| `Super + key` | सिस्टम: विंडो, वर्कस्पेस, लेआउट और कोर मेनू | `Super + Space` Fristad मेनू, `Super + W` विंडो बंद करें, `Super + F` फुल स्क्रीन |
 | `Super + Shift + key` | ऐप्स | `Super + Shift + B` ब्राउज़र, `Super + Shift + E` ईमेल, `Super + Shift + N` एडिटर |
 | `Super + Ctrl + key` | पैनल और सिस्टम मेनू | `Super + Ctrl + A` ऑडियो, `Super + Ctrl + N` नेटवर्क, `Super + Ctrl + C` कैप्चर मेनू |
 | `Super + Ctrl + Alt + key` | त्वरित कार्रवाइयाँ और नोटिस | `Super + Ctrl + Alt + T` समय दिखाएँ, `Super + Ctrl + Alt + B` बैटरी, `Super + Ctrl + Alt + C` स्क्रीनशॉट |
@@ -34,7 +34,7 @@
 
 | हॉटकी | कार्य |
 | ----------------------- | --------------------- |
-| `Super + Space` | Omarchy मेनू (ऐप्स और बाकी सब कुछ) |
+| `Super + Space` | Fristad मेनू (ऐप्स और बाकी सब कुछ) |
 | `Super + Alt + Space` | ऐप ग्रिड |
 | `Super + Escape` | सिस्टम मेनू (सस्पेंड, रीस्टार्ट, आदि) |
 | `Super + Ctrl + L` | कंप्यूटर लॉक करें |
@@ -121,7 +121,7 @@
 | `Super + Ctrl + .` | मीडिया ट्रांसकोड करें |
 | `Super + Shift + Ctrl + A` | अपना डिफ़ॉल्ट agent शुरू करें |
 | `Power` key | सिस्टम मेनू |
-| `Super + Shift + Copilot` key | Omarchy मेनू |
+| `Super + Shift + Copilot` key | Fristad मेनू |
 
 ## समायोजन
 
@@ -187,7 +187,7 @@
 | `Super + V` | पेस्ट |
 | `Super + Ctrl + V` | क्लिपबोर्ड मैनेजर |
 
-आमतौर पर Linux पर, आपको टर्मिनल में copy'n'paste के लिए `Ctrl + Shift + C/V` और बाकी हर जगह के लिए `Ctrl + C/V` की आवश्यकता होती है। ये Omarchy एकीकृत क्लिपबोर्ड हॉटकीज़ हर जगह काम करती हैं।
+आमतौर पर Linux पर, आपको टर्मिनल में copy'n'paste के लिए `Ctrl + Shift + C/V` और बाकी हर जगह के लिए `Ctrl + C/V` की आवश्यकता होती है। ये Fristad एकीकृत क्लिपबोर्ड हॉटकीज़ हर जगह काम करती हैं।
 
 ## कैप्चर
 
@@ -209,7 +209,7 @@
 
 स्क्रीनरिकॉर्डिंग के साथ, हॉटकी पहले पूछती है कि आप कौन सा ऑडियो चाहते हैं, फिर रिकॉर्डिंग शुरू करती है। रोकने के लिए उसे फिर दबाएँ। विवरण के लिए [स्क्रीनशॉट और रिकॉर्डिंग](12-screenshots-recording.md) देखें।
 
-सभी कैप्चर विकल्प Omarchy मेनू (`Super + Space`) में _Trigger > Capture_ के अंतर्गत भी उपलब्ध हैं।
+सभी कैप्चर विकल्प Fristad मेनू (`Super + Space`) में _Trigger > Capture_ के अंतर्गत भी उपलब्ध हैं।
 
 ## सूचनाएँ
 
@@ -231,9 +231,9 @@
 | `Super + Backspace` | विंडो पर पारदर्शिता टॉगल करें |
 | `Super + Ctrl + Backspace` | सिंगल-विंडो स्क्वायर आस्पेक्ट टॉगल करें |
 
-अतिरिक्त बैकग्राउंड इमेज `~/.config/omarchy/backgrounds/<theme name>` में रहती हैं। Omarchy मेनू में _Install > Style > Background_ के माध्यम से भी उपलब्ध है।
+अतिरिक्त बैकग्राउंड इमेज `~/.config/fristad/backgrounds/<theme name>` में रहती हैं। Fristad मेनू में _Install > Style > Background_ के माध्यम से भी उपलब्ध है।
 
-सभी स्टाइल विकल्प Omarchy मेनू (`Super + Space`) में _Appearance_ के अंतर्गत भी उपलब्ध हैं।
+सभी स्टाइल विकल्प Fristad मेनू (`Super + Space`) में _Appearance_ के अंतर्गत भी उपलब्ध हैं।
 
 ## टॉगल
 
@@ -334,7 +334,7 @@
 
 ## Ghostty टर्मिनल
 
-Ghostty टर्मिनल Omarchy मेनू के माध्यम से _Install > Terminal_ का उपयोग करके इंस्टॉल किया जाता है।
+Ghostty टर्मिनल Fristad मेनू के माध्यम से _Install > Terminal_ का उपयोग करके इंस्टॉल किया जाता है।
 
 | हॉटकी | कार्य |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Ghostty टर्मिनल Omarchy मेनू के माध्यम स
 | `Shift + CapsLock Space N` | आपका नाम (जैसा सेटअप पर दर्ज किया गया) |
 | `Shift + CapsLock Space E` | आपका ईमेल (जैसा सेटअप पर दर्ज किया गया) |
 
-आप `~/.XCompose` को एडिट करके अपने और जोड़ सकते हैं, फिर परिवर्तनों को लागू कराने के लिए टर्मिनल में `omarchy restart xcompose` चलाएँ।
+आप `~/.XCompose` को एडिट करके अपने और जोड़ सकते हैं, फिर परिवर्तनों को लागू कराने के लिए टर्मिनल में `fristad restart xcompose` चलाएँ।

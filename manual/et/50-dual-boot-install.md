@@ -1,6 +1,6 @@
 # Kaksikkäivituse paigaldus
 
-Sa saad paigaldada Omarchy ühele partitsioonile Windowsi või muude paigalduste kõrvale.
+Sa saad paigaldada Fristad ühele partitsioonile Windowsi või muude paigalduste kõrvale.
 
 Selle paigaldusmeetodi korral on partitsioonil vaikimisi ikkagi LUKS-krüpteering, nii et see ei erine sisuliselt kogu ketta paigaldusest ja nõuab lihtsalt, et kettal oleks vaba ruumi.
 
@@ -14,17 +14,17 @@ Kui Windows kasutab BitLockerit, [lülita see](#bitlocker) esmalt välja. Seejä
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Sisesta maht, mille võrra soovid partitsiooni kahandada. Pane tähele, et see ongi sinu tulevase Omarchy paigalduse suurus koos käivituspartitsiooniga.
+ Sisesta maht, mille võrra soovid partitsiooni kahandada. Pane tähele, et see ongi sinu tulevase Fristad paigalduse suurus koos käivituspartitsiooniga.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Kui oled valmis, peaksid nägema midagi sellist, kus 50GB osa on see, kuhu meie selles näites Omarchy paigaldame.
+Kui oled valmis, peaksid nägema midagi sellist, kus 50GB osa on see, kuhu meie selles näites Fristad paigaldame.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Omarchy paigaldamine
+## Fristad paigaldamine
 
-Omarchy paigaldusprotsess on sisuliselt sama nagu tavaliselt. Pärast ketta valimist pakutakse sulle suvandit **Free space install**. Vali see suvand, et vältida kogu ketta kustutamist.
+Fristad paigaldusprotsess on sisuliselt sama nagu tavaliselt. Pärast ketta valimist pakutakse sulle suvandit **Free space install**. Vali see suvand, et vältida kogu ketta kustutamist.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Kinnita, et kõik paistab korras olevat, ja oota nagu tavaliselt, kuni paigaldus
 
 ## Operatsioonisüsteemi valimine käivitamisel
 
-Käivita käsk `omarchy-boot-backend`, et näha, milline käivitusmenüü sul on:
+Käivita käsk `fristad-boot-backend`, et näha, milline käivitusmenüü sul on:
 
 - **`systemd-boot`:** Windows ilmub menüüsse ise. Kui menüüd ei ilmu, hoia arvuti käivitumise ajal all `Space`. Kui Windowsit loendis ei ole, vali selle asemel oma arvuti enda käivitusmenüüst Windows Boot Manager.
 - **`limine`:** Käivita käsk `limine-scan`, et lisada Windows menüüsse. Menüü avamiseks vajuta kohe pärast Limine käivitumist suvalist klahvi.
@@ -48,4 +48,4 @@ Kui lülitad BitLockeri hiljem tagasi sisse, [peata see](48-security.md#windows-
 
 ## Windowsi uuesti paigaldamine
 
-Kui see arvuti tarniti koos Windowsiga, on selle tootevõti salvestatud püsivarasse. Käivita käsk `omarchy windows key`, et see kuvada, nii saad Windowsi uuesti aktiveerida, kui selle kunagi samasse masinasse uuesti paigaldad.
+Kui see arvuti tarniti koos Windowsiga, on selle tootevõti salvestatud püsivarasse. Käivita käsk `fristad windows key`, et see kuvada, nii saad Windowsi uuesti aktiveerida, kui selle kunagi samasse masinasse uuesti paigaldad.

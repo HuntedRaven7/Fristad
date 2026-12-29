@@ -1,30 +1,30 @@
 # Sicherheit
 
-Omarchy nimmt Sicherheit äußerst ernst. Dies soll ein Betriebssystem sein, mit dem du _Echte Arbeit_ in der _Echten Welt_ erledigen kannst. Wo der Verlust eines Laptops nicht zu einem Sicherheitsnotfall führen kann. Das tun wir dafür:
+Fristad nimmt Sicherheit äußerst ernst. Dies soll ein Betriebssystem sein, mit dem du _Echte Arbeit_ in der _Echten Welt_ erledigen kannst. Wo der Verlust eines Laptops nicht zu einem Sicherheitsnotfall führen kann. Das tun wir dafür:
 
 1. *Vollständige Festplattenverschlüsselung ist immer aktiv*: Dies ist der wichtigste Schritt, um deine Daten physisch zu schützen. Wenn dein Computer verloren geht oder gestohlen wird, sind die Daten mit dem Standard LUKS (Linux Unified Key Setup) vollständig verschlüsselt.
 2. *Firewall ist standardmäßig aktiviert*: Der gesamte eingehende Datenverkehr wird standardmäßig blockiert, mit wenigen Ausnahmen: Port 53317 für [LocalSend](https://localsend.org/); DNS-Anfragen an den eigenen Resolver des Computers unter der Docker-Bridge-Adresse (172.17.0.1), akzeptiert aus den privaten Adressbereichen, die Docker seinen Containern zuweist; und Multicast-DNS (Port 5353), das es Druckern und anderen Geräten in deinem Netzwerk ermöglicht, einander zu finden, und dort auch den Namen deines Computers bekannt gibt. Darüber hinaus behält die Firewall die Standardfreigaben von UFW für Ping, das Beziehen einer Adresse von deinem Router (DHCP) und UPnP-Discovery bei. Selbst ssh ist ausgeschaltet, bis du es über _Setup > Security > SSHD_ einschaltest, was deinen SSH-Schlüssel autorisiert, Passwort-Anmeldungen abschaltet und erst dann Port 22 öffnet (gegen Brute-Force ratenbegrenzt). Wir sperren sogar den Docker-Zugriff mit dem [ufw-docker](https://github.com/chaifeng/ufw-docker)-Setup ab, um zu verhindern, dass deine Container versehentlich der Welt ausgesetzt werden.
-3. *Arch hat immer die neuesten Updates*: Arch, die zugrunde liegende Distribution, auf der Omarchy aufbaut, ist eine Rolling Distribution. Das bedeutet, dass jede Sicherheitslücke, die in irgendeinem Paket entdeckt und gepatcht wird, schnell mit `omarchy-update` zur Installation verfügbar ist. So laufen bei dir immer die neuesten und sichersten Versionen von allem.
-4. *Omarchy pflegt seine eigenen Pakete und seinen eigenen Mirror*: Omarchy setzt standardmäßig nur auf Pakete aus Archs eigenen core/extra/multilib-Repositories (auf ARM-Rechnern denen von Arch Linux ARM) und seinem eigenen Omarchy Package Repository. Du kannst Software direkt aus dem AUR installieren, aber die Basisinstallation tut das nicht — nur wenige optionale Installationen, wie die Browser von Drittanbietern, ziehen aus dem AUR.
-5. *Cloudflare schützt uns vor DDoS*: Die Distributionsinfrastruktur von Omarchy — die ISOs, die Omarchy-Pakete, der Arch-Mirror — ist hinter Cloudflares gewaltigem DDoS-Schutzschild geschützt und wird auf deren CDN gehostet. Das sorgt für hervorragende Verfügbarkeit.
+3. *Arch hat immer die neuesten Updates*: Arch, die zugrunde liegende Distribution, auf der Fristad aufbaut, ist eine Rolling Distribution. Das bedeutet, dass jede Sicherheitslücke, die in irgendeinem Paket entdeckt und gepatcht wird, schnell mit `fristad-update` zur Installation verfügbar ist. So laufen bei dir immer die neuesten und sichersten Versionen von allem.
+4. *Fristad pflegt seine eigenen Pakete und seinen eigenen Mirror*: Fristad setzt standardmäßig nur auf Pakete aus Archs eigenen core/extra/multilib-Repositories (auf ARM-Rechnern denen von Arch Linux ARM) und seinem eigenen Fristad Package Repository. Du kannst Software direkt aus dem AUR installieren, aber die Basisinstallation tut das nicht — nur wenige optionale Installationen, wie die Browser von Drittanbietern, ziehen aus dem AUR.
+5. *Cloudflare schützt uns vor DDoS*: Die Distributionsinfrastruktur von Fristad — die ISOs, die Fristad-Pakete, der Arch-Mirror — ist hinter Cloudflares gewaltigem DDoS-Schutzschild geschützt und wird auf deren CDN gehostet. Das sorgt für hervorragende Verfügbarkeit.
 
 ## Deine Passwörter ändern
 
-Du hast bei einer verschlüsselten Installation zwei Passwörter: das eine, das beim Booten das Laufwerk entsperrt, und das eine, mit dem du dich anmeldest und `sudo` verwendest. Das Setup macht sie gleich. _Update > Password_ im Omarchy-Menü ändert beide auf einmal, sodass sie gleich bleiben: Es fragt nach dem aktuellen Laufwerkspasswort, dann nach dem neuen, ändert das des Laufwerks und setzt dann dein Anmeldepasswort passend dazu. Ohne Laufwerksverschlüsselung ändert es nur dein Anmeldepasswort. Wenn eine Änderung unterbrochen wird, führe _Update > Password_ erneut aus: Es fragt nach dem Passwort, das das Laufwerk jetzt entsperrt, schließt die Änderung ab und setzt dein Anmeldepasswort darauf. Um das Passwort eines anderen verschlüsselten Laufwerks zu ändern, führe `omarchy-drive-password` in einem Terminal aus.
+Du hast bei einer verschlüsselten Installation zwei Passwörter: das eine, das beim Booten das Laufwerk entsperrt, und das eine, mit dem du dich anmeldest und `sudo` verwendest. Das Setup macht sie gleich. _Update > Password_ im Fristad-Menü ändert beide auf einmal, sodass sie gleich bleiben: Es fragt nach dem aktuellen Laufwerkspasswort, dann nach dem neuen, ändert das des Laufwerks und setzt dann dein Anmeldepasswort passend dazu. Ohne Laufwerksverschlüsselung ändert es nur dein Anmeldepasswort. Wenn eine Änderung unterbrochen wird, führe _Update > Password_ erneut aus: Es fragt nach dem Passwort, das das Laufwerk jetzt entsperrt, schließt die Änderung ab und setzt dein Anmeldepasswort darauf. Um das Passwort eines anderen verschlüsselten Laufwerks zu ändern, führe `fristad-drive-password` in einem Terminal aus.
 
 ## Einen Rechner weitergeben, den du bereits benutzt hast
 
-Wenn du deinen Rechner an jemand anderen übergibst, musst du ihn nicht neu installieren. Führe _Remove > Factory Reset_ im Omarchy-Menü aus, tippe `reset` zur Bestätigung, gib dein Passwort für die Laufwerksverschlüsselung ein, wenn du danach gefragt wirst, und starte neu. Das löscht jedes Benutzerkonto und alles in `/home`, verwirft alle Pakete und Systemänderungen, die du seit der Installation vorgenommen hast, und löscht die Identität des Rechners — Netzwerkverbindungen, Host-Schlüssel und alles. Was danach hochfährt, ist der Einrichtungsassistent vom ersten Start, bereit für seinen neuen Besitzer, den eigenen Namen und ein Passwort einzugeben, das auch das Laufwerk entsperrt, wenn es verschlüsselt ist.
+Wenn du deinen Rechner an jemand anderen übergibst, musst du ihn nicht neu installieren. Führe _Remove > Factory Reset_ im Fristad-Menü aus, tippe `reset` zur Bestätigung, gib dein Passwort für die Laufwerksverschlüsselung ein, wenn du danach gefragt wirst, und starte neu. Das löscht jedes Benutzerkonto und alles in `/home`, verwirft alle Pakete und Systemänderungen, die du seit der Installation vorgenommen hast, und löscht die Identität des Rechners — Netzwerkverbindungen, Host-Schlüssel und alles. Was danach hochfährt, ist der Einrichtungsassistent vom ersten Start, bereit für seinen neuen Besitzer, den eigenen Namen und ein Passwort einzugeben, das auch das Laufwerk entsperrt, wenn es verschlüsselt ist.
 
-Es funktioniert, indem es den Ausgangs-Snapshot wiederherstellt, den das Installationsprogramm erstellt, daher ist es nur auf Rechnern verfügbar, die von der Omarchy-ISO installiert wurden. Und auf einem Laufwerk, das ohne Verschlüsselung installiert wurde, wie es ältere Installationsprogramme erlaubten, ist ein Zurücksetzen ein Löschen statt eines sicheren Löschens, also führe stattdessen eine frische Installation durch, wenn die Daten sensibel waren.
+Es funktioniert, indem es den Ausgangs-Snapshot wiederherstellt, den das Installationsprogramm erstellt, daher ist es nur auf Rechnern verfügbar, die von der Fristad-ISO installiert wurden. Und auf einem Laufwerk, das ohne Verschlüsselung installiert wurde, wie es ältere Installationsprogramme erlaubten, ist ein Zurücksetzen ein Löschen statt eines sicheren Löschens, also führe stattdessen eine frische Installation durch, wenn die Daten sensibel waren.
 
 ## Passwortloses sudo
 
-Manchmal willst du, dass `sudo` aufhört zu fragen, am häufigsten, wenn ein KI-Agent für dich eine lange Strecke Systemarbeit erledigt. _Setup > Security > Passwordless Sudo_ fragt, wie lange der Zugriff erlaubt sein soll: **15 Minuten**, **1 Stunde**, **1 Tag** oder **Permanent**. Ein rotes Warnsymbol erscheint neben den anderen Anzeigen der Menüleiste, solange der Zugriff aktiv ist. Klicke es an oder führe den Befehl erneut aus, um den Zugriff abzuschalten. Du kannst auch deine eigene Anzahl an Minuten (von 1 bis 1440) mit `omarchy-sudo-passwordless 30` übergeben oder `omarchy-sudo-passwordless permanent` verwenden.
+Manchmal willst du, dass `sudo` aufhört zu fragen, am häufigsten, wenn ein KI-Agent für dich eine lange Strecke Systemarbeit erledigt. _Setup > Security > Passwordless Sudo_ fragt, wie lange der Zugriff erlaubt sein soll: **15 Minuten**, **1 Stunde**, **1 Tag** oder **Permanent**. Ein rotes Warnsymbol erscheint neben den anderen Anzeigen der Menüleiste, solange der Zugriff aktiv ist. Klicke es an oder führe den Befehl erneut aus, um den Zugriff abzuschalten. Du kannst auch deine eigene Anzahl an Minuten (von 1 bis 1440) mit `fristad-sudo-passwordless 30` übergeben oder `fristad-sudo-passwordless permanent` verwenden.
 
 Zeitlich begrenzter Zugriff läuft automatisch ab, auch unmittelbar nach dem Aufwachen aus einem Ruhezustand, der die Frist überschritten hat. Ein Neustart des Computers beendet ihn vorzeitig. Permanenter Zugriff überlebt Neustarts und bleibt aktiviert, bis du ihn deaktivierst.
 
-Das Aktualisieren oder Entfernen des Einstellungspakets von Omarchy beendet jede temporäre Freigabe, bevor sich ihre Unterstützung für den Ablauf ändert. Wenn der Befehl einen Autorisierungs- oder Bereinigungsfehler meldet, behebe ihn, bevor du versuchst, eine weitere Freigabe zu aktivieren; ein Fehler bedeutet nicht, dass der passwortlose Zugriff inaktiv ist.
+Das Aktualisieren oder Entfernen des Einstellungspakets von Fristad beendet jede temporäre Freigabe, bevor sich ihre Unterstützung für den Ablauf ändert. Wenn der Befehl einen Autorisierungs- oder Bereinigungsfehler meldet, behebe ihn, bevor du versuchst, eine weitere Freigabe zu aktivieren; ein Fehler bedeutet nicht, dass der passwortlose Zugriff inaktiv ist.
 
 Sei dir bei dieser Sache im Klaren: Solange sie an ist, kann alles, was als dein Benutzer läuft, ohne Nachfrage alles als root tun. Das ist der ganze Sinn, und es ist auch das ganze Risiko.
 
@@ -41,10 +41,10 @@ Secure Boot lässt deinen Computer prüfen, ob Bootloader und Kernel signiert si
 ### Bevor du anfängst
 
 - Wenn du auch Windows mit BitLocker nutzt, [setze BitLocker aus](#windows-and-bitlocker), bevor du etwas an deinen UEFI-Einstellungen änderst.
-- Führe `omarchy update` aus und starte neu, wenn es dich dazu auffordert.
+- Führe `fristad update` aus und starte neu, wenn es dich dazu auffordert.
 - Schalte in deinen UEFI-Einstellungen **TPM 2.0** (oft Intel PTT oder AMD fTPM genannt) und **IOMMU** (Intel VT-d oder AMD-Vi) ein.
 - Deine UEFI-Einstellungen müssen es dir erlauben, die Secure-Boot-Schlüssel zu löschen. Manche Laptops, wie viele Razer Blades, tun das nicht und können Secure Boot noch nicht nutzen.
-- Führe `omarchy-boot-backend` aus. Wenn es `limine` sagt, nutze _Setup > Security > Secure Boot_ im Omarchy-Menü (`Super + Space`) statt der Schritte unten. Es verschiebt deinen Computer zuerst auf systemd-boot, den Bootloader, den Secure Boot braucht, was zwei Neustarts erfordert und nicht rückgängig gemacht werden kann, und führt dich dann durch das Einschalten von Secure Boot. Der Wechsel löscht deine älteren Snapshots, und Windows kann aus dem Boot-Menü fallen, also stelle sicher, dass das eigene Boot-Menü deines Computers Windows starten kann, bevor du anfängst. Wenn dieser Menüpunkt nicht vorhanden ist, ist Secure Boot auf dieser Installation nicht verfügbar.
+- Führe `fristad-boot-backend` aus. Wenn es `limine` sagt, nutze _Setup > Security > Secure Boot_ im Fristad-Menü (`Super + Space`) statt der Schritte unten. Es verschiebt deinen Computer zuerst auf systemd-boot, den Bootloader, den Secure Boot braucht, was zwei Neustarts erfordert und nicht rückgängig gemacht werden kann, und führt dich dann durch das Einschalten von Secure Boot. Der Wechsel löscht deine älteren Snapshots, und Windows kann aus dem Boot-Menü fallen, also stelle sicher, dass das eigene Boot-Menü deines Computers Windows starten kann, bevor du anfängst. Wenn dieser Menüpunkt nicht vorhanden ist, ist Secure Boot auf dieser Installation nicht verfügbar.
 - Der Ruhezustand funktioniert nicht, solange Secure Boot an ist, und manche älteren Snapshots können nicht wiederhergestellt werden.
 
 ### Secure Boot einschalten
@@ -52,17 +52,17 @@ Secure Boot lässt deinen Computer prüfen, ob Bootloader und Kernel signiert si
 1. Prüfe, ob dein Computer bereit ist.
 
    ```bash
-   sudo omarchy boot secure --check
+   sudo fristad boot secure --check
    ```
 
    Wenn es nichts ausgibt, bist du bereit. Wenn es ein Problem meldet, behebe es (siehe [Fehlerbehebung](#troubleshooting)) und führe die Prüfung erneut aus.
 
-2. Wenn du Omarchy Secure Boot bereits eingerichtet und seine Schlüssel behalten hast oder deine Schlüssel mit `sbctl` verwaltest, springe zu Schritt 3. Wenn du auf andere benutzerdefinierte Secure-Boot-Schlüssel angewiesen bist, halte hier an und sprich mit demjenigen, der diese Schlüssel verwaltet. Sie zu löschen kann ein anderes Betriebssystem am Booten hindern. Starte andernfalls mit `systemctl reboot --firmware-setup` in deine UEFI-Einstellungen neu, lösche alle Secure-Boot-Schlüssel wie in der Tabelle unten gezeigt, speichere dann und verlasse das Menü.
+2. Wenn du Fristad Secure Boot bereits eingerichtet und seine Schlüssel behalten hast oder deine Schlüssel mit `sbctl` verwaltest, springe zu Schritt 3. Wenn du auf andere benutzerdefinierte Secure-Boot-Schlüssel angewiesen bist, halte hier an und sprich mit demjenigen, der diese Schlüssel verwaltet. Sie zu löschen kann ein anderes Betriebssystem am Booten hindern. Starte andernfalls mit `systemctl reboot --firmware-setup` in deine UEFI-Einstellungen neu, lösche alle Secure-Boot-Schlüssel wie in der Tabelle unten gezeigt, speichere dann und verlasse das Menü.
 
-3. Zurück in Omarchy, schalte Secure Boot ein und starte neu:
+3. Zurück in Fristad, schalte Secure Boot ein und starte neu:
 
    ```bash
-   sudo omarchy boot secure enable
+   sudo fristad boot secure enable
    ```
 
 4. Die meisten Computer schalten Secure Boot danach von selbst ein. Wenn deiner es nicht tut, schalte es in deinen UEFI-Einstellungen ein. Setze auf ASUS-Boards außerdem **OS Type** auf **Windows UEFI Mode**.
@@ -70,7 +70,7 @@ Secure Boot lässt deinen Computer prüfen, ob Bootloader und Kernel signiert si
 5. Prüfe, ob es funktioniert. Jede Zeile sollte `PASS` sagen:
 
    ```bash
-   sudo omarchy boot secure status
+   sudo fristad boot secure status
    ```
 
 6. Wenn du BitLocker ausgesetzt hast, boote in Windows und [schalte es wieder ein](#windows-and-bitlocker).
@@ -108,10 +108,10 @@ manage-bde -protectors -enable C:
 
 1. Wenn du Windows mit BitLocker nutzt, [setze es zuerst aus](#windows-and-bitlocker).
 2. Starte mit `systemctl reboot --firmware-setup` in deine UEFI-Einstellungen neu und setze **Secure Boot** auf **Disabled**.
-3. Zurück in Omarchy, führe Folgendes aus:
+3. Zurück in Fristad, führe Folgendes aus:
 
    ```bash
-   sudo omarchy boot secure disable
+   sudo fristad boot secure disable
    ```
 
 4. Wenn du BitLocker ausgesetzt hast, boote in Windows und [schalte es wieder ein](#windows-and-bitlocker).
@@ -120,17 +120,15 @@ manage-bde -protectors -enable C:
 
 | Problem | Behebung |
 |---|---|
-| Die Prüfung erwähnt DKMS-Module | Secure Boot kann Treiber nicht laden, die dein Computer selbst gebaut hat. Entferne das von ihr genannte `-dkms`-Paket und seinen übrig gebliebenen Ordner in `/var/lib/dkms` oder ersetze es durch Omarchys signierte Version, wie `linux-omarchy-nvidia-open` für `nvidia-open-dkms`. Für Xbox-Controller führe `omarchy install gaming xbox-controllers` aus. Signierte Treiber brauchen `linux-omarchy` als deinen einzigen Kernel, der nicht von Updates zurückgehalten werden darf. |
+| Die Prüfung erwähnt DKMS-Module | Secure Boot kann Treiber nicht laden, die dein Computer selbst gebaut hat. Entferne das von ihr genannte `-dkms`-Paket und seinen übrig gebliebenen Ordner in `/var/lib/dkms` oder ersetze es durch Fristads signierte Version, wie `linux-fristad-nvidia-open` für `nvidia-open-dkms`. Für Xbox-Controller führe `fristad install gaming xbox-controllers` aus. Signierte Treiber brauchen `linux-fristad` als deinen einzigen Kernel, der nicht von Updates zurückgehalten werden darf. |
 | TPM 2.0 fehlt | Schalte **TPM 2.0** (Intel PTT oder AMD fTPM) in deinen UEFI-Einstellungen ein. Wenn es eine PCR-Bank-Einstellung gibt, wähle **SHA-256**. |
 | IOMMU ist nicht verfügbar | Schalte **Intel VT-d** oder **AMD-Vi** in deinen UEFI-Einstellungen ein. |
-| `iommu.passthrough=0 missing or overridden` | Führe `sudo omarchy-boot-rebuild` aus und starte neu. |
+| `iommu.passthrough=0 missing or overridden` | Führe `sudo fristad-boot-rebuild` aus und starte neu. |
 | Ein `immutable`-Schlüsselfehler während der Registrierung | Deine Firmware hat möglicherweise nur einen Schlüssel gelöscht. Wenn du mit neuen Schlüsseln einrichtest, nutze die Option, die **alle** Secure-Boot-Schlüssel löscht. |
 | `SecureBoot=0` nach dem Neustart | Schalte **Secure Boot** in deinen UEFI-Einstellungen ein. Setze auf ASUS-Boards außerdem **OS Type** auf **Windows UEFI Mode**. |
-| Ein `extra signature`-Fehler | Ein anderes Tool, wie `sbctl sign`, hat Omarchys Boot-Dateien erneut signiert. Führe `sudo omarchy boot secure status` aus und nutze `sudo sbctl remove-file <path>` für jeden Pfad, der in der Zeile `sbctl tracking` aufgeführt ist. Wenn der Fehler den Kernel nennt, installiere ihn mit `sudo pacman -S linux-omarchy` neu. Wenn er den Loader nennt, führe `sudo pacman -S systemd-boot-omarchy-signed` aus. Führe dann `sudo omarchy-boot-rebuild` aus. Nutze `sbctl sign` nicht für Omarchys Dateien. |
+| Ein `extra signature`-Fehler | Ein anderes Tool, wie `sbctl sign`, hat Fristads Boot-Dateien erneut signiert. Führe `sudo fristad boot secure status` aus und nutze `sudo sbctl remove-file <path>` für jeden Pfad, der in der Zeile `sbctl tracking` aufgeführt ist. Wenn der Fehler den Kernel nennt, installiere ihn mit `sudo pacman -S linux-fristad` neu. Wenn er den Loader nennt, führe `sudo pacman -S systemd-boot-fristad-signed` aus. Führe dann `sudo fristad-boot-rebuild` aus. Nutze `sbctl sign` nicht für Fristads Dateien. |
 | Factory Reset oder Snapshot-Wiederherstellung weigert sich zu laufen | [Schalte Secure Boot zuerst aus](#turn-off-secure-boot). |
 
 ## Signaturschlüssel
 
-Der öffentliche Schlüssel für alle ISO-Signaturen und das Omarchy-Repo-Paket ist `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([auf openpgp.org verifizieren](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). Das Paket `omarchy/omarchy-keyring` enthält diesen ebenfalls und wird verwendet, um alle möglichen Updates nahtlos auszurollen.
 
-Du findest die Signatur für jede ISO-Veröffentlichung, indem du `.sig` an ihre URL anhängst, wie `https://iso.omarchy.org/omarchy-x.x.x-x86.iso.sig` oder `https://iso.omarchy.org/omarchy-x.x.x-aarch64.iso.sig`.

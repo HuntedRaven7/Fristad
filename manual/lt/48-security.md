@@ -1,30 +1,30 @@
 # Saugumas
 
-Omarchy į saugumą žiūri itin rimtai. Tai turi būti operacinė sistema, kurią galite naudoti _tikram darbui_ _tikrame pasaulyje_. Kur nešiojamojo kompiuterio praradimas negali virsti saugumo krize. Taigi štai ką mes darome:
+Fristad į saugumą žiūri itin rimtai. Tai turi būti operacinė sistema, kurią galite naudoti _tikram darbui_ _tikrame pasaulyje_. Kur nešiojamojo kompiuterio praradimas negali virsti saugumo krize. Taigi štai ką mes darome:
 
 1. *Viso disko šifravimas visada įjungtas*: Tai svarbiausias žingsnis fiziškai apsaugant jūsų duomenis. Jei jūsų kompiuteris pasimeta ar pavagiamas, duomenys yra visiškai užšifruoti naudojant standartinį LUKS (Linux Unified Key Setup).
 2. *Ugniasienė įjungta pagal numatytuosius nustatymus*: Visas gaunamas srautas pagal numatytuosius nustatymus blokuojamas, su keliomis išimtimis: 53317 prievadas, skirtas [LocalSend](https://localsend.org/); DNS užklausos į paties kompiuterio vardų serverį Docker tilto adresu (172.17.0.1), priimamos iš privačių adresų diapazonų, kuriuos Docker suteikia savo konteineriams; ir daugiaadresis DNS (5353 prievadas), kuris leidžia spausdintuvams ir kitiems jūsų tinklo įrenginiams rasti vieniems kitus ir taip pat ten skelbia jūsų kompiuterio vardą. Be jų, ugniasienė išlaiko standartinius UFW leidimus ping, adresui iš jūsų maršrutizatoriaus gauti (DHCP) ir UPnP aptikimui. Net ssh yra išjungtas, kol jo neįjungiate per _Setup > Security > SSHD_, kuris patvirtina jūsų SSH raktą, išjungia prisijungimus slaptažodžiu ir tik tada atveria 22 prievadą (su spartos ribojimu nuo brutalios jėgos atakų). Mes net apribojame Docker prieigą naudodami [ufw-docker](https://github.com/chaifeng/ufw-docker) sąranką, kad jūsų konteineriai netyčia nebūtų pasiekiami iš pasaulio.
-3. *Arch visada turi naujausius atnaujinimus*: Arch, pagrindinė distribucija, ant kurios sukurta Omarchy, yra nuolat atnaujinama distribucija. Tai reiškia, kad bet koks aptiktas ir bet kuriame pakete pataisytas saugumo pažeidžiamumas greitai tampa pasiekiamas įdiegti naudojant `omarchy-update`. Taip visada naudojate naujausias, saugiausias visko versijas.
-4. *Omarchy prižiūri savo paketus ir veidrodį*: Omarchy pagal numatytuosius nustatymus remiasi tik paketais iš Arch pagrindinių core/extra/multilib saugyklų (ARM kompiuteriuose — Arch Linux ARM) ir savo Omarchy Package Repository. Programinę įrangą galite įdiegti tiesiai iš AUR, tačiau bazinis įdiegimas to nedaro — tik keli pasirenkami įdiegimai, pavyzdžiui, trečiųjų šalių naršyklės, gaunami iš AUR.
-5. *Cloudflare saugo mus nuo DDoS*: Omarchy platinimo infrastruktūra — ISO atvaizdai, Omarchy paketai, Arch veidrodis — yra apsaugota už tvirto Cloudflare DDoS skydo ir talpinama jų CDN. Tai užtikrina puikų pasiekiamumą.
+3. *Arch visada turi naujausius atnaujinimus*: Arch, pagrindinė distribucija, ant kurios sukurta Fristad, yra nuolat atnaujinama distribucija. Tai reiškia, kad bet koks aptiktas ir bet kuriame pakete pataisytas saugumo pažeidžiamumas greitai tampa pasiekiamas įdiegti naudojant `fristad-update`. Taip visada naudojate naujausias, saugiausias visko versijas.
+4. *Fristad prižiūri savo paketus ir veidrodį*: Fristad pagal numatytuosius nustatymus remiasi tik paketais iš Arch pagrindinių core/extra/multilib saugyklų (ARM kompiuteriuose — Arch Linux ARM) ir savo Fristad Package Repository. Programinę įrangą galite įdiegti tiesiai iš AUR, tačiau bazinis įdiegimas to nedaro — tik keli pasirenkami įdiegimai, pavyzdžiui, trečiųjų šalių naršyklės, gaunami iš AUR.
+5. *Cloudflare saugo mus nuo DDoS*: Fristad platinimo infrastruktūra — ISO atvaizdai, Fristad paketai, Arch veidrodis — yra apsaugota už tvirto Cloudflare DDoS skydo ir talpinama jų CDN. Tai užtikrina puikų pasiekiamumą.
 
 ## Slaptažodžių keitimas
 
-Užšifruotai įdiegtoje sistemoje turite du slaptažodžius: vieną, kuris paleidžiant atrakina diską, ir vieną, kuriuo prisijungiate ir naudojate su `sudo`. Sąranka juos nustato tokius pačius. _Update > Password_ Omarchy meniu pakeičia abu iš karto, todėl jie lieka tokie patys: paprašo dabartinio disko slaptažodžio, tada naujojo, pakeičia disko slaptažodį ir tada nustato jūsų prisijungimo slaptažodį, kad atitiktų. Be disko šifravimo pakeičiamas tik jūsų prisijungimo slaptažodis. Jei keitimas nutrūksta, vėl paleiskite _Update > Password_: jis paprašys slaptažodžio, kuris dabar atrakina diską, užbaigs keitimą ir pagal jį nustatys jūsų prisijungimo slaptažodį. Norėdami pakeisti kito užšifruoto disko slaptažodį, terminale paleiskite `omarchy-drive-password`.
+Užšifruotai įdiegtoje sistemoje turite du slaptažodžius: vieną, kuris paleidžiant atrakina diską, ir vieną, kuriuo prisijungiate ir naudojate su `sudo`. Sąranka juos nustato tokius pačius. _Update > Password_ Fristad meniu pakeičia abu iš karto, todėl jie lieka tokie patys: paprašo dabartinio disko slaptažodžio, tada naujojo, pakeičia disko slaptažodį ir tada nustato jūsų prisijungimo slaptažodį, kad atitiktų. Be disko šifravimo pakeičiamas tik jūsų prisijungimo slaptažodis. Jei keitimas nutrūksta, vėl paleiskite _Update > Password_: jis paprašys slaptažodžio, kuris dabar atrakina diską, užbaigs keitimą ir pagal jį nustatys jūsų prisijungimo slaptažodį. Norėdami pakeisti kito užšifruoto disko slaptažodį, terminale paleiskite `fristad-drive-password`.
 
 ## Jau naudoto kompiuterio perdavimas kitam
 
-Jei perduodate savo kompiuterį kitam žmogui, jums nereikia jo diegti iš naujo. Paleiskite _Remove > Factory Reset_ Omarchy meniu, įveskite `reset`, kad patvirtintumėte, jei prašoma, įveskite disko šifravimo slaptažodį ir perkraukite. Tai ištrina kiekvieną naudotojo paskyrą ir viską, esantį `/home`, pašalina visus paketus ir sistemos pakeitimus, kuriuos atlikote po įdiegimo, ir išvalo kompiuterio tapatybę — tinklo ryšius, pagrindinio kompiuterio raktus ir viską. Kas paleidžiama paskui, yra sąrankos vedlys iš pirmojo paleidimo, pasiruošęs naujajam savininkui įvesti savo vardą ir slaptažodį, kuris taip pat atrakina diską, jei jis užšifruotas.
+Jei perduodate savo kompiuterį kitam žmogui, jums nereikia jo diegti iš naujo. Paleiskite _Remove > Factory Reset_ Fristad meniu, įveskite `reset`, kad patvirtintumėte, jei prašoma, įveskite disko šifravimo slaptažodį ir perkraukite. Tai ištrina kiekvieną naudotojo paskyrą ir viską, esantį `/home`, pašalina visus paketus ir sistemos pakeitimus, kuriuos atlikote po įdiegimo, ir išvalo kompiuterio tapatybę — tinklo ryšius, pagrindinio kompiuterio raktus ir viską. Kas paleidžiama paskui, yra sąrankos vedlys iš pirmojo paleidimo, pasiruošęs naujajam savininkui įvesti savo vardą ir slaptažodį, kuris taip pat atrakina diską, jei jis užšifruotas.
 
-Tai veikia atkuriant pradinę momentinę kopiją, kurią sukuria diegimo programa, todėl prieinama tik kompiuteriams, įdiegtiems iš Omarchy ISO. O diske, įdiegtame be šifravimo, kaip leido senesnės diegimo programos, atstatymas yra ištrynimas, o ne saugus išvalymas, todėl, jei duomenys buvo jautrūs, vietoje to atlikite švarų įdiegimą.
+Tai veikia atkuriant pradinę momentinę kopiją, kurią sukuria diegimo programa, todėl prieinama tik kompiuteriams, įdiegtiems iš Fristad ISO. O diske, įdiegtame be šifravimo, kaip leido senesnės diegimo programos, atstatymas yra ištrynimas, o ne saugus išvalymas, todėl, jei duomenys buvo jautrūs, vietoje to atlikite švarų įdiegimą.
 
 ## Sudo be slaptažodžio
 
-Kartais norite, kad `sudo` nustotų prašyti, dažniausiai kai DI agentas už jus ilgą laiką atlieka sistemos darbus. _Setup > Security > Passwordless Sudo_ paklausia, kiek laiko leisti prieigą: **15 minučių**, **1 valandą**, **1 dieną** arba **visam laikui**. Kol prieiga aktyvi, šalia kitų meniu juostos indikatorių rodoma raudona įspėjimo piktograma. Spustelėkite ją arba vėl paleiskite komandą, kad prieigą išjungtumėte. Taip pat galite nurodyti savo minučių skaičių (nuo 1 iki 1440) su `omarchy-sudo-passwordless 30` arba naudoti `omarchy-sudo-passwordless permanent`.
+Kartais norite, kad `sudo` nustotų prašyti, dažniausiai kai DI agentas už jus ilgą laiką atlieka sistemos darbus. _Setup > Security > Passwordless Sudo_ paklausia, kiek laiko leisti prieigą: **15 minučių**, **1 valandą**, **1 dieną** arba **visam laikui**. Kol prieiga aktyvi, šalia kitų meniu juostos indikatorių rodoma raudona įspėjimo piktograma. Spustelėkite ją arba vėl paleiskite komandą, kad prieigą išjungtumėte. Taip pat galite nurodyti savo minučių skaičių (nuo 1 iki 1440) su `fristad-sudo-passwordless 30` arba naudoti `fristad-sudo-passwordless permanent`.
 
 Laikina prieiga baigiasi automatiškai, įskaitant iškart pabudus iš sustabdymo, per kurį terminas buvo peržengtas. Kompiuterio paleidimas iš naujo ją nutraukia anksčiau laiko. Nuolatinė prieiga išlieka po perkrovimų ir lieka įjungta, kol ją išjungsite.
 
-Omarchy nustatymų paketo atnaujinimas arba pašalinimas nutraukia bet kokį laikiną leidimą prieš pasikeičiant jo galiojimo pabaigos palaikymui. Jei komanda praneša apie autorizacijos arba valymo klaidą, išspręskite ją prieš bandydami įjungti kitą leidimą; klaida nereiškia, kad prieiga be slaptažodžio neaktyvi.
+Fristad nustatymų paketo atnaujinimas arba pašalinimas nutraukia bet kokį laikiną leidimą prieš pasikeičiant jo galiojimo pabaigos palaikymui. Jei komanda praneša apie autorizacijos arba valymo klaidą, išspręskite ją prieš bandydami įjungti kitą leidimą; klaida nereiškia, kad prieiga be slaptažodžio neaktyvi.
 
 Būkite dėl šito blaivūs: kol tai įjungta, viskas, kas veikia kaip jūsų naudotojas, gali daryti viską kaip root neprašoma. Tai yra visa esmė, ir tai yra visa rizika.
 
@@ -41,10 +41,10 @@ Secure Boot priverčia jūsų kompiuterį prieš paleidimą patikrinti, ar įkro
 ### Prieš pradedant
 
 - Jei taip pat naudojate Windows su BitLocker, prieš keisdami ką nors savo UEFI nustatymuose [sustabdykite BitLocker](#windows-and-bitlocker).
-- Paleiskite `omarchy update` ir perkraukite, jei to prašoma.
+- Paleiskite `fristad update` ir perkraukite, jei to prašoma.
 - Savo UEFI nustatymuose įjunkite **TPM 2.0** (dažnai vadinamą Intel PTT arba AMD fTPM) ir **IOMMU** (Intel VT-d arba AMD-Vi).
 - Jūsų UEFI nustatymai turi leisti jums išvalyti Secure Boot raktus. Kai kurie nešiojamieji kompiuteriai, pavyzdžiui, daugelis Razer Blade, to neleidžia ir dar negali naudoti Secure Boot.
-- Paleiskite `omarchy-boot-backend`. Jei jis sako `limine`, vietoje toliau pateiktų veiksmų naudokite _Setup > Security > Secure Boot_ Omarchy meniu (`Super + Space`). Pirmiausia jūsų kompiuteris perkeliamas į systemd-boot, įkrovos tvarkyklę, kurios reikia Secure Boot; tam reikia dviejų perkrovimų ir to negalima atšaukti, tada jus žingsnis po žingsnio veda įjungiant Secure Boot. Perkėlimas ištrina jūsų senesnes momentines kopijas, o Windows gali išnykti iš įkrovos meniu, todėl prieš pradedant įsitikinkite, kad jūsų kompiuterio savas įkrovos meniu gali paleisti Windows. Jei to meniu elemento nėra, Secure Boot šiame įdiegtame variante nepasiekiamas.
+- Paleiskite `fristad-boot-backend`. Jei jis sako `limine`, vietoje toliau pateiktų veiksmų naudokite _Setup > Security > Secure Boot_ Fristad meniu (`Super + Space`). Pirmiausia jūsų kompiuteris perkeliamas į systemd-boot, įkrovos tvarkyklę, kurios reikia Secure Boot; tam reikia dviejų perkrovimų ir to negalima atšaukti, tada jus žingsnis po žingsnio veda įjungiant Secure Boot. Perkėlimas ištrina jūsų senesnes momentines kopijas, o Windows gali išnykti iš įkrovos meniu, todėl prieš pradedant įsitikinkite, kad jūsų kompiuterio savas įkrovos meniu gali paleisti Windows. Jei to meniu elemento nėra, Secure Boot šiame įdiegtame variante nepasiekiamas.
 - Hibernacija neveikia, kai Secure Boot įjungtas, ir kai kurių senesnių momentinių kopijų negalima atkurti.
 
 ### Secure Boot įjungimas
@@ -52,17 +52,17 @@ Secure Boot priverčia jūsų kompiuterį prieš paleidimą patikrinti, ar įkro
 1. Patikrinkite, ar jūsų kompiuteris pasiruošęs.
 
    ```bash
-   sudo omarchy boot secure --check
+   sudo fristad boot secure --check
    ```
 
    Jei nieko nespausdina, esate pasiruošę. Jei praneša apie problemą, ją ištaisykite (žr. [Trikčių šalinimas](#troubleshooting)) ir vėl paleiskite patikrinimą.
 
-2. Jei jau esate nustatę Omarchy Secure Boot ir išsaugojote jo raktus arba tvarkote savo raktus su `sbctl`, pereikite prie 3 veiksmo. Jei pasikliaujate kitais pasirinktiniais Secure Boot raktais, sustokite čia ir pasitarkite su tuo, kas tuos raktus tvarko. Jų išvalymas gali sustabdyti kitos operacinės sistemos paleidimą. Priešingu atveju perkraukite į savo UEFI nustatymus su `systemctl reboot --firmware-setup`, išvalykite visus Secure Boot raktus, kaip parodyta toliau esančioje lentelėje, tada išsaugokite ir išeikite.
+2. Jei jau esate nustatę Fristad Secure Boot ir išsaugojote jo raktus arba tvarkote savo raktus su `sbctl`, pereikite prie 3 veiksmo. Jei pasikliaujate kitais pasirinktiniais Secure Boot raktais, sustokite čia ir pasitarkite su tuo, kas tuos raktus tvarko. Jų išvalymas gali sustabdyti kitos operacinės sistemos paleidimą. Priešingu atveju perkraukite į savo UEFI nustatymus su `systemctl reboot --firmware-setup`, išvalykite visus Secure Boot raktus, kaip parodyta toliau esančioje lentelėje, tada išsaugokite ir išeikite.
 
-3. Grįžę į Omarchy, įjunkite Secure Boot ir perkraukite:
+3. Grįžę į Fristad, įjunkite Secure Boot ir perkraukite:
 
    ```bash
-   sudo omarchy boot secure enable
+   sudo fristad boot secure enable
    ```
 
 4. Dauguma kompiuterių po to Secure Boot įsijungia patys. Jei jūsų ne, įjunkite jį savo UEFI nustatymuose. ASUS plokštėse taip pat nustatykite **OS Type** į **Windows UEFI Mode**.
@@ -70,7 +70,7 @@ Secure Boot priverčia jūsų kompiuterį prieš paleidimą patikrinti, ar įkro
 5. Patikrinkite, ar tai veikia. Kiekviena eilutė turėtų sakyti `PASS`:
 
    ```bash
-   sudo omarchy boot secure status
+   sudo fristad boot secure status
    ```
 
 6. Jei sustabdėte BitLocker, paleiskite Windows ir [vėl jį įjunkite](#windows-and-bitlocker).
@@ -108,10 +108,10 @@ manage-bde -protectors -enable C:
 
 1. Jei naudojate Windows su BitLocker, pirmiausia [jį sustabdykite](#windows-and-bitlocker).
 2. Perkraukite į savo UEFI nustatymus su `systemctl reboot --firmware-setup` ir nustatykite **Secure Boot** į **Disabled**.
-3. Grįžę į Omarchy, paleiskite:
+3. Grįžę į Fristad, paleiskite:
 
    ```bash
-   sudo omarchy boot secure disable
+   sudo fristad boot secure disable
    ```
 
 4. Jei sustabdėte BitLocker, paleiskite Windows ir [vėl jį įjunkite](#windows-and-bitlocker).
@@ -120,17 +120,15 @@ manage-bde -protectors -enable C:
 
 | Problema | Pataisymas |
 |---|---|
-| Patikrinimas mini DKMS modulius | Secure Boot negali įkelti tvarkyklių, kurias jūsų kompiuteris susikūrė pats. Pašalinkite nurodytą `-dkms` paketą ir jo likusį aplanką `/var/lib/dkms` arba pakeiskite jį Omarchy pasirašyta versija, pavyzdžiui, `linux-omarchy-nvidia-open` vietoje `nvidia-open-dkms`. Xbox valdikliams paleiskite `omarchy install gaming xbox-controllers`. Pasirašytoms tvarkyklėms reikia, kad `linux-omarchy` būtų jūsų vienintelis branduolys ir nebūtų sulaikytas nuo atnaujinimų. |
+| Patikrinimas mini DKMS modulius | Secure Boot negali įkelti tvarkyklių, kurias jūsų kompiuteris susikūrė pats. Pašalinkite nurodytą `-dkms` paketą ir jo likusį aplanką `/var/lib/dkms` arba pakeiskite jį Fristad pasirašyta versija, pavyzdžiui, `linux-fristad-nvidia-open` vietoje `nvidia-open-dkms`. Xbox valdikliams paleiskite `fristad install gaming xbox-controllers`. Pasirašytoms tvarkyklėms reikia, kad `linux-fristad` būtų jūsų vienintelis branduolys ir nebūtų sulaikytas nuo atnaujinimų. |
 | Trūksta TPM 2.0 | Įjunkite **TPM 2.0** (Intel PTT arba AMD fTPM) savo UEFI nustatymuose. Jei yra PCR banko nustatymas, pasirinkite **SHA-256**. |
 | IOMMU nepasiekiamas | Įjunkite **Intel VT-d** arba **AMD-Vi** savo UEFI nustatymuose. |
-| `iommu.passthrough=0 missing or overridden` | Paleiskite `sudo omarchy-boot-rebuild` ir perkraukite. |
+| `iommu.passthrough=0 missing or overridden` | Paleiskite `sudo fristad-boot-rebuild` ir perkraukite. |
 | `immutable` rakto klaida registruojant | Jūsų mikroprograma galėjo išvalyti tik vieną raktą. Jei nustatote su naujais raktais, naudokite parinktį, kuri išvalo **visus** Secure Boot raktus. |
 | `SecureBoot=0` po perkrovimo | Įjunkite **Secure Boot** savo UEFI nustatymuose. ASUS plokštėse taip pat nustatykite **OS Type** į **Windows UEFI Mode**. |
-| `extra signature` klaida | Kitas įrankis, pavyzdžiui, `sbctl sign`, iš naujo pasirašė Omarchy paleidimo failus. Paleiskite `sudo omarchy boot secure status` ir naudokite `sudo sbctl remove-file <path>` kiekvienam keliui, nurodytam `sbctl tracking` eilutėje. Jei klaida nurodo branduolį, iš naujo jį įdiekite su `sudo pacman -S linux-omarchy`. Jei nurodo įkrovos tvarkyklę, paleiskite `sudo pacman -S systemd-boot-omarchy-signed`. Tada paleiskite `sudo omarchy-boot-rebuild`. Nenaudokite `sbctl sign` Omarchy failams. |
+| `extra signature` klaida | Kitas įrankis, pavyzdžiui, `sbctl sign`, iš naujo pasirašė Fristad paleidimo failus. Paleiskite `sudo fristad boot secure status` ir naudokite `sudo sbctl remove-file <path>` kiekvienam keliui, nurodytam `sbctl tracking` eilutėje. Jei klaida nurodo branduolį, iš naujo jį įdiekite su `sudo pacman -S linux-fristad`. Jei nurodo įkrovos tvarkyklę, paleiskite `sudo pacman -S systemd-boot-fristad-signed`. Tada paleiskite `sudo fristad-boot-rebuild`. Nenaudokite `sbctl sign` Fristad failams. |
 | Gamyklinis atstatymas arba momentinės kopijos atkūrimas atsisako veikti | Pirmiausia [išjunkite Secure Boot](#turn-off-secure-boot). |
 
 ## Pasirašymo raktai
 
-Viešasis raktas visiems ISO parašams ir Omarchy repo paketui yra `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([patikrinkite openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). `omarchy/omarchy-keyring` pakete taip pat yra šis raktas ir jis bus naudojamas bet kokiems galimiems atnaujinimams sklandžiai išleisti.
 
-Bet kurio ISO leidimo parašą galite rasti pridėję `.sig` prie jo URL, pavyzdžiui, `https://iso.omarchy.org/omarchy-x.x.x-x86.iso.sig` arba `https://iso.omarchy.org/omarchy-x.x.x-aarch64.iso.sig`.

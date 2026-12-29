@@ -1,8 +1,8 @@
 # Uppsetningar án viðveru
 
-Omarchy ISO-diskurinn getur sett sig upp án þess að nokkur sé við lyklaborðið. Ef uppsetningarforritið finnur annað drif merkt `cidata` með stillingarskrám sínum afritar það þær, sleppir uppsetningarhjálpinni alveg og endurræsir sjálft inn í tilbúið kerfi. Engin sérstök ISO-útgáfa, ekkert auka atriði í ræsivalmynd — án slíks drifs tengds breytist ekkert og þú færð venjulegu hjálpina.
+Fristad ISO-diskurinn getur sett sig upp án þess að nokkur sé við lyklaborðið. Ef uppsetningarforritið finnur annað drif merkt `cidata` með stillingarskrám sínum afritar það þær, sleppir uppsetningarhjálpinni alveg og endurræsir sjálft inn í tilbúið kerfi. Engin sérstök ISO-útgáfa, ekkert auka atriði í ræsivalmynd — án slíks drifs tengds breytist ekkert og þú færð venjulegu hjálpina.
 
-Þetta gerir Omarchy frábært sem grunnmynd fyrir einnota þróunarumhverfi: búðu til VM í Proxmox eða með Packer, ræstu hana, sláðu inn lykilorð disksins þegar hún endurræsist, tengstu inn með SSH. `cidata` er cloud-init `NoCloud` merkið, svo öll algeng sýndarvélaverkfæri kunna þegar að tengja slíkt drif.
+Þetta gerir Fristad frábært sem grunnmynd fyrir einnota þróunarumhverfi: búðu til VM í Proxmox eða með Packer, ræstu hana, sláðu inn lykilorð disksins þegar hún endurræsist, tengstu inn með SSH. `cidata` er cloud-init `NoCloud` merkið, svo öll algeng sýndarvélaverkfæri kunna þegar að tengja slíkt drif.
 
 ## Stillingarskrárnar
 
@@ -17,13 +17,13 @@ Skrárnar eru nákvæmlega það sem uppsetningarhjálp forritsins skrifar sjál
 
 Búðu til lykilorðstætigildið fyrir `user_credentials.json` með `openssl passwd -6 "yourpassword"`.
 
-Nafn og netfang fyrir git-innsetningar eru ekki hluti af uppsetningunni. Stilltu þau þegar vélin er komin í gang, yfir SSH til dæmis, með `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Nafn og netfang fyrir git-innsetningar eru ekki hluti af uppsetningunni. Stilltu þau þegar vélin er komin í gang, yfir SSH til dæmis, með `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Þú getur líka sett inn tóma skrá með heitinu `defer-provisioning` í stað `user_credentials.json`. Það keyrir sömu [uppsetningu til undirbúnings fyrir annan eiganda](02-getting-started.md) og þú getur ræst gagnvirkt: vélin er sett upp án persónulegra upplýsinga, og sá sem ræsir hana fyrst velur lyklaborðið sitt og býr til notandann sinn. Þetta er hamurinn fyrir myndagerðarvélar, þar sem drifið á alls ekki að geyma innskráningarupplýsingar neins.
 
 ## SSH-aðgangur
 
-Þegar `authorized_keys` er til staðar setur uppsetningin lykla þína upp sem `~/.ssh/authorized_keys` notandans, virkjar `sshd` og opnar eldvegginn fyrir það. (Venjuleg Omarchy-uppsetning fylgir með openssh þar sem þjónustan er óvirk og portið lokað, svo vél án viðveru væri annars óaðgengileg.) Uppsetningin bætir aðeins lyklunum þínum við — hún slakar ekki á neinum öðrum auðkenningarstillingum SSH-þjónsins.
+Þegar `authorized_keys` er til staðar setur uppsetningin lykla þína upp sem `~/.ssh/authorized_keys` notandans, virkjar `sshd` og opnar eldvegginn fyrir það. (Venjuleg Fristad-uppsetning fylgir með openssh þar sem þjónustan er óvirk og portið lokað, svo vél án viðveru væri annars óaðgengileg.) Uppsetningin bætir aðeins lyklunum þínum við — hún slakar ekki á neinum öðrum auðkenningarstillingum SSH-þjónsins.
 
 Þegar `tailscale_authkey` er til staðar tengist vélin þess í stað tailnet-inu þínu við fyrstu ræsingu: Tailscale er sett upp úr pökkum sem fylgja ISO-inu, eldveggurinn leyfir tailnet-netviðmótið, og bakgrunnsverk framkvæmir tenginguna um leið og vélin er í raun komin á netið og reynir aftur þar til það tekst. Notaðu endurnotanlegan, fyrirfram heimilaðan lykil svo ein drifmynd geti þjónað mörgum vélum.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Tengdu það síðan við VM-ina samhliða Omarchy ISO-inu. Hér er fullt dæmi fyrir Proxmox:
+Tengdu það síðan við VM-ina samhliða Fristad ISO-inu. Hér er fullt dæmi fyrir Proxmox:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

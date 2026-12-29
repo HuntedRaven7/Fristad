@@ -1,10 +1,10 @@
 # Usaidizi wa Mac
 
-## Omarchy kwa Apple Silicon
+## Fristad kwa Apple Silicon
 
-Omarchy kwa Apple Silicon ni suluhisho rasmi la Omacom, lililotolewa kwa mara ya kwanza pamoja na Omarchy 4.5. Husakinishwa kando ya macOS, na unachagua kati ya hizo mbili Mac yako inapoanza.
+Fristad kwa Apple Silicon ni suluhisho rasmi la Omacom, lililotolewa kwa mara ya kwanza pamoja na Fristad 4.5. Husakinishwa kando ya macOS, na unachagua kati ya hizo mbili Mac yako inapoanza.
 
-Je, umepokea arifa kuhusu Omarchy Mac? Nenda kwenye [Kutoka Omarchy Mac](#coming-from-omarchy-mac).
+Je, umepokea arifa kuhusu Fristad Mac? Nenda kwenye [Kutoka Fristad Mac](#coming-from-fristad-mac).
 
 Inafanya kazi kwenye Mac hizi:
 
@@ -20,57 +20,57 @@ Inafanya kazi kwenye Mac hizi:
 
 Mac za M4 na mpya zaidi bado haziungwi mkono. Usaidizi wa M4 unajaribiwa kwenye kituo cha edge na unakuja baadaye. Kisakinishi hukagua Mac yako kabla ya kubadilisha chochote.
 
-Kwenye Mac yoyote ya Apple Silicon, zikiwemo M4 na mpya zaidi, unaweza kuendesha Omarchy kwenye mashine pepe kwa kutumia [Try Omarchy](https://github.com/omacom/try-omarchy).
+Kwenye Mac yoyote ya Apple Silicon, zikiwemo M4 na mpya zaidi, unaweza kuendesha Fristad kwenye mashine pepe kwa kutumia [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Unachohitaji
 
 - macOS 15 Sequoia au mpya zaidi, na akaunti ya msimamizi
-- Nafasi tupu ya diski kwa ajili ya Omarchy. Kisakinishi hupendekeza ukubwa na hukuruhusu kuubadilisha.
+- Nafasi tupu ya diski kwa ajili ya Fristad. Kisakinishi hupendekeza ukubwa na hukuruhusu kuubadilisha.
 - Nakala rudufu ya Mac yako, nishati, na muunganiko wa intaneti. Usakinishaji hupakua gigabaiti kadhaa.
 
 ### Kusakinisha
 
-Unasakinisha ukiwa kwenye macOS. Sakinisha Omarchy Installer kwa kutumia [Homebrew](https://brew.sh):
+Unasakinisha ukiwa kwenye macOS. Sakinisha Fristad Installer kwa kutumia [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Au pakua Omarchy Installer kutoka [omarchy.org](https://omarchy.org/#install) na uifungue.
+Au pakua Fristad Installer kutoka [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) na uifungue.
 
-Kisakinishi hukagua Mac yako, hukuonyesha mpango, na kutengeneza nafasi kwa ajili ya Omarchy kwa kupunguza ukubwa wa kizigeu cha macOS. macOS hubaki kwenye diski na hakuna kiendeshi cha USB kinachohitajika. Hatua ya kwanza ikikamilika, hukuongoza kukamilisha usanidi kwenye macOS Recovery: zima, shikilia kitufe cha kuwasha hadi "Loading startup options" ionekane, chagua Omarchy, na ufuate hatua.
+Kisakinishi hukagua Mac yako, hukuonyesha mpango, na kutengeneza nafasi kwa ajili ya Fristad kwa kupunguza ukubwa wa kizigeu cha macOS. macOS hubaki kwenye diski na hakuna kiendeshi cha USB kinachohitajika. Hatua ya kwanza ikikamilika, hukuongoza kukamilisha usanidi kwenye macOS Recovery: zima, shikilia kitufe cha kuwasha hadi "Loading startup options" ionekane, chagua Fristad, na ufuate hatua.
 
-Kwenye kuwasha kwa mara ya kwanza, Omarchy huomba nenosiri linalosimba diski yake. Hakuna ufunguo wa kurejesha: ukisahau nenosiri, faili zako za Omarchy haziwezi kurejeshwa.
+Kwenye kuwasha kwa mara ya kwanza, Fristad huomba nenosiri linalosimba diski yake. Hakuna ufunguo wa kurejesha: ukisahau nenosiri, faili zako za Fristad haziwezi kurejeshwa.
 
-Ili kubadilisha kati ya Omarchy na macOS baadaye, zima, kisha shikilia kitufe cha kuwasha hadi chaguo za kuanzisha zionekane na uchague mojawapo.
+Ili kubadilisha kati ya Fristad na macOS baadaye, zima, kisha shikilia kitufe cha kuwasha hadi chaguo za kuanzisha zionekane na uchague mojawapo.
 
-### Kutoka Omarchy Mac
+### Kutoka Fristad Mac
 
-Omarchy Mac sasa ni sehemu ya Omarchy kwa Apple Silicon, na kila Mac iliyoiendesha inaungwa mkono. Usakinishaji wako wa sasa unaendelea kufanya kazi, na vifurushi vyake vya mfumo bado husasishwa, lakini haupati tena masasisho ya Omarchy. Hakuna tarehe ya mwisho na hakuna uboreshaji wa mahali palepale: unahifadhi nakala rudufu, unaondoa usakinishaji wa zamani, unasakinisha upya, na kurejesha. Hatua za 2 hadi 5 hufanyika kwenye macOS, kwa hivyo fungua ukurasa huu kwenye simu yako kabla ya kuanzisha upya.
+Fristad Mac sasa ni sehemu ya Fristad kwa Apple Silicon, na kila Mac iliyoiendesha inaungwa mkono. Usakinishaji wako wa sasa unaendelea kufanya kazi, na vifurushi vyake vya mfumo bado husasishwa, lakini haupati tena masasisho ya Fristad. Hakuna tarehe ya mwisho na hakuna uboreshaji wa mahali palepale: unahifadhi nakala rudufu, unaondoa usakinishaji wa zamani, unasakinisha upya, na kurejesha. Hatua za 2 hadi 5 hufanyika kwenye macOS, kwa hivyo fungua ukurasa huu kwenye simu yako kabla ya kuanzisha upya.
 
-1. **Hifadhi nakala rudufu kutoka Omarchy, nje ya Mac.** Kuondoa usakinishaji wa zamani huufuta, na macOS haiwezi kusoma diski ya Omarchy. Nakili folda yako ya nyumbani kwenye kiendeshi cha nje au kompyuta nyingine, zikiwemo funguo za SSH na GPG, wasifu wa kivinjari na kazi ambayo haijasukumwa. Hifadhi orodha yako ya vifurushi kwa kutumia `pacman -Qqe > ~/packages.txt`. Hifadhi nakala rudufu ya macOS pia, kwa kuwa kuondoa na kusakinisha vyote hubadilisha ukubwa wa diski yake.
+1. **Hifadhi nakala rudufu kutoka Fristad, nje ya Mac.** Kuondoa usakinishaji wa zamani huufuta, na macOS haiwezi kusoma diski ya Fristad. Nakili folda yako ya nyumbani kwenye kiendeshi cha nje au kompyuta nyingine, zikiwemo funguo za SSH na GPG, wasifu wa kivinjari na kazi ambayo haijasukumwa. Hifadhi orodha yako ya vifurushi kwa kutumia `pacman -Qqe > ~/packages.txt`. Hifadhi nakala rudufu ya macOS pia, kwa kuwa kuondoa na kusakinisha vyote hubadilisha ukubwa wa diski yake.
 2. **Anzisha Mac yako kwenye macOS.** Zima, shikilia kitufe cha kuwasha hadi chaguo za kuanzisha zionekane, na uchague macOS.
-3. **Sakinisha Omarchy Installer** kama inavyoonyeshwa kwenye [Kusakinisha](#installing).
-4. **Ondoa usakinishaji wa zamani.** Fungua Omarchy Installer na uchague Installation > Remove Omarchy. Huonyesha kitakachofutwa na kurejesha nafasi kwenye macOS. Kama haitambui usakinishaji wako, husimama bila kubadilisha diski. Omba usaidizi kwenye [Discord](https://discord.gg/tXFUdasqhY) badala ya kufuta vizigeu mwenyewe, jambo linaloweza kufuta macOS.
-5. **Sakinisha Omarchy kwa Apple Silicon** kwa kutumia kisakinishi.
+3. **Sakinisha Fristad Installer** kama inavyoonyeshwa kwenye [Kusakinisha](#installing).
+4. **Ondoa usakinishaji wa zamani.** Fungua Fristad Installer na uchague Installation > Remove Fristad. Huonyesha kitakachofutwa na kurejesha nafasi kwenye macOS. Kama haitambui usakinishaji wako, husimama bila kubadilisha diski. Omba usaidizi kwenye [Discord](https://github.com/HuntedRaven7/Fristad/discussions) badala ya kufuta vizigeu mwenyewe, jambo linaloweza kufuta macOS.
+5. **Sakinisha Fristad kwa Apple Silicon** kwa kutumia kisakinishi.
 6. **Rejesha faili zako.** Rejesha mipangilio yako kipande kimoja kwa wakati badala ya kunakili yote ya `~/.config` juu ya chaguo-msingi mpya, kwa kuwa mipangilio ya zamani inaweza kuzibatilisha.
 
 ### Vizuri kujua
 
 - Kwenye MacBook za M1 na M2, amka kutoka usingizini kwa kufungua kifuniko au kubonyeza kitufe cha kuwasha.
-- Maswali au matatizo: uliza kwenye [Discord](https://discord.gg/tXFUdasqhY) yetu.
+- Maswali au matatizo: uliza kwenye [Discord](https://github.com/HuntedRaven7/Fristad/discussions) yetu.
 
-[README ya kisakinishi](https://github.com/omacom/omarchy-mac-installer#readme) inaelezea vituo vya matoleo, kusasisha kisakinishi na kuondoa Omarchy.
+[README ya kisakinishi](https://github.com/HuntedRaven7/fristad-mac-installer#readme) inaelezea vituo vya matoleo, kusasisha kisakinishi na kuondoa Fristad.
 
 ## Mac za Intel
 
-Katika jaribio rahisi, tuliweza kupata ongezeko la utendaji la 36% kwenye MacBook Pro ya 2019 kwa kusakinisha Omarchy tu.
+Katika jaribio rahisi, tuliweza kupata ongezeko la utendaji la 36% kwenye MacBook Pro ya 2019 kwa kusakinisha Fristad tu.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Kusakinisha Omarchy kwenye Mac
+### Kusakinisha Fristad kwenye Mac
 
-Kwa sasa, Omarchy inaunga mkono kuwa Mfumo wa Uendeshaji **pekee** uliosakinishwa tu. Wakati wa usakinishaji, kiendeshi kitafutwa na MacOS haitaweza kuwashwa tena.
+Kwa sasa, Fristad inaunga mkono kuwa Mfumo wa Uendeshaji **pekee** uliosakinishwa tu. Wakati wa usakinishaji, kiendeshi kitafutwa na MacOS haitaweza kuwashwa tena.
 
 Bado unaweza kuirejesha baadaye kupitia Internet Recovery ukipenda.
 
@@ -99,13 +99,13 @@ Kisakinishi hugundua vifaa vya Mac na kutumia marekebisho yanayohitajika kiotoma
 
 ### Vikwazo Vinavyojulikana
 
-Wanachama wa jumuiya wanaendelea kufanya kazi ya kutafuta suluhisho za changamoto hizi, kwa hivyo kama hizi ni tatizo kwako, jiunge na #omarchy-on-other kwenye [Discord](https://discord.gg/tXFUdasqhY) yetu na uone kama kuna mbinu zozote za kisasa za kuzitatua.
+Wanachama wa jumuiya wanaendelea kufanya kazi ya kutafuta suluhisho za changamoto hizi, kwa hivyo kama hizi ni tatizo kwako, jiunge na #fristad-on-other kwenye [Discord](https://github.com/HuntedRaven7/Fristad/discussions) yetu na uone kama kuna mbinu zozote za kisasa za kuzitatua.
 
 #### FaceTime HD Camera
 
 Kiendeshi cha kamera hukwamisha mashine kikipakiwa Mac inapoweka usingizi mzito, kwa hivyo hupakuliwa kwanza. Hakiwezi kupakuliwa wakati programu ina kamera wazi, kwa hivyo usingizi mzito hubatilishwa kwa arifa inayotaja programu: ifunge na uweke usingizi mzito tena. Hii inajumuisha kuweka usingizi mzito kiotomatiki betri ikiwa katika kiwango hatari, na kusitisha-kisha-usingizi mzito, ambayo hukataliwa kabla ya kusitisha. Usitishaji wa kawaida hukataliwa na kiendeshi chenyewe kamera ikiwa wazi, bila arifa.
 
-Programu dhibiti ya kamera hupakuliwa kutoka Apple, kwa hivyo kamera hufanya kazi tu baada ya Mac kuwa mtandaoni. Upakuaji huanza wakati wa kuwasha na hujaribiwa tena kila baada ya dakika 15 mtandao ukiwa tatizo; kama faili la Apple limebadilika, husimama na kusubiri sasisho la Omarchy. Kama kamera haionekani, `journalctl -u facetimehd-firmware-fetcher` hueleza kwa nini, `sudo systemctl restart facetimehd-firmware-fetcher` hujaribu tena, na kuwasha upya hupakia kiendeshi kama upakuaji umekamilika lakini kamera bado haipo.
+Programu dhibiti ya kamera hupakuliwa kutoka Apple, kwa hivyo kamera hufanya kazi tu baada ya Mac kuwa mtandaoni. Upakuaji huanza wakati wa kuwasha na hujaribiwa tena kila baada ya dakika 15 mtandao ukiwa tatizo; kama faili la Apple limebadilika, husimama na kusubiri sasisho la Fristad. Kama kamera haionekani, `journalctl -u facetimehd-firmware-fetcher` hueleza kwa nini, `sudo systemctl restart facetimehd-firmware-fetcher` hujaribu tena, na kuwasha upya hupakia kiendeshi kama upakuaji umekamilika lakini kamera bado haipo.
 
 #### Vifaa vyenye Chipu ya T1
 
@@ -150,4 +150,4 @@ iMac ya 2017 ya inchi 27 haina chipu ya T2, kwa hivyo kisakinishi huiweka kama M
 - Udhibiti wa mwangaza hauna athari
 - Usingizi hukwamisha mashine; kuizima na kuiwasha tena tu ndiko hurejesha
 
-Kibandiko cha jumuiya kwa muundo huu hurekebisha onyesho, sauti na mwangaza: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Kibandiko cha jumuiya kwa muundo huu hurekebisha onyesho, sauti na mwangaza: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

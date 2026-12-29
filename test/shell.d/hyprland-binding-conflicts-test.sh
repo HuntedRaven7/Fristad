@@ -12,8 +12,8 @@ list_bindings() {
   local home="$1"
   local epilogue="${2:-}"
 
-  HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_STATE_HOME="$home/.local/state" OMARCHY_PATH="$ROOT" OMARCHY_BINDING_EPILOGUE="$epilogue" lua - <<'LUA'
-package.path = os.getenv("HOME") .. "/.config/?.lua;" .. os.getenv("OMARCHY_PATH") .. "/?.lua;" .. package.path
+  HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_STATE_HOME="$home/.local/state" FRISTAD_PATH="$ROOT" FRISTAD_BINDING_EPILOGUE="$epilogue" lua - <<'LUA'
+package.path = os.getenv("HOME") .. "/.config/?.lua;" .. os.getenv("FRISTAD_PATH") .. "/?.lua;" .. package.path
 
 local function proxy()
   return setmetatable({}, {
@@ -70,14 +70,14 @@ hl = setmetatable({
   end,
 })
 
-require("default.hypr.omarchy")
+require("default.hypr.fristad")
 
-local epilogue = os.getenv("OMARCHY_BINDING_EPILOGUE") or ""
+local epilogue = os.getenv("FRISTAD_BINDING_EPILOGUE") or ""
 if epilogue ~= "" then
   assert(load(epilogue))()
 end
 
--- X11 keycodes are evdev codes plus 8. Only the rows Omarchy binds by code
+-- X11 keycodes are evdev codes plus 8. Only the rows Fristad binds by code
 -- need naming; anything else keeps its code: form and still compares exactly.
 local keycode_keysyms = {
   [10] = "1", [11] = "2", [12] = "3", [13] = "4", [14] = "5",
@@ -146,8 +146,8 @@ trap 'rm -rf "$tmpdir"' EXIT
 # its conditional ones, so the check covers the largest set a user can get.
 home="$tmpdir/home"
 stub_bin="$tmpdir/bin"
-mkdir -p "$home/.config/omarchy/defaults" "$stub_bin"
-printf 'voxtype\n' > "$home/.config/omarchy/defaults/dictation"
+mkdir -p "$home/.config/fristad/defaults" "$stub_bin"
+printf 'voxtype\n' > "$home/.config/fristad/defaults/dictation"
 # The dictation keys are bound only once the selected backend is installed.
 printf '#!/bin/bash\nexit 0\n' > "$stub_bin/voxtype"
 chmod +x "$stub_bin/voxtype"

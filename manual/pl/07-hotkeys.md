@@ -8,7 +8,7 @@ Każdy skrót znajduje się na płaszczyźnie wyznaczonej przez jego modyfikator
 
 | Płaszczyzna | Co się na niej znajduje | Przykłady |
 | --- | --- | --- |
-| `Super + key` | System: okna, obszary robocze, układy i główne menu | `Super + Space` menu Omarchy, `Super + W` zamknięcie okna, `Super + F` pełny ekran |
+| `Super + key` | System: okna, obszary robocze, układy i główne menu | `Super + Space` menu Fristad, `Super + W` zamknięcie okna, `Super + F` pełny ekran |
 | `Super + Shift + key` | Aplikacje | `Super + Shift + B` przeglądarka, `Super + Shift + E` e-mail, `Super + Shift + N` edytor |
 | `Super + Ctrl + key` | Panele i menu systemowe | `Super + Ctrl + A` dźwięk, `Super + Ctrl + N` sieć, `Super + Ctrl + C` menu przechwytywania |
 | `Super + Ctrl + Alt + key` | Szybkie akcje i komunikaty | `Super + Ctrl + Alt + T` pokazanie czasu, `Super + Ctrl + Alt + B` bateria, `Super + Ctrl + Alt + C` zrzut ekranu |
@@ -34,7 +34,7 @@ Jeśli domyślny ci nie pasuje (powiedzmy, że chcesz `Super + Shift + S` do zrz
 
 | Skrót                  | Funkcja              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menu Omarchy (aplikacje i wszystko inne)    |
+| `Super + Space`           | Menu Fristad (aplikacje i wszystko inne)    |
 | `Super + Alt + Space` | Siatka aplikacji |
 | `Super + Escape` | Menu systemowe (uśpienie, ponowne uruchomienie itd.)  |
 | `Super + Ctrl + L` | Zablokowanie komputera |
@@ -121,7 +121,7 @@ Zmiana rozmiaru używa dwóch klawiszy na prawo od 0, niezależnie od tego, co t
 | `Super + Ctrl + .` | Transkodowanie mediów |
 | `Super + Shift + Ctrl + A` | Uruchomienie domyślnego agenta |
 | `Power` klawisz | Menu systemowe |
-| `Super + Shift + Copilot` klawisz | Menu Omarchy |
+| `Super + Shift + Copilot` klawisz | Menu Fristad |
 
 ## Regulacje
 
@@ -187,7 +187,7 @@ Zmień/dodaj przypisania w `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Wklejanie    |
 | `Super + Ctrl + V`           | Menedżer schowka    |
 
-Zwykle w systemie Linux potrzebujesz `Ctrl + Shift + C/V`, aby kopiować'n'wklejać w terminalu, oraz `Ctrl + C/V`, aby robić to wszędzie indziej. Te ujednolicone skróty schowka Omarchy działają wszędzie.
+Zwykle w systemie Linux potrzebujesz `Ctrl + Shift + C/V`, aby kopiować'n'wklejać w terminalu, oraz `Ctrl + C/V`, aby robić to wszędzie indziej. Te ujednolicone skróty schowka Fristad działają wszędzie.
 
 ## Przechwytywanie
 
@@ -209,7 +209,7 @@ Zwykle w systemie Linux potrzebujesz `Ctrl + Shift + C/V`, aby kopiować'n'wklej
 
 Przy nagrywaniu ekranu skrót najpierw pyta, jakiego dźwięku chcesz, a potem zaczyna nagrywanie. Naciśnij go ponownie, aby zatrzymać. Szczegóły znajdziesz w [zrzuty ekranu i nagrywanie](12-screenshots-recording.md).
 
-Wszystkie opcje przechwytywania są też dostępne w _Wyzwalacz > Przechwytywanie_ w menu Omarchy (`Super + Space`).
+Wszystkie opcje przechwytywania są też dostępne w _Wyzwalacz > Przechwytywanie_ w menu Fristad (`Super + Space`).
 
 ## Powiadomienia
 
@@ -231,9 +231,9 @@ Wszystkie opcje przechwytywania są też dostępne w _Wyzwalacz > Przechwytywani
 | `Super + Backspace` | Przełączanie przezroczystości okna |
 | `Super + Ctrl + Backspace` | Przełączanie kwadratowych proporcji pojedynczego okna |
 
-Dodatkowe obrazy tła znajdują się w `~/.config/omarchy/backgrounds/<theme name>`. Dostępne również przez _Instalacja > Styl > Tło_ w menu Omarchy.
+Dodatkowe obrazy tła znajdują się w `~/.config/fristad/backgrounds/<theme name>`. Dostępne również przez _Instalacja > Styl > Tło_ w menu Fristad.
 
-Wszystkie opcje stylu są też dostępne w _Wygląd_ w menu Omarchy (`Super + Space`).
+Wszystkie opcje stylu są też dostępne w _Wygląd_ w menu Fristad (`Super + Space`).
 
 ## Przełączniki
 
@@ -334,7 +334,7 @@ Te funkcje muszą być uruchamiane wewnątrz sesji Tmux.
 
 ## Terminal Ghostty
 
-Terminal Ghostty instaluje się za pomocą _Instalacja > Terminal_ przez menu Omarchy.
+Terminal Ghostty instaluje się za pomocą _Instalacja > Terminal_ przez menu Fristad.
 
 | Skrót                  | Funkcja              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Możesz użyć `Super + Ctrl + E`, aby wyświetlić kompletny wybierak emoji, kt
 | `Shift + CapsLock Space N` | Twoje imię (podane podczas konfiguracji)  |
 | `Shift + CapsLock Space E` | Twój e-mail (podany podczas konfiguracji)  |
 
-Możesz dodać więcej własnych, edytując `~/.XCompose`, a następnie uruchamiając `omarchy restart xcompose` w terminalu, aby zmiany zostały wczytane.
+Możesz dodać więcej własnych, edytując `~/.XCompose`, a następnie uruchamiając `fristad restart xcompose` w terminalu, aby zmiany zostały wczytane.

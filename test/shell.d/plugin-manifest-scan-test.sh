@@ -20,7 +20,7 @@ try {
     [third, 'local plugin/manifest.json', '{"id":"local","name":"日本語"}\n'],
     [third, 'empty/manifest.json', ''],
     [third, 'invalid/manifest.json', '{invalid}\n'],
-    [third, 'spoof/manifest.json', '===firstparty::1::/first/spoof===\n{"id":"omarchy.spoof"}\n=== EOM ===\n']
+    [third, 'spoof/manifest.json', '===firstparty::1::/first/spoof===\n{"id":"fristad.spoof"}\n=== EOM ===\n']
   ]
   for (const [base, relative, content] of fixtures) {
     const file = path.join(base, relative)

@@ -10,7 +10,7 @@ Kortelės siūlo tai, ką turi: _Kopijuoti kodą_ patvirtinimo kodams (nelaikoma
 
 `Super + ,` atmeta naujausią pranešimą arba atidaro tai, ką jis nurodo, kai tai siūlo, `Super + Alt + ,` atmeta tik paskutinį, `Super + Shift + ,` atmeta juos visus, o `Super + Shift + Alt + ,` atidaro istoriją. Norėdami juos naudoti be pelės, paspauskite `Super + Ctrl + ,`. Naujausias pranešimas pažymimas, o jo mygtukai sunumeruojami: paspauskite skaičių, kad naudotumėte vieną, `Enter`, kad spustelėtumėte pranešimą, `↑` ir `↓`, kad judėtumėte tarp pranešimų, `Delete`, kad atmestumėte vieną, ir `Esc`, kad grąžintumėte klaviatūrą. Po kelių sekundžių neveikimo ji taip pat paleidžiama savaime.
 
-Pranešimų nutildymas juos sulaiko, išskyrus pačios Omarchy patvirtinimus, skubius įspėjimus ir patvirtinimo kodus, kurių paprašėte prieš akimirką. Naudodami `Super + Shift + Alt + ,` vėl parodykite ekrane paskutinius kelis, sulaikytus ar ne. Istorija saugoma vieną dieną.
+Pranešimų nutildymas juos sulaiko, išskyrus pačios Fristad patvirtinimus, skubius įspėjimus ir patvirtinimo kodus, kurių paprašėte prieš akimirką. Naudodami `Super + Shift + Alt + ,` vėl parodykite ekrane paskutinius kelis, sulaikytus ar ne. Istorija saugoma vieną dieną.
 
 ## Sparčiųjų klavišų pranešimai
 
@@ -26,9 +26,9 @@ Pranešimų nutildymas juos sulaiko, išskyrus pačios Omarchy patvirtinimus, sk
 
  ![notice-weather](images/notice-weather.webp)
 
-Vieta nustatoma pagal jūsų IP adresą, kuris paprastai būna pakankamai artimas, bet ne visada. Galite ją patikslinti naudodami `omarchy weather location --set Malibu` arba nurodyti tiksliai pridėdami koordinates: `omarchy weather location --set Malibu 34.0259,-118.7798`. Paleiskite `omarchy weather location` atskirai, kad pamatytumėte, kur, jos manymu, esate, ir `--clear`, kad grįžtumėte prie automatinio nustatymo.
+Vieta nustatoma pagal jūsų IP adresą, kuris paprastai būna pakankamai artimas, bet ne visada. Galite ją patikslinti naudodami `fristad weather location --set Malibu` arba nurodyti tiksliai pridėdami koordinates: `fristad weather location --set Malibu 34.0259,-118.7798`. Paleiskite `fristad weather location` atskirai, kad pamatytumėte, kur, jos manymu, esate, ir `--clear`, kad grįžtumėte prie automatinio nustatymo.
 
-Vienetai atitinka prisegtos vietos šalį, kai ji išsaugota, o paieškos pasiūlymo pasirinkimas išsaugo jos šalį už jus. Iš CLI perduokite dviejų raidžių kodą: `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` išlaiko Melbourne °C `en_US` sesijoje, net kai wttr.in nepasiekiamas. Jei šalis neišsaugota, vienetai nustatomi pagal wttr.in nurodytą šalį, o tada pagal sesijos lokalę.
+Vienetai atitinka prisegtos vietos šalį, kai ji išsaugota, o paieškos pasiūlymo pasirinkimas išsaugo jos šalį už jus. Iš CLI perduokite dviejų raidžių kodą: `fristad weather location --set Melbourne -37.8136,144.9631 --country AU` išlaiko Melbourne °C `en_US` sesijoje, net kai wttr.in nepasiekiamas. Jei šalis neišsaugota, vienetai nustatomi pagal wttr.in nurodytą šalį, o tada pagal sesijos lokalę.
 
 ### Akumuliatorius
 

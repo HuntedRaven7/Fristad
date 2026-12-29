@@ -1,14 +1,14 @@
 # Spel
 
-Omarchy är inte bara för _pRoDUcTiVItY_, det är också för att ha kul, och vad är roligare än att spela? Omarchy levereras med en hel svit spelalternativ — Steam och RetroArch för native- och retrospel, Epic Games Launcher, Battle.net, Lutris och Heroic för butiker utanför Steam, Moonlight för PC-streaming, Xbox Cloud Gaming + NVIDIA GeForce NOW för molnet, plus den evigt aktuella Minecraft.
+Fristad är inte bara för _pRoDUcTiVItY_, det är också för att ha kul, och vad är roligare än att spela? Fristad levereras med en hel svit spelalternativ — Steam och RetroArch för native- och retrospel, Epic Games Launcher, Battle.net, Lutris och Heroic för butiker utanför Steam, Moonlight för PC-streaming, Xbox Cloud Gaming + NVIDIA GeForce NOW för molnet, plus den evigt aktuella Minecraft.
 
 Tack vare Valves otroliga arbete med [proton-kompatibilitetslagret](https://en.wikipedia.org/wiki/Proton_(software)) finns det nu tiotusentals spelbara moderna spel på Linux. Åh, och visste du att [Steam Deck](https://store.steampowered.com/steamdeck/) faktiskt kör Arch!
 
-Alla spelinstallationsprogram finns under _Install > Gaming_ i Omarchy-menyn (`Super + Space`). Om du någon gång vill ångra ett, använd _Remove > Gaming_. Epic Games, Minecraft, NVIDIA GeForce NOW, Battle.net, Lutris och Heroic erbjuds endast på x86-maskiner.
+Alla spelinstallationsprogram finns under _Install > Gaming_ i Fristad-menyn (`Super + Space`). Om du någon gång vill ångra ett, använd _Remove > Gaming_. Epic Games, Minecraft, NVIDIA GeForce NOW, Battle.net, Lutris och Heroic erbjuds endast på x86-maskiner.
 
 ## Steam
 
-Installera [Steam](https://store.steampowered.com/) genom att välja _Install > Gaming > Steam_ i Omarchy-menyn (`Super + Space`).
+Installera [Steam](https://store.steampowered.com/) genom att välja _Install > Gaming > Steam_ i Fristad-menyn (`Super + Space`).
 
 När du har installerat det kan du starta Steam med `Super + Space`.
 
@@ -18,11 +18,11 @@ Observera att Steam kan ta 10-20 sekunder att starta, och det ger ingen visuell 
 
 ## Epic Games
 
-Installera [Epic Games Launcher](https://launcher.epicgames.com/) genom att välja _Install > Gaming > Epic Games_ i Omarchy-menyn (`Super + Space`).
+Installera [Epic Games Launcher](https://launcher.epicgames.com/) genom att välja _Install > Gaming > Epic Games_ i Fristad-menyn (`Super + Space`).
 
 ### Fortnite
 
-Fortnite körs på Omarchy i Epics Linux-beta, på Intel- och AMD-datorer med Secure Boot konfigurerat:
+Fortnite körs på Fristad i Epics Linux-beta, på Intel- och AMD-datorer med Secure Boot konfigurerat:
 
 1. Konfigurera [Secure Boot](48-security.md#secure-boot).
 2. Installera Epic Games Launcher, logga in och installera Fortnite.
@@ -32,7 +32,7 @@ Turneringar är ännu inte tillgängliga i Linux-betan. Se [Epics FAQ om Linux-b
 
 ## RetroArch
 
-Installera [RetroArch](https://www.retroarch.com/) genom att välja _Install > Gaming > RetroArch_ i Omarchy-menyn (`Super + Space`). Det levereras med den fullständiga uppsättningen libretro-kärnor, så alla klassiska system täcks.
+Installera [RetroArch](https://www.retroarch.com/) genom att välja _Install > Gaming > RetroArch_ i Fristad-menyn (`Super + Space`). Det levereras med den fullständiga uppsättningen libretro-kärnor, så alla klassiska system täcks.
 
 RetroArch är helt förkonfigurerat med den vackra CRT Royale-shadern för den perfekta retrolooken.
 
@@ -48,7 +48,7 @@ Du kan också ge ett favoritspel en egen post i programstartaren med _Install > 
 
 ## Xbox Cloud Gaming
 
-Installera webbappen Xbox Cloud Gaming genom att välja _Install > Gaming > Xbox Cloud Gaming_ i Omarchy-menyn (`Super + Space`). Det är "bara" en webbapp för tjänsten, men den startar snabbt och körs utmärkt i 1080p.
+Installera webbappen Xbox Cloud Gaming genom att välja _Install > Gaming > Xbox Cloud Gaming_ i Fristad-menyn (`Super + Space`). Det är "bara" en webbapp för tjänsten, men den startar snabbt och körs utmärkt i 1080p.
 
 Där tjänsten är tillgänglig streamas Fortnite gratis med ett Microsoft-konto, och Game Pass-abonnemang med molnspel öppnar upp resten av katalogen.
 
@@ -56,13 +56,13 @@ Där tjänsten är tillgänglig streamas Fortnite gratis med ett Microsoft-konto
 
 ## NVIDIA GeForce Now
 
-Installera molnspeltjänsten [NVIDIA GeForce NOW](https://www.nvidia.com/en-us/geforce-now/) genom att välja _Install > Gaming > NVIDIA GeForce NOW_ i Omarchy-menyn (`Super + Space`). Ännu ett utmärkt sätt att spela titlar som inte är tillgängliga native på Linux.
+Installera molnspeltjänsten [NVIDIA GeForce NOW](https://www.nvidia.com/en-us/geforce-now/) genom att välja _Install > Gaming > NVIDIA GeForce NOW_ i Fristad-menyn (`Super + Space`). Ännu ett utmärkt sätt att spela titlar som inte är tillgängliga native på Linux.
 
  ![gaming-geforce-now](images/gaming-geforce-now.webp)
 
 ## Minecraft
 
-Installera Minecraft genom att välja _Install > Gaming > Minecraft_ i Omarchy-menyn (`Super + Space`).
+Installera Minecraft genom att välja _Install > Gaming > Minecraft_ i Fristad-menyn (`Super + Space`).
 
 Precis som med Steam: observera att det kan dröja ett tag efter inloggning eller start innan nästa skärm visas, och du får ingen feedback medan du väntar.
 
@@ -72,32 +72,32 @@ Precis som med Steam: observera att det kan dröja ett tag efter inloggning elle
 
 Xbox-kontroller bara fungerar. Anslut en med en USB-kabel eller parkoppla den via Bluetooth (`Super + Ctrl + B`).
 
-Om en trådlös kontroll fortsätter blinka efter parkoppling, kör _Install > Gaming > Xbox Controllers_ i Omarchy-menyn (`Super + Space`) om den finns där, glöm sedan kontrollen och parkoppla den igen. Andra Bluetooth-enheter kan också behöva parkopplas igen.
+Om en trådlös kontroll fortsätter blinka efter parkoppling, kör _Install > Gaming > Xbox Controllers_ i Fristad-menyn (`Super + Space`) om den finns där, glöm sedan kontrollen och parkoppla den igen. Andra Bluetooth-enheter kan också behöva parkopplas igen.
 
-Om du har installerat en annan kernel eller hållit tillbaka Omarchys kernel från uppdateringar lägger _Install > Gaming > Xbox Controllers_ till Bluetooth-stöd för användning med Secure Boot avstängt. För att byta till den signerade drivrutinen, gå tillbaka till bara Omarchys kernel, låt den uppdatera och kör sedan `omarchy install gaming xbox-controllers`.
+Om du har installerat en annan kernel eller hållit tillbaka Fristads kernel från uppdateringar lägger _Install > Gaming > Xbox Controllers_ till Bluetooth-stöd för användning med Secure Boot avstängt. För att byta till den signerade drivrutinen, gå tillbaka till bara Fristads kernel, låt den uppdatera och kör sedan `fristad install gaming xbox-controllers`.
 
 ## Moonlight (Spelstreaming från en PC)
 
-Installera [Moonlight-klienten](https://github.com/moonlight-stream/moonlight-qt) genom att välja _Install > Gaming > Moonlight_ i Omarchy-menyn (`Super + Space`), så kan du streama spel från en Windows-PC som kör [Sunshine](https://app.lizardbyte.dev/Sunshine/).
+Installera [Moonlight-klienten](https://github.com/moonlight-stream/moonlight-qt) genom att välja _Install > Gaming > Moonlight_ i Fristad-menyn (`Super + Space`), så kan du streama spel från en Windows-PC som kör [Sunshine](https://app.lizardbyte.dev/Sunshine/).
 
-Om båda maskinerna är trådanslutna känns streamen lokal. Ställ in native-upplösning, 120Hz och maximal bitrate, så kan du spela spel som bara finns för Windows, som Valorant eller Call of Duty, från ditt Omarchy-skrivbord.
+Om båda maskinerna är trådanslutna känns streamen lokal. Ställ in native-upplösning, 120Hz och maximal bitrate, så kan du spela spel som bara finns för Windows, som Valorant eller Call of Duty, från ditt Fristad-skrivbord.
 
-Du kan också förvandla en Omarchy-maskin till värd genom att köra `omarchy install service sunshine`, vilket installerar Sunshine och öppnar Moonlights streamingportar för ditt LAN och Tailscale.
+Du kan också förvandla en Fristad-maskin till värd genom att köra `fristad install service sunshine`, vilket installerar Sunshine och öppnar Moonlights streamingportar för ditt LAN och Tailscale.
 
 ## Battle.net
 
-Installera [Battle.net](https://eu.shop.battle.net/en-us) genom att välja _Install > Gaming > Battle.net_ i Omarchy-menyn (`Super + Space`). Det ger dig titlar som Diablo, Starcraft och World of Warcraft som en fristående installation som körs under GE-Proton — ingen Steam, Lutris eller Heroic behövs.
+Installera [Battle.net](https://eu.shop.battle.net/en-us) genom att välja _Install > Gaming > Battle.net_ i Fristad-menyn (`Super + Space`). Det ger dig titlar som Diablo, Starcraft och World of Warcraft som en fristående installation som körs under GE-Proton — ingen Steam, Lutris eller Heroic behövs.
 
  ![gaming-starcraft](images/gaming-starcraft.webp)
 
 ## Lutris (Windows-spel)
 
-Installera [Lutris](https://lutris.net/) genom att välja _Install > Gaming > Lutris_ i Omarchy-menyn (`Super + Space`). Lutris är sättet att spela Windows-spel från butiker som EA och Ubisoft Connect som inte har något eget installationsprogram ovan.
+Installera [Lutris](https://lutris.net/) genom att välja _Install > Gaming > Lutris_ i Fristad-menyn (`Super + Space`). Lutris är sättet att spela Windows-spel från butiker som EA och Ubisoft Connect som inte har något eget installationsprogram ovan.
 
 Installationen är lite bökig och ser ibland ut som om ingenting händer — ha bara tålamod, den arbetar i bakgrunden.
 
 ## Heroic Launcher
 
-Installera [Heroic Launcher](https://heroicgameslauncher.com/) genom att välja _Install > Gaming > Heroic Launcher_ i Omarchy-menyn (`Super + Space`). Heroic är en launcher med öppen källkod för spel från GOG och Amazon Prime Gaming, och den kan också köra ditt Epic Games-bibliotek.
+Installera [Heroic Launcher](https://heroicgameslauncher.com/) genom att välja _Install > Gaming > Heroic Launcher_ i Fristad-menyn (`Super + Space`). Heroic är en launcher med öppen källkod för spel från GOG och Amazon Prime Gaming, och den kan också köra ditt Epic Games-bibliotek.
 
 Precis som Lutris kan den kännas långsam och bökig när den installerar spel. Ge den tid.

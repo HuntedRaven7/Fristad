@@ -1,14 +1,14 @@
 # De bovenbalk
 
-De strook langs de bovenkant van je scherm is de Omarchy-balk. Het is geen erop geschroefde statusbalk, maar onderdeel van de Omarchy-shell, het enige langlopende Quickshell-proces dat ook het menu, de meldingen, de OSD-popups en het vergrendelscherm tekent. Daardoor sluit hij qua thema perfect aan op al het andere en opent een paneel direct, in plaats van een nieuwe app te starten.
+De strook langs de bovenkant van je scherm is de Fristad-balk. Het is geen erop geschroefde statusbalk, maar onderdeel van de Fristad-shell, het enige langlopende Quickshell-proces dat ook het menu, de meldingen, de OSD-popups en het vergrendelscherm tekent. Daardoor sluit hij qua thema perfect aan op al het andere en opent een paneel direct, in plaats van een nieuwe app te starten.
 
 Het is ook het enige onderdeel van de desktop dat altijd op het scherm staat, dus het is de moeite waard om te weten wat al die kleine tekens doen.
 
 ## Wat er standaard op staat
 
-De balk heeft drie secties. Links zit het Omarchy-logo (de menustarter) en de werkruimte-indicatoren. In het midden krijg je de statusindicatoren, de klok, Elsewhen (een wereldklok), het weer en een Omarchy-updatebadge. Rechts: het systeemvak, de toetsenbordindeling (wanneer er meer dan één indeling of invoermethode is geconfigureerd), agents, bluetooth, netwerk, audio, beeldscherm en voeding.
+De balk heeft drie secties. Links zit het Fristad-logo (de menustarter) en de werkruimte-indicatoren. In het midden krijg je de statusindicatoren, de klok, Elsewhen (een wereldklok), het weer en een Fristad-updatebadge. Rechts: het systeemvak, de toetsenbordindeling (wanneer er meer dan één indeling of invoermethode is geconfigureerd), agents, bluetooth, netwerk, audio, beeldscherm en voeding.
 
-Een paar daarvan verschijnen alleen wanneer ze iets te melden hebben. De toetsenbordindeling verschijnt alleen als je meer dan één indeling of invoermethode hebt geconfigureerd. De updatebadge verschijnt alleen wanneer er een Omarchy-update op je wacht.
+Een paar daarvan verschijnen alleen wanneer ze iets te melden hebben. De toetsenbordindeling verschijnt alleen als je meer dan één indeling of invoermethode hebt geconfigureerd. De updatebadge verschijnt alleen wanneer er een Fristad-update op je wacht.
 
 ## Rondklikken
 
@@ -16,7 +16,7 @@ Bijna elke widget doet iets bij klikken met links, rechts en het midden, en vers
 
 | Widget | Links | Rechts | Midden / scrollen |
 | --- | --- | --- | --- |
-| Menu | Omarchy-menu | Nieuwe terminal | — |
+| Menu | Fristad-menu | Nieuwe terminal | — |
 | Werkruimtes | Focus die werkruimte op deze monitor | — | Scrollen: volgende/vorige werkruimte |
 | Klok | Kalenderpopup | Doorloop de labelindeling | Midden: tijdzonekiezer |
 | Wereldklok | Wereldklokpaneel | Vernieuwen | Midden: vernieuwen |
@@ -30,7 +30,7 @@ Bijna elke widget doet iets bij klikken met links, rechts en het midden, en vers
 | Media | Afspelen/pauzeren | Popup met hoesafbeelding | Midden: volgende · scrollen: vorige/volgende |
 | Agents | Agentspaneel | Start je agent | Midden: gebruik vernieuwen |
 | Systeemvak | Beweeg erover om de lade te onthullen | Rechts op de chevron om te beheren | — |
-| Omarchy-update | Voer de update uit | — | — |
+| Fristad-update | Voer de update uit | — | — |
 
 Niet alles in die tabel staat standaard op je balk. De mediawidget (MPRIS now-playing, met een scrollend nummer en artiest) en de microfoonwidget zijn allebei ingebouwd, maar staan standaard uit — voeg ze toe als je ze wilt, zoals hieronder beschreven.
 
@@ -68,7 +68,7 @@ Elk paneel werkt ook met het toetsenbord, niet alleen met de muis: pijlen verpla
 
 Er verschijnen nog twee widgets op de balk zodra je de bijbehorende service installeert via **Installeren → Service**, en allebei zijn ze de moeite waard om te kennen omdat ze meer doen dan alleen status melden.
 
-Het **Tailscale**-paneel verbindt en verbreekt het tailnet, wisselt tussen accounts en kiest een exit node (zowel je eigen machines als Mullvad-regio's verschijnen in die lijst). Het bladert ook door je machines — en met er een geselecteerd stuurt `s` bestanden ernaartoe via Taildrop, wat de snelste manier is om een bestand naar je telefoon of een andere laptop te verplaatsen. `c` kopieert het IP van de machine, `n` zijn naam en `d` zijn volledige DNS-naam. Er staat ook een verzendknop op elke machinerij, als je liever klikt. Hetzelfde vanuit de terminal is `omarchy tailscale send <machine> [file...]`.
+Het **Tailscale**-paneel verbindt en verbreekt het tailnet, wisselt tussen accounts en kiest een exit node (zowel je eigen machines als Mullvad-regio's verschijnen in die lijst). Het bladert ook door je machines — en met er een geselecteerd stuurt `s` bestanden ernaartoe via Taildrop, wat de snelste manier is om een bestand naar je telefoon of een andere laptop te verplaatsen. `c` kopieert het IP van de machine, `n` zijn naam en `d` zijn volledige DNS-naam. Er staat ook een verzendknop op elke machinerij, als je liever klikt. Hetzelfde vanuit de terminal is `fristad tailscale send <machine> [file...]`.
 
 Het **Dropbox**-paneel regelt het inloggen, toont hoeveel opslag je hebt gebruikt en somt recent gesynchroniseerde bestanden op.
 
@@ -95,19 +95,19 @@ Als je liever uit een menu kiest, heeft **Uiterlijk → Menubalk** de positie, e
 Dezelfde dingen hebben commando's, en dat is wat je wilt voor een [dotfiles](31-dotfiles.md)-opstelling:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Om een widget helemaal toe te voegen of te verwijderen, gebruik je de plugincommando's. `omarchy plugin list` drukt elke widget af die de shell kent, met zijn id, en daarna:
+Om een widget helemaal toe te voegen of te verwijderen, gebruik je de plugincommando's. `fristad plugin list` drukt elke widget af die de shell kent, met zijn id, en daarna:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## De balk verbergen
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Het configuratiebestand
 
-Dit alles wordt opgeslagen in `~/.config/omarchy/shell.json`, onder de sleutel `bar`. Hier is een ingekorte versie:
+Dit alles wordt opgeslagen in `~/.config/fristad/shell.json`, onder de sleutel `bar`. Hier is een ingekorte versie:
 
 ```json
 {
@@ -125,20 +125,20 @@ Dit alles wordt opgeslagen in `~/.config/omarchy/shell.json`, onder de sleutel `
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Elke widget is één item in één van de vijf layoutarrays, en zijn instellingen staan inline op dat item — er is geen apart instellingenbestand en geen `config`-subobject. De `format`, `formatAlt` (waar klikken met rechts naartoe doorloopt) en `verticalFormat` van de klok staan allemaal precies daar op `{ "id": "omarchy.clock" }`.
+Elke widget is één item in één van de vijf layoutarrays, en zijn instellingen staan inline op dat item — er is geen apart instellingenbestand en geen `config`-subobject. De `format`, `formatAlt` (waar klikken met rechts naartoe doorloopt) en `verticalFormat` van de klok staan allemaal precies daar op `{ "id": "fristad.clock" }`.
 
 `center` is de doos in het midden van de balk: alles erin wordt als één groep in het midden van het scherm gecentreerd. `centerBegin` en `centerEnd` hangen aan weerszijden van de doos, en zo blijft de klok precies in het midden, ook terwijl het weer en de updatebadge komen en gaan. Zet meer dan één widget in `center` en ze worden samen gecentreerd; laat hem leeg en `centerBegin` en `centerEnd` komen samen in het midden van de balk.
 
-Eén regel die de moeite waard is om je eigen te maken: **zodra je je eigen `shell.json` hebt, is hij gezaghebbend**. Totdat je iets aanpast, leest de shell het standaardbestand van Omarchy. Zodra je een widget sleept, `omarchy bar` uitvoert of het bestand zelf bewerkt, is hij van jou — er is geen diepe samenvoeging, dus nieuwe standaardwidgets in toekomstige Omarchy-releases verschijnen niet automatisch op je balk. `omarchy bar defaults` zet de meegeleverde indeling terug wanneer je met een schone lei wilt beginnen.
+Eén regel die de moeite waard is om je eigen te maken: **zodra je je eigen `shell.json` hebt, is hij gezaghebbend**. Totdat je iets aanpast, leest de shell het standaardbestand van Fristad. Zodra je een widget sleept, `fristad bar` uitvoert of het bestand zelf bewerkt, is hij van jou — er is geen diepe samenvoeging, dus nieuwe standaardwidgets in toekomstige Fristad-releases verschijnen niet automatisch op je balk. `fristad bar defaults` zet de meegeleverde indeling terug wanneer je met een schone lei wilt beginnen.
 
 Hetzelfde bestand bevat ook je idle-tijden op het hoogste niveau, buiten de sleutel `bar`: `idle.screensaver` en `idle.lock`, allebei in seconden sinds je inactief werd. De standaard screensaver treedt dus in werking na 150 seconden en de vergrendeling na 300.

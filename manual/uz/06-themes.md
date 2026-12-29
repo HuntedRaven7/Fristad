@@ -1,12 +1,11 @@
 # Mavzular
 
-Omarchy yigirma uchta go'zal mavzu bilan birga keladi. Ular orasidan Omarchy Menu (`Super + Space`) ichidagi _Tashqi ko'rinish > Mavzu_ orqali tanlashingiz yoki `Super + Ctrl + T` yordamida to'g'ridan-to'g'ri mavzu tanlagichga o'tishingiz mumkin.
+Fristad yigirma uchta go'zal mavzu bilan birga keladi. Ular orasidan Fristad Menu (`Super + Space`) ichidagi _Tashqi ko'rinish > Mavzu_ orqali tanlashingiz yoki `Super + Ctrl + T` yordamida to'g'ridan-to'g'ri mavzu tanlagichga o'tishingiz mumkin.
 
-Har bir mavzu ish stolini, terminalni, neovim'ni, faollik ekranini (btop), brauzeringizni (Chrome, Chromium, Edge yoki Brave) va butun Omarchy qobig'ini: yuqori panelni, menyuni, bildirishnomalarni, OSD'ni va qulf ekranini bezaydi. (Obsidian uchun Omarchy mavzusini ilova ichidagi _Tashqi ko'rinish > Mavzular_ orqali qo'lda tanlashingiz kerak).
+Har bir mavzu ish stolini, terminalni, neovim'ni, faollik ekranini (btop), brauzeringizni (Chrome, Chromium, Edge yoki Brave) va butun Fristad qobig'ini: yuqori panelni, menyuni, bildirishnomalarni, OSD'ni va qulf ekranini bezaydi. (Obsidian uchun Fristad mavzusini ilova ichidagi _Tashqi ko'rinish > Mavzular_ orqali qo'lda tanlashingiz kerak).
 
 Mavzularda fon rasmlari to'plami bor, ular orasidan `Super + Ctrl + W` yordamida tanlashingiz mumkin.
 
-Yanada ko'proq mavzularni [qo'shimcha mavzular sahifasida](https://omarchy.org/themes/) topishingiz yoki hatto [o'z mavzuingizni yaratishingiz](43-making-your-own-theme.md) mumkin.
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Ilova ishga tushirgichi va dokdagi piktogrammalar mavzuingiz ranglarida chizilad
 - _Arcade_ xuddi shu ilovalarni eski o'yin konsoli chizgandek 8-bitli piksel art ko'rinishida chizadi.
 - _Original_ har bir ilovani uning yaratuvchisi bergan piktogramma bilan ko'rsatadi.
 
-Birov yaratgan piktogrammalar to'plamini _O'rnatish > Uslub > Piktogrammalar_ (yoki `omarchy icons install <git url>`) bilan o'rnatishingiz va uni _Olib tashlash > Piktogrammalar_ ostida yana olib tashlashingiz mumkin. _Yangilash > Qo'shimcha piktogrammalar_ siz o'rnatgan to'plamlarning eng so'nggi versiyasini olib keladi.
+Birov yaratgan piktogrammalar to'plamini _O'rnatish > Uslub > Piktogrammalar_ (yoki `fristad icons install <git url>`) bilan o'rnatishingiz va uni _Olib tashlash > Piktogrammalar_ ostida yana olib tashlashingiz mumkin. _Yangilash > Qo'shimcha piktogrammalar_ siz o'rnatgan to'plamlarning eng so'nggi versiyasini olib keladi.
 
-O'zingiznikini yaratish uchun piktogrammalaringizni `~/.config/omarchy/icons/<name>/` ichiga qo'ying, har bir ilova uchun bitta fayl, ilovaning `.desktop` faylidagi `Icon=` qatori nomi bilan atalgan. `.svg` bilan tugaydigan fayl qanday bo'lsa, shunday ko'rsatiladi. `.svg.tpl` bilan tugaydigan fayl mavzu ranglarida chiziladi: rang qo'yiladigan joyga `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` yoki `{{ icon_shadow }}` deb yozing. `/usr/share/omarchy/icons/papercraft/` ichidagi birlamchi to'plam boshlash uchun yaxshi joy. To'plamingizni tanlagichda ko'rsatish uchun `preview.png` qo'shing; usiz Omarchy piktogrammalaringizdan oldindan ko'rish chizadi. Birlamchi to'plamning bitta piktogrammasini o'zgartirish uchun o'z versiyangizni `~/.config/omarchy/icons/papercraft/` ichiga qo'ying.
+O'zingiznikini yaratish uchun piktogrammalaringizni `~/.config/fristad/icons/<name>/` ichiga qo'ying, har bir ilova uchun bitta fayl, ilovaning `.desktop` faylidagi `Icon=` qatori nomi bilan atalgan. `.svg` bilan tugaydigan fayl qanday bo'lsa, shunday ko'rsatiladi. `.svg.tpl` bilan tugaydigan fayl mavzu ranglarida chiziladi: rang qo'yiladigan joyga `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` yoki `{{ icon_shadow }}` deb yozing. `/usr/share/fristad/icons/papercraft/` ichidagi birlamchi to'plam boshlash uchun yaxshi joy. To'plamingizni tanlagichda ko'rsatish uchun `preview.png` qo'shing; usiz Fristad piktogrammalaringizdan oldindan ko'rish chizadi. Birlamchi to'plamning bitta piktogrammasini o'zgartirish uchun o'z versiyangizni `~/.config/fristad/icons/papercraft/` ichiga qo'ying.
 
 ### Yuklanish va kirish
 
-Kompyuter ishga tushganda disk parolingizni so'raydigan ekran va kirish ekrani ham mavzuga ergashadi. Har safar mavzuni almashtirganingizda, ular uning fonini, matnini, urg'u va qizil ranglarini oladi, shuning uchun tanlash uchun alohida qulfdan chiqarish dizayni yo'q. Apple Silicon Mac'larda disk paroli ekrani mavzu qanday bo'lishidan qat'i nazar Omarchy'ning birlamchi ko'rinishini saqlab qoladi.
+Kompyuter ishga tushganda disk parolingizni so'raydigan ekran va kirish ekrani ham mavzuga ergashadi. Har safar mavzuni almashtirganingizda, ular uning fonini, matnini, urg'u va qizil ranglarini oladi, shuning uchun tanlash uchun alohida qulfdan chiqarish dizayni yo'q. Apple Silicon Mac'larda disk paroli ekrani mavzu qanday bo'lishidan qat'i nazar Fristad'ning birlamchi ko'rinishini saqlab qoladi.

@@ -8,7 +8,7 @@ Nasa isang plane ang bawat hotkey, na itinatakda ng mga modifier nito, at iisa l
 
 | Plane | Ano ang naroroon | Mga Halimbawa |
 | --- | --- | --- |
-| `Super + key` | Ang sistema: mga window, workspace, layout, at pangunahing menu | `Super + Space` menu ng Omarchy, `Super + W` isara ang window, `Super + F` full screen |
+| `Super + key` | Ang sistema: mga window, workspace, layout, at pangunahing menu | `Super + Space` menu ng Fristad, `Super + W` isara ang window, `Super + F` full screen |
 | `Super + Shift + key` | Mga App | `Super + Shift + B` browser, `Super + Shift + E` email, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Mga panel at menu ng sistema | `Super + Ctrl + A` audio, `Super + Ctrl + N` network, `Super + Ctrl + C` menu ng capture |
 | `Super + Ctrl + Alt + key` | Mga mabilisang aksyon at abiso | `Super + Ctrl + Alt + T` ipakita ang oras, `Super + Ctrl + Alt + B` baterya, `Super + Ctrl + Alt + C` screenshot |
@@ -34,7 +34,7 @@ Kung hindi angkop sa iyo ang isang default (halimbawa, gusto mo ng `Super + Shif
 
 | Hotkey                  | Gamit              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menu ng Omarchy (mga app at lahat ng iba pa)    |
+| `Super + Space`           | Menu ng Fristad (mga app at lahat ng iba pa)    |
 | `Super + Alt + Space` | Grid ng mga app |
 | `Super + Escape` | Menu ng sistema (suspend, restart, atbp.)  |
 | `Super + Ctrl + L` | I-lock ang computer |
@@ -121,7 +121,7 @@ Ginagamit ng pag-resize ang dalawang key sa kanan ng 0, anuman ang nakalimbag sa
 | `Super + Ctrl + .` | I-transcode ang media |
 | `Super + Shift + Ctrl + A` | Simulan ang iyong default na agent |
 | `Power` key | Menu ng sistema |
-| `Super + Shift + Copilot` key | Menu ng Omarchy |
+| `Super + Shift + Copilot` key | Menu ng Fristad |
 
 ## Mga pagsasaayos
 
@@ -187,7 +187,7 @@ Baguhin/magdagdag ng mga binding sa `~/.config/hypr/bindings.lua`.
 | `Super + V`           | I-paste    |
 | `Super + Ctrl + V`           | Tagapamahala ng clipboard    |
 
-Karaniwan sa Linux, kailangan mo ng `Ctrl + Shift + C/V` para mag-copy'n'paste sa terminal at `Ctrl + C/V` para gawin ito sa lahat ng iba pang lugar. Gumagana ang mga pinag-isang clipboard hotkey ng Omarchy na ito sa lahat ng lugar.
+Karaniwan sa Linux, kailangan mo ng `Ctrl + Shift + C/V` para mag-copy'n'paste sa terminal at `Ctrl + C/V` para gawin ito sa lahat ng iba pang lugar. Gumagana ang mga pinag-isang clipboard hotkey ng Fristad na ito sa lahat ng lugar.
 
 ## Capture
 
@@ -209,7 +209,7 @@ Karaniwan sa Linux, kailangan mo ng `Ctrl + Shift + C/V` para mag-copy'n'paste s
 
 Sa mga screenrecording, tatanungin ka muna ng hotkey kung aling audio ang gusto mo, pagkatapos ay magsisimula ang pag-record. Pindutin ito ulit para huminto. Tingnan ang [mga screenshot at pag-record](12-screenshots-recording.md) para sa mga detalye.
 
-Maa-access din ang lahat ng opsyon sa capture sa ilalim ng _Trigger > Capture_ sa menu ng Omarchy (`Super + Space`).
+Maa-access din ang lahat ng opsyon sa capture sa ilalim ng _Trigger > Capture_ sa menu ng Fristad (`Super + Space`).
 
 ## Mga Notification
 
@@ -231,9 +231,9 @@ Maa-access din ang lahat ng opsyon sa capture sa ilalim ng _Trigger > Capture_ s
 | `Super + Backspace` | I-toggle ang transparency sa isang window |
 | `Super + Ctrl + Backspace` | I-toggle ang square aspect ng iisang window |
 
-Nasa `~/.config/omarchy/backgrounds/<theme name>` ang mga karagdagang larawan ng background. Maa-access din sa pamamagitan ng _Install > Style > Background_ sa menu ng Omarchy.
+Nasa `~/.config/fristad/backgrounds/<theme name>` ang mga karagdagang larawan ng background. Maa-access din sa pamamagitan ng _Install > Style > Background_ sa menu ng Fristad.
 
-Maa-access din ang lahat ng opsyon sa estilo sa ilalim ng _Appearance_ sa menu ng Omarchy (`Super + Space`).
+Maa-access din ang lahat ng opsyon sa estilo sa ilalim ng _Appearance_ sa menu ng Fristad (`Super + Space`).
 
 ## Mga Toggle
 
@@ -334,7 +334,7 @@ Dapat patakbuhin ang mga function na ito sa loob ng session ng Tmux.
 
 ## Ghostty Terminal
 
-Ini-install ang Ghostty terminal gamit ang _Install > Terminal_ sa pamamagitan ng menu ng Omarchy.
+Ini-install ang Ghostty terminal gamit ang _Install > Terminal_ sa pamamagitan ng menu ng Fristad.
 
 | Hotkey                  | Gamit              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Maaari mong gamitin ang `Super + Ctrl + E` para ipakita ang kumpletong emoji pic
 | `Shift + CapsLock Space N` | Ang iyong pangalan (tulad ng ipinasok sa setup)  |
 | `Shift + CapsLock Space E` | Ang iyong email (tulad ng ipinasok sa setup)  |
 
-Maaari kang magdagdag ng sarili mo pa sa pamamagitan ng pag-edit sa `~/.XCompose`, pagkatapos ay pagpapatakbo ng `omarchy restart xcompose` sa terminal para makuha ang mga pagbabago.
+Maaari kang magdagdag ng sarili mo pa sa pamamagitan ng pag-edit sa `~/.XCompose`, pagkatapos ay pagpapatakbo ng `fristad restart xcompose` sa terminal para makuha ang mga pagbabago.

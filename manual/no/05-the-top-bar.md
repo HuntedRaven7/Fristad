@@ -1,14 +1,14 @@
 # Topplinjen
 
-Stripen langs toppen av skjermen din er Omarchy-linjen. Den er ikke en statuslinje som er boltet på, men en del av Omarchy-skallet, den ene langvarige Quickshell-prosessen som også tegner menyen, varslene, OSD-sprettoppvinduene og låseskjermen. Det er derfor temaet dens passer perfekt med alt det andre, og derfor et panel åpner seg umiddelbart i stedet for å starte en ny app.
+Stripen langs toppen av skjermen din er Fristad-linjen. Den er ikke en statuslinje som er boltet på, men en del av Fristad-skallet, den ene langvarige Quickshell-prosessen som også tegner menyen, varslene, OSD-sprettoppvinduene og låseskjermen. Det er derfor temaet dens passer perfekt med alt det andre, og derfor et panel åpner seg umiddelbart i stedet for å starte en ny app.
 
 Den er også den ene delen av skrivebordet som alltid er på skjermen, så det er verdt å vite hva alle de små glyfene gjør.
 
 ## Hva som er på den som standard
 
-Linjen har tre seksjoner. Til venstre sitter Omarchy-logoen (menystarteren) og arbeidsområdeindikatorene. I midten får du statusindikatorene, klokken, Elsewhen (en verdensklokke), været og et merke for Omarchy-oppdatering. Til høyre: systemstatusfeltet, tastaturoppsettet (når mer enn ett oppsett eller én inndatametode er konfigurert), agenter, bluetooth, nettverk, lyd, skjerm og strøm.
+Linjen har tre seksjoner. Til venstre sitter Fristad-logoen (menystarteren) og arbeidsområdeindikatorene. I midten får du statusindikatorene, klokken, Elsewhen (en verdensklokke), været og et merke for Fristad-oppdatering. Til høyre: systemstatusfeltet, tastaturoppsettet (når mer enn ett oppsett eller én inndatametode er konfigurert), agenter, bluetooth, nettverk, lyd, skjerm og strøm.
 
-Noen få av dem vises bare når de har noe å si. Tastaturoppsettet vises bare hvis du har konfigurert mer enn ett oppsett eller én inndatametode. Oppdateringsmerket vises bare når en Omarchy-oppdatering venter.
+Noen få av dem vises bare når de har noe å si. Tastaturoppsettet vises bare hvis du har konfigurert mer enn ett oppsett eller én inndatametode. Oppdateringsmerket vises bare når en Fristad-oppdatering venter.
 
 ## Klikke rundt
 
@@ -16,7 +16,7 @@ Nesten hver widget gjør noe ved venstre-, høyre- og midtklikk, og flere respon
 
 | Widget | Venstre | Høyre | Midtre / rulling |
 | --- | --- | --- | --- |
-| Meny | Omarchy-meny | Ny terminal | — |
+| Meny | Fristad-meny | Ny terminal | — |
 | Arbeidsområder | Fokuser det arbeidsområdet på denne skjermen | — | Rull: neste/forrige arbeidsområde |
 | Klokke | Kalender-sprettoppvindu | Bytt format på etiketten | Midtre: velger for tidssone |
 | Verdensklokke | Panel for verdensklokke | Oppdater | Midtre: oppdater |
@@ -30,7 +30,7 @@ Nesten hver widget gjør noe ved venstre-, høyre- og midtklikk, og flere respon
 | Medier | Spill av / pause | Sprettoppvindu med omslagsbilde | Midtre: neste · rull: forrige/neste |
 | Agenter | Agentpanel | Start agenten din | Midtre: oppdater bruk |
 | Systemstatusfelt | Hold pekeren over for å vise skuffen | Høyreklikk på chevronen for å administrere | — |
-| Omarchy-oppdatering | Kjør oppdateringen | — | — |
+| Fristad-oppdatering | Kjør oppdateringen | — | — |
 
 Ikke alt i den tabellen er på linjen din rett ut av boksen. Mediewidgeten (MPRIS nå spilles, med et rullende spor og artist) og mikrofonwidgeten er begge innebygd, men av som standard — legg dem til hvis du vil ha dem, som beskrevet nedenfor.
 
@@ -68,7 +68,7 @@ Hvert panel tar imot tastaturet så vel som musen: piltaster flytter, Return akt
 
 To widgeter til vises på linjen først når du installerer den tilhørende tjenesten fra **Installer → Tjeneste**, og begge er verdt å kjenne til fordi de gjør mer enn å rapportere status.
 
-**Tailscale**-panelet kobler til og fra tailnet-et, bytter mellom kontoer og velger en exit node (både dine egne maskiner og Mullvad-regioner vises i den listen). Det lar deg også bla gjennom maskinene dine — og med én valgt sender `s` filer til den over Taildrop, som er den raskeste måten å flytte en fil til telefonen eller en annen bærbar på. `c` kopierer maskinens IP, `n` navnet dens og `d` det fulle DNS-navnet dens. Det finnes en sendeknapp på hver maskinrad også, hvis du heller vil klikke. Det samme fra terminalen er `omarchy tailscale send <machine> [file...]`.
+**Tailscale**-panelet kobler til og fra tailnet-et, bytter mellom kontoer og velger en exit node (både dine egne maskiner og Mullvad-regioner vises i den listen). Det lar deg også bla gjennom maskinene dine — og med én valgt sender `s` filer til den over Taildrop, som er den raskeste måten å flytte en fil til telefonen eller en annen bærbar på. `c` kopierer maskinens IP, `n` navnet dens og `d` det fulle DNS-navnet dens. Det finnes en sendeknapp på hver maskinrad også, hvis du heller vil klikke. Det samme fra terminalen er `fristad tailscale send <machine> [file...]`.
 
 **Dropbox**-panelet håndterer innlogging, viser hvor mye lagringsplass du har brukt, og lister opp nylig synkroniserte filer.
 
@@ -95,19 +95,19 @@ Hvis du heller vil velge fra en meny, har **Utseende → Menylinje** posisjonen,
 Det samme finnes som kommandoer, og det er det du vil ha for et [dotfiles](31-dotfiles.md)-oppsett:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-For å legge til eller fjerne en widget helt, bruker du plugin-kommandoene. `omarchy plugin list` skriver ut hver widget skallet kjenner til, med ID-en dens, og deretter:
+For å legge til eller fjerne en widget helt, bruker du plugin-kommandoene. `fristad plugin list` skriver ut hver widget skallet kjenner til, med ID-en dens, og deretter:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Skjule linjen
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Konfigurasjonsfilen
 
-Alt sammen lagres i `~/.config/omarchy/shell.json`, under `bar`-nøkkelen. Her er en forkortet versjon:
+Alt sammen lagres i `~/.config/fristad/shell.json`, under `bar`-nøkkelen. Her er en forkortet versjon:
 
 ```json
 {
@@ -125,20 +125,20 @@ Alt sammen lagres i `~/.config/omarchy/shell.json`, under `bar`-nøkkelen. Her e
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Hver widget er én oppføring i ett av de fem layout-arrayene, og innstillingene dens sitter innebygd på den oppføringen — det finnes ingen egen innstillingsfil og ikke noe `config`-underobjekt. Klokkens `format`, `formatAlt` (det høyreklikk blar til) og `verticalFormat` bor alle rett der på `{ "id": "omarchy.clock" }`.
+Hver widget er én oppføring i ett av de fem layout-arrayene, og innstillingene dens sitter innebygd på den oppføringen — det finnes ingen egen innstillingsfil og ikke noe `config`-underobjekt. Klokkens `format`, `formatAlt` (det høyreklikk blar til) og `verticalFormat` bor alle rett der på `{ "id": "fristad.clock" }`.
 
 `center` er boksen midt på linjen: alt i den sentreres på skjermen som én gruppe. `centerBegin` og `centerEnd` henger ut fra hver side av boksen, og det er slik klokken holder seg midt i sentrum selv mens været og oppdateringsmerket kommer og går. Legger du mer enn én widget i `center`, sentreres de sammen; lar du den stå tom, møtes `centerBegin` og `centerEnd` midt på linjen.
 
-Én regel er verdt å internalisere: **når du først har din egen `shell.json`, er den kanonisk**. Inntil du tilpasser noe som helst, leser skallet Omarchy sin standardfil. I det øyeblikket du drar en widget, kjører `omarchy bar` eller redigerer filen selv, eier du den — det finnes ingen dyp sammenslåing, så nye standardwidgeter i fremtidige Omarchy-utgivelser dukker ikke opp på linjen din automatisk. `omarchy bar defaults` setter det medfølgende oppsettet tilbake hver gang du vil starte med blanke ark.
+Én regel er verdt å internalisere: **når du først har din egen `shell.json`, er den kanonisk**. Inntil du tilpasser noe som helst, leser skallet Fristad sin standardfil. I det øyeblikket du drar en widget, kjører `fristad bar` eller redigerer filen selv, eier du den — det finnes ingen dyp sammenslåing, så nye standardwidgeter i fremtidige Fristad-utgivelser dukker ikke opp på linjen din automatisk. `fristad bar defaults` setter det medfølgende oppsettet tilbake hver gang du vil starte med blanke ark.
 
 Den samme filen holder også inaktivitetstidene dine på toppnivå, utenfor `bar`-nøkkelen: `idle.screensaver` og `idle.lock`, begge i sekunder siden du ble inaktiv. Så standard skjermspareren slår inn etter 150 sekunder og låsen etter 300.

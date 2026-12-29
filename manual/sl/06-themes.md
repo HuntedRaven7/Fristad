@@ -1,12 +1,11 @@
 # Teme
 
-Omarchy ima triindvajset čudovitih tem. Med njimi lahko izbirate prek _Videz > Tema_ v meniju Omarchy (`Super + Space`) ali pa skočite naravnost v izbirnik tem z `Super + Ctrl + T`.
+Fristad ima triindvajset čudovitih tem. Med njimi lahko izbirate prek _Videz > Tema_ v meniju Fristad (`Super + Space`) ali pa skočite naravnost v izbirnik tem z `Super + Ctrl + T`.
 
-Vsaka tema oblikuje namizje, terminal, neovim, zaslon dejavnosti (btop), vaš brskalnik (Chrome, Chromium, Edge ali Brave) in celotno lupino Omarchy: zgornjo vrstico, meni, obvestila, OSD in zaklenjeni zaslon. (Pri Obsidianu morate temo Omarchy izbrati ročno prek _Videz > Teme_ v sami aplikaciji).
+Vsaka tema oblikuje namizje, terminal, neovim, zaslon dejavnosti (btop), vaš brskalnik (Chrome, Chromium, Edge ali Brave) in celotno lupino Fristad: zgornjo vrstico, meni, obvestila, OSD in zaklenjeni zaslon. (Pri Obsidianu morate temo Fristad izbrati ročno prek _Videz > Teme_ v sami aplikaciji).
 
 Teme imajo nabor slik za ozadje, med katerimi lahko izbirate z `Super + Ctrl + W`.
 
-Še več tem najdete na [strani z dodatnimi temami](https://omarchy.org/themes/) ali pa si celo [izdelate svojo temo](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Ikone v zaganjalniku aplikacij in doku so narisane v barvah vaše teme, zato se 
 - _Arcade_ nariše iste aplikacije kot 8-bitno pikselsko grafiko, kot bi to naredila stara igralna konzola.
 - _Original_ prikaže vsako aplikacijo z ikono, ki ji jo je dal njen izdelovalec.
 
-Nabor ikon, ki ga je izdelal nekdo drug, lahko namestite prek _Namesti > Slog > Ikone_ (ali z `omarchy icons install <git url>`) in ga znova odstranite pod _Odstrani > Ikone_. _Posodobi > Dodatne ikone_ pridobi najnovejšo različico naborov, ki jih imate nameščenih.
+Nabor ikon, ki ga je izdelal nekdo drug, lahko namestite prek _Namesti > Slog > Ikone_ (ali z `fristad icons install <git url>`) in ga znova odstranite pod _Odstrani > Ikone_. _Posodobi > Dodatne ikone_ pridobi najnovejšo različico naborov, ki jih imate nameščenih.
 
-Če želite izdelati svojega, dajte svoje ikone v `~/.config/omarchy/icons/<name>/`, eno datoteko na aplikacijo, poimenovano po vrstici `Icon=` v datoteki `.desktop` te aplikacije. Datoteka s končnico `.svg` je prikazana taka, kot je. Datoteka s končnico `.svg.tpl` je narisana v barvah teme: napišite `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` ali `{{ icon_shadow }}`, kjer spada barva. Privzeti nabor v `/usr/share/omarchy/icons/papercraft/` je dobro mesto za začetek. Dodajte `preview.png`, da bo vaš nabor prikazan v izbirniku; brez njega Omarchy nariše predogled iz vaših ikon. Če želite spremeniti eno samo ikono privzetega nabora, dajte svojo različico v `~/.config/omarchy/icons/papercraft/`.
+Če želite izdelati svojega, dajte svoje ikone v `~/.config/fristad/icons/<name>/`, eno datoteko na aplikacijo, poimenovano po vrstici `Icon=` v datoteki `.desktop` te aplikacije. Datoteka s končnico `.svg` je prikazana taka, kot je. Datoteka s končnico `.svg.tpl` je narisana v barvah teme: napišite `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` ali `{{ icon_shadow }}`, kjer spada barva. Privzeti nabor v `/usr/share/fristad/icons/papercraft/` je dobro mesto za začetek. Dodajte `preview.png`, da bo vaš nabor prikazan v izbirniku; brez njega Fristad nariše predogled iz vaših ikon. Če želite spremeniti eno samo ikono privzetega nabora, dajte svojo različico v `~/.config/fristad/icons/papercraft/`.
 
 ### Zagon in prijava
 
-Zaslon, ki vas ob zagonu računalnika vpraša za geslo vašega diska, in prijavni zaslon prav tako sledita temi. Vsakič, ko zamenjate temo, prevzameta njeno ozadje ter barve besedila, poudarka in rdečo, zato ni ločenega videza za odklepanje, ki bi ga bilo treba izbrati. Na Macih z Apple Silicon zaslon za geslo diska ohrani privzeti videz Omarchyja, ne glede na temo.
+Zaslon, ki vas ob zagonu računalnika vpraša za geslo vašega diska, in prijavni zaslon prav tako sledita temi. Vsakič, ko zamenjate temo, prevzameta njeno ozadje ter barve besedila, poudarka in rdečo, zato ni ločenega videza za odklepanje, ki bi ga bilo treba izbrati. Na Macih z Apple Silicon zaslon za geslo diska ohrani privzeti videz Fristadja, ne glede na temo.

@@ -1,6 +1,6 @@
 # Kaksoiskäynnistyksen asennus
 
-Voit asentaa Omarchyn yksittäiselle osiolle Windowsin tai muiden asennusten rinnalle.
+Voit asentaa Fristadn yksittäiselle osiolle Windowsin tai muiden asennusten rinnalle.
 
 Tässä asennustavassa osio suojataan silti oletuksena LUKS-salauksella, joten se ei käytännössä eroa koko levyn asennuksesta ja vaatii vain vapaata tilaa levyllä.
 
@@ -14,17 +14,17 @@ Jos Windows käyttää BitLockeria, [poista se käytöstä](#bitlocker) ensin. N
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Syötä määrä, jolla haluat pienentää osiota. Huomaa, että tämä on tulevan Omarchy-asennuksesi koko käynnistysosio mukaan lukien.
+ Syötä määrä, jolla haluat pienentää osiota. Huomaa, että tämä on tulevan Fristad-asennuksesi koko käynnistysosio mukaan lukien.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Kun olet valmis, sinun pitäisi nähdä jotakin tämänkaltaista, jossa 50GB:n osio on tässä esimerkissä paikka, johon asennamme Omarchyn.
+Kun olet valmis, sinun pitäisi nähdä jotakin tämänkaltaista, jossa 50GB:n osio on tässä esimerkissä paikka, johon asennamme Fristadn.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Omarchyn asentaminen
+## Fristadn asentaminen
 
-Omarchyn asennusprosessi on käytännössä sama kuin normaalisti. Kun olet valinnut levysi, saat vaihtoehdon **Free space install**. Valitse kyseinen vaihtoehto, jotta koko levyä ei pyyhitä.
+Fristadn asennusprosessi on käytännössä sama kuin normaalisti. Kun olet valinnut levysi, saat vaihtoehdon **Free space install**. Valitse kyseinen vaihtoehto, jotta koko levyä ei pyyhitä.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Vahvista, että kaikki näyttää hyvältä, ja odota asennuksen valmistumista n
 
 ## Käyttöjärjestelmän valitseminen käynnistyksessä
 
-Suorita `omarchy-boot-backend` nähdäksesi, mikä käynnistysvalikko sinulla on:
+Suorita `fristad-boot-backend` nähdäksesi, mikä käynnistysvalikko sinulla on:
 
 - **`systemd-boot`:** Windows näkyy valikossa itsestään. Jos valikko ei tule näkyviin, pidä `Space` pohjassa tietokoneen käynnistyessä. Jos Windowsia ei ole listattu, valitse sen sijaan Windows Boot Manager tietokoneesi omasta käynnistysvalikosta.
 - **`limine`:** Suorita `limine-scan` lisätäksesi Windowsin valikkoon. Paina mitä tahansa näppäintä heti, kun Limine käynnistyy, avataksesi valikon.
@@ -48,4 +48,4 @@ Jos otat BitLockerin myöhemmin takaisin käyttöön, [keskeytä se](48-security
 
 ## Windowsin uudelleenasentaminen
 
-Jos tämä tietokone toimitettiin Windowsin kanssa, sen tuoteavain on tallennettu laiteohjelmistoon. Suorita `omarchy windows key` tulostaaksesi sen, jotta voit aktivoida Windowsin uudelleen, jos koskaan asennat sen uudelleen tähän koneeseen.
+Jos tämä tietokone toimitettiin Windowsin kanssa, sen tuoteavain on tallennettu laiteohjelmistoon. Suorita `fristad windows key` tulostaaksesi sen, jotta voit aktivoida Windowsin uudelleen, jos koskaan asennat sen uudelleen tähän koneeseen.

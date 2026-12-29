@@ -1,14 +1,14 @@
 # Yuqori panel
 
-Ekraningizning yuqori qismidagi chiziq — Omarchy panelidir. Bu keyin bolt bilan mahkamlangan holat paneli emas, balki Omarchy qobig'ining bir qismidir: menyuni, bildirishnomalarni, OSD qalqib chiquvchi oynalarini va qulflash ekranini ham chizadigan yagona, uzoq ishlaydigan Quickshell jarayoni. Shuning uchun u qolgan hamma narsa bilan mukammal uyg'unlashadi va shuning uchun panel yangi ilovani ishga tushirmasdan, bir zumda ochiladi.
+Ekraningizning yuqori qismidagi chiziq — Fristad panelidir. Bu keyin bolt bilan mahkamlangan holat paneli emas, balki Fristad qobig'ining bir qismidir: menyuni, bildirishnomalarni, OSD qalqib chiquvchi oynalarini va qulflash ekranini ham chizadigan yagona, uzoq ishlaydigan Quickshell jarayoni. Shuning uchun u qolgan hamma narsa bilan mukammal uyg'unlashadi va shuning uchun panel yangi ilovani ishga tushirmasdan, bir zumda ochiladi.
 
 Bu, shuningdek, ish stolining doim ekranda qoladigan yagona qismi, shuning uchun o'sha kichkina gliflarning barchasi nima qilishini bilib qo'yish arziydi.
 
 ## Standart holatda unda nimalar bor
 
-Panel uchta bo'limdan iborat. Chap tomonda Omarchy logotipi (menyu ishga tushirgichi) va ish maydonlari ko'rsatkichlari joylashgan. Markazda holat ko'rsatkichlari, soat, Elsewhen (jahon soati), ob-havo va Omarchy yangilanishi belgisi bor. O'ng tomonda: tizim treyi, klaviatura tartibi (birdan ortiq tartib yoki kiritish usuli sozlangan bo'lsa), agentlar, bluetooth, tarmoq, audio, displey va quvvat.
+Panel uchta bo'limdan iborat. Chap tomonda Fristad logotipi (menyu ishga tushirgichi) va ish maydonlari ko'rsatkichlari joylashgan. Markazda holat ko'rsatkichlari, soat, Elsewhen (jahon soati), ob-havo va Fristad yangilanishi belgisi bor. O'ng tomonda: tizim treyi, klaviatura tartibi (birdan ortiq tartib yoki kiritish usuli sozlangan bo'lsa), agentlar, bluetooth, tarmoq, audio, displey va quvvat.
 
-Ulardan bir qanchasi faqat aytadigan gapi bo'lgandagina ko'rinadi. Klaviatura tartibi faqat birdan ortiq tartib yoki kiritish usulini sozlagan bo'lsangizgina chiqadi. Yangilanish belgisi faqat Omarchy yangilanishi kutib turgandagina chiqadi.
+Ulardan bir qanchasi faqat aytadigan gapi bo'lgandagina ko'rinadi. Klaviatura tartibi faqat birdan ortiq tartib yoki kiritish usulini sozlagan bo'lsangizgina chiqadi. Yangilanish belgisi faqat Fristad yangilanishi kutib turgandagina chiqadi.
 
 ## Atrofni bosib ko'rish
 
@@ -16,7 +16,7 @@ Deyarli har bir vidjet chap, o'ng va o'rta tugma bosilganda nimadir qiladi, bir 
 
 | Vidjet | Chap | O'ng | O'rta / aylantirish |
 | --- | --- | --- | --- |
-| Menyu | Omarchy menyusi | Yangi terminal | — |
+| Menyu | Fristad menyusi | Yangi terminal | — |
 | Ish maydonlari | Ushbu monitorda o'sha ish maydoniga o'tish | — | Aylantirish: keyingi/oldingi ish maydoni |
 | Soat | Kalendar qalqib chiquvchi oynasi | Yorliq formatini almashtirish | O'rta: vaqt mintaqasini tanlash |
 | Jahon soati | Jahon soati paneli | Yangilash | O'rta: yangilash |
@@ -30,7 +30,7 @@ Deyarli har bir vidjet chap, o'ng va o'rta tugma bosilganda nimadir qiladi, bir 
 | Media | Ijro/pauza | Muqova rasmi qalqib chiquvchi oynasi | O'rta: keyingi · aylantirish: oldingi/keyingi |
 | Agentlar | Agentlar paneli | Agentingizni ishga tushirish | O'rta: foydalanishni yangilash |
 | Trey | Tortmani ochish uchun ustiga olib borish | Boshqarish uchun shevronni o'ng tugma bilan bosish | — |
-| Omarchy yangilanishi | Yangilanishni ishga tushirish | — | — |
+| Fristad yangilanishi | Yangilanishni ishga tushirish | — | — |
 
 O'sha jadvaldagi hamma narsa ham panelingizda dastlabki holatda bo'lavermaydi. Media vidjeti (MPRIS hozir ijro etilayotgani, aylanib turadigan trek va ijrochi bilan) hamda mikrofon vidjeti — ikkalasi ham o'rnatilgan, lekin standart holatda o'chirilgan — istasangiz, ularni quyida tasvirlanganidek qo'shing.
 
@@ -68,7 +68,7 @@ Har bir panel sichqoncha bilan birga klaviaturani ham qabul qiladi: o'qlar harak
 
 Yana ikkita vidjet panelda faqat mos xizmatni **Install → Service** dan o'rnatganingizdan keyingina paydo bo'ladi va ikkalasini ham bilib qo'yish arziydi, chunki ular shunchaki holatni xabar qilishdan ko'proq ish qiladi.
 
-**Tailscale** paneli tailnet ga ulanadi va undan uziladi, hisoblar o'rtasida almashadi va chiqish tugunini tanlaydi (o'z mashinalaringiz ham, Mullvad hududlari ham o'sha ro'yxatda chiqadi). U mashinalaringizni ham ko'rib chiqadi — va bittasi tanlangan bo'lsa, `s` unga Taildrop orqali fayllar yuboradi, bu faylni telefoningizga yoki boshqa noutbukka ko'chirishning eng tez yo'lidir. `c` mashinaning IP manzilini, `n` uning nomini va `d` uning to'liq DNS nomini nusxalaydi. Har bir mashina qatorida yuborish tugmasi ham bor, agar bosishni afzal ko'rsangiz. Terminaldan xuddi shu narsa `omarchy tailscale send <machine> [file...]` dir.
+**Tailscale** paneli tailnet ga ulanadi va undan uziladi, hisoblar o'rtasida almashadi va chiqish tugunini tanlaydi (o'z mashinalaringiz ham, Mullvad hududlari ham o'sha ro'yxatda chiqadi). U mashinalaringizni ham ko'rib chiqadi — va bittasi tanlangan bo'lsa, `s` unga Taildrop orqali fayllar yuboradi, bu faylni telefoningizga yoki boshqa noutbukka ko'chirishning eng tez yo'lidir. `c` mashinaning IP manzilini, `n` uning nomini va `d` uning to'liq DNS nomini nusxalaydi. Har bir mashina qatorida yuborish tugmasi ham bor, agar bosishni afzal ko'rsangiz. Terminaldan xuddi shu narsa `fristad tailscale send <machine> [file...]` dir.
 
 **Dropbox** paneli kirishni boshqaradi, qancha xotiradan foydalanganingizni ko'rsatadi va yaqinda sinxronlangan fayllarni ro'yxatlaydi.
 
@@ -95,19 +95,19 @@ Agar menyudan tanlashni afzal ko'rsangiz, **Appearance → Menu Bar** da joylash
 Xuddi shu narsalarning buyruqlari ham bor, [dotfiles](31-dotfiles.md) sozlamasi uchun sizga kerak bo'ladigani ham aynan shu:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Vidjetni butunlay qo'shish yoki olib tashlash uchun plagin buyruqlaridan foydalaning. `omarchy plugin list` qobiq biladigan har bir vidjetni uning id si bilan chiqaradi va keyin:
+Vidjetni butunlay qo'shish yoki olib tashlash uchun plagin buyruqlaridan foydalaning. `fristad plugin list` qobiq biladigan har bir vidjetni uning id si bilan chiqaradi va keyin:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Panelni yashirish
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Konfiguratsiya fayli
 
-Bularning barchasi `~/.config/omarchy/shell.json` da, `bar` kaliti ostida saqlanadi. Mana qisqartirilgan versiyasi:
+Bularning barchasi `~/.config/fristad/shell.json` da, `bar` kaliti ostida saqlanadi. Mana qisqartirilgan versiyasi:
 
 ```json
 {
@@ -125,20 +125,20 @@ Bularning barchasi `~/.config/omarchy/shell.json` da, `bar` kaliti ostida saqlan
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Har bir vidjet beshta tartib massividan biridagi bitta yozuvdir va uning sozlamalari o'sha yozuvning o'zida joylashgan — alohida sozlamalar fayli ham yo'q va `config` sub-ob'ekti ham yo'q. Soatning `format`, `formatAlt` (o'ng tugma nimaga almashtirishi) va `verticalFormat` larining barchasi aynan o'sha yerda, `{ "id": "omarchy.clock" }` da yashaydi.
+Har bir vidjet beshta tartib massividan biridagi bitta yozuvdir va uning sozlamalari o'sha yozuvning o'zida joylashgan — alohida sozlamalar fayli ham yo'q va `config` sub-ob'ekti ham yo'q. Soatning `format`, `formatAlt` (o'ng tugma nimaga almashtirishi) va `verticalFormat` larining barchasi aynan o'sha yerda, `{ "id": "fristad.clock" }` da yashaydi.
 
 `center` — panel o'rtasidagi quti: undagi hamma narsa ekranda bitta guruh sifatida markazlashadi. `centerBegin` va `centerEnd` qutining ikki tomoniga osilib turadi, shuning uchun ob-havo va yangilanish belgisi kelib-ketib turganda ham soat aynan markazda qoladi. `center` ga birdan ortiq vidjet qo'ysangiz, ular birga markazlashadi; uni bo'sh qoldirsangiz, `centerBegin` va `centerEnd` panel o'rtasida uchrashadi.
 
-Yodda tutishga arziydigan bitta qoida: **o'zingizning `shell.json` ingiz bo'lishi bilan u kanonikdir**. Biror narsani moslashtirmaguningizcha qobiq Omarchy ning standart faylini o'qiydi. Vidjetni sudragan, `omarchy bar` ni ishga tushirgan yoki faylni o'zingiz tahrirlagan zahotingiz, u sizniki bo'ladi — chuqur birlashtirish yo'q, shuning uchun kelajakdagi Omarchy nashrlaridagi yangi standart vidjetlar panelingizda avtomatik paydo bo'lmaydi. `omarchy bar defaults` toza holatni xohlagan vaqtingizda yetkazib berilgan tartibni qaytaradi.
+Yodda tutishga arziydigan bitta qoida: **o'zingizning `shell.json` ingiz bo'lishi bilan u kanonikdir**. Biror narsani moslashtirmaguningizcha qobiq Fristad ning standart faylini o'qiydi. Vidjetni sudragan, `fristad bar` ni ishga tushirgan yoki faylni o'zingiz tahrirlagan zahotingiz, u sizniki bo'ladi — chuqur birlashtirish yo'q, shuning uchun kelajakdagi Fristad nashrlaridagi yangi standart vidjetlar panelingizda avtomatik paydo bo'lmaydi. `fristad bar defaults` toza holatni xohlagan vaqtingizda yetkazib berilgan tartibni qaytaradi.
 
 Xuddi shu fayl yuqori darajada, `bar` kalitidan tashqarida, sizning harakatsizlik vaqtlaringizni ham saqlaydi: `idle.screensaver` va `idle.lock`, ikkalasi ham harakatsiz qolganingizdan beri soniyalarda. Shuning uchun standart ekran saqlovchi 150 soniyada, qulf esa 300 soniyada ishga tushadi.

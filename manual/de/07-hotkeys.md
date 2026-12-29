@@ -8,7 +8,7 @@ Jede Tastenkombination liegt auf einer Ebene, festgelegt durch ihre Modifikatort
 
 | Ebene | Was dort zu finden ist | Beispiele |
 | --- | --- | --- |
-| `Super + key` | Das System: Fenster, Arbeitsbereiche, Layouts und Kernmenüs | `Super + Space` Omarchy-Menü, `Super + W` Fenster schließen, `Super + F` Vollbild |
+| `Super + key` | Das System: Fenster, Arbeitsbereiche, Layouts und Kernmenüs | `Super + Space` Fristad-Menü, `Super + W` Fenster schließen, `Super + F` Vollbild |
 | `Super + Shift + key` | Apps | `Super + Shift + B` Browser, `Super + Shift + E` E-Mail, `Super + Shift + N` Editor |
 | `Super + Ctrl + key` | Bedienfelder und Systemmenüs | `Super + Ctrl + A` Audio, `Super + Ctrl + N` Netzwerk, `Super + Ctrl + C` Aufnahmemenü |
 | `Super + Ctrl + Alt + key` | Schnellaktionen und Hinweise | `Super + Ctrl + Alt + T` Uhrzeit anzeigen, `Super + Ctrl + Alt + B` Akku, `Super + Ctrl + Alt + C` Screenshot |
@@ -34,7 +34,7 @@ Wenn dir eine Voreinstellung nicht passt (sagen wir, du willst `Super + Shift + 
 
 | Tastenkombination | Funktion |
 | ----------------------- | --------------------- |
-| `Super + Space` | Omarchy-Menü (Apps und alles andere) |
+| `Super + Space` | Fristad-Menü (Apps und alles andere) |
 | `Super + Alt + Space` | App-Raster |
 | `Super + Escape` | Systemmenü (Energie sparen, Neustart usw.) |
 | `Super + Ctrl + L` | Computer sperren |
@@ -121,7 +121,7 @@ Zur Größenänderung werden die beiden Tasten rechts von 0 verwendet, was auch 
 | `Super + Ctrl + .` | Medien transkodieren |
 | `Super + Shift + Ctrl + A` | Deinen Standard-Agent starten |
 | `Power` key | Systemmenü |
-| `Super + Shift + Copilot` key | Omarchy-Menü |
+| `Super + Shift + Copilot` key | Fristad-Menü |
 
 ## Anpassungen
 
@@ -187,7 +187,7 @@ Belegungen in `~/.config/hypr/bindings.lua` ändern/hinzufügen.
 | `Super + V` | Einfügen |
 | `Super + Ctrl + V` | Zwischenablage-Manager |
 
-Normalerweise brauchst du unter Linux `Ctrl + Shift + C/V`, um im Terminal zu kopieren und einzufügen, und `Ctrl + C/V`, um es überall sonst zu tun. Diese vereinheitlichten Omarchy-Tastenkombinationen für die Zwischenablage funktionieren überall.
+Normalerweise brauchst du unter Linux `Ctrl + Shift + C/V`, um im Terminal zu kopieren und einzufügen, und `Ctrl + C/V`, um es überall sonst zu tun. Diese vereinheitlichten Fristad-Tastenkombinationen für die Zwischenablage funktionieren überall.
 
 ## Aufnahme
 
@@ -209,7 +209,7 @@ Normalerweise brauchst du unter Linux `Ctrl + Shift + C/V`, um im Terminal zu ko
 
 Bei Bildschirmaufnahmen fragt die Tastenkombination zuerst, welchen Ton du willst, und startet dann die Aufnahme. Drücke sie erneut, um zu stoppen. Siehe [Screenshots und Aufnahme](12-screenshots-recording.md) für die Details.
 
-Alle Aufnahmeoptionen sind auch unter _Trigger > Capture_ im Omarchy-Menü (`Super + Space`) zugänglich.
+Alle Aufnahmeoptionen sind auch unter _Trigger > Capture_ im Fristad-Menü (`Super + Space`) zugänglich.
 
 ## Benachrichtigungen
 
@@ -231,9 +231,9 @@ Alle Aufnahmeoptionen sind auch unter _Trigger > Capture_ im Omarchy-Menü (`Sup
 | `Super + Backspace` | Transparenz bei einem Fenster ein-/ausschalten |
 | `Super + Ctrl + Backspace` | Quadratisches Seitenverhältnis für ein einzelnes Fenster ein-/ausschalten |
 
-Zusätzliche Hintergrundbilder liegen in `~/.config/omarchy/backgrounds/<theme name>`. Auch verfügbar über _Install > Style > Background_ im Omarchy-Menü.
+Zusätzliche Hintergrundbilder liegen in `~/.config/fristad/backgrounds/<theme name>`. Auch verfügbar über _Install > Style > Background_ im Fristad-Menü.
 
-Alle Stiloptionen sind auch unter _Appearance_ im Omarchy-Menü (`Super + Space`) zugänglich.
+Alle Stiloptionen sind auch unter _Appearance_ im Fristad-Menü (`Super + Space`) zugänglich.
 
 ## Umschalter
 
@@ -334,7 +334,7 @@ Diese Funktionen müssen innerhalb einer Tmux-Sitzung ausgeführt werden.
 
 ## Ghostty-Terminal
 
-Das Ghostty-Terminal wird über _Install > Terminal_ über das Omarchy-Menü installiert.
+Das Ghostty-Terminal wird über _Install > Terminal_ über das Fristad-Menü installiert.
 
 | Tastenkombination | Funktion |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Du kannst `Super + Ctrl + E` verwenden, um eine vollständige Emoji-Auswahl anzu
 | `Shift + CapsLock Space N` | Dein Name (wie bei der Einrichtung eingegeben) |
 | `Shift + CapsLock Space E` | Deine E-Mail (wie bei der Einrichtung eingegeben) |
 
-Du kannst weitere eigene hinzufügen, indem du `~/.XCompose` bearbeitest und dann `omarchy restart xcompose` im Terminal ausführst, damit die Änderungen übernommen werden.
+Du kannst weitere eigene hinzufügen, indem du `~/.XCompose` bearbeitest und dann `fristad restart xcompose` im Terminal ausführst, damit die Änderungen übernommen werden.

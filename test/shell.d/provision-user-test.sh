@@ -16,82 +16,82 @@ done
 export TEST_COMMAND_LOG=$test_tmp/commands.log
 chmod +x "$mock_bin"/*
 
-# Provisioning prepends $OMARCHY_PATH/bin, which shadows a mock for anything
-# Omarchy ships, so the install suite is stubbed out at its path instead. The
+# Provisioning prepends $FRISTAD_PATH/bin, which shadows a mock for anything
+# Fristad ships, so the install suite is stubbed out at its path instead. The
 # real one rethemes the session it runs in: hyprctl reload against the live
 # compositor, gsettings against the live desktop, and a global Node install.
 mkdir -p "$test_tmp/install/user"
 : >"$test_tmp/install/user/all.sh"
 
-HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" \
-  OMARCHY_INSTALL="$test_tmp/install" bash "$ROOT/bin/omarchy-provision-user" >/dev/null ||
-  fail "omarchy-provision-user finishes"
+HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" FRISTAD_PATH="$ROOT" \
+  FRISTAD_INSTALL="$test_tmp/install" bash "$ROOT/bin/fristad-provision-user" >/dev/null ||
+  fail "fristad-provision-user finishes"
 
-for skill in omarchy omarchy-diagnose-crash; do
+for skill in fristad fristad-diagnose-crash; do
   link="$test_tmp/home/.gemini/config/skills/$skill"
   [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "omarchy-provision-user provisions the $skill skill for Antigravity"
+    fail "fristad-provision-user provisions the $skill skill for Antigravity"
 
   link="$test_tmp/home/.hermes/skills/$skill"
   [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "omarchy-provision-user provisions the $skill skill for Hermes"
+    fail "fristad-provision-user provisions the $skill skill for Hermes"
 
   link="$test_tmp/home/.hermes/profiles/james/skills/$skill"
   [[ -L $link && $(readlink "$link") == "$ROOT/default/agents/skills/$skill" ]] ||
-    fail "omarchy-provision-user provisions the $skill skill for a Hermes profile"
+    fail "fristad-provision-user provisions the $skill skill for a Hermes profile"
 done
 
-pass "omarchy-provision-user provisions Antigravity and Hermes skills"
+pass "fristad-provision-user provisions Antigravity and Hermes skills"
 
 grep -qxF "xdg-mime default google-chrome.desktop text/html x-scheme-handler/http x-scheme-handler/https x-scheme-handler/about x-scheme-handler/unknown" "$TEST_COMMAND_LOG" ||
-  fail "omarchy-provision-user sets the default browser via xdg-mime" "$(cat "$TEST_COMMAND_LOG")"
-pass "omarchy-provision-user sets the default browser via xdg-mime"
+  fail "fristad-provision-user sets the default browser via xdg-mime" "$(cat "$TEST_COMMAND_LOG")"
+pass "fristad-provision-user sets the default browser via xdg-mime"
 
-# Linking a checkout (omarchy dev link) moves the links out of the package,
+# Linking a checkout (fristad dev link) moves the links out of the package,
 # drops one to a skill the checkout doesn't have, and keeps the user's own.
-mkdir -p "$test_tmp/relink/.claude/skills" "$test_tmp/package/default/agents/skills/omarchy" "$test_tmp/package/default/agents/skills/retired"
-ln -s "$test_tmp/package/default/agents/skills/omarchy" "$test_tmp/relink/.claude/skills/omarchy"
+mkdir -p "$test_tmp/relink/.claude/skills" "$test_tmp/package/default/agents/skills/fristad" "$test_tmp/package/default/agents/skills/retired"
+ln -s "$test_tmp/package/default/agents/skills/fristad" "$test_tmp/relink/.claude/skills/fristad"
 ln -s "$test_tmp/package/default/agents/skills/retired" "$test_tmp/relink/.claude/skills/retired"
 ln -s /opt/elsewhere/skill "$test_tmp/relink/.claude/skills/theirs"
-ln -s /opt/elsewhere/game "$test_tmp/relink/.claude/skills/omarchy-make-game"
-mkdir -p "$test_tmp/relink/.claude/skills/omarchy-make-app"
-HOME="$test_tmp/relink" "$ROOT/bin/omarchy-agent-skills-link" "$ROOT" || fail "omarchy-agent-skills-link links a checkout"
-[[ $(readlink "$test_tmp/relink/.claude/skills/omarchy") == "$ROOT/default/agents/skills/omarchy" ]] ||
-  fail "a skill linked from the package now links to the checkout" "$(readlink "$test_tmp/relink/.claude/skills/omarchy")"
+ln -s /opt/elsewhere/game "$test_tmp/relink/.claude/skills/fristad-make-game"
+mkdir -p "$test_tmp/relink/.claude/skills/fristad-make-app"
+HOME="$test_tmp/relink" "$ROOT/bin/fristad-agent-skills-link" "$ROOT" || fail "fristad-agent-skills-link links a checkout"
+[[ $(readlink "$test_tmp/relink/.claude/skills/fristad") == "$ROOT/default/agents/skills/fristad" ]] ||
+  fail "a skill linked from the package now links to the checkout" "$(readlink "$test_tmp/relink/.claude/skills/fristad")"
 [[ ! -L $test_tmp/relink/.claude/skills/retired ]] || fail "a link to a skill the checkout doesn't have is removed"
 [[ $(readlink "$test_tmp/relink/.claude/skills/theirs") == "/opt/elsewhere/skill" ]] || fail "a link to the user's own skill stays"
-[[ $(readlink "$test_tmp/relink/.claude/skills/omarchy-make-game") == "/opt/elsewhere/game" ]] ||
-  fail "a link of the user's own named like an Omarchy skill stays" "$(readlink "$test_tmp/relink/.claude/skills/omarchy-make-game")"
-[[ -d $test_tmp/relink/.claude/skills/omarchy-make-app && ! -L $test_tmp/relink/.claude/skills/omarchy-make-app && ! -e $test_tmp/relink/.claude/skills/omarchy-make-app/omarchy-make-app ]] ||
-  fail "a folder of the user's own named like an Omarchy skill stays, with no link put inside it"
-[[ $(readlink "$test_tmp/relink/.agents/skills/omarchy-make-game") == "$ROOT/default/agents/skills/omarchy-make-game" ]] ||
+[[ $(readlink "$test_tmp/relink/.claude/skills/fristad-make-game") == "/opt/elsewhere/game" ]] ||
+  fail "a link of the user's own named like an Fristad skill stays" "$(readlink "$test_tmp/relink/.claude/skills/fristad-make-game")"
+[[ -d $test_tmp/relink/.claude/skills/fristad-make-app && ! -L $test_tmp/relink/.claude/skills/fristad-make-app && ! -e $test_tmp/relink/.claude/skills/fristad-make-app/fristad-make-app ]] ||
+  fail "a folder of the user's own named like an Fristad skill stays, with no link put inside it"
+[[ $(readlink "$test_tmp/relink/.agents/skills/fristad-make-game") == "$ROOT/default/agents/skills/fristad-make-game" ]] ||
   fail "every skill in the checkout is linked, including ones the package lacks"
-pass "omarchy-agent-skills-link moves Omarchy's skill links to the tree in use and keeps the user's"
+pass "fristad-agent-skills-link moves Fristad's skill links to the tree in use and keeps the user's"
 
 # Pi's extension package follows the same rules as the skills.
-[[ $(readlink "$test_tmp/home/.pi/agent/extensions/omarchy") == "$ROOT/default/agents/pi" ]] ||
-  fail "omarchy-provision-user links Omarchy's Pi package"
+[[ $(readlink "$test_tmp/home/.pi/agent/extensions/fristad") == "$ROOT/default/agents/pi" ]] ||
+  fail "fristad-provision-user links Fristad's Pi package"
 mkdir -p "$test_tmp/pi-moved/.pi/agent/extensions" "$test_tmp/pi-theirs/.pi/agent/extensions"
-ln -s "$test_tmp/package/default/agents/pi" "$test_tmp/pi-moved/.pi/agent/extensions/omarchy"
-ln -s /opt/elsewhere/pi-package "$test_tmp/pi-theirs/.pi/agent/extensions/omarchy"
+ln -s "$test_tmp/package/default/agents/pi" "$test_tmp/pi-moved/.pi/agent/extensions/fristad"
+ln -s /opt/elsewhere/pi-package "$test_tmp/pi-theirs/.pi/agent/extensions/fristad"
 printf '{"theme": "dark", "collapseChangelog": false}\n' >"$test_tmp/pi-theirs/.pi/agent/settings.json"
 mkdir -p "$test_tmp/pi-moved/dotfiles"
 printf '{"theme": "light"}\n' >"$test_tmp/pi-moved/dotfiles/pi-settings.json"
 ln -s "$test_tmp/pi-moved/dotfiles/pi-settings.json" "$test_tmp/pi-moved/.pi/agent/settings.json"
 for home in pi-moved pi-theirs; do
-  HOME="$test_tmp/$home" "$ROOT/bin/omarchy-agent-pi-defaults" "$ROOT" || fail "omarchy-agent-pi-defaults sets up Pi in $home"
+  HOME="$test_tmp/$home" "$ROOT/bin/fristad-agent-pi-defaults" "$ROOT" || fail "fristad-agent-pi-defaults sets up Pi in $home"
 done
-[[ $(readlink "$test_tmp/pi-moved/.pi/agent/extensions/omarchy") == "$ROOT/default/agents/pi" ]] ||
-  fail "Pi's package linked from the package now links to the checkout" "$(readlink "$test_tmp/pi-moved/.pi/agent/extensions/omarchy")"
-[[ $(readlink "$test_tmp/pi-theirs/.pi/agent/extensions/omarchy") == "/opt/elsewhere/pi-package" ]] ||
-  fail "a Pi extension of the user's own named omarchy stays"
-pass "omarchy-agent-pi-defaults links Omarchy's Pi package to the tree in use and keeps the user's"
+[[ $(readlink "$test_tmp/pi-moved/.pi/agent/extensions/fristad") == "$ROOT/default/agents/pi" ]] ||
+  fail "Pi's package linked from the package now links to the checkout" "$(readlink "$test_tmp/pi-moved/.pi/agent/extensions/fristad")"
+[[ $(readlink "$test_tmp/pi-theirs/.pi/agent/extensions/fristad") == "/opt/elsewhere/pi-package" ]] ||
+  fail "a Pi extension of the user's own named fristad stays"
+pass "fristad-agent-pi-defaults links Fristad's Pi package to the tree in use and keeps the user's"
 
 [[ -L $test_tmp/pi-moved/.pi/agent/settings.json && $(jq -c '[.theme, .collapseChangelog, .quietStartup]' "$test_tmp/pi-moved/dotfiles/pi-settings.json") == '["light",true,true]' ]] ||
   fail "Pi's changelog is condensed and its startup header and listing left out by default, through a settings file linked from dotfiles"
 [[ $(jq -c '[.theme, .collapseChangelog, .quietStartup]' "$test_tmp/pi-theirs/.pi/agent/settings.json") == '["dark",false,true]' ]] ||
   fail "a user's own changelog choice and other Pi settings stay, and the startup default still fills in" "$(cat "$test_tmp/pi-theirs/.pi/agent/settings.json")"
-pass "omarchy-agent-pi-defaults fills in Pi's changelog and startup defaults the user hasn't chosen"
+pass "fristad-agent-pi-defaults fills in Pi's changelog and startup defaults the user hasn't chosen"
 
 # The Agent Skills spec caps a description at 1024 characters, and harnesses
 # such as pi flag a longer one. Descriptions are folded YAML, so the lines
@@ -101,7 +101,7 @@ for skill in "$ROOT"/default/agents/skills/*/SKILL.md; do
   (( ${#description} > 0 && ${#description} <= 1024 )) ||
     fail "${skill#"$ROOT"/} has a description of 1-1024 characters" "${#description} characters"
 done
-pass "every Omarchy skill's description fits the Agent Skills limit"
+pass "every Fristad skill's description fits the Agent Skills limit"
 
 for dir in DOWNLOAD:Downloads PICTURES:Pictures VIDEOS:Videos DOCUMENTS:Documents MUSIC:Music; do
   grep -qxF "xdg-user-dirs-update --set ${dir%%:*} $test_tmp/home/${dir#*:}" "$TEST_COMMAND_LOG" ||
@@ -115,9 +115,9 @@ pass "provisioning names the user folders in English before a first login in ano
 : >"$TEST_COMMAND_LOG"
 mkdir -p "$test_tmp/home/.config"
 printf 'XDG_DOWNLOAD_DIR="$HOME/下载"\n' >"$test_tmp/home/.config/user-dirs.dirs"
-HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT" \
-  OMARCHY_INSTALL="$test_tmp/install" bash "$ROOT/bin/omarchy-provision-user" --force >/dev/null ||
-  fail "omarchy-provision-user finishes again"
+HOME="$test_tmp/home" PATH="$mock_bin:$ROOT/bin:$PATH" FRISTAD_PATH="$ROOT" \
+  FRISTAD_INSTALL="$test_tmp/install" bash "$ROOT/bin/fristad-provision-user" --force >/dev/null ||
+  fail "fristad-provision-user finishes again"
 ! grep -q -- '--set DOWNLOAD ' "$TEST_COMMAND_LOG" || fail "provisioning keeps a folder the user already named"
 grep -q -- '--set PICTURES ' "$TEST_COMMAND_LOG" || fail "provisioning still names the folders the user has not"
 pass "provisioning keeps a folder the user already named, in any language"
@@ -134,8 +134,8 @@ printf 'connected\n' >"$intel_connector/status"
 : >"$looknfeel"
 
 install_cursor_workaround() {
-  HOME="$cursor_home" OMARCHY_NOUVEAU_DRIVER_PATH="$nouveau_driver" \
-    OMARCHY_NVIDIA_MODPROBE_CONFIG="$test_tmp/nvidia.conf" \
+  HOME="$cursor_home" FRISTAD_NOUVEAU_DRIVER_PATH="$nouveau_driver" \
+    FRISTAD_NVIDIA_MODPROBE_CONFIG="$test_tmp/nvidia.conf" \
     bash -eE -c 'source "$1"' bash "$ROOT/install/user/hardware/fix-nouveau-cursor.sh"
 }
 

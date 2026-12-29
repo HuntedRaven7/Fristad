@@ -1,14 +1,14 @@
 # Augšējā josla
 
-Josla gar ekrāna augšmalu ir Omarchy josla. Tā nav pieskrūvēta statusa josla, bet gan daļa no Omarchy čaulas — tā viena ilgi strādājošā Quickshell procesa, kas zīmē arī izvēlni, paziņojumus, OSD uznirstošos logus un bloķēšanas ekrānu. Tieši tāpēc tā perfekti sader ar visu pārējo un panelis atveras acumirklī, nevis palaiž jaunu lietotni.
+Josla gar ekrāna augšmalu ir Fristad josla. Tā nav pieskrūvēta statusa josla, bet gan daļa no Fristad čaulas — tā viena ilgi strādājošā Quickshell procesa, kas zīmē arī izvēlni, paziņojumus, OSD uznirstošos logus un bloķēšanas ekrānu. Tieši tāpēc tā perfekti sader ar visu pārējo un panelis atveras acumirklī, nevis palaiž jaunu lietotni.
 
 Tā ir arī vienīgā darbvirsmas daļa, kas vienmēr ir uz ekrāna, tāpēc ir vērts zināt, ko visas tās mazās zīmes dara.
 
 ## Kas tajā ir pēc noklusējuma
 
-Joslai ir trīs sadaļas. Kreisajā pusē atrodas Omarchy logo (izvēlnes palaidējs) un darbvietu indikatori. Vidū ir statusa indikatori, pulkstenis, Elsewhen (pasaules pulkstenis), laikapstākļi un Omarchy atjauninājuma nozīmīte. Labajā pusē: sistēmas tekne, tastatūras izkārtojums (kad ir konfigurēts vairāk nekā viens izkārtojums vai ievades metode), aģenti, bluetooth, tīkls, audio, displejs un barošana.
+Joslai ir trīs sadaļas. Kreisajā pusē atrodas Fristad logo (izvēlnes palaidējs) un darbvietu indikatori. Vidū ir statusa indikatori, pulkstenis, Elsewhen (pasaules pulkstenis), laikapstākļi un Fristad atjauninājuma nozīmīte. Labajā pusē: sistēmas tekne, tastatūras izkārtojums (kad ir konfigurēts vairāk nekā viens izkārtojums vai ievades metode), aģenti, bluetooth, tīkls, audio, displejs un barošana.
 
-Daži no tiem parādās tikai tad, kad tiem ir ko teikt. Tastatūras izkārtojums parādās tikai tad, ja esi konfigurējis vairāk nekā vienu izkārtojumu vai ievades metodi. Atjauninājuma nozīmīte parādās tikai tad, kad gaida kāds Omarchy atjauninājums.
+Daži no tiem parādās tikai tad, kad tiem ir ko teikt. Tastatūras izkārtojums parādās tikai tad, ja esi konfigurējis vairāk nekā vienu izkārtojumu vai ievades metodi. Atjauninājuma nozīmīte parādās tikai tad, kad gaida kāds Fristad atjauninājums.
 
 ## Klikšķināšana
 
@@ -16,7 +16,7 @@ Gandrīz katrs logrīks kaut ko dara ar kreiso, labo un vidējo klikšķi, un va
 
 | Logrīks | Kreisais | Labais | Vidējais / ritināšana |
 | --- | --- | --- | --- |
-| Izvēlne | Omarchy izvēlne | Jauns terminālis | — |
+| Izvēlne | Fristad izvēlne | Jauns terminālis | — |
 | Darbvietas | Fokusēt šo darbvietu šajā monitorā | — | Ritināšana: nākamā/iepriekšējā darbvieta |
 | Pulkstenis | Kalendāra uznirstošais logs | Cikliski mainīt etiķetes formātu | Vidējais: laika joslu izvēle |
 | Pasaules pulkstenis | Pasaules pulksteņa panelis | Atsvaidzināt | Vidējais: atsvaidzināt |
@@ -30,7 +30,7 @@ Gandrīz katrs logrīks kaut ko dara ar kreiso, labo un vidējo klikšķi, un va
 | Multivide | Atskaņot/pauzēt | Vāka attēla uznirstošais logs | Vidējais: nākamais · ritināšana: iepriekšējais/nākamais |
 | Aģenti | Aģentu panelis | Palaist savu aģentu | Vidējais: atsvaidzināt lietojumu |
 | Tekne | Virzīt, lai atklātu atvilktni | Labais klikšķis uz ševrona, lai pārvaldītu | — |
-| Omarchy atjauninājums | Palaist atjaunināšanu | — | — |
+| Fristad atjauninājums | Palaist atjaunināšanu | — | — |
 
 Ne viss šajā tabulā uzreiz ir tavā joslā. Multivides logrīks (MPRIS tagad atskaņotais, ar ritinošu celiņu un izpildītāju) un mikrofona logrīks ir abi iebūvēti, bet pēc noklusējuma izslēgti — pievieno tos, ja vēlies, kā aprakstīts zemāk.
 
@@ -68,7 +68,7 @@ Katrs panelis pieņem gan tastatūru, gan peli: bultiņas pārvietojas, Return a
 
 Vēl divi logrīki parādās joslā tikai tad, kad no **Instalēšana → Pakalpojums** instalē atbilstošo pakalpojumu, un abus ir vērts zināt, jo tie dara vairāk nekā tikai ziņo statusu.
 
-**Tailscale** panelis savieno un atvieno tailnet, pārslēdzas starp kontiem un izvēlas izejas mezglu (tajā sarakstā parādās gan tavas pašas mašīnas, gan Mullvad reģioni). Tas arī pārlūko tavas mašīnas — un kad viena ir izvēlēta, `s` nosūta tai failus caur Taildrop, kas ir ātrākais veids, kā pārvietot failu uz savu tālruni vai citu klēpjdatoru. `c` kopē mašīnas IP, `n` tās nosaukumu un `d` tās pilno DNS nosaukumu. Uz katras mašīnas rindas ir arī sūtīšanas poga, ja labāk klikšķini. Tas pats no termināļa ir `omarchy tailscale send <machine> [file...]`.
+**Tailscale** panelis savieno un atvieno tailnet, pārslēdzas starp kontiem un izvēlas izejas mezglu (tajā sarakstā parādās gan tavas pašas mašīnas, gan Mullvad reģioni). Tas arī pārlūko tavas mašīnas — un kad viena ir izvēlēta, `s` nosūta tai failus caur Taildrop, kas ir ātrākais veids, kā pārvietot failu uz savu tālruni vai citu klēpjdatoru. `c` kopē mašīnas IP, `n` tās nosaukumu un `d` tās pilno DNS nosaukumu. Uz katras mašīnas rindas ir arī sūtīšanas poga, ja labāk klikšķini. Tas pats no termināļa ir `fristad tailscale send <machine> [file...]`.
 
 **Dropbox** panelis kārto pieteikšanos, rāda, cik daudz krātuves esi izmantojis, un uzskaita nesen sinhronizētos failus.
 
@@ -95,19 +95,19 @@ Ja labāk izvēlies no izvēlnes, **Izskats → Izvēlņu josla** satur novietoj
 Tām pašām lietām ir komandas, kas ir tieši tas, ko vēlies [dotfiles](31-dotfiles.md) iestatījumam:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Lai pilnībā pievienotu vai noņemtu logrīku, izmanto spraudņu komandas. `omarchy plugin list` izdrukā katru logrīku, ko čaula pazīst, ar tā id, un tad:
+Lai pilnībā pievienotu vai noņemtu logrīku, izmanto spraudņu komandas. `fristad plugin list` izdrukā katru logrīku, ko čaula pazīst, ar tā id, un tad:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Joslas paslēpšana
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Konfigurācijas fails
 
-Viss tas tiek glabāts `~/.config/omarchy/shell.json`, zem `bar` atslēgas. Lūk, apcirsta versija:
+Viss tas tiek glabāts `~/.config/fristad/shell.json`, zem `bar` atslēgas. Lūk, apcirsta versija:
 
 ```json
 {
@@ -125,20 +125,20 @@ Viss tas tiek glabāts `~/.config/omarchy/shell.json`, zem `bar` atslēgas. Lūk
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Katrs logrīks ir viens ieraksts vienā no pieciem izkārtojuma masīviem, un tā iestatījumi atrodas tieši tajā ierakstā — nav atsevišķa iestatījumu faila un nav `config` apakšobjekta. Pulksteņa `format`, `formatAlt` (uz ko labais klikšķis cikliski pārslēdz) un `verticalFormat` visi dzīvo tieši tur uz `{ "id": "omarchy.clock" }`.
+Katrs logrīks ir viens ieraksts vienā no pieciem izkārtojuma masīviem, un tā iestatījumi atrodas tieši tajā ierakstā — nav atsevišķa iestatījumu faila un nav `config` apakšobjekta. Pulksteņa `format`, `formatAlt` (uz ko labais klikšķis cikliski pārslēdz) un `verticalFormat` visi dzīvo tieši tur uz `{ "id": "fristad.clock" }`.
 
 `center` ir kaste joslas vidū: viss tajā ir centrēts uz ekrāna kā viena grupa. `centerBegin` un `centerEnd` karājas abās kastes pusēs, un tā pulkstenis paliek pašā vidū arī tad, kad laikapstākļi un atjauninājuma nozīmīte nāk un iet. Ieliec `center` vairāk nekā vienu logrīku, un tie būs centrēti kopā; atstāj to tukšu, un `centerBegin` un `centerEnd` satiekas joslas vidū.
 
-Viens noteikums, ko vērts iegaumēt: **kad tev ir savs `shell.json`, tas ir kanoniskais**. Kamēr neko nepielāgo, čaula lasa Omarchy noklusējuma failu. Tiklīdz tu pavilc kādu logrīku, palaiž `omarchy bar` vai pats rediģē failu, tas pieder tev — nav dziļās sapludināšanas, tāpēc jauni noklusējuma logrīki nākamajos Omarchy izlaidumos uz tavas joslas automātiski neparādīsies. `omarchy bar defaults` noliek piegādāto izkārtojumu atpakaļ, kad vien vēlies tīru lapu.
+Viens noteikums, ko vērts iegaumēt: **kad tev ir savs `shell.json`, tas ir kanoniskais**. Kamēr neko nepielāgo, čaula lasa Fristad noklusējuma failu. Tiklīdz tu pavilc kādu logrīku, palaiž `fristad bar` vai pats rediģē failu, tas pieder tev — nav dziļās sapludināšanas, tāpēc jauni noklusējuma logrīki nākamajos Fristad izlaidumos uz tavas joslas automātiski neparādīsies. `fristad bar defaults` noliek piegādāto izkārtojumu atpakaļ, kad vien vēlies tīru lapu.
 
 Tas pats fails augšējā līmenī, ārpus `bar` atslēgas, glabā arī tavus tukšgaitas laikus: `idle.screensaver` un `idle.lock`, abus sekundēs kopš tu paliki tukšgaitā. Tāpēc noklusējuma ekrānsaudzētājs ieslēdzas pie 150 sekundēm un bloķēšana pie 300.

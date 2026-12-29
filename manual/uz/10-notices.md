@@ -10,7 +10,7 @@ Kartochkalar o‘zida bor narsani taklif qiladi: tasdiqlash kodlari uchun _Copy 
 
 `Super + ,` eng so‘nggi bildirishnomani yopadi yoki u shuni taklif qilsa, u ko‘rsatgan narsani ochadi, `Super + Alt + ,` faqat oxirgisini yopadi, `Super + Shift + ,` ularning hammasini yopadi va `Super + Shift + Alt + ,` tarixni ochadi. Ulardan sichqonchasiz foydalanish uchun `Super + Ctrl + ,` tugmalarini bosing. Eng so‘nggi bildirishnoma tanlanadi va uning tugmalari raqamlanadi: birini ishlatish uchun raqamni bosing, bildirishnomani bosish uchun `Enter` ni, bildirishnomalar orasida harakatlanish uchun `↑` va `↓` ni, birini yopish uchun `Delete` ni va klaviaturani qaytarish uchun `Esc` ni bosing. U bir necha soniya harakatsizlikdan keyin o‘zi ham qo‘yib yuboradi.
 
-Bildirishnomalarni ovozsizlantirish ularni ushlab qoladi, faqat siz biroz oldin so‘ragan Omarchy ning o‘z tasdiqlashlari, favqulodda ogohlantirishlar va tasdiqlash kodlari bundan mustasno. Ushlab qolinganmi yoki yo‘qmi, oxirgi bir nechtasini `Super + Shift + Alt + ,` bilan ekranga qaytaring. Tarix bir kun saqlanadi.
+Bildirishnomalarni ovozsizlantirish ularni ushlab qoladi, faqat siz biroz oldin so‘ragan Fristad ning o‘z tasdiqlashlari, favqulodda ogohlantirishlar va tasdiqlash kodlari bundan mustasno. Ushlab qolinganmi yoki yo‘qmi, oxirgi bir nechtasini `Super + Shift + Alt + ,` bilan ekranga qaytaring. Tarix bir kun saqlanadi.
 
 ## Tezkor tugmalar bildirishnomalari
 
@@ -26,9 +26,9 @@ Bildirishnomalarni ovozsizlantirish ularni ushlab qoladi, faqat siz biroz oldin 
 
  ![notice-weather](images/notice-weather.webp)
 
-Joylashuv IP manzilingizdan aniqlanadi, bu odatda yetarlicha yaqin, lekin har doim ham emas. Uni `omarchy weather location --set Malibu` bilan aniq belgilashingiz yoki koordinatalarni qo‘shib aniq ko‘rsatishingiz mumkin: `omarchy weather location --set Malibu 34.0259,-118.7798`. U sizni qayerda deb hisoblayotganini ko‘rish uchun `omarchy weather location` ni alohida ishga tushiring va avtomatik aniqlashga qaytish uchun `--clear` dan foydalaning.
+Joylashuv IP manzilingizdan aniqlanadi, bu odatda yetarlicha yaqin, lekin har doim ham emas. Uni `fristad weather location --set Malibu` bilan aniq belgilashingiz yoki koordinatalarni qo‘shib aniq ko‘rsatishingiz mumkin: `fristad weather location --set Malibu 34.0259,-118.7798`. U sizni qayerda deb hisoblayotganini ko‘rish uchun `fristad weather location` ni alohida ishga tushiring va avtomatik aniqlashga qaytish uchun `--clear` dan foydalaning.
 
-Birliklar saqlangan joy bo‘lganda mahkamlangan joyning mamlakatiga qarab belgilanadi va qidiruv taklifini tanlash uning mamlakatini siz uchun saqlaydi. CLI dan ikki harfli kodni o‘tkazing: `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` wttr.in mavjud bo‘lmaganda ham `en_US` sessiyasida Melbourne ni °C da saqlaydi. Saqlangan mamlakat bo‘lmasa, birliklar wttr.in xabar qilgan mamlakatga, keyin sessiya lokaliga qarab belgilanadi.
+Birliklar saqlangan joy bo‘lganda mahkamlangan joyning mamlakatiga qarab belgilanadi va qidiruv taklifini tanlash uning mamlakatini siz uchun saqlaydi. CLI dan ikki harfli kodni o‘tkazing: `fristad weather location --set Melbourne -37.8136,144.9631 --country AU` wttr.in mavjud bo‘lmaganda ham `en_US` sessiyasida Melbourne ni °C da saqlaydi. Saqlangan mamlakat bo‘lmasa, birliklar wttr.in xabar qilgan mamlakatga, keyin sessiya lokaliga qarab belgilanadi.
 
 ### Batareya
 

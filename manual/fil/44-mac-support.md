@@ -1,10 +1,10 @@
 # Suporta sa Mac
 
-## Omarchy para sa Apple Silicon
+## Fristad para sa Apple Silicon
 
-Ang Omarchy para sa Apple Silicon ay isang opisyal na solusyon ng Omacom, unang inilabas kasama ng Omarchy 4.5. Nag-i-install ito katabi ng macOS, at pipili ka sa pagitan ng dalawa kapag nagsimula ang Mac mo.
+Ang Fristad para sa Apple Silicon ay isang opisyal na solusyon ng Omacom, unang inilabas kasama ng Fristad 4.5. Nag-i-install ito katabi ng macOS, at pipili ka sa pagitan ng dalawa kapag nagsimula ang Mac mo.
 
-May natanggap kang abiso tungkol sa Omarchy Mac? Pumunta sa [Galing sa Omarchy Mac](#coming-from-omarchy-mac).
+May natanggap kang abiso tungkol sa Fristad Mac? Pumunta sa [Galing sa Fristad Mac](#coming-from-fristad-mac).
 
 Gumagana ito sa mga Mac na ito:
 
@@ -20,57 +20,57 @@ Gumagana ito sa mga Mac na ito:
 
 Hindi pa sinusuportahan ang M4 at mas bagong mga Mac. Sinusubukan ang suporta sa M4 sa edge channel at susunod na ito. Sinusuri ng installer ang Mac mo bago ito may baguhin.
 
-Sa anumang Apple Silicon Mac, kasama ang M4 at mas bago, maaari mong patakbuhin ang Omarchy sa isang virtual machine gamit ang [Try Omarchy](https://github.com/omacom/try-omarchy).
+Sa anumang Apple Silicon Mac, kasama ang M4 at mas bago, maaari mong patakbuhin ang Fristad sa isang virtual machine gamit ang [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Ang kailangan mo
 
 - macOS 15 Sequoia o mas bago, at isang administrator account
-- Libreng espasyo sa disk para sa Omarchy. Nagmumungkahi ang installer ng laki at hinahayaan kang baguhin ito.
+- Libreng espasyo sa disk para sa Fristad. Nagmumungkahi ang installer ng laki at hinahayaan kang baguhin ito.
 - Isang backup ng Mac mo, kuryente, at koneksyon sa internet. Nagda-download ang pag-install ng ilang gigabyte.
 
 ### Pag-install
 
-Mag-i-install ka mula sa macOS. I-install ang Omarchy Installer gamit ang [Homebrew](https://brew.sh):
+Mag-i-install ka mula sa macOS. I-install ang Fristad Installer gamit ang [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-O i-download ang Omarchy Installer mula sa [omarchy.org](https://omarchy.org/#install) at buksan ito.
+O i-download ang Fristad Installer mula sa [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) at buksan ito.
 
-Sinusuri ng installer ang Mac mo, ipinapakita sa iyo ang plano, at gumagawa ng espasyo para sa Omarchy sa pamamagitan ng pagpapaliit sa partition ng macOS. Mananatili ang macOS sa disk at hindi kailangan ng USB drive. Kapag tapos na ang unang yugto, gagabayan ka nito sa pagtatapos ng setup sa macOS Recovery: i-shut down, pindutin nang matagal ang power button hanggang lumabas ang "Loading startup options", piliin ang Omarchy, at sundin ang mga hakbang.
+Sinusuri ng installer ang Mac mo, ipinapakita sa iyo ang plano, at gumagawa ng espasyo para sa Fristad sa pamamagitan ng pagpapaliit sa partition ng macOS. Mananatili ang macOS sa disk at hindi kailangan ng USB drive. Kapag tapos na ang unang yugto, gagabayan ka nito sa pagtatapos ng setup sa macOS Recovery: i-shut down, pindutin nang matagal ang power button hanggang lumabas ang "Loading startup options", piliin ang Fristad, at sundin ang mga hakbang.
 
-Sa unang boot, humihingi ang Omarchy ng password na nag-e-encrypt sa disk nito. Walang recovery key: kung makalimutan mo ang password, hindi na mababawi ang mga file mo sa Omarchy.
+Sa unang boot, humihingi ang Fristad ng password na nag-e-encrypt sa disk nito. Walang recovery key: kung makalimutan mo ang password, hindi na mababawi ang mga file mo sa Fristad.
 
-Para lumipat sa pagitan ng Omarchy at macOS sa ibang pagkakataon, i-shut down, pagkatapos ay pindutin nang matagal ang power button hanggang lumabas ang mga opsyon sa startup at pumili ng isa.
+Para lumipat sa pagitan ng Fristad at macOS sa ibang pagkakataon, i-shut down, pagkatapos ay pindutin nang matagal ang power button hanggang lumabas ang mga opsyon sa startup at pumili ng isa.
 
-### Galing sa Omarchy Mac
+### Galing sa Fristad Mac
 
-Bahagi na ngayon ng Omarchy para sa Apple Silicon ang Omarchy Mac, at sinusuportahan ang bawat Mac na nagpatakbo nito. Patuloy na tatakbo ang kasalukuyan mong install, at patuloy pa ring mag-a-update ang mga system package nito, pero hindi na ito makakatanggap ng mga update ng Omarchy. Walang deadline at walang in-place upgrade: magba-backup ka, aalisin mo ang lumang install, mag-i-install ka nang bago, at ibabalik mo ang mga file. Mangyayari ang Hakbang 2 hanggang 5 sa macOS, kaya buksan ang page na ito sa telepono mo bago ka mag-restart.
+Bahagi na ngayon ng Fristad para sa Apple Silicon ang Fristad Mac, at sinusuportahan ang bawat Mac na nagpatakbo nito. Patuloy na tatakbo ang kasalukuyan mong install, at patuloy pa ring mag-a-update ang mga system package nito, pero hindi na ito makakatanggap ng mga update ng Fristad. Walang deadline at walang in-place upgrade: magba-backup ka, aalisin mo ang lumang install, mag-i-install ka nang bago, at ibabalik mo ang mga file. Mangyayari ang Hakbang 2 hanggang 5 sa macOS, kaya buksan ang page na ito sa telepono mo bago ka mag-restart.
 
-1. **Mag-backup mula sa Omarchy, palabas ng Mac.** Buburahin ng pag-alis sa lumang install ito, at hindi mababasa ng macOS ang disk ng Omarchy. Kopyahin ang home folder mo sa isang external drive o ibang computer, kasama ang mga SSH at GPG key, mga profile ng browser at hindi pa naitutulak na trabaho. I-save ang listahan ng package mo gamit ang `pacman -Qqe > ~/packages.txt`. I-backup mo rin ang macOS, dahil parehong babaguhin ng pag-alis at pag-install ang laki ng disk nito.
+1. **Mag-backup mula sa Fristad, palabas ng Mac.** Buburahin ng pag-alis sa lumang install ito, at hindi mababasa ng macOS ang disk ng Fristad. Kopyahin ang home folder mo sa isang external drive o ibang computer, kasama ang mga SSH at GPG key, mga profile ng browser at hindi pa naitutulak na trabaho. I-save ang listahan ng package mo gamit ang `pacman -Qqe > ~/packages.txt`. I-backup mo rin ang macOS, dahil parehong babaguhin ng pag-alis at pag-install ang laki ng disk nito.
 2. **Simulan ang Mac mo sa macOS.** I-shut down, pindutin nang matagal ang power button hanggang lumabas ang mga opsyon sa startup, at piliin ang macOS.
-3. **I-install ang Omarchy Installer** gaya ng ipinapakita sa [Pag-install](#installing).
-4. **Alisin ang lumang install.** Buksan ang Omarchy Installer at piliin ang Installation > Remove Omarchy. Ipapakita nito kung ano ang buburahin nito at ibabalik ang espasyo sa macOS. Kung hindi nito makilala ang install mo, hihinto ito nang hindi binabago ang disk. Humingi ng tulong sa [Discord](https://discord.gg/tXFUdasqhY) sa halip na burahin ang mga partition gamit ang kamay, na maaaring magbura sa macOS.
-5. **I-install ang Omarchy para sa Apple Silicon** gamit ang installer.
+3. **I-install ang Fristad Installer** gaya ng ipinapakita sa [Pag-install](#installing).
+4. **Alisin ang lumang install.** Buksan ang Fristad Installer at piliin ang Installation > Remove Fristad. Ipapakita nito kung ano ang buburahin nito at ibabalik ang espasyo sa macOS. Kung hindi nito makilala ang install mo, hihinto ito nang hindi binabago ang disk. Humingi ng tulong sa [Discord](https://github.com/HuntedRaven7/Fristad/discussions) sa halip na burahin ang mga partition gamit ang kamay, na maaaring magbura sa macOS.
+5. **I-install ang Fristad para sa Apple Silicon** gamit ang installer.
 6. **Ibalik ang mga file mo.** Ibalik ang mga setting mo nang paunti-unti sa halip na kopyahin ang lahat ng `~/.config` papunta sa mga bagong default, dahil maaaring i-override ng mga lumang setting ang mga ito.
 
 ### Magandang malaman
 
 - Sa mga M1 at M2 MacBook, gisingin mula sa pagtulog sa pamamagitan ng pagbukas ng takip o pagpindot sa power button.
-- Mga tanong o problema: magtanong sa aming [Discord](https://discord.gg/tXFUdasqhY).
+- Mga tanong o problema: magtanong sa aming [Discord](https://github.com/HuntedRaven7/Fristad/discussions).
 
-Saklaw ng [README ng installer](https://github.com/omacom/omarchy-mac-installer#readme) ang mga release channel, pag-update ng installer at pag-alis ng Omarchy.
+Saklaw ng [README ng installer](https://github.com/HuntedRaven7/fristad-mac-installer#readme) ang mga release channel, pag-update ng installer at pag-alis ng Fristad.
 
 ## Mga Intel Mac
 
-Sa isang simpleng pagsubok, nakamit namin ang 36% na pagtaas sa performance sa isang 2019 MacBook Pro sa pamamagitan lang ng pag-install ng Omarchy.
+Sa isang simpleng pagsubok, nakamit namin ang 36% na pagtaas sa performance sa isang 2019 MacBook Pro sa pamamagitan lang ng pag-install ng Fristad.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Pag-install ng Omarchy sa Mac
+### Pag-install ng Fristad sa Mac
 
-Sinusuportahan lang ng Omarchy sa ngayon ang pagiging **tanging** OS na naka-install. Sa panahon ng pag-install, buburahin ang drive at hindi na mabu-boot ang MacOS.
+Sinusuportahan lang ng Fristad sa ngayon ang pagiging **tanging** OS na naka-install. Sa panahon ng pag-install, buburahin ang drive at hindi na mabu-boot ang MacOS.
 
 Maaari mo pa rin itong ibalik sa ibang pagkakataon sa pamamagitan ng Internet Recovery kung gusto mo.
 
@@ -99,13 +99,13 @@ Nade-detect ng installer ang hardware ng Mac at awtomatikong inilalapat ang mga 
 
 ### Mga Kilalang Limitasyon
 
-Patuloy na nagtatrabaho ang mga miyembro ng komunidad sa mga solusyon sa mga hamong ito kaya kung problematiko ang mga ito para sa iyo, sumali sa #omarchy-on-other sa aming [Discord](https://discord.gg/tXFUdasqhY) at tingnan kung may mga napapanahong paraan para malutas ang mga ito.
+Patuloy na nagtatrabaho ang mga miyembro ng komunidad sa mga solusyon sa mga hamong ito kaya kung problematiko ang mga ito para sa iyo, sumali sa #fristad-on-other sa aming [Discord](https://github.com/HuntedRaven7/Fristad/discussions) at tingnan kung may mga napapanahong paraan para malutas ang mga ito.
 
 #### FaceTime HD Camera
 
 Ibinibitin ng driver ng camera ang makina kung naka-load ito kapag nag-hibernate ang Mac, kaya ina-unload muna ito. Hindi ito ma-unload habang may app na nakabukas sa camera, kaya kinakansela ang hibernation na may notification na pinapangalanan ang app: isara ito at mag-hibernate ulit. Kasama rito ang awtomatikong pag-hibernate sa kritikal na baterya, at suspend-then-hibernate, na tinatanggihan bago ito mag-suspend. Ang ordinaryong suspend ay tinatanggihan mismo ng driver habang nakabukas ang camera, nang walang notification.
 
-Idina-download ang firmware ng camera mula sa Apple, kaya gagana lang ang camera kapag nakapag-online na ang Mac. Magsisimula ang pag-download sa boot at inuulit bawat 15 minuto habang ang network ang problema; kung nagbago ang file ng Apple, hihinto ito at maghihintay ng update ng Omarchy. Kung hindi lumabas ang camera, sinasabi ng `journalctl -u facetimehd-firmware-fetcher` kung bakit, sinusubukan ulit ng `sudo systemctl restart facetimehd-firmware-fetcher`, at nalo-load ng pag-reboot ang driver kung natapos ang pag-download pero wala pa rin ang camera.
+Idina-download ang firmware ng camera mula sa Apple, kaya gagana lang ang camera kapag nakapag-online na ang Mac. Magsisimula ang pag-download sa boot at inuulit bawat 15 minuto habang ang network ang problema; kung nagbago ang file ng Apple, hihinto ito at maghihintay ng update ng Fristad. Kung hindi lumabas ang camera, sinasabi ng `journalctl -u facetimehd-firmware-fetcher` kung bakit, sinusubukan ulit ng `sudo systemctl restart facetimehd-firmware-fetcher`, at nalo-load ng pag-reboot ang driver kung natapos ang pag-download pero wala pa rin ang camera.
 
 #### Mga device na may T1 Chip
 
@@ -150,4 +150,4 @@ Walang T2 chip ang 2017 27-inch iMac, kaya ise-setup ito ng installer gaya ng ib
 - Walang epekto ang kontrol ng liwanag
 - Ibinibitin ng pagtulog ang makina; power cycle lang ang makakabawi rito
 
-Inaayos ng isang patcher ng komunidad para sa modelong ito ang display, tunog at liwanag: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Inaayos ng isang patcher ng komunidad para sa modelong ito ang display, tunog at liwanag: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

@@ -10,7 +10,7 @@ Kad menawarkan apa yang dibawanya: _Salin kod_ untuk kod pengesahan (disimpan di
 
 `Super + ,` menolak pemberitahuan terbaharu, atau membuka apa yang ditunjuknya apabila ia menawarkan pilihan itu, `Super + Alt + ,` hanya menolak yang terakhir, `Super + Shift + ,` menolak kesemuanya, dan `Super + Shift + Alt + ,` membuka sejarah. Untuk menggunakannya tanpa tetikus, tekan `Super + Ctrl + ,`. Pemberitahuan terbaharu dipilih dan butang-butangnya dinomborkan: tekan nombor untuk menggunakan salah satu daripadanya, `Enter` untuk mengklik pemberitahuan, `↑` dan `↓` untuk bergerak antara pemberitahuan, `Delete` untuk menolak satu, dan `Esc` untuk mengembalikan papan kekunci. Ia juga dilepaskan dengan sendirinya selepas beberapa saat melahu.
 
-Menyenyapkan pemberitahuan akan menahannya, kecuali pengesahan Omarchy sendiri, amaran kecemasan, dan kod pengesahan, yang anda minta sebentar tadi. Paparkan semula beberapa yang terakhir pada skrin, sama ada ditahan atau tidak, dengan `Super + Shift + Alt + ,`. Sejarah disimpan selama sehari.
+Menyenyapkan pemberitahuan akan menahannya, kecuali pengesahan Fristad sendiri, amaran kecemasan, dan kod pengesahan, yang anda minta sebentar tadi. Paparkan semula beberapa yang terakhir pada skrin, sama ada ditahan atau tidak, dengan `Super + Shift + Alt + ,`. Sejarah disimpan selama sehari.
 
 ## Notis hotkey
 
@@ -26,9 +26,9 @@ Menyenyapkan pemberitahuan akan menahannya, kecuali pengesahan Omarchy sendiri, 
 
  ![notice-weather](images/notice-weather.webp)
 
-Lokasi dikesan daripada alamat IP anda, yang biasanya cukup dekat, tetapi tidak selalu. Anda boleh menetapkannya dengan `omarchy weather location --set Malibu`, atau menjadi tepat mengenainya dengan menambah koordinat: `omarchy weather location --set Malibu 34.0259,-118.7798`. Jalankan `omarchy weather location` dengan sendirinya untuk melihat di mana ia menyangka anda berada, dan `--clear` untuk kembali kepada pengesanan automatik.
+Lokasi dikesan daripada alamat IP anda, yang biasanya cukup dekat, tetapi tidak selalu. Anda boleh menetapkannya dengan `fristad weather location --set Malibu`, atau menjadi tepat mengenainya dengan menambah koordinat: `fristad weather location --set Malibu 34.0259,-118.7798`. Jalankan `fristad weather location` dengan sendirinya untuk melihat di mana ia menyangka anda berada, dan `--clear` untuk kembali kepada pengesanan automatik.
 
-Unit mengikut negara tempat yang dipinkan apabila ada yang disimpan, dan memilih cadangan carian akan menyimpan negaranya untuk anda. Daripada CLI, berikan kod dua huruf: `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` mengekalkan Melbourne dalam °C pada sesi `en_US` walaupun wttr.in tidak tersedia. Tanpa negara yang disimpan, unit mengikut negara yang dilaporkan oleh wttr.in, kemudian lokal sesi.
+Unit mengikut negara tempat yang dipinkan apabila ada yang disimpan, dan memilih cadangan carian akan menyimpan negaranya untuk anda. Daripada CLI, berikan kod dua huruf: `fristad weather location --set Melbourne -37.8136,144.9631 --country AU` mengekalkan Melbourne dalam °C pada sesi `en_US` walaupun wttr.in tidak tersedia. Tanpa negara yang disimpan, unit mengikut negara yang dilaporkan oleh wttr.in, kemudian lokal sesi.
 
 ### Bateri
 

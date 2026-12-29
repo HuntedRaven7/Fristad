@@ -1,0 +1,5 @@
+#!/bin/bash
+
+# fristad:summary=Launch Files in the active terminal's current directory
+
+exec setsid uwsm-app -- folio "$(fristad-cmd-terminal-cwd)"

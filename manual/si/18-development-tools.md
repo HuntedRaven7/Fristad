@@ -2,7 +2,7 @@
 
 ## විකල්ප සංස්කාරක
 
-Omarchy නව ස්ථාපනවල පෙරනිමි සංස්කාරකය ලෙස Plain සමඟ එන අතර [Neovim](https://neovim.io/) පෙර ස්ථාපනය කර ඇත, නමුත් ඔබට තරමක් වඩා ප්‍රධාන ධාරාවේ සහ හුරුපුරුදු දෙයක් අවශ්‍ය නම්, ඔබට Omarchy Menu (`Super + Space`) ධාවනය කර _Install > Editor_ යටතේ ඇති විකල්ප දැක ගත හැකිය. එහි VSCode, Grok Build (කලින් Cursor), Zed, Sublime Text, Helix, Vim, සහ Emacs ලැයිස්තුගත කර ඇත. ඔබට සොයන දේ හමු නොවන්නේ නම්, _Install > Package_ බලන්න, එය Arch පැකේජයක නැද්දැයි බලන්න (නැතිනම්, AUR පරීක්ෂා කිරීමට _Install > AUR_ උත්සාහ කරන්න).
+Fristad නව ස්ථාපනවල පෙරනිමි සංස්කාරකය ලෙස Plain සමඟ එන අතර [Neovim](https://neovim.io/) පෙර ස්ථාපනය කර ඇත, නමුත් ඔබට තරමක් වඩා ප්‍රධාන ධාරාවේ සහ හුරුපුරුදු දෙයක් අවශ්‍ය නම්, ඔබට Fristad Menu (`Super + Space`) ධාවනය කර _Install > Editor_ යටතේ ඇති විකල්ප දැක ගත හැකිය. එහි VSCode, Grok Build (කලින් Cursor), Zed, Sublime Text, Helix, Vim, සහ Emacs ලැයිස්තුගත කර ඇත. ඔබට සොයන දේ හමු නොවන්නේ නම්, _Install > Package_ බලන්න, එය Arch පැකේජයක නැද්දැයි බලන්න (නැතිනම්, AUR පරීක්ෂා කිරීමට _Install > AUR_ උත්සාහ කරන්න).
 
 මුල් `vi` සංස්කාරකය ද පෙට්ටියෙන් පිටතට ගත් වහාම ලබා ගත හැකිය. පර්යන්තයේ ගොනුවක් සංස්කරණය කිරීමට `vi filename` ධාවනය කරන්න.
 
@@ -12,7 +12,7 @@ Omarchy නව ස්ථාපනවල පෙරනිමි සංස්කා
 
 ## පරිසරය
 
-Omarchy Menu (`Super + Space`) හි _Install > Development_ කොටස හරහා සංවර්ධන පරිසර ගණනාවක්ම සැකසීමට Omarchy සහාය දක්වයි. ඔබට ඇත්ත වශයෙන්ම _Ruby on Rails_ හමු වන අතර, JavaScript සඳහා වන ප්‍රධාන ධාවන කාල තුනම (Node.js, Bun, Deno) ද, Laravel සහ Symfony වැනි ජනප්‍රිය PHP රාමු ද හමු වේ. අහෝ, Go, Rust, Python, Java, Elixir (Phoenix සමඟ), .NET, OCaml, Zig, Clojure, සහ Scala ද ඇත. එය ඉතා පුළුල් තේරීමකි!
+Fristad Menu (`Super + Space`) හි _Install > Development_ කොටස හරහා සංවර්ධන පරිසර ගණනාවක්ම සැකසීමට Fristad සහාය දක්වයි. ඔබට ඇත්ත වශයෙන්ම _Ruby on Rails_ හමු වන අතර, JavaScript සඳහා වන ප්‍රධාන ධාවන කාල තුනම (Node.js, Bun, Deno) ද, Laravel සහ Symfony වැනි ජනප්‍රිය PHP රාමු ද හමු වේ. අහෝ, Go, Rust, Python, Java, Elixir (Phoenix සමඟ), .NET, OCaml, Zig, Clojure, සහ Scala ද ඇත. එය ඉතා පුළුල් තේරීමකි!
 
 මෙම පරිසරවලින් බහුතරයක් කළමනාකරණය කරනු ලබන්නේ [Mise](https://mise.jdx.dev/) මගිනි. එය එකම යන්ත්‍රයේ වැඩසටහන් භාෂාවක අනුවාද කිහිපයක් ස්ථාපනය කර ධාවනය කිරීමට ඔබට ඉඩ දෙන මෙවලමකි. එය Ruby සඳහා rbenv හෝ rvm මෙන් හෝ Python සඳහා virtualenv මෙන් වේ, නමුත් එය විවිධ පරිසර ගණනාවක් සඳහා ක්‍රියා කරයි.
 
@@ -20,17 +20,17 @@ Omarchy Menu (`Super + Space`) හි _Install > Development_ කොටස හ�
 
 ## පෙර ස්ථාපිත CLI මෙවලම්
 
-`uv`, Node.js, සහ `playwright-cli` (ස්ථාපිත Chrome භාවිතා කර, නියෝජිතයන්ට බ්‍රවුසරයක් ධාවනය කිරීම සඳහා) පැකේජ ලෙස ස්ථාපනය වී එන අතර, `omarchy update` ඒවා පද්ධතියේ ඉතිරි කොටස් සමඟ යාවත්කාලීනව තබයි. [Hunk](https://github.com/modem-dev/hunk) සහ GitHub, Basecamp, Cloudflare සහ HEY CLI _Install > CLI_ යටතේ තේරීමක් දුරින් ඇති අතර, [කේතකරණ නියෝජිතයන්](17-ai.md) _Install > AI > CLI_ යටතේ ඇත.
+`uv`, Node.js, සහ `playwright-cli` (ස්ථාපිත Chrome භාවිතා කර, නියෝජිතයන්ට බ්‍රවුසරයක් ධාවනය කිරීම සඳහා) පැකේජ ලෙස ස්ථාපනය වී එන අතර, `fristad update` ඒවා පද්ධතියේ ඉතිරි කොටස් සමඟ යාවත්කාලීනව තබයි. [Hunk](https://github.com/modem-dev/hunk) සහ GitHub, Basecamp, Cloudflare සහ HEY CLI _Install > CLI_ යටතේ තේරීමක් දුරින් ඇති අතර, [කේතකරණ නියෝජිතයන්](17-ai.md) _Install > AI > CLI_ යටතේ ඇත.
 
-mise කළමනාකරණය කරන්නේ ඔබ _Install > Development_ වෙතින් සකසන ධාවන කාල පමණි; Omarchy තනිවම එය හරහා කිසිවක් ස්ථාපනය නොකරයි. ඒවා Omarchy හි ඉතිරි කොටස් සමඟ යාවත්කාලීන කිරීමට `omarchy update` ධාවනය කරන්න; `mup` අනුනාමය යාවත්කාලීන කරන්නේ mise මගින් කළමනාකරණය වන මෙවලම් පමණි. ඔබේම වින්‍යාසයට තවත් මෙවලමක් එක් කිරීමට, `mise use -g <tool>` භාවිතා කරන්න.
+mise කළමනාකරණය කරන්නේ ඔබ _Install > Development_ වෙතින් සකසන ධාවන කාල පමණි; Fristad තනිවම එය හරහා කිසිවක් ස්ථාපනය නොකරයි. ඒවා Fristad හි ඉතිරි කොටස් සමඟ යාවත්කාලීන කිරීමට `fristad update` ධාවනය කරන්න; `mup` අනුනාමය යාවත්කාලීන කරන්නේ mise මගින් කළමනාකරණය වන මෙවලම් පමණි. ඔබේම වින්‍යාසයට තවත් මෙවලමක් එක් කිරීමට, `mise use -g <tool>` භාවිතා කරන්න.
 
 ## Docker
 
-[Docker](https://www.docker.com/) හඳුන්වාදීමක් hardly අවශ්‍ය නොවේ. එය හුදකලා බහාලුම් ධාවනය කිරීමට ඔබට ඉඩ දෙන අතර, Omarchy එය හොඳින් ධාවනය කිරීමට අවශ්‍ය සියල්ල ස්ථාපනය කරයි, Docker ම සහ [Docker Compose](https://docs.docker.com/compose/) ද ඇතුළුව.
+[Docker](https://www.docker.com/) හඳුන්වාදීමක් hardly අවශ්‍ය නොවේ. එය හුදකලා බහාලුම් ධාවනය කිරීමට ඔබට ඉඩ දෙන අතර, Fristad එය හොඳින් ධාවනය කිරීමට අවශ්‍ය සියල්ල ස්ථාපනය කරයි, Docker ම සහ [Docker Compose](https://docs.docker.com/compose/) ද ඇතුළුව.
 
-පෙරනිමියෙන් ඔබේ පරිශීලකයා `docker` කණ්ඩායමේ *නොවේ*. එම කණ්ඩායම ඇත්ත වශයෙන්ම මුරපද රහිත root වේ — එහි ඇති ඕනෑම දෙයකට `docker run -v /:/host` කර යන්ත්‍රය අත්පත් කර ගත හැකිය — එබැවින් ඔබ ලෙස ධාවනය වන තනි අසම්මත පිටපතක් හෝ පරායත්තතාවක් වෙනත් ආකාරයකින් root සිට එක් විධානයක් දුරින් වනු ඇත. එබැවින් විධාන රේඛාවේ ඔබ Docker ධාවනය කරන්නේ `sudo` සමඟිනි (`sudo docker ps`, `sudo docker compose up`), සහ ඩීමනය සමඟ කතා කරන චිත්‍රක මෙවලම් — Windows VM — ඒවාට අවශ්‍ය වූ විට අවසරය ඉල්ලයි. ඔබට කණ්ඩායම් රහිත සැකසුමේ පහසුව නැවත අවශ්‍ය නම් සහ හුවමාරුව තේරුම් ගන්නේ නම්, එය **Setup > Security > Sudoless Docker** වෙතින් etkin කරන්න (හෝ `omarchy-setup-security-sudoless-docker` ධාවනය කරන්න), එය අනතුරු ඇඟවීමකින් පසු ඔබව `docker` කණ්ඩායමට එක් කරයි; එවිට සරල `docker` සහ `d` අනුනාමය නැවත `sudo` නොමැතිව ක්‍රියා කරයි.
+පෙරනිමියෙන් ඔබේ පරිශීලකයා `docker` කණ්ඩායමේ *නොවේ*. එම කණ්ඩායම ඇත්ත වශයෙන්ම මුරපද රහිත root වේ — එහි ඇති ඕනෑම දෙයකට `docker run -v /:/host` කර යන්ත්‍රය අත්පත් කර ගත හැකිය — එබැවින් ඔබ ලෙස ධාවනය වන තනි අසම්මත පිටපතක් හෝ පරායත්තතාවක් වෙනත් ආකාරයකින් root සිට එක් විධානයක් දුරින් වනු ඇත. එබැවින් විධාන රේඛාවේ ඔබ Docker ධාවනය කරන්නේ `sudo` සමඟිනි (`sudo docker ps`, `sudo docker compose up`), සහ ඩීමනය සමඟ කතා කරන චිත්‍රක මෙවලම් — Windows VM — ඒවාට අවශ්‍ය වූ විට අවසරය ඉල්ලයි. ඔබට කණ්ඩායම් රහිත සැකසුමේ පහසුව නැවත අවශ්‍ය නම් සහ හුවමාරුව තේරුම් ගන්නේ නම්, එය **Setup > Security > Sudoless Docker** වෙතින් etkin කරන්න (හෝ `fristad-setup-security-sudoless-docker` ධාවනය කරන්න), එය අනතුරු ඇඟවීමකින් පසු ඔබව `docker` කණ්ඩායමට එක් කරයි; එවිට සරල `docker` සහ `d` අනුනාමය නැවත `sudo` නොමැතිව ක්‍රියා කරයි.
 
-Omarchy මෙනුවේ _Install > Development > Docker DB_ භාවිතා කර ඔබට දේශීය සංවර්ධනය සඳහා පොදු දත්ත සමුදායන් Docker තුළ සැකසිය හැකිය.
+Fristad මෙනුවේ _Install > Development > Docker DB_ භාවිතා කර ඔබට දේශීය සංවර්ධනය සඳහා පොදු දත්ත සමුදායන් Docker තුළ සැකසිය හැකිය.
 
 ## GitHub CLI
 

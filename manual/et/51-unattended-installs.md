@@ -1,8 +1,8 @@
 # Järelevalveta paigaldamine
 
-Omarchy ISO suudab end ise paigaldada ka siis, kui kedagi pole klaviatuuri juures. Kui paigaldaja leiab selle konfiguratsioonifaile kandva teise ketta sildiga `cidata`, kopeerib ta need sealt maha, jätab seadistusviisardi täielikult vahele ja taaskäivitab end omal käel valmis süsteemi. Ei mingit spetsiaalset ISO koosteversiooni, ei mingit lisakirjet alglaadimismenüüs — kui sellist ketast ühendatud pole, ei muutu midagi ja saad tavalise viisardi.
+Fristad ISO suudab end ise paigaldada ka siis, kui kedagi pole klaviatuuri juures. Kui paigaldaja leiab selle konfiguratsioonifaile kandva teise ketta sildiga `cidata`, kopeerib ta need sealt maha, jätab seadistusviisardi täielikult vahele ja taaskäivitab end omal käel valmis süsteemi. Ei mingit spetsiaalset ISO koosteversiooni, ei mingit lisakirjet alglaadimismenüüs — kui sellist ketast ühendatud pole, ei muutu midagi ja saad tavalise viisardi.
 
-See teeb Omarchyst suurepärase baaskujutise ühekordsetele arenduskeskkondadele: loo VM Proxmoxis või Packeriga, käivita see, sisesta pärast taaskäivitust ketta parool, logi SSH kaudu sisse. `cidata` on cloud-init `NoCloud` silt, nii et kõik levinud virtualiseerimistööriistad oskavad juba sellist ketast ühendada.
+See teeb Fristadst suurepärase baaskujutise ühekordsetele arenduskeskkondadele: loo VM Proxmoxis või Packeriga, käivita see, sisesta pärast taaskäivitust ketta parool, logi SSH kaudu sisse. `cidata` on cloud-init `NoCloud` silt, nii et kõik levinud virtualiseerimistööriistad oskavad juba sellist ketast ühendada.
 
 ## Konfiguratsioonifailid
 
@@ -17,13 +17,13 @@ Failid on täpselt need, mida paigaldaja oma viisard ise kirjutab, nii et lihtsa
 
 Loo `user_credentials.json` jaoks parooli räsi käsuga `openssl passwd -6 "yourpassword"`.
 
-Git commit'ide nimi ja e-posti aadress ei kuulu paigalduse juurde. Määra need siis, kui masin töötab, näiteks SSH kaudu käsuga `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Git commit'ide nimi ja e-posti aadress ei kuulu paigalduse juurde. Määra need siis, kui masin töötab, näiteks SSH kaudu käsuga `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Samuti võid `user_credentials.json` asemel lisada tühja faili nimega `defer-provisioning`. See käivitab sama [teisele omanikule ettevalmistamise paigalduse](02-getting-started.md), mille saad käivitada ka interaktiivselt: masin paigaldatakse ilma isiklike andmeteta ning selle esimesena käivitaja valib oma klaviatuuri ja loob oma kasutaja. See on režiim kujutiste tegemise seadmetele, kus ketas ei tohiks üldse kellegi volitusi kanda.
 
 ## SSH juurdepääs
 
-Kui `authorized_keys` on olemas, seadistab paigaldus võtmed kasutaja `~/.ssh/authorized_keys` failina, lubab `sshd` ja avab sellele tulemüüri. (Omarchy tavapaigaldus tarnitakse openssh-ga, mille teenus on keelatud ja port suletud, nii et järelevalveta masin oleks muidu kättesaamatu.) Paigaldus lisab ainult sinu võtmed — see ei lõdvenda SSH deemoni ühtegi muud autentimissätet.
+Kui `authorized_keys` on olemas, seadistab paigaldus võtmed kasutaja `~/.ssh/authorized_keys` failina, lubab `sshd` ja avab sellele tulemüüri. (Fristad tavapaigaldus tarnitakse openssh-ga, mille teenus on keelatud ja port suletud, nii et järelevalveta masin oleks muidu kättesaamatu.) Paigaldus lisab ainult sinu võtmed — see ei lõdvenda SSH deemoni ühtegi muud autentimissätet.
 
 Kui `tailscale_authkey` on olemas, liitub masin selle asemel esimesel käivitamisel sinu tailnetiga: Tailscale paigaldatakse ISO-ga kaasas olevatest pakettidest, tulemüür lubab tailneti liidest ja taustatöö käivitab liitumise niipea, kui masinal on tegelikult võrk olemas, proovides uuesti, kuni see õnnestub. Kasuta korduvkasutatavat, eelnevalt autoriseeritud võtit, et üks kettakujutis saaks teenindada paljusid masinaid.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Seejärel ühenda see VM-iga koos Omarchy ISO-ga. Siin on täielik Proxmoxi näide:
+Seejärel ühenda see VM-iga koos Fristad ISO-ga. Siin on täielik Proxmoxi näide:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

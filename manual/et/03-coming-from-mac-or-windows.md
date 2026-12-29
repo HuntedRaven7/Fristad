@@ -1,12 +1,12 @@
 # Macist või Windowsist tulles
 
-Kui oled aastaid kasutanud macOS-i või Windowsi, teavad su sõrmed sadat asja, mille õppimise su aju on juba unustanud. See peatükk on tõlkekiht: kuhu need instinktid Omarchys lähevad. Funktsioone endid käsitletakse põhjalikult mujal — see siin on lihtsalt kaart.
+Kui oled aastaid kasutanud macOS-i või Windowsi, teavad su sõrmed sadat asja, mille õppimise su aju on juba unustanud. See peatükk on tõlkekiht: kuhu need instinktid Fristads lähevad. Funktsioone endid käsitletakse põhjalikult mujal — see siin on lihtsalt kaart.
 
 ### Super on kõige keskmes
 
-Kogu lihasmälu, mille oled Cmd või Windowsi klahvi ümber üles ehitanud, kandub üle ühele klahvile: Super. See on PC-klaviatuuril Windowsi klahv ja see on peaaegu iga Omarchy kiirklahvi ankur.
+Kogu lihasmälu, mille oled Cmd või Windowsi klahvi ümber üles ehitanud, kandub üle ühele klahvile: Super. See on PC-klaviatuuril Windowsi klahv ja see on peaaegu iga Fristad kiirklahvi ankur.
 
-Sinu Spotlighti või Raycasti või Start-menüü refleksist saab `Super + Space`. See avab Omarchy menüü, mis käivitab rakendusi, muudab seadeid, paigaldab tarkvara, jäädvustab ekraani — peaaegu kõike. Filtreerimiseks hakka lihtsalt kirjutama. `Super + Alt + Space` näitab kõiki rakendusi ühel ruudustikul, nagu Launchpad seda teeb. Vaata [navigeerimist](04-navigation.md).
+Sinu Spotlighti või Raycasti või Start-menüü refleksist saab `Super + Space`. See avab Fristad menüü, mis käivitab rakendusi, muudab seadeid, paigaldab tarkvara, jäädvustab ekraani — peaaegu kõike. Filtreerimiseks hakka lihtsalt kirjutama. `Super + Alt + Space` näitab kõiki rakendusi ühel ruudustikul, nagu Launchpad seda teeb. Vaata [navigeerimist](04-navigation.md).
 
 ### Töölaual pole ikoone ja dokk püsib eemal
 
@@ -22,20 +22,20 @@ Tööruumid tunduvad tuttavad: need on macOS-i Spaces või Windowsi virtuaalsed 
 
 ### Kopeerimine ja kleepimine lihtsalt töötavad
 
-Macil oli sul Cmd + C kõikjal. Windowsis oli sul Ctrl + C kõikjal — välja arvatud terminalis, kus see tapab su programmi. Omarchy annab sulle `Super + C`, `Super + X` ja `Super + V` ning need töötavad kõikjal, ka terminalis. Kesta jaoks pole vaja eraldi refleksi õppida.
+Macil oli sul Cmd + C kõikjal. Windowsis oli sul Ctrl + C kõikjal — välja arvatud terminalis, kus see tapab su programmi. Fristad annab sulle `Super + C`, `Super + X` ja `Super + V` ning need töötavad kõikjal, ka terminalis. Kesta jaoks pole vaja eraldi refleksi õppida.
 
 Windowsi rahvas: teie Win + V lõikelaua ajalugu elab `Super + Ctrl + V` all ja see hoiab lisaks tekstile ka pilte. Vaata [ühendatud lõikelauda ja ajalugu](08-unified-clipboard-history.md).
 
 ### Tõlketabel
 
-| Mille järele haarad | Omarchys |
+| Mille järele haarad | Fristads |
 | ------------- | ---------- |
-| Spotlight / Raycast / Start-menüü | `Super + Space` — Omarchy menüü |
+| Spotlight / Raycast / Start-menüü | `Super + Space` — Fristad menüü |
 | AirDrop | LocalSend, `Super + Ctrl + S` kaudu — vaata [GUI-rakendusi](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` või `Print Screen` — vaata [ekraanipilte ja salvestamist](12-screenshots-recording.md) |
 | Notification Center | Teavituste ajalugu `Super + Shift + Alt + ,` all |
 | Time Machine (süsteemi jaoks) | Automaatsed [süsteemi hetktõmmised](47-system-snapshots.md) iga värskenduse korral |
-| App Store / paigaldaja allalaadimine | _Install_ menüüs või `omarchy pkg add` — vaata [teisi pakette](29-other-packages.md) |
+| App Store / paigaldaja allalaadimine | _Install_ menüüs või `fristad pkg add` — vaata [teisi pakette](29-other-packages.md) |
 | System Settings / Control Panel | _Setup_ menüüs, mis redigeerib lihtsaid konfiguratsioonifaile — vaata [dotfaile](31-dotfiles.md) |
 | Finder / File Explorer | Files, `Super + Shift + F` korral — vaata [GUI-rakendusi](22-guis.md) |
 | Safari / Edge | Google Chrome `Super + Shift + Return` korral; vali teine _Setup > Defaults > Browser_ alt — vaata [brausereid](23-browsers.md) |
@@ -46,7 +46,7 @@ Windowsi rahvas: teie Win + V lõikelaua ajalugu elab `Super + Ctrl + V` all ja 
 
 Paljud seaded elavad tekstifailides, mida sa redigeerid, mitte paneelides, mida läbi klõpsid. See kõlab primitiivselt, kuni mõistad, et see tähendab, et iga muudatust saab näha, oma järgmisse masinasse kopeerida ja versioonihaldusesse panna. _Setup_ menüü viskab su otse õigesse faili ja taaskäivitab selle, mis vajab taaskäivitamist, kui oled valmis.
 
-Värskendused tulevad ühe käsu kaudu — _Update > Omarchy_ — mis värskendab Omarchyt ennast ja iga süsteemi paketti, tehes enne hetktõmmise. Ükski eraldi rakenduste värskendaja ei kiusa sind juhuslikel hetkedel. Vaata [värskendusi](30-updates.md).
+Värskendused tulevad ühe käsu kaudu — _Update > Fristad_ — mis värskendab Fristadt ennast ja iga süsteemi paketti, tehes enne hetktõmmise. Ükski eraldi rakenduste värskendaja ei kiusa sind juhuslikel hetkedel. Vaata [värskendusi](30-updates.md).
 
 Tarkvara tuleb paketihaldurist, mitte allalaaditud paigaldajatest.
 
@@ -54,7 +54,7 @@ Ja kui sulged akna, sulgub rakendus päriselt. Pole mingit macOS-i vahepealset o
 
 ### Maci riistvaral
 
-Omarchy jookseb hästi Inteli Macidel ning M1, M2 ja M3 Macidel koos Omarchy for Apple Siliconiga. Vaata [Maci tuge](44-mac-support.md). Ja klaviatuur on sinu vastu lahke: Omarchy ei kaardista midagi ümber ja Linux kohtleb Command-klahvi kui Superit, nii et Super istub täpselt seal, kus Cmd alati oli. Su pöial ei märkagi kolimist.
+Fristad jookseb hästi Inteli Macidel ning M1, M2 ja M3 Macidel koos Fristad for Apple Siliconiga. Vaata [Maci tuge](44-mac-support.md). Ja klaviatuur on sinu vastu lahke: Fristad ei kaardista midagi ümber ja Linux kohtleb Command-klahvi kui Superit, nii et Super istub täpselt seal, kus Cmd alati oli. Su pöial ei märkagi kolimist.
 
 ### Anna sellele kaks nädalat
 

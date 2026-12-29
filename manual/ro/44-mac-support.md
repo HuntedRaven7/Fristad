@@ -1,10 +1,10 @@
 # Suport pentru Mac
 
-## Omarchy pentru Apple Silicon
+## Fristad pentru Apple Silicon
 
-Omarchy pentru Apple Silicon este o soluție oficială Omacom, lansată prima dată odată cu Omarchy 4.5. Se instalează alături de macOS, iar tu alegi între cele două când pornește Mac-ul tău.
+Fristad pentru Apple Silicon este o soluție oficială Omacom, lansată prima dată odată cu Fristad 4.5. Se instalează alături de macOS, iar tu alegi între cele două când pornește Mac-ul tău.
 
-Ai primit o notificare despre Omarchy Mac? Mergi la [Vii de la Omarchy Mac](#coming-from-omarchy-mac).
+Ai primit o notificare despre Fristad Mac? Mergi la [Vii de la Fristad Mac](#coming-from-fristad-mac).
 
 Rulează pe aceste Mac-uri:
 
@@ -20,57 +20,57 @@ Rulează pe aceste Mac-uri:
 
 Mac-urile M4 și mai noi nu sunt încă acceptate. Suportul pentru M4 este în testare pe canalul edge și urmează. Programul de instalare îți verifică Mac-ul înainte să schimbe ceva.
 
-Pe orice Mac Apple Silicon, inclusiv M4 și mai noi, poți rula Omarchy într-o mașină virtuală cu [Try Omarchy](https://github.com/omacom/try-omarchy).
+Pe orice Mac Apple Silicon, inclusiv M4 și mai noi, poți rula Fristad într-o mașină virtuală cu [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### De ce ai nevoie
 
 - macOS 15 Sequoia sau o versiune ulterioară și un cont de administrator
-- Spațiu liber pe disc pentru Omarchy. Programul de instalare sugerează o dimensiune și te lasă să o schimbi.
+- Spațiu liber pe disc pentru Fristad. Programul de instalare sugerează o dimensiune și te lasă să o schimbi.
 - O copie de rezervă a Mac-ului tău, alimentare și o conexiune la internet. Instalarea descarcă mai mulți gigabiți.
 
 ### Instalare
 
-Instalezi din macOS. Instalează Omarchy Installer cu [Homebrew](https://brew.sh):
+Instalezi din macOS. Instalează Fristad Installer cu [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Sau descarcă Omarchy Installer de pe [omarchy.org](https://omarchy.org/#install) și deschide-l.
+Sau descarcă Fristad Installer de pe [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) și deschide-l.
 
-Programul de instalare îți verifică Mac-ul, îți arată planul și face loc pentru Omarchy micșorând partiția macOS. macOS rămâne pe disc și nu ai nevoie de o unitate USB. Când prima etapă este gata, te îndrumă să termini configurarea în macOS Recovery: oprește Mac-ul, ține apăsat butonul de alimentare până apare "Loading startup options", alege Omarchy și urmează pașii.
+Programul de instalare îți verifică Mac-ul, îți arată planul și face loc pentru Fristad micșorând partiția macOS. macOS rămâne pe disc și nu ai nevoie de o unitate USB. Când prima etapă este gata, te îndrumă să termini configurarea în macOS Recovery: oprește Mac-ul, ține apăsat butonul de alimentare până apare "Loading startup options", alege Fristad și urmează pașii.
 
-La prima pornire, Omarchy îți cere o parolă care îi criptează discul. Nu există cheie de recuperare: dacă uiți parola, fișierele tale Omarchy nu mai pot fi recuperate.
+La prima pornire, Fristad îți cere o parolă care îi criptează discul. Nu există cheie de recuperare: dacă uiți parola, fișierele tale Fristad nu mai pot fi recuperate.
 
-Ca să comuți ulterior între Omarchy și macOS, oprește Mac-ul, apoi ține apăsat butonul de alimentare până apar opțiunile de pornire și alege unul dintre ele.
+Ca să comuți ulterior între Fristad și macOS, oprește Mac-ul, apoi ține apăsat butonul de alimentare până apar opțiunile de pornire și alege unul dintre ele.
 
-### Vii de la Omarchy Mac
+### Vii de la Fristad Mac
 
-Omarchy Mac face acum parte din Omarchy pentru Apple Silicon, iar fiecare Mac care l-a rulat este acceptat. Instalarea ta actuală continuă să ruleze, iar pachetele sale de sistem se actualizează în continuare, dar nu mai primește actualizări Omarchy. Nu există termen-limită și nici actualizare pe loc: faci copie de rezervă, elimini instalarea veche, instalezi de la zero și restaurezi. Pașii 2 până la 5 se întâmplă în macOS, așa că deschide această pagină pe telefon înainte să repornești.
+Fristad Mac face acum parte din Fristad pentru Apple Silicon, iar fiecare Mac care l-a rulat este acceptat. Instalarea ta actuală continuă să ruleze, iar pachetele sale de sistem se actualizează în continuare, dar nu mai primește actualizări Fristad. Nu există termen-limită și nici actualizare pe loc: faci copie de rezervă, elimini instalarea veche, instalezi de la zero și restaurezi. Pașii 2 până la 5 se întâmplă în macOS, așa că deschide această pagină pe telefon înainte să repornești.
 
-1. **Fă copie de rezervă din Omarchy, în afara Mac-ului.** Eliminarea instalării vechi o șterge, iar macOS nu poate citi discul Omarchy. Copiază-ți folderul personal pe o unitate externă sau pe alt computer, inclusiv cheile SSH și GPG, profilurile de browser și munca netrimisă. Salvează-ți lista de pachete cu `pacman -Qqe > ~/packages.txt`. Fă copie de rezervă și pentru macOS, deoarece atât eliminarea, cât și instalarea îi redimensionează discul.
+1. **Fă copie de rezervă din Fristad, în afara Mac-ului.** Eliminarea instalării vechi o șterge, iar macOS nu poate citi discul Fristad. Copiază-ți folderul personal pe o unitate externă sau pe alt computer, inclusiv cheile SSH și GPG, profilurile de browser și munca netrimisă. Salvează-ți lista de pachete cu `pacman -Qqe > ~/packages.txt`. Fă copie de rezervă și pentru macOS, deoarece atât eliminarea, cât și instalarea îi redimensionează discul.
 2. **Pornește-ți Mac-ul în macOS.** Oprește-l, ține apăsat butonul de alimentare până apar opțiunile de pornire și alege macOS.
-3. **Instalează Omarchy Installer** așa cum este arătat în [Instalare](#installing).
-4. **Elimină instalarea veche.** Deschide Omarchy Installer și alege Installation > Remove Omarchy. Îți arată ce va șterge și returnează spațiul către macOS. Dacă nu îți recunoaște instalarea, se oprește fără să schimbe discul. Cere ajutor în [Discord](https://discord.gg/tXFUdasqhY) în loc să ștergi partiții manual, lucru care poate șterge macOS.
-5. **Instalează Omarchy pentru Apple Silicon** cu programul de instalare.
+3. **Instalează Fristad Installer** așa cum este arătat în [Instalare](#installing).
+4. **Elimină instalarea veche.** Deschide Fristad Installer și alege Installation > Remove Fristad. Îți arată ce va șterge și returnează spațiul către macOS. Dacă nu îți recunoaște instalarea, se oprește fără să schimbe discul. Cere ajutor în [Discord](https://github.com/HuntedRaven7/Fristad/discussions) în loc să ștergi partiții manual, lucru care poate șterge macOS.
+5. **Instalează Fristad pentru Apple Silicon** cu programul de instalare.
 6. **Restaurează-ți fișierele.** Readu-ți setările bucată cu bucată, în loc să copiezi tot `~/.config` peste valorile implicite noi, deoarece setările vechi le pot suprascrie.
 
 ### Bine de știut
 
 - Pe MacBook-urile M1 și M2, trezește-l din repaus deschizând capacul sau apăsând butonul de alimentare.
-- Întrebări sau probleme: întreabă în [Discord](https://discord.gg/tXFUdasqhY)-ul nostru.
+- Întrebări sau probleme: întreabă în [Discord](https://github.com/HuntedRaven7/Fristad/discussions)-ul nostru.
 
-[README-ul programului de instalare](https://github.com/omacom/omarchy-mac-installer#readme) acoperă canalele de lansare, actualizarea programului de instalare și eliminarea Omarchy.
+[README-ul programului de instalare](https://github.com/HuntedRaven7/fristad-mac-installer#readme) acoperă canalele de lansare, actualizarea programului de instalare și eliminarea Fristad.
 
 ## Mac-uri Intel
 
-Într-un test simplu, am reușit să obținem câștiguri de performanță de 36% pe un MacBook Pro din 2019 doar instalând Omarchy.
+Într-un test simplu, am reușit să obținem câștiguri de performanță de 36% pe un MacBook Pro din 2019 doar instalând Fristad.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Instalarea Omarchy pe Mac
+### Instalarea Fristad pe Mac
 
-Omarchy acceptă în acest moment doar să fie **singurul** sistem de operare instalat. În timpul instalării, unitatea va fi ștearsă, iar MacOS nu va mai putea fi pornit.
+Fristad acceptă în acest moment doar să fie **singurul** sistem de operare instalat. În timpul instalării, unitatea va fi ștearsă, iar MacOS nu va mai putea fi pornit.
 
 Îl poți restaura totuși ulterior prin Internet Recovery, dacă vrei.
 
@@ -99,13 +99,13 @@ Programul de instalare detectează hardware-ul Mac și aplică automat corecții
 
 ### Limitări cunoscute
 
-Membrii comunității lucrează constant la soluții pentru aceste provocări, așa că, dacă acestea sunt problematice pentru tine, alătură-te #omarchy-on-other în [Discord](https://discord.gg/tXFUdasqhY)-ul nostru și vezi dacă există metode actualizate pentru rezolvarea lor.
+Membrii comunității lucrează constant la soluții pentru aceste provocări, așa că, dacă acestea sunt problematice pentru tine, alătură-te #fristad-on-other în [Discord](https://github.com/HuntedRaven7/Fristad/discussions)-ul nostru și vezi dacă există metode actualizate pentru rezolvarea lor.
 
 #### FaceTime HD Camera
 
 Driverul camerei blochează mașina dacă este încărcat când Mac-ul intră în hibernare, așa că este descărcat mai întâi. Nu poate fi descărcat în timp ce o aplicație ține camera deschisă, așa că hibernarea este anulată cu o notificare care numește aplicația: închide-o și hibernează din nou. Asta include hibernarea automată la baterie critică și suspend-then-hibernate, care este refuzată înainte să intre în suspendare. Suspendarea obișnuită este refuzată chiar de driver în timp ce camera este deschisă, fără notificare.
 
-Firmware-ul camerei este descărcat de la Apple, așa că camera funcționează numai după ce Mac-ul a fost online. Descărcarea începe la pornire și este reîncercată la fiecare 15 minute cât timp rețeaua este problema; dacă fișierul de la Apple s-a schimbat, se oprește și așteaptă o actualizare Omarchy. Dacă camera nu apare, `journalctl -u facetimehd-firmware-fetcher` spune de ce, `sudo systemctl restart facetimehd-firmware-fetcher` încearcă din nou, iar o repornire încarcă driverul dacă descărcarea s-a terminat, dar camera tot nu este acolo.
+Firmware-ul camerei este descărcat de la Apple, așa că camera funcționează numai după ce Mac-ul a fost online. Descărcarea începe la pornire și este reîncercată la fiecare 15 minute cât timp rețeaua este problema; dacă fișierul de la Apple s-a schimbat, se oprește și așteaptă o actualizare Fristad. Dacă camera nu apare, `journalctl -u facetimehd-firmware-fetcher` spune de ce, `sudo systemctl restart facetimehd-firmware-fetcher` încearcă din nou, iar o repornire încarcă driverul dacă descărcarea s-a terminat, dar camera tot nu este acolo.
 
 #### Dispozitive cu cip T1
 
@@ -150,4 +150,4 @@ I-Mac-ul de 27 de inch din 2017 nu are cip T2, așa că programul de instalare �
 - Controlul luminozității nu are niciun efect
 - Repausul blochează mașina; doar un ciclu de alimentare o mai recuperează
 
-Un patcher al comunității pentru acest model repară afișajul, sunetul și luminozitatea: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Un patcher al comunității pentru acest model repară afișajul, sunetul și luminozitatea: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

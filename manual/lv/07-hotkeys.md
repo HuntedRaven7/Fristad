@@ -8,7 +8,7 @@ Katrs karstais taustiņš atrodas plaknē, ko nosaka tā modificētāji, un katr
 
 | Plakne | Kas tur atrodas | Piemēri |
 | --- | --- | --- |
-| `Super + key` | Sistēma: logi, darbvietas, izkārtojumi un galvenās izvēlnes | `Super + Space` Omarchy izvēlne, `Super + W` aizvērt logu, `Super + F` pilnekrāns |
+| `Super + key` | Sistēma: logi, darbvietas, izkārtojumi un galvenās izvēlnes | `Super + Space` Fristad izvēlne, `Super + W` aizvērt logu, `Super + F` pilnekrāns |
 | `Super + Shift + key` | Lietotnes | `Super + Shift + B` pārlūks, `Super + Shift + E` e-pasts, `Super + Shift + N` redaktors |
 | `Super + Ctrl + key` | Paneļi un sistēmas izvēlnes | `Super + Ctrl + A` audio, `Super + Ctrl + N` tīkls, `Super + Ctrl + C` tveršanas izvēlne |
 | `Super + Ctrl + Alt + key` | Ātrās darbības un paziņojumi | `Super + Ctrl + Alt + T` rādīt laiku, `Super + Ctrl + Alt + B` akumulators, `Super + Ctrl + Alt + C` ekrānuzņēmums |
@@ -34,7 +34,7 @@ Ja noklusējums tev neder (piemēram, vēlies `Super + Shift + S` ekrānuzņēmu
 
 | Karstais taustiņš | Funkcija |
 | ----------------------- | --------------------- |
-| `Super + Space` | Omarchy izvēlne (lietotnes un viss pārējais) |
+| `Super + Space` | Fristad izvēlne (lietotnes un viss pārējais) |
 | `Super + Alt + Space` | Lietotņu režģis |
 | `Super + Escape` | Sistēmas izvēlne (miega režīms, restartēšana u.c.) |
 | `Super + Ctrl + L` | Bloķēt datoru |
@@ -121,7 +121,7 @@ Izmēru maiņai izmanto divus taustiņus pa labi no 0, lai ko tava tastatūra uz
 | `Super + Ctrl + .` | Pārkodēt multividi |
 | `Super + Shift + Ctrl + A` | Startēt noklusējuma aģentu |
 | `Power` key | Sistēmas izvēlne |
-| `Super + Shift + Copilot` key | Omarchy izvēlne |
+| `Super + Shift + Copilot` key | Fristad izvēlne |
 
 ## Regulēšana
 
@@ -187,7 +187,7 @@ Maini/pievieno saistījumus failā `~/.config/hypr/bindings.lua`.
 | `Super + V` | Ielīmēt |
 | `Super + Ctrl + V` | Starpliktuves pārvaldnieks |
 
-Parasti uz Linux tev vajag `Ctrl + Shift + C/V`, lai kopētu un ielīmētu terminālī, un `Ctrl + C/V`, lai to darītu visur citur. Šie Omarchy vienotie starpliktuves karstie taustiņi darbojas visur.
+Parasti uz Linux tev vajag `Ctrl + Shift + C/V`, lai kopētu un ielīmētu terminālī, un `Ctrl + C/V`, lai to darītu visur citur. Šie Fristad vienotie starpliktuves karstie taustiņi darbojas visur.
 
 ## Tveršana
 
@@ -209,7 +209,7 @@ Parasti uz Linux tev vajag `Ctrl + Shift + C/V`, lai kopētu un ielīmētu termi
 
 Ar ekrāna ierakstiem karstais taustiņš vispirms jautā, kādu audio vēlies, pēc tam sāk ierakstīt. Nospied to vēlreiz, lai apturētu. Detaļas skatīt sadaļā [ekrānuzņēmumi un ierakstīšana](12-screenshots-recording.md).
 
-Visas tveršanas opcijas ir pieejamas arī sadaļā _Trigger > Capture_ Omarchy izvēlnē (`Super + Space`).
+Visas tveršanas opcijas ir pieejamas arī sadaļā _Trigger > Capture_ Fristad izvēlnē (`Super + Space`).
 
 ## Paziņojumi
 
@@ -231,9 +231,9 @@ Visas tveršanas opcijas ir pieejamas arī sadaļā _Trigger > Capture_ Omarchy 
 | `Super + Backspace` | Pārslēgt loga caurspīdīgumu |
 | `Super + Ctrl + Backspace` | Pārslēgt viena loga kvadrātisko malu attiecību |
 
-Papildu fona attēli atrodas mapē `~/.config/omarchy/backgrounds/<theme name>`. Pieejams arī caur _Install > Style > Background_ Omarchy izvēlnē.
+Papildu fona attēli atrodas mapē `~/.config/fristad/backgrounds/<theme name>`. Pieejams arī caur _Install > Style > Background_ Fristad izvēlnē.
 
-Visas stila opcijas ir pieejamas arī sadaļā _Appearance_ Omarchy izvēlnē (`Super + Space`).
+Visas stila opcijas ir pieejamas arī sadaļā _Appearance_ Fristad izvēlnē (`Super + Space`).
 
 ## Pārslēgi
 
@@ -334,7 +334,7 @@ Prefiksa taustiņš ir `Ctrl + Space` (`Ctrl + B` arī darbojas). Šos saistīju
 
 ## Ghostty terminālis
 
-Ghostty termināli instalē, izmantojot _Install > Terminal_ caur Omarchy izvēlni.
+Ghostty termināli instalē, izmantojot _Install > Terminal_ caur Fristad izvēlni.
 
 | Karstais taustiņš | Funkcija |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Vari izmantot `Super + Ctrl + E`, lai parādītu pilnu emocijzīmju izvēli, kas
 | `Shift + CapsLock Space N` | Tavs vārds (kā ievadīts iestatīšanas laikā) |
 | `Shift + CapsLock Space E` | Tavs e-pasts (kā ievadīts iestatīšanas laikā) |
 
-Vari pievienot vēl savas, rediģējot `~/.XCompose`, pēc tam terminālī palaižot `omarchy restart xcompose`, lai izmaiņas tiktu uztvertas.
+Vari pievienot vēl savas, rediģējot `~/.XCompose`, pēc tam terminālī palaižot `fristad restart xcompose`, lai izmaiņas tiktu uztvertas.

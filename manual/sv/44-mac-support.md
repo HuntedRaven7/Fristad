@@ -1,10 +1,10 @@
 # Stöd för Mac
 
-## Omarchy för Apple Silicon
+## Fristad för Apple Silicon
 
-Omarchy för Apple Silicon är en officiell Omacom-lösning, först släppt med Omarchy 4.5. Den installeras bredvid macOS, och du väljer mellan de två när din Mac startar.
+Fristad för Apple Silicon är en officiell Omacom-lösning, först släppt med Fristad 4.5. Den installeras bredvid macOS, och du väljer mellan de två när din Mac startar.
 
-Fick du ett meddelande om Omarchy Mac? Gå till [Kommer du från Omarchy Mac](#coming-from-omarchy-mac).
+Fick du ett meddelande om Fristad Mac? Gå till [Kommer du från Fristad Mac](#coming-from-fristad-mac).
 
 Den körs på dessa Macar:
 
@@ -20,57 +20,57 @@ Den körs på dessa Macar:
 
 Macar med M4 och nyare stöds inte än. Stöd för M4 testas på edge-kanalen och kommer härnäst. Installationsprogrammet kontrollerar din Mac innan det ändrar något.
 
-På alla Macar med Apple Silicon, inklusive M4 och nyare, kan du köra Omarchy i en virtuell maskin med [Try Omarchy](https://github.com/omacom/try-omarchy).
+På alla Macar med Apple Silicon, inklusive M4 och nyare, kan du köra Fristad i en virtuell maskin med [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Vad du behöver
 
 - macOS 15 Sequoia eller senare, och ett administratörskonto
-- Ledigt diskutrymme för Omarchy. Installationsprogrammet föreslår en storlek och låter dig ändra den.
+- Ledigt diskutrymme för Fristad. Installationsprogrammet föreslår en storlek och låter dig ändra den.
 - En säkerhetskopia av din Mac, ström och en internetanslutning. Installationen laddar ner flera gigabyte.
 
 ### Installation
 
-Du installerar från macOS. Installera Omarchy Installer med [Homebrew](https://brew.sh):
+Du installerar från macOS. Installera Fristad Installer med [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Eller ladda ner Omarchy Installer från [omarchy.org](https://omarchy.org/#install) och öppna det.
+Eller ladda ner Fristad Installer från [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) och öppna det.
 
-Installationsprogrammet kontrollerar din Mac, visar dig planen och gör plats för Omarchy genom att krympa macOS-partitionen. macOS finns kvar på disken och ingen USB-enhet behövs. När första steget är klart guidar det dig genom att slutföra installationen i macOS Recovery: stäng av, håll ner strömbrytaren tills "Loading startup options" visas, välj Omarchy och följ stegen.
+Installationsprogrammet kontrollerar din Mac, visar dig planen och gör plats för Fristad genom att krympa macOS-partitionen. macOS finns kvar på disken och ingen USB-enhet behövs. När första steget är klart guidar det dig genom att slutföra installationen i macOS Recovery: stäng av, håll ner strömbrytaren tills "Loading startup options" visas, välj Fristad och följ stegen.
 
-Vid första starten ber Omarchy om ett lösenord som krypterar dess disk. Det finns ingen återställningsnyckel: om du glömmer lösenordet kan dina Omarchy-filer inte återställas.
+Vid första starten ber Fristad om ett lösenord som krypterar dess disk. Det finns ingen återställningsnyckel: om du glömmer lösenordet kan dina Fristad-filer inte återställas.
 
-För att växla mellan Omarchy och macOS senare stänger du av, håller sedan ner strömbrytaren tills startalternativen visas och väljer ett.
+För att växla mellan Fristad och macOS senare stänger du av, håller sedan ner strömbrytaren tills startalternativen visas och väljer ett.
 
-### Kommer du från Omarchy Mac
+### Kommer du från Fristad Mac
 
-Omarchy Mac är nu en del av Omarchy för Apple Silicon, och alla Macar som körde det stöds. Din nuvarande installation fortsätter att köras, och dess systempaket uppdateras fortfarande, men den får inga fler Omarchy-uppdateringar. Det finns ingen deadline och ingen uppgradering på plats: du säkerhetskopierar, tar bort den gamla installationen, installerar på nytt och återställer. Steg 2 till 5 sker i macOS, så öppna den här sidan på din telefon innan du startar om.
+Fristad Mac är nu en del av Fristad för Apple Silicon, och alla Macar som körde det stöds. Din nuvarande installation fortsätter att köras, och dess systempaket uppdateras fortfarande, men den får inga fler Fristad-uppdateringar. Det finns ingen deadline och ingen uppgradering på plats: du säkerhetskopierar, tar bort den gamla installationen, installerar på nytt och återställer. Steg 2 till 5 sker i macOS, så öppna den här sidan på din telefon innan du startar om.
 
-1. **Säkerhetskopiera från Omarchy, utanför Macen.** Att ta bort den gamla installationen raderar den, och macOS kan inte läsa Omarchy-disken. Kopiera din hemkatalog till en extern enhet eller en annan dator, inklusive SSH- och GPG-nycklar, webbläsarprofiler och arbete som inte har push-ats. Spara din paketlista med `pacman -Qqe > ~/packages.txt`. Säkerhetskopiera macOS också, eftersom både borttagning och installation ändrar storlek på dess disk.
+1. **Säkerhetskopiera från Fristad, utanför Macen.** Att ta bort den gamla installationen raderar den, och macOS kan inte läsa Fristad-disken. Kopiera din hemkatalog till en extern enhet eller en annan dator, inklusive SSH- och GPG-nycklar, webbläsarprofiler och arbete som inte har push-ats. Spara din paketlista med `pacman -Qqe > ~/packages.txt`. Säkerhetskopiera macOS också, eftersom både borttagning och installation ändrar storlek på dess disk.
 2. **Starta din Mac i macOS.** Stäng av, håll ner strömbrytaren tills startalternativen visas och välj macOS.
-3. **Installera Omarchy Installer** enligt beskrivningen i [Installation](#installing).
-4. **Ta bort den gamla installationen.** Öppna Omarchy Installer och välj Installation > Remove Omarchy. Den visar vad den kommer att ta bort och lämnar tillbaka utrymmet till macOS. Om den inte känner igen din installation stoppar den utan att ändra disken. Be om hjälp i [Discord](https://discord.gg/tXFUdasqhY) i stället för att ta bort partitioner för hand, vilket kan radera macOS.
-5. **Installera Omarchy för Apple Silicon** med installationsprogrammet.
+3. **Installera Fristad Installer** enligt beskrivningen i [Installation](#installing).
+4. **Ta bort den gamla installationen.** Öppna Fristad Installer och välj Installation > Remove Fristad. Den visar vad den kommer att ta bort och lämnar tillbaka utrymmet till macOS. Om den inte känner igen din installation stoppar den utan att ändra disken. Be om hjälp i [Discord](https://github.com/HuntedRaven7/Fristad/discussions) i stället för att ta bort partitioner för hand, vilket kan radera macOS.
+5. **Installera Fristad för Apple Silicon** med installationsprogrammet.
 6. **Återställ dina filer.** Ta tillbaka dina inställningar en bit i taget i stället för att kopiera hela `~/.config` över de nya standardinställningarna, eftersom gamla inställningar kan skriva över dem.
 
 ### Bra att veta
 
 - På MacBooks med M1 och M2 väcker du datorn från viloläge genom att öppna locket eller trycka på strömbrytaren.
-- Frågor eller problem: fråga i vår [Discord](https://discord.gg/tXFUdasqhY).
+- Frågor eller problem: fråga i vår [Discord](https://github.com/HuntedRaven7/Fristad/discussions).
 
-[Installationsprogrammets README](https://github.com/omacom/omarchy-mac-installer#readme) täcker releasekanaler, uppdatering av installationsprogrammet och borttagning av Omarchy.
+[Installationsprogrammets README](https://github.com/HuntedRaven7/fristad-mac-installer#readme) täcker releasekanaler, uppdatering av installationsprogrammet och borttagning av Fristad.
 
 ## Intel-Macar
 
-I ett enkelt test lyckades vi uppnå 36% bättre prestanda på en 2019 MacBook Pro bara genom att installera Omarchy.
+I ett enkelt test lyckades vi uppnå 36% bättre prestanda på en 2019 MacBook Pro bara genom att installera Fristad.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Installera Omarchy på Mac
+### Installera Fristad på Mac
 
-Omarchy stöder för närvarande bara att vara det **enda** operativsystemet som är installerat. Under installationen kommer disken att raderas och MacOS kommer inte längre att kunna startas.
+Fristad stöder för närvarande bara att vara det **enda** operativsystemet som är installerat. Under installationen kommer disken att raderas och MacOS kommer inte längre att kunna startas.
 
 Du kan ändå återställa det senare via Internet Recovery om du vill.
 
@@ -99,13 +99,13 @@ Installationsprogrammet upptäcker Mac-hårdvara och tillämpar de korrigeringar
 
 ### Kända begränsningar
 
-Medlemmar i communityn arbetar ständigt på lösningar på dessa utmaningar, så om de här är problematiska för dig, gå med i #omarchy-on-other i vår [Discord](https://discord.gg/tXFUdasqhY) och se om det finns några aktuella metoder för att lösa dem.
+Medlemmar i communityn arbetar ständigt på lösningar på dessa utmaningar, så om de här är problematiska för dig, gå med i #fristad-on-other i vår [Discord](https://github.com/HuntedRaven7/Fristad/discussions) och se om det finns några aktuella metoder för att lösa dem.
 
 #### FaceTime HD-kamera
 
 Kameradrivrutinen hänger maskinen om den är laddad när Macen går i dvala, så den avlastas först. Den kan inte avlastas medan en app har kameran öppen, så dvalan avbryts med en avisering som namnger appen: stäng den och gå i dvala igen. Det inkluderar att automatiskt gå i dvala vid kritiskt låg batterinivå, och suspend-then-hibernate, som nekas innan den går i vila. Vanlig vila nekas av drivrutinen själv medan kameran är öppen, utan någon avisering.
 
-Kamerans firmware laddas ner från Apple, så kameran fungerar först när Macen har varit online. Nedladdningen startar vid uppstart och försöker igen var 15:e minut medan nätverket är problemet; om Apples fil har ändrats stoppar den och väntar på en Omarchy-uppdatering. Om kameran inte visas talar `journalctl -u facetimehd-firmware-fetcher` om varför, `sudo systemctl restart facetimehd-firmware-fetcher` försöker igen, och en omstart laddar drivrutinen om nedladdningen är klar men kameran fortfarande inte finns där.
+Kamerans firmware laddas ner från Apple, så kameran fungerar först när Macen har varit online. Nedladdningen startar vid uppstart och försöker igen var 15:e minut medan nätverket är problemet; om Apples fil har ändrats stoppar den och väntar på en Fristad-uppdatering. Om kameran inte visas talar `journalctl -u facetimehd-firmware-fetcher` om varför, `sudo systemctl restart facetimehd-firmware-fetcher` försöker igen, och en omstart laddar drivrutinen om nedladdningen är klar men kameran fortfarande inte finns där.
 
 #### Enheter med T1-chip
 
@@ -150,4 +150,4 @@ På dessa modeller ställer installationsprogrammet automatiskt in den patchade 
 - Ljusstyrkeregleringen har ingen effekt
 - Viloläge hänger maskinen; den återhämtar sig bara efter en strömcykel
 
-En patcher från communityn för den här modellen fixar skärmen, ljudet och ljusstyrkan: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+En patcher från communityn för den här modellen fixar skärmen, ljudet och ljusstyrkan: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

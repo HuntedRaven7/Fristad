@@ -1,12 +1,12 @@
 # Wenn du von Mac oder Windows kommst
 
-Wenn du Jahre mit macOS oder Windows verbracht hast, kennen deine Finger hundert Dinge, von denen dein Gehirn vergessen hat, dass es sie je gelernt hat. Dieses Kapitel ist die Übersetzungsschicht: wohin diese Instinkte in Omarchy führen. Die Funktionen selbst werden an anderer Stelle ausführlich behandelt — dies ist nur die Landkarte.
+Wenn du Jahre mit macOS oder Windows verbracht hast, kennen deine Finger hundert Dinge, von denen dein Gehirn vergessen hat, dass es sie je gelernt hat. Dieses Kapitel ist die Übersetzungsschicht: wohin diese Instinkte in Fristad führen. Die Funktionen selbst werden an anderer Stelle ausführlich behandelt — dies ist nur die Landkarte.
 
 ### Super ist das Zentrum von allem
 
-Dein gesamtes Muskelgedächtnis rund um Cmd oder die Windows-Taste überträgt sich auf eine Taste: Super. Das ist die Windows-Taste auf einer PC-Tastatur, und sie ist der Anker für fast jeden Hotkey in Omarchy.
+Dein gesamtes Muskelgedächtnis rund um Cmd oder die Windows-Taste überträgt sich auf eine Taste: Super. Das ist die Windows-Taste auf einer PC-Tastatur, und sie ist der Anker für fast jeden Hotkey in Fristad.
 
-Dein Reflex für Spotlight oder Raycast oder das Startmenü wird zu `Super + Space`. Das öffnet das Omarchy-Menü, das Apps startet, Einstellungen ändert, Software installiert, den Bildschirm aufnimmt — so ziemlich alles. Fange einfach an zu tippen, um zu filtern. `Super + Alt + Space` zeigt jede App in einem Raster, so wie es Launchpad tut. Siehe [Navigation](04-navigation.md).
+Dein Reflex für Spotlight oder Raycast oder das Startmenü wird zu `Super + Space`. Das öffnet das Fristad-Menü, das Apps startet, Einstellungen ändert, Software installiert, den Bildschirm aufnimmt — so ziemlich alles. Fange einfach an zu tippen, um zu filtern. `Super + Alt + Space` zeigt jede App in einem Raster, so wie es Launchpad tut. Siehe [Navigation](04-navigation.md).
 
 ### Keine Desktop-Symbole, und das Dock bleibt aus dem Weg
 
@@ -22,20 +22,20 @@ Workspaces werden sich vertraut anfühlen: Sie sind wie macOS Spaces oder virtue
 
 ### Kopieren und Einfügen funktionieren einfach
 
-Am Mac hattest du überall Cmd + C. Unter Windows hattest du überall Ctrl + C — außer im Terminal, wo es dein Programm beendet. Omarchy gibt dir `Super + C`, `Super + X` und `Super + V`, und sie funktionieren überall, auch im Terminal. Kein separater Reflex, den du für die Shell lernen musst.
+Am Mac hattest du überall Cmd + C. Unter Windows hattest du überall Ctrl + C — außer im Terminal, wo es dein Programm beendet. Fristad gibt dir `Super + C`, `Super + X` und `Super + V`, und sie funktionieren überall, auch im Terminal. Kein separater Reflex, den du für die Shell lernen musst.
 
 Windows-Leute: Euer Win + V-Verlauf der Zwischenablage liegt auf `Super + Ctrl + V`, und er speichert Bilder ebenso wie Text. Siehe [einheitliche Zwischenablage & Verlauf](08-unified-clipboard-history.md).
 
 ### Die Übersetzungstabelle
 
-| Du greifst zu | In Omarchy |
+| Du greifst zu | In Fristad |
 | ------------- | ---------- |
-| Spotlight / Raycast / Startmenü | `Super + Space` — das Omarchy-Menü |
+| Spotlight / Raycast / Startmenü | `Super + Space` — das Fristad-Menü |
 | AirDrop | LocalSend, über `Super + Ctrl + S` — siehe [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` oder `Print Screen` — siehe [Screenshots & Aufnahme](12-screenshots-recording.md) |
 | Notification Center | Benachrichtigungsverlauf auf `Super + Shift + Alt + ,` |
 | Time Machine (für das System) | Automatische [System-Snapshots](47-system-snapshots.md) bei jedem Update |
-| App Store / ein Installationsprogramm herunterladen | _Install_ im Menü, oder `omarchy pkg add` — siehe [andere Pakete](29-other-packages.md) |
+| App Store / ein Installationsprogramm herunterladen | _Install_ im Menü, oder `fristad pkg add` — siehe [andere Pakete](29-other-packages.md) |
 | Systemeinstellungen / Systemsteuerung | _Setup_ im Menü, das schlichte Konfigurationsdateien bearbeitet — siehe [Dotfiles](31-dotfiles.md) |
 | Finder / Datei-Explorer | Files, auf `Super + Shift + F` — siehe [GUIs](22-guis.md) |
 | Safari / Edge | Google Chrome auf `Super + Shift + Return`; wähle einen anderen unter _Setup > Defaults > Browser_ — siehe [Browser](23-browsers.md) |
@@ -46,7 +46,7 @@ Windows-Leute: Euer Win + V-Verlauf der Zwischenablage liegt auf `Super + Ctrl +
 
 Viele Einstellungen leben in Textdateien, die du bearbeitest, nicht in Panels, durch die du dich klickst. Das klingt primitiv, bis dir klar wird, dass es bedeutet, dass jede Anpassung gesehen, auf deine nächste Maschine kopiert und in Versionskontrolle abgelegt werden kann. Das _Setup_-Menü bringt dich direkt in die richtige Datei und startet neu, was neu gestartet werden muss, wenn du fertig bist.
 
-Updates kommen über einen einzigen Befehl — _Update > Omarchy_ — der Omarchy selbst und jedes Paket auf dem System aktualisiert und vorher einen Snapshot erstellt. Keine Updater pro App, die dich zu zufälligen Zeiten nerven. Siehe [Updates](30-updates.md).
+Updates kommen über einen einzigen Befehl — _Update > Fristad_ — der Fristad selbst und jedes Paket auf dem System aktualisiert und vorher einen Snapshot erstellt. Keine Updater pro App, die dich zu zufälligen Zeiten nerven. Siehe [Updates](30-updates.md).
 
 Software kommt aus einem Paketmanager, nicht aus heruntergeladenen Installationsprogrammen.
 
@@ -54,7 +54,7 @@ Und wenn du ein Fenster schließt, beendet sich die App tatsächlich. Es gibt ke
 
 ### Auf Mac-Hardware
 
-Omarchy läuft gut auf Intel Macs und auf M1-, M2- und M3-Macs mit Omarchy for Apple Silicon. Siehe [Mac-Unterstützung](44-mac-support.md). Und die Tastatur ist freundlich zu dir: Omarchy belegt nichts um, und Linux behandelt die Command-Taste als Super, also sitzt Super genau dort, wo Cmd immer war. Dein Daumen wird den Umzug nicht bemerken.
+Fristad läuft gut auf Intel Macs und auf M1-, M2- und M3-Macs mit Fristad for Apple Silicon. Siehe [Mac-Unterstützung](44-mac-support.md). Und die Tastatur ist freundlich zu dir: Fristad belegt nichts um, und Linux behandelt die Command-Taste als Super, also sitzt Super genau dort, wo Cmd immer war. Dein Daumen wird den Umzug nicht bemerken.
 
 ### Gib ihm zwei Wochen
 

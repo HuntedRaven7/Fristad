@@ -1,3 +1,3 @@
 echo "Use theme intros from the external package"
 
-omarchy-pkg-add omarchy-themes-intros
+fristad-pkg-add fristad-themes-intros

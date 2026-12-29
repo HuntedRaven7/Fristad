@@ -1,8 +1,8 @@
 # Valvomattomat asennukset
 
-Omarchy ISO voi asentaa itsensä niin, ettei kukaan ole näppäimistön ääressä. Jos asennusohjelma löytää toisen aseman, jonka nimiö on `cidata` ja jolla on sen määritystiedostot, se kopioi ne talteen, ohittaa ohjatun asennuksen kokonaan ja käynnistyy uudestaan valmiiseen järjestelmään omatoimisesti. Ei erityistä ISO-koontiversiota, ei ylimääräistä kohtaa käynnistysvalikossa — ilman tällaista asemaa mikään ei muutu ja saat normaalin ohjatun asennuksen.
+Fristad ISO voi asentaa itsensä niin, ettei kukaan ole näppäimistön ääressä. Jos asennusohjelma löytää toisen aseman, jonka nimiö on `cidata` ja jolla on sen määritystiedostot, se kopioi ne talteen, ohittaa ohjatun asennuksen kokonaan ja käynnistyy uudestaan valmiiseen järjestelmään omatoimisesti. Ei erityistä ISO-koontiversiota, ei ylimääräistä kohtaa käynnistysvalikossa — ilman tällaista asemaa mikään ei muutu ja saat normaalin ohjatun asennuksen.
 
-Tämän ansiosta Omarchy sopii erinomaisesti pohjalevykuvaksi kertakäyttöisiin kehitysympäristöihin: luo VM Proxmoxissa tai Packerilla, käynnistä se, kirjoita levyn salasana kerran sen käynnistyttyä uudelleen ja kirjaudu sisään SSH:lla. `cidata` on cloud-initin `NoCloud`-nimiö, joten kaikki yleiset virtualisointityökalut osaavat jo liittää tällaisen aseman.
+Tämän ansiosta Fristad sopii erinomaisesti pohjalevykuvaksi kertakäyttöisiin kehitysympäristöihin: luo VM Proxmoxissa tai Packerilla, käynnistä se, kirjoita levyn salasana kerran sen käynnistyttyä uudelleen ja kirjaudu sisään SSH:lla. `cidata` on cloud-initin `NoCloud`-nimiö, joten kaikki yleiset virtualisointityökalut osaavat jo liittää tällaisen aseman.
 
 ## Määritystiedostot
 
@@ -17,13 +17,13 @@ Tiedostot ovat täsmälleen samoja, jotka asennusohjelman oma ohjattu toiminto k
 
 Luo salasanan tiiviste tiedostoa `user_credentials.json` varten komennolla `openssl passwd -6 "yourpassword"`.
 
-Git-commiteissa käytettävät nimi ja sähköpostiosoite eivät kuulu asennukseen. Aseta ne, kun kone on käynnissä, esimerkiksi SSH:n kautta komennolla `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Git-commiteissa käytettävät nimi ja sähköpostiosoite eivät kuulu asennukseen. Aseta ne, kun kone on käynnissä, esimerkiksi SSH:n kautta komennolla `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Voit myös laittaa tiedoston `user_credentials.json` tilalle tyhjän tiedoston nimeltä `defer-provisioning`. Se ajaa saman [toiselle omistajalle valmisteltavan asennuksen](02-getting-started.md), jonka voit käynnistää vuorovaikutteisesti: kone asennetaan ilman henkilökohtaisia tietoja, ja se, joka käynnistää sen ensimmäisenä, valitsee näppäimistönsä ja luo käyttäjänsä. Tämä on tila levykuvia tekeville koneille, joissa asemalla ei pidä olla kenenkään tunnistetietoja lainkaan.
 
 ## SSH-käyttö
 
-Kun `authorized_keys` on mukana, asennus määrittää avaimet käyttäjän tiedostoksi `~/.ssh/authorized_keys`, ottaa `sshd`:n käyttöön ja avaa sille palomuurin. (Tavallisessa Omarchy-asennuksessa openssh tulee mukana, mutta palvelu on pois käytöstä ja portti suljettu, joten valvomaton kone olisi muuten tavoittamattomissa.) Asennus lisää vain avaimesi — se ei löysennä mitään muuta SSH-daemonin todennusasetuksista.
+Kun `authorized_keys` on mukana, asennus määrittää avaimet käyttäjän tiedostoksi `~/.ssh/authorized_keys`, ottaa `sshd`:n käyttöön ja avaa sille palomuurin. (Tavallisessa Fristad-asennuksessa openssh tulee mukana, mutta palvelu on pois käytöstä ja portti suljettu, joten valvomaton kone olisi muuten tavoittamattomissa.) Asennus lisää vain avaimesi — se ei löysennä mitään muuta SSH-daemonin todennusasetuksista.
 
 Kun `tailscale_authkey` on mukana, kone liittyy sen sijaan tailnetiisi ensimmäisellä käynnistyksellä: Tailscale asennetaan ISOn mukana tulevista paketeista, palomuuri sallii tailnet-liitännän, ja taustatyö suorittaa liittymisen heti, kun koneella todella on verkkoyhteys, ja yrittää uudelleen, kunnes se onnistuu. Käytä uudelleenkäytettävää, valmiiksi valtuutettua avainta, jotta yksi asemakuva voi palvella monia koneita.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Liitä se sitten VM:ään Omarchy ISOn rinnalle. Tässä on täydellinen Proxmox-esimerkki:
+Liitä se sitten VM:ään Fristad ISOn rinnalle. Tässä on täydellinen Proxmox-esimerkki:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

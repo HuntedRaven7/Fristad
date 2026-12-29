@@ -10,7 +10,7 @@ Karten bieten das an, was sie mitbringen: _Code kopieren_ für Verifizierungscod
 
 `Super + ,` schließt die neueste Benachrichtigung oder öffnet das, worauf sie zeigt, wenn sie das anbietet, `Super + Alt + ,` schließt nur die letzte, `Super + Shift + ,` schließt sie alle, und `Super + Shift + Alt + ,` öffnet den Verlauf. Um sie ohne Maus zu nutzen, drücke `Super + Ctrl + ,`. Die neueste Benachrichtigung wird ausgewählt und ihre Buttons nummeriert: Drücke eine Zahl, um einen zu nutzen, `Enter`, um die Benachrichtigung anzuklicken, `↑` und `↓`, um zwischen Benachrichtigungen zu wechseln, `Delete`, um eine zu schließen, und `Esc`, um die Tastatur wieder freizugeben. Nach ein paar Sekunden ohne Eingabe wird sie auch von selbst wieder freigegeben.
 
-Das Stummschalten von Benachrichtigungen hält sie zurück, außer Omarchys eigenen Bestätigungen, Notfallwarnungen und Verifizierungscodes, um die du gerade erst gebeten hast. Hole die letzten paar mit `Super + Shift + Alt + ,` wieder auf den Bildschirm, zurückgehalten oder nicht. Der Verlauf wird einen Tag lang aufbewahrt.
+Das Stummschalten von Benachrichtigungen hält sie zurück, außer Fristads eigenen Bestätigungen, Notfallwarnungen und Verifizierungscodes, um die du gerade erst gebeten hast. Hole die letzten paar mit `Super + Shift + Alt + ,` wieder auf den Bildschirm, zurückgehalten oder nicht. Der Verlauf wird einen Tag lang aufbewahrt.
 
 ## Hotkey-Hinweise
 
@@ -26,9 +26,9 @@ Das Stummschalten von Benachrichtigungen hält sie zurück, außer Omarchys eige
 
  ![notice-weather](images/notice-weather.webp)
 
-Der Standort wird anhand deiner IP-Adresse ermittelt, was meist nah genug dran ist, aber nicht immer. Du kannst ihn mit `omarchy weather location --set Malibu` festlegen oder es mit Koordinaten genau machen: `omarchy weather location --set Malibu 34.0259,-118.7798`. Führe `omarchy weather location` allein aus, um zu sehen, wo es dich vermutet, und `--clear`, um zur automatischen Erkennung zurückzukehren.
+Der Standort wird anhand deiner IP-Adresse ermittelt, was meist nah genug dran ist, aber nicht immer. Du kannst ihn mit `fristad weather location --set Malibu` festlegen oder es mit Koordinaten genau machen: `fristad weather location --set Malibu 34.0259,-118.7798`. Führe `fristad weather location` allein aus, um zu sehen, wo es dich vermutet, und `--clear`, um zur automatischen Erkennung zurückzukehren.
 
-Einheiten richten sich nach dem Land des festgelegten Ortes, wenn eines gespeichert ist, und wenn du einen Suchvorschlag auswählst, wird dessen Land für dich gespeichert. Über die CLI gibst du einen zweibuchstabigen Code an: `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` behält Melbourne auch auf einer `en_US`-Sitzung in °C, selbst wenn wttr.in nicht verfügbar ist. Ohne gespeichertes Land richten sich die Einheiten nach dem von wttr.in gemeldeten Land und dann nach dem Locale der Sitzung.
+Einheiten richten sich nach dem Land des festgelegten Ortes, wenn eines gespeichert ist, und wenn du einen Suchvorschlag auswählst, wird dessen Land für dich gespeichert. Über die CLI gibst du einen zweibuchstabigen Code an: `fristad weather location --set Melbourne -37.8136,144.9631 --country AU` behält Melbourne auch auf einer `en_US`-Sitzung in °C, selbst wenn wttr.in nicht verfügbar ist. Ohne gespeichertes Land richten sich die Einheiten nach dem von wttr.in gemeldeten Land und dann nach dem Locale der Sitzung.
 
 ### Akku
 

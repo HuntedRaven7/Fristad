@@ -8,7 +8,7 @@ Cada drecera es troba en un pla, definit pels seus modificadors, i cada pla té 
 
 | Pla | Què hi ha | Exemples |
 | --- | --- | --- |
-| `Super + key` | El sistema: finestres, espais de treball, disposicions i menús principals | `Super + Space` menú d'Omarchy, `Super + W` tanca la finestra, `Super + F` pantalla completa |
+| `Super + key` | El sistema: finestres, espais de treball, disposicions i menús principals | `Super + Space` menú d'Fristad, `Super + W` tanca la finestra, `Super + F` pantalla completa |
 | `Super + Shift + key` | Aplicacions | `Super + Shift + B` navegador, `Super + Shift + E` correu electrònic, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Panells i menús del sistema | `Super + Ctrl + A` àudio, `Super + Ctrl + N` xarxa, `Super + Ctrl + C` menú de captura |
 | `Super + Ctrl + Alt + key` | Accions ràpides i avisos | `Super + Ctrl + Alt + T` mostra l'hora, `Super + Ctrl + Alt + B` bateria, `Super + Ctrl + Alt + C` captura de pantalla |
@@ -34,7 +34,7 @@ Si una drecera per defecte no et va bé (posem que vols `Super + Shift + S` per 
 
 | Drecera                  | Funció              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menú d'Omarchy (aplicacions i tota la resta)    |
+| `Super + Space`           | Menú d'Fristad (aplicacions i tota la resta)    |
 | `Super + Alt + Space` | Graella d'aplicacions |
 | `Super + Escape` | Menú del sistema (suspèn, reinicia, etc.)  |
 | `Super + Ctrl + L` | Bloqueja l'ordinador |
@@ -121,7 +121,7 @@ El redimensionament fa servir les dues tecles a la dreta del 0, sigui el que sig
 | `Super + Ctrl + .` | Transcodifica contingut multimèdia |
 | `Super + Shift + Ctrl + A` | Inicia el teu agent per defecte |
 | Tecla `Power` | Menú del sistema |
-| Tecla `Super + Shift + Copilot` | Menú d'Omarchy |
+| Tecla `Super + Shift + Copilot` | Menú d'Fristad |
 
 ## Ajustos
 
@@ -187,7 +187,7 @@ Canvia/afegeix assignacions a `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Enganxa    |
 | `Super + Ctrl + V`           | Gestor del porta-retalls    |
 
-Normalment a Linux, necessites `Ctrl + Shift + C/V` per copiar i enganxar al terminal i `Ctrl + C/V` per fer-ho a tot arreu. Aquestes dreceres unificades del porta-retalls d'Omarchy funcionen a tot arreu.
+Normalment a Linux, necessites `Ctrl + Shift + C/V` per copiar i enganxar al terminal i `Ctrl + C/V` per fer-ho a tot arreu. Aquestes dreceres unificades del porta-retalls d'Fristad funcionen a tot arreu.
 
 ## Captura
 
@@ -209,7 +209,7 @@ Normalment a Linux, necessites `Ctrl + Shift + C/V` per copiar i enganxar al ter
 
 Amb els enregistraments de pantalla, la drecera primer pregunta quin àudio vols, després comença a enregistrar. Torna-hi a prémer per aturar-lo. Consulta [captures de pantalla i enregistrament](12-screenshots-recording.md) per als detalls.
 
-Totes les opcions de captura també són accessibles sota _Trigger > Capture_ al menú d'Omarchy (`Super + Space`).
+Totes les opcions de captura també són accessibles sota _Trigger > Capture_ al menú d'Fristad (`Super + Space`).
 
 ## Notificacions
 
@@ -231,9 +231,9 @@ Totes les opcions de captura també són accessibles sota _Trigger > Capture_ al
 | `Super + Backspace` | Activa o desactiva la transparència en una finestra |
 | `Super + Ctrl + Backspace` | Activa o desactiva la relació d'aspecte quadrada d'una sola finestra |
 
-Les imatges de fons addicionals són a `~/.config/omarchy/backgrounds/<theme name>`. També disponibles mitjançant _Install > Style > Background_ al menú d'Omarchy.
+Les imatges de fons addicionals són a `~/.config/fristad/backgrounds/<theme name>`. També disponibles mitjançant _Install > Style > Background_ al menú d'Fristad.
 
-Totes les opcions d'estil també són accessibles sota _Appearance_ al menú d'Omarchy (`Super + Space`).
+Totes les opcions d'estil també són accessibles sota _Appearance_ al menú d'Fristad (`Super + Space`).
 
 ## Commutadors
 
@@ -334,7 +334,7 @@ Aquestes funcions s'han d'executar dins d'una sessió de Tmux.
 
 ## Terminal Ghostty
 
-El terminal Ghostty s'instal·la mitjançant _Install > Terminal_ a través del menú d'Omarchy.
+El terminal Ghostty s'instal·la mitjançant _Install > Terminal_ a través del menú d'Fristad.
 
 | Drecera                  | Funció              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Pots fer servir `Super + Ctrl + E` per mostrar un selector d'emojis complet que 
 | `Shift + CapsLock Space N` | El teu nom (tal com el vas introduir durant la configuració)  |
 | `Shift + CapsLock Space E` | El teu correu electrònic (tal com el vas introduir durant la configuració)  |
 
-Pots afegir-ne més de teves editant `~/.XCompose`, després executant `omarchy restart xcompose` al terminal perquè els canvis es recullin.
+Pots afegir-ne més de teves editant `~/.XCompose`, després executant `fristad restart xcompose` al terminal perquè els canvis es recullin.

@@ -23,16 +23,16 @@ cat >"$test_tmp/bin/runuser" <<'SH'
 shift 3
 exec "$@"
 SH
-cat >"$test_tmp/bin/omarchy-notification-send" <<'SH'
+cat >"$test_tmp/bin/fristad-notification-send" <<'SH'
 #!/bin/bash
-printf '%s|%s|%s\n' "$2" "$3" "$OMARCHY_PATH" >>"$NOTIFY_LOG"
+printf '%s|%s|%s\n' "$2" "$3" "$FRISTAD_PATH" >>"$NOTIFY_LOG"
 SH
-chmod +x "$test_tmp/bin/modprobe" "$test_tmp/bin/loginctl" "$test_tmp/bin/runuser" "$test_tmp/bin/omarchy-notification-send"
+chmod +x "$test_tmp/bin/modprobe" "$test_tmp/bin/loginctl" "$test_tmp/bin/runuser" "$test_tmp/bin/fristad-notification-send"
 
 sleep_hook() {
   PATH="$test_tmp/bin:$ROOT/bin:$PATH" MODPROBE_LOG="$test_tmp/modprobe.log" NOTIFY_LOG="$test_tmp/notify.log" \
-    OMARCHY_BRCMFMAC_MODULE="$test_tmp/module" OMARCHY_BRCMFMAC_RUN="$test_tmp/run" \
-    "$ROOT/bin/omarchy-system-sleep-brcmfmac" "$@"
+    FRISTAD_BRCMFMAC_MODULE="$test_tmp/module" FRISTAD_BRCMFMAC_RUN="$test_tmp/run" \
+    "$ROOT/bin/fristad-system-sleep-brcmfmac" "$@"
 }
 
 : >"$test_tmp/modprobe.log"
@@ -75,7 +75,7 @@ grep -q "^critical|$title|" "$test_tmp/notify.log" ||
 pass "the person at the seat is told why, from the catalog"
 
 : >"$test_tmp/notify.log"
-SEAT_USER=$(id -un) MODPROBE_FAIL=1 env -u OMARCHY_PATH bash -c "$(declare -f sleep_hook); test_tmp='$test_tmp' ROOT='$ROOT' sleep_hook pre" 2>/dev/null || true
-[[ $(cut -d'|' -f3 "$test_tmp/notify.log") == /usr/share/omarchy ]] ||
-  fail "a system service's notice finds the catalogs without OMARCHY_PATH" "$(cat "$test_tmp/notify.log")"
-pass "a system service's notice finds the catalogs without OMARCHY_PATH"
+SEAT_USER=$(id -un) MODPROBE_FAIL=1 env -u FRISTAD_PATH bash -c "$(declare -f sleep_hook); test_tmp='$test_tmp' ROOT='$ROOT' sleep_hook pre" 2>/dev/null || true
+[[ $(cut -d'|' -f3 "$test_tmp/notify.log") == /usr/share/fristad ]] ||
+  fail "a system service's notice finds the catalogs without FRISTAD_PATH" "$(cat "$test_tmp/notify.log")"
+pass "a system service's notice finds the catalogs without FRISTAD_PATH"

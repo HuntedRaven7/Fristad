@@ -1,14 +1,14 @@
 # Górny pasek
 
-Pasek wzdłuż górnej krawędzi ekranu to pasek Omarchy. To nie jest doczepiony na siłę pasek stanu, lecz część powłoki Omarchy, jednego długo działającego procesu Quickshell, który rysuje też menu, powiadomienia, wyskakujące okna OSD i ekran blokady. Dlatego idealnie pasuje motywem do całej reszty i dlatego panel otwiera się natychmiast, zamiast uruchamiać nową aplikację.
+Pasek wzdłuż górnej krawędzi ekranu to pasek Fristad. To nie jest doczepiony na siłę pasek stanu, lecz część powłoki Fristad, jednego długo działającego procesu Quickshell, który rysuje też menu, powiadomienia, wyskakujące okna OSD i ekran blokady. Dlatego idealnie pasuje motywem do całej reszty i dlatego panel otwiera się natychmiast, zamiast uruchamiać nową aplikację.
 
 To także jedyny element pulpitu, który jest zawsze na ekranie, więc warto wiedzieć, co robią te wszystkie małe glify.
 
 ## Co znajduje się na nim domyślnie
 
-Pasek ma trzy sekcje. Po lewej znajduje się logo Omarchy (program uruchamiający menu) oraz wskaźniki obszarów roboczych. W środku znajdują się wskaźniki stanu, zegar, Elsewhen (zegar świata), pogoda oraz znaczek aktualizacji Omarchy. Po prawej: zasobnik systemowy, układ klawiatury (gdy skonfigurowano więcej niż jeden układ lub metodę wprowadzania), agenty, bluetooth, sieć, dźwięk, ekran i zasilanie.
+Pasek ma trzy sekcje. Po lewej znajduje się logo Fristad (program uruchamiający menu) oraz wskaźniki obszarów roboczych. W środku znajdują się wskaźniki stanu, zegar, Elsewhen (zegar świata), pogoda oraz znaczek aktualizacji Fristad. Po prawej: zasobnik systemowy, układ klawiatury (gdy skonfigurowano więcej niż jeden układ lub metodę wprowadzania), agenty, bluetooth, sieć, dźwięk, ekran i zasilanie.
 
-Kilka z nich pojawia się tylko wtedy, gdy ma coś do powiedzenia. Układ klawiatury pojawia się tylko wtedy, gdy skonfigurowałeś więcej niż jeden układ lub metodę wprowadzania. Znaczek aktualizacji pojawia się tylko wtedy, gdy czeka aktualizacja Omarchy.
+Kilka z nich pojawia się tylko wtedy, gdy ma coś do powiedzenia. Układ klawiatury pojawia się tylko wtedy, gdy skonfigurowałeś więcej niż jeden układ lub metodę wprowadzania. Znaczek aktualizacji pojawia się tylko wtedy, gdy czeka aktualizacja Fristad.
 
 ## Klikanie
 
@@ -16,7 +16,7 @@ Prawie każdy widżet robi coś po kliknięciu lewym, prawym i środkowym przyci
 
 | Widżet | Lewy | Prawy | Środkowy / przewijanie |
 | --- | --- | --- | --- |
-| Menu | Menu Omarchy | Nowy terminal | — |
+| Menu | Menu Fristad | Nowy terminal | — |
 | Obszary robocze | Przejdź do tego obszaru roboczego na tym monitorze | — | Przewijanie: następny/poprzedni obszar roboczy |
 | Zegar | Wyskakujące okno kalendarza | Przełączaj format etykiety | Środkowy: wybór strefy czasowej |
 | Zegar świata | Panel zegara świata | Odśwież | Środkowy: odśwież |
@@ -30,7 +30,7 @@ Prawie każdy widżet robi coś po kliknięciu lewym, prawym i środkowym przyci
 | Media | Odtwarzaj/wstrzymaj | Wyskakujące okno okładki | Środkowy: następny · przewijanie: poprzedni/następny |
 | Agenty | Panel agentów | Uruchom swojego agenta | Środkowy: odśwież zużycie |
 | Zasobnik | Najedź, aby odsłonić szufladę | Kliknij prawym przyciskiem szewron, aby zarządzać | — |
-| Aktualizacja Omarchy | Uruchom aktualizację | — | — |
+| Aktualizacja Fristad | Uruchom aktualizację | — | — |
 
 Nie wszystko z tej tabeli znajduje się domyślnie na Twoim pasku. Widżet mediów (MPRIS „teraz odtwarzane”, z przewijanym utworem i wykonawcą) oraz widżet mikrofonu są wbudowane, ale domyślnie wyłączone — dodaj je, jeśli chcesz, tak jak opisano poniżej.
 
@@ -68,7 +68,7 @@ Każdy panel obsługuje klawiaturę równie dobrze jak mysz: strzałki poruszaj�
 
 Dwa kolejne widżety pojawiają się na pasku dopiero po zainstalowaniu odpowiedniej usługi z **Instalacja → Usługa** i oba warto znać, ponieważ robią więcej niż tylko zgłaszają stan.
 
-Panel **Tailscale** łączy i rozłącza tailnet, przełącza między kontami i wybiera węzeł wyjściowy (na tej liście pojawiają się zarówno Twoje własne maszyny, jak i regiony Mullvad). Przegląda też Twoje maszyny — a gdy jedna jest zaznaczona, `s` wysyła do niej pliki przez Taildrop, co jest najszybszym sposobem przeniesienia pliku na telefon lub inny laptop. `c` kopiuje adres IP maszyny, `n` jej nazwę, a `d` jej pełną nazwę DNS. W każdym wierszu maszyny jest też przycisk wysyłania, jeśli wolisz kliknąć. To samo z terminala to `omarchy tailscale send <machine> [file...]`.
+Panel **Tailscale** łączy i rozłącza tailnet, przełącza między kontami i wybiera węzeł wyjściowy (na tej liście pojawiają się zarówno Twoje własne maszyny, jak i regiony Mullvad). Przegląda też Twoje maszyny — a gdy jedna jest zaznaczona, `s` wysyła do niej pliki przez Taildrop, co jest najszybszym sposobem przeniesienia pliku na telefon lub inny laptop. `c` kopiuje adres IP maszyny, `n` jej nazwę, a `d` jej pełną nazwę DNS. W każdym wierszu maszyny jest też przycisk wysyłania, jeśli wolisz kliknąć. To samo z terminala to `fristad tailscale send <machine> [file...]`.
 
 Panel **Dropbox** obsługuje logowanie, pokazuje, ile miejsca wykorzystałeś, i wyświetla listę ostatnio zsynchronizowanych plików.
 
@@ -95,19 +95,19 @@ Jeśli wolisz wybierać z menu, **Wygląd → Pasek menu** zawiera pozycję, a *
 Te same rzeczy mają polecenia, a to jest to, czego potrzebujesz do konfiguracji [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Aby całkowicie dodać lub usunąć widżet, użyj poleceń wtyczek. `omarchy plugin list` wypisuje każdy widżet znany powłoce wraz z jego id, a następnie:
+Aby całkowicie dodać lub usunąć widżet, użyj poleceń wtyczek. `fristad plugin list` wypisuje każdy widżet znany powłoce wraz z jego id, a następnie:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Ukrywanie paska
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Plik konfiguracyjny
 
-Wszystko to jest przechowywane w `~/.config/omarchy/shell.json`, pod kluczem `bar`. Oto przycięta wersja:
+Wszystko to jest przechowywane w `~/.config/fristad/shell.json`, pod kluczem `bar`. Oto przycięta wersja:
 
 ```json
 {
@@ -125,20 +125,20 @@ Wszystko to jest przechowywane w `~/.config/omarchy/shell.json`, pod kluczem `ba
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Każdy widżet to jeden wpis w jednej z pięciu tablic układu, a jego ustawienia znajdują się w wierszu tego wpisu — nie ma osobnego pliku ustawień ani podobiektu `config`. `format`, `formatAlt` (to, do czego przełącza kliknięcie prawym przyciskiem) i `verticalFormat` zegara znajdują się właśnie tam w `{ "id": "omarchy.clock" }`.
+Każdy widżet to jeden wpis w jednej z pięciu tablic układu, a jego ustawienia znajdują się w wierszu tego wpisu — nie ma osobnego pliku ustawień ani podobiektu `config`. `format`, `formatAlt` (to, do czego przełącza kliknięcie prawym przyciskiem) i `verticalFormat` zegara znajdują się właśnie tam w `{ "id": "fristad.clock" }`.
 
 `center` to pudełko na środku paska: wszystko w nim jest wyśrodkowane na ekranie jako jedna grupa. `centerBegin` i `centerEnd` wiszą po obu stronach pudełka, dzięki czemu zegar pozostaje dokładnie na środku, nawet gdy pogoda i znaczek aktualizacji pojawiają się i znikają. Umieść więcej niż jeden widżet w `center`, a będą wyśrodkowane razem; zostaw je puste, a `centerBegin` i `centerEnd` spotkają się na środku paska.
 
-Jedna zasada, którą warto sobie przyswoić: **gdy masz już własny `shell.json`, jest on kanoniczny**. Dopóki niczego nie dostosujesz, powłoka odczytuje domyślny plik Omarchy. W chwili, gdy przeciągniesz widżet, uruchomisz `omarchy bar` lub sam edytujesz plik, jest on Twój — nie ma głębokiego scalania, więc nowe domyślne widżety w przyszłych wydaniach Omarchy nie pojawią się automatycznie na Twoim pasku. `omarchy bar defaults` przywraca dostarczony układ zawsze, gdy chcesz zacząć od czystej kartki.
+Jedna zasada, którą warto sobie przyswoić: **gdy masz już własny `shell.json`, jest on kanoniczny**. Dopóki niczego nie dostosujesz, powłoka odczytuje domyślny plik Fristad. W chwili, gdy przeciągniesz widżet, uruchomisz `fristad bar` lub sam edytujesz plik, jest on Twój — nie ma głębokiego scalania, więc nowe domyślne widżety w przyszłych wydaniach Fristad nie pojawią się automatycznie na Twoim pasku. `fristad bar defaults` przywraca dostarczony układ zawsze, gdy chcesz zacząć od czystej kartki.
 
 Ten sam plik przechowuje też czasy bezczynności na najwyższym poziomie, poza kluczem `bar`: `idle.screensaver` i `idle.lock`, oba w sekundach od przejścia w stan bezczynności. Domyślny wygaszacz ekranu włącza się więc po 150 sekundach, a blokada po 300.

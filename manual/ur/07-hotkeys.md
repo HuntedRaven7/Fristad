@@ -8,7 +8,7 @@
 
 | سطح | وہاں کیا ہوتا ہے | مثالیں |
 | --- | --- | --- |
-| `Super + key` | سسٹم: ونڈوز، ورک اسپیسز، لے آؤٹس، اور بنیادی مینیوز | `Super + Space` Omarchy مینیو، `Super + W` ونڈو بند کریں، `Super + F` فل اسکرین |
+| `Super + key` | سسٹم: ونڈوز، ورک اسپیسز، لے آؤٹس، اور بنیادی مینیوز | `Super + Space` Fristad مینیو، `Super + W` ونڈو بند کریں، `Super + F` فل اسکرین |
 | `Super + Shift + key` | ایپس | `Super + Shift + B` براؤزر، `Super + Shift + E` ای میل، `Super + Shift + N` ایڈیٹر |
 | `Super + Ctrl + key` | پینلز اور سسٹم مینیوز | `Super + Ctrl + A` آڈیو، `Super + Ctrl + N` نیٹ ورک، `Super + Ctrl + C` کیپچر مینیو |
 | `Super + Ctrl + Alt + key` | فوری اقدامات اور اطلاعات | `Super + Ctrl + Alt + T` وقت دکھائیں، `Super + Ctrl + Alt + B` بیٹری، `Super + Ctrl + Alt + C` اسکرین شاٹ |
@@ -34,7 +34,7 @@
 
 | ہاٹ کی | کام |
 | ----------------------- | --------------------- |
-| `Super + Space` | Omarchy مینیو (ایپس اور باقی سب کچھ) |
+| `Super + Space` | Fristad مینیو (ایپس اور باقی سب کچھ) |
 | `Super + Alt + Space` | ایپ گرڈ |
 | `Super + Escape` | سسٹم مینیو (معطل کریں، دوبارہ شروع کریں، وغیرہ) |
 | `Super + Ctrl + L` | کمپیوٹر لاک کریں |
@@ -121,7 +121,7 @@
 | `Super + Ctrl + .` | میڈیا ٹرانس کوڈ کریں |
 | `Super + Shift + Ctrl + A` | اپنا ڈیفالٹ ایجنٹ شروع کریں |
 | `Power` کی | سسٹم مینیو |
-| `Super + Shift + Copilot` کی | Omarchy مینیو |
+| `Super + Shift + Copilot` کی | Fristad مینیو |
 
 ## ایڈجسٹمنٹس
 
@@ -187,7 +187,7 @@
 | `Super + V` | پیسٹ کریں |
 | `Super + Ctrl + V` | کلپ بورڈ مینیجر |
 
-عام طور پر Linux پر، آپ کو ٹرمینل میں کاپی'این'پیسٹ کے لیے `Ctrl + Shift + C/V` اور ہر دوسری جگہ اس کے لیے `Ctrl + C/V` درکار ہوتا ہے۔ یہ Omarchy کی یکجا کلپ بورڈ ہاٹ کیز ہر جگہ کام کرتی ہیں۔
+عام طور پر Linux پر، آپ کو ٹرمینل میں کاپی'این'پیسٹ کے لیے `Ctrl + Shift + C/V` اور ہر دوسری جگہ اس کے لیے `Ctrl + C/V` درکار ہوتا ہے۔ یہ Fristad کی یکجا کلپ بورڈ ہاٹ کیز ہر جگہ کام کرتی ہیں۔
 
 ## کیپچر
 
@@ -209,7 +209,7 @@
 
 اسکرین ریکارڈنگز کے ساتھ، ہاٹ کی پہلے پوچھتی ہے کہ آپ کون سی آڈیو چاہتے ہیں، پھر ریکارڈنگ شروع کرتی ہے۔ روکنے کے لیے اسے دوبارہ دبائیں۔ تفصیلات کے لیے [اسکرین شاٹس اور ریکارڈنگ](12-screenshots-recording.md) دیکھیں۔
 
-تمام کیپچر آپشنز Omarchy مینیو (`Super + Space`) میں _Trigger > Capture_ کے تحت بھی دستیاب ہیں۔
+تمام کیپچر آپشنز Fristad مینیو (`Super + Space`) میں _Trigger > Capture_ کے تحت بھی دستیاب ہیں۔
 
 ## اطلاعات
 
@@ -231,9 +231,9 @@
 | `Super + Backspace` | ونڈو پر شفافیت ٹوگل کریں |
 | `Super + Ctrl + Backspace` | سنگل ونڈو مربع تناسب ٹوگل کریں |
 
-اضافی پس منظر کی تصاویر `~/.config/omarchy/backgrounds/<theme name>` میں رہتی ہیں۔ Omarchy مینیو میں _Install > Style > Background_ کے ذریعے بھی دستیاب ہے۔
+اضافی پس منظر کی تصاویر `~/.config/fristad/backgrounds/<theme name>` میں رہتی ہیں۔ Fristad مینیو میں _Install > Style > Background_ کے ذریعے بھی دستیاب ہے۔
 
-تمام اسٹائل آپشنز Omarchy مینیو (`Super + Space`) میں _Appearance_ کے تحت بھی دستیاب ہیں۔
+تمام اسٹائل آپشنز Fristad مینیو (`Super + Space`) میں _Appearance_ کے تحت بھی دستیاب ہیں۔
 
 ## ٹوگلز
 
@@ -334,7 +334,7 @@ Prefix کی `Ctrl + Space` ہے (`Ctrl + B` بھی کام کرتا ہے)۔ آپ 
 
 ## Ghostty Terminal
 
-Ghostty terminal Omarchy مینیو کے ذریعے _Install > Terminal_ استعمال کرکے انسٹال کیا جاتا ہے۔
+Ghostty terminal Fristad مینیو کے ذریعے _Install > Terminal_ استعمال کرکے انسٹال کیا جاتا ہے۔
 
 | ہاٹ کی | کام |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Ghostty terminal Omarchy مینیو کے ذریعے _Install > Terminal_ است�
 | `Shift + CapsLock Space N` | آپ کا نام (جیسا سیٹ اپ پر درج کیا گیا) |
 | `Shift + CapsLock Space E` | آپ کی ای میل (جیسا سیٹ اپ پر درج کیا گیا) |
 
-آپ `~/.XCompose` میں ترمیم کرکے اپنے مزید شامل کر سکتے ہیں، پھر تبدیلیاں لاگو کرانے کے لیے ٹرمینل میں `omarchy restart xcompose` چلائیں۔
+آپ `~/.XCompose` میں ترمیم کرکے اپنے مزید شامل کر سکتے ہیں، پھر تبدیلیاں لاگو کرانے کے لیے ٹرمینل میں `fristad restart xcompose` چلائیں۔

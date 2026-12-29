@@ -1,12 +1,11 @@
 # Thema's
 
-Omarchy wordt geleverd met drieëntwintig prachtige thema's. Je kunt ertussen kiezen via _Uiterlijk > Thema_ in het Omarchy Menu (`Super + Space`) of rechtstreeks naar de themakiezer springen met `Super + Ctrl + T`.
+Fristad wordt geleverd met drieëntwintig prachtige thema's. Je kunt ertussen kiezen via _Uiterlijk > Thema_ in het Fristad Menu (`Super + Space`) of rechtstreeks naar de themakiezer springen met `Super + Ctrl + T`.
 
-Elk thema stijlt de desktop, terminal, neovim, het activiteitenscherm (btop), je browser (Chrome, Chromium, Edge of Brave) en de volledige Omarchy-shell: bovenbalk, menu, meldingen, OSD en het vergrendelscherm. (Voor Obsidian moet je het Omarchy-thema handmatig selecteren via _Uiterlijk > Thema's_ in de app).
+Elk thema stijlt de desktop, terminal, neovim, het activiteitenscherm (btop), je browser (Chrome, Chromium, Edge of Brave) en de volledige Fristad-shell: bovenbalk, menu, meldingen, OSD en het vergrendelscherm. (Voor Obsidian moet je het Fristad-thema handmatig selecteren via _Uiterlijk > Thema's_ in de app).
 
 Thema's hebben een set achtergrondafbeeldingen waaruit je kunt kiezen met `Super + Ctrl + W`.
 
-Je vindt nog meer thema's op [de pagina met extra thema's](https://omarchy.org/themes/) of je kunt zelfs [je eigen thema maken](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ De pictogrammen in de app-launcher en het dock worden getekend in de kleuren van
 - _Arcade_ tekent dezelfde apps als 8-bit pixelart, zoals een oude spelconsole dat zou doen.
 - _Original_ toont elke app met het pictogram dat de maker ervan heeft meegegeven.
 
-Je kunt een pictogrammenset die iemand anders heeft gemaakt installeren met _Installeren > Stijl > Pictogrammen_ (of `omarchy icons install <git url>`), en die weer verwijderen onder _Verwijderen > Pictogrammen_. _Bijwerken > Extra pictogrammen_ haalt de nieuwste versie op van de sets die je hebt geïnstalleerd.
+Je kunt een pictogrammenset die iemand anders heeft gemaakt installeren met _Installeren > Stijl > Pictogrammen_ (of `fristad icons install <git url>`), en die weer verwijderen onder _Verwijderen > Pictogrammen_. _Bijwerken > Extra pictogrammen_ haalt de nieuwste versie op van de sets die je hebt geïnstalleerd.
 
-Om je eigen set te maken, zet je je pictogrammen in `~/.config/omarchy/icons/<name>/`, één bestand per app, genoemd naar de `Icon=`-regel van het `.desktop`-bestand van de app. Een bestand dat eindigt op `.svg` wordt weergegeven zoals het is. Een bestand dat eindigt op `.svg.tpl` wordt getekend in de kleuren van het thema: schrijf `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` of `{{ icon_shadow }}` waar een kleur hoort. De standaardset in `/usr/share/omarchy/icons/papercraft/` is een goed startpunt. Voeg een `preview.png` toe om je set in de kiezer te tonen; zonder zo'n bestand tekent Omarchy een voorbeeld op basis van je pictogrammen. Om één enkel pictogram van de standaardset te wijzigen, zet je jouw versie in `~/.config/omarchy/icons/papercraft/`.
+Om je eigen set te maken, zet je je pictogrammen in `~/.config/fristad/icons/<name>/`, één bestand per app, genoemd naar de `Icon=`-regel van het `.desktop`-bestand van de app. Een bestand dat eindigt op `.svg` wordt weergegeven zoals het is. Een bestand dat eindigt op `.svg.tpl` wordt getekend in de kleuren van het thema: schrijf `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` of `{{ icon_shadow }}` waar een kleur hoort. De standaardset in `/usr/share/fristad/icons/papercraft/` is een goed startpunt. Voeg een `preview.png` toe om je set in de kiezer te tonen; zonder zo'n bestand tekent Fristad een voorbeeld op basis van je pictogrammen. Om één enkel pictogram van de standaardset te wijzigen, zet je jouw versie in `~/.config/fristad/icons/papercraft/`.
 
 ### Opstarten en inloggen
 
-Het scherm dat om je schijfwachtwoord vraagt wanneer de computer opstart, en het inlogscherm, volgen het thema ook. Elke keer dat je van thema wisselt, nemen ze daarvan de achtergrond, tekst, accentkleur en rode kleuren over, dus er is geen apart ontgrendelingsontwerp om te kiezen. Op Apple Silicon Macs behoudt het scherm voor het schijfwachtwoord de standaardweergave van Omarchy, wat het thema ook is.
+Het scherm dat om je schijfwachtwoord vraagt wanneer de computer opstart, en het inlogscherm, volgen het thema ook. Elke keer dat je van thema wisselt, nemen ze daarvan de achtergrond, tekst, accentkleur en rode kleuren over, dus er is geen apart ontgrendelingsontwerp om te kiezen. Op Apple Silicon Macs behoudt het scherm voor het schijfwachtwoord de standaardweergave van Fristad, wat het thema ook is.

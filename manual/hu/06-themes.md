@@ -1,12 +1,11 @@
 # Témák
 
-Az Omarchy huszonhárom gyönyörű témával érkezik. Az Omarchy Menu _Megjelenés > Téma_ pontjában választhatsz közülük (`Super + Space`), vagy a `Super + Ctrl + T` billentyűkombinációval közvetlenül a témaválasztóhoz ugorhatsz.
+Az Fristad huszonhárom gyönyörű témával érkezik. Az Fristad Menu _Megjelenés > Téma_ pontjában választhatsz közülük (`Super + Space`), vagy a `Super + Ctrl + T` billentyűkombinációval közvetlenül a témaválasztóhoz ugorhatsz.
 
-Minden téma az asztal, a terminál, a neovim, a tevékenységképernyő (btop), a böngésződ (Chrome, Chromium, Edge vagy Brave) és a teljes Omarchy felület megjelenését is meghatározza: a felső sávét, a menüét, az értesítésekét, az OSD-ét és a zárolási képernyőét. (Obsidian esetén az alkalmazáson belül, a _Megjelenés > Témák_ pontban kell kézzel kiválasztanod az Omarchy témát.)
+Minden téma az asztal, a terminál, a neovim, a tevékenységképernyő (btop), a böngésződ (Chrome, Chromium, Edge vagy Brave) és a teljes Fristad felület megjelenését is meghatározza: a felső sávét, a menüét, az értesítésekét, az OSD-ét és a zárolási képernyőét. (Obsidian esetén az alkalmazáson belül, a _Megjelenés > Témák_ pontban kell kézzel kiválasztanod az Fristad témát.)
 
 A témákhoz tartozik egy sor háttérkép, amelyek közül a `Super + Ctrl + W` billentyűkombinációval választhatsz.
 
-Még több témát találsz [a további témák oldalán](https://omarchy.org/themes/), vagy akár [saját témát is készíthetsz](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Az alkalmazásindítóban és a dokkban az ikonok a témád színeivel vannak me
 - Az _Arcade_ ugyanazokat az alkalmazásokat 8 bites pixelgrafikával rajzolja meg, ahogy egy régi játékkonzol tenné.
 - Az _Original_ minden alkalmazást azzal az ikonnal jelenít meg, amelyet a készítője adott neki.
 
-Mások által készített ikonkészletet a _Telepítés > Stílus > Ikonok_ pontban (vagy az `omarchy icons install <git url>` paranccsal) telepíthetsz, és az _Eltávolítás > Ikonok_ pontban távolíthatod el újra. A _Frissítés > Extra ikonok_ lekéri a telepített készleteid legújabb verzióját.
+Mások által készített ikonkészletet a _Telepítés > Stílus > Ikonok_ pontban (vagy az `fristad icons install <git url>` paranccsal) telepíthetsz, és az _Eltávolítás > Ikonok_ pontban távolíthatod el újra. A _Frissítés > Extra ikonok_ lekéri a telepített készleteid legújabb verzióját.
 
-Saját készlethez helyezd az ikonjaidat a `~/.config/omarchy/icons/<name>/` könyvtárba, alkalmazásonként egy fájlt, az alkalmazás `.desktop` fájljának `Icon=` sora szerint elnevezve. Az `.svg` végződésű fájlok úgy jelennek meg, ahogy vannak. Az `.svg.tpl` végződésű fájlok a téma színeivel rajzolódnak ki: írj `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` vagy `{{ icon_shadow }}` helyőrzőt oda, ahová szín kerül. Az alapértelmezett készlet a `/usr/share/omarchy/icons/papercraft/` könyvtárban jó kiindulópont. Adj hozzá egy `preview.png` fájlt, hogy a készleted megjelenjen a választóban; enélkül az Omarchy az ikonjaidból készít előnézetet. Az alapértelmezett készlet egyetlen ikonjának megváltoztatásához helyezd a saját verziódat a `~/.config/omarchy/icons/papercraft/` könyvtárba.
+Saját készlethez helyezd az ikonjaidat a `~/.config/fristad/icons/<name>/` könyvtárba, alkalmazásonként egy fájlt, az alkalmazás `.desktop` fájljának `Icon=` sora szerint elnevezve. Az `.svg` végződésű fájlok úgy jelennek meg, ahogy vannak. Az `.svg.tpl` végződésű fájlok a téma színeivel rajzolódnak ki: írj `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` vagy `{{ icon_shadow }}` helyőrzőt oda, ahová szín kerül. Az alapértelmezett készlet a `/usr/share/fristad/icons/papercraft/` könyvtárban jó kiindulópont. Adj hozzá egy `preview.png` fájlt, hogy a készleted megjelenjen a választóban; enélkül az Fristad az ikonjaidból készít előnézetet. Az alapértelmezett készlet egyetlen ikonjának megváltoztatásához helyezd a saját verziódat a `~/.config/fristad/icons/papercraft/` könyvtárba.
 
 ### Rendszerindítás és bejelentkezés
 
-A számítógép indulásakor a meghajtó jelszavát kérő képernyő és a bejelentkezési képernyő is követi a témát. Minden témaváltáskor átveszik annak háttér-, szöveg-, kiemelő és piros színeit, így nincs külön kiválasztandó feloldási megjelenés. Apple Silicon Mac gépeken a meghajtó jelszavát kérő képernyő a témától függetlenül megtartja az Omarchy alapértelmezett megjelenését.
+A számítógép indulásakor a meghajtó jelszavát kérő képernyő és a bejelentkezési képernyő is követi a témát. Minden témaváltáskor átveszik annak háttér-, szöveg-, kiemelő és piros színeit, így nincs külön kiválasztandó feloldási megjelenés. Apple Silicon Mac gépeken a meghajtó jelszavát kérő képernyő a témától függetlenül megtartja az Fristad alapértelmezett megjelenését.

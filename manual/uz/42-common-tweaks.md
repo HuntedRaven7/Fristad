@@ -1,8 +1,8 @@
 # Keng tarqalgan o'zgartirishlar
 
-Bu Omarchy sozlamalariga kiritiladigan keng tarqalgan moslashuvlar to'plami. Shuni bilingki, tizim yangilanishlari vaqti-vaqti bilan ayrim konfiguratsiyalarni asl holatiga qaytarishi zarur bo'lib qolishi mumkin. Agar shunday bo'lsa, o'zgarishlaringiz yo'qolmaydi, balki asl fayl yonidagi `.bak.<timestamp>` fayliga joylashtiriladi.
+Bu Fristad sozlamalariga kiritiladigan keng tarqalgan moslashuvlar to'plami. Shuni bilingki, tizim yangilanishlari vaqti-vaqti bilan ayrim konfiguratsiyalarni asl holatiga qaytarishi zarur bo'lib qolishi mumkin. Agar shunday bo'lsa, o'zgarishlaringiz yo'qolmaydi, balki asl fayl yonidagi `.bak.<timestamp>` fayliga joylashtiriladi.
 
-Agar biror narsani buzib qo'ysangiz, alohida konfiguratsiyalarni Omarchy menyusidagi _Update > Config_ orqali asl sozlamalariga qaytarishingiz mumkin. Agar _haqiqatan ham_ hamma narsani buzib qo'ysangiz, `omarchy reinstall configs` orqali barcha konfiguratsiyalarni tiklashingiz yoki `omarchy reinstall` bilan har bir standart paket va konfiguratsiyani qayta o'rnatishingiz mumkin.
+Agar biror narsani buzib qo'ysangiz, alohida konfiguratsiyalarni Fristad menyusidagi _Update > Config_ orqali asl sozlamalariga qaytarishingiz mumkin. Agar _haqiqatan ham_ hamma narsani buzib qo'ysangiz, `fristad reinstall configs` orqali barcha konfiguratsiyalarni tiklashingiz yoki `fristad reinstall` bilan har bir standart paket va konfiguratsiyani qayta o'rnatishingiz mumkin.
 
 ### Barcha tray piktogrammalarini har doim ko'rsatish
 
@@ -10,7 +10,7 @@ Odatiy bo'yicha, Dropbox, 1password yoki Steam kabi tray piktogrammalari tray ke
 
 ### Dumaloq oyna burchaklari
 
-Omarchy'ning standart dizayni to'rtburchak burchaklardan iborat, lekin buni biroz yumshatishni istasangiz, Omarchy menyusida _Appearance > Windows > Window Corners > Rounded Corners_ ni tanlang yoki `omarchy hyprland corners rounded` ni ishga tushiring. _Theme Corners_ mavzu ishlatadigan holatga qaytaradi. O'zingizning radiusingizni tanlash uchun _Theme Corners_ (`omarchy hyprland corners theme`) da qoling, chunki Rounded va Sharp sizning konfiguratsiyangizdan keyin yuklanadi va uni bekor qiladi, hamda `~/.config/hypr/looknfeel.lua` da rounding ni izohdan chiqaring:
+Fristad'ning standart dizayni to'rtburchak burchaklardan iborat, lekin buni biroz yumshatishni istasangiz, Fristad menyusida _Appearance > Windows > Window Corners > Rounded Corners_ ni tanlang yoki `fristad hyprland corners rounded` ni ishga tushiring. _Theme Corners_ mavzu ishlatadigan holatga qaytaradi. O'zingizning radiusingizni tanlash uchun _Theme Corners_ (`fristad hyprland corners theme`) da qoling, chunki Rounded va Sharp sizning konfiguratsiyangizdan keyin yuklanadi va uni bekor qiladi, hamda `~/.config/hypr/looknfeel.lua` da rounding ni izohdan chiqaring:
 
 ```
 hl.config({

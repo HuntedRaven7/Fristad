@@ -2,21 +2,21 @@
 
 ### How do I switch between keyboard layouts?
 
-Pick the layouts you want under _Setup > Keyboard > Keyboard Inputs_ in the Omarchy menu, then press `Super + I` to cycle through them, and `Super + Shift + I` to go back. The bar shows your current layout once you have more than one, and you can click it to switch too. See [Keyboard, Mouse, Trackpad](34-keyboard-mouse-trackpad.md) for more.
+Pick the layouts you want under _Setup > Keyboard > Keyboard Inputs_ in the Fristad menu, then press `Super + I` to cycle through them, and `Super + Shift + I` to go back. The bar shows your current layout once you have more than one, and you can click it to switch too. See [Keyboard, Mouse, Trackpad](34-keyboard-mouse-trackpad.md) for more.
 
 ### How do I change the clock format to 12-hour?
 
 Right-click the clock in the bar to cycle through the common formats, including the 12-hour ones. You can also set the format directly:
 
 ```
-omarchy bar set omarchy.clock format "dddd h:mm AP"
+fristad bar set fristad.clock format "dddd h:mm AP"
 ```
 
 This will display Sunday 10:55 AM.
 
 ### How do I change my timezone?
 
-Run _Setup > Region > Timezone_ in the Omarchy menu and pick from the list. If the timezone is right but the clock itself has drifted, _Update > Time_ restarts the time synchronization for you.
+Run _Setup > Region > Timezone_ in the Fristad menu and pick from the list. If the timezone is right but the clock itself has drifted, _Update > Time_ restarts the time synchronization for you.
 
 ### How do I change my DNS, share my Wi-Fi, or check my connection speed?
 
@@ -24,7 +24,7 @@ Those all live in [networking](35-networking.md).
 
 ### How do I check how fast my disk is?
 
-_Trigger > Speed Test > Disk Speed Test_ measures live read and write speed on your drive, or `omarchy disk speedtest` from the terminal.
+_Trigger > Speed Test > Disk Speed Test_ measures live read and write speed on your drive, or `fristad disk speedtest` from the terminal.
 
 ### How do I add a printer?
 
@@ -44,15 +44,15 @@ Saved screenshots go to `~/Pictures/Screenshots` by default. To use another dire
 export OMASNAP_SCREENSHOT_DIR="$HOME/Pictures/Captures"
 ```
 
-You can do the same for screenrecordings using `OMARCHY_SCREENRECORD_DIR`.
+You can do the same for screenrecordings using `FRISTAD_SCREENRECORD_DIR`.
 
-Omasnap creates its screenshot directory automatically. Create the screenrecording directory yourself, then restart Omarchy for either environment change to take effect.
+Omasnap creates its screenshot directory automatically. Create the screenrecording directory yourself, then restart Fristad for either environment change to take effect.
 
 ### How do I get the speakers + webcam working on my Apple Studio Display?
 
 You'd think that it should all work just plugging in USB C, but unfortunately that isn't the case. The solution I've found to make it work reliably is using [the WJESOG DisplayPort + USB-A => USB-C cable](https://www.amazon.com/WJESOG-DisplayPort-Adapter-Converter-Thunderbolt/dp/B0BNX7MS6N/). Then speakers and webcam work like a charm.
 
-Remember that you have built-in brightness control in Omarchy for the Apple Displays (both Studio and XDR) using the regular keyboard brightness buttons.
+Remember that you have built-in brightness control in Fristad for the Apple Displays (both Studio and XDR) using the regular keyboard brightness buttons.
 
 ### How do I get rid of all the extra software?
 
@@ -60,7 +60,7 @@ If you don't want programs like Obsidian or LibreOffice or any of the other prei
 
 Run _Remove > Package_ to see every package that's installed. Then you can select any package you'd like to remove with tab, and start removing everything you've selected with return.
 
-And you can use _Remove > Web App_ from the Omarchy menu to remove any of the preinstalled web apps you don't want.
+And you can use _Remove > Web App_ from the Fristad menu to remove any of the preinstalled web apps you don't want.
 
 Or run _Remove > Preinstalls_ to sweep out all the preinstalled extras — web apps, TUIs, and optional applications — in one go. The hotkeys that launched them go away with them, so you're left with a clean slate of bindings to fill with your own in `~/.config/hypr/bindings.lua`.
 

@@ -1,14 +1,14 @@
 # Microsoft Surface Pro 12th Edition (13-inch, Snapdragon X2 Plus / X2 Elite) board-specific setup.
 
-mkinitcpio_dir=${OMARCHY_SURFACE_PRO12E_MKINITCPIO_DIR:-/etc/mkinitcpio.conf.d}
-uki_config=${OMARCHY_SURFACE_PRO12E_UKI_CONFIG:-/etc/kernel/uki.conf}
-dtb_root=${OMARCHY_QUALCOMM_DTB_ROOT:-/boot/dtbs}
-drm_root=${OMARCHY_SURFACE_PRO12E_DRM_ROOT:-/sys/class/drm}
+mkinitcpio_dir=${FRISTAD_SURFACE_PRO12E_MKINITCPIO_DIR:-/etc/mkinitcpio.conf.d}
+uki_config=${FRISTAD_SURFACE_PRO12E_UKI_CONFIG:-/etc/kernel/uki.conf}
+dtb_root=${FRISTAD_QUALCOMM_DTB_ROOT:-/boot/dtbs}
+drm_root=${FRISTAD_SURFACE_PRO12E_DRM_ROOT:-/sys/class/drm}
 
 # Matches both OLED (microsoft,surface-pro-12th-edition) and LCD
 # (microsoft,surface-pro-12th-edition-lcd, which carries the base compatible
 # second).
-if omarchy-hw-aarch64-qualcomm && omarchy-hw-match-device-tree microsoft,surface-pro-12th-edition; then
+if fristad-hw-aarch64-qualcomm && fristad-hw-match-device-tree microsoft,surface-pro-12th-edition; then
   echo "Detected Microsoft Surface Pro 12th Edition, applying board-specific support..."
 
   # Installs made before the Intel Surface fixes were limited to x86 carry
@@ -35,10 +35,10 @@ PY
     fi
   done
 
-  if [[ $surface_pro12e_panel == "LGD07CF" ]] && ! omarchy-hw-match-device-tree microsoft,surface-pro-12th-edition-lcd; then
+  if [[ $surface_pro12e_panel == "LGD07CF" ]] && ! fristad-hw-match-device-tree microsoft,surface-pro-12th-edition-lcd; then
     surface_pro12e_dtb=""
-    for dtb in "$dtb_root"/linux-omarchy/qcom/mahua-microsoft-surface-pro-12th-edition-lcd.dtb \
-      "$dtb_root"/linux-omarchy*/qcom/mahua-microsoft-surface-pro-12th-edition-lcd.dtb; do
+    for dtb in "$dtb_root"/linux-fristad/qcom/mahua-microsoft-surface-pro-12th-edition-lcd.dtb \
+      "$dtb_root"/linux-fristad*/qcom/mahua-microsoft-surface-pro-12th-edition-lcd.dtb; do
       if [[ -f $dtb ]]; then
         surface_pro12e_dtb=$dtb
         break
@@ -52,8 +52,8 @@ PY
       if [[ -f $uki_config ]]; then
         cp -p "$uki_config" "$uki_tmp"
         awk '
-          $0 == "# BEGIN OMARCHY SURFACE PRO 12TH EDITION DEVICE TREE" || $0 == "# BEGIN OMARCHY QUALCOMM DEVICE TREES" { managed = 1; next }
-          managed && ($0 == "# END OMARCHY SURFACE PRO 12TH EDITION DEVICE TREE" || $0 == "# END OMARCHY QUALCOMM DEVICE TREES") { managed = 0; next }
+          $0 == "# BEGIN FRISTAD SURFACE PRO 12TH EDITION DEVICE TREE" || $0 == "# BEGIN FRISTAD QUALCOMM DEVICE TREES" { managed = 1; next }
+          managed && ($0 == "# END FRISTAD SURFACE PRO 12TH EDITION DEVICE TREE" || $0 == "# END FRISTAD QUALCOMM DEVICE TREES") { managed = 0; next }
           !managed { print }
         ' "$uki_config" >"$uki_tmp"
       else
@@ -61,18 +61,18 @@ PY
       fi
 
       {
-        echo "# BEGIN OMARCHY SURFACE PRO 12TH EDITION DEVICE TREE"
+        echo "# BEGIN FRISTAD SURFACE PRO 12TH EDITION DEVICE TREE"
         echo "[UKI]"
         echo "DeviceTree=$surface_pro12e_dtb"
-        echo "# END OMARCHY SURFACE PRO 12TH EDITION DEVICE TREE"
+        echo "# END FRISTAD SURFACE PRO 12TH EDITION DEVICE TREE"
       } >>"$uki_tmp"
 
       if [[ -f $uki_config ]] && cmp -s "$uki_tmp" "$uki_config"; then
         rm -f "$uki_tmp"
       else
         mv -f "$uki_tmp" "$uki_config"
-        if [[ -n ${OMARCHY_IMAGE_BOOT_REBUILD:-} ]]; then
-          : >"$OMARCHY_IMAGE_BOOT_REBUILD"
+        if [[ -n ${FRISTAD_IMAGE_BOOT_REBUILD:-} ]]; then
+          : >"$FRISTAD_IMAGE_BOOT_REBUILD"
         fi
       fi
     fi
@@ -100,8 +100,8 @@ for firmware in \
   ath12k/WCN7850/hw2.0/board.bin \
   qcom/glymur/GLYMUR-Microsoft-Surface-Laptop-8-tplg.bin; do
   for suffix in '' .zst .xz; do
-    for directory in "${OMARCHY_SURFACE_PRO12E_FIRMWARE_ROOT:-/usr/lib/firmware}/updates" \
-      "${OMARCHY_SURFACE_PRO12E_FIRMWARE_ROOT:-/usr/lib/firmware}"; do
+    for directory in "${FRISTAD_SURFACE_PRO12E_FIRMWARE_ROOT:-/usr/lib/firmware}/updates" \
+      "${FRISTAD_SURFACE_PRO12E_FIRMWARE_ROOT:-/usr/lib/firmware}"; do
       if [[ -f $directory/$firmware$suffix ]]; then
         FILES+=("$directory/$firmware$suffix")
         break 2
@@ -114,7 +114,7 @@ CONF
 
   # Wi-Fi board data, audio topology and UCM, MAC addresses, sleep/USB PM rules,
   # USB4 router extractor, and iptsd for touchscreen and Surface Pen input.
-  omarchy-pkg-add microsoft-surface-pro-12th-edition-support iptsd
+  fristad-pkg-add microsoft-surface-pro-12th-edition-support iptsd
 
   # USB4 docks: copy both router firmware images out of Windows' QcUsb4Filter8480.sys
   # if Windows is still on disk. Without Windows, USB4 stays off until rerun with FILE.

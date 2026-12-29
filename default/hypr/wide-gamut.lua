@@ -192,7 +192,7 @@ local function decided(output)
   return edid_default and "default" or cm
 end
 
-if o.shell_succeeds(o.shell_quote(paths.omarchy_path .. "/bin/omarchy-hw-aarch64-apple")) then
+if o.shell_succeeds(o.shell_quote(paths.fristad_path .. "/bin/fristad-hw-aarch64-apple")) then
   local monitor = hl.monitor
 
   local function apply(rule)

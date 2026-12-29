@@ -1,14 +1,14 @@
 # An Barra Barr
 
-Is é barra Omarchy an stiall feadh bharr do scáileáin. Ní barra stádais boltáilte air é ach cuid de bhlaosc Omarchy, an próiseas Quickshell fadtéarmach aonair a tharraingíonn an roghchlár, na fógraí, na míreanna aníos OSD, agus an scáileán glais freisin. Sin an fáth a dtagann a théama go foirfe le gach rud eile agus an fáth a n-osclaíonn painéal láithreach in ionad feidhmchlár nua a sceitheadh.
+Is é barra Fristad an stiall feadh bharr do scáileáin. Ní barra stádais boltáilte air é ach cuid de bhlaosc Fristad, an próiseas Quickshell fadtéarmach aonair a tharraingíonn an roghchlár, na fógraí, na míreanna aníos OSD, agus an scáileán glais freisin. Sin an fáth a dtagann a théama go foirfe le gach rud eile agus an fáth a n-osclaíonn painéal láithreach in ionad feidhmchlár nua a sceitheadh.
 
 Is é an t-aon chuid den deasc atá ar an scáileán i gcónaí é freisin, mar sin is fiú a fhios a bheith agat cad a dhéanann na glifí beaga sin go léir.
 
 ## Cad atá air de réir réamhshocraithe
 
-Tá trí chuid sa bharra. Ar chlé tá lógó Omarchy (an lainseálaí roghchláir) agus na táscairí spáis oibre. Sa lár faigheann tú na táscairí stádais, an clog, Elsewhen (clog domhanda), an aimsir, agus suaitheantas nuashonraithe Omarchy. Ar dheis: an tráidire córais, leagan amach an mhéarchláir (nuair a bhíonn níos mó ná leagan amach amháin nó modh ionchuir amháin cumraithe), gníomhairí, bluetooth, líonra, fuaim, taispeáint, agus cumhacht.
+Tá trí chuid sa bharra. Ar chlé tá lógó Fristad (an lainseálaí roghchláir) agus na táscairí spáis oibre. Sa lár faigheann tú na táscairí stádais, an clog, Elsewhen (clog domhanda), an aimsir, agus suaitheantas nuashonraithe Fristad. Ar dheis: an tráidire córais, leagan amach an mhéarchláir (nuair a bhíonn níos mó ná leagan amach amháin nó modh ionchuir amháin cumraithe), gníomhairí, bluetooth, líonra, fuaim, taispeáint, agus cumhacht.
 
-Ní thaispeántar cuid acu ach amháin nuair a bhíonn rud éigin le rá acu. Ní thaispeántar leagan amach an mhéarchláir ach amháin má tá níos mó ná leagan amach amháin nó modh ionchuir amháin cumraithe agat. Ní thaispeántar an suaitheantas nuashonraithe ach amháin nuair atá nuashonrú Omarchy ag fanacht.
+Ní thaispeántar cuid acu ach amháin nuair a bhíonn rud éigin le rá acu. Ní thaispeántar leagan amach an mhéarchláir ach amháin má tá níos mó ná leagan amach amháin nó modh ionchuir amháin cumraithe agat. Ní thaispeántar an suaitheantas nuashonraithe ach amháin nuair atá nuashonrú Fristad ag fanacht.
 
 ## Ag cliceáil thart
 
@@ -16,7 +16,7 @@ Déanann beagnach gach giuirléid rud éigin ar chliceáil chlé, dheas, agus l�
 
 | Giuirléid | Clé | Deas | Lár / scrollú |
 | --- | --- | --- | --- |
-| Roghchlár | Roghchlár Omarchy | Teirminéal nua | — |
+| Roghchlár | Roghchlár Fristad | Teirminéal nua | — |
 | Spásanna oibre | Dírigh ar an spás oibre sin ar an monatóir seo | — | Scrollú: an chéad spás oibre eile/roimhe |
 | Clog | Mír aníos féilire | Timthriall ar fhormáid an lipéid | Lár: roghnóir crios ama |
 | Clog domhanda | Painéal an chloig dhomhanda | Athnuaigh | Lár: athnuaigh |
@@ -30,7 +30,7 @@ Déanann beagnach gach giuirléid rud éigin ar chliceáil chlé, dheas, agus l�
 | Meáin | Seinn/sos | Mír aníos an chlúdaigh | Lár: an chéad cheann eile · scrollú: roimhe/seo chugainn |
 | Gníomhairí | Painéal gníomhairí | Lainseáil do ghníomhaire | Lár: athnuaigh úsáid |
 | Tráidire | Luigh os a chionn chun an tarraiceán a nochtadh | Deas ar an seabhán chun é a bhainistiú | — |
-| Nuashonrú Omarchy | Rith an nuashonrú | — | — |
+| Nuashonrú Fristad | Rith an nuashonrú | — | — |
 
 Níl gach rud sa tábla sin ar do bharra as an mbosca. Tá an giuirléid meán (MPRIS anois ag seinm, le rian agus ealaíontóir ag scrollú) agus an giuirléid micreafóin araon ionsuite ach casta as de réir réamhshocraithe — cuir leo iad más mian leat iad, mar a thuairiscítear thíos.
 
@@ -68,7 +68,7 @@ Comhaireann `Super + Ctrl + 1-9` painéil ó chlé go deas sa chuid dheas, ag sc
 
 Taispeántar dhá ghiuirléid eile ar an mbarra ach amháin nuair a shuiteálann tú an tseirbhís mheaitseála ó **Install → Service**, agus is fiú eolas a bheith agat ar an dá cheann mar go ndéanann siad níos mó ná stádas a thuairisciú.
 
-Nascann agus dínascann painéal **Tailscale** an tailnet, aistríonn sé idir cuntais, agus roghnaíonn sé nód fágála (taispeántar do mheaisíní féin agus réigiúin Mullvad araon sa liosta sin). Brabhsálann sé do mheaisíní freisin — agus le ceann amháin roghnaithe, seolann `s` comhaid chuige thar Taildrop, arb é an bealach is tapúla é chun comhad a bhogadh chuig d'fhón nó chuig ríomhaire glúine eile. Cóipeálann `c` IP an mheaisín, `n` a ainm, agus `d` a ainm DNS iomlán. Tá cnaipe seolta ar gach ró meaisín freisin, más fearr leat cliceáil. Is é an rud céanna ón teirminéal ná `omarchy tailscale send <machine> [file...]`.
+Nascann agus dínascann painéal **Tailscale** an tailnet, aistríonn sé idir cuntais, agus roghnaíonn sé nód fágála (taispeántar do mheaisíní féin agus réigiúin Mullvad araon sa liosta sin). Brabhsálann sé do mheaisíní freisin — agus le ceann amháin roghnaithe, seolann `s` comhaid chuige thar Taildrop, arb é an bealach is tapúla é chun comhad a bhogadh chuig d'fhón nó chuig ríomhaire glúine eile. Cóipeálann `c` IP an mheaisín, `n` a ainm, agus `d` a ainm DNS iomlán. Tá cnaipe seolta ar gach ró meaisín freisin, más fearr leat cliceáil. Is é an rud céanna ón teirminéal ná `fristad tailscale send <machine> [file...]`.
 
 Láimhseálann painéal **Dropbox** logáil isteach, taispeánann sé an méid stórála atá úsáidte agat, agus liostaíonn sé comhaid a sioncrónaíodh le déanaí.
 
@@ -95,19 +95,19 @@ Dá fhearr leat roghnú ó roghchlár, tá an suíomh ag **Appearance → Menu B
 Tá orduithe ag na rudaí céanna, agus sin a theastaíonn uait do shocrú [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Chun giuirléid a chur leis nó a bhaint ar fad, úsáid na horduithe breiseán. Priontálann `omarchy plugin list` gach giuirléid atá ar eolas ag an mblaosc lena id, agus ansin:
+Chun giuirléid a chur leis nó a bhaint ar fad, úsáid na horduithe breiseán. Priontálann `fristad plugin list` gach giuirléid atá ar eolas ag an mblaosc lena id, agus ansin:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## An barra a cheilt
@@ -116,7 +116,7 @@ Casann `Super + Shift + Space` an barra as agus ar ais air gan an blaosc a mhar�
 
 ## An comhad cumraíochta
 
-Stóráiltear é ar fad in `~/.config/omarchy/shell.json`, faoin eochair `bar`. Seo leagan bearrtha:
+Stóráiltear é ar fad in `~/.config/fristad/shell.json`, faoin eochair `bar`. Seo leagan bearrtha:
 
 ```json
 {
@@ -125,20 +125,20 @@ Stóráiltear é ar fad in `~/.config/omarchy/shell.json`, faoin eochair `bar`. 
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Is iontráil amháin i gceann de na cúig eagar leagan amach í gach giuirléid, agus suíonn a shocruithe inlíne ar an iontráil sin — níl comhad socruithe ar leith ann agus níl fo-oibiacht `config` ann. Maireann `format`, `formatAlt` (an rud a dtéann deaschliceáil ar thimthriall chuige), agus `verticalFormat` an chloig díreach ann ar `{ "id": "omarchy.clock" }`.
+Is iontráil amháin i gceann de na cúig eagar leagan amach í gach giuirléid, agus suíonn a shocruithe inlíne ar an iontráil sin — níl comhad socruithe ar leith ann agus níl fo-oibiacht `config` ann. Maireann `format`, `formatAlt` (an rud a dtéann deaschliceáil ar thimthriall chuige), agus `verticalFormat` an chloig díreach ann ar `{ "id": "fristad.clock" }`.
 
 Is é `center` an bosca i lár an bharra: tá gach rud ann láraithe ar an scáileán mar ghrúpa amháin. Crochann `centerBegin` agus `centerEnd` ar gach taobh den bhosca, agus sin mar a fhanann an clog díreach sa lár fiú fad a thagann agus a imíonn an aimsir agus an suaitheantas nuashonraithe. Cuir níos mó ná giuirléid amháin in `center` agus tá siad láraithe le chéile; fág folamh é agus buaileann `centerBegin` agus `centerEnd` le chéile i lár an bharra.
 
-Riail amháin is fiú a ionphlandú: **nuair atá do `shell.json` féin agat, is é an ceann canónta é**. Go dtí go saincheapann tú rud ar bith, léann an blaosc comhad réamhshocraithe Omarchy. An nóiméad a tharraingíonn tú giuirléid, a ritheann tú `omarchy bar`, nó a chuireann tú an comhad in eagar tú féin, is leat féin é — níl cumasc domhain ann, mar sin ní thaispeánfar giuirléidí réamhshocraithe nua in eisiúintí Omarchy amach anseo ar do bharra go huathoibríoch. Cuireann `omarchy bar defaults` an leagan amach seolta ar ais aon uair a theastaíonn clár glan uait.
+Riail amháin is fiú a ionphlandú: **nuair atá do `shell.json` féin agat, is é an ceann canónta é**. Go dtí go saincheapann tú rud ar bith, léann an blaosc comhad réamhshocraithe Fristad. An nóiméad a tharraingíonn tú giuirléid, a ritheann tú `fristad bar`, nó a chuireann tú an comhad in eagar tú féin, is leat féin é — níl cumasc domhain ann, mar sin ní thaispeánfar giuirléidí réamhshocraithe nua in eisiúintí Fristad amach anseo ar do bharra go huathoibríoch. Cuireann `fristad bar defaults` an leagan amach seolta ar ais aon uair a theastaíonn clár glan uait.
 
 Coinníonn an comhad céanna d'amanna díomhaoin ag an leibhéal barr, taobh amuigh den eochair `bar`: `idle.screensaver` agus `idle.lock`, araon i soicindí ó chuaigh tú díomhaoin. Mar sin, tosaíonn an spárálaí scáileáin réamhshocraithe ag 150 soicind agus an glas ag 300.

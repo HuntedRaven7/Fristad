@@ -1,8 +1,8 @@
 # Installazioni non presidiate
 
-L'ISO di Omarchy può installarsi da sola senza nessuno alla tastiera. Se il programma di installazione trova una seconda unità etichettata `cidata` con i suoi file di configurazione, li copia, salta completamente la procedura guidata di configurazione e si riavvia da solo nel sistema finito. Nessuna build ISO speciale, nessuna voce extra nel menu di avvio: senza un'unità del genere collegata, non cambia nulla e ottieni la normale procedura guidata.
+L'ISO di Fristad può installarsi da sola senza nessuno alla tastiera. Se il programma di installazione trova una seconda unità etichettata `cidata` con i suoi file di configurazione, li copia, salta completamente la procedura guidata di configurazione e si riavvia da solo nel sistema finito. Nessuna build ISO speciale, nessuna voce extra nel menu di avvio: senza un'unità del genere collegata, non cambia nulla e ottieni la normale procedura guidata.
 
-Questo rende Omarchy ottima come immagine di base per ambienti di sviluppo usa e getta: crea una VM in Proxmox o con Packer, avviala, digita la password del disco una volta che si riavvia, entra via SSH. `cidata` è l'etichetta `NoCloud` di cloud-init, quindi tutti gli strumenti di virtualizzazione più comuni sanno già come collegare un'unità del genere.
+Questo rende Fristad ottima come immagine di base per ambienti di sviluppo usa e getta: crea una VM in Proxmox o con Packer, avviala, digita la password del disco una volta che si riavvia, entra via SSH. `cidata` è l'etichetta `NoCloud` di cloud-init, quindi tutti gli strumenti di virtualizzazione più comuni sanno già come collegare un'unità del genere.
 
 ## I file di configurazione
 
@@ -17,13 +17,13 @@ I file sono esattamente quelli che scrive la procedura guidata del programma di 
 
 Genera l'hash della password per `user_credentials.json` con `openssl passwd -6 "yourpassword"`.
 
-Il nome e l'email per i commit git non fanno parte dell'installazione. Impostali una volta che la macchina è attiva, via SSH ad esempio, con `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Il nome e l'email per i commit git non fanno parte dell'installazione. Impostali una volta che la macchina è attiva, via SSH ad esempio, con `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Puoi anche inserire un file vuoto chiamato `defer-provisioning` al posto di `user_credentials.json`. In questo modo viene eseguita la stessa [installazione prepare-for-another-owner](02-getting-started.md) che puoi attivare in modo interattivo: la macchina si installa senza dettagli personali, e chi la avvia per primo sceglie la tastiera e crea il proprio utente. È la modalità per le postazioni di imaging, dove l'unità non dovrebbe contenere le credenziali di nessuno.
 
 ## Accesso SSH
 
-Quando `authorized_keys` è presente, l'installazione configura le chiavi come `~/.ssh/authorized_keys` dell'utente, abilita `sshd` e apre il firewall per esso. (Un'installazione Omarchy standard viene fornita con openssh con il servizio disabilitato e la porta chiusa, quindi una macchina non presidiata sarebbe altrimenti irraggiungibile.) L'installazione aggiunge solo le tue chiavi: non allenta nessuna delle altre impostazioni di autenticazione del daemon SSH.
+Quando `authorized_keys` è presente, l'installazione configura le chiavi come `~/.ssh/authorized_keys` dell'utente, abilita `sshd` e apre il firewall per esso. (Un'installazione Fristad standard viene fornita con openssh con il servizio disabilitato e la porta chiusa, quindi una macchina non presidiata sarebbe altrimenti irraggiungibile.) L'installazione aggiunge solo le tue chiavi: non allenta nessuna delle altre impostazioni di autenticazione del daemon SSH.
 
 Quando `tailscale_authkey` è presente, la macchina si unisce invece alla tua tailnet al primo avvio: Tailscale viene installato dai pacchetti inclusi nell'ISO, il firewall consente l'interfaccia tailnet e un processo in background esegue l'adesione non appena la macchina ha effettivamente una rete, riprovando finché non riesce. Usa una chiave riutilizzabile e preautorizzata, così una sola immagine dell'unità può servire molte macchine.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Poi collegala alla VM insieme all'ISO di Omarchy. Ecco un esempio completo per Proxmox:
+Poi collegala alla VM insieme all'ISO di Fristad. Ecco un esempio completo per Proxmox:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

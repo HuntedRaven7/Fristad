@@ -1,14 +1,14 @@
 # 顶部栏
 
-屏幕顶部那条横条就是 Omarchy 栏。它不是外加拼上去的状态栏，而是 Omarchy shell 的一部分——那个长期运行的单一 Quickshell 进程，同时还负责绘制菜单、通知、OSD 弹窗和锁屏。这就是它能与所有其他元素完美统一主题、面板也能瞬间打开而无需启动新应用的原因。
+屏幕顶部那条横条就是 Fristad 栏。它不是外加拼上去的状态栏，而是 Fristad shell 的一部分——那个长期运行的单一 Quickshell 进程，同时还负责绘制菜单、通知、OSD 弹窗和锁屏。这就是它能与所有其他元素完美统一主题、面板也能瞬间打开而无需启动新应用的原因。
 
 它也是桌面上唯一始终显示在屏幕上的部分，所以值得了解一下那些小图标都干什么。
 
 ## 默认上面有什么
 
-该栏分为三个区域。左侧是 Omarchy 标志（菜单启动器）和工作区指示器。中间是状态指示器、时钟、Elsewhen（世界时钟）、天气以及 Omarchy 更新徽章。右侧是：系统托盘、键盘布局（当配置了多个布局或输入法时）、agents、蓝牙、网络、音频、显示和电源。
+该栏分为三个区域。左侧是 Fristad 标志（菜单启动器）和工作区指示器。中间是状态指示器、时钟、Elsewhen（世界时钟）、天气以及 Fristad 更新徽章。右侧是：系统托盘、键盘布局（当配置了多个布局或输入法时）、agents、蓝牙、网络、音频、显示和电源。
 
-其中有几个只在有事要说时才出现。键盘布局仅在你配置了多个布局或输入法时出现。更新徽章仅在有 Omarchy 更新等待安装时出现。
+其中有几个只在有事要说时才出现。键盘布局仅在你配置了多个布局或输入法时出现。更新徽章仅在有 Fristad 更新等待安装时出现。
 
 ## 到处点一点
 
@@ -16,7 +16,7 @@
 
 | 小部件 | 左键 | 右键 | 中键 / 滚动 |
 | --- | --- | --- | --- |
-| 菜单 | Omarchy 菜单 | 新终端 | — |
+| 菜单 | Fristad 菜单 | 新终端 | — |
 | 工作区 | 将该工作区聚焦到此显示器 | — | 滚动：下一个/上一个工作区 |
 | 时钟 | 日历弹窗 | 切换标签格式 | 中键：时区选择器 |
 | 世界时钟 | 世界时钟面板 | 刷新 | 中键：刷新 |
@@ -30,7 +30,7 @@
 | 媒体 | 播放/暂停 | 封面图弹窗 | 中键：下一首 · 滚动：上一首/下一首 |
 | Agents | Agents 面板 | 启动你的 agent | 中键：刷新用量 |
 | 托盘 | 悬停以展开抽屉 | 在箭头上右键以管理 | — |
-| Omarchy 更新 | 运行更新 | — | — |
+| Fristad 更新 | 运行更新 | — | — |
 
 表中并非所有内容开箱即用地在你的栏上。媒体小部件（MPRIS 正在播放，带滚动显示的曲目和艺术家）和麦克风小部件都是内置的，但默认关闭——想要的话就添加它们，方法见下文。
 
@@ -68,7 +68,7 @@
 
 另外两个小部件只有在你从**安装 → 服务**安装了对应的服务后才会出现在栏上，而且两者都值得了解一下，因为它们不只是报告状态。
 
-**Tailscale** 面板连接和断开 tailnet、在账户之间切换，并选择 exit node（你自己的机器和 Mullvad 地区都会出现在该列表里）。它还能浏览你的机器——选中一台后，按 `s` 通过 Taildrop 向它发送文件，这是把文件移动到你的手机或另一台笔记本最快的方法。`c` 复制机器的 IP，`n` 复制其名称，`d` 复制其完整 DNS 名称。每行机器上也有一个发送按钮，如果你更喜欢点击的话。从终端做同样的事情是 `omarchy tailscale send <machine> [file...]`。
+**Tailscale** 面板连接和断开 tailnet、在账户之间切换，并选择 exit node（你自己的机器和 Mullvad 地区都会出现在该列表里）。它还能浏览你的机器——选中一台后，按 `s` 通过 Taildrop 向它发送文件，这是把文件移动到你的手机或另一台笔记本最快的方法。`c` 复制机器的 IP，`n` 复制其名称，`d` 复制其完整 DNS 名称。每行机器上也有一个发送按钮，如果你更喜欢点击的话。从终端做同样的事情是 `fristad tailscale send <machine> [file...]`。
 
 **Dropbox** 面板处理登录，显示你已用了多少存储空间，并列出最近同步的文件。
 
@@ -95,19 +95,19 @@
 同样的事也有命令，这就是你为 [dotfiles](31-dotfiles.md) 设置想要的：
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-要完全添加或删除小部件，请使用插件命令。`omarchy plugin list` 打印 shell 知道的每个小部件及其 id，然后：
+要完全添加或删除小部件，请使用插件命令。`fristad plugin list` 打印 shell 知道的每个小部件及其 id，然后：
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## 隐藏栏
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## 配置文件
 
-所有内容存储在 `~/.config/omarchy/shell.json` 的 `bar` 键下。这里是一个精简版：
+所有内容存储在 `~/.config/fristad/shell.json` 的 `bar` 键下。这里是一个精简版：
 
 ```json
 {
@@ -125,20 +125,20 @@ omarchy plugin disable omarchy.weather
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-每个小部件都是五个布局数组之一中的一项，其设置内联在该项上——没有单独的设置文件，也没有 `config` 子对象。时钟的 `format`、`formatAlt`（右键切换到的格式）和 `verticalFormat` 都直接位于 `{ "id": "omarchy.clock" }` 上。
+每个小部件都是五个布局数组之一中的一项，其设置内联在该项上——没有单独的设置文件，也没有 `config` 子对象。时钟的 `format`、`formatAlt`（右键切换到的格式）和 `verticalFormat` 都直接位于 `{ "id": "fristad.clock" }` 上。
 
 `center` 是栏中间的盒子：其中的一切都作为一个组在屏幕上居中。`centerBegin` 和 `centerEnd` 悬挂在盒子两侧，这就是时钟即使在天气和更新徽章来来去去时仍能保持正中央的方法。在 `center` 中放入多个小部件，它们会一起居中；将其留空，`centerBegin` 和 `centerEnd` 会在栏的中间相遇。
 
-有一条规则值得内化：**一旦你有了自己的 `shell.json`，它就是权威的**。在你自定义任何东西之前，shell 读取 Omarchy 的默认文件。你拖动一个小部件、运行 `omarchy bar` 或自己编辑文件的瞬间，你就拥有了它——没有深度合并，所以未来 Omarchy 版本中的新默认小部件不会自动出现在你的栏上。`omarchy bar defaults` 随时能把出厂布局恢复回去，让你从干净的状态开始。
+有一条规则值得内化：**一旦你有了自己的 `shell.json`，它就是权威的**。在你自定义任何东西之前，shell 读取 Fristad 的默认文件。你拖动一个小部件、运行 `fristad bar` 或自己编辑文件的瞬间，你就拥有了它——没有深度合并，所以未来 Fristad 版本中的新默认小部件不会自动出现在你的栏上。`fristad bar defaults` 随时能把出厂布局恢复回去，让你从干净的状态开始。
 
 同一文件还保存了顶层的空闲计时，在 `bar` 键之外：`idle.screensaver` 和 `idle.lock`，均为自你空闲以来的秒数。所以默认屏幕保护程序在 150 秒时启动，锁屏在 300 秒时启动。

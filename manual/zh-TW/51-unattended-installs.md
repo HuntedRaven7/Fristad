@@ -1,8 +1,8 @@
 # 無人值守安裝
 
-Omarchy ISO 可以在鍵盤前無人的情況下自行完成安裝。如果安裝程式找到第二個標籤為 `cidata` 且帶有其設定檔的磁碟機，它會將這些檔案複製出來、完全跳過設定精靈，並自行重新開機進入已完成的系統。不需要特殊的 ISO 建置版本，也不需要額外的開機選單項目——若未連接這類磁碟機，一切都不會改變，你會看到平常的精靈。
+Fristad ISO 可以在鍵盤前無人的情況下自行完成安裝。如果安裝程式找到第二個標籤為 `cidata` 且帶有其設定檔的磁碟機，它會將這些檔案複製出來、完全跳過設定精靈，並自行重新開機進入已完成的系統。不需要特殊的 ISO 建置版本，也不需要額外的開機選單項目——若未連接這類磁碟機，一切都不會改變，你會看到平常的精靈。
 
-這讓 Omarchy 非常適合作為用完即棄的開發環境基礎映像：在 Proxmox 中或用 Packer 建立 VM，啟動它，待它重新啟動後輸入一次磁碟密碼，再透過 SSH 連入。`cidata` 是 cloud-init 的 `NoCloud` 標籤，因此所有常見的虛擬化工具都已經知道如何連接這類磁碟機。
+這讓 Fristad 非常適合作為用完即棄的開發環境基礎映像：在 Proxmox 中或用 Packer 建立 VM，啟動它，待它重新啟動後輸入一次磁碟密碼，再透過 SSH 連入。`cidata` 是 cloud-init 的 `NoCloud` 標籤，因此所有常見的虛擬化工具都已經知道如何連接這類磁碟機。
 
 ## 設定檔
 
@@ -17,13 +17,13 @@ Omarchy ISO 可以在鍵盤前無人的情況下自行完成安裝。如果安�
 
 使用 `openssl passwd -6 "yourpassword"` 產生 `user_credentials.json` 的密碼雜湊。
 
-用於 git 提交的姓名與電子郵件不包含在安裝內容中。機器啟動後再設定，例如透過 SSH 使用 `omarchy setup git --name "Jane Doe" --email jane@example.com`。
+用於 git 提交的姓名與電子郵件不包含在安裝內容中。機器啟動後再設定，例如透過 SSH 使用 `fristad setup git --name "Jane Doe" --email jane@example.com`。
 
 你也可以放入一個名為 `defer-provisioning` 的空檔案，來取代 `user_credentials.json`。這會執行與你可透過互動方式觸發的相同的[為另一位擁有者做準備的安裝](02-getting-started.md)：機器會在沒有任何個人資料的情況下完成安裝，而第一位啟動它的人可以選擇自己的鍵盤並建立自己的使用者。這是給映像製作機台用的模式，該磁碟機上完全不應攜帶任何人的憑證。
 
 ## SSH 存取
 
-當 `authorized_keys` 存在時，安裝會將這些金鑰設定為該使用者的 `~/.ssh/authorized_keys`、啟用 `sshd`，並在防火牆中開放它。（原廠 Omarchy 安裝隨附 openssh，但服務預設停用且連接埠關閉，因此無人值守的機器否則將無法連入。）安裝只會加入你的金鑰——不會放寬 SSH 守護程序的任何其他驗證設定。
+當 `authorized_keys` 存在時，安裝會將這些金鑰設定為該使用者的 `~/.ssh/authorized_keys`、啟用 `sshd`，並在防火牆中開放它。（原廠 Fristad 安裝隨附 openssh，但服務預設停用且連接埠關閉，因此無人值守的機器否則將無法連入。）安裝只會加入你的金鑰——不會放寬 SSH 守護程序的任何其他驗證設定。
 
 當 `tailscale_authkey` 存在時，機器會改為在首次開機時加入你的 tailnet：Tailscale 會從 ISO 內附的套件安裝，防火牆會允許 tailnet 介面，而背景工作會在機器真正連上網路時立刻執行加入，並持續重試直到成功。請使用可重複使用且已預先授權的金鑰，這樣一份磁碟機映像就能供多台機器使用。
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-接著將它與 Omarchy ISO 一起連接到 VM。以下是一個完整的 Proxmox 範例：
+接著將它與 Fristad ISO 一起連接到 VM。以下是一個完整的 Proxmox 範例：
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

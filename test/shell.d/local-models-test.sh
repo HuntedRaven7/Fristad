@@ -75,87 +75,87 @@ JS
 # installs them through polkit first, and otherwise starts at once.
 wrapper_dir=$(mktemp -d)
 trap 'rm -rf "$wrapper_dir"' EXIT
-for stub in omarchy-hw-nvidia omarchy-pkg-add omarchy-local-ai omarchy-models-launchers omarchy-launch-floating-terminal-with-presentation; do
+for stub in fristad-hw-nvidia fristad-pkg-add fristad-local-ai fristad-models-launchers fristad-launch-floating-terminal-with-presentation; do
   printf '#!/bin/bash\nprintf "%%s\\n" "%s $*" >>"%s/calls"\n' "$stub" "$wrapper_dir" >"$wrapper_dir/$stub"
 done
-printf '#!/bin/bash\nexit 1\n' >"$wrapper_dir/omarchy-hw-nvidia"
+printf '#!/bin/bash\nexit 1\n' >"$wrapper_dir/fristad-hw-nvidia"
 # pkexec installs the packages unless its dialog is dismissed (126).
 printf '#!/bin/bash\nprintf "%%s\\n" "pkexec $*" >>"%s/calls"\nstatus=$(cat "%s/pkexec-status")\n(( status == 0 )) && touch "%s/installed"\nexit $status\n' "$wrapper_dir" "$wrapper_dir" "$wrapper_dir" >"$wrapper_dir/pkexec"
-chmod +x "$wrapper_dir"/omarchy-* "$wrapper_dir/pkexec"
+chmod +x "$wrapper_dir"/fristad-* "$wrapper_dir/pkexec"
 run_wrapper() {
   rm -f "$wrapper_dir/calls" "$wrapper_dir/installed"
-  printf '#!/bin/bash\n[[ -e "%s/installed" ]] && exit 1\nexit %s\n' "$wrapper_dir" "$1" >"$wrapper_dir/omarchy-pkg-missing"
-  chmod +x "$wrapper_dir/omarchy-pkg-missing"
+  printf '#!/bin/bash\n[[ -e "%s/installed" ]] && exit 1\nexit %s\n' "$wrapper_dir" "$1" >"$wrapper_dir/fristad-pkg-missing"
+  chmod +x "$wrapper_dir/fristad-pkg-missing"
   shift
-  PATH="$wrapper_dir:$PATH" "$ROOT/bin/omarchy-models" "$@" >/dev/null || printf 'exit %s\n' "$?" >>"$wrapper_dir/calls"
+  PATH="$wrapper_dir:$PATH" "$ROOT/bin/fristad-models" "$@" >/dev/null || printf 'exit %s\n' "$?" >>"$wrapper_dir/calls"
   cat "$wrapper_dir/calls"
 }
 echo 0 >"$wrapper_dir/pkexec-status"
 calls=$(run_wrapper 0 use --detach nemotron-3.5-bolt-tensorfold)
-[[ $calls == $'pkexec /usr/bin/pacman -S --noconfirm --needed -- podman crun\nomarchy-local-ai use --detach nemotron-3.5-bolt-tensorfold\nomarchy-models-launchers ' ]] || fail "a detached setup missing its packages installs them through polkit first" "$calls"
+[[ $calls == $'pkexec /usr/bin/pacman -S --noconfirm --needed -- podman crun\nfristad-local-ai use --detach nemotron-3.5-bolt-tensorfold\nfristad-models-launchers ' ]] || fail "a detached setup missing its packages installs them through polkit first" "$calls"
 pass "a detached setup missing its packages installs them through polkit first"
 echo 126 >"$wrapper_dir/pkexec-status"
 calls=$(run_wrapper 0 use --detach nemotron-3.5-bolt-tensorfold)
 [[ $calls == $'pkexec /usr/bin/pacman -S --noconfirm --needed -- podman crun\nexit 126' ]] || fail "a dismissed password dialog stops the setup as cancelled" "$calls"
 pass "a dismissed password dialog stops the setup as cancelled"
 calls=$(run_wrapper 1 use --detach nemotron-3.5-bolt-tensorfold)
-[[ $calls == $'omarchy-local-ai use --detach nemotron-3.5-bolt-tensorfold\nomarchy-models-launchers ' ]] || fail "a detached setup with its packages starts without a terminal" "$calls"
+[[ $calls == $'fristad-local-ai use --detach nemotron-3.5-bolt-tensorfold\nfristad-models-launchers ' ]] || fail "a detached setup with its packages starts without a terminal" "$calls"
 pass "a detached setup with its packages starts without a terminal"
 calls=$(run_wrapper 1 use nemotron-3.5-bolt-tensorfold)
-[[ $calls == $'omarchy-pkg-add podman crun\nomarchy-local-ai use nemotron-3.5-bolt-tensorfold\nomarchy-models-launchers ' ]] || fail "a setup in a terminal installs its packages there" "$calls"
+[[ $calls == $'fristad-pkg-add podman crun\nfristad-local-ai use nemotron-3.5-bolt-tensorfold\nfristad-models-launchers ' ]] || fail "a setup in a terminal installs its packages there" "$calls"
 pass "a setup in a terminal installs its packages there"
 calls=$(run_wrapper 0 use --help)
-[[ $calls == "omarchy-local-ai use --help" ]] || fail "asking for use --help skips package installation and launcher sync" "$calls"
+[[ $calls == "fristad-local-ai use --help" ]] || fail "asking for use --help skips package installation and launcher sync" "$calls"
 pass "asking for use --help skips package installation and launcher sync"
 calls=$(run_wrapper 0 use -h)
-[[ $calls == "omarchy-local-ai use -h" ]] || fail "asking for use -h skips package installation and launcher sync" "$calls"
+[[ $calls == "fristad-local-ai use -h" ]] || fail "asking for use -h skips package installation and launcher sync" "$calls"
 pass "asking for use -h skips package installation and launcher sync"
 calls=$(run_wrapper 0 use --detach --help)
-[[ $calls == "omarchy-local-ai use --detach --help" ]] || fail "asking for use --detach --help skips package installation and launcher sync" "$calls"
+[[ $calls == "fristad-local-ai use --detach --help" ]] || fail "asking for use --detach --help skips package installation and launcher sync" "$calls"
 pass "asking for use --detach --help skips package installation and launcher sync"
 
 # A model set up gets a launcher of its own and one removed loses it, so the
 # launchers are brought up to date after either; the other commands leave them.
 calls=$(run_wrapper 1 remove nemotron-3.5-bolt-tensorfold)
-[[ $calls == $'omarchy-local-ai remove nemotron-3.5-bolt-tensorfold\nomarchy-models-launchers ' ]] || fail "removing a model brings the launchers up to date" "$calls"
+[[ $calls == $'fristad-local-ai remove nemotron-3.5-bolt-tensorfold\nfristad-models-launchers ' ]] || fail "removing a model brings the launchers up to date" "$calls"
 calls=$(run_wrapper 1 stop nemotron-3.5-bolt-tensorfold)
-[[ $calls == "omarchy-local-ai stop nemotron-3.5-bolt-tensorfold" ]] || fail "stopping a model leaves the launchers alone" "$calls"
-printf '#!/bin/bash\nexit 7\n' >"$wrapper_dir/omarchy-local-ai"
+[[ $calls == "fristad-local-ai stop nemotron-3.5-bolt-tensorfold" ]] || fail "stopping a model leaves the launchers alone" "$calls"
+printf '#!/bin/bash\nexit 7\n' >"$wrapper_dir/fristad-local-ai"
 calls=$(run_wrapper 1 remove nemotron-3.5-bolt-tensorfold)
-[[ $calls == $'omarchy-models-launchers \nexit 7' ]] || fail "a removal that fails still reports its own exit status" "$calls"
-printf '#!/bin/bash\nprintf "%%s\\n" "omarchy-local-ai $*" >>"%s/calls"\n' "$wrapper_dir" >"$wrapper_dir/omarchy-local-ai"
+[[ $calls == $'fristad-models-launchers \nexit 7' ]] || fail "a removal that fails still reports its own exit status" "$calls"
+printf '#!/bin/bash\nprintf "%%s\\n" "fristad-local-ai $*" >>"%s/calls"\n' "$wrapper_dir" >"$wrapper_dir/fristad-local-ai"
 pass "setting up or removing a model brings its launcher up to date"
 
 # Sharing needs the SSH server other machines pair over: the agents panel's share
 # sets it up in a terminal first, until it runs.
 printf '#!/bin/bash\nexit %s\n' 3 >"$wrapper_dir/systemctl"
 chmod +x "$wrapper_dir/systemctl"
-printf '#!/bin/bash\nif [[ "$*" == "status --json" ]]; then printf "%%s\\n" '\''{"models":{"nemotron-3.5-bolt-tensorfold":{"unit":"inactive"},"downloading-model":{"unit":"installing"},"removing-model":{"unit":"removing"}}}'\''; exit 0; fi\nprintf "%%s\\n" "omarchy-local-ai $*" >>"%s/calls"\n' "$wrapper_dir" >"$wrapper_dir/omarchy-local-ai"
-chmod +x "$wrapper_dir/omarchy-local-ai"
+printf '#!/bin/bash\nif [[ "$*" == "status --json" ]]; then printf "%%s\\n" '\''{"models":{"nemotron-3.5-bolt-tensorfold":{"unit":"inactive"},"downloading-model":{"unit":"installing"},"removing-model":{"unit":"removing"}}}'\''; exit 0; fi\nprintf "%%s\\n" "fristad-local-ai $*" >>"%s/calls"\n' "$wrapper_dir" >"$wrapper_dir/fristad-local-ai"
+chmod +x "$wrapper_dir/fristad-local-ai"
 calls=$(run_wrapper 1 share nemotron-3.5-bolt-tensorfold </dev/null)
-[[ $calls == "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-sshd && omarchy-local-ai 'share' 'nemotron-3.5-bolt-tensorfold'" ]] || fail "sharing without an SSH server sets one up in a terminal first" "$calls"
+[[ $calls == "fristad-launch-floating-terminal-with-presentation fristad-setup-security-sshd && fristad-local-ai 'share' 'nemotron-3.5-bolt-tensorfold'" ]] || fail "sharing without an SSH server sets one up in a terminal first" "$calls"
 pass "sharing without an SSH server sets one up in a terminal first"
 calls=$(run_wrapper 1 share nemotron-3.5-bolt-tensorfold -- </dev/null)
-[[ $calls == "omarchy-launch-floating-terminal-with-presentation omarchy-setup-security-sshd && omarchy-local-ai 'share' 'nemotron-3.5-bolt-tensorfold' '--'" ]] || fail "sharing with a trailing -- still sets up SSH" "$calls"
+[[ $calls == "fristad-launch-floating-terminal-with-presentation fristad-setup-security-sshd && fristad-local-ai 'share' 'nemotron-3.5-bolt-tensorfold' '--'" ]] || fail "sharing with a trailing -- still sets up SSH" "$calls"
 pass "sharing with a trailing -- still sets up SSH"
 calls=$(run_wrapper 1 share nosuchrecipe </dev/null)
-[[ $calls == "omarchy-local-ai share nosuchrecipe" ]] || fail "sharing a recipe that isn't set up never asks for an SSH server" "$calls"
+[[ $calls == "fristad-local-ai share nosuchrecipe" ]] || fail "sharing a recipe that isn't set up never asks for an SSH server" "$calls"
 pass "sharing a recipe that isn't set up never asks for an SSH server"
 calls=$(run_wrapper 1 share downloading-model </dev/null)
-[[ $calls == "omarchy-local-ai share downloading-model" ]] || fail "sharing a model still installing never asks for an SSH server" "$calls"
+[[ $calls == "fristad-local-ai share downloading-model" ]] || fail "sharing a model still installing never asks for an SSH server" "$calls"
 pass "sharing a model still installing never asks for an SSH server"
 calls=$(run_wrapper 1 share removing-model </dev/null)
-[[ $calls == "omarchy-local-ai share removing-model" ]] || fail "sharing a model being removed never asks for an SSH server" "$calls"
+[[ $calls == "fristad-local-ai share removing-model" ]] || fail "sharing a model being removed never asks for an SSH server" "$calls"
 pass "sharing a model being removed never asks for an SSH server"
 calls=$(run_wrapper 1 share nemotron-3.5-bolt-tensorfold --help </dev/null)
-[[ $calls == "omarchy-local-ai share nemotron-3.5-bolt-tensorfold --help" ]] || fail "sharing with extra flags never asks for an SSH server" "$calls"
+[[ $calls == "fristad-local-ai share nemotron-3.5-bolt-tensorfold --help" ]] || fail "sharing with extra flags never asks for an SSH server" "$calls"
 pass "sharing with extra flags never asks for an SSH server"
 calls=$(run_wrapper 1 share nemotron-3.5-bolt-tensorfold --off </dev/null)
-[[ $calls == "omarchy-local-ai share nemotron-3.5-bolt-tensorfold --off" ]] || fail "stopping a share never asks for an SSH server" "$calls"
+[[ $calls == "fristad-local-ai share nemotron-3.5-bolt-tensorfold --off" ]] || fail "stopping a share never asks for an SSH server" "$calls"
 pass "stopping a share never asks for an SSH server"
 printf '#!/bin/bash\nexit 0\n' >"$wrapper_dir/systemctl"
 calls=$(run_wrapper 1 share nemotron-3.5-bolt-tensorfold </dev/null)
-[[ $calls == "omarchy-local-ai share nemotron-3.5-bolt-tensorfold" ]] || fail "sharing with the SSH server running shares at once" "$calls"
+[[ $calls == "fristad-local-ai share nemotron-3.5-bolt-tensorfold" ]] || fail "sharing with the SSH server running shares at once" "$calls"
 pass "sharing with the SSH server running shares at once"
 
 # A setup from the agents panel has its line before status.json lists it: starting,

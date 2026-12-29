@@ -1,12 +1,11 @@
 # Mandhari
 
-Omarchy huja na mandhari ishirini na tatu nzuri. Unaweza kuchagua kati yao kupitia _Muonekano > Mandhari_ katika Menyu ya Omarchy (`Super + Space`) au kwenda moja kwa moja kwenye kichaguzi cha mandhari kwa kutumia `Super + Ctrl + T`.
+Fristad huja na mandhari ishirini na tatu nzuri. Unaweza kuchagua kati yao kupitia _Muonekano > Mandhari_ katika Menyu ya Fristad (`Super + Space`) au kwenda moja kwa moja kwenye kichaguzi cha mandhari kwa kutumia `Super + Ctrl + T`.
 
-Kila mandhari huweka mtindo kwenye eneo kazi, terminal, neovim, skrini ya shughuli (btop), kivinjari chako (Chrome, Chromium, Edge au Brave), na ganda zima la Omarchy: upau wa juu, menyu, arifa, OSD, na skrini ya kufunga. (Kwa Obsidian, lazima uchague mwenyewe mandhari ya Omarchy kupitia _Muonekano > Mandhari_ ndani ya programu).
+Kila mandhari huweka mtindo kwenye eneo kazi, terminal, neovim, skrini ya shughuli (btop), kivinjari chako (Chrome, Chromium, Edge au Brave), na ganda zima la Fristad: upau wa juu, menyu, arifa, OSD, na skrini ya kufunga. (Kwa Obsidian, lazima uchague mwenyewe mandhari ya Fristad kupitia _Muonekano > Mandhari_ ndani ya programu).
 
 Mandhari zina seti ya picha za mandharinyuma unazoweza kuchagua kati yake kwa kutumia `Super + Ctrl + W`.
 
-Unaweza kupata mandhari zaidi zaidi kwenye [ukurasa wa mandhari za ziada](https://omarchy.org/themes/) au hata [tengeneza mandhari yako mwenyewe](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Ikoni zilizo kwenye kizindua programu na doki huchorwa kwa rangi za mandhari yak
 - _Arcade_ huchora programu hizo hizo kama sanaa ya pikseli ya 8-bit, kama konsoli ya zamani ya michezo ingefanya.
 - _Original_ huonyesha kila programu ikiwa na ikoni ambayo mtengenezaji wake aliipa.
 
-Unaweza kusakinisha seti ya ikoni ambayo mtu mwingine ametengeneza kwa _Sakinisha > Mtindo > Ikoni_ (au `omarchy icons install <git url>`), na kuiondoa tena chini ya _Ondoa > Ikoni_. _Sasisha > Ikoni za Ziada_ huleta toleo la hivi karibuni la seti ulizosakinisha.
+Unaweza kusakinisha seti ya ikoni ambayo mtu mwingine ametengeneza kwa _Sakinisha > Mtindo > Ikoni_ (au `fristad icons install <git url>`), na kuiondoa tena chini ya _Ondoa > Ikoni_. _Sasisha > Ikoni za Ziada_ huleta toleo la hivi karibuni la seti ulizosakinisha.
 
-Kutengeneza yako mwenyewe, weka ikoni zako katika `~/.config/omarchy/icons/<name>/`, faili moja kwa kila programu, iliyopewa jina kufuatia mstari wa `Icon=` wa faili ya `.desktop` ya programu. Faili inayoishia na `.svg` huonyeshwa kama ilivyo. Faili inayoishia na `.svg.tpl` huchorwa kwa rangi za mandhari: andika `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` au `{{ icon_shadow }}` pale rangi inapoenda. Seti ya chaguo-msingi katika `/usr/share/omarchy/icons/papercraft/` ni mahali pazuri pa kuanzia. Ongeza `preview.png` ili kuonyesha seti yako katika kichaguzi; bila moja, Omarchy huchora hakiki kutoka kwenye ikoni zako. Kubadilisha ikoni moja ya seti ya chaguo-msingi, weka toleo lako katika `~/.config/omarchy/icons/papercraft/`.
+Kutengeneza yako mwenyewe, weka ikoni zako katika `~/.config/fristad/icons/<name>/`, faili moja kwa kila programu, iliyopewa jina kufuatia mstari wa `Icon=` wa faili ya `.desktop` ya programu. Faili inayoishia na `.svg` huonyeshwa kama ilivyo. Faili inayoishia na `.svg.tpl` huchorwa kwa rangi za mandhari: andika `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` au `{{ icon_shadow }}` pale rangi inapoenda. Seti ya chaguo-msingi katika `/usr/share/fristad/icons/papercraft/` ni mahali pazuri pa kuanzia. Ongeza `preview.png` ili kuonyesha seti yako katika kichaguzi; bila moja, Fristad huchora hakiki kutoka kwenye ikoni zako. Kubadilisha ikoni moja ya seti ya chaguo-msingi, weka toleo lako katika `~/.config/fristad/icons/papercraft/`.
 
 ### Kuwasha na kuingia
 
-Skrini inayokuomba nenosiri la diski yako wakati kompyuta inaanza, na skrini ya kuingia, pia hufuata mandhari. Kila unapobadilisha mandhari, huchukua mandharinyuma yake, maandishi, rangi ya msisitizo, na nyekundu, kwa hivyo hakuna muundo tofauti wa kufungua wa kuchagua. Kwenye Mac za Apple Silicon, skrini ya nenosiri la diski huhifadhi mwonekano wa chaguo-msingi wa Omarchy vyovyote mandhari ilivyo.
+Skrini inayokuomba nenosiri la diski yako wakati kompyuta inaanza, na skrini ya kuingia, pia hufuata mandhari. Kila unapobadilisha mandhari, huchukua mandharinyuma yake, maandishi, rangi ya msisitizo, na nyekundu, kwa hivyo hakuna muundo tofauti wa kufungua wa kuchagua. Kwenye Mac za Apple Silicon, skrini ya nenosiri la diski huhifadhi mwonekano wa chaguo-msingi wa Fristad vyovyote mandhari ilivyo.

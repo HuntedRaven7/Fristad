@@ -1,12 +1,12 @@
 # Beralih Dari Mac atau Windows
 
-Jika anda telah bertahun-tahun menggunakan macOS atau Windows, jari anda tahu seratus perkara yang otak anda sudah lupa pernah dipelajarinya. Bab ini ialah lapisan terjemahannya: ke mana naluri itu pergi dalam Omarchy. Ciri-cirinya sendiri dibincangkan secara mendalam di tempat lain — ini hanyalah petanya.
+Jika anda telah bertahun-tahun menggunakan macOS atau Windows, jari anda tahu seratus perkara yang otak anda sudah lupa pernah dipelajarinya. Bab ini ialah lapisan terjemahannya: ke mana naluri itu pergi dalam Fristad. Ciri-cirinya sendiri dibincangkan secara mendalam di tempat lain — ini hanyalah petanya.
 
 ### Super ialah pusat segalanya
 
-Semua memori otot yang anda bina di sekeliling Cmd atau kekunci Windows berpindah kepada satu kekunci: Super. Itulah kekunci Windows pada papan kekunci PC, dan ia ialah sauh untuk hampir setiap kekunci pintas dalam Omarchy.
+Semua memori otot yang anda bina di sekeliling Cmd atau kekunci Windows berpindah kepada satu kekunci: Super. Itulah kekunci Windows pada papan kekunci PC, dan ia ialah sauh untuk hampir setiap kekunci pintas dalam Fristad.
 
-Refleks Spotlight atau Raycast atau menu Start anda menjadi `Super + Space`. Itu membuka menu Omarchy, yang melancarkan aplikasi, menukar tetapan, memasang perisian, menangkap skrin — hampir segala-galanya. Mula menaip untuk menapis. `Super + Alt + Space` menunjukkan setiap aplikasi pada satu grid, seperti yang dilakukan oleh Launchpad. Lihat [navigasi](04-navigation.md).
+Refleks Spotlight atau Raycast atau menu Start anda menjadi `Super + Space`. Itu membuka menu Fristad, yang melancarkan aplikasi, menukar tetapan, memasang perisian, menangkap skrin — hampir segala-galanya. Mula menaip untuk menapis. `Super + Alt + Space` menunjukkan setiap aplikasi pada satu grid, seperti yang dilakukan oleh Launchpad. Lihat [navigasi](04-navigation.md).
 
 ### Tiada ikon desktop, dan dok tidak mengganggu
 
@@ -22,20 +22,20 @@ Ruang kerja akan terasa biasa: ia seperti macOS Spaces atau desktop maya Windows
 
 ### Salin dan tampal terus berfungsi
 
-Di Mac anda ada Cmd + C di mana-mana. Di Windows anda ada Ctrl + C di mana-mana — kecuali terminal, di mana ia membunuh program anda. Omarchy memberi anda `Super + C`, `Super + X`, dan `Super + V`, dan semuanya berfungsi di mana-mana, termasuk terminal. Tiada refleks berasingan untuk dipelajari bagi shell.
+Di Mac anda ada Cmd + C di mana-mana. Di Windows anda ada Ctrl + C di mana-mana — kecuali terminal, di mana ia membunuh program anda. Fristad memberi anda `Super + C`, `Super + X`, dan `Super + V`, dan semuanya berfungsi di mana-mana, termasuk terminal. Tiada refleks berasingan untuk dipelajari bagi shell.
 
 Pengguna Windows: sejarah papan klip Win + V anda berada pada `Super + Ctrl + V`, dan ia menyimpan imej serta teks. Lihat [papan klip & sejarah bersatu](08-unified-clipboard-history.md).
 
 ### Jadual terjemahan
 
-| Anda biasa capai | Dalam Omarchy |
+| Anda biasa capai | Dalam Fristad |
 | ------------- | ---------- |
-| Spotlight / Raycast / Start menu | `Super + Space` — menu Omarchy |
+| Spotlight / Raycast / Start menu | `Super + Space` — menu Fristad |
 | AirDrop | LocalSend, melalui `Super + Ctrl + S` — lihat [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` atau `Print Screen` — lihat [tangkapan skrin & rakaman](12-screenshots-recording.md) |
 | Notification Center | Sejarah pemberitahuan pada `Super + Shift + Alt + ,` |
 | Time Machine (untuk sistem) | [Snapshot sistem](47-system-snapshots.md) automatik pada setiap kemas kini |
-| App Store / memuat turun pemasang | _Install_ dalam menu, atau `omarchy pkg add` — lihat [pakej lain](29-other-packages.md) |
+| App Store / memuat turun pemasang | _Install_ dalam menu, atau `fristad pkg add` — lihat [pakej lain](29-other-packages.md) |
 | System Settings / Control Panel | _Setup_ dalam menu, yang menyunting fail konfigurasi biasa — lihat [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files, pada `Super + Shift + F` — lihat [GUIs](22-guis.md) |
 | Safari / Edge | Google Chrome pada `Super + Shift + Return`; pilih yang lain di bawah _Setup > Defaults > Browser_ — lihat [pelayar](23-browsers.md) |
@@ -46,7 +46,7 @@ Pengguna Windows: sejarah papan klip Win + V anda berada pada `Super + Ctrl + V`
 
 Banyak tetapan berada dalam fail teks yang anda sunting, bukan panel yang anda klik. Itu kedengaran primitif sehingga anda sedar ia bermakna setiap ubah suai boleh dilihat, disalin ke mesin anda yang seterusnya, dan diletakkan dalam kawalan versi. Menu _Setup_ membawa anda terus ke fail yang betul dan memulakan semula apa sahaja yang perlu dimulakan semula apabila anda selesai.
 
-Kemas kini datang melalui satu arahan — _Update > Omarchy_ — yang mengemas kini Omarchy itu sendiri dan setiap pakej pada sistem, dengan mengambil snapshot terlebih dahulu. Tiada pengemas kini setiap aplikasi yang mengganggu anda secara rawak. Lihat [kemas kini](30-updates.md).
+Kemas kini datang melalui satu arahan — _Update > Fristad_ — yang mengemas kini Fristad itu sendiri dan setiap pakej pada sistem, dengan mengambil snapshot terlebih dahulu. Tiada pengemas kini setiap aplikasi yang mengganggu anda secara rawak. Lihat [kemas kini](30-updates.md).
 
 Perisian datang daripada pengurus pakej, bukan daripada pemasang yang dimuat turun.
 
@@ -54,7 +54,7 @@ Dan apabila anda menutup tetingkap, aplikasi benar-benar berhenti. Tiada limbo m
 
 ### Pada perkakasan Mac
 
-Omarchy berjalan dengan baik pada Mac Intel, dan pada Mac M1, M2 dan M3 dengan Omarchy for Apple Silicon. Lihat [sokongan Mac](44-mac-support.md). Dan papan kekunci memudahkan anda: Omarchy tidak memetakan semula apa-apa, dan Linux menganggap kekunci Command sebagai Super, jadi Super berada tepat di tempat Cmd sentiasa berada. Ibu jari anda tidak akan perasan perpindahan itu.
+Fristad berjalan dengan baik pada Mac Intel, dan pada Mac M1, M2 dan M3 dengan Fristad for Apple Silicon. Lihat [sokongan Mac](44-mac-support.md). Dan papan kekunci memudahkan anda: Fristad tidak memetakan semula apa-apa, dan Linux menganggap kekunci Command sebagai Super, jadi Super berada tepat di tempat Cmd sentiasa berada. Ibu jari anda tidak akan perasan perpindahan itu.
 
 ### Beri masa dua minggu
 

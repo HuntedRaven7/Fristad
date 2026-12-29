@@ -6,7 +6,7 @@ Bestanden (Folio) is de grafische bestandsbeheerder. `Super + Shift + F` opent h
 
 Steek een USB-stick of een SD-kaart erin en hij wordt automatisch aangekoppeld, zodat hij gewoon in de zijbalk verschijnt. Voor alles wat meer omvat — een schijf formatteren, de SMART-status controleren, partities aanmaken — start je _Disks_ vanuit de app launcher (`Super + Space`).
 
-Een versleutelde schijf vraagt om zijn wachtwoord wanneer hij wordt aangesloten. Om er een vanzelf te laten ontgrendelen, voeg je er een keyfile aan toe met `sudo cryptsetup luksAddKey /dev/sdX1 <keyfile>` en zet je die keyfile op `~/.config/omarchy/drive-keys/<UUID>`, genoemd naar de UUID die `lsblk -dno UUID /dev/sdX1` afdrukt voor de versleutelde partitie, en alleen leesbaar voor jou (`chmod 600`). Als die keyfile ontbreekt of wordt geweigerd, wordt je zoals gebruikelijk om het wachtwoord gevraagd.
+Een versleutelde schijf vraagt om zijn wachtwoord wanneer hij wordt aangesloten. Om er een vanzelf te laten ontgrendelen, voeg je er een keyfile aan toe met `sudo cryptsetup luksAddKey /dev/sdX1 <keyfile>` en zet je die keyfile op `~/.config/fristad/drive-keys/<UUID>`, genoemd naar de UUID die `lsblk -dno UUID /dev/sdX1` afdrukt voor de versleutelde partitie, en alleen leesbaar voor jou (`chmod 600`). Als die keyfile ontbreekt of wordt geweigerd, wordt je zoals gebruikelijk om het wachtwoord gevraagd.
 
 Dubbelklikken volgt verstandige standaardinstellingen: afbeeldingen, video's en muziek openen in Omaview, PDF's in Document Viewer, Markdown in Omawrite, en platte tekst in je editor, Plain tenzij je een andere kiest onder _Setup > Defaults > Editor_.
 
@@ -22,11 +22,11 @@ Obsidian is gratis voor alle doeleinden, inclusief persoonlijk, commercieel en n
 
 Obsidian biedt ook een [commerciële add-on voor synchronisatie](https://obsidian.md/sync) met mobiele apps op iOS en Android. (https://obsidian.md/pricing).
 
-Je start Obsidian met `Super + Shift + O`. Om themasynchronisatie te gebruiken, moet je het `Omarchy`-thema selecteren onder de instellingen.
+Je start Obsidian met `Super + Shift + O`. Om themasynchronisatie te gebruiken, moet je het `Fristad`-thema selecteren onder de instellingen.
 
 ## Omawrite
 
-[Omawrite](https://github.com/omacom-io/omawrite) is Omarchy's eigen doodeenvoudige Markdown-schrijfapp. Geen vaults, geen plugins, alleen jij en de woorden.
+[Omawrite](https://github.com/omacom-io/omawrite) is Fristad's eigen doodeenvoudige Markdown-schrijfapp. Geen vaults, geen plugins, alleen jij en de woorden.
 
 Je start Omawrite met `Super + Shift + W`.
 
@@ -46,18 +46,18 @@ Je start Aether via de app launcher (`Super + Space`).
 
 [LocalSend](https://localsend.org/) laat je bestanden sturen naar andere apparaten op hetzelfde netwerk waarop de app draait, zoals Apple's AirDrop. Het is echter cross-platform, dus je kunt bestanden sturen naar en vanaf Windows, macOS, Android, iOS en natuurlijk Linux.
 
-Je kunt het menu Delen openen met `Super + Ctrl + S` of onder _Trigger > Share_ in het Omarchy-menu. Het geeft je vier opties:
+Je kunt het menu Delen openen met `Super + Ctrl + S` of onder _Trigger > Share_ in het Fristad-menu. Het geeft je vier opties:
 
 - **Clipboard** stuurt wat je hebt gekopieerd als tekstbestand. Geweldig om een link of een fragment op je telefoon te krijgen zonder jezelf te e-mailen.
 - **File** opent een bestandskiezer waar je er meerdere tegelijk kunt selecteren.
 - **Folder** stuurt een volledige map.
 - **Receive** opent LocalSend zelf zodat een ander apparaat iets naar je kan sturen.
 
-Hetzelfde werkt vanuit de terminal met `omarchy share clipboard`, `omarchy share file [path]` en `omarchy share folder [path]`. Laat het pad weg en je krijgt de kiezer.
+Hetzelfde werkt vanuit de terminal met `fristad share clipboard`, `fristad share file [path]` en `fristad share folder [path]`. Laat het pad weg en je krijgt de kiezer.
 
 Je kunt ook rechtstreeks sturen vanuit de bestandsbeheerder: klik met de rechtermuisknop op een selectie in Bestanden en deel die met LocalSend.
 
-Omarchy's firewall is standaard gesloten, behalve voor de poort van LocalSend, dus dit werkt meteen op een verse installatie. Zie [beveiliging](48-security.md).
+Fristad's firewall is standaard gesloten, behalve voor de poort van LocalSend, dus dit werkt meteen op een verse installatie. Zie [beveiliging](48-security.md).
 
 ## LibreOffice
 
@@ -67,25 +67,25 @@ Je start LibreOffice via de app launcher (`Super + Space`).
 
 ## Hype
 
-[Hype](https://github.com/omacom/hype) is Omarchy's eigen doodeenvoudige presentatie-app. Je deck is één enkel Markdown-bestand met zijn afbeeldingen en video's ernaast: schrijf elke slide onder een live voorbeeld, sleep slides op volgorde en presenteer daarna fullscreen of exporteer naar PDF en PowerPoint. Het pikt zelfs je Omarchy-thema op.
+[Hype](https://github.com/omacom/hype) is Fristad's eigen doodeenvoudige presentatie-app. Je deck is één enkel Markdown-bestand met zijn afbeeldingen en video's ernaast: schrijf elke slide onder een live voorbeeld, sleep slides op volgorde en presenteer daarna fullscreen of exporteer naar PDF en PowerPoint. Het pikt zelfs je Fristad-thema op.
 
 Je start Hype via de app launcher (`Super + Space`). Druk in de app op `?` om alle sneltoetsen te zien.
 
 ## Signed
 
-[Signed](https://github.com/omacom/signed) is Omarchy's eigen doodeenvoudige manier om PDF's te ondertekenen en in te vullen. Zet je opgeslagen handtekening, tekst en de datum van vandaag overal op een pagina en sla daarna een ondertekende kopie op naast het origineel. Zie [PDF's invullen](27-filling-out-pdfs.md) voor hoe dat werkt.
+[Signed](https://github.com/omacom/signed) is Fristad's eigen doodeenvoudige manier om PDF's te ondertekenen en in te vullen. Zet je opgeslagen handtekening, tekst en de datum van vandaag overal op een pagina en sla daarna een ondertekende kopie op naast het origineel. Zie [PDF's invullen](27-filling-out-pdfs.md) voor hoe dat werkt.
 
 Je start Signed via de app launcher (`Super + Space`), of je opent er een PDF mee vanuit de bestandsbeheerder.
 
 ## Game Vibes
 
-Game Vibes, in de app launcher (`Super + Space`), is waar Omarchy's kleine games leven: Checkmate, een 3D-schaakspel tegen een vriend of de ingebouwde tegenstander; Cards, Klondike-solitaire; Death Wish, een pixelprecieze platformer van tien kamers vol spikes en zagen; en Neon Swarm, een arcade-shooter. Elk is een enkele webpagina die je thema volgt. Kies er een met de pijlen en `Enter`, en ga terug naar de lijst met `Esc` vanaf het titelscherm van een game of met `Q` terwijl hij is gepauzeerd. Het opent fullscreen: `Super + F` maakt er een venster van, en `Super + W` sluit het.
+Game Vibes, in de app launcher (`Super + Space`), is waar Fristad's kleine games leven: Checkmate, een 3D-schaakspel tegen een vriend of de ingebouwde tegenstander; Cards, Klondike-solitaire; Death Wish, een pixelprecieze platformer van tien kamers vol spikes en zagen; en Neon Swarm, een arcade-shooter. Elk is een enkele webpagina die je thema volgt. Kies er een met de pijlen en `Enter`, en ga terug naar de lijst met `Esc` vanaf het titelscherm van een game of met `Q` terwijl hij is gepauzeerd. Het opent fullscreen: `Super + F` maakt er een venster van, en `Super + W` sluit het.
 
-De games die je met een agent maakt, verschijnen hier ook: kies _Make something cool → Game_ in het agents-paneel en beschrijf er een, of noem een game die al in Game Vibes staat om eraan verder te werken. De agent kopieert hem naar `~/Games/vibes`, waar hij van jou is om te veranderen, en opent hem wanneer hij klaar is. Je kunt die kopie zelf maken met `omarchy games vibes copy <game>`. Een game die iemand anders deelt, installeert net als een thema: kies _Install > Gaming > Game Vibes_ en plak zijn git-adres, of voer `omarchy games vibes install <git-repo-url>` uit. _Remove > Gaming_ haalt er weer een uit, en _Update > Game Vibes Games_ haalt nieuwe versies op. Games laden three.js van het web, dus ze hebben een verbinding nodig om te starten.
+De games die je met een agent maakt, verschijnen hier ook: kies _Make something cool → Game_ in het agents-paneel en beschrijf er een, of noem een game die al in Game Vibes staat om eraan verder te werken. De agent kopieert hem naar `~/Games/vibes`, waar hij van jou is om te veranderen, en opent hem wanneer hij klaar is. Je kunt die kopie zelf maken met `fristad games vibes copy <game>`. Een game die iemand anders deelt, installeert net als een thema: kies _Install > Gaming > Game Vibes_ en plak zijn git-adres, of voer `fristad games vibes install <git-repo-url>` uit. _Remove > Gaming_ haalt er weer een uit, en _Update > Game Vibes Games_ haalt nieuwe versies op. Games laden three.js van het web, dus ze hebben een verbinding nodig om te starten.
 
 ## Omacalc
 
-[Omacalc](https://github.com/omacom-io/omacalc) is Omarchy's eigen doodeenvoudige rekenmachine, die opent in een zwevend venster.
+[Omacalc](https://github.com/omacom-io/omacalc) is Fristad's eigen doodeenvoudige rekenmachine, die opent in een zwevend venster.
 
 Je start Omacalc met `Super + Shift + Q` (of de rekenmachinetoets, als je toetsenbord er een heeft).
 
@@ -93,11 +93,11 @@ Je start Omacalc met `Super + Shift + Q` (of de rekenmachinetoets, als je toetse
 
 [Signal](https://signal.org/) is de pionier van E2E-versleutelde berichtgeving, en een geweldige communicatieoptie voor iedereen die liever niet via een van de grote techconglomeraten gaat.
 
-Je start Signal met `Super + Shift + G`. Het maakt geen deel uit van de basisinstallatie, dus de eerste keer dat je daarop drukt, zal Omarchy aanbieden om het voor je te installeren (het staat ook onder _Install > Service_ in het Omarchy-menu).
+Je start Signal met `Super + Shift + G`. Het maakt geen deel uit van de basisinstallatie, dus de eerste keer dat je daarop drukt, zal Fristad aanbieden om het voor je te installeren (het staat ook onder _Install > Service_ in het Fristad-menu).
 
 ## Omaview
 
-[Omaview](https://github.com/omacom/omaview) is Omarchy's eigen doodeenvoudige afbeeldingsviewer en mediaspeler: één venster voor je foto's, video's en muziek. Open een foto en de pijltjestoetsen stappen door de rest van zijn map, `N` en `P` doen dat voor alles, en `Ctrl + M` toont de hele map als raster. Het toont ook HEIC-, AVIF- en JPEG XL-foto's, en gaat verder waar je was gebleven bij alles wat lang is.
+[Omaview](https://github.com/omacom/omaview) is Fristad's eigen doodeenvoudige afbeeldingsviewer en mediaspeler: één venster voor je foto's, video's en muziek. Open een foto en de pijltjestoetsen stappen door de rest van zijn map, `N` en `P` doen dat voor alles, en `Ctrl + M` toont de hele map als raster. Het toont ook HEIC-, AVIF- en JPEG XL-foto's, en gaat verder waar je was gebleven bij alles wat lang is.
 
 Druk op `F` voor fullscreen, `E` om een afbeelding te bewerken in Omasnap of een video bij te snijden in Omacut, `Ctrl + P` om een afbeelding af te drukken, en `Delete` om een bestand naar de Prullenbak te verplaatsen (`Ctrl + Z` brengt het terug). Druk in de app op `?` om alle sneltoetsen te zien.
 
@@ -105,13 +105,13 @@ Je start Omaview als _Media Viewer_ via de app launcher (`Super + Space`), of je
 
 ## Omacut
 
-[Omacut](https://github.com/omacom-io/omacut) is Omarchy's eigen doodeenvoudige videotrimmer. Wanneer je alleen het begin en einde van een clip hoeft te knippen, verslaat het het opstarten van een volledige video-editor.
+[Omacut](https://github.com/omacom-io/omacut) is Fristad's eigen doodeenvoudige videotrimmer. Wanneer je alleen het begin en einde van een clip hoeft te knippen, verslaat het het opstarten van een volledige video-editor.
 
 Je start Omacut via de app launcher (`Super + Space`).
 
 ## Monologue
 
-[Monologue](https://github.com/omacom/monologue) is Omarchy's eigen doodeenvoudige webcamrecorder. Kies één keer je camera en microfoon, druk daarna op `Space` om op te nemen, en nogmaals om dezelfde take te pauzeren en te hervatten. Het neemt altijd op in de hoogste resolutie van je camera, met een live microfoonmeter zodat je je niveaus kunt controleren voordat je begint.
+[Monologue](https://github.com/omacom/monologue) is Fristad's eigen doodeenvoudige webcamrecorder. Kies één keer je camera en microfoon, druk daarna op `Space` om op te nemen, en nogmaals om dezelfde take te pauzeren en te hervatten. Het neemt altijd op in de hoogste resolutie van je camera, met een live microfoonmeter zodat je je niveaus kunt controleren voordat je begint.
 
 Stop de take en hij opent meteen in een ingebouwde editor. Dubbelklik op een clip om hem te splitsen, sleep de handgrepen om elk stuk bij te snijden, en verwijder de delen die je niet wilt. Sla hem daarna op als een MP4. Je originele opname wordt bewaard totdat je hem weggooit, dus je kunt altijd terugkomen en hem anders knippen.
 

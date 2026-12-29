@@ -1,14 +1,14 @@
 # Zgornja vrstica
 
-Pas ob zgornjem robu zaslona je vrstica Omarchy. Ni pripeta statusna vrstica, temveč del lupine Omarchy, enega dolgo živečega procesa Quickshell, ki riše tudi meni, obvestila, pojavna okna OSD in zaklenjeni zaslon. Zato se popolnoma ujema z vsem ostalim in zato se plošča odpre takoj, namesto da bi zagnala novo aplikacijo.
+Pas ob zgornjem robu zaslona je vrstica Fristad. Ni pripeta statusna vrstica, temveč del lupine Fristad, enega dolgo živečega procesa Quickshell, ki riše tudi meni, obvestila, pojavna okna OSD in zaklenjeni zaslon. Zato se popolnoma ujema z vsem ostalim in zato se plošča odpre takoj, namesto da bi zagnala novo aplikacijo.
 
 Je tudi edini del namizja, ki je vedno na zaslonu, zato se splača vedeti, kaj počnejo vsi ti majhni glifi.
 
 ## Kaj je na njej privzeto
 
-Vrstica ima tri razdelke. Na levi sta logotip Omarchy (zaganjalnik menija) in kazalniki delovnih prostorov. V sredini so kazalniki stanja, ura, Elsewhen (svetovna ura), vreme in značka za posodobitev Omarchy. Na desni: sistemski pladenj, razporeditev tipkovnice (kadar je nastavljena več kot ena razporeditev ali vnosna metoda), agenti, bluetooth, omrežje, zvok, zaslon in napajanje.
+Vrstica ima tri razdelke. Na levi sta logotip Fristad (zaganjalnik menija) in kazalniki delovnih prostorov. V sredini so kazalniki stanja, ura, Elsewhen (svetovna ura), vreme in značka za posodobitev Fristad. Na desni: sistemski pladenj, razporeditev tipkovnice (kadar je nastavljena več kot ena razporeditev ali vnosna metoda), agenti, bluetooth, omrežje, zvok, zaslon in napajanje.
 
-Nekaj od teh se prikaže le, kadar imajo kaj povedati. Razporeditev tipkovnice se prikaže le, če ste nastavili več kot eno razporeditev ali vnosno metodo. Značka za posodobitev se prikaže le, kadar čaka posodobitev Omarchy.
+Nekaj od teh se prikaže le, kadar imajo kaj povedati. Razporeditev tipkovnice se prikaže le, če ste nastavili več kot eno razporeditev ali vnosno metodo. Značka za posodobitev se prikaže le, kadar čaka posodobitev Fristad.
 
 ## Klikanje naokoli
 
@@ -16,7 +16,7 @@ Skoraj vsak gradnik nekaj naredi ob levem, desnem in srednjem kliku, več pa se 
 
 | Gradnik | Levi klik | Desni klik | Srednji klik / drsenje |
 | --- | --- | --- | --- |
-| Meni | Meni Omarchy | Nov terminal | — |
+| Meni | Meni Fristad | Nov terminal | — |
 | Delovni prostori | Osredotoči ta delovni prostor na tem monitorju | — | Drsenje: naslednji/prejšnji delovni prostor |
 | Ura | Pojavno okno koledarja | Preklapljanje med oblikami oznake | Srednji klik: izbirnik časovnega pasu |
 | Svetovna ura | Plošča svetovne ure | Osveži | Srednji klik: osveži |
@@ -30,7 +30,7 @@ Skoraj vsak gradnik nekaj naredi ob levem, desnem in srednjem kliku, več pa se 
 | Predstavnost | Predvajaj/premor | Pojavno okno s sliko naslovnice | Srednji klik: naslednja · drsenje: prejšnja/naslednja |
 | Agenti | Plošča za agente | Zaženi svojega agenta | Srednji klik: osveži porabo |
 | Pladenj | Lebdenje za razkritje predala | Desni klik na puščico za upravljanje | — |
-| Posodobitev Omarchy | Zaženi posodobitev | — | — |
+| Posodobitev Fristad | Zaženi posodobitev | — | — |
 
 Vse v tej tabeli ni na vaši vrstici že takoj po namestitvi. Gradnik za predstavnost (trenutno predvajano prek MPRIS, z drsečim naslovom skladbe in izvajalcem) in gradnik za mikrofon sta vgrajena, a privzeto izklopljena — dodajte ju, če ju želite, kot je opisano v nadaljevanju.
 
@@ -68,7 +68,7 @@ Vsaka plošča sprejema tako tipkovnico kot miško: puščice premikajo, Return 
 
 Še dva gradnika se na vrstici prikažeta šele, ko iz **Namestitev → Storitev** namestite pripadajočo storitev, in oba se splača poznati, ker počneta več kot le poročata o stanju.
 
-Plošča **Tailscale** povezuje in prekinja povezavo s tailnet, preklaplja med računi in izbira izhodno vozlišče (na tem seznamu so tako vaše naprave kot regije Mullvad). Brska tudi po vaših napravah — in kadar je ena izbrana, `s` pošlje datoteke nanjo prek Taildrop, kar je najhitrejši način za premik datoteke na telefon ali drug prenosnik. `c` kopira IP naprave, `n` njeno ime in `d` njeno polno ime DNS. Na vsaki vrstici naprave je tudi gumb za pošiljanje, če raje klikate. Enako iz terminala naredi `omarchy tailscale send <machine> [file...]`.
+Plošča **Tailscale** povezuje in prekinja povezavo s tailnet, preklaplja med računi in izbira izhodno vozlišče (na tem seznamu so tako vaše naprave kot regije Mullvad). Brska tudi po vaših napravah — in kadar je ena izbrana, `s` pošlje datoteke nanjo prek Taildrop, kar je najhitrejši način za premik datoteke na telefon ali drug prenosnik. `c` kopira IP naprave, `n` njeno ime in `d` njeno polno ime DNS. Na vsaki vrstici naprave je tudi gumb za pošiljanje, če raje klikate. Enako iz terminala naredi `fristad tailscale send <machine> [file...]`.
 
 Plošča **Dropbox** ureja prijavo, prikazuje, koliko prostora za shranjevanje ste porabili, in navede nedavno sinhronizirane datoteke.
 
@@ -95,19 +95,19 @@ Gradnik, ki ga želite imeti pri roki, a ne vedno na očeh, lahko gre v predal p
 Enake stvari imajo ukaze, kar je tisto, kar želite za namestitev [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Če želite gradnik v celoti dodati ali odstraniti, uporabite ukaze za vtičnike. `omarchy plugin list` izpiše vsak gradnik, ki ga lupina pozna, z njegovim id, nato pa:
+Če želite gradnik v celoti dodati ali odstraniti, uporabite ukaze za vtičnike. `fristad plugin list` izpiše vsak gradnik, ki ga lupina pozna, z njegovim id, nato pa:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Skrivanje vrstice
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Nastavitvena datoteka
 
-Vse je shranjeno v `~/.config/omarchy/shell.json`, pod ključem `bar`. Tukaj je okleščena različica:
+Vse je shranjeno v `~/.config/fristad/shell.json`, pod ključem `bar`. Tukaj je okleščena različica:
 
 ```json
 {
@@ -125,20 +125,20 @@ Vse je shranjeno v `~/.config/omarchy/shell.json`, pod ključem `bar`. Tukaj je 
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Vsak gradnik je en vnos v eni od petih tabel postavitve, njegove nastavitve pa sedijo v vrstici na tem vnosu — ni ločene datoteke z nastavitvami in ni podobjekta `config`. `format`, `formatAlt` (na kar preklopi desni klik) in `verticalFormat` ure vse živijo prav tam na `{ "id": "omarchy.clock" }`.
+Vsak gradnik je en vnos v eni od petih tabel postavitve, njegove nastavitve pa sedijo v vrstici na tem vnosu — ni ločene datoteke z nastavitvami in ni podobjekta `config`. `format`, `formatAlt` (na kar preklopi desni klik) in `verticalFormat` ure vse živijo prav tam na `{ "id": "fristad.clock" }`.
 
 `center` je škatla na sredini vrstice: vse v njej je kot ena skupina na sredini zaslona. `centerBegin` in `centerEnd` visita ob straneh škatle, zato ura ostane točno na sredini, tudi ko značka za vreme in posodobitev prihajata in odhajata. V `center` dajte več kot en gradnik in na sredini bodo skupaj; pustite ga praznega in `centerBegin` in `centerEnd` se srečata na sredini vrstice.
 
-Eno pravilo, ki si ga je vredno zapomniti: **ko imate svoj `shell.json`, je ta kanoničen**. Dokler ničesar ne prilagodite, lupina bere privzeto datoteko Omarchy. V trenutku, ko povlečete gradnik, zaženete `omarchy bar` ali datoteko uredite sami, je vaša — globokega spajanja ni, zato se novi privzeti gradniki v prihodnjih izdajah Omarchy na vaši vrstici ne bodo prikazali samodejno. `omarchy bar defaults` privzeto postavitev vrne, kadar koli želite čist začetek.
+Eno pravilo, ki si ga je vredno zapomniti: **ko imate svoj `shell.json`, je ta kanoničen**. Dokler ničesar ne prilagodite, lupina bere privzeto datoteko Fristad. V trenutku, ko povlečete gradnik, zaženete `fristad bar` ali datoteko uredite sami, je vaša — globokega spajanja ni, zato se novi privzeti gradniki v prihodnjih izdajah Fristad na vaši vrstici ne bodo prikazali samodejno. `fristad bar defaults` privzeto postavitev vrne, kadar koli želite čist začetek.
 
 Ista datoteka na najvišji ravni, zunaj ključa `bar`, hrani tudi vaše časovnike nedejavnosti: `idle.screensaver` in `idle.lock`, oba v sekundah, odkar ste postali nedejavni. Privzeti ohranjevalnik zaslona se tako vklopi pri 150 sekundah, zaklepanje pa pri 300.

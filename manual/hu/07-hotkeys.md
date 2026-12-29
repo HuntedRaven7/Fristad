@@ -8,7 +8,7 @@ Minden gyorsbillentyű egy síkon helyezkedik el, amelyet a módosítói határo
 
 | Sík | Mi tartozik ide | Példák |
 | --- | --- | --- |
-| `Super + key` | A rendszer: ablakok, munkaterületek, elrendezések és alapmenük | `Super + Space` Omarchy menü, `Super + W` ablak bezárása, `Super + F` teljes képernyő |
+| `Super + key` | A rendszer: ablakok, munkaterületek, elrendezések és alapmenük | `Super + Space` Fristad menü, `Super + W` ablak bezárása, `Super + F` teljes képernyő |
 | `Super + Shift + key` | Alkalmazások | `Super + Shift + B` böngésző, `Super + Shift + E` e-mail, `Super + Shift + N` szerkesztő |
 | `Super + Ctrl + key` | Panelek és rendszermenük | `Super + Ctrl + A` hang, `Super + Ctrl + N` hálózat, `Super + Ctrl + C` rögzítés menü |
 | `Super + Ctrl + Alt + key` | Gyorsműveletek és jelzések | `Super + Ctrl + Alt + T` idő megjelenítése, `Super + Ctrl + Alt + B` akkumulátor, `Super + Ctrl + Alt + C` képernyőkép |
@@ -34,7 +34,7 @@ Ha egy alapértelmezés nem felel meg neked (mondjuk a `Super + Shift + S` kombi
 
 | Gyorsbillentyű                  | Funkció              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy menü (alkalmazások és minden más)    |
+| `Super + Space`           | Fristad menü (alkalmazások és minden más)    |
 | `Super + Alt + Space` | Alkalmazásrács |
 | `Super + Escape` | Rendszermenü (felfüggesztés, újraindítás stb.)  |
 | `Super + Ctrl + L` | Számítógép zárolása |
@@ -121,7 +121,7 @@ Az átméretezés a 0-tól jobbra lévő két billentyűt használja, akármit i
 | `Super + Ctrl + .` | Média átkódolása |
 | `Super + Shift + Ctrl + A` | Alapértelmezett ágensed indítása |
 | `Power` key | Rendszermenü |
-| `Super + Shift + Copilot` key | Omarchy menü |
+| `Super + Shift + Copilot` key | Fristad menü |
 
 ## Beállítások
 
@@ -187,7 +187,7 @@ A kötéseket a `~/.config/hypr/bindings.lua` fájlban módosíthatod/adhatod ho
 | `Super + V`           | Beillesztés    |
 | `Super + Ctrl + V`           | Vágólapkezelő    |
 
-Linuxon általában `Ctrl + Shift + C/V` kell a terminálban való másoláshoz/beillesztéshez, és `Ctrl + C/V` mindenhol máshol. Ezek az egységesített Omarchy vágólap-gyorsbillentyűk mindenhol működnek.
+Linuxon általában `Ctrl + Shift + C/V` kell a terminálban való másoláshoz/beillesztéshez, és `Ctrl + C/V` mindenhol máshol. Ezek az egységesített Fristad vágólap-gyorsbillentyűk mindenhol működnek.
 
 ## Rögzítés
 
@@ -209,7 +209,7 @@ Linuxon általában `Ctrl + Shift + C/V` kell a terminálban való másoláshoz/
 
 Képernyőfelvételeknél a gyorsbillentyű először megkérdezi, milyen hangot szeretnél, majd elindítja a felvételt. Nyomd meg újra a leállításhoz. A részleteket lásd a [képernyőképek és felvétel](12-screenshots-recording.md) fejezetben.
 
-Minden rögzítési lehetőség elérhető az Omarchy menü (`Super + Space`) _Trigger > Capture_ pontja alatt is.
+Minden rögzítési lehetőség elérhető az Fristad menü (`Super + Space`) _Trigger > Capture_ pontja alatt is.
 
 ## Értesítések
 
@@ -231,9 +231,9 @@ Minden rögzítési lehetőség elérhető az Omarchy menü (`Super + Space`) _T
 | `Super + Backspace` | Átlátszóság váltása egy ablakon |
 | `Super + Ctrl + Backspace` | Egyablakos négyzetes képarány váltása |
 
-A további háttérképek a `~/.config/omarchy/backgrounds/<theme name>` mappában találhatók. Az Omarchy menü _Install > Style > Background_ pontja alatt is elérhető.
+A további háttérképek a `~/.config/fristad/backgrounds/<theme name>` mappában találhatók. Az Fristad menü _Install > Style > Background_ pontja alatt is elérhető.
 
-Minden stíluslehetőség elérhető az Omarchy menü (`Super + Space`) _Appearance_ pontja alatt is.
+Minden stíluslehetőség elérhető az Fristad menü (`Super + Space`) _Appearance_ pontja alatt is.
 
 ## Kapcsolók
 
@@ -334,7 +334,7 @@ Ezeket a függvényeket Tmux-munkameneten belül kell futtatni.
 
 ## Ghostty Terminal
 
-A Ghostty terminal az Omarchy menü _Install > Terminal_ pontjával telepíthető.
+A Ghostty terminal az Fristad menü _Install > Terminal_ pontjával telepíthető.
 
 | Gyorsbillentyű                  | Funkció              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ A `Super + Ctrl + E` kombinációval megjeleníthetsz egy teljes emojiválasztó
 | `Shift + CapsLock Space N` | A neved (ahogy a beállításkor megadtad)  |
 | `Shift + CapsLock Space E` | Az e-mail-címed (ahogy a beállításkor megadtad)  |
 
-További sajátokat adhatsz hozzá a `~/.XCompose` szerkesztésével, majd futtasd az `omarchy restart xcompose` parancsot a terminálban, hogy a változások érvénybe lépjenek.
+További sajátokat adhatsz hozzá a `~/.XCompose` szerkesztésével, majd futtasd az `fristad restart xcompose` parancsot a terminálban, hogy a változások érvénybe lépjenek.

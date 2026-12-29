@@ -10,7 +10,7 @@ trap 'rm -rf "$test_tmp"' EXIT
 mock_bin="$test_tmp/bin"
 mkdir -p "$mock_bin"
 
-cat >"$mock_bin/omarchy-hw-aarch64-qualcomm" <<'SH'
+cat >"$mock_bin/fristad-hw-aarch64-qualcomm" <<'SH'
 #!/bin/bash
 [[ ${TEST_IS_QUALCOMM:-1} == 1 ]]
 SH
@@ -57,12 +57,12 @@ non_qcom_log="$test_tmp/non-qcom-udevadm.log"
 : >"$non_qcom_log"
 PATH="$mock_bin:$ROOT/bin:$PATH" \
   TEST_IS_QUALCOMM=0 TEST_IN_CHROOT=0 TEST_UDEVADM_LOG="$non_qcom_log" \
-  OMARCHY_QUALCOMM_SLEEP_UDEV_RULES_DIR="$non_qcom_udev" \
-  OMARCHY_QUALCOMM_SLEEP_RUN_UDEV_DIR="$run_udev" \
-  OMARCHY_QUALCOMM_SLEEP_PCI_DEVICES_DIR="$sysfs/pci/devices" \
-  OMARCHY_QUALCOMM_SLEEP_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
+  FRISTAD_QUALCOMM_SLEEP_UDEV_RULES_DIR="$non_qcom_udev" \
+  FRISTAD_QUALCOMM_SLEEP_RUN_UDEV_DIR="$run_udev" \
+  FRISTAD_QUALCOMM_SLEEP_PCI_DEVICES_DIR="$sysfs/pci/devices" \
+  FRISTAD_QUALCOMM_SLEEP_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
   bash -eE -c 'source "$1"' bash "$ROOT/install/hardware/qualcomm/sleep-wakeups.sh"
-[[ ! -e $non_qcom_udev/90-omarchy-qualcomm-sleep-wakeups.rules ]] || fail "non-Qualcomm platform must skip rules"
+[[ ! -e $non_qcom_udev/90-fristad-qualcomm-sleep-wakeups.rules ]] || fail "non-Qualcomm platform must skip rules"
 [[ ! -s $non_qcom_log ]] || fail "non-Qualcomm platform must not call udevadm"
 pass "non-Qualcomm platform skips rules and udevadm"
 
@@ -72,12 +72,12 @@ chroot_log="$test_tmp/chroot-udevadm.log"
 : >"$chroot_log"
 PATH="$mock_bin:$ROOT/bin:$PATH" \
   TEST_IS_QUALCOMM=1 TEST_IN_CHROOT=1 TEST_UDEVADM_LOG="$chroot_log" \
-  OMARCHY_QUALCOMM_SLEEP_UDEV_RULES_DIR="$chroot_udev" \
-  OMARCHY_QUALCOMM_SLEEP_RUN_UDEV_DIR="$run_udev" \
-  OMARCHY_QUALCOMM_SLEEP_PCI_DEVICES_DIR="$sysfs/pci/devices" \
-  OMARCHY_QUALCOMM_SLEEP_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
+  FRISTAD_QUALCOMM_SLEEP_UDEV_RULES_DIR="$chroot_udev" \
+  FRISTAD_QUALCOMM_SLEEP_RUN_UDEV_DIR="$run_udev" \
+  FRISTAD_QUALCOMM_SLEEP_PCI_DEVICES_DIR="$sysfs/pci/devices" \
+  FRISTAD_QUALCOMM_SLEEP_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
   bash -eE -c 'source "$1"' bash "$ROOT/install/hardware/qualcomm/sleep-wakeups.sh"
-[[ -f $chroot_udev/90-omarchy-qualcomm-sleep-wakeups.rules ]] || fail "chroot install must write udev rules"
+[[ -f $chroot_udev/90-fristad-qualcomm-sleep-wakeups.rules ]] || fail "chroot install must write udev rules"
 [[ ! -s $chroot_log ]] || fail "chroot install must skip live udevadm calls" "$(cat "$chroot_log")"
 pass "chroot install writes rules without calling udevadm"
 
@@ -87,10 +87,10 @@ live_log="$test_tmp/live-udevadm.log"
 : >"$live_log"
 PATH="$mock_bin:$ROOT/bin:$PATH" \
   TEST_IS_QUALCOMM=1 TEST_IN_CHROOT=0 TEST_UDEVADM_LOG="$live_log" \
-  OMARCHY_QUALCOMM_SLEEP_UDEV_RULES_DIR="$live_udev" \
-  OMARCHY_QUALCOMM_SLEEP_RUN_UDEV_DIR="$run_udev" \
-  OMARCHY_QUALCOMM_SLEEP_PCI_DEVICES_DIR="$sysfs/pci/devices" \
-  OMARCHY_QUALCOMM_SLEEP_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
+  FRISTAD_QUALCOMM_SLEEP_UDEV_RULES_DIR="$live_udev" \
+  FRISTAD_QUALCOMM_SLEEP_RUN_UDEV_DIR="$run_udev" \
+  FRISTAD_QUALCOMM_SLEEP_PCI_DEVICES_DIR="$sysfs/pci/devices" \
+  FRISTAD_QUALCOMM_SLEEP_WAKEUP_CLASS_DIR="$sysfs/wakeup" \
   bash -eE -c 'source "$1"' bash "$ROOT/install/hardware/qualcomm/sleep-wakeups.sh"
 grep -qxF "control --reload" "$live_log" || fail "live run must reload udev" "$(cat "$live_log")"
 grep -qxF "trigger --action=change --sysname-match=0004:01:00.0 --subsystem-match=pci" "$live_log" ||

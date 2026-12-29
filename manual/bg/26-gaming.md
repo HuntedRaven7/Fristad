@@ -1,14 +1,14 @@
 # Игри
 
-Omarchy не е само за _пРоДуКтИвНоСт_, а и за забавление, а какво е по-забавно от игрите? Omarchy се доставя с цял набор от възможности за игри — Steam и RetroArch за нативни и ретро игри, Epic Games Launcher, Battle.net, Lutris и Heroic за магазини извън Steam, Moonlight за стрийминг от PC, Xbox Cloud Gaming + NVIDIA GeForce NOW за облачни игри, плюс вечнозеления Minecraft.
+Fristad не е само за _пРоДуКтИвНоСт_, а и за забавление, а какво е по-забавно от игрите? Fristad се доставя с цял набор от възможности за игри — Steam и RetroArch за нативни и ретро игри, Epic Games Launcher, Battle.net, Lutris и Heroic за магазини извън Steam, Moonlight за стрийминг от PC, Xbox Cloud Gaming + NVIDIA GeForce NOW за облачни игри, плюс вечнозеления Minecraft.
 
 Благодарение на невероятната работа на Valve по [слоя за съвместимост Proton](https://en.wikipedia.org/wiki/Proton_(software)) вече има десетки хиляди модерни игри, които могат да се играят на Linux. О, и знаехте ли, че [Steam Deck](https://store.steampowered.com/steamdeck/) всъщност работи с Arch!
 
-Всички инсталатори за игри се намират под _Инсталиране > Игри_ в менюто на Omarchy (`Super + Space`). Ако някога искате да отмените някой от тях, използвайте _Премахване > Игри_. Epic Games, Minecraft, NVIDIA GeForce NOW, Battle.net, Lutris и Heroic се предлагат само на x86 машини.
+Всички инсталатори за игри се намират под _Инсталиране > Игри_ в менюто на Fristad (`Super + Space`). Ако някога искате да отмените някой от тях, използвайте _Премахване > Игри_. Epic Games, Minecraft, NVIDIA GeForce NOW, Battle.net, Lutris и Heroic се предлагат само на x86 машини.
 
 ## Steam
 
-Инсталирайте [Steam](https://store.steampowered.com/), като изберете _Инсталиране > Игри > Steam_ от менюто на Omarchy (`Super + Space`).
+Инсталирайте [Steam](https://store.steampowered.com/), като изберете _Инсталиране > Игри > Steam_ от менюто на Fristad (`Super + Space`).
 
 След като го инсталирате, ще можете да стартирате Steam със `Super + Space`.
 
@@ -18,11 +18,11 @@ Omarchy не е само за _пРоДуКтИвНоСт_, а и за заба�
 
 ## Epic Games
 
-Инсталирайте [Epic Games Launcher](https://launcher.epicgames.com/), като изберете _Инсталиране > Игри > Epic Games_ от менюто на Omarchy (`Super + Space`).
+Инсталирайте [Epic Games Launcher](https://launcher.epicgames.com/), като изберете _Инсталиране > Игри > Epic Games_ от менюто на Fristad (`Super + Space`).
 
 ### Fortnite
 
-Fortnite работи на Omarchy в Linux бета версията на Epic, на PC с Intel и AMD с настроен Secure Boot:
+Fortnite работи на Fristad в Linux бета версията на Epic, на PC с Intel и AMD с настроен Secure Boot:
 
 1. Настройте [Secure Boot](48-security.md#secure-boot).
 2. Инсталирайте Epic Games Launcher, влезте в акаунта си и инсталирайте Fortnite.
@@ -32,7 +32,7 @@ Fortnite работи на Omarchy в Linux бета версията на Epic,
 
 ## RetroArch
 
-Инсталирайте [RetroArch](https://www.retroarch.com/), като изберете _Инсталиране > Игри > RetroArch_ от менюто на Omarchy (`Super + Space`). Доставя се с пълния набор от libretro ядра, така че всички класически системи са покрити.
+Инсталирайте [RetroArch](https://www.retroarch.com/), като изберете _Инсталиране > Игри > RetroArch_ от менюто на Fristad (`Super + Space`). Доставя се с пълния набор от libretro ядра, така че всички класически системи са покрити.
 
 RetroArch е изцяло предварително конфигуриран с красивия CRT Royale шейдър за онзи перфектен ретро вид.
 
@@ -48,7 +48,7 @@ RetroArch е изцяло предварително конфигуриран с
 
 ## Xbox Cloud Gaming
 
-Инсталирайте уеб приложението Xbox Cloud Gaming, като изберете _Инсталиране > Игри > Xbox Cloud Gaming_ от менюто на Omarchy (`Super + Space`). То е „просто“ уеб приложение за услугата, но стартира бързо и работи чудесно на 1080p.
+Инсталирайте уеб приложението Xbox Cloud Gaming, като изберете _Инсталиране > Игри > Xbox Cloud Gaming_ от менюто на Fristad (`Super + Space`). То е „просто“ уеб приложение за услугата, но стартира бързо и работи чудесно на 1080p.
 
 Където услугата е налична, Fortnite се стриймва безплатно с акаунт в Microsoft, а плановете Game Pass с облачна игра отварят останалата част от каталога.
 
@@ -56,13 +56,13 @@ RetroArch е изцяло предварително конфигуриран с
 
 ## NVIDIA GeForce Now
 
-Инсталирайте услугата за облачни игри [NVIDIA GeForce NOW](https://www.nvidia.com/en-us/geforce-now/), като изберете _Инсталиране > Игри > NVIDIA GeForce NOW_ от менюто на Omarchy (`Super + Space`). Още един чудесен начин да играете заглавия, които не са налични нативно на Linux.
+Инсталирайте услугата за облачни игри [NVIDIA GeForce NOW](https://www.nvidia.com/en-us/geforce-now/), като изберете _Инсталиране > Игри > NVIDIA GeForce NOW_ от менюто на Fristad (`Super + Space`). Още един чудесен начин да играете заглавия, които не са налични нативно на Linux.
 
  ![gaming-geforce-now](images/gaming-geforce-now.webp)
 
 ## Minecraft
 
-Инсталирайте Minecraft, като изберете _Инсталиране > Игри > Minecraft_ от менюто на Omarchy (`Super + Space`).
+Инсталирайте Minecraft, като изберете _Инсталиране > Игри > Minecraft_ от менюто на Fristad (`Super + Space`).
 
 Подобно на Steam, имайте предвид, че може да отнеме известно време след влизане или стартиране, преди да се появи следващият екран, и няма да получите никаква обратна връзка, докато чакате.
 
@@ -72,32 +72,32 @@ RetroArch е изцяло предварително конфигуриран с
 
 Xbox контролерите просто работят. Включете един с USB кабел или го сдвоете през Bluetooth (`Super + Ctrl + B`).
 
-Ако безжичен контролер продължава да мига след сдвояване, стартирайте _Инсталиране > Игри > Xbox Controllers_ от менюто на Omarchy (`Super + Space`), ако го има там, след което забравете контролера и го сдвоете отново. Други Bluetooth устройства също може да се наложи да бъдат сдвоени отново.
+Ако безжичен контролер продължава да мига след сдвояване, стартирайте _Инсталиране > Игри > Xbox Controllers_ от менюто на Fristad (`Super + Space`), ако го има там, след което забравете контролера и го сдвоете отново. Други Bluetooth устройства също може да се наложи да бъдат сдвоени отново.
 
-Ако сте инсталирали друго ядро или сте задържали ядрото на Omarchy от актуализации, _Инсталиране > Игри > Xbox Controllers_ добавя поддръжка на Bluetooth за използване с изключен Secure Boot. За да преминете към подписания драйвер, върнете се само към ядрото на Omarchy, оставете го да се актуализира, след което изпълнете `omarchy install gaming xbox-controllers`.
+Ако сте инсталирали друго ядро или сте задържали ядрото на Fristad от актуализации, _Инсталиране > Игри > Xbox Controllers_ добавя поддръжка на Bluetooth за използване с изключен Secure Boot. За да преминете към подписания драйвер, върнете се само към ядрото на Fristad, оставете го да се актуализира, след което изпълнете `fristad install gaming xbox-controllers`.
 
 ## Moonlight (Стрийминг на игри от PC)
 
-Инсталирайте [клиента Moonlight](https://github.com/moonlight-stream/moonlight-qt), като изберете _Инсталиране > Игри > Moonlight_ от менюто на Omarchy (`Super + Space`), и можете да стриймвате игри от Windows PC, на което работи [Sunshine](https://app.lizardbyte.dev/Sunshine/).
+Инсталирайте [клиента Moonlight](https://github.com/moonlight-stream/moonlight-qt), като изберете _Инсталиране > Игри > Moonlight_ от менюто на Fristad (`Super + Space`), и можете да стриймвате игри от Windows PC, на което работи [Sunshine](https://app.lizardbyte.dev/Sunshine/).
 
-Ако и двете машини са свързани с кабел, стриймът се усеща като локален. Задайте нативна резолюция, 120Hz и максимален битрейт и можете да играете игри само за Windows като Valorant или Call of Duty от работния плот на Omarchy.
+Ако и двете машини са свързани с кабел, стриймът се усеща като локален. Задайте нативна резолюция, 120Hz и максимален битрейт и можете да играете игри само за Windows като Valorant или Call of Duty от работния плот на Fristad.
 
-Можете също така да превърнете машина с Omarchy в хост, като изпълните `omarchy install service sunshine`, което инсталира Sunshine и отваря портовете за стрийминг на Moonlight за вашата LAN и Tailscale.
+Можете също така да превърнете машина с Fristad в хост, като изпълните `fristad install service sunshine`, което инсталира Sunshine и отваря портовете за стрийминг на Moonlight за вашата LAN и Tailscale.
 
 ## Battle.net
 
-Инсталирайте [Battle.net](https://eu.shop.battle.net/en-us), като изберете _Инсталиране > Игри > Battle.net_ от менюто на Omarchy (`Super + Space`). Това ви дава заглавия като Diablo, Starcraft и World of Warcraft като самостоятелна инсталация, работеща под GE-Proton — без нужда от Steam, Lutris или Heroic.
+Инсталирайте [Battle.net](https://eu.shop.battle.net/en-us), като изберете _Инсталиране > Игри > Battle.net_ от менюто на Fristad (`Super + Space`). Това ви дава заглавия като Diablo, Starcraft и World of Warcraft като самостоятелна инсталация, работеща под GE-Proton — без нужда от Steam, Lutris или Heroic.
 
  ![gaming-starcraft](images/gaming-starcraft.webp)
 
 ## Lutris (Windows игри)
 
-Инсталирайте [Lutris](https://lutris.net/), като изберете _Инсталиране > Игри > Lutris_ от менюто на Omarchy (`Super + Space`). Lutris е начинът да играете Windows игри от магазини като EA и Ubisoft Connect, които нямат собствен инсталатор по-горе.
+Инсталирайте [Lutris](https://lutris.net/), като изберете _Инсталиране > Игри > Lutris_ от менюто на Fristad (`Super + Space`). Lutris е начинът да играете Windows игри от магазини като EA и Ubisoft Connect, които нямат собствен инсталатор по-горе.
 
 Инсталацията е малко тромава и на моменти изглежда, че нищо не се случва — просто бъдете търпеливи, работи във фонов режим.
 
 ## Heroic Launcher
 
-Инсталирайте [Heroic Launcher](https://heroicgameslauncher.com/), като изберете _Инсталиране > Игри > Heroic Launcher_ от менюто на Omarchy (`Super + Space`). Heroic е програма за стартиране с отворен код за игри от GOG и Amazon Prime Gaming и може да работи и с вашата библиотека от Epic Games.
+Инсталирайте [Heroic Launcher](https://heroicgameslauncher.com/), като изберете _Инсталиране > Игри > Heroic Launcher_ от менюто на Fristad (`Super + Space`). Heroic е програма за стартиране с отворен код за игри от GOG и Amazon Prime Gaming и може да работи и с вашата библиотека от Epic Games.
 
 Подобно на Lutris, може да се усеща бавен и тромав при инсталиране на игри. Дайте му време.

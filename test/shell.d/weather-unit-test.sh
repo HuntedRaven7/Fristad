@@ -7,14 +7,14 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 run_node_test <<'JS'
 const weather = requireFromRoot('shell/plugins/panels/weather/Model.js')
 
-// 1. geo.omarchy.org auto-detect keeps country code; missing/invalid values drop cleanly.
+// 1. Stored location auto-detect keeps country code; missing/invalid values drop cleanly.
 const detectedNL = weather.parseLocationFile(JSON.stringify({
   name: 'Heemserveen', latitude: 52.58167, longitude: 6.56667, country: 'NL', timezone: 'Europe/Amsterdam'
 }))
 assertDeepEqual(
   detectedNL,
   { name: 'Heemserveen', latitude: 52.58167, longitude: 6.56667, country: 'NL' },
-  'weather keeps geo.omarchy.org country code'
+  'weather keeps stored location country code'
 )
 assertEqual(weather.parseLocationFile('{"name":"Malibu","latitude":34.02577,"longitude":-118.7804,"country":"us"}').country, 'US', 'weather upper-cases stored ISO country codes')
 assertEqual(weather.parseLocationFile('{"name":"Malibu","country":"United States"}').country, '', 'weather ignores non-ISO country strings in weather.json')
@@ -48,14 +48,14 @@ assertDeepEqual(
   'weather commits bare typed location with empty country'
 )
 
-// 3. Broken-path unit matrix: wttr.in down/500 while geo.omarchy.org or Open-Meteo answers.
+// 3. Broken-path unit matrix: wttr.in down/500 while Open-Meteo answers.
 assertEqual(weather.shouldUseImperial('', 'en_US', detectedNL.country), false, 'auto-detected NL stays metric on en_US when wttr.in is down')
 assertEqual(weather.shouldUseImperial('', 'en_US', 'AU'), false, 'pinned AU stays metric on en_US when wttr.in is down')
 assertEqual(weather.shouldUseImperial('', 'nl_NL', 'US'), true, 'pinned US stays imperial on nl_NL when wttr.in is down')
 assertEqual(weather.shouldUseImperial('', 'en_GB', 'LR'), true, 'Liberia ISO code LR reads imperial')
 assertEqual(weather.shouldUseImperial('', 'en_GB', 'MM'), true, 'Myanmar ISO code MM reads imperial')
 
-// 4. Country unknown (geo.omarchy.org and wttr.in both down, or legacy weather.json):
+// 4. Country unknown (wttr.in down or legacy weather.json):
 //    POSIX locale precedence (LC_ALL > LC_MEASUREMENT > fallback LANG).
 assertEqual(weather.measurementLocale('', 'nl_NL.UTF-8', 'en_US'), 'nl_NL.UTF-8', 'weather prefers LC_MEASUREMENT over LANG')
 assertEqual(weather.measurementLocale('en_US.UTF-8', 'nl_NL.UTF-8', 'en_GB'), 'en_US.UTF-8', 'weather lets LC_ALL override LC_MEASUREMENT')
@@ -71,34 +71,34 @@ assertEqual(
   'LC_ALL=en_US.UTF-8 overrides LC_MEASUREMENT when no country is known'
 )
 
-// 5. Fallback to wttr.in full country name when geo.omarchy.org failed, and explicit user overrides.
-assertEqual(weather.shouldUseImperial('', 'en_US', 'Netherlands'), false, 'wttr.in full country name overrides en_US when geo.omarchy.org failed')
+// 5. Fallback to wttr.in full country name, and explicit user overrides.
+assertEqual(weather.shouldUseImperial('', 'en_US', 'Netherlands'), false, 'wttr.in full country name overrides en_US')
 assertEqual(weather.shouldUseImperial('', 'nl_NL', 'United States of America'), true, 'wttr.in US country name overrides nl_NL')
 assertEqual(weather.shouldUseImperial('metric', 'en_US', 'US'), false, 'explicit metric unit overrides country and locale')
 assertEqual(weather.shouldUseImperial('imperial', 'nl_NL', 'NL'), true, 'explicit imperial unit overrides country and locale')
 assertEqual(weather.shouldUseImperial('', 'es_US.UTF-8', ''), true, 'non-English US territory locale reads imperial when no country is known')
 JS
 
-# 6. CLI contract for omarchy-weather-location (--country optional, validated, backward compatible).
+# 6. CLI contract for fristad-weather-location (--country optional, validated, backward compatible).
 test_tmp=$(mktemp -d)
 trap 'rm -rf "$test_tmp"' EXIT
 
 weather_location() {
-  HOME="$test_tmp" "$ROOT/bin/omarchy-weather-location" "$@"
+  HOME="$test_tmp" "$ROOT/bin/fristad-weather-location" "$@"
 }
 
 weather_location --set "Sydney" "-33.8688,151.2093" --country au
-actual=$(jq -c . "$test_tmp/.local/state/omarchy/settings/weather.json")
+actual=$(jq -c . "$test_tmp/.local/state/fristad/settings/weather.json")
 [[ $actual == '{"name":"Sydney","latitude":-33.8688,"longitude":151.2093,"country":"AU"}' ]] || fail "weather location stores upper-cased country code with coordinates" "$actual"
 pass "weather location stores upper-cased country code with coordinates"
 
 weather_location --set "Malibu" "34.02577,-118.7804"
-actual=$(jq -c . "$test_tmp/.local/state/omarchy/settings/weather.json")
+actual=$(jq -c . "$test_tmp/.local/state/fristad/settings/weather.json")
 [[ $actual == '{"name":"Malibu","latitude":34.02577,"longitude":-118.7804}' ]] || fail "weather location keeps backward-compatible JSON without --country" "$actual"
 pass "weather location keeps backward-compatible JSON without --country"
 
 weather_location --set "Amsterdam" --country nl
-actual=$(jq -c . "$test_tmp/.local/state/omarchy/settings/weather.json")
+actual=$(jq -c . "$test_tmp/.local/state/fristad/settings/weather.json")
 [[ $actual == '{"name":"Amsterdam","country":"NL"}' ]] || fail "weather location stores country code for bare name" "$actual"
 pass "weather location stores country code for bare name"
 

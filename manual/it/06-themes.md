@@ -1,12 +1,11 @@
 # Temi
 
-Omarchy include ventitré splendidi temi. Puoi scegliere tra di essi tramite _Appearance > Theme_ nel Menu Omarchy (`Super + Space`) o passare direttamente al selettore dei temi usando `Super + Ctrl + T`.
+Fristad include ventitré splendidi temi. Puoi scegliere tra di essi tramite _Appearance > Theme_ nel Menu Fristad (`Super + Space`) o passare direttamente al selettore dei temi usando `Super + Ctrl + T`.
 
-Ogni tema definisce lo stile del desktop, del terminale, di neovim, della schermata delle attività (btop), del tuo browser (Chrome, Chromium, Edge o Brave) e dell'intera shell di Omarchy: barra superiore, menu, notifiche, OSD e schermata di blocco. (Per Obsidian, devi selezionare manualmente il tema Omarchy tramite _Appearance > Themes_ all'interno dell'app).
+Ogni tema definisce lo stile del desktop, del terminale, di neovim, della schermata delle attività (btop), del tuo browser (Chrome, Chromium, Edge o Brave) e dell'intera shell di Fristad: barra superiore, menu, notifiche, OSD e schermata di blocco. (Per Obsidian, devi selezionare manualmente il tema Fristad tramite _Appearance > Themes_ all'interno dell'app).
 
 I temi hanno una serie di immagini di sfondo tra cui puoi scegliere usando `Super + Ctrl + W`.
 
-Puoi trovare ancora più temi sulla [pagina dei temi extra](https://omarchy.org/themes/) o persino [creare il tuo tema](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Le icone nel launcher delle app e nella dock sono disegnate con i colori del tuo
 - _Arcade_ disegna le stesse app in pixel art a 8 bit, come farebbe una vecchia console per videogiochi.
 - _Original_ mostra ogni app con l'icona che le ha dato il suo creatore.
 
-Puoi installare un set di icone realizzato da qualcun altro con _Install > Style > Icons_ (oppure `omarchy icons install <git url>`), e rimuoverlo di nuovo in _Remove > Icons_. _Update > Extra Icons_ scarica la versione più recente dei set che hai installato.
+Puoi installare un set di icone realizzato da qualcun altro con _Install > Style > Icons_ (oppure `fristad icons install <git url>`), e rimuoverlo di nuovo in _Remove > Icons_. _Update > Extra Icons_ scarica la versione più recente dei set che hai installato.
 
-Per crearne uno tuo, inserisci le tue icone in `~/.config/omarchy/icons/<name>/`, un file per app, con il nome tratto dalla riga `Icon=` del file `.desktop` dell'app. Un file che termina in `.svg` viene mostrato così com'è. Un file che termina in `.svg.tpl` viene disegnato con i colori del tema: scrivi `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` o `{{ icon_shadow }}` nel punto in cui va un colore. Il set predefinito in `/usr/share/omarchy/icons/papercraft/` è un buon punto di partenza. Aggiungi un `preview.png` per mostrare il tuo set nel selettore; senza, Omarchy disegna un'anteprima a partire dalle tue icone. Per modificare una singola icona del set predefinito, inserisci la tua versione in `~/.config/omarchy/icons/papercraft/`.
+Per crearne uno tuo, inserisci le tue icone in `~/.config/fristad/icons/<name>/`, un file per app, con il nome tratto dalla riga `Icon=` del file `.desktop` dell'app. Un file che termina in `.svg` viene mostrato così com'è. Un file che termina in `.svg.tpl` viene disegnato con i colori del tema: scrivi `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` o `{{ icon_shadow }}` nel punto in cui va un colore. Il set predefinito in `/usr/share/fristad/icons/papercraft/` è un buon punto di partenza. Aggiungi un `preview.png` per mostrare il tuo set nel selettore; senza, Fristad disegna un'anteprima a partire dalle tue icone. Per modificare una singola icona del set predefinito, inserisci la tua versione in `~/.config/fristad/icons/papercraft/`.
 
 ### Avvio e accesso
 
-Anche la schermata che chiede la password del disco all'avvio del computer e la schermata di accesso seguono il tema. Ogni volta che cambi tema, adottano i suoi colori di sfondo, testo, accento e rosso, quindi non c'è un design di sblocco separato da scegliere. Sui Mac Apple Silicon, la schermata della password del disco mantiene l'aspetto predefinito di Omarchy qualunque sia il tema.
+Anche la schermata che chiede la password del disco all'avvio del computer e la schermata di accesso seguono il tema. Ogni volta che cambi tema, adottano i suoi colori di sfondo, testo, accento e rosso, quindi non c'è un design di sblocco separato da scegliere. Sui Mac Apple Silicon, la schermata della password del disco mantiene l'aspetto predefinito di Fristad qualunque sia il tema.

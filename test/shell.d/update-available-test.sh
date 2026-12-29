@@ -15,7 +15,7 @@ cat >"$stub_bin/checkupdates" <<'SH'
 #!/bin/bash
 case "${TEST_CHECKUPDATES:-updates}" in
   updates)
-    printf 'linux 6.1-1 -> 6.1-2\nomarchy 4.0.0-1 -> 4.0.1-1\nomarchy-settings 4.0.0-1 -> 4.0.1-1\nomarchy-dev 4.1.0-1 -> 4.1.1-1\nomarchy-settings-dev 4.1.0-1 -> 4.1.1-1\n'
+    printf 'linux 6.1-1 -> 6.1-2\nfristad 4.0.0-1 -> 4.0.1-1\nfristad-settings 4.0.0-1 -> 4.0.1-1\nfristad-dev 4.1.0-1 -> 4.1.1-1\nfristad-settings-dev 4.1.0-1 -> 4.1.1-1\n'
     exit 0
     ;;
   unrelated)
@@ -36,15 +36,15 @@ cat >"$stub_bin/pacman" <<'SH'
 #!/bin/bash
 case "$1" in
   -Qq)
-    case "${TEST_INSTALLED_PACKAGE:-omarchy}" in
-      omarchy)
-        [[ $2 == "omarchy" ]]; exit $?
+    case "${TEST_INSTALLED_PACKAGE:-fristad}" in
+      fristad)
+        [[ $2 == "fristad" ]]; exit $?
         ;;
-      omarchy-dev)
-        [[ $2 == "omarchy-dev" ]]; exit $?
+      fristad-dev)
+        [[ $2 == "fristad-dev" ]]; exit $?
         ;;
       both)
-        [[ $2 == "omarchy" || $2 == "omarchy-dev" ]]; exit $?
+        [[ $2 == "fristad" || $2 == "fristad-dev" ]]; exit $?
         ;;
       none)
         exit 1
@@ -75,8 +75,8 @@ case "$1" in
         echo true
         ;;
       --abbrev-ref)
-        [[ ${TEST_GIT_UPSTREAM:-origin/quattro} != "none" ]] || exit 1
-        echo "${TEST_GIT_UPSTREAM:-origin/quattro}"
+        [[ ${TEST_GIT_UPSTREAM:-origin/v1} != "none" ]] || exit 1
+        echo "${TEST_GIT_UPSTREAM:-origin/v1}"
         ;;
       *)
         exit 1
@@ -94,15 +94,15 @@ SH
 chmod +x "$stub_bin/git"
 
 # Test the real checker against isolated machine state and account homes.
-checker="$test_tmp/omarchy-update-available"
-sed "s#/var/lib/omarchy/first-update#$test_tmp/first-update#" "$ROOT/bin/omarchy-update-available" >"$checker"
+checker="$test_tmp/fristad-update-available"
+sed "s#/var/lib/fristad/first-update#$test_tmp/first-update#" "$ROOT/bin/fristad-update-available" >"$checker"
 
 # Most cases describe an account with the old per-user marker.
-mkdir -p "$test_tmp/home/.local/state/omarchy/done"
-touch "$test_tmp/home/.local/state/omarchy/done/first-update"
+mkdir -p "$test_tmp/home/.local/state/fristad/done"
+touch "$test_tmp/home/.local/state/fristad/done/first-update"
 
 run_checker() {
-  OMARCHY_PATH="${TEST_OMARCHY_PATH:-/usr/share/omarchy}" \
+  FRISTAD_PATH="${TEST_FRISTAD_PATH:-/usr/share/fristad}" \
     HOME="${TEST_HOME:-$test_tmp/home}" \
     TEST_GIT_LOG="$git_log" \
     PATH="$stub_bin:$ROOT/bin:$PATH" \
@@ -127,69 +127,69 @@ capture_checker() {
 stdout="$test_tmp/stdout"
 stderr="$test_tmp/stderr"
 
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=omarchy; then
+if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=fristad; then
   status=0
 else
   status=$?
 fi
-[[ $status -eq 0 ]] || fail "update checker exits successfully when omarchy update is available"
-grep -q '^omarchy ' "$stdout" || fail "update checker prints omarchy updates"
-! grep -q '^omarchy-settings ' "$stdout" || fail "update checker ignores omarchy-settings updates"
-! grep -q '^linux ' "$stdout" || fail "update checker ignores non-Omarchy package updates"
-! grep -q '^omarchy-dev ' "$stdout" || fail "update checker ignores omarchy-dev when omarchy is installed"
-pass "update checker detects installed omarchy package updates"
+[[ $status -eq 0 ]] || fail "update checker exits successfully when fristad update is available"
+grep -q '^fristad ' "$stdout" || fail "update checker prints fristad updates"
+! grep -q '^fristad-settings ' "$stdout" || fail "update checker ignores fristad-settings updates"
+! grep -q '^linux ' "$stdout" || fail "update checker ignores non-Fristad package updates"
+! grep -q '^fristad-dev ' "$stdout" || fail "update checker ignores fristad-dev when fristad is installed"
+pass "update checker detects installed fristad package updates"
 
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=omarchy-dev; then
+if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=fristad-dev; then
   status=0
 else
   status=$?
 fi
-[[ $status -eq 0 ]] || fail "update checker exits successfully when omarchy-dev update is available"
-grep -q '^omarchy-dev ' "$stdout" || fail "update checker prints omarchy-dev updates"
-! grep -q '^omarchy-settings-dev ' "$stdout" || fail "update checker ignores omarchy-settings-dev updates"
-! grep -q '^omarchy ' "$stdout" || fail "update checker ignores omarchy when omarchy-dev is installed"
-pass "update checker detects installed omarchy-dev package updates"
+[[ $status -eq 0 ]] || fail "update checker exits successfully when fristad-dev update is available"
+grep -q '^fristad-dev ' "$stdout" || fail "update checker prints fristad-dev updates"
+! grep -q '^fristad-settings-dev ' "$stdout" || fail "update checker ignores fristad-settings-dev updates"
+! grep -q '^fristad ' "$stdout" || fail "update checker ignores fristad when fristad-dev is installed"
+pass "update checker detects installed fristad-dev package updates"
 
 if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=both; then
   status=0
 else
   status=$?
 fi
-[[ $status -eq 0 ]] || fail "update checker prefers omarchy-dev when both packages are installed"
-grep -q '^omarchy-dev ' "$stdout" || fail "update checker prints omarchy-dev when both packages are installed"
-! grep -q '^omarchy ' "$stdout" || fail "update checker ignores omarchy when omarchy-dev is installed"
-pass "update checker prefers omarchy-dev over omarchy"
+[[ $status -eq 0 ]] || fail "update checker prefers fristad-dev when both packages are installed"
+grep -q '^fristad-dev ' "$stdout" || fail "update checker prints fristad-dev when both packages are installed"
+! grep -q '^fristad ' "$stdout" || fail "update checker ignores fristad when fristad-dev is installed"
+pass "update checker prefers fristad-dev over fristad"
 
 if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_INSTALLED_PACKAGE=none; then
   status=0
 else
   status=$?
 fi
-[[ $status -eq 1 ]] || fail "update checker exits non-zero when no Omarchy package is installed"
-[[ ! -s $stderr ]] || fail "update checker is quiet when no Omarchy package is installed"
-pass "update checker ignores systems without omarchy or omarchy-dev installed"
+[[ $status -eq 1 ]] || fail "update checker exits non-zero when no Fristad package is installed"
+[[ ! -s $stderr ]] || fail "update checker is quiet when no Fristad package is installed"
+pass "update checker ignores systems without fristad or fristad-dev installed"
 
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=none TEST_INSTALLED_PACKAGE=omarchy; then
+if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=none TEST_INSTALLED_PACKAGE=fristad; then
   status=0
 else
   status=$?
 fi
 [[ $status -eq 1 ]] || fail "update checker exits non-zero when no updates are available"
-grep -q '^Omarchy is up to date$' "$stdout" || fail "update checker prints up-to-date message"
-pass "update checker reports up-to-date Omarchy packages"
+grep -q '^Fristad is up to date$' "$stdout" || fail "update checker prints up-to-date message"
+pass "update checker reports up-to-date Fristad packages"
 
 : >"$git_log"
 if capture_checker "$stdout" "$stderr" \
   TEST_CHECKUPDATES=none \
   TEST_INSTALLED_PACKAGE=none \
-  TEST_OMARCHY_PATH="$test_tmp/checkout" \
+  TEST_FRISTAD_PATH="$test_tmp/checkout" \
   TEST_GIT_BEHIND=2; then
   status=0
 else
   status=$?
 fi
 [[ $status -eq 0 ]] || fail "update checker exits successfully when dev commits are available"
-grep -Fx 'omarchy-dev-checkout 2 new commits on origin/quattro' "$stdout" >/dev/null ||
+grep -Fx 'fristad-dev-checkout 2 new commits on origin/v1' "$stdout" >/dev/null ||
   fail "update checker reports available dev commits" "$(cat "$stdout")"
 grep -Fx -- "-C $test_tmp/checkout fetch --quiet" "$git_log" >/dev/null ||
   fail "update checker fetches the dev checkout upstream" "$(cat "$git_log")"
@@ -198,20 +198,20 @@ pass "update checker detects new commits in the dev checkout"
 if capture_checker "$stdout" "$stderr" \
   TEST_CHECKUPDATES=none \
   TEST_INSTALLED_PACKAGE=none \
-  TEST_OMARCHY_PATH="$test_tmp/checkout" \
+  TEST_FRISTAD_PATH="$test_tmp/checkout" \
   TEST_GIT_BEHIND=0; then
   status=0
 else
   status=$?
 fi
 [[ $status -eq 1 ]] || fail "update checker exits non-zero when the dev checkout is current"
-grep -q '^Omarchy is up to date$' "$stdout" || fail "update checker reports a current dev checkout"
+grep -q '^Fristad is up to date$' "$stdout" || fail "update checker reports a current dev checkout"
 pass "update checker ignores a current dev checkout"
 
 if capture_checker "$stdout" "$stderr" \
   TEST_CHECKUPDATES=none \
   TEST_INSTALLED_PACKAGE=none \
-  TEST_OMARCHY_PATH="$test_tmp/checkout" \
+  TEST_FRISTAD_PATH="$test_tmp/checkout" \
   TEST_GIT_BEHIND=1 \
   TEST_GIT_FETCH=fail; then
   status=0
@@ -219,15 +219,15 @@ else
   status=$?
 fi
 [[ $status -eq 0 ]] || fail "update checker uses cached upstream state when fetch fails"
-grep -Fx 'omarchy-dev-checkout 1 new commit on origin/quattro' "$stdout" >/dev/null ||
+grep -Fx 'fristad-dev-checkout 1 new commit on origin/v1' "$stdout" >/dev/null ||
   fail "update checker reports cached dev commits after a fetch failure" "$(cat "$stdout")"
 [[ ! -s $stderr ]] || fail "update checker keeps dev fetch failures quiet" "$(cat "$stderr")"
 pass "update checker uses cached dev state when fetching is unavailable"
 
 if capture_checker "$stdout" "$stderr" \
   TEST_CHECKUPDATES=none \
-  TEST_INSTALLED_PACKAGE=omarchy-dev \
-  TEST_OMARCHY_PATH="$test_tmp/checkout" \
+  TEST_INSTALLED_PACKAGE=fristad-dev \
+  TEST_FRISTAD_PATH="$test_tmp/checkout" \
   TEST_GIT_FETCH=fail \
   TEST_GIT_BEHIND=0; then
   status=0
@@ -240,15 +240,15 @@ pass "update checker distinguishes a failed dev fetch from a current checkout"
 
 if capture_checker "$stdout" "$stderr" \
   TEST_CHECKUPDATES=updates \
-  TEST_INSTALLED_PACKAGE=omarchy \
+  TEST_INSTALLED_PACKAGE=fristad \
   TEST_HOME="$test_tmp/fresh-home"; then
   status=0
 else
   status=$?
 fi
-[[ $status -eq 0 ]] || fail "update checker reports package updates before the first omarchy update"
-grep -q '^linux ' "$stdout" || fail "update checker counts any package before the first omarchy update" "$(cat "$stdout")"
-pass "update checker counts any package update before the first omarchy update"
+[[ $status -eq 0 ]] || fail "update checker reports package updates before the first fristad update"
+grep -q '^linux ' "$stdout" || fail "update checker counts any package before the first fristad update" "$(cat "$stdout")"
+pass "update checker counts any package update before the first fristad update"
 
 touch "$test_tmp/first-update"
 for account in "$test_tmp/home" "$test_tmp/fresh-home"; do
@@ -260,14 +260,14 @@ for account in "$test_tmp/home" "$test_tmp/fresh-home"; do
   (( status == 1 )) || fail "after a machine update, unrelated packages do not trigger either account's reminder"
 
   capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=updates TEST_HOME="$account" ||
-    fail "both accounts still get Omarchy package updates"
-  grep -qx 'omarchy 4.0.0-1 -> 4.0.1-1' "$stdout" ||
-    fail "the shared marker preserves the Omarchy package update notice"
+    fail "both accounts still get Fristad package updates"
+  grep -qx 'fristad 4.0.0-1 -> 4.0.1-1' "$stdout" ||
+    fail "the shared marker preserves the Fristad package update notice"
 done
 rm "$test_tmp/first-update"
 pass "update checker shares first-update completion across accounts"
 
-if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=fail TEST_INSTALLED_PACKAGE=omarchy; then
+if capture_checker "$stdout" "$stderr" TEST_CHECKUPDATES=fail TEST_INSTALLED_PACKAGE=fristad; then
   status=0
 else
   status=$?
@@ -279,7 +279,7 @@ pass "update checker distinguishes checkupdates failure from up-to-date"
 
 if capture_checker "$stdout" "$stderr" \
   TEST_CHECKUPDATES=fail \
-  TEST_INSTALLED_PACKAGE=omarchy \
+  TEST_INSTALLED_PACKAGE=fristad \
   TEST_HOME="$test_tmp/fresh-home"; then
   status=0
 else
@@ -288,18 +288,18 @@ fi
 (( status == 2 )) || fail "update checker exits 2 when checkupdates fails before the first update" "got exit $status"
 [[ ! -s $stdout ]] || fail "update checker does not report up-to-date on failure before the first update" "$(cat "$stdout")"
 [[ -s $stderr ]] || fail "update checker prints an error to stderr on failure before the first update"
-pass "update checker reports checkupdates failure before the first omarchy update"
+pass "update checker reports checkupdates failure before the first fristad update"
 
 if capture_checker "$stdout" "$stderr" \
   TEST_CHECKUPDATES=fail \
-  TEST_INSTALLED_PACKAGE=omarchy \
-  TEST_OMARCHY_PATH="$test_tmp/checkout" \
+  TEST_INSTALLED_PACKAGE=fristad \
+  TEST_FRISTAD_PATH="$test_tmp/checkout" \
   TEST_GIT_BEHIND=1; then
   status=0
 else
   status=$?
 fi
 (( status == 0 )) || fail "update checker still reports known dev commits when checkupdates fails" "got exit $status"
-grep -Fx 'omarchy-dev-checkout 1 new commit on origin/quattro' "$stdout" >/dev/null ||
+grep -Fx 'fristad-dev-checkout 1 new commit on origin/v1' "$stdout" >/dev/null ||
   fail "update checker prints dev commits even when checkupdates fails" "$(cat "$stdout")"
 pass "update checker preserves dev checkout updates when checkupdates fails"

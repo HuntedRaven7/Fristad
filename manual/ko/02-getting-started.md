@@ -1,12 +1,12 @@
 # 시작하기
 
-Omarchy는 ISO를 사용해 설치합니다. 전체 디스크를 차지하는 전체 디스크 설치와, 드라이브의 할당되지 않은 공간에 Omarchy를 설치하는 여유 공간 설치 중에서 선택할 수 있습니다 — Windows나 다른 OS와 함께 듀얼 부팅하는 방법입니다([듀얼 부트 설치](50-dual-boot-install.md) 참조 — 먼저 Windows에서 BitLocker를 꺼야 합니다). 어느 쪽이든 설치 시 기본적으로 전체 암호화가 적용되며, 전체 디스크 옵션을 선택하면 선택한 드라이브가 지워지므로 기존 드라이브를 사용하기 전에 반드시 백업하세요!
+Fristad는 ISO를 사용해 설치합니다. 전체 디스크를 차지하는 전체 디스크 설치와, 드라이브의 할당되지 않은 공간에 Fristad를 설치하는 여유 공간 설치 중에서 선택할 수 있습니다 — Windows나 다른 OS와 함께 듀얼 부팅하는 방법입니다([듀얼 부트 설치](50-dual-boot-install.md) 참조 — 먼저 Windows에서 BitLocker를 꺼야 합니다). 어느 쪽이든 설치 시 기본적으로 전체 암호화가 적용되며, 전체 디스크 옵션을 선택하면 선택한 드라이브가 지워지므로 기존 드라이브를 사용하기 전에 반드시 백업하세요!
 
-Apple Silicon Mac에서는 ISO나 USB 스틱 없이 macOS에서 대신 설치합니다. [Apple Silicon용 Omarchy](44-mac-support.md#omarchy-for-apple-silicon)를 참조하세요.
+Apple Silicon Mac에서는 ISO나 USB 스틱 없이 macOS에서 대신 설치합니다. [Apple Silicon용 Fristad](44-mac-support.md#fristad-for-apple-silicon)를 참조하세요.
 
-먼저 [Omarchy ISO 다운로드](https://omarchy.org/)를 받고, USB 스틱에 넣은 다음(Windows에서는 [Rufus](https://rufus.ie/), Mac에서는 [balenaEtcher](https://etcher.balena.io/), Linux에서는 [caligula](https://github.com/ifd3f/caligula) 사용) 스틱으로 부팅하세요.
+먼저 [Fristad ISO 다운로드](https://github.com/HuntedRaven7/Fristad)를 받고, USB 스틱에 넣은 다음(Windows에서는 [Rufus](https://rufus.ie/), Mac에서는 [balenaEtcher](https://etcher.balena.io/), Linux에서는 [caligula](https://github.com/ifd3f/caligula) 사용) 스틱으로 부팅하세요.
 
-USB 스틱으로 부팅하기 전에 UEFI 설정에서 **Secure Boot**를 끄되, **TPM 2.0**은 켜 두세요. Omarchy가 설치된 뒤에는 [Secure Boot를 설정](48-security.md#secure-boot)할 수 있습니다.
+USB 스틱으로 부팅하기 전에 UEFI 설정에서 **Secure Boot**를 끄되, **TPM 2.0**은 켜 두세요. Fristad가 설치된 뒤에는 [Secure Boot를 설정](48-security.md#secure-boot)할 수 있습니다.
 
 그런 다음 구성 질문에 답하고, 다음과 같이 확인하세요:
 
@@ -16,7 +16,7 @@ USB 스틱으로 부팅하기 전에 UEFI 설정에서 **Secure Boot**를 끄되
 
  ![install-done](images/install-done.webp)
 
-이제 Omarchy를 시작할 준비가 되었습니다!
+이제 Fristad를 시작할 준비가 되었습니다!
 
 ### 유선 또는 2.4ghz 키보드를 사용하세요!
 
@@ -24,26 +24,26 @@ USB 스틱으로 부팅하기 전에 UEFI 설정에서 **Secure Boot**를 끄되
 
 ### 다른 소유자를 위해 설치하기
 
-가족, 신입 직원, 구매자 등 다른 사람을 위해 컴퓨터를 설정한다면, 그 사람을 대신해 개인적인 질문에 답해서는 안 됩니다. 설치 프로그램의 첫 화면(키보드 선택)에서 `Ctrl + C`를 누르면, Omarchy가 대신 다른 소유자를 위해 컴퓨터를 준비할지 묻습니다. 시스템은 바로 설치되지만, 키보드 레이아웃, 사용자 이름, 비밀번호 같은 모든 개인 설정은 컴퓨터가 처음 부팅될 때까지 미뤄집니다. 드라이브는 여전히 암호화되며, 새 소유자가 첫 부팅 때 선택하는 비밀번호가 암호화 비밀번호도 됩니다. (이미 사용해 온 컴퓨터도 재설치 없이 넘길 수 있습니다 — [컴퓨터 재설정](48-security.md)을 참조하세요.)
+가족, 신입 직원, 구매자 등 다른 사람을 위해 컴퓨터를 설정한다면, 그 사람을 대신해 개인적인 질문에 답해서는 안 됩니다. 설치 프로그램의 첫 화면(키보드 선택)에서 `Ctrl + C`를 누르면, Fristad가 대신 다른 소유자를 위해 컴퓨터를 준비할지 묻습니다. 시스템은 바로 설치되지만, 키보드 레이아웃, 사용자 이름, 비밀번호 같은 모든 개인 설정은 컴퓨터가 처음 부팅될 때까지 미뤄집니다. 드라이브는 여전히 암호화되며, 새 소유자가 첫 부팅 때 선택하는 비밀번호가 암호화 비밀번호도 됩니다. (이미 사용해 온 컴퓨터도 재설치 없이 넘길 수 있습니다 — [컴퓨터 재설정](48-security.md)을 참조하세요.)
 
 ### 무인 설치
 
-ISO는 두 번째 드라이브를 통해 구성을 전달받으면 키보드도, 마법사도 없이 완전히 혼자서 설치할 수도 있습니다. Omarchy를 VM과 다수의 컴퓨터를 위한 베이스 이미지로 취급하는 방법입니다. [무인 설치](51-unattended-installs.md)를 참조하세요.
+ISO는 두 번째 드라이브를 통해 구성을 전달받으면 키보드도, 마법사도 없이 완전히 혼자서 설치할 수도 있습니다. Fristad를 VM과 다수의 컴퓨터를 위한 베이스 이미지로 취급하는 방법입니다. [무인 설치](51-unattended-installs.md)를 참조하세요.
 
 ### 암호화
 
-Omarchy는 항상 암호화와 함께 설치됩니다. 분실하거나 도난당할 수 있는 모든 컴퓨터에 안전하고 책임 있는 선택입니다. 하드웨어에 접근할 수 있는 누군가가 내 데이터를 손에 넣을 수 있게 하고 싶지는 않을 것입니다!
+Fristad는 항상 암호화와 함께 설치됩니다. 분실하거나 도난당할 수 있는 모든 컴퓨터에 안전하고 책임 있는 선택입니다. 하드웨어에 접근할 수 있는 누군가가 내 데이터를 손에 넣을 수 있게 하고 싶지는 않을 것입니다!
 
 디스크 비밀번호를 입력할 사람이 아무도 없는 상태로 부팅해야 하는 컴퓨터, 예를 들어 원격 컴퓨터나 에이전트에게 맡긴 컴퓨터라면, 대신 [비밀번호 없는 로그인](48-security.md#passwordless-login)을 켜세요.
 
 ### 언어
 
-Omarchy는 omarchy.org와 동일한 50개 언어를 지원하며, 기본값은 영어입니다. 전환하려면 Omarchy 메뉴를 열고 _설정 > 지역 > 언어_로 이동하거나, 터미널에서 `omarchy language <code>`를 실행하세요(`omarchy language list`에 코드가 표시됩니다). 메뉴, 데스크톱, Omarchy 자체 알림은 즉시 언어가 바뀌며, 이후에 여는 모든 애플리케이션도 따라 바뀝니다. 이미 열려 있던 앱은 다시 시작하면 전환됩니다.
+Fristad는 https://github.com/HuntedRaven7/Fristad와 동일한 50개 언어를 지원하며, 기본값은 영어입니다. 전환하려면 Fristad 메뉴를 열고 _설정 > 지역 > 언어_로 이동하거나, 터미널에서 `fristad language <code>`를 실행하세요(`fristad language list`에 코드가 표시됩니다). 메뉴, 데스크톱, Fristad 자체 알림은 즉시 언어가 바뀌며, 이후에 여는 모든 애플리케이션도 따라 바뀝니다. 이미 열려 있던 앱은 다시 시작하면 전환됩니다.
 
-언어는 그대로 유지하되 날짜, 시간, 숫자, 통화, 단위, 용지 크기를 다른 지역 방식으로 쓰고 싶다면(예를 들어 유럽식 날짜와 24시간제를 사용하는 영어), _설정 > 지역 > 형식_에서 각 선택 항목마다 샘플이 표시되는 지역을 선택하거나, `omarchy region formats <code>`를 실행하세요(`omarchy region formats list`에 코드가 표시됩니다). _언어와 동일_을 선택하면 언어 자체 형식으로 돌아갑니다. 언어 전환과 마찬가지로, 이후에 여는 앱에 적용됩니다.
+언어는 그대로 유지하되 날짜, 시간, 숫자, 통화, 단위, 용지 크기를 다른 지역 방식으로 쓰고 싶다면(예를 들어 유럽식 날짜와 24시간제를 사용하는 영어), _설정 > 지역 > 형식_에서 각 선택 항목마다 샘플이 표시되는 지역을 선택하거나, `fristad region formats <code>`를 실행하세요(`fristad region formats list`에 코드가 표시됩니다). _언어와 동일_을 선택하면 언어 자체 형식으로 돌아갑니다. 언어 전환과 마찬가지로, 이후에 여는 앱에 적용됩니다.
 
-Omarchy는 두 가지 에디션으로 제공됩니다. 중국 에디션에는 Omarchy의 중국 미러와, 차단된 앱을 대신해 중국 본토에서 작동하는 앱 및 그 단축키가 들어 있으며, 글로벌 에디션은 그 밖의 모든 것입니다. 설치 프로그램은 중국 본토 시간대를 기준으로 중국 에디션을 선택합니다. 전환하려면 _설정 > 지역 > 에디션_에서 _중국_ 또는 _글로벌_을 선택하거나, `omarchy region set cn` 또는 `omarchy region set global`을 실행하세요. 해당 에디션의 앱과 단축키가 추가되고 그 미러를 통해 시스템이 즉시 업데이트됩니다; npm, pip, Go 같은 개발자 도구는 다음에 다시 시작한 뒤에 따라 바뀝니다.
+Fristad는 두 가지 에디션으로 제공됩니다. 중국 에디션에는 Fristad의 중국 미러와, 차단된 앱을 대신해 중국 본토에서 작동하는 앱 및 그 단축키가 들어 있으며, 글로벌 에디션은 그 밖의 모든 것입니다. 설치 프로그램은 중국 본토 시간대를 기준으로 중국 에디션을 선택합니다. 전환하려면 _설정 > 지역 > 에디션_에서 _중국_ 또는 _글로벌_을 선택하거나, `fristad region set cn` 또는 `fristad region set global`을 실행하세요. 해당 에디션의 앱과 단축키가 추가되고 그 미러를 통해 시스템이 즉시 업데이트됩니다; npm, pip, Go 같은 개발자 도구는 다음에 다시 시작한 뒤에 따라 바뀝니다.
 
 ### 막혔을 때 도움받기
 
-막히면 보통 [커뮤니티 Discord](https://omarchy.org/discord)의 _#omarchy-help_ 채널에서 기꺼이 도와줄 사람을 찾을 수 있습니다.
+막히면 보통 [커뮤니티 Discord](https://github.com/HuntedRaven7/Fristad/discussions)의 _#fristad-help_ 채널에서 기꺼이 도와줄 사람을 찾을 수 있습니다.

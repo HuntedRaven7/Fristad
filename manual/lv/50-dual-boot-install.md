@@ -1,6 +1,6 @@
 # Instalēšana divkāršās sāknēšanas režīmā
 
-Omarchy var instalēt vienā nodalījumā līdzās Windows vai citām instalācijām.
+Fristad var instalēt vienā nodalījumā līdzās Windows vai citām instalācijām.
 
 Šī instalēšanas metode pēc noklusējuma joprojām ietver nodalījuma LUKS šifrēšanu, tāpēc tā būtībā neatšķiras no instalēšanas visā diskā un vienkārši prasa, lai diskā būtu pieejama brīva vieta.
 
@@ -14,17 +14,17 @@ Ja Windows izmanto BitLocker, vispirms [izslēdziet to](#bitlocker). Pēc tam ar
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Ievadiet apjomu, par kādu vēlaties samazināt sējumu. Ņemiet vērā, ka tas būs jūsu turpmākās Omarchy instalācijas lielums, ieskaitot sāknēšanas nodalījumu.
+ Ievadiet apjomu, par kādu vēlaties samazināt sējumu. Ņemiet vērā, ka tas būs jūsu turpmākās Fristad instalācijas lielums, ieskaitot sāknēšanas nodalījumu.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Kad būsiet pabeiguši, vajadzētu redzēt kaut ko līdzīgu šim attēlam, kur 50GB sadaļa šajā piemērā ir vieta, kur instalēsim Omarchy.
+Kad būsiet pabeiguši, vajadzētu redzēt kaut ko līdzīgu šim attēlam, kur 50GB sadaļa šajā piemērā ir vieta, kur instalēsim Fristad.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Omarchy instalēšana
+## Fristad instalēšana
 
-Omarchy instalēšanas process būtībā ir tāds pats kā parasti. Pēc diska izvēles jums tiks piedāvāta opcija **Instalēšana brīvajā vietā**. Izvēlieties šo opciju, lai novērstu visa diska dzēšanu.
+Fristad instalēšanas process būtībā ir tāds pats kā parasti. Pēc diska izvēles jums tiks piedāvāta opcija **Instalēšana brīvajā vietā**. Izvēlieties šo opciju, lai novērstu visa diska dzēšanu.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Pārbaudiet, vai viss izskatās pareizi, un gaidiet, līdz instalēšana beigsie
 
 ## Operētājsistēmas izvēle sāknēšanas laikā
 
-Palaidiet `omarchy-boot-backend`, lai redzētu, kura sāknēšanas izvēlne jums ir:
+Palaidiet `fristad-boot-backend`, lai redzētu, kura sāknēšanas izvēlne jums ir:
 
 - **`systemd-boot`:** Windows izvēlnē parādās pats. Ja izvēlne neparādās, datora palaišanas laikā turiet nospiestu `Space`. Ja Windows nav sarakstā, tā vietā izvēlieties Windows Boot Manager sava datora sāknēšanas izvēlnē.
 - **`limine`:** Palaidiet `limine-scan`, lai pievienotu Windows izvēlnei. Nospiediet jebkuru taustiņu, tiklīdz Limine sāk darboties, lai atvērtu izvēlni.
@@ -48,4 +48,4 @@ Ja vēlāk BitLocker atkal ieslēgsiet, pirms Secure Boot iestatīšanas [apturi
 
 ## Windows pārinstalēšana
 
-Ja šis dators tika piegādāts ar Windows, tā produkta atslēga ir saglabāta aparātprogrammatūrā. Palaidiet `omarchy windows key`, lai to izdrukātu, lai varētu Windows atkal aktivizēt, ja kādreiz to šajā datorā pārinstalēsiet.
+Ja šis dators tika piegādāts ar Windows, tā produkta atslēga ir saglabāta aparātprogrammatūrā. Palaidiet `fristad windows key`, lai to izdrukātu, lai varētu Windows atkal aktivizēt, ja kādreiz to šajā datorā pārinstalēsiet.

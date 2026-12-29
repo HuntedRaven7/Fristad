@@ -24,7 +24,7 @@ _herdr_tab_rename() {
 # A tab the user named is left alone: only herdr's default number, or the name
 # recorded by the last automatic rename, is replaced.
 if [[ -n $HERDR_TAB_ID ]]; then
-  _herdr_tab_state="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy/herdr/tabs/$HERDR_TAB_ID"
+  _herdr_tab_state="${XDG_STATE_HOME:-$HOME/.local/state}/fristad/herdr/tabs/$HERDR_TAB_ID"
 
   _herdr_tab_name() {
     if [[ $PWD != "${_herdr_tab_dir:-}" ]]; then
@@ -88,8 +88,8 @@ hds() {
   [[ -z $HERDR_PANE_ID ]] && { echo "You must start herdr to use hds."; return 1; }
 
   local -a missing
-  omarchy-cmd-missing hunk && missing+=(hunk)
-  omarchy-cmd-missing opencode && missing+=(opencode)
+  fristad-cmd-missing hunk && missing+=(hunk)
+  fristad-cmd-missing opencode && missing+=(opencode)
   if (( ${#missing[@]} )); then
     echo "hds needs ${missing[*]}. Install Hunk from Install > CLI > Hunk and OpenCode from Install > AI > CLI > OpenCode."
     return 1

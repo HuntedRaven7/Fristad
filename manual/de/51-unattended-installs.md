@@ -1,8 +1,8 @@
 # Unbeaufsichtigte Installationen
 
-Die Omarchy-ISO kann sich selbst installieren, ohne dass jemand an der Tastatur sitzt. Wenn das Installationsprogramm ein zweites Laufwerk mit der Bezeichnung `cidata` findet, das seine Konfigurationsdateien enthält, kopiert es sie herunter, überspringt den Einrichtungsassistenten komplett und startet von selbst neu in das fertige System. Kein spezielles ISO-Image, kein zusätzlicher Eintrag im Boot-Menü — ist kein solches Laufwerk angeschlossen, ändert sich nichts und du bekommst den normalen Assistenten.
+Die Fristad-ISO kann sich selbst installieren, ohne dass jemand an der Tastatur sitzt. Wenn das Installationsprogramm ein zweites Laufwerk mit der Bezeichnung `cidata` findet, das seine Konfigurationsdateien enthält, kopiert es sie herunter, überspringt den Einrichtungsassistenten komplett und startet von selbst neu in das fertige System. Kein spezielles ISO-Image, kein zusätzlicher Eintrag im Boot-Menü — ist kein solches Laufwerk angeschlossen, ändert sich nichts und du bekommst den normalen Assistenten.
 
-Damit eignet sich Omarchy hervorragend als Basis-Image für Wegwerf-Entwicklungsumgebungen: Erstelle eine VM in Proxmox oder mit Packer, starte sie, tippe das Festplattenpasswort ein, sobald sie neu startet, und melde dich per SSH an. `cidata` ist die cloud-init-Bezeichnung `NoCloud`, also wissen alle gängigen Virtualisierungswerkzeuge bereits, wie sie ein solches Laufwerk anhängen.
+Damit eignet sich Fristad hervorragend als Basis-Image für Wegwerf-Entwicklungsumgebungen: Erstelle eine VM in Proxmox oder mit Packer, starte sie, tippe das Festplattenpasswort ein, sobald sie neu startet, und melde dich per SSH an. `cidata` ist die cloud-init-Bezeichnung `NoCloud`, also wissen alle gängigen Virtualisierungswerkzeuge bereits, wie sie ein solches Laufwerk anhängen.
 
 ## Die Konfigurationsdateien
 
@@ -17,13 +17,13 @@ Die Dateien sind genau das, was der eigene Assistent des Installationsprogramms 
 
 Erzeuge den Passwort-Hash für `user_credentials.json` mit `openssl passwd -6 "yourpassword"`.
 
-Name und E-Mail für Git-Commits sind nicht Teil der Installation. Lege sie fest, sobald die Maschine läuft, zum Beispiel per SSH, mit `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Name und E-Mail für Git-Commits sind nicht Teil der Installation. Lege sie fest, sobald die Maschine läuft, zum Beispiel per SSH, mit `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Du kannst auch eine leere Datei namens `defer-provisioning` anstelle von `user_credentials.json` ablegen. Das führt dieselbe [Installation zur Vorbereitung für einen anderen Besitzer](02-getting-started.md) aus, die du auch interaktiv auslösen kannst: Die Maschine wird ohne persönliche Daten installiert, und wer sie zuerst startet, wählt seine Tastatur und erstellt seinen Benutzer. Das ist der Modus für Imaging-Arbeitsplätze, bei denen das Laufwerk überhaupt keine Zugangsdaten von irgendwem enthalten sollte.
 
 ## SSH-Zugriff
 
-Wenn `authorized_keys` vorhanden ist, richtet die Installation die Schlüssel als `~/.ssh/authorized_keys` des Benutzers ein, aktiviert `sshd` und öffnet die Firewall dafür. (Eine Standardinstallation von Omarchy liefert openssh mit deaktiviertem Dienst und geschlossenem Port, eine unbeaufsichtigte Maschine wäre sonst unerreichbar.) Die Installation fügt nur deine Schlüssel hinzu — sie lockert keine der anderen Authentifizierungseinstellungen des SSH-Daemons.
+Wenn `authorized_keys` vorhanden ist, richtet die Installation die Schlüssel als `~/.ssh/authorized_keys` des Benutzers ein, aktiviert `sshd` und öffnet die Firewall dafür. (Eine Standardinstallation von Fristad liefert openssh mit deaktiviertem Dienst und geschlossenem Port, eine unbeaufsichtigte Maschine wäre sonst unerreichbar.) Die Installation fügt nur deine Schlüssel hinzu — sie lockert keine der anderen Authentifizierungseinstellungen des SSH-Daemons.
 
 Wenn `tailscale_authkey` vorhanden ist, tritt die Maschine stattdessen beim ersten Start deinem Tailnet bei: Tailscale wird aus den mitgelieferten Paketen der ISO installiert, die Firewall erlaubt die Tailnet-Schnittstelle, und ein Hintergrundjob führt den Beitritt aus, sobald die Maschine tatsächlich Netzwerk hat, und wiederholt ihn, bis er erfolgreich ist. Verwende einen wiederverwendbaren, vorautorisierten Schlüssel, damit ein Laufwerks-Image für viele Maschinen dienen kann.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Hänge sie dann neben der Omarchy-ISO an die VM an. Hier ist ein vollständiges Proxmox-Beispiel:
+Hänge sie dann neben der Fristad-ISO an die VM an. Hier ist ein vollständiges Proxmox-Beispiel:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

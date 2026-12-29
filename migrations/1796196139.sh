@@ -1,19 +1,19 @@
 echo "Install the generation-correct Intel VAAPI driver"
 
 # The Intel VA-API driver packages are only available on x86.
-omarchy-hw-x86 || exit 0
+fristad-hw-x86 || exit 0
 
 # Existing installs could miss a driver entirely (Intel GPUs whose lspci name
 # is not "HD Graphics" / "GMA") or get intel-media-driver on Haswell-class
 # parts that need libva-intel-driver. Hybrid NVIDIA laptops still encode on
 # the iGPU; screen recording then fails vaInitialize until the Intel package
-# is present. Idempotent: omarchy-pkg-add is a no-op when the package is there.
+# is present. Idempotent: fristad-pkg-add is a no-op when the package is there.
 #
 # A missing helper must not count as "no Intel GPU" — that would write the
-# completion marker and never retry. Exit 1 so omarchy-migrate leaves it pending.
+# completion marker and never retry. Exit 1 so fristad-migrate leaves it pending.
 
-if ! command -v omarchy-hw-intel-vaapi-driver >/dev/null; then
-  echo "omarchy-hw-intel-vaapi-driver is not on PATH" >&2
+if ! command -v fristad-hw-intel-vaapi-driver >/dev/null; then
+  echo "fristad-hw-intel-vaapi-driver is not on PATH" >&2
   exit 1
 fi
 
@@ -22,8 +22,8 @@ fi
 while IFS= read -r driver; do
   [[ -n $driver ]] || continue
   if [[ $driver == "intel-media-driver" ]]; then
-    omarchy-pkg-add intel-media-driver libvpl vpl-gpu-rt
+    fristad-pkg-add intel-media-driver libvpl vpl-gpu-rt
   elif [[ $driver == "libva-intel-driver" ]]; then
-    omarchy-pkg-add libva-intel-driver
+    fristad-pkg-add libva-intel-driver
   fi
-done < <(omarchy-hw-intel-vaapi-driver || true)
+done < <(fristad-hw-intel-vaapi-driver || true)

@@ -8,7 +8,7 @@ Mỗi phím tắt nằm trên một mặt phẳng, được đặt bởi các ph
 
 | Mặt phẳng | Thứ gì nằm ở đó | Ví dụ |
 | --- | --- | --- |
-| `Super + key` | Hệ thống: cửa sổ, workspace, layout và các menu cốt lõi | `Super + Space` menu Omarchy, `Super + W` đóng cửa sổ, `Super + F` toàn màn hình |
+| `Super + key` | Hệ thống: cửa sổ, workspace, layout và các menu cốt lõi | `Super + Space` menu Fristad, `Super + W` đóng cửa sổ, `Super + F` toàn màn hình |
 | `Super + Shift + key` | Ứng dụng | `Super + Shift + B` trình duyệt, `Super + Shift + E` email, `Super + Shift + N` trình soạn thảo |
 | `Super + Ctrl + key` | Panel và menu hệ thống | `Super + Ctrl + A` âm thanh, `Super + Ctrl + N` mạng, `Super + Ctrl + C` menu chụp/quay |
 | `Super + Ctrl + Alt + key` | Hành động nhanh và thông báo ngắn | `Super + Ctrl + Alt + T` hiển thị thời gian, `Super + Ctrl + Alt + B` pin, `Super + Ctrl + Alt + C` chụp màn hình |
@@ -34,7 +34,7 @@ Nếu một mặc định không hợp với bạn (ví dụ bạn muốn `Super
 
 | Phím tắt                  | Chức năng              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menu Omarchy (ứng dụng và mọi thứ khác)    |
+| `Super + Space`           | Menu Fristad (ứng dụng và mọi thứ khác)    |
 | `Super + Alt + Space` | Lưới ứng dụng |
 | `Super + Escape` | Menu hệ thống (tạm dừng, khởi động lại, v.v.)  |
 | `Super + Ctrl + L` | Khóa máy tính |
@@ -121,7 +121,7 @@ Thay đổi kích thước dùng hai phím bên phải của 0, bất kể bàn 
 | `Super + Ctrl + .` | Chuyển mã media |
 | `Super + Shift + Ctrl + A` | Khởi động agent mặc định của bạn |
 | `Power` key | Menu hệ thống |
-| `Super + Shift + Copilot` key | Menu Omarchy |
+| `Super + Shift + Copilot` key | Menu Fristad |
 
 ## Điều chỉnh
 
@@ -187,7 +187,7 @@ Thay đổi/thêm binding trong `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Dán    |
 | `Super + Ctrl + V`           | Trình quản lý clipboard    |
 
-Thông thường trên Linux, bạn cần `Ctrl + Shift + C/V` để sao chép và dán trong terminal và `Ctrl + C/V` để làm điều đó ở mọi nơi khác. Các phím tắt clipboard hợp nhất này của Omarchy hoạt động ở mọi nơi.
+Thông thường trên Linux, bạn cần `Ctrl + Shift + C/V` để sao chép và dán trong terminal và `Ctrl + C/V` để làm điều đó ở mọi nơi khác. Các phím tắt clipboard hợp nhất này của Fristad hoạt động ở mọi nơi.
 
 ## Chụp/quay
 
@@ -209,7 +209,7 @@ Thông thường trên Linux, bạn cần `Ctrl + Shift + C/V` để sao chép v
 
 Với quay màn hình, phím tắt trước tiên hỏi bạn muốn âm thanh nào, rồi bắt đầu quay. Nhấn lại để dừng. Xem [ảnh chụp màn hình và quay màn hình](12-screenshots-recording.md) để biết chi tiết.
 
-Tất cả tùy chọn chụp/quay cũng có thể truy cập dưới _Trigger > Capture_ trong menu Omarchy (`Super + Space`).
+Tất cả tùy chọn chụp/quay cũng có thể truy cập dưới _Trigger > Capture_ trong menu Fristad (`Super + Space`).
 
 ## Thông báo
 
@@ -231,9 +231,9 @@ Tất cả tùy chọn chụp/quay cũng có thể truy cập dưới _Trigger >
 | `Super + Backspace` | Bật/tắt độ trong suốt trên một cửa sổ |
 | `Super + Ctrl + Backspace` | Bật/tắt tỉ lệ vuông cho một cửa sổ |
 
-Hình nền bổ sung nằm trong `~/.config/omarchy/backgrounds/<theme name>`. Cũng có sẵn qua _Install > Style > Background_ trong menu Omarchy.
+Hình nền bổ sung nằm trong `~/.config/fristad/backgrounds/<theme name>`. Cũng có sẵn qua _Install > Style > Background_ trong menu Fristad.
 
-Tất cả tùy chọn phong cách cũng có thể truy cập dưới _Appearance_ trong menu Omarchy (`Super + Space`).
+Tất cả tùy chọn phong cách cũng có thể truy cập dưới _Appearance_ trong menu Fristad (`Super + Space`).
 
 ## Bật/tắt
 
@@ -334,7 +334,7 @@ Các hàm này phải được chạy bên trong một session Tmux.
 
 ## Terminal Ghostty
 
-Terminal Ghostty được cài đặt bằng _Install > Terminal_ qua menu Omarchy.
+Terminal Ghostty được cài đặt bằng _Install > Terminal_ qua menu Fristad.
 
 | Phím tắt                  | Chức năng              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Bạn có thể dùng `Super + Ctrl + E` để hiển thị một bộ chọn em
 | `Shift + CapsLock Space N` | Tên của bạn (như đã nhập khi cài đặt)  |
 | `Shift + CapsLock Space E` | Email của bạn (như đã nhập khi cài đặt)  |
 
-Bạn có thể thêm nhiều mục của riêng mình bằng cách chỉnh sửa `~/.XCompose`, rồi chạy `omarchy restart xcompose` trong terminal để các thay đổi được áp dụng.
+Bạn có thể thêm nhiều mục của riêng mình bằng cách chỉnh sửa `~/.XCompose`, rồi chạy `fristad restart xcompose` trong terminal để các thay đổi được áp dụng.

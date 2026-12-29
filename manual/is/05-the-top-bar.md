@@ -1,14 +1,14 @@
 # Efsta sláin
 
-Röndin efst á skjánum þínum er Omarchy-sláin. Hún er ekki áfest stöðustika heldur hluti af Omarchy-skelinni, því eina langlífa Quickshell-ferli sem einnig teiknar valmyndina, tilkynningarnar, OSD-sprettigluggana og læsiskjáinn. Þess vegna fellur þemu hennar fullkomlega að öllu öðru og þess vegna opnast panel samstundis í stað þess að ræsa nýtt forrit.
+Röndin efst á skjánum þínum er Fristad-sláin. Hún er ekki áfest stöðustika heldur hluti af Fristad-skelinni, því eina langlífa Quickshell-ferli sem einnig teiknar valmyndina, tilkynningarnar, OSD-sprettigluggana og læsiskjáinn. Þess vegna fellur þemu hennar fullkomlega að öllu öðru og þess vegna opnast panel samstundis í stað þess að ræsa nýtt forrit.
 
 Hún er líka eini hluti skjáborðsins sem er alltaf á skjánum, svo það borgar sig að vita hvað öll þessi litlu tákn gera.
 
 ## Hvað er á henni sjálfgefið
 
-Sláin hefur þrjá hluta. Vinstra megin situr Omarchy-merkið (ræsir valmyndarinnar) og vinnusvæðavísarnir. Í miðjunni færðu stöðuvísana, klukkuna, Elsewhen (heimsklukku), veðrið og Omarchy-uppfærslumerkið. Hægra megin: kerfisbakinn, lyklaborðsuppsetningin (þegar fleiri en ein uppsetning eða innsláttaraðferð er stillt), agents, bluetooth, net, hljóð, skjár og orka.
+Sláin hefur þrjá hluta. Vinstra megin situr Fristad-merkið (ræsir valmyndarinnar) og vinnusvæðavísarnir. Í miðjunni færðu stöðuvísana, klukkuna, Elsewhen (heimsklukku), veðrið og Fristad-uppfærslumerkið. Hægra megin: kerfisbakinn, lyklaborðsuppsetningin (þegar fleiri en ein uppsetning eða innsláttaraðferð er stillt), agents, bluetooth, net, hljóð, skjár og orka.
 
-Nokkrir þeirra birtast aðeins þegar þeir hafa eitthvað að segja. Lyklaborðsuppsetningin birtist aðeins ef þú hefur stillt fleiri en eina uppsetningu eða innsláttaraðferð. Uppfærslumerkið birtist aðeins þegar Omarchy-uppfærsla bíður.
+Nokkrir þeirra birtast aðeins þegar þeir hafa eitthvað að segja. Lyklaborðsuppsetningin birtist aðeins ef þú hefur stillt fleiri en eina uppsetningu eða innsláttaraðferð. Uppfærslumerkið birtist aðeins þegar Fristad-uppfærsla bíður.
 
 ## Að smella um
 
@@ -16,7 +16,7 @@ Næstum sérhver íhlutur gerir eitthvað við vinstri, hægri og miðsmell, og 
 
 | Íhlutur | Vinstri | Hægri | Miðja / skrun |
 | --- | --- | --- | --- |
-| Valmynd | Omarchy-valmynd | Ný útstöð | — |
+| Valmynd | Fristad-valmynd | Ný útstöð | — |
 | Vinnusvæði | Beina áherslu að því vinnusvæði á þessum skjá | — | Skrun: næsta/fyrra vinnusvæði |
 | Klukka | Dagatalssprettigluggi | Skipta um snið merkis | Miðja: tímabeltisval |
 | Heimsklukka | Heimsklukkupanel | Endurnýja | Miðja: endurnýja |
@@ -30,7 +30,7 @@ Næstum sérhver íhlutur gerir eitthvað við vinstri, hægri og miðsmell, og 
 | Margmiðlun | Spila/stöðva | Sprettigluggi með kápumynd | Miðja: næsta · skrun: fyrra/næsta |
 | Agents | Agents-panel | Ræsa agentinn þinn | Miðja: endurnýja notkun |
 | Bakki | Sveima til að sýna skúffuna | Hægri á chevron-örinni til að stjórna | — |
-| Omarchy-uppfærsla | Keyra uppfærsluna | — | — |
+| Fristad-uppfærsla | Keyra uppfærsluna | — | — |
 
 Ekki er allt í þeirri töflu á slánni þinni úr kassanum. Margmiðlunaríhluturinn (MPRIS sem spilar núna, með skrunandi lagi og listamanni) og hljóðnemaíhluturinn eru báðir innbyggðir en slökktir sjálfgefið — bættu þeim við ef þú vilt þá, eins og lýst er hér að neðan.
 
@@ -68,7 +68,7 @@ Sérhver panel tekur við lyklaborðinu jafnt sem músinni: örvar færa, Return
 
 Tveir íhlutir í viðbót birtast á slánni aðeins þegar þú setur upp samsvarandi þjónustu úr **Setja upp → Þjónusta**, og það borgar sig að vita af báðum því þeir gera meira en að tilkynna stöðu.
 
-**Tailscale**-panelinn tengir og aftengir tailnet-ið, skiptir á milli reikninga og velur útgönguhnút (eigin vélar þínar og Mullvad-svæði birtast bæði á þeim lista). Hann vafrar líka um vélarnar þínar — og með eina valda sendir `s` skrár til hennar yfir Taildrop, sem er fljótlegasta leiðin til að færa skrá í símann þinn eða aðra fartölvu. `c` afritar IP-tölu vélarinnar, `n` nafn hennar og `d` fullt DNS-nafn hennar. Það er líka sendihnappur á hverri vélaröð, ef þú vilt frekar smella. Sama hlutur úr útstöðinni er `omarchy tailscale send <machine> [file...]`.
+**Tailscale**-panelinn tengir og aftengir tailnet-ið, skiptir á milli reikninga og velur útgönguhnút (eigin vélar þínar og Mullvad-svæði birtast bæði á þeim lista). Hann vafrar líka um vélarnar þínar — og með eina valda sendir `s` skrár til hennar yfir Taildrop, sem er fljótlegasta leiðin til að færa skrá í símann þinn eða aðra fartölvu. `c` afritar IP-tölu vélarinnar, `n` nafn hennar og `d` fullt DNS-nafn hennar. Það er líka sendihnappur á hverri vélaröð, ef þú vilt frekar smella. Sama hlutur úr útstöðinni er `fristad tailscale send <machine> [file...]`.
 
 **Dropbox**-panelinn sér um innskráningu, sýnir hve mikið geymslupláss þú hefur notað og listar nýlega samstilltar skrár.
 
@@ -95,19 +95,19 @@ Ef þú vilt frekar velja úr valmynd hefur **Útlit → Menu Bar** staðsetning
 Sömu hlutirnir hafa skipanir, sem er það sem þú vilt fyrir [dotfiles](31-dotfiles.md) uppsetningu:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Til að bæta við íhlut eða fjarlægja hann alveg skaltu nota viðbótarskipanirnar. `omarchy plugin list` prentar sérhvern íhlut sem skelin þekkir með auðkenni hans, og síðan:
+Til að bæta við íhlut eða fjarlægja hann alveg skaltu nota viðbótarskipanirnar. `fristad plugin list` prentar sérhvern íhlut sem skelin þekkir með auðkenni hans, og síðan:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Að fela sláina
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Stillingaskráin
 
-Allt þetta er geymt í `~/.config/omarchy/shell.json`, undir `bar` lyklinum. Hér er stytt útgáfa:
+Allt þetta er geymt í `~/.config/fristad/shell.json`, undir `bar` lyklinum. Hér er stytt útgáfa:
 
 ```json
 {
@@ -125,20 +125,20 @@ Allt þetta er geymt í `~/.config/omarchy/shell.json`, undir `bar` lyklinum. H�
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Sérhver íhlutur er ein færsla í einum af fimm uppsetningafylkjunum, og stillingar hans sitja innfellt á þeirri færslu — það er engin aðskilin stillingaskrá og ekkert `config` undirhlut. `format`, `formatAlt` (það sem hægrismellur skiptir yfir í) og `verticalFormat` klukkunnar búa öll rétt þar á `{ "id": "omarchy.clock" }`.
+Sérhver íhlutur er ein færsla í einum af fimm uppsetningafylkjunum, og stillingar hans sitja innfellt á þeirri færslu — það er engin aðskilin stillingaskrá og ekkert `config` undirhlut. `format`, `formatAlt` (það sem hægrismellur skiptir yfir í) og `verticalFormat` klukkunnar búa öll rétt þar á `{ "id": "fristad.clock" }`.
 
 `center` er kassinn í miðju slárinnar: allt í honum er miðjað á skjánum sem einn hópur. `centerBegin` og `centerEnd` hanga af hvorri hlið kassans, sem er hvernig klukkan helst nákvæmlega í miðjunni jafnvel þegar veðrið og uppfærslumerkið koma og fara. Settu fleiri en einn íhlut í `center` og þeir eru miðjaðir saman; skildu hann eftir tóman og `centerBegin` og `centerEnd` mætast í miðju slárinnar.
 
-Ein regla sem vert er að tileinka sér: **þegar þú átt þína eigin `shell.json` er hún frumheimildin**. Þangað til þú aðlagar eitthvað les skelin sjálfgefna skrá Omarchy. Um leið og þú dregur íhlut, keyrir `omarchy bar` eða breytir skránni sjálfur átt þú hana — það er engin djúp samruni, svo nýir sjálfgefní íhlutir í framtíðarútgáfum Omarchy munu ekki birtast á slánni þinni sjálfkrafa. `omarchy bar defaults` setur meðfylgjandi uppsetninguna til baka hvenær sem þú vilt hreint borð.
+Ein regla sem vert er að tileinka sér: **þegar þú átt þína eigin `shell.json` er hún frumheimildin**. Þangað til þú aðlagar eitthvað les skelin sjálfgefna skrá Fristad. Um leið og þú dregur íhlut, keyrir `fristad bar` eða breytir skránni sjálfur átt þú hana — það er engin djúp samruni, svo nýir sjálfgefní íhlutir í framtíðarútgáfum Fristad munu ekki birtast á slánni þinni sjálfkrafa. `fristad bar defaults` setur meðfylgjandi uppsetninguna til baka hvenær sem þú vilt hreint borð.
 
 Sama skrá geymir líka aðgerðaleysistíma þína á efsta stigi, utan `bar` lykilsins: `idle.screensaver` og `idle.lock`, bæði í sekúndum frá því þú varðst óvirkur. Svo sjálfgefni skjávörðurinn byrjar eftir 150 sekúndur og læsingin eftir 300.

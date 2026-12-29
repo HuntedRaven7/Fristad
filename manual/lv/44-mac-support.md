@@ -1,10 +1,10 @@
 # Mac atbalsts
 
-## Omarchy Apple Silicon ierīcēm
+## Fristad Apple Silicon ierīcēm
 
-Omarchy Apple Silicon ierīcēm ir oficiāls Omacom risinājums, kas pirmo reizi izlaists kopā ar Omarchy 4.5. Tas tiek instalēts līdzās macOS, un, startējot Mac, jūs izvēlaties vienu no abām sistēmām.
+Fristad Apple Silicon ierīcēm ir oficiāls Omacom risinājums, kas pirmo reizi izlaists kopā ar Fristad 4.5. Tas tiek instalēts līdzās macOS, un, startējot Mac, jūs izvēlaties vienu no abām sistēmām.
 
-Saņēmāt paziņojumu par Omarchy Mac? Dodieties uz [Pāreja no Omarchy Mac](#coming-from-omarchy-mac).
+Saņēmāt paziņojumu par Fristad Mac? Dodieties uz [Pāreja no Fristad Mac](#coming-from-fristad-mac).
 
 Tas darbojas šādos Mac datoros:
 
@@ -20,57 +20,57 @@ Tas darbojas šādos Mac datoros:
 
 M4 un jaunāki Mac datori vēl netiek atbalstīti. M4 atbalsts tiek testēts edge kanālā un būs nākamais. Instalētājs pārbauda jūsu Mac, pirms tas kaut ko maina.
 
-Jebkurā Apple Silicon Mac datorā, tostarp M4 un jaunākos, varat palaist Omarchy virtuālajā mašīnā ar [Try Omarchy](https://github.com/omacom/try-omarchy).
+Jebkurā Apple Silicon Mac datorā, tostarp M4 un jaunākos, varat palaist Fristad virtuālajā mašīnā ar [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Kas jums nepieciešams
 
 - macOS 15 Sequoia vai jaunāka versija un administratora konts
-- Brīva vieta diskā Omarchy vajadzībām. Instalētājs iesaka lielumu un ļauj to mainīt.
+- Brīva vieta diskā Fristad vajadzībām. Instalētājs iesaka lielumu un ļauj to mainīt.
 - Jūsu Mac dublējums, barošana un interneta savienojums. Instalēšanas laikā tiek lejupielādēti vairāki gigabaiti.
 
 ### Instalēšana
 
-Instalēšana notiek no macOS. Instalējiet Omarchy Installer ar [Homebrew](https://brew.sh):
+Instalēšana notiek no macOS. Instalējiet Fristad Installer ar [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Vai lejupielādējiet Omarchy Installer no [omarchy.org](https://omarchy.org/#install) un atveriet to.
+Vai lejupielādējiet Fristad Installer no [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) un atveriet to.
 
-Instalētājs pārbauda jūsu Mac, parāda plānu un atbrīvo vietu Omarchy, samazinot macOS nodalījumu. macOS paliek diskā, un USB disks nav nepieciešams. Kad pirmais posms ir pabeigts, tas soli pa solim palīdz pabeigt iestatīšanu macOS Recovery vidē: izslēdziet datoru, turiet nospiestu barošanas pogu, līdz parādās "Loading startup options", izvēlieties Omarchy un izpildiet norādītās darbības.
+Instalētājs pārbauda jūsu Mac, parāda plānu un atbrīvo vietu Fristad, samazinot macOS nodalījumu. macOS paliek diskā, un USB disks nav nepieciešams. Kad pirmais posms ir pabeigts, tas soli pa solim palīdz pabeigt iestatīšanu macOS Recovery vidē: izslēdziet datoru, turiet nospiestu barošanas pogu, līdz parādās "Loading startup options", izvēlieties Fristad un izpildiet norādītās darbības.
 
-Pirmajā startēšanas reizē Omarchy prasa paroli, kas šifrē tā disku. Atkopšanas atslēgas nav: ja aizmirsīsiet paroli, jūsu Omarchy failus nevarēs atgūt.
+Pirmajā startēšanas reizē Fristad prasa paroli, kas šifrē tā disku. Atkopšanas atslēgas nav: ja aizmirsīsiet paroli, jūsu Fristad failus nevarēs atgūt.
 
-Lai vēlāk pārslēgtos starp Omarchy un macOS, izslēdziet datoru, pēc tam turiet nospiestu barošanas pogu, līdz parādās startēšanas opcijas, un izvēlieties vienu no tām.
+Lai vēlāk pārslēgtos starp Fristad un macOS, izslēdziet datoru, pēc tam turiet nospiestu barošanas pogu, līdz parādās startēšanas opcijas, un izvēlieties vienu no tām.
 
-### Pāreja no Omarchy Mac
+### Pāreja no Fristad Mac
 
-Omarchy Mac tagad ir daļa no Omarchy Apple Silicon ierīcēm, un tiek atbalstīts ikviens Mac, kurā tas darbojās. Jūsu pašreizējā instalācija turpina darboties, un tās sistēmas pakotnes joprojām tiek atjauninātas, taču tā vairs nesaņem Omarchy atjauninājumus. Termiņa nav, un atjaunināšanas uz vietas nav: jūs izveidojat dublējumu, noņemat veco instalāciju, instalējat no jauna un atjaunojat datus. 2.–5. darbība notiek macOS vidē, tāpēc atveriet šo lapu tālrunī, pirms restartējat datoru.
+Fristad Mac tagad ir daļa no Fristad Apple Silicon ierīcēm, un tiek atbalstīts ikviens Mac, kurā tas darbojās. Jūsu pašreizējā instalācija turpina darboties, un tās sistēmas pakotnes joprojām tiek atjauninātas, taču tā vairs nesaņem Fristad atjauninājumus. Termiņa nav, un atjaunināšanas uz vietas nav: jūs izveidojat dublējumu, noņemat veco instalāciju, instalējat no jauna un atjaunojat datus. 2.–5. darbība notiek macOS vidē, tāpēc atveriet šo lapu tālrunī, pirms restartējat datoru.
 
-1. **Izveidojiet dublējumu no Omarchy ārpus Mac.** Vecās instalācijas noņemšana to izdzēš, un macOS nevar nolasīt Omarchy disku. Kopējiet savu mājas mapi uz ārējo disku vai citu datoru, tostarp SSH un GPG atslēgas, pārlūkprogrammu profilus un vēl nenosūtīto darbu. Saglabājiet savu pakotņu sarakstu ar `pacman -Qqe > ~/packages.txt`. Izveidojiet dublējumu arī macOS, jo gan noņemšana, gan instalēšana maina tās diska lielumu.
+1. **Izveidojiet dublējumu no Fristad ārpus Mac.** Vecās instalācijas noņemšana to izdzēš, un macOS nevar nolasīt Fristad disku. Kopējiet savu mājas mapi uz ārējo disku vai citu datoru, tostarp SSH un GPG atslēgas, pārlūkprogrammu profilus un vēl nenosūtīto darbu. Saglabājiet savu pakotņu sarakstu ar `pacman -Qqe > ~/packages.txt`. Izveidojiet dublējumu arī macOS, jo gan noņemšana, gan instalēšana maina tās diska lielumu.
 2. **Startējiet Mac macOS vidē.** Izslēdziet datoru, turiet nospiestu barošanas pogu, līdz parādās startēšanas opcijas, un izvēlieties macOS.
-3. **Instalējiet Omarchy Installer**, kā parādīts sadaļā [Instalēšana](#installing).
-4. **Noņemiet veco instalāciju.** Atveriet Omarchy Installer un izvēlieties Installation > Remove Omarchy. Tas parāda, ko tas dzēsīs, un atgriež vietu macOS. Ja tas neatpazīst jūsu instalāciju, tas apstājas, nemainot disku. Lūdziet palīdzību [Discord](https://discord.gg/tXFUdasqhY), nevis dzēsiet nodalījumus manuāli, jo tā var izdzēst macOS.
-5. **Instalējiet Omarchy Apple Silicon ierīcēm** ar instalētāju.
+3. **Instalējiet Fristad Installer**, kā parādīts sadaļā [Instalēšana](#installing).
+4. **Noņemiet veco instalāciju.** Atveriet Fristad Installer un izvēlieties Installation > Remove Fristad. Tas parāda, ko tas dzēsīs, un atgriež vietu macOS. Ja tas neatpazīst jūsu instalāciju, tas apstājas, nemainot disku. Lūdziet palīdzību [Discord](https://github.com/HuntedRaven7/Fristad/discussions), nevis dzēsiet nodalījumus manuāli, jo tā var izdzēst macOS.
+5. **Instalējiet Fristad Apple Silicon ierīcēm** ar instalētāju.
 6. **Atjaunojiet savus failus.** Atjaunojiet iestatījumus pa vienam, nevis kopējiet visu `~/.config` pāri jaunajiem noklusējumiem, jo vecie iestatījumi var tos pārrakstīt.
 
 ### Noderīgi zināt
 
 - M1 un M2 MacBook datoros pamodiniet datoru no miega režīma, atverot vāku vai nospiežot barošanas pogu.
-- Jautājumi vai problēmas: jautājiet mūsu [Discord](https://discord.gg/tXFUdasqhY).
+- Jautājumi vai problēmas: jautājiet mūsu [Discord](https://github.com/HuntedRaven7/Fristad/discussions).
 
-[Instalētāja README](https://github.com/omacom/omarchy-mac-installer#readme) aptver izlaidumu kanālus, instalētāja atjaunināšanu un Omarchy noņemšanu.
+[Instalētāja README](https://github.com/HuntedRaven7/fristad-mac-installer#readme) aptver izlaidumu kanālus, instalētāja atjaunināšanu un Fristad noņemšanu.
 
 ## Intel Mac datori
 
-Vienkāršā testā tikai ar Omarchy instalēšanu 2019. gada MacBook Pro izdevās panākt 36% veiktspējas pieaugumu.
+Vienkāršā testā tikai ar Fristad instalēšanu 2019. gada MacBook Pro izdevās panākt 36% veiktspējas pieaugumu.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Omarchy instalēšana Mac datorā
+### Fristad instalēšana Mac datorā
 
-Omarchy pašlaik atbalsta tikai to, ka tā ir **vienīgā** instalētā OS. Instalēšanas laikā disks tiks pilnībā notīrīts, un MacOS vairs nebūs iespējams startēt.
+Fristad pašlaik atbalsta tikai to, ka tā ir **vienīgā** instalētā OS. Instalēšanas laikā disks tiks pilnībā notīrīts, un MacOS vairs nebūs iespējams startēt.
 
 Ja vēlaties, vēlāk to joprojām varat atjaunot, izmantojot Internet Recovery.
 
@@ -99,13 +99,13 @@ Instalētājs nosaka Mac aparatūru un automātiski piemēro nepieciešamos labo
 
 ### Zināmie ierobežojumi
 
-Kopienas dalībnieki pastāvīgi strādā pie šo problēmu risinājumiem, tāpēc, ja tās jums sagādā grūtības, pievienojieties #omarchy-on-other mūsu [Discord](https://discord.gg/tXFUdasqhY) un noskaidrojiet, vai ir kādas aktuālas metodes to novēršanai.
+Kopienas dalībnieki pastāvīgi strādā pie šo problēmu risinājumiem, tāpēc, ja tās jums sagādā grūtības, pievienojieties #fristad-on-other mūsu [Discord](https://github.com/HuntedRaven7/Fristad/discussions) un noskaidrojiet, vai ir kādas aktuālas metodes to novēršanai.
 
 #### FaceTime HD kamera
 
 Kameras draiveris liek ierīcei uzkārties, ja tas ir ielādēts, kad Mac pāriet hibernācijā, tāpēc tas vispirms tiek izlādēts. To nevar izlādēt, kamēr lietotne tur kameru atvērtu, tāpēc hibernācija tiek atcelta ar paziņojumu, kurā nosaukta lietotne: aizveriet to un mēģiniet hibernēt vēlreiz. Tas attiecas arī uz automātisku hibernāciju kritiska akumulatora līmeņa gadījumā un uz suspend-then-hibernate, kas tiek noraidīta pirms iemidzināšanas. Parastu iemidzināšanu pats draiveris noraida, kamēr kamera ir atvērta, bez paziņojuma.
 
-Kameras programmaparatūra tiek lejupielādēta no Apple, tāpēc kamera darbojas tikai pēc tam, kad Mac ir bijis tiešsaistē. Lejupielāde sākas startēšanas laikā un, kamēr problēma ir tīkls, tiek atkārtota ik pēc 15 minūtēm; ja Apple fails ir mainījies, tā apstājas un gaida Omarchy atjauninājumu. Ja kamera neparādās, `journalctl -u facetimehd-firmware-fetcher` pasaka, kāpēc, `sudo systemctl restart facetimehd-firmware-fetcher` mēģina vēlreiz, un restartēšana ielādē draiveri, ja lejupielāde ir pabeigta, bet kameras joprojām nav.
+Kameras programmaparatūra tiek lejupielādēta no Apple, tāpēc kamera darbojas tikai pēc tam, kad Mac ir bijis tiešsaistē. Lejupielāde sākas startēšanas laikā un, kamēr problēma ir tīkls, tiek atkārtota ik pēc 15 minūtēm; ja Apple fails ir mainījies, tā apstājas un gaida Fristad atjauninājumu. Ja kamera neparādās, `journalctl -u facetimehd-firmware-fetcher` pasaka, kāpēc, `sudo systemctl restart facetimehd-firmware-fetcher` mēģina vēlreiz, un restartēšana ielādē draiveri, ja lejupielāde ir pabeigta, bet kameras joprojām nav.
 
 #### Ierīces ar T1 mikroshēmu
 
@@ -150,4 +150,4 @@ Apple T2 Security Chip tika prezentēta 2017. gadā. T2 mikroshēmas lietošana 
 - Spilgtuma regulēšanai nav nekādas ietekmes
 - Miega režīms liek ierīcei uzkārties; atgūt to var tikai, izslēdzot un atkal ieslēdzot barošanu
 
-Kopienas izveidots labotājs šim modelim novērš displeja, skaņas un spilgtuma problēmas: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Kopienas izveidots labotājs šim modelim novērš displeja, skaņas un spilgtuma problēmas: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

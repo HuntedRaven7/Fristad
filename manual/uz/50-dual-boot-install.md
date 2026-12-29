@@ -1,6 +1,6 @@
 # Ikkilik yuklash bilan o'rnatish
 
-Omarchy ni Windows yoki boshqa o'rnatmalar yoniga bitta bo'limga o'rnatishingiz mumkin.
+Fristad ni Windows yoki boshqa o'rnatmalar yoniga bitta bo'limga o'rnatishingiz mumkin.
 
 Ushbu o'rnatish usuli ham sukut bo'yicha bo'lim uchun LUKS shifrlash bilan birga keladi, shuning uchun u amalda to'liq diskka o'rnatishdan farq qilmaydi va shunchaki diskda bo'sh joy mavjud bo'lishini talab qiladi.
 
@@ -14,17 +14,17 @@ Agar Windows BitLocker dan foydalansa, avval [uni o'chiring](#bitlocker). Keyin 
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Hajmni qancha qisqartirmoqchi ekaningizni kiriting. E'tibor bering, bu yuklash bo'limini ham o'z ichiga olgan holda kelajakdagi Omarchy o'rnatmangizning hajmi bo'ladi.
+ Hajmni qancha qisqartirmoqchi ekaningizni kiriting. E'tibor bering, bu yuklash bo'limini ham o'z ichiga olgan holda kelajakdagi Fristad o'rnatmangizning hajmi bo'ladi.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Tugallaganingizdan so'ng, taxminan shunday ko'rinishni ko'rishingiz kerak, bu yerda 50GB lik qism ushbu misolda Omarchy ni o'rnatadigan joyimizdir.
+Tugallaganingizdan so'ng, taxminan shunday ko'rinishni ko'rishingiz kerak, bu yerda 50GB lik qism ushbu misolda Fristad ni o'rnatadigan joyimizdir.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Omarchy ni o'rnatish
+## Fristad ni o'rnatish
 
-Omarchy ni o'rnatish jarayoni amalda odatdagisi bilan bir xil. Diskingizni tanlaganingizdan so'ng, sizga **Free space install** parametri beriladi. To'liq diskni tozalab tashlashning oldini olish uchun shu parametrni tanlang.
+Fristad ni o'rnatish jarayoni amalda odatdagisi bilan bir xil. Diskingizni tanlaganingizdan so'ng, sizga **Free space install** parametri beriladi. To'liq diskni tozalab tashlashning oldini olish uchun shu parametrni tanlang.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Hammasi to'g'ri ekanini tasdiqlang va o'rnatish odatdagidek tugashini kuting.
 
 ## Yuklashda OT ni tanlash
 
-Qaysi yuklash menyusiga ega ekaningizni ko'rish uchun `omarchy-boot-backend` ni ishga tushiring:
+Qaysi yuklash menyusiga ega ekaningizni ko'rish uchun `fristad-boot-backend` ni ishga tushiring:
 
 - **`systemd-boot`:** Windows menyuda o'zidan paydo bo'ladi. Agar menyu chiqmasa, kompyuter ishga tushayotganda `Space` ni bosib turing. Agar Windows ro'yxatda bo'lmasa, uning o'rniga kompyuteringizning o'z yuklash menyusidan Windows Boot Manager ni tanlang.
 - **`limine`:** Windows ni menyuga qo'shish uchun `limine-scan` ni ishga tushiring. Menyu ni ochish uchun Limine ishga tushishi bilanoq istalgan tugmani bosing.
@@ -48,4 +48,4 @@ Agar keyinroq BitLocker ni yana yoqsangiz, Secure Boot ni sozlashdan oldin [uni 
 
 ## Windows ni qayta o'rnatish
 
-Agar ushbu kompyuter Windows bilan birga kelgan bo'lsa, uning mahsulot kaliti proshivkada saqlanadi. Uni chop etish uchun `omarchy windows key` ni ishga tushiring, shunda Windows ni ushbu mashinaga qachon qayta o'rnatsangiz ham uni yana faollashtirishingiz mumkin.
+Agar ushbu kompyuter Windows bilan birga kelgan bo'lsa, uning mahsulot kaliti proshivkada saqlanadi. Uni chop etish uchun `fristad windows key` ni ishga tushiring, shunda Windows ni ushbu mashinaga qachon qayta o'rnatsangiz ham uni yana faollashtirishingiz mumkin.

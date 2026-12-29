@@ -1,12 +1,12 @@
 # Začetek uporabe
 
-Omarchy se namesti z datoteko ISO. Izberete lahko med namestitvijo na celoten disk, ki prevzame celoten pogon, ali namestitvijo v prosti prostor, ki Omarchy namesti v nedodeljeni prostor na pogonu — tako izvedete dvojni zagon ob Windows ali drugem OS (glejte [namestitev za dvojni zagon](50-dual-boot-install.md) — upoštevajte, da boste morali v Windows najprej izklopiti BitLocker). V obeh primerih je namestitev privzeto v celoti šifrirana, možnost namestitve na celoten disk pa bo izbrisala izbrani pogon, zato pred uporabo obstoječega pogona obvezno naredite varnostno kopijo!
+Fristad se namesti z datoteko ISO. Izberete lahko med namestitvijo na celoten disk, ki prevzame celoten pogon, ali namestitvijo v prosti prostor, ki Fristad namesti v nedodeljeni prostor na pogonu — tako izvedete dvojni zagon ob Windows ali drugem OS (glejte [namestitev za dvojni zagon](50-dual-boot-install.md) — upoštevajte, da boste morali v Windows najprej izklopiti BitLocker). V obeh primerih je namestitev privzeto v celoti šifrirana, možnost namestitve na celoten disk pa bo izbrisala izbrani pogon, zato pred uporabo obstoječega pogona obvezno naredite varnostno kopijo!
 
-Na Macu z Apple Silicon namestitev izvedete iz macOS, brez datoteke ISO ali ključka USB. Glejte [Omarchy za Apple Silicon](44-mac-support.md#omarchy-for-apple-silicon).
+Na Macu z Apple Silicon namestitev izvedete iz macOS, brez datoteke ISO ali ključka USB. Glejte [Fristad za Apple Silicon](44-mac-support.md#fristad-for-apple-silicon).
 
-Najprej [prenesite datoteko Omarchy ISO](https://omarchy.org/), jo zapišite na ključek USB (uporabite [Rufus](https://rufus.ie/) v Windows, [balenaEtcher](https://etcher.balena.io/) na Macu ali [caligula](https://github.com/ifd3f/caligula) v Linuxu) in se zaženite s ključka.
+Najprej [prenesite datoteko Fristad ISO](https://github.com/HuntedRaven7/Fristad), jo zapišite na ključek USB (uporabite [Rufus](https://rufus.ie/) v Windows, [balenaEtcher](https://etcher.balena.io/) na Macu ali [caligula](https://github.com/ifd3f/caligula) v Linuxu) in se zaženite s ključka.
 
-Pred zagonom s ključka USB v nastavitvah UEFI izklopite **Secure Boot**, **TPM 2.0** pa pustite vklopljen. [Secure Boot lahko nastavite](48-security.md#secure-boot), ko je Omarchy nameščen.
+Pred zagonom s ključka USB v nastavitvah UEFI izklopite **Secure Boot**, **TPM 2.0** pa pustite vklopljen. [Secure Boot lahko nastavite](48-security.md#secure-boot), ko je Fristad nameščen.
 
 Nato odgovorite na vprašanja o konfiguraciji in jih potrdite takole:
 
@@ -16,7 +16,7 @@ Nato izberite pogon za namestitev, se usedite nazaj in uživajte v predstavi ob 
 
  ![install-done](images/install-done.webp)
 
-Zdaj ste pripravljeni na Omarchy!
+Zdaj ste pripravljeni na Fristad!
 
 ### Uporabite žično tipkovnico ali tipkovnico 2.4ghz!
 
@@ -24,26 +24,26 @@ Zdaj ste pripravljeni na Omarchy!
 
 ### Namestitev za drugega lastnika
 
-Če računalnik pripravljate za nekoga drugega — družinskega člana, novega zaposlenega, kupca — ne bi smeli na osebna vprašanja odgovarjati v njihovem imenu. Na prvem zaslonu namestitvenega programa (izbira tipkovnice) pritisnite `Ctrl + C` in Omarchy vam bo ponudil, da računalnik raje pripravi za drugega lastnika. Sistem se namesti takoj, vsa osebna nastavitev — razporeditev tipkovnice, uporabniško ime, geslo — pa je odložena, dokler se računalnik prvič ne zažene. Pogon je še vedno šifriran, geslo, ki ga novi lastnik izbere ob tem prvem zagonu, pa postane tudi geslo za šifriranje. (Računalnik, ki ste ga že uporabljali, lahko predate tudi brez ponovne namestitve — glejte [ponastavitev računalnika](48-security.md).)
+Če računalnik pripravljate za nekoga drugega — družinskega člana, novega zaposlenega, kupca — ne bi smeli na osebna vprašanja odgovarjati v njihovem imenu. Na prvem zaslonu namestitvenega programa (izbira tipkovnice) pritisnite `Ctrl + C` in Fristad vam bo ponudil, da računalnik raje pripravi za drugega lastnika. Sistem se namesti takoj, vsa osebna nastavitev — razporeditev tipkovnice, uporabniško ime, geslo — pa je odložena, dokler se računalnik prvič ne zažene. Pogon je še vedno šifriran, geslo, ki ga novi lastnik izbere ob tem prvem zagonu, pa postane tudi geslo za šifriranje. (Računalnik, ki ste ga že uporabljali, lahko predate tudi brez ponovne namestitve — glejte [ponastavitev računalnika](48-security.md).)
 
 ### Nenadzorovane namestitve
 
-Datoteka ISO lahko namestitev izvede tudi popolnoma samostojno — brez tipkovnice, brez čarovnika — kadar ji konfiguracijo podate na drugem pogonu. Tako Omarchy obravnavate kot osnovno sliko za VM in flote računalnikov. Glejte [nenadzorovane namestitve](51-unattended-installs.md).
+Datoteka ISO lahko namestitev izvede tudi popolnoma samostojno — brez tipkovnice, brez čarovnika — kadar ji konfiguracijo podate na drugem pogonu. Tako Fristad obravnavate kot osnovno sliko za VM in flote računalnikov. Glejte [nenadzorovane namestitve](51-unattended-installs.md).
 
 ### Šifriranje
 
-Omarchy je vedno nameščen s šifriranjem. To je varna in odgovorna izbira za vsak računalnik, ki ga je mogoče izgubiti ali ukrasti. Ne želite, da bi lahko kdorkoli z dostopom do vaše strojne opreme prišel do vaših podatkov!
+Fristad je vedno nameščen s šifriranjem. To je varna in odgovorna izbira za vsak računalnik, ki ga je mogoče izgubiti ali ukrasti. Ne želite, da bi lahko kdorkoli z dostopom do vaše strojne opreme prišel do vaših podatkov!
 
 Za računalnik, ki se mora zagnati, ne da bi bil kdo zraven in vtipkal geslo za disk, kot je oddaljeni računalnik ali tak, ki ste ga predali agentu, raje vklopite [prijavo brez gesla](48-security.md#passwordless-login).
 
 ### Jezik
 
-Omarchy govori 50 jezikov — isti nabor kot omarchy.org — in angleščina je privzeta. Za preklop odprite meni Omarchy in pojdite v _Nastavitve > Regija > Jezik_ ali v terminalu zaženite `omarchy language <code>` (`omarchy language list` pokaže kode). Meni, namizje in lastna obvestila sistema Omarchy takoj spremenijo jezik, vsaka aplikacija, ki jo odprete pozneje, pa jim sledi. Aplikacije, ki so že odprte, se preklopijo, ko jih znova zaženete.
+Fristad govori 50 jezikov — isti nabor kot https://github.com/HuntedRaven7/Fristad — in angleščina je privzeta. Za preklop odprite meni Fristad in pojdite v _Nastavitve > Regija > Jezik_ ali v terminalu zaženite `fristad language <code>` (`fristad language list` pokaže kode). Meni, namizje in lastna obvestila sistema Fristad takoj spremenijo jezik, vsaka aplikacija, ki jo odprete pozneje, pa jim sledi. Aplikacije, ki so že odprte, se preklopijo, ko jih znova zaženete.
 
-Če želite obdržati jezik, vendar datume, čase, številke, denar, enote in velikosti papirja zapisovati tako, kot to počne druga regija (na primer angleščina z evropskimi datumi in 24-urno uro), izberite regijo v _Nastavitve > Regija > Oblike_, kjer vsaka izbira pokaže vzorec, ali zaženite `omarchy region formats <code>` (`omarchy region formats list` pokaže kode). _Enako kot jezik_ vas vrne na oblike samega jezika. Tako kot preklop jezika tudi to doseže aplikacije, ki jih odprete pozneje.
+Če želite obdržati jezik, vendar datume, čase, številke, denar, enote in velikosti papirja zapisovati tako, kot to počne druga regija (na primer angleščina z evropskimi datumi in 24-urno uro), izberite regijo v _Nastavitve > Regija > Oblike_, kjer vsaka izbira pokaže vzorec, ali zaženite `fristad region formats <code>` (`fristad region formats list` pokaže kode). _Enako kot jezik_ vas vrne na oblike samega jezika. Tako kot preklop jezika tudi to doseže aplikacije, ki jih odprete pozneje.
 
-Omarchy je na voljo v dveh izdajah. Kitajska izdaja ima kitajska zrcala sistema Omarchy in aplikacije, ki delujejo v celinski Kitajski, namesto blokiranih, s svojimi bližnjicami na tipkovnici; globalna izdaja je vse ostalo. Namestitveni program kitajsko izdajo izbere na podlagi časovnega pasu celinske Kitajske. Za preklop izberite _Kitajska_ ali _Globalna_ v _Nastavitve > Regija > Izdaja_ ali zaženite `omarchy region set cn` ali `omarchy region set global`. Takoj doda aplikacije in bližnjice na tipkovnici izdaje ter posodobi sistem iz njenih zrcal; razvojna orodja, kot so npm, pip in Go, sledijo po naslednjem ponovnem zagonu.
+Fristad je na voljo v dveh izdajah. Kitajska izdaja ima kitajska zrcala sistema Fristad in aplikacije, ki delujejo v celinski Kitajski, namesto blokiranih, s svojimi bližnjicami na tipkovnici; globalna izdaja je vse ostalo. Namestitveni program kitajsko izdajo izbere na podlagi časovnega pasu celinske Kitajske. Za preklop izberite _Kitajska_ ali _Globalna_ v _Nastavitve > Regija > Izdaja_ ali zaženite `fristad region set cn` ali `fristad region set global`. Takoj doda aplikacije in bližnjice na tipkovnici izdaje ter posodobi sistem iz njenih zrcal; razvojna orodja, kot so npm, pip in Go, sledijo po naslednjem ponovnem zagonu.
 
 ### Pomoč, če obtičite
 
-Če obtičite, lahko običajno najdete nekoga, ki vam je pripravljen pomagati, v kanalu _#omarchy-help_ na [Discordu skupnosti](https://omarchy.org/discord).
+Če obtičite, lahko običajno najdete nekoga, ki vam je pripravljen pomagati, v kanalu _#fristad-help_ na [Discordu skupnosti](https://github.com/HuntedRaven7/Fristad/discussions).

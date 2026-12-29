@@ -1,14 +1,14 @@
 # A Barra Superior
 
-A faixa ao longo do topo da sua tela é a barra do Omarchy. Ela não é uma barra de status encaixada por cima, mas parte do shell do Omarchy, o único processo Quickshell de longa duração que também desenha o menu, as notificações, os popups de OSD e a tela de bloqueio. É por isso que ela combina perfeitamente com todo o resto e que um painel abre instantaneamente, em vez de iniciar um novo aplicativo.
+A faixa ao longo do topo da sua tela é a barra do Fristad. Ela não é uma barra de status encaixada por cima, mas parte do shell do Fristad, o único processo Quickshell de longa duração que também desenha o menu, as notificações, os popups de OSD e a tela de bloqueio. É por isso que ela combina perfeitamente com todo o resto e que um painel abre instantaneamente, em vez de iniciar um novo aplicativo.
 
 Ela também é a única parte da área de trabalho que está sempre na tela, então vale a pena saber o que todos aqueles glifinhos fazem.
 
 ## O que vem nela por padrão
 
-A barra tem três seções. À esquerda ficam o logotipo do Omarchy (o lançador do menu) e os indicadores de áreas de trabalho. No centro, você tem os indicadores de status, o relógio, o Elsewhen (um relógio mundial), o clima e um selo de atualização do Omarchy. À direita: a bandeja do sistema, o layout do teclado (quando mais de um layout ou método de entrada está configurado), agentes, bluetooth, rede, áudio, tela e energia.
+A barra tem três seções. À esquerda ficam o logotipo do Fristad (o lançador do menu) e os indicadores de áreas de trabalho. No centro, você tem os indicadores de status, o relógio, o Elsewhen (um relógio mundial), o clima e um selo de atualização do Fristad. À direita: a bandeja do sistema, o layout do teclado (quando mais de um layout ou método de entrada está configurado), agentes, bluetooth, rede, áudio, tela e energia.
 
-Alguns deles só aparecem quando têm algo a dizer. O layout do teclado aparece somente se você configurou mais de um layout ou método de entrada. O selo de atualização aparece somente quando há uma atualização do Omarchy esperando.
+Alguns deles só aparecem quando têm algo a dizer. O layout do teclado aparece somente se você configurou mais de um layout ou método de entrada. O selo de atualização aparece somente quando há uma atualização do Fristad esperando.
 
 ## Clicando por aí
 
@@ -16,7 +16,7 @@ Quase todos os widgets fazem algo com os cliques esquerdo, direito e do meio, e 
 
 | Widget | Esquerdo | Direito | Meio / rolagem |
 | --- | --- | --- | --- |
-| Menu | Menu do Omarchy | Novo terminal | — |
+| Menu | Menu do Fristad | Novo terminal | — |
 | Áreas de trabalho | Foca aquela área de trabalho neste monitor | — | Rolagem: área de trabalho anterior/seguinte |
 | Relógio | Popup do calendário | Alterna o formato do rótulo | Meio: seletor de fuso horário |
 | Relógio mundial | Painel do relógio mundial | Atualizar | Meio: atualizar |
@@ -30,7 +30,7 @@ Quase todos os widgets fazem algo com os cliques esquerdo, direito e do meio, e 
 | Mídia | Reproduzir/pausar | Popup da capa | Meio: seguinte · rolagem: anterior/seguinte |
 | Agentes | Painel de agentes | Inicia seu agente | Meio: atualiza o uso |
 | Bandeja | Passe o mouse para revelar a gaveta | Clique direito na seta para gerenciar | — |
-| Atualização do Omarchy | Executa a atualização | — | — |
+| Atualização do Fristad | Executa a atualização | — | — |
 
 Nem tudo nessa tabela está na sua barra de fábrica. O widget de mídia (MPRIS com a reprodução atual, com faixa e artista em rolagem) e o widget de microfone são ambos integrados, mas desativados por padrão — adicione-os se quiser, como descrito abaixo.
 
@@ -68,7 +68,7 @@ Todo painel também aceita o teclado, além do mouse: as setas movem, Return ati
 
 Mais dois widgets aparecem na barra somente depois que você instala o serviço correspondente em **Install → Service**, e vale a pena conhecer ambos porque eles fazem mais do que relatar status.
 
-O painel **Tailscale** conecta e desconecta da tailnet, alterna entre contas e escolhe um nó de saída (suas próprias máquinas e as regiões do Mullvad aparecem nessa lista). Ele também navega pelas suas máquinas — e, com uma selecionada, `s` envia arquivos para ela pelo Taildrop, que é a forma mais rápida de mover um arquivo para seu telefone ou outro laptop. `c` copia o IP da máquina, `n` seu nome e `d` seu nome DNS completo. Há também um botão de envio em cada linha de máquina, se você preferir clicar. A mesma coisa pelo terminal é `omarchy tailscale send <machine> [file...]`.
+O painel **Tailscale** conecta e desconecta da tailnet, alterna entre contas e escolhe um nó de saída (suas próprias máquinas e as regiões do Mullvad aparecem nessa lista). Ele também navega pelas suas máquinas — e, com uma selecionada, `s` envia arquivos para ela pelo Taildrop, que é a forma mais rápida de mover um arquivo para seu telefone ou outro laptop. `c` copia o IP da máquina, `n` seu nome e `d` seu nome DNS completo. Há também um botão de envio em cada linha de máquina, se você preferir clicar. A mesma coisa pelo terminal é `fristad tailscale send <machine> [file...]`.
 
 O painel **Dropbox** cuida do login, mostra quanto armazenamento você já usou e lista arquivos sincronizados recentemente.
 
@@ -95,19 +95,19 @@ Se preferir escolher em um menu, **Aparência → Barra de Menu** tem a posiçã
 As mesmas coisas têm comandos, que é o que você quer para uma configuração com [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Para adicionar ou remover um widget por completo, use os comandos de plugin. `omarchy plugin list` imprime todos os widgets que o shell conhece, com seu id, e então:
+Para adicionar ou remover um widget por completo, use os comandos de plugin. `fristad plugin list` imprime todos os widgets que o shell conhece, com seu id, e então:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Ocultando a barra
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## O arquivo de configuração
 
-Tudo isso fica armazenado em `~/.config/omarchy/shell.json`, na chave `bar`. Aqui está uma versão reduzida:
+Tudo isso fica armazenado em `~/.config/fristad/shell.json`, na chave `bar`. Aqui está uma versão reduzida:
 
 ```json
 {
@@ -125,20 +125,20 @@ Tudo isso fica armazenado em `~/.config/omarchy/shell.json`, na chave `bar`. Aqu
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Cada widget é uma entrada em um dos cinco arrays de layout, e suas configurações ficam inline nessa entrada — não há um arquivo de configurações separado nem um subobjeto `config`. O `format`, o `formatAlt` (para o qual o clique direito alterna) e o `verticalFormat` do relógio ficam todos bem ali em `{ "id": "omarchy.clock" }`.
+Cada widget é uma entrada em um dos cinco arrays de layout, e suas configurações ficam inline nessa entrada — não há um arquivo de configurações separado nem um subobjeto `config`. O `format`, o `formatAlt` (para o qual o clique direito alterna) e o `verticalFormat` do relógio ficam todos bem ali em `{ "id": "fristad.clock" }`.
 
 `center` é a caixa no meio da barra: tudo nela é centralizado na tela como um único grupo. `centerBegin` e `centerEnd` pendem de cada lado da caixa, que é como o relógio fica exatamente no centro, mesmo com o clima e o selo de atualização indo e vindo. Coloque mais de um widget em `center` e eles são centralizados juntos; deixe-a vazia e `centerBegin` e `centerEnd` se encontram no meio da barra.
 
-Uma regra que vale a pena internalizar: **depois que você tem seu próprio `shell.json`, ele é canônico**. Até você personalizar qualquer coisa, o shell lê o arquivo padrão do Omarchy. No momento em que você arrasta um widget, executa `omarchy bar` ou edita o arquivo por conta própria, ele é seu — não há mesclagem profunda, então novos widgets padrão em versões futuras do Omarchy não aparecerão na sua barra automaticamente. `omarchy bar defaults` restaura o layout de fábrica sempre que você quiser uma lousa limpa.
+Uma regra que vale a pena internalizar: **depois que você tem seu próprio `shell.json`, ele é canônico**. Até você personalizar qualquer coisa, o shell lê o arquivo padrão do Fristad. No momento em que você arrasta um widget, executa `fristad bar` ou edita o arquivo por conta própria, ele é seu — não há mesclagem profunda, então novos widgets padrão em versões futuras do Fristad não aparecerão na sua barra automaticamente. `fristad bar defaults` restaura o layout de fábrica sempre que você quiser uma lousa limpa.
 
 O mesmo arquivo também guarda seus tempos de inatividade no nível superior, fora da chave `bar`: `idle.screensaver` e `idle.lock`, ambos em segundos desde que você ficou inativo. Assim, a proteção de tela padrão entra em ação aos 150 segundos e o bloqueio, aos 300.

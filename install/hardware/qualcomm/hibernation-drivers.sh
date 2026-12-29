@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# Run by omarchy-qualcomm-hibernate.service on the Snapdragon X1 laptops: "pre"
+# Run by fristad-qualcomm-hibernate.service on the Snapdragon X1 laptops: "pre"
 # before the hibernation (user processes still run, so PipeWire can let go of the
 # sound card), "post" when the unit stops after the resume.
 #
@@ -12,12 +12,12 @@
 # drivers are loaded again, which boots both DSPs afresh, and what the sound
 # chain had is bound again where it didn't come back by itself.
 
-state=${OMARCHY_QUALCOMM_HIBERNATE_STATE:-/run/omarchy-qualcomm-hibernate}
-pm_async=${OMARCHY_QUALCOMM_PM_ASYNC:-/sys/power/pm_async}
-sys=${OMARCHY_QUALCOMM_SYS_ROOT:-/sys}
-asound=${OMARCHY_QUALCOMM_ASOUND_ROOT:-/proc/asound}
-watchdog=${OMARCHY_QUALCOMM_WATCHDOG:-/dev/watchdog0}
-tick=${OMARCHY_QUALCOMM_HIBERNATE_TICK:-1}
+state=${FRISTAD_QUALCOMM_HIBERNATE_STATE:-/run/fristad-qualcomm-hibernate}
+pm_async=${FRISTAD_QUALCOMM_PM_ASYNC:-/sys/power/pm_async}
+sys=${FRISTAD_QUALCOMM_SYS_ROOT:-/sys}
+asound=${FRISTAD_QUALCOMM_ASOUND_ROOT:-/proc/asound}
+watchdog=${FRISTAD_QUALCOMM_WATCHDOG:-/dev/watchdog0}
+tick=${FRISTAD_QUALCOMM_HIBERNATE_TICK:-1}
 drivers=$sys/bus/platform/drivers
 modules=$sys/module
 
@@ -26,7 +26,7 @@ modules=$sys/module
 macro_drivers=(rx_macro tx_macro va_macro wsa_macro)
 
 log() {
-  echo "omarchy-qualcomm-hibernate: $*"
+  echo "fristad-qualcomm-hibernate: $*"
 }
 
 # The devices a platform driver has bound, one per line.

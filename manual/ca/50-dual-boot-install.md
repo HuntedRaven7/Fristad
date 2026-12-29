@@ -1,6 +1,6 @@
 # Instal·lació amb doble arrencada
 
-Pots instal·lar Omarchy en una única partició al costat de Windows o d'altres instal·lacions.
+Pots instal·lar Fristad en una única partició al costat de Windows o d'altres instal·lacions.
 
 Aquest mètode d'instal·lació encara inclou el xifratge LUKS per a la partició per defecte, de manera que a la pràctica no és diferent d'una instal·lació en tot el disc i simplement requereix que hi hagi espai lliure disponible al disc.
 
@@ -14,17 +14,17 @@ Si Windows utilitza BitLocker, [desactiva'l](#bitlocker) primer. Després fes cl
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Introdueix la quantitat en què vols reduir el volum. Tingues en compte que aquesta serà la mida de la teva futura instal·lació d'Omarchy, inclosa la partició d'arrencada.
+ Introdueix la quantitat en què vols reduir el volum. Tingues en compte que aquesta serà la mida de la teva futura instal·lació d'Fristad, inclosa la partició d'arrencada.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Quan hagis acabat, hauries de veure una cosa com aquesta, on la secció de 50GB és on instal·larem Omarchy en aquest exemple.
+Quan hagis acabat, hauries de veure una cosa com aquesta, on la secció de 50GB és on instal·larem Fristad en aquest exemple.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Instal·lar Omarchy
+## Instal·lar Fristad
 
-El procés d'instal·lació d'Omarchy és a la pràctica el mateix que el normal. Després de seleccionar el disc, tindràs l'opció **Instal·lació a l'espai lliure**. Selecciona aquesta opció per evitar esborrar tot el disc.
+El procés d'instal·lació d'Fristad és a la pràctica el mateix que el normal. Després de seleccionar el disc, tindràs l'opció **Instal·lació a l'espai lliure**. Selecciona aquesta opció per evitar esborrar tot el disc.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Confirma que tot té bon aspecte i espera que la instal·lació acabi com de cos
 
 ## Triar el sistema operatiu a l'arrencada
 
-Executa `omarchy-boot-backend` per veure quin menú d'arrencada tens:
+Executa `fristad-boot-backend` per veure quin menú d'arrencada tens:
 
 - **`systemd-boot`:** Windows apareix al menú per si sol. Si el menú no apareix, mantén premuda `Space` mentre l'ordinador s'inicia. Si Windows no apareix a la llista, tria Windows Boot Manager des del menú d'arrencada de l'ordinador.
 - **`limine`:** Executa `limine-scan` per afegir Windows al menú. Prem qualsevol tecla tan bon punt s'iniciï Limine per obrir el menú.
@@ -48,4 +48,4 @@ Si tornes a activar BitLocker més endavant, [suspend-lo](48-security.md#windows
 
 ## Reinstal·lar Windows
 
-Si aquest ordinador venia amb Windows de fàbrica, la seva clau de producte està emmagatzemada al microprogramari. Executa `omarchy windows key` per mostrar-la, de manera que puguis tornar a activar Windows si mai el reinstal·les en aquesta màquina.
+Si aquest ordinador venia amb Windows de fàbrica, la seva clau de producte està emmagatzemada al microprogramari. Executa `fristad windows key` per mostrar-la, de manera que puguis tornar a activar Windows si mai el reinstal·les en aquesta màquina.

@@ -8,7 +8,7 @@ Kila kifunguo cha mkato kinakaa kwenye tabaka moja, iliyowekwa na virekebishaji 
 
 | Tabaka | Kinachoishi hapo | Mifano |
 | --- | --- | --- |
-| `Super + key` | Mfumo: madirisha, nafasi za kazi, mipangilio, na menyu kuu | `Super + Space` menyu ya Omarchy, `Super + W` funga dirisha, `Super + F` skrini kamili |
+| `Super + key` | Mfumo: madirisha, nafasi za kazi, mipangilio, na menyu kuu | `Super + Space` menyu ya Fristad, `Super + W` funga dirisha, `Super + F` skrini kamili |
 | `Super + Shift + key` | Programu | `Super + Shift + B` kivinjari, `Super + Shift + E` barua pepe, `Super + Shift + N` kihariri |
 | `Super + Ctrl + key` | Paneli na menyu za mfumo | `Super + Ctrl + A` sauti, `Super + Ctrl + N` mtandao, `Super + Ctrl + C` menyu ya kukamata |
 | `Super + Ctrl + Alt + key` | Vitendo vya haraka na taarifa | `Super + Ctrl + Alt + T` onyesha wakati, `Super + Ctrl + Alt + B` betri, `Super + Ctrl + Alt + C` picha ya skrini |
@@ -34,7 +34,7 @@ Ikiwa chaguo-msingi halikufai (tuseme unataka `Super + Shift + S` kwa picha za s
 
 | Kifunguo cha Mkato                  | Kazi              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menyu ya Omarchy (programu na kila kitu kingine)    |
+| `Super + Space`           | Menyu ya Fristad (programu na kila kitu kingine)    |
 | `Super + Alt + Space` | Gridi ya programu |
 | `Super + Escape` | Menyu ya mfumo (sitisha, anzisha upya, n.k.)  |
 | `Super + Ctrl + L` | Funga kompyuta |
@@ -121,7 +121,7 @@ Kubadilisha ukubwa hutumia vifunguo viwili vilivyo kulia mwa 0, chochote kibodi 
 | `Super + Ctrl + .` | Badilisha umbizo la media |
 | `Super + Shift + Ctrl + A` | Anzisha agent wako chaguo-msingi |
 | `Power` key | Menyu ya mfumo |
-| `Super + Shift + Copilot` key | Menyu ya Omarchy |
+| `Super + Shift + Copilot` key | Menyu ya Fristad |
 
 ## Marekebisho
 
@@ -187,7 +187,7 @@ Badilisha/ongeza vifunguo katika `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Bandika    |
 | `Super + Ctrl + V`           | Meneja wa ubao wa kunakilia    |
 
-Kwa kawaida kwenye Linux, unahitaji `Ctrl + Shift + C/V` kunakili-na-kubandika katika terminal na `Ctrl + C/V` kufanya hivyo kila mahali pengine. Vifunguo hivi vya mkato vya ubao wa kunakilia vilivyounganishwa vya Omarchy hufanya kazi kila mahali.
+Kwa kawaida kwenye Linux, unahitaji `Ctrl + Shift + C/V` kunakili-na-kubandika katika terminal na `Ctrl + C/V` kufanya hivyo kila mahali pengine. Vifunguo hivi vya mkato vya ubao wa kunakilia vilivyounganishwa vya Fristad hufanya kazi kila mahali.
 
 ## Kukamata
 
@@ -209,7 +209,7 @@ Kwa kawaida kwenye Linux, unahitaji `Ctrl + Shift + C/V` kunakili-na-kubandika k
 
 Ukirekodi skrini, kifunguo cha mkato kwanza huuliza sauti unayotaka, kisha huanza kurekodi. Bonyeza tena kusitisha. Tazama [picha za skrini na kurekodi](12-screenshots-recording.md) kwa maelezo.
 
-Chaguo zote za kukamata pia zinapatikana chini ya _Trigger > Capture_ katika menyu ya Omarchy (`Super + Space`).
+Chaguo zote za kukamata pia zinapatikana chini ya _Trigger > Capture_ katika menyu ya Fristad (`Super + Space`).
 
 ## Arifa
 
@@ -231,9 +231,9 @@ Chaguo zote za kukamata pia zinapatikana chini ya _Trigger > Capture_ katika men
 | `Super + Backspace` | Geuza uwazi kwenye dirisha |
 | `Super + Ctrl + Backspace` | Geuza uwiano wa mraba wa dirisha moja |
 
-Picha za ziada za mandharinyuma ziko katika `~/.config/omarchy/backgrounds/<theme name>`. Pia zinapatikana kupitia _Install > Style > Background_ katika menyu ya Omarchy.
+Picha za ziada za mandharinyuma ziko katika `~/.config/fristad/backgrounds/<theme name>`. Pia zinapatikana kupitia _Install > Style > Background_ katika menyu ya Fristad.
 
-Chaguo zote za mtindo pia zinapatikana chini ya _Appearance_ katika menyu ya Omarchy (`Super + Space`).
+Chaguo zote za mtindo pia zinapatikana chini ya _Appearance_ katika menyu ya Fristad (`Super + Space`).
 
 ## Vigeuzo
 
@@ -334,7 +334,7 @@ Vitendakazi hivi lazima viendeshwe ndani ya kipindi cha Tmux.
 
 ## Ghostty Terminal
 
-Terminal ya Ghostty husakinishwa kwa kutumia _Install > Terminal_ kupitia menyu ya Omarchy.
+Terminal ya Ghostty husakinishwa kwa kutumia _Install > Terminal_ kupitia menyu ya Fristad.
 
 | Kifunguo cha Mkato                  | Kazi              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Unaweza kutumia `Super + Ctrl + E` kuonyesha kichaguzi kamili cha emoji ambacho 
 | `Shift + CapsLock Space N` | Jina lako (kama lilivyoingizwa wakati wa usanidi)  |
 | `Shift + CapsLock Space E` | Barua pepe yako (kama ilivyoingizwa wakati wa usanidi)  |
 
-Unaweza kuongeza zaidi yako mwenyewe kwa kuhariri `~/.XCompose`, kisha kuendesha `omarchy restart xcompose` katika terminal ili mabadiliko yakubaliwe.
+Unaweza kuongeza zaidi yako mwenyewe kwa kuhariri `~/.XCompose`, kisha kuendesha `fristad restart xcompose` katika terminal ili mabadiliko yakubaliwe.

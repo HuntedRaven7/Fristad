@@ -8,7 +8,7 @@ Ogni scorciatoia si trova su un piano, definito dai suoi modificatori, e ogni pi
 
 | Piano | Cosa ci si trova | Esempi |
 | --- | --- | --- |
-| `Super + key` | Il sistema: finestre, spazi di lavoro, layout e menu principali | `Super + Space` menu Omarchy, `Super + W` chiudi finestra, `Super + F` schermo intero |
+| `Super + key` | Il sistema: finestre, spazi di lavoro, layout e menu principali | `Super + Space` menu Fristad, `Super + W` chiudi finestra, `Super + F` schermo intero |
 | `Super + Shift + key` | App | `Super + Shift + B` browser, `Super + Shift + E` email, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Pannelli e menu di sistema | `Super + Ctrl + A` audio, `Super + Ctrl + N` rete, `Super + Ctrl + C` menu di cattura |
 | `Super + Ctrl + Alt + key` | Azioni rapide e avvisi | `Super + Ctrl + Alt + T` mostra l'ora, `Super + Ctrl + Alt + B` batteria, `Super + Ctrl + Alt + C` screenshot |
@@ -34,7 +34,7 @@ Se un'impostazione predefinita non ti va bene (diciamo che vuoi `Super + Shift +
 
 | Hotkey                  | Function              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menu Omarchy (app e tutto il resto)    |
+| `Super + Space`           | Menu Fristad (app e tutto il resto)    |
 | `Super + Alt + Space` | Griglia delle app |
 | `Super + Escape` | Menu di sistema (sospendi, riavvia, ecc.)  |
 | `Super + Ctrl + L` | Blocca il computer |
@@ -96,7 +96,7 @@ Se un'impostazione predefinita non ti va bene (diciamo che vuoi `Super + Shift +
 | `Super + I` | Cambia lingua di input (con più di un layout o metodo di input) |
 | `Super + Shift + I` | Torna alla lingua di input precedente |
 
-Su un touchpad, i gesti con tre e quattro dita cambiano spazio di lavoro, spostano finestre e aprono il menu e la console Quake; vedi [tastiera, mouse e trackpad](34-keyboard-mouse-trackpad.md) per i gesti.
+Su un touchpad, i gesti con tre e v1 dita cambiano spazio di lavoro, spostano finestre e aprono il menu e la console Quake; vedi [tastiera, mouse e trackpad](34-keyboard-mouse-trackpad.md) per i gesti.
 
 Il ridimensionamento usa i due tasti a destra di 0, qualunque cosa stampi la tua tastiera su di essi: `-` e `=` sulle tastiere US, `+` e `´` su quelle danesi e svedesi, `+` e `\` su quelle norvegesi, `ß` e `´` su quelle tedesche, `'` e `¡` su quelle spagnole e `-` e `^` su quelle giapponesi (JIS). `Super + K` li elenca come li stampa la tua tastiera. Su JIS, `Super + ^` è `Super + Equal`, mentre `Super + Shift + -` (che digita `=`) è `Super + Shift + Minus`. Il ridimensionamento del monitor e il gestore di password usano `/`; sui layout che digitano `/` solo con Shift, come la maggior parte di quelli europei, usano invece il tasto a sinistra di Shift destro (`-` su danese e tedesco).
 
@@ -121,7 +121,7 @@ Il ridimensionamento usa i due tasti a destra di 0, qualunque cosa stampi la tua
 | `Super + Ctrl + .` | Transcodifica contenuti multimediali |
 | `Super + Shift + Ctrl + A` | Avvia il tuo agente predefinito |
 | `Power` key | Menu di sistema |
-| `Super + Shift + Copilot` key | Menu Omarchy |
+| `Super + Shift + Copilot` key | Menu Fristad |
 
 ## Regolazioni
 
@@ -187,7 +187,7 @@ Modifica/aggiungi combinazioni in `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Incolla    |
 | `Super + Ctrl + V`           | Gestore degli appunti    |
 
-Di solito su Linux, ti serve `Ctrl + Shift + C/V` per copiare e incollare nel terminale e `Ctrl + C/V` per farlo ovunque altro. Queste scorciatoie unificate per gli appunti di Omarchy funzionano ovunque.
+Di solito su Linux, ti serve `Ctrl + Shift + C/V` per copiare e incollare nel terminale e `Ctrl + C/V` per farlo ovunque altro. Queste scorciatoie unificate per gli appunti di Fristad funzionano ovunque.
 
 ## Cattura
 
@@ -209,7 +209,7 @@ Di solito su Linux, ti serve `Ctrl + Shift + C/V` per copiare e incollare nel te
 
 Con le registrazioni schermo, la scorciatoia chiede prima quale audio vuoi, poi avvia la registrazione. Premila di nuovo per interromperla. Vedi [screenshot e registrazione](12-screenshots-recording.md) per i dettagli.
 
-Tutte le opzioni di cattura sono accessibili anche in _Trigger > Capture_ nel menu Omarchy (`Super + Space`).
+Tutte le opzioni di cattura sono accessibili anche in _Trigger > Capture_ nel menu Fristad (`Super + Space`).
 
 ## Notifiche
 
@@ -231,9 +231,9 @@ Tutte le opzioni di cattura sono accessibili anche in _Trigger > Capture_ nel me
 | `Super + Backspace` | Attiva/disattiva la trasparenza su una finestra |
 | `Super + Ctrl + Backspace` | Attiva/disattiva l'aspetto quadrato a finestra singola |
 
-Le immagini di sfondo extra si trovano in `~/.config/omarchy/backgrounds/<theme name>`. Disponibile anche tramite _Install > Style > Background_ nel menu Omarchy.
+Le immagini di sfondo extra si trovano in `~/.config/fristad/backgrounds/<theme name>`. Disponibile anche tramite _Install > Style > Background_ nel menu Fristad.
 
-Tutte le opzioni di stile sono accessibili anche in _Appearance_ nel menu Omarchy (`Super + Space`).
+Tutte le opzioni di stile sono accessibili anche in _Appearance_ nel menu Fristad (`Super + Space`).
 
 ## Attivazioni
 
@@ -334,7 +334,7 @@ Queste funzioni devono essere eseguite dentro una sessione Tmux.
 
 ## Terminale Ghostty
 
-Il terminale Ghostty si installa usando _Install > Terminal_ tramite il menu Omarchy.
+Il terminale Ghostty si installa usando _Install > Terminal_ tramite il menu Fristad.
 
 | Hotkey                  | Function              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Puoi usare `Super + Ctrl + E` per mostrare un selettore emoji completo che mette
 | `Shift + CapsLock Space N` | Il tuo nome (come inserito durante la configurazione)  |
 | `Shift + CapsLock Space E` | La tua email (come inserita durante la configurazione)  |
 
-Puoi aggiungerne altri di tuoi modificando `~/.XCompose`, poi eseguendo `omarchy restart xcompose` nel terminale per far rilevare le modifiche.
+Puoi aggiungerne altri di tuoi modificando `~/.XCompose`, poi eseguendo `fristad restart xcompose` nel terminale per far rilevare le modifiche.

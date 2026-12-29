@@ -1,12 +1,12 @@
 # 从 Mac 或 Windows 迁移而来
 
-如果你多年来一直使用 macOS 或 Windows，你的手指知道一百件你的大脑已经忘了自己曾经学会的事情。本章就是翻译层：那些本能在 Omarchy 中何去何从。功能本身在其他地方有深入介绍——这里只是一张地图。
+如果你多年来一直使用 macOS 或 Windows，你的手指知道一百件你的大脑已经忘了自己曾经学会的事情。本章就是翻译层：那些本能在 Fristad 中何去何从。功能本身在其他地方有深入介绍——这里只是一张地图。
 
 ### Super 是一切的中心
 
-你在 Cmd 或 Windows 键周围建立的所有肌肉记忆，都转移到一个键上：Super。那就是 PC 键盘上的 Windows 键，也是 Omarchy 中几乎所有快捷键的锚点。
+你在 Cmd 或 Windows 键周围建立的所有肌肉记忆，都转移到一个键上：Super。那就是 PC 键盘上的 Windows 键，也是 Fristad 中几乎所有快捷键的锚点。
 
-你对 Spotlight、Raycast 或开始菜单的条件反射，变成了 `Super + Space`。这会打开 Omarchy 菜单，它能启动应用、更改设置、安装软件、截取屏幕——几乎无所不能。开始输入即可筛选。`Super + Alt + Space` 会在一个网格中显示所有应用，就像 Launchpad 那样。参阅[导航](04-navigation.md)。
+你对 Spotlight、Raycast 或开始菜单的条件反射，变成了 `Super + Space`。这会打开 Fristad 菜单，它能启动应用、更改设置、安装软件、截取屏幕——几乎无所不能。开始输入即可筛选。`Super + Alt + Space` 会在一个网格中显示所有应用，就像 Launchpad 那样。参阅[导航](04-navigation.md)。
 
 ### 没有桌面图标，dock 也不会挡路
 
@@ -22,20 +22,20 @@
 
 ### 复制和粘贴就是能用
 
-在 Mac 上，你到处用 Cmd + C。在 Windows 上，你到处用 Ctrl + C——除了终端，在那里它会杀掉你的程序。Omarchy 给你 `Super + C`、`Super + X` 和 `Super + V`，它们到处都能用，包括终端。你不用为 shell 再学一套单独的条件反射。
+在 Mac 上，你到处用 Cmd + C。在 Windows 上，你到处用 Ctrl + C——除了终端，在那里它会杀掉你的程序。Fristad 给你 `Super + C`、`Super + X` 和 `Super + V`，它们到处都能用，包括终端。你不用为 shell 再学一套单独的条件反射。
 
 Windows 用户：你的 Win + V 剪贴板历史位于 `Super + Ctrl + V`，它除了文本还能保存图片。参阅[统一剪贴板与历史](08-unified-clipboard-history.md)。
 
 ### 对照表
 
-| 你习惯找的 | 在 Omarchy 中 |
+| 你习惯找的 | 在 Fristad 中 |
 | ------------- | ---------- |
-| Spotlight / Raycast / 开始菜单 | `Super + Space` — Omarchy 菜单 |
+| Spotlight / Raycast / 开始菜单 | `Super + Space` — Fristad 菜单 |
 | AirDrop | LocalSend，通过 `Super + Ctrl + S` — 参阅 [GUI](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` 或 `Print Screen` — 参阅[截图与录屏](12-screenshots-recording.md) |
 | Notification Center | `Super + Shift + Alt + ,` 上的通知历史 |
 | Time Machine（针对系统） | 每次更新时自动创建[系统快照](47-system-snapshots.md) |
-| App Store / 下载安装程序 | 菜单中的 _Install_，或 `omarchy pkg add` — 参阅[其他软件包](29-other-packages.md) |
+| App Store / 下载安装程序 | 菜单中的 _Install_，或 `fristad pkg add` — 参阅[其他软件包](29-other-packages.md) |
 | 系统设置 / 控制面板 | 菜单中的 _Setup_，它会编辑纯文本配置文件 — 参阅 [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files，在 `Super + Shift + F` 上 — 参阅 [GUI](22-guis.md) |
 | Safari / Edge | Google Chrome 在 `Super + Shift + Return` 上；在 _Setup > Defaults > Browser_ 下选择另一个 — 参阅[浏览器](23-browsers.md) |
@@ -46,7 +46,7 @@ Windows 用户：你的 Win + V 剪贴板历史位于 `Super + Ctrl + V`，它�
 
 很多设置位于你编辑的文本文件中，而不是你点击的面板中。这听起来很原始，直到你意识到这意味着每个调整都能被看见、能复制到你的下一台机器上、能纳入版本控制。_Setup_ 菜单会把你直接带到正确的文件，并在你完成后重启任何需要重启的东西。
 
-更新通过一个命令完成——_Update > Omarchy_——它会更新 Omarchy 本身和系统上的每个软件包，并先创建一个快照。没有各个应用的更新程序在随机时刻烦你。参阅[更新](30-updates.md)。
+更新通过一个命令完成——_Update > Fristad_——它会更新 Fristad 本身和系统上的每个软件包，并先创建一个快照。没有各个应用的更新程序在随机时刻烦你。参阅[更新](30-updates.md)。
 
 软件来自软件包管理器，而不是来自下载的安装程序。
 
@@ -54,7 +54,7 @@ Windows 用户：你的 Win + V 剪贴板历史位于 `Super + Ctrl + V`，它�
 
 ### 在 Mac 硬件上
 
-Omarchy 在 Intel Macs 上运行良好，在配备 Omarchy for Apple Silicon 的 M1、M2 和 M3 Macs 上也运行良好。参阅 [Mac 支持](44-mac-support.md)。而且键盘对你很友善：Omarchy 不会重映射任何东西，Linux 会把 Command 键当作 Super，所以 Super 就位于 Cmd 一直所在的位置。你的拇指不会察觉这次迁移。
+Fristad 在 Intel Macs 上运行良好，在配备 Fristad for Apple Silicon 的 M1、M2 和 M3 Macs 上也运行良好。参阅 [Mac 支持](44-mac-support.md)。而且键盘对你很友善：Fristad 不会重映射任何东西，Linux 会把 Command 键当作 Super，所以 Super 就位于 Cmd 一直所在的位置。你的拇指不会察觉这次迁移。
 
 ### 给它两周时间
 

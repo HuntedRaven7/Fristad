@@ -20,7 +20,7 @@ Item {
   // replacement bar is active, or this service is a local clone.
   readonly property bool widgetActive: !!shell && (!shell.pluginRegistry
     || shell.activeBarId !== shell.defaultBarId
-    || (!!shell.shellConfig && shell.pluginRegistry.inBar("omarchy.system-update")))
+    || (!!shell.shellConfig && shell.pluginRegistry.inBar("fristad.system-update")))
 
   function needsRefresh() {
     if (lastCheckedMs === 0) return true
@@ -50,7 +50,7 @@ Item {
   }
 
   ShellIpc {
-    target: "omarchy.system-update"
+    target: "fristad.system-update"
 
     function refresh(): void {
       root.refresh()
@@ -63,7 +63,7 @@ Item {
 
   Process {
     id: updateProc
-    command: ["omarchy-update-available"]
+    command: ["fristad-update-available"]
     onExited: function(exitCode) {
       var current = !root.checkInvalidated
       root.checkInvalidated = false

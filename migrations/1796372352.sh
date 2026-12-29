@@ -1,9 +1,9 @@
 echo "Grant local seat access to DRM accelerator devices (Intel NPU)"
 
-accel_rule=/etc/udev/rules.d/71-omarchy-accel-uaccess.rules
+accel_rule=/etc/udev/rules.d/71-fristad-accel-uaccess.rules
 
 if [[ ! -r $accel_rule ]]; then
-  echo "Waiting for omarchy-settings to ship $accel_rule"
+  echo "Waiting for fristad-settings to ship $accel_rule"
   exit 75
 fi
 

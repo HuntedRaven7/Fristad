@@ -1,10 +1,10 @@
 # Mac support
 
-## Omarchy for Apple Silicon
+## Fristad for Apple Silicon
 
-Omarchy for Apple Silicon is an official Omacom solution, first released with Omarchy 4.5. It installs next to macOS, and you choose between the two when your Mac starts.
+Fristad for Apple Silicon is an official Omacom solution, first released with Fristad 4.5. It installs next to macOS, and you choose between the two when your Mac starts.
 
-Got a notice about Omarchy Mac? Go to [Coming from Omarchy Mac](#coming-from-omarchy-mac).
+Got a notice about Fristad Mac? Go to [Coming from Fristad Mac](#coming-from-fristad-mac).
 
 It runs on these Macs:
 
@@ -20,58 +20,58 @@ It runs on these Macs:
 
 M4 and newer Macs aren't supported yet. M4 support is in testing on the edge channel and comes next. The installer checks your Mac before it changes anything.
 
-On any Apple Silicon Mac, including M4 and newer, you can run Omarchy in a virtual machine with [Try Omarchy](https://github.com/omacom/try-omarchy).
+On any Apple Silicon Mac, including M4 and newer, you can run Fristad in a virtual machine with [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### What you need
 
 - macOS 15 Sequoia or later, and an administrator account
-- Free disk space for Omarchy. The installer suggests a size and lets you change it.
+- Free disk space for Fristad. The installer suggests a size and lets you change it.
 - A backup of your Mac, power, and an internet connection. The install downloads several gigabytes.
 
 ### Installing
 
-You install from macOS. Install the Omarchy Installer with [Homebrew](https://brew.sh):
+You install from macOS. Install the Fristad Installer with [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Or download the Omarchy Installer from [omarchy.org](https://omarchy.org/#install) and open it.
+Or download the Fristad Installer from [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) and open it.
 
-The installer checks your Mac, shows you the plan, and makes room for Omarchy by shrinking the macOS partition. macOS stays on the disk and no USB drive is needed. When the first stage is done, it walks you through finishing setup in macOS Recovery: shut down, hold the power button until "Loading startup options" appears, choose Omarchy, and follow the steps.
+The installer checks your Mac, shows you the plan, and makes room for Fristad by shrinking the macOS partition. macOS stays on the disk and no USB drive is needed. When the first stage is done, it walks you through finishing setup in macOS Recovery: shut down, hold the power button until "Loading startup options" appears, choose Fristad, and follow the steps.
 
-On first boot, Omarchy asks for a password that encrypts its disk. There's no recovery key: if you forget the password, your Omarchy files can't be recovered.
+On first boot, Fristad asks for a password that encrypts its disk. There's no recovery key: if you forget the password, your Fristad files can't be recovered.
 
-To switch between Omarchy and macOS later, shut down, then hold the power button until the startup options appear and choose one.
+To switch between Fristad and macOS later, shut down, then hold the power button until the startup options appear and choose one.
 
-### Coming from Omarchy Mac
+### Coming from Fristad Mac
 
-Omarchy Mac is now part of Omarchy for Apple Silicon, and every Mac that ran it is supported. Your current install keeps running, and its system packages still update, but it gets no more Omarchy updates. There's no deadline and no in-place upgrade: you back up, remove the old install, install fresh, and restore. Steps 2 to 5 happen in macOS, so open this page on your phone before you restart.
+Fristad Mac is now part of Fristad for Apple Silicon, and every Mac that ran it is supported. Your current install keeps running, and its system packages still update, but it gets no more Fristad updates. There's no deadline and no in-place upgrade: you back up, remove the old install, install fresh, and restore. Steps 2 to 5 happen in macOS, so open this page on your phone before you restart.
 
-1. **Back up from Omarchy, off the Mac.** Removing the old install erases it, and macOS can't read the Omarchy disk. Copy your home folder to an external drive or another computer, including SSH and GPG keys, browser profiles and unpushed work. Save your package list with `pacman -Qqe > ~/packages.txt`. Back up macOS too, since removing and installing both resize its disk.
+1. **Back up from Fristad, off the Mac.** Removing the old install erases it, and macOS can't read the Fristad disk. Copy your home folder to an external drive or another computer, including SSH and GPG keys, browser profiles and unpushed work. Save your package list with `pacman -Qqe > ~/packages.txt`. Back up macOS too, since removing and installing both resize its disk.
 2. **Start your Mac in macOS.** Shut down, hold the power button until the startup options appear, and choose macOS.
-3. **Install the Omarchy Installer** as shown in [Installing](#installing).
-4. **Remove the old install.** Open the Omarchy Installer and choose Installation > Remove Omarchy. It shows what it will delete and returns the space to macOS. If it doesn't recognize your install, it stops without changing the disk. Ask for help in [Discord](https://discord.gg/tXFUdasqhY) rather than deleting partitions by hand, which can erase macOS.
-5. **Install Omarchy for Apple Silicon** with the installer.
+3. **Install the Fristad Installer** as shown in [Installing](#installing).
+4. **Remove the old install.** Open the Fristad Installer and choose Installation > Remove Fristad. It shows what it will delete and returns the space to macOS. If it doesn't recognize your install, it stops without changing the disk. Ask for help in [Discord](https://github.com/HuntedRaven7/Fristad/discussions) rather than deleting partitions by hand, which can erase macOS.
+5. **Install Fristad for Apple Silicon** with the installer.
 6. **Restore your files.** Bring your settings back a piece at a time rather than copying all of `~/.config` over the new defaults, since old settings can override them.
 
 ### Good to know
 
 - On M1 and M2 MacBooks, wake from sleep by opening the lid or pressing the power button.
-- Omarchy for Apple Silicon has a stable channel like every other Omarchy machine. Switch under _Update > Channel_ in the Omarchy menu.
-- Questions or problems: ask in our [Discord](https://discord.gg/tXFUdasqhY).
+- Fristad for Apple Silicon has a stable channel like every other Fristad machine. Switch under _Update > Channel_ in the Fristad menu.
+- Questions or problems: ask in our [Discord](https://github.com/HuntedRaven7/Fristad/discussions).
 
-The [installer's README](https://github.com/omacom/omarchy-mac-installer#readme) covers release channels, updating the installer and removing Omarchy.
+The [installer's README](https://github.com/HuntedRaven7/fristad-mac-installer#readme) covers release channels, updating the installer and removing Fristad.
 
 ## Intel Macs
 
-In a simple test, we were able to achieve 36% performance gains on a 2019 MacBook Pro just by installing Omarchy.
+In a simple test, we were able to achieve 36% performance gains on a 2019 MacBook Pro just by installing Fristad.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Installing Omarchy on Mac
+### Installing Fristad on Mac
 
-Omarchy only supports being the **only** OS installed at the moment. During the installation, the drive will be wiped and MacOS will no longer be bootable.
+Fristad only supports being the **only** OS installed at the moment. During the installation, the drive will be wiped and MacOS will no longer be bootable.
 
 You can still restore it later via Internet Recovery if you'd like.
 
@@ -100,13 +100,13 @@ The installer detects Mac hardware and applies the needed fixes automatically: B
 
 ### Known Limitations
 
-Members of the community are constantly working on solutions to these challenges so if these are problematic for you, join #omarchy-on-other in our [Discord](https://discord.gg/tXFUdasqhY) and see if there's any up-to-date methods for resolving these.
+Members of the community are constantly working on solutions to these challenges so if these are problematic for you, join #fristad-on-other in our [Discord](https://github.com/HuntedRaven7/Fristad/discussions) and see if there's any up-to-date methods for resolving these.
 
 #### FaceTime HD Camera
 
 The camera driver hangs the machine if it is loaded when the Mac hibernates, so it is unloaded first. It cannot be unloaded while an app has the camera open, so hibernation is cancelled with a notification naming the app: close it and hibernate again. That includes hibernating automatically on a critical battery, and suspend-then-hibernate, which is refused before it suspends. Ordinary suspend is refused by the driver itself while the camera is open, without a notification.
 
-The camera's firmware is downloaded from Apple, so the camera works only once the Mac has been online. The download starts at boot and is retried every 15 minutes while the network is the problem; if Apple's file has changed, it stops and waits for an Omarchy update. If the camera does not appear, `journalctl -u facetimehd-firmware-fetcher` says why, `sudo systemctl restart facetimehd-firmware-fetcher` tries again, and a reboot loads the driver if the download finished but the camera still is not there.
+The camera's firmware is downloaded from Apple, so the camera works only once the Mac has been online. The download starts at boot and is retried every 15 minutes while the network is the problem; if Apple's file has changed, it stops and waits for an Fristad update. If the camera does not appear, `journalctl -u facetimehd-firmware-fetcher` says why, `sudo systemctl restart facetimehd-firmware-fetcher` tries again, and a reboot loads the driver if the download finished but the camera still is not there.
 
 #### Devices with T1 Chip
 
@@ -151,4 +151,4 @@ The 2017 27-inch iMac has no T2 chip, so the installer sets it up like the other
 - The brightness control has no effect
 - Sleep hangs the machine; only a power cycle recovers it
 
-A community patcher for this model fixes the display, sound and brightness: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+A community patcher for this model fixes the display, sound and brightness: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

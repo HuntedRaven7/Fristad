@@ -1,14 +1,14 @@
 # La barra superiore
 
-La striscia lungo la parte superiore dello schermo è la barra di Omarchy. Non è una barra di stato appiccicata sopra, ma parte della shell di Omarchy, il singolo processo Quickshell di lunga durata che disegna anche il menu, le notifiche, i popup OSD e la schermata di blocco. Ecco perché si abbina perfettamente a tutto il resto e perché un pannello si apre istantaneamente invece di avviare una nuova app.
+La striscia lungo la parte superiore dello schermo è la barra di Fristad. Non è una barra di stato appiccicata sopra, ma parte della shell di Fristad, il singolo processo Quickshell di lunga durata che disegna anche il menu, le notifiche, i popup OSD e la schermata di blocco. Ecco perché si abbina perfettamente a tutto il resto e perché un pannello si apre istantaneamente invece di avviare una nuova app.
 
 È anche l'unico elemento del desktop sempre presente sullo schermo, quindi vale la pena sapere a cosa servono tutti quei piccoli glifi.
 
 ## Cosa contiene per impostazione predefinita
 
-La barra ha tre sezioni. A sinistra si trovano il logo di Omarchy (il lanciatore del menu) e gli indicatori degli spazi di lavoro. Al centro trovi gli indicatori di stato, l'orologio, Elsewhen (un orologio mondiale), il meteo e un badge di aggiornamento di Omarchy. A destra: il vassoio di sistema, il layout della tastiera (quando è configurato più di un layout o metodo di input), gli agenti, Bluetooth, la rete, l'audio, il display e l'alimentazione.
+La barra ha tre sezioni. A sinistra si trovano il logo di Fristad (il lanciatore del menu) e gli indicatori degli spazi di lavoro. Al centro trovi gli indicatori di stato, l'orologio, Elsewhen (un orologio mondiale), il meteo e un badge di aggiornamento di Fristad. A destra: il vassoio di sistema, il layout della tastiera (quando è configurato più di un layout o metodo di input), gli agenti, Bluetooth, la rete, l'audio, il display e l'alimentazione.
 
-Alcuni di questi compaiono solo quando hanno qualcosa da dire. Il layout della tastiera appare solo se hai configurato più di un layout o metodo di input. Il badge di aggiornamento appare solo quando c'è un aggiornamento di Omarchy in attesa.
+Alcuni di questi compaiono solo quando hanno qualcosa da dire. Il layout della tastiera appare solo se hai configurato più di un layout o metodo di input. Il badge di aggiornamento appare solo quando c'è un aggiornamento di Fristad in attesa.
 
 ## Fare clic in giro
 
@@ -16,7 +16,7 @@ Quasi ogni widget fa qualcosa con il clic sinistro, destro e centrale, e diversi
 
 | Widget | Sinistro | Destro | Centrale / scorrimento |
 | --- | --- | --- | --- |
-| Menu | Menu di Omarchy | Nuovo terminale | — |
+| Menu | Menu di Fristad | Nuovo terminale | — |
 | Spazi di lavoro | Attiva quello spazio di lavoro su questo monitor | — | Scorrimento: spazio di lavoro successivo/precedente |
 | Orologio | Popup del calendario | Passa ciclicamente al formato successivo dell'etichetta | Centrale: selettore del fuso orario |
 | Orologio mondiale | Pannello dell'orologio mondiale | Aggiorna | Centrale: aggiorna |
@@ -30,7 +30,7 @@ Quasi ogni widget fa qualcosa con il clic sinistro, destro e centrale, e diversi
 | Media | Riproduci/pausa | Popup della copertina | Centrale: successivo · scorrimento: precedente/successivo |
 | Agenti | Pannello degli agenti | Avvia il tuo agente | Centrale: aggiorna l'utilizzo |
 | Vassoio | Passa il mouse sopra per mostrare il cassetto | Clic destro sullo chevron per gestirlo | — |
-| Aggiornamento di Omarchy | Esegui l'aggiornamento | — | — |
+| Aggiornamento di Fristad | Esegui l'aggiornamento | — | — |
 
 Non tutto ciò che vedi in quella tabella è presente sulla tua barra fin da subito. Il widget multimediale (MPRIS now-playing, con traccia e artista a scorrimento) e il widget del microfono sono entrambi integrati ma disattivati per impostazione predefinita — aggiungili se li vuoi, come descritto di seguito.
 
@@ -68,7 +68,7 @@ Ogni pannello accetta sia la tastiera sia il mouse: le frecce spostano, Return a
 
 Altri due widget compaiono sulla barra solo dopo aver installato il servizio corrispondente da **Installa → Servizio**, ed entrambi vale la pena conoscerli perché fanno più che segnalare uno stato.
 
-Il pannello **Tailscale** connette e disconnette la tailnet, passa da un account all'altro e sceglie un exit node (in quell'elenco compaiono sia le tue macchine sia le regioni Mullvad). Sfoglia anche le tue macchine — e, con una selezionata, `s` le invia file tramite Taildrop, che è il modo più veloce per spostare un file sul tuo telefono o su un altro portatile. `c` copia l'IP della macchina, `n` il suo nome e `d` il suo nome DNS completo. Su ogni riga di macchina c'è anche un pulsante di invio, se preferisci fare clic. La stessa operazione dal terminale è `omarchy tailscale send <machine> [file...]`.
+Il pannello **Tailscale** connette e disconnette la tailnet, passa da un account all'altro e sceglie un exit node (in quell'elenco compaiono sia le tue macchine sia le regioni Mullvad). Sfoglia anche le tue macchine — e, con una selezionata, `s` le invia file tramite Taildrop, che è il modo più veloce per spostare un file sul tuo telefono o su un altro portatile. `c` copia l'IP della macchina, `n` il suo nome e `d` il suo nome DNS completo. Su ogni riga di macchina c'è anche un pulsante di invio, se preferisci fare clic. La stessa operazione dal terminale è `fristad tailscale send <machine> [file...]`.
 
 Il pannello **Dropbox** gestisce l'accesso, mostra quanto spazio di archiviazione hai usato ed elenca i file sincronizzati di recente.
 
@@ -95,19 +95,19 @@ Se preferisci scegliere da un menu, **Aspetto → Barra dei menu** contiene la p
 Le stesse cose hanno dei comandi, che è ciò che vuoi per una configurazione con [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Per aggiungere o rimuovere completamente un widget, usa i comandi dei plugin. `omarchy plugin list` stampa ogni widget conosciuto dalla shell con il suo id, e poi:
+Per aggiungere o rimuovere completamente un widget, usa i comandi dei plugin. `fristad plugin list` stampa ogni widget conosciuto dalla shell con il suo id, e poi:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Nascondere la barra
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Il file di configurazione
 
-Tutto è memorizzato in `~/.config/omarchy/shell.json`, sotto la chiave `bar`. Ecco una versione ridotta:
+Tutto è memorizzato in `~/.config/fristad/shell.json`, sotto la chiave `bar`. Ecco una versione ridotta:
 
 ```json
 {
@@ -125,20 +125,20 @@ Tutto è memorizzato in `~/.config/omarchy/shell.json`, sotto la chiave `bar`. E
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Ogni widget è una voce in uno dei cinque array di layout, e le sue impostazioni si trovano inline su quella voce — non c'è un file di impostazioni separato e nessun sotto-oggetto `config`. `format`, `formatAlt` (ciò a cui passa ciclicamente il clic destro) e `verticalFormat` dell'orologio vivono tutti proprio lì su `{ "id": "omarchy.clock" }`.
+Ogni widget è una voce in uno dei cinque array di layout, e le sue impostazioni si trovano inline su quella voce — non c'è un file di impostazioni separato e nessun sotto-oggetto `config`. `format`, `formatAlt` (ciò a cui passa ciclicamente il clic destro) e `verticalFormat` dell'orologio vivono tutti proprio lì su `{ "id": "fristad.clock" }`.
 
 `center` è la scatola al centro della barra: tutto ciò che contiene è centrato sullo schermo come un unico gruppo. `centerBegin` e `centerEnd` si agganciano ai due lati della scatola, ed è così che l'orologio resta perfettamente al centro anche mentre il meteo e il badge di aggiornamento vanno e vengono. Metti più di un widget in `center` e saranno centrati insieme; lascialo vuoto e `centerBegin` e `centerEnd` si incontrano al centro della barra.
 
-Una regola che vale la pena interiorizzare: **una volta che hai il tuo `shell.json`, è canonico**. Finché non personalizzi nulla, la shell legge il file predefinito di Omarchy. Nel momento in cui trascini un widget, esegui `omarchy bar` o modifichi tu stesso il file, diventa tuo — non c'è nessuna fusione profonda, quindi i nuovi widget predefiniti nelle future versioni di Omarchy non compariranno automaticamente sulla tua barra. `omarchy bar defaults` ripristina il layout fornito ogni volta che vuoi ripartire da zero.
+Una regola che vale la pena interiorizzare: **una volta che hai il tuo `shell.json`, è canonico**. Finché non personalizzi nulla, la shell legge il file predefinito di Fristad. Nel momento in cui trascini un widget, esegui `fristad bar` o modifichi tu stesso il file, diventa tuo — non c'è nessuna fusione profonda, quindi i nuovi widget predefiniti nelle future versioni di Fristad non compariranno automaticamente sulla tua barra. `fristad bar defaults` ripristina il layout fornito ogni volta che vuoi ripartire da zero.
 
 Lo stesso file contiene anche i tuoi tempi di inattività al livello superiore, fuori dalla chiave `bar`: `idle.screensaver` e `idle.lock`, entrambi in secondi da quando sei diventato inattivo. Così lo screensaver predefinito entra in azione a 150 secondi e il blocco a 300.

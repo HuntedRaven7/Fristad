@@ -6,7 +6,7 @@ Files (Folio) er myndræni skráarstjórinn. `Super + Shift + F` opnar hann og `
 
 Stingdu USB-minnislykli eða SD-korti í samband og það er tengt sjálfkrafa, svo það birtist bara í hliðarstikunni. Fyrir eitthvað umfangsmeira — að forsníða drif, athuga SMART-heilsu, búa til disksneiðar — skaltu ræsa _Disks_ úr forritaræsinum (`Super + Space`).
 
-Dulritað drif biður um lykilorðið sitt þegar því er stungið í samband. Til að láta eitt opnast sjálfkrafa skaltu bæta lykilskrá við það með `sudo cryptsetup luksAddKey /dev/sdX1 <keyfile>` og setja þá lykilskrá í `~/.config/omarchy/drive-keys/<UUID>`, nefnda eftir UUID-inu sem `lsblk -dno UUID /dev/sdX1` prentar fyrir dulrituðu disksneiðina, og aðeins læsilega af þér (`chmod 600`). Ef sú lykilskrá vantar eða henni er hafnað er beðið um lykilorðið eins og venjulega.
+Dulritað drif biður um lykilorðið sitt þegar því er stungið í samband. Til að láta eitt opnast sjálfkrafa skaltu bæta lykilskrá við það með `sudo cryptsetup luksAddKey /dev/sdX1 <keyfile>` og setja þá lykilskrá í `~/.config/fristad/drive-keys/<UUID>`, nefnda eftir UUID-inu sem `lsblk -dno UUID /dev/sdX1` prentar fyrir dulrituðu disksneiðina, og aðeins læsilega af þér (`chmod 600`). Ef sú lykilskrá vantar eða henni er hafnað er beðið um lykilorðið eins og venjulega.
 
 Tvísmellir fylgja skynsamlegum sjálfgefnum stillingum: myndir, myndbönd og tónlist opnast í Omaview, PDF-skjöl í Document Viewer, Markdown í Omawrite og venjulegur texti í ritlinum þínum, Plain nema þú veljir annan undir _Setup > Defaults > Editor_.
 
@@ -22,11 +22,11 @@ Obsidian er ókeypis í öllum tilgangi, þar á meðal til einkanota, viðskipt
 
 Obsidian býður einnig upp á [viðskiptalega viðbót fyrir samstillingu](https://obsidian.md/sync) við farsímaforrit á iOS og Android. (https://obsidian.md/pricing).
 
-Þú ræsir Obsidian með `Super + Shift + O`. Til að nota samstillingu þema verður þú að velja `Omarchy`-þemað í stillingunum.
+Þú ræsir Obsidian með `Super + Shift + O`. Til að nota samstillingu þema verður þú að velja `Fristad`-þemað í stillingunum.
 
 ## Omawrite
 
-[Omawrite](https://github.com/omacom-io/omawrite) er bráðeinfalt Markdown-ritunarforrit frá Omarchy sjálfu. Engar hvelfingar, engar viðbætur, bara þú og orðin.
+[Omawrite](https://github.com/omacom-io/omawrite) er bráðeinfalt Markdown-ritunarforrit frá Fristad sjálfu. Engar hvelfingar, engar viðbætur, bara þú og orðin.
 
 Þú ræsir Omawrite með `Super + Shift + W`.
 
@@ -46,18 +46,18 @@ Obsidian býður einnig upp á [viðskiptalega viðbót fyrir samstillingu](http
 
 [LocalSend](https://localsend.org/) gerir þér kleift að senda skrár í önnur tæki á sama neti sem keyra forritið, eins og AirDrop frá Apple. Það virkar þó á mörgum kerfum, svo þú getur sent skrár til og frá Windows, macOS, Android, iOS og auðvitað Linux.
 
-Þú getur opnað Share-valmyndina með `Super + Ctrl + S` eða undir _Trigger > Share_ í Omarchy-valmyndinni. Hún gefur þér fjóra valkosti:
+Þú getur opnað Share-valmyndina með `Super + Ctrl + S` eða undir _Trigger > Share_ í Fristad-valmyndinni. Hún gefur þér fjóra valkosti:
 
 - **Clipboard** sendir allt sem þú hefur afritað sem textaskrá. Frábært til að koma tengli eða búti í símann þinn án þess að senda sjálfum þér tölvupóst.
 - **File** opnar skráaveljara þar sem þú getur valið nokkrar í einu.
 - **Folder** sendir heila möppu.
 - **Receive** opnar LocalSend sjálft svo annað tæki geti sent þér eitthvað.
 
-Sama hluturinn virkar úr útstöðinni með `omarchy share clipboard`, `omarchy share file [path]` og `omarchy share folder [path]`. Slepptu slóðinni og þú færð veljarann.
+Sama hluturinn virkar úr útstöðinni með `fristad share clipboard`, `fristad share file [path]` og `fristad share folder [path]`. Slepptu slóðinni og þú færð veljarann.
 
 Þú getur líka sent beint úr skráarstjóranum: hægrismelltu á eitthvað val í Files og deildu því með LocalSend.
 
-Eldveggur Omarchy er lokaður sjálfgefið nema fyrir gátt LocalSend, svo þetta virkar beint úr kassanum á nýrri uppsetningu. Sjá [öryggi](48-security.md).
+Eldveggur Fristad er lokaður sjálfgefið nema fyrir gátt LocalSend, svo þetta virkar beint úr kassanum á nýrri uppsetningu. Sjá [öryggi](48-security.md).
 
 ## LibreOffice
 
@@ -67,25 +67,25 @@ Eldveggur Omarchy er lokaður sjálfgefið nema fyrir gátt LocalSend, svo þett
 
 ## Hype
 
-[Hype](https://github.com/omacom/hype) er bráðeinfalt kynningarforrit frá Omarchy sjálfu. Glærupakkinn þinn er ein Markdown-skrá með myndunum og myndböndunum við hliðina: skrifaðu hverja glæru fyrir neðan lifandi forskoðun, dragðu glærurnar í röð og kynntu síðan á fullum skjá eða fluttu út í PDF og PowerPoint. Það tekur meira að segja upp Omarchy-þemað þitt.
+[Hype](https://github.com/omacom/hype) er bráðeinfalt kynningarforrit frá Fristad sjálfu. Glærupakkinn þinn er ein Markdown-skrá með myndunum og myndböndunum við hliðina: skrifaðu hverja glæru fyrir neðan lifandi forskoðun, dragðu glærurnar í röð og kynntu síðan á fullum skjá eða fluttu út í PDF og PowerPoint. Það tekur meira að segja upp Fristad-þemað þitt.
 
 Þú ræsir Hype í gegnum forritaræsinn (`Super + Space`). Ýttu á `?` inni í því til að sjá alla flýtilykla.
 
 ## Signed
 
-[Signed](https://github.com/omacom/signed) er bráðeinföld leið Omarchy sjálfs til að undirrita PDF-skjöl og fylla þau út. Settu vistaða undirskriftina þína, texta og dagsetninguna í dag hvar sem er á síðu og vistaðu síðan undirritað eintak við hlið upprunalega eintaksins. Sjá [Að fylla út PDF-skjöl](27-filling-out-pdfs.md) til að sjá hvernig.
+[Signed](https://github.com/omacom/signed) er bráðeinföld leið Fristad sjálfs til að undirrita PDF-skjöl og fylla þau út. Settu vistaða undirskriftina þína, texta og dagsetninguna í dag hvar sem er á síðu og vistaðu síðan undirritað eintak við hlið upprunalega eintaksins. Sjá [Að fylla út PDF-skjöl](27-filling-out-pdfs.md) til að sjá hvernig.
 
 Þú ræsir Signed í gegnum forritaræsinn (`Super + Space`) eða opnar PDF-skjal með því úr skráarstjóranum.
 
 ## Game Vibes
 
-Game Vibes, í forritaræsinum (`Super + Space`), er þar sem litlu leikirnir frá Omarchy búa: Checkmate, þrívíður skákleikur á móti vini eða innbyggða andstæðingnum; Cards, Klondike-kaball; Death Wish, pixla-nákvæmur platformleikur með tíu herbergjum fullum af göddum og sögum; og Neon Swarm, arkade-skotleikur. Hver þeirra er ein vefsíða sem fylgir þemanu þínu. Veldu einn með örvunum og `Enter` og farðu aftur í listann með `Esc` af titilskjá leiks eða `Q` á meðan hann er í hléi. Hann opnast á fullum skjá: `Super + F` gerir hann að glugga og `Super + W` lokar honum.
+Game Vibes, í forritaræsinum (`Super + Space`), er þar sem litlu leikirnir frá Fristad búa: Checkmate, þrívíður skákleikur á móti vini eða innbyggða andstæðingnum; Cards, Klondike-kaball; Death Wish, pixla-nákvæmur platformleikur með tíu herbergjum fullum af göddum og sögum; og Neon Swarm, arkade-skotleikur. Hver þeirra er ein vefsíða sem fylgir þemanu þínu. Veldu einn með örvunum og `Enter` og farðu aftur í listann með `Esc` af titilskjá leiks eða `Q` á meðan hann er í hléi. Hann opnast á fullum skjá: `Super + F` gerir hann að glugga og `Super + W` lokar honum.
 
-Leikirnir sem þú býrð til með umboðsmanni birtast hér líka: veldu _Make something cool → Game_ í umboðsmannaspjaldinu og lýstu einum, eða nefndu leik sem er þegar í Game Vibes til að halda áfram að vinna í honum. Umboðsmaðurinn afritar hann í `~/Games/vibes`, þar sem hann er þinn til að breyta, og opnar hann þegar hann er búinn. Þú getur búið til það afrit á eigin spýtur með `omarchy games vibes copy <game>`. Leikur sem einhver annar deilir setur þú upp eins og þema: veldu _Install > Gaming > Game Vibes_ og límdu git-slóð hans, eða keyrðu `omarchy games vibes install <git-repo-url>`. _Remove > Gaming_ fjarlægir einn aftur og _Update > Game Vibes Games_ sækir nýjar útgáfur. Leikir hlaða three.js af vefnum, svo þeir þurfa nettengingu til að hefjast.
+Leikirnir sem þú býrð til með umboðsmanni birtast hér líka: veldu _Make something cool → Game_ í umboðsmannaspjaldinu og lýstu einum, eða nefndu leik sem er þegar í Game Vibes til að halda áfram að vinna í honum. Umboðsmaðurinn afritar hann í `~/Games/vibes`, þar sem hann er þinn til að breyta, og opnar hann þegar hann er búinn. Þú getur búið til það afrit á eigin spýtur með `fristad games vibes copy <game>`. Leikur sem einhver annar deilir setur þú upp eins og þema: veldu _Install > Gaming > Game Vibes_ og límdu git-slóð hans, eða keyrðu `fristad games vibes install <git-repo-url>`. _Remove > Gaming_ fjarlægir einn aftur og _Update > Game Vibes Games_ sækir nýjar útgáfur. Leikir hlaða three.js af vefnum, svo þeir þurfa nettengingu til að hefjast.
 
 ## Omacalc
 
-[Omacalc](https://github.com/omacom-io/omacalc) er bráðeinfaldur reiknivél frá Omarchy sjálfu, sem opnast í fljótandi glugga.
+[Omacalc](https://github.com/omacom-io/omacalc) er bráðeinfaldur reiknivél frá Fristad sjálfu, sem opnast í fljótandi glugga.
 
 Þú ræsir Omacalc með `Super + Shift + Q` (eða reiknivélarlyklinum, ef lyklaborðið þitt er með einn slíkan).
 
@@ -93,11 +93,11 @@ Leikirnir sem þú býrð til með umboðsmanni birtast hér líka: veldu _Make 
 
 [Signal](https://signal.org/) er frumkvöðull E2E-dulritaðra skilaboða og frábær samskiptamöguleiki fyrir alla sem vilja helst ekki fara í gegnum eina af stóru tæknisamsteypunum.
 
-Þú ræsir Signal með `Super + Shift + G`. Hann er ekki hluti af grunnuppsetningunni, svo í fyrsta skipti sem þú ýtir á það býður Omarchy þér að setja hann upp fyrir þig (hann er líka undir _Install > Service_ í Omarchy-valmyndinni).
+Þú ræsir Signal með `Super + Shift + G`. Hann er ekki hluti af grunnuppsetningunni, svo í fyrsta skipti sem þú ýtir á það býður Fristad þér að setja hann upp fyrir þig (hann er líka undir _Install > Service_ í Fristad-valmyndinni).
 
 ## Omaview
 
-[Omaview](https://github.com/omacom/omaview) er bráðeinfaldur myndaskoðari og margmiðlunarspilari frá Omarchy sjálfu: einn gluggi fyrir ljósmyndirnar þínar, myndböndin og tónlistina. Opnaðu ljósmynd og örvalyklarnir færa þig í gegnum afganginn af möppunni hennar, `N` og `P` gera það fyrir allt og `Ctrl + M` sýnir alla möppuna sem yfirlitsrist. Hann sýnir líka HEIC-, AVIF- og JPEG XL-ljósmyndir og heldur áfram þar sem þú hættir í hverju sem er löngu.
+[Omaview](https://github.com/omacom/omaview) er bráðeinfaldur myndaskoðari og margmiðlunarspilari frá Fristad sjálfu: einn gluggi fyrir ljósmyndirnar þínar, myndböndin og tónlistina. Opnaðu ljósmynd og örvalyklarnir færa þig í gegnum afganginn af möppunni hennar, `N` og `P` gera það fyrir allt og `Ctrl + M` sýnir alla möppuna sem yfirlitsrist. Hann sýnir líka HEIC-, AVIF- og JPEG XL-ljósmyndir og heldur áfram þar sem þú hættir í hverju sem er löngu.
 
 Ýttu á `F` fyrir fullan skjá, `E` til að breyta mynd í Omasnap eða klippa myndband í Omacut, `Ctrl + P` til að prenta mynd og `Delete` til að færa skrá í Trash (`Ctrl + Z` færir hana til baka). Ýttu á `?` inni í honum til að sjá alla flýtilykla.
 
@@ -105,13 +105,13 @@ Leikirnir sem þú býrð til með umboðsmanni birtast hér líka: veldu _Make 
 
 ## Omacut
 
-[Omacut](https://github.com/omacom-io/omacut) er bráðeinfaldur myndbandsklippir frá Omarchy sjálfu. Þegar allt sem þú þarft er að klippa byrjunina og endann af klippu er hann miklu betri en að ræsa fullbúinn myndbandsritil.
+[Omacut](https://github.com/omacom-io/omacut) er bráðeinfaldur myndbandsklippir frá Fristad sjálfu. Þegar allt sem þú þarft er að klippa byrjunina og endann af klippu er hann miklu betri en að ræsa fullbúinn myndbandsritil.
 
 Þú ræsir Omacut í gegnum forritaræsinn (`Super + Space`).
 
 ## Monologue
 
-[Monologue](https://github.com/omacom/monologue) er bráðeinfaldur vefmyndavélarupptökumaður frá Omarchy sjálfu. Veldu myndavélina og hljóðnemann einu sinni, ýttu síðan á `Space` til að taka upp og aftur til að gera hlé og halda sömu töku áfram. Hann tekur alltaf upp í hæstu upplausn myndavélarinnar, með lifandi hljóðnemamæli svo þú getir athugað hljóðstyrkinn áður en þú byrjar.
+[Monologue](https://github.com/omacom/monologue) er bráðeinfaldur vefmyndavélarupptökumaður frá Fristad sjálfu. Veldu myndavélina og hljóðnemann einu sinni, ýttu síðan á `Space` til að taka upp og aftur til að gera hlé og halda sömu töku áfram. Hann tekur alltaf upp í hæstu upplausn myndavélarinnar, með lifandi hljóðnemamæli svo þú getir athugað hljóðstyrkinn áður en þú byrjar.
 
 Stöðvaðu tökuna og hún opnast strax í innbyggðum ritli. Tvísmelltu á klippu til að skipta henni, dragðu handföngin til að klippa hvern hluta til og fjarlægðu hlutana sem þú vilt ekki. Vistaðu hana síðan sem MP4. Upprunalega upptakan þín er geymd þar til þú hentir henni, svo þú getur alltaf komið til baka og klippt hana öðruvísi.
 

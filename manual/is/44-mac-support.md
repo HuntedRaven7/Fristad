@@ -1,10 +1,10 @@
 # Stuðningur við Mac
 
-## Omarchy fyrir Apple Silicon
+## Fristad fyrir Apple Silicon
 
-Omarchy fyrir Apple Silicon er opinber Omacom-lausn, fyrst gefin út með Omarchy 4.5. Hún setur upp við hliðina á macOS og þú velur á milli þeirra tveggja þegar Mac-tölvan þín ræsist.
+Fristad fyrir Apple Silicon er opinber Omacom-lausn, fyrst gefin út með Fristad 4.5. Hún setur upp við hliðina á macOS og þú velur á milli þeirra tveggja þegar Mac-tölvan þín ræsist.
 
-Fékkstu tilkynningu um Omarchy Mac? Farðu í [Koma frá Omarchy Mac](#coming-from-omarchy-mac).
+Fékkstu tilkynningu um Fristad Mac? Farðu í [Koma frá Fristad Mac](#coming-from-fristad-mac).
 
 Hún keyrir á þessum Mac-tölvum:
 
@@ -20,57 +20,57 @@ Hún keyrir á þessum Mac-tölvum:
 
 Mac-tölvur með M4 og nýrri eru ekki studdar enn. Stuðningur við M4 er í prófun á edge-rásinni og kemur næst. Uppsetningarforritið athugar Mac-tölvuna þína áður en það breytir nokkru.
 
-Á hvaða Apple Silicon Mac-tölvu sem er, þar með taldar M4 og nýrri, getur þú keyrt Omarchy í sýndarvél með [Try Omarchy](https://github.com/omacom/try-omarchy).
+Á hvaða Apple Silicon Mac-tölvu sem er, þar með taldar M4 og nýrri, getur þú keyrt Fristad í sýndarvél með [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Það sem þú þarft
 
 - macOS 15 Sequoia eða nýrra, og stjórnandareikning
-- Laust diskrými fyrir Omarchy. Uppsetningarforritið stingur upp á stærð og leyfir þér að breyta henni.
+- Laust diskrými fyrir Fristad. Uppsetningarforritið stingur upp á stærð og leyfir þér að breyta henni.
 - Afrit af Mac-tölvunni þinni, rafmagn og nettenging. Uppsetningin sækir nokkur gígabæt.
 
 ### Uppsetning
 
-Þú setur upp frá macOS. Settu upp Omarchy Installer með [Homebrew](https://brew.sh):
+Þú setur upp frá macOS. Settu upp Fristad Installer með [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Eða sæktu Omarchy Installer frá [omarchy.org](https://omarchy.org/#install) og opnaðu það.
+Eða sæktu Fristad Installer frá [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) og opnaðu það.
 
-Uppsetningarforritið athugar Mac-tölvuna þína, sýnir þér áætlunina og býr til rými fyrir Omarchy með því að minnka macOS-skiptinguna. macOS verður áfram á diskinum og ekkert USB-drif er þörf. Þegar fyrsta stigi er lokið leiðir það þig í gegnum að klára uppsetninguna í macOS Recovery: slökktu, haltu aflrofanum inni þar til "Loading startup options" birtist, veldu Omarchy og fylgdu skrefunum.
+Uppsetningarforritið athugar Mac-tölvuna þína, sýnir þér áætlunina og býr til rými fyrir Fristad með því að minnka macOS-skiptinguna. macOS verður áfram á diskinum og ekkert USB-drif er þörf. Þegar fyrsta stigi er lokið leiðir það þig í gegnum að klára uppsetninguna í macOS Recovery: slökktu, haltu aflrofanum inni þar til "Loading startup options" birtist, veldu Fristad og fylgdu skrefunum.
 
-Við fyrstu ræsingu biður Omarchy um lykilorð sem dulkóðar diskinn sinn. Enginn endurheimtarlykill er til: ef þú gleymir lykilorðinu er ekki hægt að endurheimta Omarchy-skrárnar þínar.
+Við fyrstu ræsingu biður Fristad um lykilorð sem dulkóðar diskinn sinn. Enginn endurheimtarlykill er til: ef þú gleymir lykilorðinu er ekki hægt að endurheimta Fristad-skrárnar þínar.
 
-Til að skipta á milli Omarchy og macOS síðar skaltu slökkva, halda síðan aflrofanum inni þar til ræsingarvalkostirnir birtast og velja annan þeirra.
+Til að skipta á milli Fristad og macOS síðar skaltu slökkva, halda síðan aflrofanum inni þar til ræsingarvalkostirnir birtast og velja annan þeirra.
 
-### Koma frá Omarchy Mac
+### Koma frá Fristad Mac
 
-Omarchy Mac er nú hluti af Omarchy fyrir Apple Silicon og sérhver Mac-tölva sem keyrði það er studd. Núverandi uppsetningin þín heldur áfram að keyra og kerfispakkarnir hennar uppfærast áfram, en hún fær engar frekari Omarchy-uppfærslur. Enginn frestur er og engin uppfærsla á staðnum: þú tekur afrit, fjarlægir gömlu uppsetninguna, setur upp frá grunni og endurheimtir. Skref 2 til 5 gerast í macOS, svo opnaðu þessa síðu í símanum þínum áður en þú endurræsir.
+Fristad Mac er nú hluti af Fristad fyrir Apple Silicon og sérhver Mac-tölva sem keyrði það er studd. Núverandi uppsetningin þín heldur áfram að keyra og kerfispakkarnir hennar uppfærast áfram, en hún fær engar frekari Fristad-uppfærslur. Enginn frestur er og engin uppfærsla á staðnum: þú tekur afrit, fjarlægir gömlu uppsetninguna, setur upp frá grunni og endurheimtir. Skref 2 til 5 gerast í macOS, svo opnaðu þessa síðu í símanum þínum áður en þú endurræsir.
 
-1. **Taktu afrit úr Omarchy, utan Mac-tölvunnar.** Að fjarlægja gömlu uppsetninguna þurrkar hana út og macOS getur ekki lesið Omarchy-diskinn. Afritaðu heimamöppuna þína á ytra drif eða aðra tölvu, þar með talið SSH- og GPG-lykla, vafrasnið og verk sem ekki hefur verið ýtt upp. Vistaðu pakkalistann þinn með `pacman -Qqe > ~/packages.txt`. Taktu afrit af macOS líka, þar sem bæði að fjarlægja og setja upp breyta stærð disksins þess.
+1. **Taktu afrit úr Fristad, utan Mac-tölvunnar.** Að fjarlægja gömlu uppsetninguna þurrkar hana út og macOS getur ekki lesið Fristad-diskinn. Afritaðu heimamöppuna þína á ytra drif eða aðra tölvu, þar með talið SSH- og GPG-lykla, vafrasnið og verk sem ekki hefur verið ýtt upp. Vistaðu pakkalistann þinn með `pacman -Qqe > ~/packages.txt`. Taktu afrit af macOS líka, þar sem bæði að fjarlægja og setja upp breyta stærð disksins þess.
 2. **Ræstu Mac-tölvuna þína í macOS.** Slökktu, haltu aflrofanum inni þar til ræsingarvalkostirnir birtast og veldu macOS.
-3. **Settu upp Omarchy Installer** eins og sýnt er í [Uppsetning](#installing).
-4. **Fjarlægðu gömlu uppsetninguna.** Opnaðu Omarchy Installer og veldu Installation > Remove Omarchy. Það sýnir hvað það mun eyða og skilar rýminu til macOS. Ef það þekkir ekki uppsetninguna þína hættir það án þess að breyta diskinum. Biddu um hjálp á [Discord](https://discord.gg/tXFUdasqhY) frekar en að eyða skiptingum handvirkt, sem getur þurrkað út macOS.
-5. **Settu upp Omarchy fyrir Apple Silicon** með uppsetningarforritinu.
+3. **Settu upp Fristad Installer** eins og sýnt er í [Uppsetning](#installing).
+4. **Fjarlægðu gömlu uppsetninguna.** Opnaðu Fristad Installer og veldu Installation > Remove Fristad. Það sýnir hvað það mun eyða og skilar rýminu til macOS. Ef það þekkir ekki uppsetninguna þína hættir það án þess að breyta diskinum. Biddu um hjálp á [Discord](https://github.com/HuntedRaven7/Fristad/discussions) frekar en að eyða skiptingum handvirkt, sem getur þurrkað út macOS.
+5. **Settu upp Fristad fyrir Apple Silicon** með uppsetningarforritinu.
 6. **Endurheimtu skrárnar þínar.** Færðu stillingarnar þínar til baka smátt og smátt frekar en að afrita allt `~/.config` yfir nýju sjálfgefin gildin, þar sem gamlar stillingar geta yfirskrifað þau.
 
 ### Gott að vita
 
 - Á M1 og M2 MacBook-tölvum skaltu vekja úr svefni með því að opna lokið eða ýta á aflrofann.
-- Spurningar eða vandamál: spurðu á [Discord](https://discord.gg/tXFUdasqhY) okkar.
+- Spurningar eða vandamál: spurðu á [Discord](https://github.com/HuntedRaven7/Fristad/discussions) okkar.
 
-[README uppsetningarforritsins](https://github.com/omacom/omarchy-mac-installer#readme) fjallar um útgáfurásir, uppfærslu uppsetningarforritsins og að fjarlægja Omarchy.
+[README uppsetningarforritsins](https://github.com/HuntedRaven7/fristad-mac-installer#readme) fjallar um útgáfurásir, uppfærslu uppsetningarforritsins og að fjarlægja Fristad.
 
 ## Intel Mac-tölvur
 
-Í einfaldri prófun tókst okkur að ná 36% afkastabót á 2019 MacBook Pro bara með því að setja upp Omarchy.
+Í einfaldri prófun tókst okkur að ná 36% afkastabót á 2019 MacBook Pro bara með því að setja upp Fristad.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Að setja upp Omarchy á Mac
+### Að setja upp Fristad á Mac
 
-Omarchy styður aðeins að vera **eina** stýrikerfið sem er uppsett í augnablikinu. Við uppsetninguna verður drifið þurrkað út og MacOS verður ekki lengur ræsanlegt.
+Fristad styður aðeins að vera **eina** stýrikerfið sem er uppsett í augnablikinu. Við uppsetninguna verður drifið þurrkað út og MacOS verður ekki lengur ræsanlegt.
 
 Þú getur samt endurheimt það síðar í gegnum Internet Recovery ef þú vilt.
 
@@ -99,13 +99,13 @@ Uppsetningarforritið greinir Mac-vélbúnað og beitir nauðsynlegum lagfæring
 
 ### Þekktar takmarkanir
 
-Meðlimir samfélagsins vinna stöðugt að lausnum á þessum áskorunum, svo ef þetta veldur þér vandamálum skaltu taka þátt í #omarchy-on-other á [Discord](https://discord.gg/tXFUdasqhY) okkar og sjá hvort til séu einhverjar uppfærðar aðferðir til að leysa þau.
+Meðlimir samfélagsins vinna stöðugt að lausnum á þessum áskorunum, svo ef þetta veldur þér vandamálum skaltu taka þátt í #fristad-on-other á [Discord](https://github.com/HuntedRaven7/Fristad/discussions) okkar og sjá hvort til séu einhverjar uppfærðar aðferðir til að leysa þau.
 
 #### FaceTime HD Camera
 
 Myndavélarrekillinn hengir vélina ef hann er hlaðinn þegar Mac-tölvan fer í dvala, svo honum er aflað fyrst. Ekki er hægt að afla honum á meðan forrit hefur myndavélina opna, svo dvalanum er aflýst með tilkynningu sem nefnir forritið: lokaðu því og farðu í dvala aftur. Það á einnig við um að fara sjálfkrafa í dvala við hættulega lága rafhlöðustöðu, og svefn-síðan-dvala, sem er hafnað áður en vélin fer í svefn. Hefðbundnum svefni er hafnað af reklinum sjálfum á meðan myndavélin er opin, án tilkynningar.
 
-Fastbúnaður myndavélarinnar er sóttur frá Apple, svo myndavélin virkar aðeins þegar Mac-tölvan hefur verið á netinu. Niðurhalið hefst við ræsingu og er reynt aftur á 15 mínútna fresti á meðan netið er vandamálið; ef skrá Apple hefur breyst hættir það og bíður eftir Omarchy-uppfærslu. Ef myndavélin birtist ekki segir `journalctl -u facetimehd-firmware-fetcher` hvers vegna, `sudo systemctl restart facetimehd-firmware-fetcher` reynir aftur, og endurræsing hleður reklinum ef niðurhalinu er lokið en myndavélin er samt ekki þar.
+Fastbúnaður myndavélarinnar er sóttur frá Apple, svo myndavélin virkar aðeins þegar Mac-tölvan hefur verið á netinu. Niðurhalið hefst við ræsingu og er reynt aftur á 15 mínútna fresti á meðan netið er vandamálið; ef skrá Apple hefur breyst hættir það og bíður eftir Fristad-uppfærslu. Ef myndavélin birtist ekki segir `journalctl -u facetimehd-firmware-fetcher` hvers vegna, `sudo systemctl restart facetimehd-firmware-fetcher` reynir aftur, og endurræsing hleður reklinum ef niðurhalinu er lokið en myndavélin er samt ekki þar.
 
 #### Tæki með T1-flögu
 
@@ -150,4 +150,4 @@ Apple T2 Security Chip var kynntur árið 2017. T2-flögan var lögð niður me�
 - Birtustýringin hefur engin áhrif
 - Svefn hengir vélina; aðeins það að slökkva og kveikja aftur bjargar henni
 
-Samfélagslagfæring fyrir þessa gerð lagar skjáinn, hljóðið og birtuna: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Samfélagslagfæring fyrir þessa gerð lagar skjáinn, hljóðið og birtuna: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

@@ -1,14 +1,14 @@
 # Viršutinė juosta
 
-Juosta palei viršutinį jūsų ekrano kraštą yra Omarchy juosta. Tai nėra prikabinta būsenos juosta, o Omarchy apvalkalo dalis, vieno ilgai veikiančio Quickshell proceso, kuris taip pat piešia meniu, pranešimus, OSD iššokančius langus ir užrakto ekraną. Štai kodėl ji puikiai dera prie visko kito ir kodėl skydelis atsidaro akimirksniu, užuot paleidęs naują programą.
+Juosta palei viršutinį jūsų ekrano kraštą yra Fristad juosta. Tai nėra prikabinta būsenos juosta, o Fristad apvalkalo dalis, vieno ilgai veikiančio Quickshell proceso, kuris taip pat piešia meniu, pranešimus, OSD iššokančius langus ir užrakto ekraną. Štai kodėl ji puikiai dera prie visko kito ir kodėl skydelis atsidaro akimirksniu, užuot paleidęs naują programą.
 
 Tai taip pat vienintelė darbalaukio dalis, kuri visada yra ekrane, todėl verta žinoti, ką daro visi tie maži glifai.
 
 ## Kas joje yra pagal numatytuosius nustatymus
 
-Juosta turi tris sekcijas. Kairėje yra Omarchy logotipas (meniu paleidimo priemonė) ir darbo sričių indikatoriai. Centre gaunate būsenos indikatorius, laikrodį, Elsewhen (pasaulio laikrodį), orus ir Omarchy naujinimo ženklelį. Dešinėje: sistemos dėklas, klaviatūros išdėstymas (kai sukonfigūruotas daugiau nei vienas išdėstymas arba įvesties metodas), agentai, bluetooth, tinklas, garsas, ekranas ir maitinimas.
+Juosta turi tris sekcijas. Kairėje yra Fristad logotipas (meniu paleidimo priemonė) ir darbo sričių indikatoriai. Centre gaunate būsenos indikatorius, laikrodį, Elsewhen (pasaulio laikrodį), orus ir Fristad naujinimo ženklelį. Dešinėje: sistemos dėklas, klaviatūros išdėstymas (kai sukonfigūruotas daugiau nei vienas išdėstymas arba įvesties metodas), agentai, bluetooth, tinklas, garsas, ekranas ir maitinimas.
 
-Kai kurie iš jų pasirodo tik tada, kai turi ką pasakyti. Klaviatūros išdėstymas pasirodo tik tada, jei sukonfigūravote daugiau nei vieną išdėstymą arba įvesties metodą. Naujinimo ženklelis pasirodo tik tada, kai laukia Omarchy naujinimas.
+Kai kurie iš jų pasirodo tik tada, kai turi ką pasakyti. Klaviatūros išdėstymas pasirodo tik tada, jei sukonfigūravote daugiau nei vieną išdėstymą arba įvesties metodą. Naujinimo ženklelis pasirodo tik tada, kai laukia Fristad naujinimas.
 
 ## Spustelėjimas
 
@@ -16,7 +16,7 @@ Beveik kiekvienas valdiklis kažką daro paspaudus kairiuoju, dešiniuoju ir vid
 
 | Valdiklis | Kairysis | Dešinysis | Vidurinysis / slinkimas |
 | --- | --- | --- | --- |
-| Meniu | Omarchy meniu | Naujas terminalas | — |
+| Meniu | Fristad meniu | Naujas terminalas | — |
 | Darbo sritys | Sutelkti tą darbo sritį šiame monitoriuje | — | Slinkimas: kita / ankstesnė darbo sritis |
 | Laikrodis | Kalendoriaus iššokantis langas | Perjungti etiketės formatą | Vidurinysis: laiko juostos parinkiklis |
 | Pasaulio laikrodis | Pasaulio laikrodžio skydelis | Atnaujinti | Vidurinysis: atnaujinti |
@@ -30,7 +30,7 @@ Beveik kiekvienas valdiklis kažką daro paspaudus kairiuoju, dešiniuoju ir vid
 | Medija | Leisti / pristabdyti | Viršelio paveikslėlio iššokantis langas | Vidurinysis: kita · slinkimas: ankstesnė / kita |
 | Agentai | Agentų skydelis | Paleisti savo agentą | Vidurinysis: atnaujinti naudojimą |
 | Dėklas | Užvesti, kad atskleistumėte stalčių | Dešiniuoju ant ševrono, kad tvarkytumėte | — |
-| Omarchy naujinimas | Paleisti naujinimą | — | — |
+| Fristad naujinimas | Paleisti naujinimą | — | — |
 
 Ne viskas toje lentelėje yra jūsų juostoje iš karto. Medijos valdiklis (MPRIS dabar grojantis, su slenkančiu kūriniu ir atlikėju) ir mikrofono valdiklis abu yra įmontuoti, bet pagal numatytuosius nustatymus išjungti — pridėkite juos, jei norite, kaip aprašyta toliau.
 
@@ -68,7 +68,7 @@ Kiekvienas skydelis priima klaviatūrą taip pat kaip pelę: rodyklės juda, Ret
 
 Dar du valdikliai juostoje pasirodo tik įdiegus atitinkamą paslaugą iš **Install → Service**, ir abu verta žinoti, nes jie daro daugiau, nei tik praneša būseną.
 
-**Tailscale** skydelis prijungia ir atjungia tailnet, perjungia paskyras ir parenka išėjimo mazgą (tame sąraše yra ir jūsų pačių įrenginiai, ir Mullvad regionai). Jis taip pat naršo jūsų įrenginius — ir kai vienas pasirinktas, `s` siunčia failus į jį per Taildrop, o tai greičiausias būdas perkelti failą į jūsų telefoną ar kitą nešiojamąjį kompiuterį. `c` kopijuoja įrenginio IP, `n` jo pavadinimą, o `d` jo pilną DNS pavadinimą. Kiekvienoje įrenginio eilutėje taip pat yra siuntimo mygtukas, jei verčiau spustelėsite. Tas pats iš terminalo yra `omarchy tailscale send <machine> [file...]`.
+**Tailscale** skydelis prijungia ir atjungia tailnet, perjungia paskyras ir parenka išėjimo mazgą (tame sąraše yra ir jūsų pačių įrenginiai, ir Mullvad regionai). Jis taip pat naršo jūsų įrenginius — ir kai vienas pasirinktas, `s` siunčia failus į jį per Taildrop, o tai greičiausias būdas perkelti failą į jūsų telefoną ar kitą nešiojamąjį kompiuterį. `c` kopijuoja įrenginio IP, `n` jo pavadinimą, o `d` jo pilną DNS pavadinimą. Kiekvienoje įrenginio eilutėje taip pat yra siuntimo mygtukas, jei verčiau spustelėsite. Tas pats iš terminalo yra `fristad tailscale send <machine> [file...]`.
 
 **Dropbox** skydelis tvarko prisijungimą, rodo, kiek saugyklos sunaudojote, ir išvardija neseniai sinchronizuotus failus.
 
@@ -95,19 +95,19 @@ Jei verčiau rinktumėtės iš meniu, **Appearance → Menu Bar** turi poziciją
 Tie patys dalykai turi komandas, o tai ir yra tai, ko norite [dotfiles](31-dotfiles.md) sąrankai:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Norėdami pridėti arba pašalinti valdiklį visiškai, naudokite papildinių komandas. `omarchy plugin list` spausdina kiekvieną valdiklį, kurį apvalkalas žino, su jo id, ir tada:
+Norėdami pridėti arba pašalinti valdiklį visiškai, naudokite papildinių komandas. `fristad plugin list` spausdina kiekvieną valdiklį, kurį apvalkalas žino, su jo id, ir tada:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Juostos slėpimas
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Konfigūracijos failas
 
-Visa tai saugoma `~/.config/omarchy/shell.json`, po `bar` raktu. Štai sutrumpinta versija:
+Visa tai saugoma `~/.config/fristad/shell.json`, po `bar` raktu. Štai sutrumpinta versija:
 
 ```json
 {
@@ -125,20 +125,20 @@ Visa tai saugoma `~/.config/omarchy/shell.json`, po `bar` raktu. Štai sutrumpin
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Kiekvienas valdiklis yra vienas įrašas viename iš penkių išdėstymo masyvų, o jo nustatymai yra tame įraše — nėra atskiro nustatymų failo ir nėra `config` poobjekčio. Laikrodžio `format`, `formatAlt` (į ką perjungia dešinysis spustelėjimas) ir `verticalFormat` visi gyvena būtent ten, ant `{ "id": "omarchy.clock" }`.
+Kiekvienas valdiklis yra vienas įrašas viename iš penkių išdėstymo masyvų, o jo nustatymai yra tame įraše — nėra atskiro nustatymų failo ir nėra `config` poobjekčio. Laikrodžio `format`, `formatAlt` (į ką perjungia dešinysis spustelėjimas) ir `verticalFormat` visi gyvena būtent ten, ant `{ "id": "fristad.clock" }`.
 
 `center` yra dėžė juostos viduryje: viskas joje centruojama ekrane kaip viena grupė. `centerBegin` ir `centerEnd` kabo abiejose dėžės pusėse, todėl laikrodis lieka tiksliai centre, net kai orai ir naujinimo ženklelis ateina ir išeina. Įdėkite daugiau nei vieną valdiklį į `center` ir jie bus centruojami kartu; palikite jį tuščią ir `centerBegin` bei `centerEnd` susitiks juostos viduryje.
 
-Viena taisyklė, kurią verta įsisavinti: **kai turite savo `shell.json`, jis yra kanoninis**. Kol nieko nepakeitėte, apvalkalas skaito Omarchy numatytąjį failą. Tą akimirką, kai vilksite valdiklį, paleisite `omarchy bar` arba redaguosite failą patys, jūs jį valdote — nėra gilaus suliejimo, todėl nauji numatytieji valdikliai būsimuose Omarchy leidimuose jūsų juostoje automatiškai nepasirodys. `omarchy bar defaults` grąžina pristatytą išdėstymą, kai tik norite švaraus lapo.
+Viena taisyklė, kurią verta įsisavinti: **kai turite savo `shell.json`, jis yra kanoninis**. Kol nieko nepakeitėte, apvalkalas skaito Fristad numatytąjį failą. Tą akimirką, kai vilksite valdiklį, paleisite `fristad bar` arba redaguosite failą patys, jūs jį valdote — nėra gilaus suliejimo, todėl nauji numatytieji valdikliai būsimuose Fristad leidimuose jūsų juostoje automatiškai nepasirodys. `fristad bar defaults` grąžina pristatytą išdėstymą, kai tik norite švaraus lapo.
 
 Tas pats failas taip pat laiko jūsų tuščiosios eigos laikus aukščiausiame lygyje, už `bar` rakto ribų: `idle.screensaver` ir `idle.lock`, abu sekundėmis nuo tada, kai tapote neaktyvūs. Taigi numatytoji ekrano užsklanda įsijungia po 150 sekundžių, o užraktas — po 300.

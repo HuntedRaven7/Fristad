@@ -8,7 +8,7 @@ Her kısayol, değiştiricileri tarafından belirlenen bir düzlemde oturur ve h
 
 | Düzlem | Orada ne bulunur | Örnekler |
 | --- | --- | --- |
-| `Super + key` | Sistem: pencereler, çalışma alanları, düzenler ve temel menüler | `Super + Space` Omarchy menüsü, `Super + W` pencereyi kapat, `Super + F` tam ekran |
+| `Super + key` | Sistem: pencereler, çalışma alanları, düzenler ve temel menüler | `Super + Space` Fristad menüsü, `Super + W` pencereyi kapat, `Super + F` tam ekran |
 | `Super + Shift + key` | Uygulamalar | `Super + Shift + B` tarayıcı, `Super + Shift + E` e-posta, `Super + Shift + N` editör |
 | `Super + Ctrl + key` | Paneller ve sistem menüleri | `Super + Ctrl + A` ses, `Super + Ctrl + N` ağ, `Super + Ctrl + C` yakalama menüsü |
 | `Super + Ctrl + Alt + key` | Hızlı eylemler ve bilgilendirmeler | `Super + Ctrl + Alt + T` saati göster, `Super + Ctrl + Alt + B` pil, `Super + Ctrl + Alt + C` ekran görüntüsü |
@@ -34,7 +34,7 @@ Varsayılan bir kısayol size uymuyorsa (diyelim ki ekran görüntüleri için W
 
 | Kısayol                  | İşlev              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy menüsü (uygulamalar ve diğer her şey)    |
+| `Super + Space`           | Fristad menüsü (uygulamalar ve diğer her şey)    |
 | `Super + Alt + Space` | Uygulama ızgarası |
 | `Super + Escape` | Sistem menüsü (askıya al, yeniden başlat, vb.)  |
 | `Super + Ctrl + L` | Bilgisayarı kilitle |
@@ -121,7 +121,7 @@ Boyutlandırma, klavyeniz üzerlerine ne yazarsa yazsın 0'ın sağındaki iki t
 | `Super + Ctrl + .` | Medyayı dönüştür |
 | `Super + Shift + Ctrl + A` | Varsayılan agent'ınızı başlatın |
 | `Power` tuşu | Sistem menüsü |
-| `Super + Shift + Copilot` tuşu | Omarchy menüsü |
+| `Super + Shift + Copilot` tuşu | Fristad menüsü |
 
 ## Ayarlamalar
 
@@ -187,7 +187,7 @@ Bağlantıları `~/.config/hypr/bindings.lua` içinde değiştirin/ekleyin.
 | `Super + V`           | Yapıştır    |
 | `Super + Ctrl + V`           | Pano yöneticisi    |
 
-Genellikle Linux'ta, terminalde kopyalayıp yapıştırmak için `Ctrl + Shift + C/V` ve bunu diğer her yerde yapmak için `Ctrl + C/V` gerekir. Bu Omarchy birleşik pano kısayolları her yerde çalışır.
+Genellikle Linux'ta, terminalde kopyalayıp yapıştırmak için `Ctrl + Shift + C/V` ve bunu diğer her yerde yapmak için `Ctrl + C/V` gerekir. Bu Fristad birleşik pano kısayolları her yerde çalışır.
 
 ## Yakalama
 
@@ -209,7 +209,7 @@ Genellikle Linux'ta, terminalde kopyalayıp yapıştırmak için `Ctrl + Shift +
 
 Ekran kayıtlarında, kısayol önce hangi sesi istediğinizi sorar, sonra kaydı başlatır. Durdurmak için tekrar basın. Ayrıntılar için bkz. [ekran görüntüleri ve kayıt](12-screenshots-recording.md).
 
-Tüm yakalama seçeneklerine Omarchy menüsündeki (`Super + Space`) _Tetikleyici > Yakalama_ altından da erişilebilir.
+Tüm yakalama seçeneklerine Fristad menüsündeki (`Super + Space`) _Tetikleyici > Yakalama_ altından da erişilebilir.
 
 ## Bildirimler
 
@@ -231,9 +231,9 @@ Tüm yakalama seçeneklerine Omarchy menüsündeki (`Super + Space`) _Tetikleyic
 | `Super + Backspace` | Bir pencerede şeffaflığı aç/kapat |
 | `Super + Ctrl + Backspace` | Tek pencerede kare en-boy oranını aç/kapat |
 
-Ekstra arka plan görüntüleri `~/.config/omarchy/backgrounds/<theme name>` konumunda bulunur. Omarchy menüsündeki _Kur > Stil > Arka Plan_ aracılığıyla da kullanılabilir.
+Ekstra arka plan görüntüleri `~/.config/fristad/backgrounds/<theme name>` konumunda bulunur. Fristad menüsündeki _Kur > Stil > Arka Plan_ aracılığıyla da kullanılabilir.
 
-Tüm stil seçeneklerine Omarchy menüsündeki (`Super + Space`) _Görünüm_ altından da erişilebilir.
+Tüm stil seçeneklerine Fristad menüsündeki (`Super + Space`) _Görünüm_ altından da erişilebilir.
 
 ## Aç/Kapat
 
@@ -334,7 +334,7 @@ Bu işlevler bir Tmux oturumu içinde çalıştırılmalıdır.
 
 ## Ghostty Terminali
 
-Ghostty terminali, Omarchy menüsü aracılığıyla _Kur > Terminal_ kullanılarak kurulur.
+Ghostty terminali, Fristad menüsü aracılığıyla _Kur > Terminal_ kullanılarak kurulur.
 
 | Kısayol                  | İşlev              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Seçimi panoya koyacak eksiksiz bir emoji seçici göstermek için `Super + Ctrl
 | `Shift + CapsLock Space N` | Adınız (kurulumda girildiği gibi)  |
 | `Shift + CapsLock Space E` | E-postanız (kurulumda girildiği gibi)  |
 
-`~/.XCompose` dosyasını düzenleyerek kendinizden daha fazlasını ekleyebilir, ardından değişikliklerin alınması için terminalde `omarchy restart xcompose` çalıştırabilirsiniz.
+`~/.XCompose` dosyasını düzenleyerek kendinizden daha fazlasını ekleyebilir, ardından değişikliklerin alınması için terminalde `fristad restart xcompose` çalıştırabilirsiniz.

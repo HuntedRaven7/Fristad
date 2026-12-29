@@ -1,14 +1,14 @@
 # Horní lišta
 
-Pruh podél horního okraje obrazovky je lišta Omarchy. Není to přišroubovaná stavová lišta, ale součást shellu Omarchy, jediného dlouho běžícího procesu Quickshell, který kreslí také nabídku, oznámení, vyskakovací OSD a zamykací obrazovku. Proto dokonale ladí se vším ostatním a proto se panel otevře okamžitě, místo aby spouštěl novou aplikaci.
+Pruh podél horního okraje obrazovky je lišta Fristad. Není to přišroubovaná stavová lišta, ale součást shellu Fristad, jediného dlouho běžícího procesu Quickshell, který kreslí také nabídku, oznámení, vyskakovací OSD a zamykací obrazovku. Proto dokonale ladí se vším ostatním a proto se panel otevře okamžitě, místo aby spouštěl novou aplikaci.
 
 Je to také jediná část plochy, která je pořád na obrazovce, takže stojí za to vědět, co všechny ty malé glyfy dělají.
 
 ## Co je na ní ve výchozím stavu
 
-Lišta má tři části. Vlevo sedí logo Omarchy (spouštěč nabídky) a indikátory pracovních ploch. Uprostřed máte stavové indikátory, hodiny, Elsewhen (světové hodiny), počasí a odznak aktualizace Omarchy. Vpravo: systémový tray, rozložení klávesnice (když je nakonfigurováno více než jedno rozložení nebo metoda vstupu), agenti, bluetooth, síť, zvuk, displej a napájení.
+Lišta má tři části. Vlevo sedí logo Fristad (spouštěč nabídky) a indikátory pracovních ploch. Uprostřed máte stavové indikátory, hodiny, Elsewhen (světové hodiny), počasí a odznak aktualizace Fristad. Vpravo: systémový tray, rozložení klávesnice (když je nakonfigurováno více než jedno rozložení nebo metoda vstupu), agenti, bluetooth, síť, zvuk, displej a napájení.
 
-Některé z nich se objeví, jen když mají co říct. Rozložení klávesnice se objeví, jen pokud jste si nakonfigurovali více než jedno rozložení nebo metodu vstupu. Odznak aktualizace se objeví, jen když čeká aktualizace Omarchy.
+Některé z nich se objeví, jen když mají co říct. Rozložení klávesnice se objeví, jen pokud jste si nakonfigurovali více než jedno rozložení nebo metodu vstupu. Odznak aktualizace se objeví, jen když čeká aktualizace Fristad.
 
 ## Klikání
 
@@ -16,7 +16,7 @@ Téměř každý widget něco dělá na levý, pravý a prostřední klik a něk
 
 | Widget | Levý klik | Pravý klik | Prostřední klik / posun |
 | --- | --- | --- | --- |
-| Nabídka | Nabídka Omarchy | Nový terminál | — |
+| Nabídka | Nabídka Fristad | Nový terminál | — |
 | Pracovní plochy | Zaměřit danou pracovní plochu na tomto monitoru | — | Posun: další/předchozí pracovní plocha |
 | Hodiny | Vyskakovací kalendář | Přepnout formát popisku | Prostřední: výběr časového pásma |
 | Světové hodiny | Panel světových hodin | Obnovit | Prostřední: obnovit |
@@ -30,7 +30,7 @@ Téměř každý widget něco dělá na levý, pravý a prostřední klik a něk
 | Média | Přehrát/pozastavit | Vyskakovací obal alba | Prostřední: další · posun: předchozí/další |
 | Agenti | Panel agentů | Spustit vašeho agenta | Prostřední: obnovit využití |
 | Tray | Najetím myší zobrazit zásuvku | Pravý klik na šipku pro správu | — |
-| Aktualizace Omarchy | Spustit aktualizaci | — | — |
+| Aktualizace Fristad | Spustit aktualizaci | — | — |
 
 Ne všechno v té tabulce máte na liště hned po instalaci. Widget médií (MPRIS s právě hranou skladbou, s posouvající se skladbou a interpretem) i widget mikrofonu jsou vestavěné, ale ve výchozím stavu vypnuté — přidejte si je, pokud je chcete, jak je popsáno níže.
 
@@ -68,7 +68,7 @@ Každý panel přijímá klávesnici stejně jako myš: šipky se pohybují, Ret
 
 Další dva widgety se na liště objeví, až když nainstalujete příslušnou službu z **Install → Service**, a oba stojí za to znát, protože dělají víc než jen hlásí stav.
 
-Panel **Tailscale** připojuje a odpojuje tailnet, přepíná mezi účty a vybírá výstupní uzel (v tom seznamu se objeví vaše vlastní stroje i regiony Mullvad). Prochází také vaše stroje — a když je jeden vybraný, `s` mu pošle soubory přes Taildrop, což je nejrychlejší způsob, jak přesunout soubor do telefonu nebo jiného laptopu. `c` kopíruje IP stroje, `n` jeho název a `d` jeho úplný název DNS. Na každém řádku stroje je také tlačítko pro odeslání, pokud raději klikáte. Totéž z terminálu je `omarchy tailscale send <machine> [file...]`.
+Panel **Tailscale** připojuje a odpojuje tailnet, přepíná mezi účty a vybírá výstupní uzel (v tom seznamu se objeví vaše vlastní stroje i regiony Mullvad). Prochází také vaše stroje — a když je jeden vybraný, `s` mu pošle soubory přes Taildrop, což je nejrychlejší způsob, jak přesunout soubor do telefonu nebo jiného laptopu. `c` kopíruje IP stroje, `n` jeho název a `d` jeho úplný název DNS. Na každém řádku stroje je také tlačítko pro odeslání, pokud raději klikáte. Totéž z terminálu je `fristad tailscale send <machine> [file...]`.
 
 Panel **Dropbox** obstarává přihlášení, ukazuje, kolik úložiště jste využili, a vypisuje nedávno synchronizované soubory.
 
@@ -95,19 +95,19 @@ Pokud raději vybíráte z nabídky, **Appearance → Menu Bar** má polohu a **
 Tytéž věci mají příkazy, což je to, co chcete pro nastavení s [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Chcete-li widget úplně přidat nebo odebrat, použijte příkazy pluginů. `omarchy plugin list` vypíše každý widget, který shell zná, s jeho id, a pak:
+Chcete-li widget úplně přidat nebo odebrat, použijte příkazy pluginů. `fristad plugin list` vypíše každý widget, který shell zná, s jeho id, a pak:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Skrytí lišty
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Konfigurační soubor
 
-Vše je uloženo v `~/.config/omarchy/shell.json`, pod klíčem `bar`. Tady je ořezaná verze:
+Vše je uloženo v `~/.config/fristad/shell.json`, pod klíčem `bar`. Tady je ořezaná verze:
 
 ```json
 {
@@ -125,20 +125,20 @@ Vše je uloženo v `~/.config/omarchy/shell.json`, pod klíčem `bar`. Tady je o
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Každý widget je jedna položka v jednom z pěti polí layoutu a jeho nastavení sedí přímo v té položce — není žádný samostatný soubor nastavení a žádný podobjekt `config`. `format`, `formatAlt` (to, na co přepne pravý klik) a `verticalFormat` hodin žijí všechny přímo tam na `{ "id": "omarchy.clock" }`.
+Každý widget je jedna položka v jednom z pěti polí layoutu a jeho nastavení sedí přímo v té položce — není žádný samostatný soubor nastavení a žádný podobjekt `config`. `format`, `formatAlt` (to, na co přepne pravý klik) a `verticalFormat` hodin žijí všechny přímo tam na `{ "id": "fristad.clock" }`.
 
 `center` je box uprostřed lišty: všechno v něm je vycentrováno na obrazovce jako jedna skupina. `centerBegin` a `centerEnd` visí po obou stranách boxu, což je způsob, jak hodiny zůstávají přesně uprostřed, i když počasí a odznak aktualizace přicházejí a odcházejí. Dejte do `center` více než jeden widget a budou vycentrovány společně; nechte ho prázdný a `centerBegin` a `centerEnd` se setkají uprostřed lišty.
 
-Jedno pravidlo, které stojí za to si vštípit: **jakmile máte vlastní `shell.json`, je směrodatný**. Dokud si nic nepřizpůsobíte, shell čte výchozí soubor Omarchy. V okamžiku, kdy přetáhnete widget, spustíte `omarchy bar` nebo soubor sami upravíte, patří vám — nedochází k žádnému hlubokému slučování, takže nové výchozí widgety v budoucích vydáních Omarchy se na vaší liště automaticky neobjeví. `omarchy bar defaults` vrátí dodávané rozložení, kdykoli chcete čistý štít.
+Jedno pravidlo, které stojí za to si vštípit: **jakmile máte vlastní `shell.json`, je směrodatný**. Dokud si nic nepřizpůsobíte, shell čte výchozí soubor Fristad. V okamžiku, kdy přetáhnete widget, spustíte `fristad bar` nebo soubor sami upravíte, patří vám — nedochází k žádnému hlubokému slučování, takže nové výchozí widgety v budoucích vydáních Fristad se na vaší liště automaticky neobjeví. `fristad bar defaults` vrátí dodávané rozložení, kdykoli chcete čistý štít.
 
 Stejný soubor drží na nejvyšší úrovni, mimo klíč `bar`, také vaše časování nečinnosti: `idle.screensaver` a `idle.lock`, obojí v sekundách od chvíle, kdy jste přestali být aktivní. Výchozí spořič obrazovky se tedy spustí po 150 sekundách a zámek po 300.

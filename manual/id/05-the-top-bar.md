@@ -1,14 +1,14 @@
 # Bilah Atas
 
-Jalur di sepanjang bagian atas layar Anda adalah bilah Omarchy. Ini bukan bilah status yang ditempel belakangan, melainkan bagian dari shell Omarchy, proses Quickshell tunggal yang berjalan lama dan juga menggambar menu, notifikasi, popup OSD, dan layar kunci. Itulah sebabnya temanya menyatu sempurna dengan semua hal lain dan panel bisa terbuka seketika alih-alih memunculkan aplikasi baru.
+Jalur di sepanjang bagian atas layar Anda adalah bilah Fristad. Ini bukan bilah status yang ditempel belakangan, melainkan bagian dari shell Fristad, proses Quickshell tunggal yang berjalan lama dan juga menggambar menu, notifikasi, popup OSD, dan layar kunci. Itulah sebabnya temanya menyatu sempurna dengan semua hal lain dan panel bisa terbuka seketika alih-alih memunculkan aplikasi baru.
 
 Itu juga satu-satunya bagian desktop yang selalu tampil di layar, jadi layak diketahui apa fungsi semua glif kecil itu.
 
 ## Apa saja yang ada di dalamnya secara default
 
-Bilah ini memiliki tiga bagian. Di sebelah kiri ada logo Omarchy (peluncur menu) dan indikator workspace. Di tengah Anda mendapatkan indikator status, jam, Elsewhen (jam dunia), cuaca, dan lencana pembaruan Omarchy. Di sebelah kanan: baki sistem, tata letak keyboard (ketika lebih dari satu tata letak atau metode input dikonfigurasi), agents, bluetooth, jaringan, audio, tampilan, dan daya.
+Bilah ini memiliki tiga bagian. Di sebelah kiri ada logo Fristad (peluncur menu) dan indikator workspace. Di tengah Anda mendapatkan indikator status, jam, Elsewhen (jam dunia), cuaca, dan lencana pembaruan Fristad. Di sebelah kanan: baki sistem, tata letak keyboard (ketika lebih dari satu tata letak atau metode input dikonfigurasi), agents, bluetooth, jaringan, audio, tampilan, dan daya.
 
-Beberapa di antaranya hanya muncul ketika ada sesuatu yang perlu disampaikan. Tata letak keyboard hanya muncul jika Anda telah mengonfigurasi lebih dari satu tata letak atau metode input. Lencana pembaruan hanya muncul ketika ada pembaruan Omarchy yang menunggu.
+Beberapa di antaranya hanya muncul ketika ada sesuatu yang perlu disampaikan. Tata letak keyboard hanya muncul jika Anda telah mengonfigurasi lebih dari satu tata letak atau metode input. Lencana pembaruan hanya muncul ketika ada pembaruan Fristad yang menunggu.
 
 ## Mengklik di sana-sini
 
@@ -16,7 +16,7 @@ Hampir setiap widget melakukan sesuatu saat klik kiri, kanan, dan tengah, dan be
 
 | Widget | Kiri | Kanan | Tengah / gulir |
 | --- | --- | --- | --- |
-| Menu | Menu Omarchy | Terminal baru | — |
+| Menu | Menu Fristad | Terminal baru | — |
 | Workspaces | Fokuskan workspace itu di monitor ini | — | Gulir: workspace berikutnya/sebelumnya |
 | Jam | Popup kalender | Putar format label | Tengah: pemilih zona waktu |
 | Jam dunia | Panel jam dunia | Segarkan | Tengah: segarkan |
@@ -30,7 +30,7 @@ Hampir setiap widget melakukan sesuatu saat klik kiri, kanan, dan tengah, dan be
 | Media | Putar/jeda | Popup sampul album | Tengah: berikutnya · gulir: sebelumnya/berikutnya |
 | Agents | Panel Agents | Luncurkan agent Anda | Tengah: segarkan penggunaan |
 | Baki | Arahkan kursor untuk menampilkan laci | Klik kanan pada chevron untuk mengelola | — |
-| Pembaruan Omarchy | Jalankan pembaruan | — | — |
+| Pembaruan Fristad | Jalankan pembaruan | — | — |
 
 Tidak semua yang ada di tabel itu ada di bilah Anda sejak awal. Widget media (MPRIS yang sedang diputar, dengan trek dan artis yang bergulir) dan widget mikrofon keduanya bawaan tetapi nonaktif secara default — tambahkan jika Anda menginginkannya, seperti dijelaskan di bawah.
 
@@ -68,7 +68,7 @@ Setiap panel menerima keyboard maupun mouse: tombol panah untuk bergerak, Return
 
 Dua widget lagi muncul di bilah hanya setelah Anda menginstal layanan yang cocok dari **Install → Service**, dan keduanya layak diketahui karena fungsinya lebih dari sekadar melaporkan status.
 
-Panel **Tailscale** menghubungkan dan memutuskan tailnet, beralih antar akun, dan memilih exit node (mesin Anda sendiri dan wilayah Mullvad sama-sama muncul di daftar itu). Panel ini juga menelusuri mesin-mesin Anda — dan dengan satu mesin terpilih, `s` mengirim file ke mesin itu melalui Taildrop, yang merupakan cara tercepat untuk memindahkan file ke ponsel atau laptop lain Anda. `c` menyalin IP mesin, `n` namanya, dan `d` nama DNS lengkapnya. Ada juga tombol kirim di setiap baris mesin, jika Anda lebih suka mengklik. Hal yang sama dari terminal adalah `omarchy tailscale send <machine> [file...]`.
+Panel **Tailscale** menghubungkan dan memutuskan tailnet, beralih antar akun, dan memilih exit node (mesin Anda sendiri dan wilayah Mullvad sama-sama muncul di daftar itu). Panel ini juga menelusuri mesin-mesin Anda — dan dengan satu mesin terpilih, `s` mengirim file ke mesin itu melalui Taildrop, yang merupakan cara tercepat untuk memindahkan file ke ponsel atau laptop lain Anda. `c` menyalin IP mesin, `n` namanya, dan `d` nama DNS lengkapnya. Ada juga tombol kirim di setiap baris mesin, jika Anda lebih suka mengklik. Hal yang sama dari terminal adalah `fristad tailscale send <machine> [file...]`.
 
 Panel **Dropbox** menangani login, menunjukkan berapa banyak penyimpanan yang telah Anda gunakan, dan mencantumkan file yang baru disinkronkan.
 
@@ -95,19 +95,19 @@ Jika Anda lebih suka memilih dari menu, **Appearance → Menu Bar** memiliki pos
 Hal yang sama memiliki perintah, yang merupakan yang Anda inginkan untuk pengaturan [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Untuk menambah atau menghapus widget sepenuhnya, gunakan perintah plugin. `omarchy plugin list` mencetak setiap widget yang diketahui shell beserta id-nya, lalu:
+Untuk menambah atau menghapus widget sepenuhnya, gunakan perintah plugin. `fristad plugin list` mencetak setiap widget yang diketahui shell beserta id-nya, lalu:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Menyembunyikan bilah
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## File konfigurasi
 
-Semua disimpan di `~/.config/omarchy/shell.json`, di bawah kunci `bar`. Berikut versi yang dipangkas:
+Semua disimpan di `~/.config/fristad/shell.json`, di bawah kunci `bar`. Berikut versi yang dipangkas:
 
 ```json
 {
@@ -125,20 +125,20 @@ Semua disimpan di `~/.config/omarchy/shell.json`, di bawah kunci `bar`. Berikut 
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Setiap widget adalah satu entri di salah satu dari lima array layout, dan pengaturannya berada sebaris pada entri itu — tidak ada file pengaturan terpisah dan tidak ada sub-objek `config`. `format`, `formatAlt` (yang dirotasi klik kanan), dan `verticalFormat` milik jam semuanya berada tepat di sana pada `{ "id": "omarchy.clock" }`.
+Setiap widget adalah satu entri di salah satu dari lima array layout, dan pengaturannya berada sebaris pada entri itu — tidak ada file pengaturan terpisah dan tidak ada sub-objek `config`. `format`, `formatAlt` (yang dirotasi klik kanan), dan `verticalFormat` milik jam semuanya berada tepat di sana pada `{ "id": "fristad.clock" }`.
 
 `center` adalah kotak di tengah bilah: semua yang ada di dalamnya terpusat di layar sebagai satu kelompok. `centerBegin` dan `centerEnd` menggantung di kedua sisi kotak, begitulah jam tetap tepat di tengah bahkan saat cuaca dan lencana pembaruan datang dan pergi. Letakkan lebih dari satu widget di `center` dan mereka terpusat bersama; biarkan kosong dan `centerBegin` dan `centerEnd` bertemu di tengah bilah.
 
-Satu aturan yang layak diinternalisasi: **setelah Anda memiliki `shell.json` sendiri, file itulah yang kanonis**. Hingga Anda menyesuaikan apa pun, shell membaca file default Omarchy. Begitu Anda menyeret widget, menjalankan `omarchy bar`, atau mengedit file sendiri, Anda pemiliknya — tidak ada penggabungan mendalam, jadi widget default baru di rilis Omarchy mendatang tidak akan muncul di bilah Anda secara otomatis. `omarchy bar defaults` mengembalikan layout bawaan kapan pun Anda ingin mulai dari awal.
+Satu aturan yang layak diinternalisasi: **setelah Anda memiliki `shell.json` sendiri, file itulah yang kanonis**. Hingga Anda menyesuaikan apa pun, shell membaca file default Fristad. Begitu Anda menyeret widget, menjalankan `fristad bar`, atau mengedit file sendiri, Anda pemiliknya — tidak ada penggabungan mendalam, jadi widget default baru di rilis Fristad mendatang tidak akan muncul di bilah Anda secara otomatis. `fristad bar defaults` mengembalikan layout bawaan kapan pun Anda ingin mulai dari awal.
 
 File yang sama juga menyimpan waktu idle Anda di tingkat atas, di luar kunci `bar`: `idle.screensaver` dan `idle.lock`, keduanya dalam detik sejak Anda menjadi idle. Jadi screensaver default aktif pada 150 detik dan kunci pada 300.

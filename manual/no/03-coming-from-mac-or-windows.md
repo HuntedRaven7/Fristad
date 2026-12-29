@@ -1,12 +1,12 @@
 # Når du kommer fra Mac eller Windows
 
-Hvis du har brukt macOS eller Windows i årevis, kan fingrene dine hundre ting hjernen din har glemt at den noen gang lærte. Dette kapittelet er oversettelseslaget: hvor de instinktene hører hjemme i Omarchy. Funksjonene i seg selv er beskrevet i dybden andre steder — dette er bare kartet.
+Hvis du har brukt macOS eller Windows i årevis, kan fingrene dine hundre ting hjernen din har glemt at den noen gang lærte. Dette kapittelet er oversettelseslaget: hvor de instinktene hører hjemme i Fristad. Funksjonene i seg selv er beskrevet i dybden andre steder — dette er bare kartet.
 
 ### Super er sentrum for alt
 
-All muskelhukommelsen du har bygget opp rundt Cmd eller Windows-tasten overføres til én tast: Super. Det er Windows-tasten på et PC-tastatur, og den er ankeret for nesten alle hurtigtaster i Omarchy.
+All muskelhukommelsen du har bygget opp rundt Cmd eller Windows-tasten overføres til én tast: Super. Det er Windows-tasten på et PC-tastatur, og den er ankeret for nesten alle hurtigtaster i Fristad.
 
-Spotlight-, Raycast- eller Start-menyrefleksen din blir til `Super + Space`. Det åpner Omarchy-menyen, som starter apper, endrer innstillinger, installerer programvare, tar skjermbilder — omtrent alt. Begynn å skrive for å filtrere. `Super + Alt + Space` viser alle apper i ett rutenett, slik Launchpad gjør. Se [navigasjon](04-navigation.md).
+Spotlight-, Raycast- eller Start-menyrefleksen din blir til `Super + Space`. Det åpner Fristad-menyen, som starter apper, endrer innstillinger, installerer programvare, tar skjermbilder — omtrent alt. Begynn å skrive for å filtrere. `Super + Alt + Space` viser alle apper i ett rutenett, slik Launchpad gjør. Se [navigasjon](04-navigation.md).
 
 ### Ingen ikoner på skrivebordet, og dokken holder seg unna
 
@@ -22,20 +22,20 @@ Arbeidsområder vil føles kjente: de er macOS Spaces eller virtuelle skrivebord
 
 ### Kopier og lim inn bare fungerer
 
-På Mac hadde du Cmd + C overalt. På Windows hadde du Ctrl + C overalt — bortsett fra i terminalen, der det dreper programmet ditt. Omarchy gir deg `Super + C`, `Super + X` og `Super + V`, og de fungerer overalt, også i terminalen. Ingen egen refleks å lære for skallet.
+På Mac hadde du Cmd + C overalt. På Windows hadde du Ctrl + C overalt — bortsett fra i terminalen, der det dreper programmet ditt. Fristad gir deg `Super + C`, `Super + X` og `Super + V`, og de fungerer overalt, også i terminalen. Ingen egen refleks å lære for skallet.
 
 Windows-folk: Win + V-historikken for utklippstavlen din bor på `Super + Ctrl + V`, og den inneholder både bilder og tekst. Se [samlet utklippstavle og historikk](08-unified-clipboard-history.md).
 
 ### Oversettelsestabellen
 
-| Du strekker deg etter | I Omarchy |
+| Du strekker deg etter | I Fristad |
 | ------------- | ---------- |
-| Spotlight / Raycast / Start-meny | `Super + Space` — Omarchy-menyen |
+| Spotlight / Raycast / Start-meny | `Super + Space` — Fristad-menyen |
 | AirDrop | LocalSend, via `Super + Ctrl + S` — se [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` eller `Print Screen` — se [skjermbilder og opptak](12-screenshots-recording.md) |
 | Notification Center | Varslingshistorikk på `Super + Shift + Alt + ,` |
 | Time Machine (for systemet) | Automatiske [systemøyeblikksbilder](47-system-snapshots.md) ved hver oppdatering |
-| App Store / å laste ned et installasjonsprogram | _Installer_ i menyen, eller `omarchy pkg add` — se [andre pakker](29-other-packages.md) |
+| App Store / å laste ned et installasjonsprogram | _Installer_ i menyen, eller `fristad pkg add` — se [andre pakker](29-other-packages.md) |
 | System Settings / Control Panel | _Oppsett_ i menyen, som redigerer enkle konfigurasjonsfiler — se [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files, på `Super + Shift + F` — se [GUIs](22-guis.md) |
 | Safari / Edge | Google Chrome på `Super + Shift + Return`; velg en annen under _Oppsett > Standard > Nettleser_ — se [nettlesere](23-browsers.md) |
@@ -46,7 +46,7 @@ Windows-folk: Win + V-historikken for utklippstavlen din bor på `Super + Ctrl +
 
 Mange innstillinger bor i tekstfiler du redigerer, ikke i paneler du klikker deg gjennom. Det høres primitivt ut helt til du innser at det betyr at alle justeringer kan ses, kopieres til din neste maskin og legges i versjonskontroll. _Oppsett_-menyen slipper deg rett inn i riktig fil og starter det som må startes på nytt, når du er ferdig.
 
-Oppdateringer kommer gjennom én kommando — _Oppdater > Omarchy_ — som oppdaterer selve Omarchy og alle pakker på systemet, og tar et øyeblikksbilde først. Ingen oppdateringsprogrammer per app som maser på deg i tide og utide. Se [oppdateringer](30-updates.md).
+Oppdateringer kommer gjennom én kommando — _Oppdater > Fristad_ — som oppdaterer selve Fristad og alle pakker på systemet, og tar et øyeblikksbilde først. Ingen oppdateringsprogrammer per app som maser på deg i tide og utide. Se [oppdateringer](30-updates.md).
 
 Programvare kommer fra en pakkebehandler, ikke fra nedlastede installasjonsprogrammer.
 
@@ -54,7 +54,7 @@ Og når du lukker et vindu, avsluttes appen faktisk. Det finnes ingen macOS-limb
 
 ### På Mac-maskinvare
 
-Omarchy kjører godt på Intel-Macer, og på M1-, M2- og M3-Macer med Omarchy for Apple Silicon. Se [Mac-støtte](44-mac-support.md). Og tastaturet er snilt mot deg: Omarchy tilordner ingenting på nytt, og Linux behandler Command-tasten som Super, så Super sitter rett der Cmd alltid var. Tommelen din vil ikke merke flyttingen.
+Fristad kjører godt på Intel-Macer, og på M1-, M2- og M3-Macer med Fristad for Apple Silicon. Se [Mac-støtte](44-mac-support.md). Og tastaturet er snilt mot deg: Fristad tilordner ingenting på nytt, og Linux behandler Command-tasten som Super, så Super sitter rett der Cmd alltid var. Tommelen din vil ikke merke flyttingen.
 
 ### Gi det to uker
 
