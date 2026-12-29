@@ -231,6 +231,9 @@ if [[ ${1:-} == "-y" ]] || fristad-update-confirm; then
     echo -e "\e[33m\n$(fristad-i18n update.aurFailed "'ujust update'")\e[0m" >&2
   fi
 
+  # Post-update health check offers a one-command Snapper rollback on failure.
+  fristad-update-health --post-update || true
+
   if (( boot_verified )); then
     "$FRISTAD_PATH/bin/fristad-update-restart" --reboot-only
   else
