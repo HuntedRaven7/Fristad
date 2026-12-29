@@ -24,11 +24,38 @@ artwork supplied for Fristad and is bundled under the repository's MIT terms.
 | Reflection | `#2F9FFB` | Lower mark, progress box |
 | Field | `#000000` | Boot splash, lock and shutdown background |
 
+## Default theme and greeter theme
+
+- **Default bundled theme: Tokyo Night** (`default/regions/global/theme`, resolved
+  by `bin/fristad-theme-default`). It is dark, ships with every theme template and
+  preview, and is the theme the splash defaults and ISO/kmscon palette already use.
+  `fristad-theme-default` keeps the former `fristad-theme-available` semantics
+  inline: a theme with a `hardware` file is chosen only when its device-tree
+  compatible string matches this machine, and otherwise the global default wins.
+  On x86 there is no device tree, so fresh installs start on Tokyo Night;
+  `install/user/theme.sh` applies it when no theme is set yet and the first-boot
+  setup can still override it with `fristad-theme-set`.
+- **Plymouth and greetd/login theme**: `default/plymouth/logo.png` carries the
+  Fristad mark and the FRISTAD wordmark for boot; `default/plymouth/fristad.script`
+  uses Tokyo Night's `#1a1b26` background and publishes the theme's splash colors
+  and themed shutdown icon. The greetd login screen (`default/splash/ui/greeter.qml`)
+  and the initramfs unlock splash (`default/splash/ui/shell.qml`) share
+  `Splash.qml`, `SplashColors.qml` and `Logo.qml`: the active theme's
+  `splash_background`, `splash_foreground`, `splash_accent` and `splash_error`
+  are read from `/var/lib/fristad/login/colors` (Tokyo Night's defaults on a
+  fresh install), and `Logo.qml` draws Fristad's pixel F emblem from
+  `fristad-theme-set-splash-icon` leading a pixel FRISTAD wordmark, shaded in
+  the same five accent bands as the shutdown icon. No upstream wordmark path or
+  logo asset remains in `default/splash/` or `default/plymouth/`.
+
 ## Applied surfaces
 
-- `README.md` header and release notes.
+- `README.md` header, identity section (default theme preview and boot/login
+  wordmark), and release notes.
 - `default/plymouth/` boot, lock, entry, progress and shutdown images (all
   replaced with Fristad-branded art).
+- `default/splash/ui/` boot splash and greetd login screen (Fristad F emblem and
+  FRISTAD wordmark in the active theme's palette).
 - `default/fonts/fristad/fristad.ttf` keeps the upstream brand glyph range
   (`U+E901`–`U+E923`) so restored AI/agent launcher icons render, with family
   renamed to `Fristad` and `U+E900` replaced by Fristad's own pixel-art mark.
@@ -42,7 +69,10 @@ artwork supplied for Fristad and is bundled under the repository's MIT terms.
 
 ## Audit status
 
-No Omarchy branding or upstream screenshots remain in the shipped core.
+No Omarchy branding or upstream screenshots remain in the shipped core. A text
+and binary-string audit of `assets/`, `default/plymouth/` and `default/splash/`
+finds no upstream name, logo or wordmark, and `test/shell.d/greeter-identity-test.sh`
+checks this alongside the greeter mark and default theme resolution.
 Third-party artwork is confined to nominative icons for non-Fristad software:
 `applications/icons/*.png` and the brand glyph range in `fristad.ttf` used by
 AI/agent launcher rows. Per-glyph licenses/trademarks are documented in
