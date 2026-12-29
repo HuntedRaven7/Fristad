@@ -1,0 +1,32 @@
+name: Migration fixtures
+
+# Fristad migrations accumulate from v1, and a broken migration hits every user
+# on update. Run fixture home directories from released versions through the
+# full migration chain, assert config state, and prove idempotency.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: migration-tests-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  migrations:
+    name: Fixture home directories
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run migration harness and coverage gate
+        run: python3 scripts/migration-test.py
+      - name: Run harness shell test
+        run: bash test/shell.d/migration-harness-test.sh
