@@ -22,6 +22,11 @@ if [[ -z $qmllint_bin ]]; then
   exit 0
 fi
 
+if [[ ! -d /usr/lib/qt6/qml/Quickshell ]]; then
+  skip "Quickshell qmltypes are not installed on this host"
+  exit 0
+fi
+
 qml_list=$(find "$ROOT/shell" -name '*.qml' -type f | sort)
 [[ -n $qml_list ]] || fail "shell QML files exist under $ROOT/shell"
 mapfile -t qml_files <<<"$qml_list"
