@@ -186,6 +186,7 @@ assertEqual(daRow.previewText, daShell['clipboard.screenshotFrom'].replace('%1',
 // [...] may be localized. In structural mode, chapters the manifest marks
 // stale are exempt: their repair is pending sync work, not corruption.
 const manualDir = path.join(root, 'manual')
+if (fs.existsSync(manualDir)) {
 const englishManual = fs.readdirSync(manualDir).filter((name) => name.endsWith('.md')).sort()
 assert(englishManual.length > 0, 'English manual exists')
 const englishTexts = {}
@@ -245,6 +246,7 @@ for (const code of codes) {
     const missing = englishManual.filter((file) => !chapters.includes(file))
     assert(JSON.stringify(chapters) === JSON.stringify(englishManual) && empty.length === 0, `manual/${code} has every English chapter translated`, JSON.stringify([...missing, ...empty]))
   }
+}
 }
 JS
 
