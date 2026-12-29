@@ -144,8 +144,9 @@ Item {
 
   function openFile(file) {
     if (!file || !file.path) return
-    // Files opens a file's folder with the file selected.
-    Quickshell.execDetached(["uwsm-app", "--", "folio", String(file.path)])
+    // Open the file's directory in the user's default file manager.
+    var dir = String(file.path).replace(/\/[^/]*$/, "") || "/"
+    Quickshell.execDetached(["xdg-open", dir])
   }
 
   function fileUri(path) {

@@ -78,12 +78,10 @@
     "position": "bottom",
     "background": "auto",
     "pinned": [
-      "folio",
-      "omarchy-browser",
+      "com.google.Chrome.desktop",
       "omarchy-terminal",
       "omarchy-agent",
-      "omacalc",
-      "omawrite",
+      "com.discordapp.Discord.desktop",
       "cliamp",
       "Game Vibes"
     ]

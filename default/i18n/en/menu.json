@@ -356,7 +356,8 @@
     "label": "Capture"
   },
   "trigger.capture.screenshot": {
-    "label": "Screenshot"
+    "label": "Screenshot",
+    "description": "Gradia"
   },
   "trigger.capture.screenrecord.stop": {
     "label": "Stop Screenrecording"
@@ -540,11 +541,8 @@
     "label": "Browser",
     "title": "Default Browser"
   },
-  "setup.default.browser.chromium": {
-    "label": "Chromium"
-  },
   "setup.default.browser.chrome": {
-    "label": "Chrome"
+    "label": "Chrome (Flatpak)"
   },
   "setup.default.browser.brave": {
     "label": "Brave"
@@ -596,9 +594,6 @@
   "setup.default.editor": {
     "label": "Editor",
     "title": "Default Editor"
-  },
-  "setup.default.editor.plain": {
-    "label": "Plain"
   },
   "setup.default.editor.neovim": {
     "label": "Neovim"
@@ -668,9 +663,6 @@
   },
   "setup.security.passwordless-login": {
     "label": "Passwordless Login"
-  },
-  "setup.security.secure-boot": {
-    "label": "Secure Boot"
   },
   "setup.git": {
     "label": "Git"
@@ -771,11 +763,8 @@
   "install.preinstalls": {
     "label": "Preinstalls"
   },
-  "install.browser.chromium": {
-    "label": "Chromium"
-  },
   "install.browser.chrome": {
-    "label": "Chrome"
+    "label": "Chrome (Flatpak)"
   },
   "install.browser.edge": {
     "label": "Edge"
@@ -891,17 +880,11 @@
   "install.ai.cli.ollama": {
     "label": "Ollama"
   },
-  "install.cli.basecamp": {
-    "label": "Basecamp"
-  },
   "install.cli.cloudflare": {
     "label": "Cloudflare"
   },
   "install.cli.github": {
     "label": "GitHub"
-  },
-  "install.cli.hey": {
-    "label": "HEY"
   },
   "install.cli.hunk": {
     "label": "Hunk"
@@ -1159,11 +1142,8 @@
   "remove.ai.desktop.hermes": {
     "label": "Hermes Desktop"
   },
-  "remove.browser.chromium": {
-    "label": "Chromium"
-  },
   "remove.browser.chrome": {
-    "label": "Chrome"
+    "label": "Chrome (Flatpak)"
   },
   "remove.browser.edge": {
     "label": "Edge"
@@ -1228,17 +1208,11 @@
   "remove.ai.cli.ollama": {
     "label": "Ollama"
   },
-  "remove.cli.basecamp": {
-    "label": "Basecamp"
-  },
   "remove.cli.cloudflare": {
     "label": "Cloudflare"
   },
   "remove.cli.github": {
     "label": "GitHub"
-  },
-  "remove.cli.hey": {
-    "label": "HEY"
   },
   "remove.cli.hunk": {
     "label": "Hunk"

@@ -126,8 +126,7 @@ CONF
   # is first written: its DPCD brightness registers read zero and nvidia_0
   # reports 100 regardless. systemd-backlight only writes it once the root
   # filesystem is unlocked, so the LUKS prompt is nearly black. An initramfs
-  # hook right after the boot splash's (omarchy-splash, or plymouth) writes it
-  # first.
+  # hook right after plymouth writes it first.
   mkdir -p /etc/initcpio/install /etc/initcpio/hooks
   cat > /etc/initcpio/install/omarchy-n1x-boot-brightness <<'HOOK'
 #!/bin/bash
@@ -161,7 +160,7 @@ HOOK
 _omarchy_n1x_hooks=()
 for _omarchy_n1x_hook in "${HOOKS[@]}"; do
   _omarchy_n1x_hooks+=("$_omarchy_n1x_hook")
-  [[ $_omarchy_n1x_hook == omarchy-splash || $_omarchy_n1x_hook == plymouth ]] &&
+  [[ $_omarchy_n1x_hook == plymouth ]] &&
     _omarchy_n1x_hooks+=(omarchy-n1x-boot-brightness)
 done
 HOOKS=("${_omarchy_n1x_hooks[@]}")

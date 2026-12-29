@@ -1054,7 +1054,7 @@ main() {
     fail "$(omarchy-i18n reset.restorePending)"
   fi
   if [[ $(boot_state secure_boot) == "enabled" ]]; then
-    fail "Omarchy Secure Boot is enabled. Disable Secure Boot in firmware and run omarchy-boot-secure disable before factory resetting."
+    fail "Secure Boot is enabled. Disable it in firmware before factory resetting."
   fi
 
   omarchy-cmd-present btrfs || { echo "Error: btrfs-progs is required" >&2; exit 1; }

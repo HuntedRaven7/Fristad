@@ -16,7 +16,7 @@ IFS=: read -ra desktops <<<"${XDG_CURRENT_DESKTOP:-}"
 # one found, still resolves: an entry of Omarchy's own can outlive the browser
 # it launched.
 installed() {
-  local data_dir line command
+  local data_dir line command words word app
 
   for data_dir in "${data_dirs[@]}"; do
     [[ -r $data_dir/applications/$1 ]] || continue
@@ -25,12 +25,23 @@ installed() {
       line=${line%$'\r'}
       if [[ $line == Exec=* ]]; then
         command=${line#Exec=}
-        command=${command%% *}
         break
       fi
     done <"$data_dir/applications/$1"
-    [[ -n $command ]] && command -v "$command" >/dev/null
-    return
+    read -ra words <<<"$command"
+    command=${words[0]:-}
+    [[ -n $command ]] && command -v "$command" >/dev/null || return 1
+    if [[ $command == flatpak ]]; then
+      app=""
+      for word in "${words[@]:1}"; do
+        [[ $word == run || $word == -* ]] && continue
+        app=$word
+        break
+      done
+      [[ -n $app ]] && flatpak info "$app" >/dev/null 2>&1
+      return
+    fi
+    return 0
   done
 
   return 1

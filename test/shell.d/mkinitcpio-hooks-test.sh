@@ -20,7 +20,7 @@ printf '%s\0' apple,j416c qcom,x1e80100 >"$test_tmp/platforms/contradiction/proc
 
 etc="$test_tmp/etc"
 
-omarchy_hooks="base udev keyboard autodetect omarchy-splash microcode modconf kms keymap consolefont block encrypt filesystems fsck omarchy-snapshot-overlay omarchy-restore"
+omarchy_hooks="base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt filesystems fsck omarchy-snapshot-overlay omarchy-restore"
 omarchy_hooks_nvidia=${omarchy_hooks/ kms / omarchy-kms }
 apple_hooks="base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block filesystems fsck"
 nvidia_modules="nvidia nvidia_modeset nvidia_uvm nvidia_drm"
@@ -128,7 +128,7 @@ assert_hooks "plain aarch64 starts from the Omarchy baseline" aarch64 "$omarchy_
 assert_hooks "x86 starts from the Omarchy baseline" x86 "$omarchy_hooks"
 assert_hooks "without the detector the Omarchy baseline stays" no-detector "$omarchy_hooks"
 rm "$test_tmp/platforms/x86/bin/seatd-launch"
-assert_hooks "without the splash's runtime yet, Plymouth draws the prompt" x86 "${omarchy_hooks/omarchy-splash/plymouth}"
+assert_hooks "Plymouth draws the prompt on x86" x86 "$omarchy_hooks"
 cp "$test_tmp/platforms/x86/bin/sway" "$test_tmp/platforms/x86/bin/seatd-launch"
 
 if composed=$(compose contradiction 2>"$test_tmp/contradiction.err"); then
@@ -184,14 +184,14 @@ CONF
 assert_hooks "a platform fragment's hooks survive on Apple Silicon" aarch64-apple \
   "base systemd plymouth autodetect microcode modconf kms keyboard sd-vconsole block platform-firmware filesystems fsck platform-late"
 assert_hooks "a platform fragment's hooks survive on plain aarch64" aarch64 \
-  "base udev keyboard autodetect omarchy-splash microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
 assert_hooks "a platform fragment's hooks survive on x86" x86 \
-  "base udev keyboard autodetect omarchy-splash microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
 
 # The NVIDIA filter still runs after the fragment and swaps only kms for omarchy-kms.
 drop_in nvidia.conf <<<"MODULES+=($nvidia_modules)"
 assert_hooks "the NVIDIA filter keeps a platform fragment's hooks" x86 \
-  "base udev keyboard autodetect omarchy-splash microcode modconf omarchy-kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
+  "base udev keyboard autodetect plymouth microcode modconf omarchy-kms keymap consolefont block encrypt platform-firmware filesystems fsck omarchy-snapshot-overlay omarchy-restore platform-late"
 
 # Existing x86 configurations build the image they built before the baseline
 # moved: the same HOOKS, MODULES and FILES.

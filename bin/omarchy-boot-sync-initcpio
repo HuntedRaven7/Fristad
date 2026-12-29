@@ -8,10 +8,9 @@
 # omarchy-settings installs its initcpio hooks under /etc/initcpio/ rather than
 # /usr/lib/initcpio/ so routine settings updates do not trip
 # 90-mkinitcpio-install.hook when those files are byte-identical. This helper
-# hashes the Omarchy initcpio hooks, the boot splash files omarchy-splash copies
-# into the image and /etc/mkinitcpio.conf.d/*.conf after an omarchy-settings
-# upgrade and calls omarchy-boot-rebuild only when the content actually
-# changed.
+# hashes the Omarchy initcpio hooks, the login and shutdown screen files and
+# /etc/mkinitcpio.conf.d/*.conf after an omarchy-settings upgrade and calls
+# omarchy-boot-rebuild only when the content actually changed.
 
 set -euo pipefail
 

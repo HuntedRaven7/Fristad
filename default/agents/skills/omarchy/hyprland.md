@@ -38,13 +38,13 @@ o.bind("SUPER + SHIFT + R", "SSH", "xdg-terminal-exec -e ssh your-server")  -- a
 o.bind("SUPER + SHIFT + B", "Browser", { omarchy = "browser" })     -- runs omarchy-launch-browser (the default browser)
 o.bind("SUPER + SHIFT + O", "Obsidian", { launch = "obsidian" })    -- launch wraps with uwsm-app
 o.bind("SUPER + SHIFT + O", "Obsidian", { launch = "obsidian", focus = "^obsidian$" })  -- focus the window if it's already open
-o.bind("SUPER + SHIFT + E", "Email", { webapp = "https://app.hey.com" })  -- open a URL as a web app (add focus = true to reuse its window)
+o.bind("SUPER + SHIFT + E", "Email", { launch = "xdg-open mailto:" })  -- open a URL or handler in the default app
 o.bind("SUPER + SHIFT + D", "Docker", { tui = "lazydocker" })       -- run a TUI in the default terminal (add focus = true to reuse its window)
 o.bind("SUPER + M", "Theme menu", { menu = "theme" })              -- toggle an Omarchy menu route
 o.bind("SUPER + N", "Network", { panel = "omarchy.network" })      -- toggle a shell panel
 ```
 
-Launch the user's chosen defaults through `{ omarchy = "browser" }`, `{ omarchy = "editor" }` and `o.launch_terminal()` rather than naming an app, so the binding follows `omarchy default ...` (see [`apps.md`](apps.md)). `{ omarchy = "files" }` always opens Folio, whatever `inode/directory` is set to; to bind another file manager, name it with `{ launch = ... }`.
+Launch the user's chosen defaults through `{ omarchy = "browser" }`, `{ omarchy = "editor" }` and `o.launch_terminal()` rather than naming an app, so the binding follows `omarchy default ...` (see [`apps.md`](apps.md)). `{ omarchy = "files" }` opens `inode/directory` through the default handler; to bind a specific file manager, name it with `{ launch = ... }`.
 
 Prefer `{ menu = ... }` and `{ panel = ... }` over running `omarchy-menu toggle ...` or `omarchy-shell shell toggle ...` as a command. Routes and panels listed in `$OMARCHY_PATH/default/omarchy/shortcuts` go straight to the running shell as Hyprland global shortcuts, with no process started on each press; any other route or panel still works, through the command.
 
@@ -62,7 +62,7 @@ Example - rebinding SUPER+F (which is bound to fullscreen by default):
 o.rebind("SUPER + F", "File manager", { omarchy = "files" })
 ```
 
-Tell the user which action was replaced. Use `hl.unbind(...)` to remove a binding without replacing it. The bindings for preinstalled apps (Obsidian, Signal, Spotify, the HEY and ChatGPT web apps, and so on) go away with `omarchy remove preinstalls`. To drop only those bindings, uncomment `omarchy_preinstalled_bindings = false` in `~/.config/hypr/hyprland.lua` (above the `require("default.hypr.omarchy")` line, or it's read too late); `omarchy_default_bindings = false` there drops every Omarchy binding.
+Tell the user which action was replaced. Use `hl.unbind(...)` to remove a binding without replacing it. The bindings for preinstalled apps (Obsidian, cliamp, and so on) go away with `omarchy remove preinstalls`. To drop only those bindings, uncomment `omarchy_preinstalled_bindings = false` in `~/.config/hypr/hyprland.lua` (above the `require("default.hypr.omarchy")` line, or it's read too late); `omarchy_default_bindings = false` there drops every Omarchy binding.
 
 ## Look and Feel
 

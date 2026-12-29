@@ -32,7 +32,6 @@ exfatprogs
 expac
 eza
 fakeroot
-fantasi
 fastfetch
 fcitx5
 fcitx5-chewing
@@ -43,19 +42,17 @@ fcitx5-mozc
 fcitx5-qt
 fcitx5-table-extra
 fd
+flatpak
+flatpak-xdg-utils
 ffmpeg
 ffmpegthumbnailer
-flowtunes
-folio
 fontconfig
 foot
 fzf
 ghostscript
 git
-gliff
 gnome-keyring
 gnome-themes-extra
-google-chrome
 greetd
 grim
 gpu-screen-recorder
@@ -64,7 +61,6 @@ gvfs-mtp
 gvfs-nfs
 gvfs-smb
 herdr
-hype
 hyprland
 hyprland-guiutils
 hyprland-preview-share-picker
@@ -91,7 +87,8 @@ man-db
 maplemono-nf-cn-basic
 mariadb-libs
 mise-bin
-monologue
+mpv
+gnome-calculator
 gnome-disk-utility
 nodejs
 noto-fonts
@@ -100,11 +97,6 @@ noto-fonts-emoji
 nss-mdns
 nvim
 obsidian
-omacalc
-omacut
-omaview
-omawrite
-omarchy-boot-secure
 omarchy-nvim
 omarchy-hyprland-titlebars
 # Local model recipes and their engine.
@@ -115,7 +107,6 @@ omarchy-power-profiles-daemon
 omarchy-screensaver
 omarchy-themes-intros
 omarchy-themes-loops
-omasnap
 # OWE owns desktop video backgrounds and feeds the lock screen its frames.
 owe
 pacman-contrib
@@ -123,11 +114,9 @@ pamixer
 papers
 pi-coding-agent
 pinta
-plain
 playwright-cli
 plocate
-# Draws the shutdown splash, and the unlock prompt in a systemd initramfs (Apple
-# Silicon's); omarchy-splash draws it in the busybox one.
+# Draws the boot splash and the LUKS unlock prompt (Plymouth).
 plymouth
 podman
 postgresql-libs
@@ -139,7 +128,6 @@ qt6-multimedia
 qt6-svg
 qt6-wayland
 qtengine
-ttfx
 qemu-user-static-binfmt
 qrencode
 qt6-imageformats
@@ -148,7 +136,6 @@ ripgrep
 rtkit
 ruby
 seatd
-signed
 slurp
 socat
 starship

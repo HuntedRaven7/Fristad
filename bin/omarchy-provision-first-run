@@ -43,8 +43,6 @@ if omarchy-done check "$FIRST_RUN_DONE" && (( force == 0 )); then
   exit 0
 fi
 
-omarchy-provision-user "${finalize_user_args[@]}" || true
-
 mkdir -p "$state_dir"
 
 FIRST_RUN_LOG="$state_dir/first-run.log"
@@ -67,6 +65,12 @@ run_first_run_step() {
     log_first_run "Failed: $name (exit code: $status)"
   fi
 }
+
+# Chrome is the default browser, so its Flatpak must be in place before
+# omarchy-provision-user points XDG handlers at com.google.Chrome.desktop.
+run_first_run_step "install Flatpak preinstalls" \
+  bash "$OMARCHY_PATH/install/user/first-run/flatpak-preinstalls.sh"
+omarchy-provision-user "${finalize_user_args[@]}" || true
 
 run_first_run_step "enable user systemd units" \
   bash "$OMARCHY_PATH/install/user/first-run/enable-user-units.sh"

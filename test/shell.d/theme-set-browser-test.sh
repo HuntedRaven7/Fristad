@@ -101,12 +101,11 @@ mkdir -p "$browser_bin"
 cat >"$browser_bin/ps" <<'FAKE'
 #!/bin/bash
 printf '%s\n' \
-  'chromium /usr/lib/chromium/chromium --type=renderer' \
-  'chrome /opt/google/chrome/chrome' \
+  'chrome /app/bin/chrome --type=renderer' \
   'brave /opt/brave-origin-bin/brave --profile' \
   'bash bash -c pgrep -f brave'
 FAKE
-for command in chromium google-chrome microsoft-edge-stable brave brave-origin; do
+for command in flatpak microsoft-edge-stable brave brave-origin; do
   printf '#!/bin/bash\nprintf "%%s\\n" "%s" >>"$REFRESH_LOG"\n' "$command" >"$browser_bin/$command"
 done
 # Only the stubs count as installed, so a real browser on the host, such as
@@ -114,6 +113,13 @@ done
 cat >"$browser_bin/omarchy-cmd-present" <<'FAKE'
 #!/bin/bash
 [[ -x ${BROWSER_BIN:?}/$1 ]]
+FAKE
+cat >"$browser_bin/flatpak" <<'FAKE'
+#!/bin/bash
+if [[ $1 == info ]]; then
+  exit 0
+fi
+printf 'flatpak %s\n' "$*" >>"$REFRESH_LOG"
 FAKE
 chmod +x "$browser_bin"/*
 
@@ -124,9 +130,9 @@ HOME="$TMPDIR" PATH="$browser_bin:$TMP_BIN:$ROOT/bin:$PATH" OMARCHY_PATH="$ROOT"
   bash "$ROOT/bin/omarchy-theme-set-browser" >/dev/null
 
 refreshed=$(sort "$refresh_log" | tr '\n' ' ')
-# Chrome running as plain google-chrome is refreshed through that name; Edge is
-# installed but not running; brave-origin matches on its binary path, and the
-# running "brave" process refreshes plain brave too.
-[[ $refreshed == "brave brave-origin chromium google-chrome " ]] ||
+# Flatpak Chrome refreshes through flatpak run; Edge is installed but not
+# running; brave-origin matches on its binary path, and the running "brave"
+# process refreshes plain brave too.
+[[ $refreshed == "brave brave-origin flatpak run com.google.Chrome --refresh-platform-policy --no-startup-window " ]] ||
   fail "setter refreshes exactly the running browsers (got: $refreshed)"
 pass "setter refreshes exactly the running browsers"
