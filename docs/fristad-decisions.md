@@ -25,7 +25,7 @@ The authoritative decisions log `workspace/fristad-hardfork/DECISIONS.md` is not
 - **Gems package scope (#6)**: Gems builds only what Arch does not offer (Fristad core packages and non-Arch recipes); stock Arch Hyprland/Quickshell builds are used, with no upstream patch set carried.
 - **Default apps (#4)**: Nautilus (`org.gnome.Nautilus.desktop`) is the file manager, Neovim the editor.
 - **Shell bar features (#10)**: all 44 converted first-party built-in components stay for v1.
-- **Themes and wallpapers (#10)**: carry all 24 upstream Omarchy themes; ship no wallpapers or background/intro/loop asset packages (palette-generated backgrounds only).
+- **Themes and wallpapers (#10)**: carry all 24 upstream Omarchy theme palettes; ship no upstream Omarchy wallpaper, intro or loop art and no videos. Wallpapers are a clean composite: original procedural art generated from each `colors.toml` (`scripts/generate-theme-wallpapers.py`) plus a small curated, pinned set of CC0/MIT procedural stills for rose-pine, tokyo-night and catppuccin (`themes/wallpapers/CREDITS.md`). All 24 `preview.png` files are regenerated with Fristad branding.
 - **Versioning and cadence (#12)**: own `0.x` → `1.0` numbering, tagged when-ready.
 - **Security contact (#11)**: GitHub private vulnerability reporting only; no dedicated security email for v1.
 - **Game Vibes Studio (#13)**: cut outright — studio server, launcher, bundled studio games, menu rows and tests removed with the agent layer.

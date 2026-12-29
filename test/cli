@@ -666,9 +666,10 @@ pass "headless theme set takes a dev-linked theme's stills from the package"
 # Without the package, the theme's background is drawn from its colors, even
 # beside a file that can't be a background.
 make_tmpdir NOBG_TMPDIR
-mkdir -p "$NOBG_TMPDIR/.config/fristad/backgrounds/tokyo-night"
+mkdir -p "$NOBG_TMPDIR/.config/fristad/backgrounds/tokyo-night" "$NOBG_TMPDIR/themes/tokyo-night"
+cp "$ROOT/themes/tokyo-night/colors.toml" "$NOBG_TMPDIR/themes/tokyo-night/"
 touch "$NOBG_TMPDIR/.config/fristad/backgrounds/tokyo-night/README.md"
-PATH="$ROOT/bin:$PATH" FRISTAD_PATH="$ROOT" HOME="$NOBG_TMPDIR" FRISTAD_PACKAGED_THEMES_PATH="$NOBG_TMPDIR/none" \
+PATH="$ROOT/bin:$PATH" FRISTAD_PATH="$NOBG_TMPDIR" HOME="$NOBG_TMPDIR" FRISTAD_PACKAGED_THEMES_PATH="$NOBG_TMPDIR/none" \
   FRISTAD_THEME_HEADLESS=1 "$ROOT/bin/fristad-theme-set" "Tokyo Night"
 background_path=$(readlink -f "$NOBG_TMPDIR/.local/state/fristad/current/background" 2>/dev/null || true)
 [[ $background_path == "$NOBG_TMPDIR/.local/state/fristad/current/theme/backgrounds/fristad.png" && -s $background_path ]] ||

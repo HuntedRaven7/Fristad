@@ -1,43 +1,46 @@
 # Theme and desktop asset license audit
 
-For the public v1 asset/trademark audit. The repository code is MIT-licensed
-(see `LICENSE`), but the imported image and video assets have no per-file
-license or attribution in this checkout.
+For the public v1 asset/trademark audit. Fristad's code is MIT-licensed (see
+`LICENSE`), and shipped visual assets are tracked in
+`themes/wallpapers/CREDITS.md` and each theme's `backgrounds/CREDITS.md`.
 
 ## Wallpapers, backgrounds, intros, loops
 
-No still wallpapers, looping videos, or intro videos ship in this repository.
-Upstream Omarchy ships them in three separate packages —
-`omarchy-themes-backgrounds`, `omarchy-themes-intros`, and
-`omarchy-themes-loops` — into `/usr/share/omarchy/themes/<name>/backgrounds/`.
-Their individual asset licenses are not documented here, so those packages are
-not in `install/fristad-base.packages`. All 24 upstream theme palettes are
-bundled; the theme engine still works without wallpaper assets:
-`fristad-theme-bg-generate` draws a gradient background with the mark in the
-theme's `accent` color for any theme that has no backgrounds.
+**Settled (2026-12-29): zero upstream Omarchy art, no videos.** None of
+`omarchy-themes-backgrounds`, `omarchy-themes-intros` or `omarchy-themes-loops`
+is vendored, and no intro/loop videos ship. All 24 upstream theme palettes
+remain, each with three original procedural stills generated solely from its
+`colors.toml` by `scripts/generate-theme-wallpapers.py` (MIT, Fristad).
 
-**Settled (2026-12-29):** carry the full Omarchy theme set, no wallpapers or
-background/intro/loop asset packages.
+A small curated set of clean-license procedural stills supplements three
+themes, pinned to exact commits with license texts under
+`themes/wallpapers/LICENSES/`:
+
+| Theme | Source | License | Files |
+|---|---|---|---|
+| rose-pine | `rose-pine/wallpapers` `generative/` | CC0 1.0 | `shape.png`, `maze.png` |
+| tokyo-night | `tokyo-night/wallpapers` `night/abstract/`, `storm/minimal/` | MIT | `lockscreen_00_2560x1440.png`, `stripes_00_2560x1440.png` |
+| catppuccin | `zhichaoh/catppuccin-wallpapers` `gradients/` | MIT | `blue_bkg5.png`, `magenta_blue.png` |
+
+Anime, manga, Minecraft, OS-logo and photography folders were excluded.
+Unlicensed collections (e.g. `bjarneo/pristine`) and MIT-over-scraped-art
+collections were rejected.
 
 ## Theme previews
 
-Every bundled theme in `themes/` carries a `preview.png` (2560x1440 PNG) from
-the upstream theme directories, including the 24 restored themes. None of these
-files contain embedded author, copyright, or license metadata, so they have no
-per-asset license record.
+All 24 `themes/*/preview.png` files are regenerated from Fristad's palette and
+name by `scripts/generate-theme-wallpapers.py`, replacing upstream's Omarchy
+screenshots (which showed `omarchy-theme-set` output, omarchy paths and the
+upstream username). Regenerate them after any palette change.
 
-**Uncertain / to verify before public release:** `themes/*/preview.png` (24
-files). Either regenerate them locally from each theme's `colors.toml` with our
-own tooling, or verify their licenses.
-
-## Other bundled raster assets
+## Other bundled raster assets (still to audit before public v1)
 
 - `default/plymouth/*.png` — boot splash, lock, entry, progress bar, shutdown
   icon and bullet; imported from upstream with no per-file license note.
 - `icons/*/preview.png` — previews for the bundled icon sets; no per-file
   license note.
-- `applications/icons/*.png` and `default/games/vibes/checkmate/scenes/*.webp`
-  — third-party brand/game artwork imported from upstream; not verified here.
+- `applications/icons/*.png` — third-party brand artwork imported from
+  upstream; not verified here.
 
-These are outside the theme engine but part of the same public v1 audit and
-should be replaced or documented with their licenses before release.
+These are outside the theme wallpaper composite but remain part of the public
+v1 asset audit and should be replaced or documented with their licenses.

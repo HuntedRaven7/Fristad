@@ -28,3 +28,4 @@ dropped-references | test/** | Omawrite | Test fixtures use historical app names
 omarchy-commands-paths | docs/theme-assets-audit.md | omarchy-themes-backgrounds | Nominative upstream package name in asset audit
 omarchy-commands-paths | docs/theme-assets-audit.md | omarchy-themes-intros | Nominative upstream package name in asset audit
 omarchy-commands-paths | docs/theme-assets-audit.md | omarchy-themes-loops | Nominative upstream package name in asset audit
+omarchy-commands-paths | docs/theme-assets-audit.md | omarchy-theme-set | Nominative description of the replaced upstream screenshot
