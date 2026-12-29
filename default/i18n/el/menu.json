@@ -56,8 +56,8 @@
   "learn.keybindings": {
     "label": "Συντομεύσεις"
   },
-  "learn.omarchy": {
-    "label": "Omarchy"
+  "learn.fristad": {
+    "label": "Fristad"
   },
   "learn.hyprland": {
     "label": "Hyprland"
@@ -931,8 +931,8 @@
   "remove.development.elixir.phoenix": {
     "label": "Phoenix"
   },
-  "update.omarchy": {
-    "label": "Omarchy"
+  "update.fristad": {
+    "label": "Fristad"
   },
   "update.channel": {
     "label": "Κανάλι"

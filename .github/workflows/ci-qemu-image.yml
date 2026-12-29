@@ -1,6 +1,6 @@
 name: Refresh CI QEMU image
 
-# Keeps ghcr.io/omacom/omarchy-ci-qemu:latest current with Arch's QEMU and
+# Keeps ghcr.io/huntedraven7/fristad-ci-qemu:latest current with Arch's QEMU and
 # openssh so .github/workflows/test.yml boots the test VM without running
 # pacman -Syu on every pull request.
 
@@ -37,8 +37,8 @@ jobs:
           persist-credentials: false
       - name: Build and smoke-test candidate image
         run: |
-          docker build -t omarchy-ci-qemu:candidate .github/ci-qemu
-          docker run --rm omarchy-ci-qemu:candidate bash -euo pipefail -c '
+          docker build -t fristad-ci-qemu:candidate .github/ci-qemu
+          docker run --rm fristad-ci-qemu:candidate bash -euo pipefail -c '
             qemu-system-x86_64 --version | head -n 1
             qemu-img --version | head -n 1
             ssh -V
@@ -59,8 +59,8 @@ jobs:
           persist-credentials: false
       - name: Build and smoke-test image
         run: |
-          docker build --pull --no-cache -t omarchy-ci-qemu:candidate .github/ci-qemu
-          docker run --rm omarchy-ci-qemu:candidate bash -euo pipefail -c '
+          docker build --pull --no-cache -t fristad-ci-qemu:candidate .github/ci-qemu
+          docker run --rm fristad-ci-qemu:candidate bash -euo pipefail -c '
             qemu-system-x86_64 --version | head -n 1
             qemu-img --version | head -n 1
             ssh -V
@@ -76,7 +76,7 @@ jobs:
           trap 'rm -rf "$DOCKER_CONFIG"' EXIT
           printf '%s' "$GH_TOKEN" | docker login ghcr.io --username "$GH_ACTOR" --password-stdin
           version="$REGISTRY_IMAGE:run-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
-          docker tag omarchy-ci-qemu:candidate "$version"
+          docker tag fristad-ci-qemu:candidate "$version"
           docker push "$version"
           # GHCR creates new packages private. Warn loudly until it is flipped
           # public so fork PRs can pull it too; test.yml falls back until then.
@@ -85,7 +85,7 @@ jobs:
             echo "::warning::Make the huntedraven7/fristad-ci-qemu GHCR package public so fork PRs can pull it without falling back to pacman."
           fi
           rm -rf "$anonymous_config"
-          docker tag omarchy-ci-qemu:candidate "$REGISTRY_IMAGE:latest"
+          docker tag fristad-ci-qemu:candidate "$REGISTRY_IMAGE:latest"
           docker push "$REGISTRY_IMAGE:latest"
           digest=$(docker image inspect "$version" --format '{{index .RepoDigests 0}}')
           printf '### CI QEMU image\n\nImage: `%s`\n' "$digest" >>"$GITHUB_STEP_SUMMARY"

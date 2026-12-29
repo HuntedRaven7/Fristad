@@ -6,7 +6,7 @@ Files (Folio) යනු චිත්‍රකමය ගොනු කළමනා
 
 USB stick එකක් හෝ SD card එකක් plug කළ විට එය ස්වයංක්‍රීයව mount වේ, එබැවින් එය sidebar එකේ සරලවම දිස් වේ. ඊට වඩා සංකීර්ණ දේවල් සඳහා — drive එකක් format කිරීම, SMART health පරීක්ෂා කිරීම, partitions සෑදීම — app launcher එකෙන් (`Super + Space`) _Disks_ launch කරන්න.
 
-ඇතැම් encrypted drive එකක් plug කළ විට එහි password එක ඉල්ලයි. එකක් තනිවම unlock වීමට, `sudo cryptsetup luksAddKey /dev/sdX1 <keyfile>` සමඟ එයට keyfile එකක් එක් කර, එම keyfile එක `~/.config/omarchy/drive-keys/<UUID>` හි තබන්න, encrypted partition එක සඳහා `lsblk -dno UUID /dev/sdX1` මුද්‍රණය කරන UUID එකෙන් එය නම් කර, ඔබෙන් පමණක් කියවිය හැකි පරිදි (`chmod 600`) තබන්න. එම keyfile එක අතුරුදහන් නම් හෝ ප්‍රතික්ෂේප වුවහොත්, සාමාන්‍ය පරිදි ඔබෙන් password එක ඉල්ලනු ලැබේ.
+ඇතැම් encrypted drive එකක් plug කළ විට එහි password එක ඉල්ලයි. එකක් තනිවම unlock වීමට, `sudo cryptsetup luksAddKey /dev/sdX1 <keyfile>` සමඟ එයට keyfile එකක් එක් කර, එම keyfile එක `~/.config/fristad/drive-keys/<UUID>` හි තබන්න, encrypted partition එක සඳහා `lsblk -dno UUID /dev/sdX1` මුද්‍රණය කරන UUID එකෙන් එය නම් කර, ඔබෙන් පමණක් කියවිය හැකි පරිදි (`chmod 600`) තබන්න. එම keyfile එක අතුරුදහන් නම් හෝ ප්‍රතික්ෂේප වුවහොත්, සාමාන්‍ය පරිදි ඔබෙන් password එක ඉල්ලනු ලැබේ.
 
 Double-click කිරීම sensible defaults අනුගමනය කරයි: pictures, videos සහ music Omaview හි විවෘත වේ, PDFs Document Viewer හි විවෘත වේ, Markdown Omawrite හි විවෘත වේ, සහ plain text ඔබේ editor එකේ විවෘත වේ, ඔබ _Setup > Defaults > Editor_ යටතේ වෙනත් එකක් තෝරන්නේ නැත්නම් Plain හි විවෘත වේ.
 
@@ -22,11 +22,11 @@ Obsidian සියලු අරමුණු සඳහා නොමිලේය, 
 
 Obsidian විසින් iOS සහ Android හි mobile apps සමඟ [syncing සඳහා commercial add-on එකක්](https://obsidian.md/sync) ද ලබා දෙයි. (https://obsidian.md/pricing).
 
-ඔබ Obsidian ආරම්භ කරන්නේ `Super + Shift + O` සමඟිනි. theme syncing භාවිතා කිරීමට, ඔබට settings යටතේ `Omarchy` theme එක තෝරා ගත යුතුය.
+ඔබ Obsidian ආරම්භ කරන්නේ `Super + Shift + O` සමඟිනි. theme syncing භාවිතා කිරීමට, ඔබට settings යටතේ `Fristad` theme එක තෝරා ගත යුතුය.
 
 ## Omawrite
 
-[Omawrite](https://github.com/omacom-io/omawrite) යනු Omarchy හිම ඉතා සරල Markdown writing app එකයි. vaults නැත, plugins නැත, ඔබ සහ වචන පමණි.
+[Omawrite](https://github.com/omacom-io/omawrite) යනු Fristad හිම ඉතා සරල Markdown writing app එකයි. vaults නැත, plugins නැත, ඔබ සහ වචන පමණි.
 
 ඔබ Omawrite ආරම්භ කරන්නේ `Super + Shift + W` සමඟිනි.
 
@@ -46,18 +46,18 @@ Obsidian විසින් iOS සහ Android හි mobile apps සමඟ [syn
 
 [LocalSend](https://localsend.org/) මඟින් ඔබට app එක run වන එකම network එකේ ඇති අනෙකුත් devices වෙත ගොනු යැවීමට ඉඩ දෙයි, Apple හි AirDrop වැනිය. කෙසේ වෙතත්, එය cross-platform ය, එබැවින් ඔබට Windows, macOS, Android, iOS, සහ ඇත්ත වශයෙන්ම Linux වෙත සහ ඒවායින් ගොනු යැවිය හැක.
 
-ඔබට Share menu එක `Super + Ctrl + S` මත හෝ Omarchy menu එකේ _Trigger > Share_ යටතේ විවෘත කළ හැක. එය ඔබට options හතරක් දෙයි:
+ඔබට Share menu එක `Super + Ctrl + S` මත හෝ Fristad menu එකේ _Trigger > Share_ යටතේ විවෘත කළ හැක. එය ඔබට options හතරක් දෙයි:
 
 - **Clipboard** ඔබ copy කළ ඕනෑම දෙයක් text file එකක් ලෙස යවයි. ඔබටම email නොකර link එකක් හෝ snippet එකක් ඔබේ phone එකට ලබා ගැනීමට විශිෂ්ටයි.
 - **File** file picker එකක් විවෘත කරයි, එහිදී ඔබට එකවර කිහිපයක් select කළ හැක.
 - **Folder** සම්පූර්ණ directory එකක් යවයි.
 - **Receive** LocalSend නිසි පරිදි විවෘත කරයි, එවිට තවත් device එකකට ඔබට යමක් යැවිය හැක.
 
-එම දෙයම terminal එකෙන් `omarchy share clipboard`, `omarchy share file [path]`, සහ `omarchy share folder [path]` සමඟ ක්‍රියා කරයි. path එක අත්හරින්න, ඔබට picker එක ලැබේ.
+එම දෙයම terminal එකෙන් `fristad share clipboard`, `fristad share file [path]`, සහ `fristad share folder [path]` සමඟ ක්‍රියා කරයි. path එක අත්හරින්න, ඔබට picker එක ලැබේ.
 
 ඔබට file manager එකෙන් සෘජුවම යැවිය හැක: Files හි ඕනෑම selection එකක් මත right-click කර LocalSend සමඟ එය share කරන්න.
 
-Omarchy හි firewall එක LocalSend හි port එක හැර default වශයෙන් වසා ඇත, එබැවින් මෙය fresh install එකක කිසිම සැකසුමක් නැතිව ක්‍රියා කරයි. [ආරක්ෂාව](48-security.md) බලන්න.
+Fristad හි firewall එක LocalSend හි port එක හැර default වශයෙන් වසා ඇත, එබැවින් මෙය fresh install එකක කිසිම සැකසුමක් නැතිව ක්‍රියා කරයි. [ආරක්ෂාව](48-security.md) බලන්න.
 
 ## LibreOffice
 
@@ -67,25 +67,25 @@ Omarchy හි firewall එක LocalSend හි port එක හැර default �
 
 ## Hype
 
-[Hype](https://github.com/omacom/hype) යනු Omarchy හිම ඉතා සරල presentation app එකයි. ඔබේ deck එක යනු එහි images සහ videos එය අසල ඇති තනි Markdown file එකකි: live preview එකක් යටින් එක් එක් slide එක ලියන්න, slides පිළිවෙළට drag කරන්න, ඉන්පසු fullscreen present කරන්න හෝ PDF සහ PowerPoint වෙත export කරන්න. එය ඔබේ Omarchy theme එක පවා ලබා ගනී.
+[Hype](https://github.com/omacom/hype) යනු Fristad හිම ඉතා සරල presentation app එකයි. ඔබේ deck එක යනු එහි images සහ videos එය අසල ඇති තනි Markdown file එකකි: live preview එකක් යටින් එක් එක් slide එක ලියන්න, slides පිළිවෙළට drag කරන්න, ඉන්පසු fullscreen present කරන්න හෝ PDF සහ PowerPoint වෙත export කරන්න. එය ඔබේ Fristad theme එක පවා ලබා ගනී.
 
 ඔබ Hype ආරම්භ කරන්නේ application launcher එක හරහාය (`Super + Space`). සෑම shortcut එකක්ම බැලීමට එහි ඇතුළත `?` ඔබන්න.
 
 ## Signed
 
-[Signed](https://github.com/omacom/signed) යනු PDFs අත්සන් කිරීමට සහ ඒවා පිරවීමට Omarchy හිම ඉතා සරල ක්‍රමයයි. ඔබ සුරකින ලද signature එක, text එක සහ අද දිනය පිටුවක ඕනෑම තැනක තබන්න, ඉන්පසු original එක අසල signed copy එකක් save කරන්න. කෙසේ දැයි සඳහා [PDFs පුරවා ගැනීම](27-filling-out-pdfs.md) බලන්න.
+[Signed](https://github.com/omacom/signed) යනු PDFs අත්සන් කිරීමට සහ ඒවා පිරවීමට Fristad හිම ඉතා සරල ක්‍රමයයි. ඔබ සුරකින ලද signature එක, text එක සහ අද දිනය පිටුවක ඕනෑම තැනක තබන්න, ඉන්පසු original එක අසල signed copy එකක් save කරන්න. කෙසේ දැයි සඳහා [PDFs පුරවා ගැනීම](27-filling-out-pdfs.md) බලන්න.
 
 ඔබ Signed ආරම්භ කරන්නේ application launcher එක හරහාය (`Super + Space`), නැතහොත් file manager එකෙන් එය සමඟ PDF එකක් විවෘත කරන්න.
 
 ## Game Vibes
 
-application launcher එකේ (`Super + Space`) ඇති Game Vibes යනු Omarchy හි කුඩා games වාසය කරන ස්ථානයයි: Checkmate, මිතුරෙකුට හෝ built-in opponent කෙනෙකුට එරෙහිව 3D chess game එකක්; Cards, Klondike solitaire; Death Wish, spikes සහ saws පිරුණු කාමර දහයක pixel-precise platformer එකක්; සහ Neon Swarm, arcade shooter එකක්. සෑම එකක්ම ඔබේ theme එක අනුගමනය කරන තනි web page එකකි. arrows සහ `Enter` සමඟ එකක් තෝරන්න, සහ game එකක title screen එකෙන් `Esc` සමඟ හෝ එය paused අතරතුර `Q` සමඟ list එකට නැවත එන්න. එය full screen විවෘත වේ: `Super + F` එය window එකක් බවට පත් කරයි, සහ `Super + W` එය වසයි.
+application launcher එකේ (`Super + Space`) ඇති Game Vibes යනු Fristad හි කුඩා games වාසය කරන ස්ථානයයි: Checkmate, මිතුරෙකුට හෝ built-in opponent කෙනෙකුට එරෙහිව 3D chess game එකක්; Cards, Klondike solitaire; Death Wish, spikes සහ saws පිරුණු කාමර දහයක pixel-precise platformer එකක්; සහ Neon Swarm, arcade shooter එකක්. සෑම එකක්ම ඔබේ theme එක අනුගමනය කරන තනි web page එකකි. arrows සහ `Enter` සමඟ එකක් තෝරන්න, සහ game එකක title screen එකෙන් `Esc` සමඟ හෝ එය paused අතරතුර `Q` සමඟ list එකට නැවත එන්න. එය full screen විවෘත වේ: `Super + F` එය window එකක් බවට පත් කරයි, සහ `Super + W` එය වසයි.
 
-ඔබ agent කෙනෙකු සමඟ සාදන games ද මෙහි දිස් වේ: agents panel එකේ _Make something cool → Game_ තෝරා එකක් විස්තර කරන්න, නැතහොත් දැනට වැඩ කරමින් සිටීමට Game Vibes හි දැනටමත් ඇති game එකක් නම් කරන්න. agent එය `~/Games/vibes` වෙත copy කරයි, එහිදී එය වෙනස් කිරීමට ඔබගේ වේ, සහ එය අවසන් වූ විට එය විවෘත කරයි. ඔබට එම copy එක `omarchy games vibes copy <game>` සමඟ ඔබම සාදා ගත හැක. වෙනත් කෙනෙකු share කරන game එකක් theme එකක් මෙන් install වේ: _Install > Gaming > Game Vibes_ තෝරා එහි git address එක paste කරන්න, නැතහොත් `omarchy games vibes install <git-repo-url>` run කරන්න. _Remove > Gaming_ එකක් නැවත ඉවත් කරයි, සහ _Update > Game Vibes Games_ නව versions ලබා ගනී. Games three.js web එකෙන් load කරයි, එබැවින් ඒවා ආරම්භ වීමට connection එකක් අවශ්‍ය වේ.
+ඔබ agent කෙනෙකු සමඟ සාදන games ද මෙහි දිස් වේ: agents panel එකේ _Make something cool → Game_ තෝරා එකක් විස්තර කරන්න, නැතහොත් දැනට වැඩ කරමින් සිටීමට Game Vibes හි දැනටමත් ඇති game එකක් නම් කරන්න. agent එය `~/Games/vibes` වෙත copy කරයි, එහිදී එය වෙනස් කිරීමට ඔබගේ වේ, සහ එය අවසන් වූ විට එය විවෘත කරයි. ඔබට එම copy එක `fristad games vibes copy <game>` සමඟ ඔබම සාදා ගත හැක. වෙනත් කෙනෙකු share කරන game එකක් theme එකක් මෙන් install වේ: _Install > Gaming > Game Vibes_ තෝරා එහි git address එක paste කරන්න, නැතහොත් `fristad games vibes install <git-repo-url>` run කරන්න. _Remove > Gaming_ එකක් නැවත ඉවත් කරයි, සහ _Update > Game Vibes Games_ නව versions ලබා ගනී. Games three.js web එකෙන් load කරයි, එබැවින් ඒවා ආරම්භ වීමට connection එකක් අවශ්‍ය වේ.
 
 ## Omacalc
 
-[Omacalc](https://github.com/omacom-io/omacalc) යනු floating window එකක විවෘත වන Omarchy හිම ඉතා සරල calculator එකයි.
+[Omacalc](https://github.com/omacom-io/omacalc) යනු floating window එකක විවෘත වන Fristad හිම ඉතා සරල calculator එකයි.
 
 ඔබ Omacalc ආරම්භ කරන්නේ `Super + Shift + Q` සමඟිනි (නැතහොත් ඔබේ keyboard එකේ එකක් ඇත්නම් calculator key එක සමඟිනි).
 
@@ -93,11 +93,11 @@ application launcher එකේ (`Super + Space`) ඇති Game Vibes යනු 
 
 [Signal](https://signal.org/) යනු E2E encrypted messaging හි පුරෝගාමියා වන අතර, විශාල tech conglomerates එකක් හරහා යාමට කැමති නැති ඕනෑම කෙනෙකුට විශිෂ්ට communication option එකකි.
 
-ඔබ Signal ආරම්භ කරන්නේ `Super + Shift + G` සමඟිනි. එය base install එකේ කොටසක් නොවේ, එබැවින් ඔබ පළමු වරට එය එබූ විට, Omarchy එය ඔබට install කිරීමට ඉදිරිපත් වේ (එය Omarchy menu එකේ _Install > Service_ යටතේ ද ඇත).
+ඔබ Signal ආරම්භ කරන්නේ `Super + Shift + G` සමඟිනි. එය base install එකේ කොටසක් නොවේ, එබැවින් ඔබ පළමු වරට එය එබූ විට, Fristad එය ඔබට install කිරීමට ඉදිරිපත් වේ (එය Fristad menu එකේ _Install > Service_ යටතේ ද ඇත).
 
 ## Omaview
 
-[Omaview](https://github.com/omacom/omaview) යනු Omarchy හිම ඉතා සරල picture viewer සහ media player එකයි: ඔබේ photos, videos සහ music සඳහා එක් window එකක්. photo එකක් විවෘත කරන්න, arrow keys එහි folder එකේ ඉතිරි කොටස හරහා ගමන් කරයි, `N` සහ `P` ඕනෑම දෙයක් සඳහා එය කරයි, සහ `Ctrl + M` මුළු folder එකම grid එකක් ලෙස පෙන්වයි. එය HEIC, AVIF සහ JPEG XL photos ද පෙන්වයි, සහ දිග ඕනෑම දෙයක ඔබ නතර කළ තැනින් නැවත ආරම්භ කරයි.
+[Omaview](https://github.com/omacom/omaview) යනු Fristad හිම ඉතා සරල picture viewer සහ media player එකයි: ඔබේ photos, videos සහ music සඳහා එක් window එකක්. photo එකක් විවෘත කරන්න, arrow keys එහි folder එකේ ඉතිරි කොටස හරහා ගමන් කරයි, `N` සහ `P` ඕනෑම දෙයක් සඳහා එය කරයි, සහ `Ctrl + M` මුළු folder එකම grid එකක් ලෙස පෙන්වයි. එය HEIC, AVIF සහ JPEG XL photos ද පෙන්වයි, සහ දිග ඕනෑම දෙයක ඔබ නතර කළ තැනින් නැවත ආරම්භ කරයි.
 
 fullscreen සඳහා `F` ඔබන්න, Omasnap හි picture එකක් edit කිරීමට හෝ Omacut හි video එකක් trim කිරීමට `E` ඔබන්න, picture එකක් print කිරීමට `Ctrl + P` ඔබන්න, සහ ගොනුවක් Trash වෙත ගෙන යාමට `Delete` ඔබන්න (`Ctrl + Z` එය ආපසු ගෙන එයි). සෑම shortcut එකක්ම බැලීමට එහි ඇතුළත `?` ඔබන්න.
 
@@ -105,13 +105,13 @@ fullscreen සඳහා `F` ඔබන්න, Omasnap හි picture එකක්
 
 ## Omacut
 
-[Omacut](https://github.com/omacom-io/omacut) යනු Omarchy හිම ඉතා සරල video trimmer එකයි. ඔබට අවශ්‍ය වන්නේ clip එකක ආරම්භය සහ අවසානය කපා දැමීම පමණක් නම්, එය සම්පූර්ණ video editor එකක් දියත් කිරීමට වඩා හොඳය.
+[Omacut](https://github.com/omacom-io/omacut) යනු Fristad හිම ඉතා සරල video trimmer එකයි. ඔබට අවශ්‍ය වන්නේ clip එකක ආරම්භය සහ අවසානය කපා දැමීම පමණක් නම්, එය සම්පූර්ණ video editor එකක් දියත් කිරීමට වඩා හොඳය.
 
 ඔබ Omacut ආරම්භ කරන්නේ application launcher එක හරහාය (`Super + Space`).
 
 ## Monologue
 
-[Monologue](https://github.com/omacom/monologue) යනු Omarchy හිම ඉතා සරල webcam recorder එකයි. ඔබේ camera එක සහ microphone එක එක් වරක් තෝරන්න, ඉන්පසු record කිරීමට `Space` ඔබන්න, සහ එම take එකම pause කිරීමට සහ resume කිරීමට නැවත ඔබන්න. එය සැමවිටම ඔබේ camera එකේ ඉහළම resolution එකෙන් record කරයි, ඔබ ආරම්භ කිරීමට පෙර ඔබේ levels පරීක්ෂා කළ හැකි වන පරිදි live microphone meter එකක් සමඟිනි.
+[Monologue](https://github.com/omacom/monologue) යනු Fristad හිම ඉතා සරල webcam recorder එකයි. ඔබේ camera එක සහ microphone එක එක් වරක් තෝරන්න, ඉන්පසු record කිරීමට `Space` ඔබන්න, සහ එම take එකම pause කිරීමට සහ resume කිරීමට නැවත ඔබන්න. එය සැමවිටම ඔබේ camera එකේ ඉහළම resolution එකෙන් record කරයි, ඔබ ආරම්භ කිරීමට පෙර ඔබේ levels පරීක්ෂා කළ හැකි වන පරිදි live microphone meter එකක් සමඟිනි.
 
 take එක නවත්වන්න, එය built-in editor එකක වහාම විවෘත වේ. clip එකක් split කිරීමට එය මත double-click කරන්න, එක් එක් piece එක trim කිරීමට handles drag කරන්න, සහ ඔබට අවශ්‍ය නැති කොටස් ඉවත් කරන්න. ඉන්පසු එය MP4 එකක් ලෙස save කරන්න. ඔබ එය discard කරන තෙක් ඔබේ original recording එක තබා ගනී, එබැවින් ඔබට සැමවිටම ආපසු පැමිණ එය වෙනස් ලෙස cut කළ හැක.
 

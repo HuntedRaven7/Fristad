@@ -1,12 +1,11 @@
 # Teemat
 
-Omarchyn mukana tulee kaksikymmentäkolme kaunista teemaa. Voit valita niiden välillä Omarchy-valikon kohdasta _Ulkoasu > Teema_ (`Super + Space`) tai siirtyä suoraan teeman valitsimeen näppäinyhdistelmällä `Super + Ctrl + T`.
+Fristadn mukana tulee kaksikymmentäkolme kaunista teemaa. Voit valita niiden välillä Fristad-valikon kohdasta _Ulkoasu > Teema_ (`Super + Space`) tai siirtyä suoraan teeman valitsimeen näppäinyhdistelmällä `Super + Ctrl + T`.
 
-Jokainen teema tyylittelee työpöydän, terminaalin, neovimin, aktiviteettinäytön (btop), selaimesi (Chrome, Chromium, Edge tai Brave) ja koko Omarchy-kuoren: yläpalkin, valikon, ilmoitukset, OSD:n ja lukitusnäytön. (Obsidianissa sinun on valittava Omarchy-teema manuaalisesti sovelluksen sisältä kohdasta _Ulkoasu > Teemat_).
+Jokainen teema tyylittelee työpöydän, terminaalin, neovimin, aktiviteettinäytön (btop), selaimesi (Chrome, Chromium, Edge tai Brave) ja koko Fristad-kuoren: yläpalkin, valikon, ilmoitukset, OSD:n ja lukitusnäytön. (Obsidianissa sinun on valittava Fristad-teema manuaalisesti sovelluksen sisältä kohdasta _Ulkoasu > Teemat_).
 
 Teemoissa on joukko taustakuvia, joista voit valita näppäinyhdistelmällä `Super + Ctrl + W`.
 
-Löydät vielä enemmän teemoja [lisäteemojen sivulta](https://omarchy.org/themes/) tai voit jopa [tehdä oman teemasi](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Sovelluskäynnistimen ja telakan kuvakkeet piirretään teemasi väreillä, jote
 - _Arcade_ piirtää samat sovellukset 8-bittisenä pikselitaiteena, kuten vanha pelikonsoli tekisi.
 - _Original_ näyttää jokaisen sovelluksen kuvakkeella, jonka sen tekijä on sille antanut.
 
-Voit asentaa jonkun toisen tekemän kuvakejoukon kohdasta _Asenna > Tyyli > Kuvakkeet_ (tai komennolla `omarchy icons install <git url>`), ja poistaa sen uudelleen kohdasta _Poista > Kuvakkeet_. _Päivitä > Lisäkuvakkeet_ hakee asentamiesi joukkojen uusimman version.
+Voit asentaa jonkun toisen tekemän kuvakejoukon kohdasta _Asenna > Tyyli > Kuvakkeet_ (tai komennolla `fristad icons install <git url>`), ja poistaa sen uudelleen kohdasta _Poista > Kuvakkeet_. _Päivitä > Lisäkuvakkeet_ hakee asentamiesi joukkojen uusimman version.
 
-Tee oma joukkosi laittamalla kuvakkeesi hakemistoon `~/.config/omarchy/icons/<name>/`, yksi tiedosto sovellusta kohden, nimettyinä sovelluksen `.desktop`-tiedoston `Icon=`-rivin mukaan. `.svg`-päätteinen tiedosto näytetään sellaisenaan. `.svg.tpl`-päätteinen tiedosto piirretään teeman väreillä: kirjoita `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` tai `{{ icon_shadow }}` kohtaan, johon väri kuuluu. Oletusjoukko hakemistossa `/usr/share/omarchy/icons/papercraft/` on hyvä lähtökohta. Lisää `preview.png` näyttääksesi joukkosi valitsimessa; ilman sitä Omarchy piirtää esikatselun kuvakkeistasi. Jos haluat muuttaa oletusjoukon yksittäistä kuvaketta, laita oma versiosi hakemistoon `~/.config/omarchy/icons/papercraft/`.
+Tee oma joukkosi laittamalla kuvakkeesi hakemistoon `~/.config/fristad/icons/<name>/`, yksi tiedosto sovellusta kohden, nimettyinä sovelluksen `.desktop`-tiedoston `Icon=`-rivin mukaan. `.svg`-päätteinen tiedosto näytetään sellaisenaan. `.svg.tpl`-päätteinen tiedosto piirretään teeman väreillä: kirjoita `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` tai `{{ icon_shadow }}` kohtaan, johon väri kuuluu. Oletusjoukko hakemistossa `/usr/share/fristad/icons/papercraft/` on hyvä lähtökohta. Lisää `preview.png` näyttääksesi joukkosi valitsimessa; ilman sitä Fristad piirtää esikatselun kuvakkeistasi. Jos haluat muuttaa oletusjoukon yksittäistä kuvaketta, laita oma versiosi hakemistoon `~/.config/fristad/icons/papercraft/`.
 
 ### Käynnistys ja kirjautuminen
 
-Näyttö, joka kysyy aseman salasanaa tietokoneen käynnistyessä, ja kirjautumisnäyttö seuraavat myös teemaa. Joka kerta kun vaihdat teemaa, ne saavat sen taustan, tekstin, korostusvärin ja punaiset värit, joten erillistä lukituksen avaamisen ulkoasua ei tarvitse valita. Apple Silicon -Maceilla aseman salasanaa kysyvä näyttö säilyttää Omarchyn oletusulkoasun teemasta riippumatta.
+Näyttö, joka kysyy aseman salasanaa tietokoneen käynnistyessä, ja kirjautumisnäyttö seuraavat myös teemaa. Joka kerta kun vaihdat teemaa, ne saavat sen taustan, tekstin, korostusvärin ja punaiset värit, joten erillistä lukituksen avaamisen ulkoasua ei tarvitse valita. Apple Silicon -Maceilla aseman salasanaa kysyvä näyttö säilyttää Fristadn oletusulkoasun teemasta riippumatta.

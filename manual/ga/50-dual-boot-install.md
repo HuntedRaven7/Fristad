@@ -1,6 +1,6 @@
 # Suiteáil Tosaithe Dúbailte
 
-Tá tú in ann Omarchy a shuiteáil ar dheighilt aonair taobh le Windows nó le suiteálacha eile.
+Tá tú in ann Fristad a shuiteáil ar dheighilt aonair taobh le Windows nó le suiteálacha eile.
 
 Tagann criptiú LUKS leis an modh suiteála seo don deighilt de réir réamhshocraithe fós, mar sin níl sé éagsúil go bunúsach le diosca iomlán agus ní theastaíonn uaidh ach spás saor a bheith ar fáil ar an diosca.
 
@@ -14,17 +14,17 @@ Má úsáideann Windows BitLocker, [múch é](#bitlocker) ar dtús. Ansin clice�
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Iontráil an méid ar mhaith leat an toirt a laghdú faoi. Tabhair faoi deara gurb é seo méid do shuiteála Omarchy amach anseo, deighilt an tosaithe san áireamh.
+ Iontráil an méid ar mhaith leat an toirt a laghdú faoi. Tabhair faoi deara gurb é seo méid do shuiteála Fristad amach anseo, deighilt an tosaithe san áireamh.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Nuair a bheidh tú críochnaithe, ba chóir duit rud éigin mar seo a fheiceáil, áit ar sa chuid 50GB a shuiteálfaimid Omarchy sa sampla seo.
+Nuair a bheidh tú críochnaithe, ba chóir duit rud éigin mar seo a fheiceáil, áit ar sa chuid 50GB a shuiteálfaimid Fristad sa sampla seo.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Omarchy a Shuiteáil
+## Fristad a Shuiteáil
 
-Tá próiseas suiteála Omarchy mar an gcéanna go bunúsach leis an ngnáthcheann. Tar éis duit do dhiosca a roghnú, tabharfar an rogha **Suiteáil i spás saor** duit. Roghnaigh an rogha sin chun an diosca iomlán a scriosadh a chosc.
+Tá próiseas suiteála Fristad mar an gcéanna go bunúsach leis an ngnáthcheann. Tar éis duit do dhiosca a roghnú, tabharfar an rogha **Suiteáil i spás saor** duit. Roghnaigh an rogha sin chun an diosca iomlán a scriosadh a chosc.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Deimhnigh go bhfuil cuma mhaith ar gach rud agus fan go mbeidh an tsuiteáil cr�
 
 ## Do chóras oibriúcháin a roghnú ag am tosaithe
 
-Rith `omarchy-boot-backend` chun a fheiceáil cén roghchlár tosaithe atá agat:
+Rith `fristad-boot-backend` chun a fheiceáil cén roghchlár tosaithe atá agat:
 
 - **`systemd-boot`:** Taispeántar Windows sa roghchlár leis féin. Mura dtaispeántar an roghchlár, coinnigh `Space` síos agus an ríomhaire ag tosú. Mura liostaítear Windows, roghnaigh Windows Boot Manager ó roghchlár tosaithe do ríomhaire féin ina áit sin.
 - **`limine`:** Rith `limine-scan` chun Windows a chur leis an roghchlár. Brúigh eochair ar bith chomh luath agus a thosaíonn Limine chun an roghchlár a oscailt.
@@ -48,4 +48,4 @@ Má chasann tú BitLocker ar ais ar siúl níos déanaí, [cuir ar fionraí é](
 
 ## Windows a Athshuiteáil
 
-Má tháinig an ríomhaire seo le Windows, tá a eochair táirge stóráilte sa bhuanearraí. Rith `omarchy windows key` chun í a phriontáil, ionas gur féidir leat Windows a ghníomhachtú arís má athshuiteálann tú ar an meaisín seo arís riamh é.
+Má tháinig an ríomhaire seo le Windows, tá a eochair táirge stóráilte sa bhuanearraí. Rith `fristad windows key` chun í a phriontáil, ionas gur féidir leat Windows a ghníomhachtú arís má athshuiteálann tú ar an meaisín seo arís riamh é.

@@ -1,14 +1,14 @@
 # शीर्ष पट्टी
 
-आपकी स्क्रीन के शीर्ष पर लगी पट्टी Omarchy बार है। यह कोई ऊपर से जोड़ी गई status bar नहीं है, बल्कि Omarchy shell का हिस्सा है, वही एकल, लंबे समय तक चलने वाली Quickshell प्रक्रिया जो menu, notifications, OSD popups और lock screen भी बनाती है। इसी कारण यह बाकी सब चीज़ों के साथ बिल्कुल सटीक theme होती है और इसी कारण कोई panel किसी नए app को spawn करने के बजाय तुरंत खुल जाता है।
+आपकी स्क्रीन के शीर्ष पर लगी पट्टी Fristad बार है। यह कोई ऊपर से जोड़ी गई status bar नहीं है, बल्कि Fristad shell का हिस्सा है, वही एकल, लंबे समय तक चलने वाली Quickshell प्रक्रिया जो menu, notifications, OSD popups और lock screen भी बनाती है। इसी कारण यह बाकी सब चीज़ों के साथ बिल्कुल सटीक theme होती है और इसी कारण कोई panel किसी नए app को spawn करने के बजाय तुरंत खुल जाता है।
 
 यह desktop का वह एकमात्र हिस्सा भी है जो हमेशा स्क्रीन पर रहता है, इसलिए यह जानना सार्थक है कि वे सभी छोटे-छोटे glyphs क्या करते हैं।
 
 ## डिफ़ॉल्ट रूप से इस पर क्या होता है
 
-बार के तीन खंड हैं। बाईं ओर Omarchy logo (menu launcher) और workspace indicators बैठे हैं। केंद्र में आपको status indicators, clock, Elsewhen (एक world clock), weather और एक Omarchy update badge मिलता है। दाईं ओर: system tray, keyboard layout (जब एक से अधिक layout या input method configured हो), agents, bluetooth, network, audio, display और power।
+बार के तीन खंड हैं। बाईं ओर Fristad logo (menu launcher) और workspace indicators बैठे हैं। केंद्र में आपको status indicators, clock, Elsewhen (एक world clock), weather और एक Fristad update badge मिलता है। दाईं ओर: system tray, keyboard layout (जब एक से अधिक layout या input method configured हो), agents, bluetooth, network, audio, display और power।
 
-इनमें से कुछ तभी दिखाई देते हैं जब उनके पास कहने के लिए कुछ हो। keyboard layout तभी दिखाई देता है जब आपने एक से अधिक layout या input method configured किया हो। update badge तभी दिखाई देता है जब कोई Omarchy update प्रतीक्षारत हो।
+इनमें से कुछ तभी दिखाई देते हैं जब उनके पास कहने के लिए कुछ हो। keyboard layout तभी दिखाई देता है जब आपने एक से अधिक layout या input method configured किया हो। update badge तभी दिखाई देता है जब कोई Fristad update प्रतीक्षारत हो।
 
 ## इधर-उधर क्लिक करना
 
@@ -16,7 +16,7 @@
 
 | विजेट | बायाँ | दायाँ | मध्य / scroll |
 | --- | --- | --- | --- |
-| Menu | Omarchy menu | नया terminal | — |
+| Menu | Fristad menu | नया terminal | — |
 | Workspaces | उस workspace को इस monitor पर focus करें | — | Scroll: अगला/पिछला workspace |
 | Clock | Calendar popup | label format को cycle करें | मध्य: timezone picker |
 | World clock | World clock panel | रीफ़्रेश करें | मध्य: रीफ़्रेश करें |
@@ -30,7 +30,7 @@
 | Media | Play/pause | Cover-art popup | मध्य: अगला · scroll: पिछला/अगला |
 | Agents | Agents panel | अपना agent launch करें | मध्य: usage रीफ़्रेश करें |
 | Tray | drawer को प्रकट करने के लिए hover करें | प्रबंधित करने के लिए chevron पर दायाँ क्लिक करें | — |
-| Omarchy update | update चलाएँ | — | — |
+| Fristad update | update चलाएँ | — | — |
 
 उस तालिका की हर चीज़ आपकी बार पर शुरू से मौजूद नहीं है। media विजेट (MPRIS now-playing, एक scrolling track और artist के साथ) और microphone विजेट दोनों ही built in हैं लेकिन डिफ़ॉल्ट रूप से बंद हैं — यदि आप उन्हें चाहते हैं तो उन्हें जोड़ लें, जैसा नीचे बताया गया है।
 
@@ -68,7 +68,7 @@
 
 बार पर दो और विजेट तभी दिखाई देते हैं जब आप **Install → Service** से मिलती-जुलती सेवा install कर लें, और दोनों के बारे में जानना सार्थक है क्योंकि वे status बताने से कहीं अधिक करते हैं।
 
-**Tailscale** panel tailnet को connect और disconnect करता है, accounts के बीच बदलता है, और एक exit node चुनता है (आपकी अपनी machines और Mullvad regions दोनों उस सूची में दिखाई देते हैं)। यह आपकी machines को browse भी करता है — और किसी एक को चुने होने पर, `s` उसके पास Taildrop के माध्यम से फ़ाइलें भेजता है, जो आपके phone या किसी अन्य laptop पर फ़ाइल ले जाने का सबसे तेज़ तरीका है। `c` machine का IP copy करता है, `n` उसका नाम, और `d` उसका पूरा DNS नाम। प्रत्येक machine पंक्ति पर एक send बटन भी है, यदि आप क्लिक करना पसंद करते हैं। terminal से वही काम `omarchy tailscale send <machine> [file...]` है।
+**Tailscale** panel tailnet को connect और disconnect करता है, accounts के बीच बदलता है, और एक exit node चुनता है (आपकी अपनी machines और Mullvad regions दोनों उस सूची में दिखाई देते हैं)। यह आपकी machines को browse भी करता है — और किसी एक को चुने होने पर, `s` उसके पास Taildrop के माध्यम से फ़ाइलें भेजता है, जो आपके phone या किसी अन्य laptop पर फ़ाइल ले जाने का सबसे तेज़ तरीका है। `c` machine का IP copy करता है, `n` उसका नाम, और `d` उसका पूरा DNS नाम। प्रत्येक machine पंक्ति पर एक send बटन भी है, यदि आप क्लिक करना पसंद करते हैं। terminal से वही काम `fristad tailscale send <machine> [file...]` है।
 
 **Dropbox** panel login संभालता है, दिखाता है कि आपने कितना storage उपयोग किया है, और हाल में synced फ़ाइलों को सूचीबद्ध करता है।
 
@@ -95,19 +95,19 @@
 इन्हीं चीज़ों के commands भी हैं, जो आप [dotfiles](31-dotfiles.md) setup के लिए चाहेंगे:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-किसी विजेट को पूरी तरह जोड़ने या हटाने के लिए, plugin commands का उपयोग करें। `omarchy plugin list` प्रत्येक विजेट को, जिसे shell जानता है, उसके id के साथ print करता है, और फिर:
+किसी विजेट को पूरी तरह जोड़ने या हटाने के लिए, plugin commands का उपयोग करें। `fristad plugin list` प्रत्येक विजेट को, जिसे shell जानता है, उसके id के साथ print करता है, और फिर:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## बार को छिपाना
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## कॉन्फ़िग फ़ाइल
 
-यह सब `~/.config/omarchy/shell.json` में, `bar` key के अंतर्गत संग्रहीत है। यहाँ एक संक्षिप्त संस्करण है:
+यह सब `~/.config/fristad/shell.json` में, `bar` key के अंतर्गत संग्रहीत है। यहाँ एक संक्षिप्त संस्करण है:
 
 ```json
 {
@@ -125,20 +125,20 @@ omarchy plugin disable omarchy.weather
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-प्रत्येक विजेट पाँच layout arrays में से एक में एक प्रविष्टि है, और उसकी settings उसी प्रविष्टि पर inline बैठती हैं — कोई अलग settings फ़ाइल नहीं है और कोई `config` sub-object नहीं है। Clock के `format`, `formatAlt` (जिस पर right-click cycle करता है), और `verticalFormat` सभी वहीं `{ "id": "omarchy.clock" }` पर रहते हैं।
+प्रत्येक विजेट पाँच layout arrays में से एक में एक प्रविष्टि है, और उसकी settings उसी प्रविष्टि पर inline बैठती हैं — कोई अलग settings फ़ाइल नहीं है और कोई `config` sub-object नहीं है। Clock के `format`, `formatAlt` (जिस पर right-click cycle करता है), और `verticalFormat` सभी वहीं `{ "id": "fristad.clock" }` पर रहते हैं।
 
 `center` बार के मध्य में मौजूद box है: उसमें जो कुछ भी है वह स्क्रीन पर एक समूह के रूप में केंद्रित होता है। `centerBegin` और `centerEnd` box के दोनों ओर लटके रहते हैं, इसी तरह weather और update badge के आते-जाते रहने पर भी clock बिल्कुल केंद्र में बना रहता है। `center` में एक से अधिक विजेट रखें और वे एक साथ केंद्रित होते हैं; इसे खाली छोड़ दें और `centerBegin` और `centerEnd` बार के मध्य में मिल जाते हैं।
 
-एक नियम जिसे आत्मसात करना सार्थक है: **एक बार जब आपके पास अपना `shell.json` हो जाता है, तो वही प्रामाणिक होता है**। जब तक आप कुछ भी customize नहीं करते, shell Omarchy की default फ़ाइल पढ़ता है। जिस क्षण आप कोई विजेट खींचते हैं, `omarchy bar` चलाते हैं, या फ़ाइल को स्वयं edit करते हैं, आप उसके स्वामी हो जाते हैं — कोई deep merge नहीं होती, इसलिए भविष्य की Omarchy releases में नए default विजेट आपकी बार पर स्वचालित रूप से दिखाई नहीं देंगे। जब भी आप एक साफ़ शुरुआत चाहते हैं, `omarchy bar defaults` shipped layout को वापस रख देता है।
+एक नियम जिसे आत्मसात करना सार्थक है: **एक बार जब आपके पास अपना `shell.json` हो जाता है, तो वही प्रामाणिक होता है**। जब तक आप कुछ भी customize नहीं करते, shell Fristad की default फ़ाइल पढ़ता है। जिस क्षण आप कोई विजेट खींचते हैं, `fristad bar` चलाते हैं, या फ़ाइल को स्वयं edit करते हैं, आप उसके स्वामी हो जाते हैं — कोई deep merge नहीं होती, इसलिए भविष्य की Fristad releases में नए default विजेट आपकी बार पर स्वचालित रूप से दिखाई नहीं देंगे। जब भी आप एक साफ़ शुरुआत चाहते हैं, `fristad bar defaults` shipped layout को वापस रख देता है।
 
 यही फ़ाइल आपकी idle timings को भी शीर्ष स्तर पर, `bar` key के बाहर रखती है: `idle.screensaver` और `idle.lock`, दोनों आपके idle हो जाने के बाद से सेकंडों में। इसलिए default screensaver 150 सेकंड पर शुरू होता है और lock 300 पर।

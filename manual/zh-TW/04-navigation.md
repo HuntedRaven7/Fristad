@@ -1,8 +1,8 @@
 # 導覽
 
-Omarchy 裡的一切都透過鍵盤完成——_一切！_ 系統剛啟動時，你光靠滑鼠真的什麼都做不了。但你可以按下 `Super + Space` 叫出 Omarchy Menu，從這裡你幾乎可以做任何事。
+Fristad 裡的一切都透過鍵盤完成——_一切！_ 系統剛啟動時，你光靠滑鼠真的什麼都做不了。但你可以按下 `Super + Space` 叫出 Fristad Menu，從這裡你幾乎可以做任何事。
 
-但 Omarchy 選單多數時候甚至不打算成為操作系統的主要方式。我們可以比那更快！所有最重要的應用程式都直接綁定到個別快速鍵。你用 `Super + Return` 啟動終端機，用 `Super + Shift + Return` 啟動瀏覽器。試著一個接一個地做，你就會看到 Hyprland 平鋪的魔法正在運作：
+但 Fristad 選單多數時候甚至不打算成為操作系統的主要方式。我們可以比那更快！所有最重要的應用程式都直接綁定到個別快速鍵。你用 `Super + Return` 啟動終端機，用 `Super + Shift + Return` 啟動瀏覽器。試著一個接一個地做，你就會看到 Hyprland 平鋪的魔法正在運作：
 
  ![navigation-browser-terminal](images/navigation-browser-terminal.webp)
 
@@ -30,7 +30,7 @@ Omarchy 裡的一切都透過鍵盤完成——_一切！_ 系統剛啟動時，
 
 ### Dwindle 與捲動版面配置
 
-Omarchy 的預設版面配置稱為 dwindle。它讓你在單一工作區上開啟的所有視窗隨時都保持可見，即使它必須把它們縮小。
+Fristad 的預設版面配置稱為 dwindle。它讓你在單一工作區上開啟的所有視窗隨時都保持可見，即使它必須把它們縮小。
 
  ![navigation-dwindle-layout](images/navigation-dwindle-layout.webp)
 
@@ -56,9 +56,9 @@ hl.config({
 
 浮動工作區的運作方式就像傳統桌面：視窗重疊，你自己移動和調整它們的大小。每個視窗都有一條採用你主題顏色的標題列，帶有最小化、最大化、平鋪和關閉按鈕。`Super + M` 也會最小化聚焦的視窗。最小化的視窗會在 dock 中等待；點擊它的應用程式就能把它帶回來。點擊一個視窗，把它帶到前面。從任何邊緣或角落調整它的大小。雙擊標題列，在保持頂部列可見的同時最大化視窗，再雙擊一次則讓它回復舊的大小。Chrome 和其他以 Chromium 為基礎的瀏覽器、Disks 和 Document Viewer 會跳過標題列，改用它們自己的標頭；`Super + Alt + F` 會最大化它們，`Super + M` 會最小化它們。
 
-每個工作區都有一條 dock，裡面有你釘選的應用程式、所有正在執行的應用程式，以及 apps 按鈕後面一個包含每個應用程式的格子，`Super + Alt + Space` 和 Omarchy 選單中的 _Apps_ 也會開啟它。在格子上的應用程式上按右鍵，或按下 `Delete`，即可解除安裝它。點擊一個應用程式來開啟它，或將它的視窗帶到前面；再次點擊則循環切換它的視窗。Files 只會從你所在的工作區帶回一個視窗，否則會開啟一個新的視窗，而 Terminal 和 Agent 總是會啟動另一個，不過最小化的視窗會先回來。以滑鼠中鍵點擊會開啟新視窗。沿著 dock 拖曳圖示來移動它；將一個正在執行的應用程式拖曳到其他應用程式之中，會讓它保留在那裡。按右鍵將一個應用程式保留在 dock 中、將它從中移除，或結束它。當工作區是空的時，dock 會保持在外，一旦工作區有了視窗，它就會隱藏，直到指標到達它的邊緣。全螢幕視窗則會將它完全隱藏。將 apps 按鈕朝螢幕的另一個邊緣拖曳，即可將 dock 移到那裡。在它上面按右鍵，選擇 _Position_ 來挑選一個邊緣，選擇 _Layout_ 來設定預設版面配置，如同 _Appearance > Workspace Layout_ 所做的那樣，以及選擇 _Visibility_ 來讓 dock 始終開啟、讓第一個應用程式將它隱藏，或讓它始終隱藏。`omarchy dock visibility always` 會從終端機設定這一點。這些圖示在空白工作區上會單獨站立，而一旦工作區有了視窗，它們就會站在一層玻璃質感的層架上，該層架會模糊它後面的任何東西；同一個選單中的 _Background_ 則會改為讓它們始終保持 _Glassy_ 或 _Clear_，如同 _Appearance > Dock > Dock Background_ 和 `omarchy dock background glassy` 所做的那樣。位置也在 _Appearance > Dock > Dock Position_ 之下，`omarchy dock position left` 會從終端機設定它。你保留在 dock 中的應用程式在它們沒有執行時會變淡。要關閉 dock，請使用 _Appearance > Dock > Dock Visibility > Disable Dock_ 或 `omarchy dock visibility off`。
+每個工作區都有一條 dock，裡面有你釘選的應用程式、所有正在執行的應用程式，以及 apps 按鈕後面一個包含每個應用程式的格子，`Super + Alt + Space` 和 Fristad 選單中的 _Apps_ 也會開啟它。在格子上的應用程式上按右鍵，或按下 `Delete`，即可解除安裝它。點擊一個應用程式來開啟它，或將它的視窗帶到前面；再次點擊則循環切換它的視窗。Files 只會從你所在的工作區帶回一個視窗，否則會開啟一個新的視窗，而 Terminal 和 Agent 總是會啟動另一個，不過最小化的視窗會先回來。以滑鼠中鍵點擊會開啟新視窗。沿著 dock 拖曳圖示來移動它；將一個正在執行的應用程式拖曳到其他應用程式之中，會讓它保留在那裡。按右鍵將一個應用程式保留在 dock 中、將它從中移除，或結束它。當工作區是空的時，dock 會保持在外，一旦工作區有了視窗，它就會隱藏，直到指標到達它的邊緣。全螢幕視窗則會將它完全隱藏。將 apps 按鈕朝螢幕的另一個邊緣拖曳，即可將 dock 移到那裡。在它上面按右鍵，選擇 _Position_ 來挑選一個邊緣，選擇 _Layout_ 來設定預設版面配置，如同 _Appearance > Workspace Layout_ 所做的那樣，以及選擇 _Visibility_ 來讓 dock 始終開啟、讓第一個應用程式將它隱藏，或讓它始終隱藏。`fristad dock visibility always` 會從終端機設定這一點。這些圖示在空白工作區上會單獨站立，而一旦工作區有了視窗，它們就會站在一層玻璃質感的層架上，該層架會模糊它後面的任何東西；同一個選單中的 _Background_ 則會改為讓它們始終保持 _Glassy_ 或 _Clear_，如同 _Appearance > Dock > Dock Background_ 和 `fristad dock background glassy` 所做的那樣。位置也在 _Appearance > Dock > Dock Position_ 之下，`fristad dock position left` 會從終端機設定它。你保留在 dock 中的應用程式在它們沒有執行時會變淡。要關閉 dock，請使用 _Appearance > Dock > Dock Visibility > Disable Dock_ 或 `fristad dock visibility off`。
 
-新的工作區，以及任何你尚未以 `Super + L` 賦予其自身版面配置的工作區，都會使用預設版面配置。變更預設會將每一個沒有視窗的工作區重設為該版面配置，而有視窗在其上的工作區則會保留它所擁有的版面配置。一個最小化到 dock 的視窗仍然算作它所離開的工作區上的一個視窗。在 _Appearance > Workspace Layout_ 之下挑選它：Tiling、Floating 或 Scrolling。`omarchy hyprland workspace layout default scrolling` 會從終端機設定它。
+新的工作區，以及任何你尚未以 `Super + L` 賦予其自身版面配置的工作區，都會使用預設版面配置。變更預設會將每一個沒有視窗的工作區重設為該版面配置，而有視窗在其上的工作區則會保留它所擁有的版面配置。一個最小化到 dock 的視窗仍然算作它所離開的工作區上的一個視窗。在 _Appearance > Workspace Layout_ 之下挑選它：Tiling、Floating 或 Scrolling。`fristad hyprland workspace layout default scrolling` 會從終端機設定它。
 
 ### 將視窗分組
 

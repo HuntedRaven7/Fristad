@@ -1,8 +1,8 @@
 # Felügyelet nélküli telepítések
 
-Az Omarchy ISO képes telepíteni magát úgy, hogy senki sem ül a billentyűzetnél. Ha a telepítő talál egy `cidata` címkéjű második meghajtót, amely a konfigurációs fájljait hordozza, lemásolja róla azokat, teljesen kihagyja a beállításvarázslót, és magától újraindul a kész rendszerbe. Nincs szükség speciális ISO-építésre, nincs extra rendszerindító menübejegyzés — ha nincs ilyen meghajtó csatlakoztatva, semmi sem változik, és a szokásos varázslót kapod.
+Az Fristad ISO képes telepíteni magát úgy, hogy senki sem ül a billentyűzetnél. Ha a telepítő talál egy `cidata` címkéjű második meghajtót, amely a konfigurációs fájljait hordozza, lemásolja róla azokat, teljesen kihagyja a beállításvarázslót, és magától újraindul a kész rendszerbe. Nincs szükség speciális ISO-építésre, nincs extra rendszerindító menübejegyzés — ha nincs ilyen meghajtó csatlakoztatva, semmi sem változik, és a szokásos varázslót kapod.
 
-Így az Omarchy remek alapimage eldobható fejlesztői környezetekhez: hozz létre egy VM-et Proxmoxban vagy Packerrel, indítsd el, írd be a lemez jelszavát egyszer, amikor újraindul, majd lépj be SSH-n. A `cidata` a cloud-init `NoCloud` címkéje, így minden elterjedt virtualizációs eszköz már tudja, hogyan kell ilyen meghajtót csatlakoztatni.
+Így az Fristad remek alapimage eldobható fejlesztői környezetekhez: hozz létre egy VM-et Proxmoxban vagy Packerrel, indítsd el, írd be a lemez jelszavát egyszer, amikor újraindul, majd lépj be SSH-n. A `cidata` a cloud-init `NoCloud` címkéje, így minden elterjedt virtualizációs eszköz már tudja, hogyan kell ilyen meghajtót csatlakoztatni.
 
 ## A konfigurációs fájlok
 
@@ -17,13 +17,13 @@ A fájlok pontosan azok, amelyeket a telepítő saját varázslója ír, ezért 
 
 A `user_credentials.json` jelszóhash-ét az `openssl passwd -6 "yourpassword"` paranccsal állítsd elő.
 
-A git commitekhez tartozó név és e-mail-cím nem része a telepítésnek. Állítsd be őket, miután a gép elindult, például SSH-n keresztül az `omarchy setup git --name "Jane Doe" --email jane@example.com` paranccsal.
+A git commitekhez tartozó név és e-mail-cím nem része a telepítésnek. Állítsd be őket, miután a gép elindult, például SSH-n keresztül az `fristad setup git --name "Jane Doe" --email jane@example.com` paranccsal.
 
 A `user_credentials.json` helyett bedobhatsz egy `defer-provisioning` nevű üres fájlt is. Ez ugyanazt a [más tulajdonosra felkészítő telepítést](02-getting-started.md) futtatja, amelyet interaktívan is elindíthatsz: a gép személyes adatok nélkül települ, és aki először elindítja, az választja ki a billentyűzetét és hozza létre a felhasználóját. Ez a mód az image-eket készítő gépekhez való, ahol a meghajtó egyáltalán nem hordozhatja senki hitelesítő adatait.
 
 ## SSH-hozzáférés
 
-Amikor az `authorized_keys` jelen van, a telepítés beállítja a kulcsokat a felhasználó `~/.ssh/authorized_keys` fájljaként, engedélyezi az `sshd` szolgáltatást, és megnyitja hozzá a tűzfalat. (Egy gyári Omarchy telepítés openssh-val érkezik, de a szolgáltatás le van tiltva, a port pedig zárva van, így egy felügyelet nélküli gép egyébként elérhetetlen lenne.) A telepítés csak hozzáadja a kulcsaidat — az SSH démon egyéb hitelesítési beállításain nem lazít.
+Amikor az `authorized_keys` jelen van, a telepítés beállítja a kulcsokat a felhasználó `~/.ssh/authorized_keys` fájljaként, engedélyezi az `sshd` szolgáltatást, és megnyitja hozzá a tűzfalat. (Egy gyári Fristad telepítés openssh-val érkezik, de a szolgáltatás le van tiltva, a port pedig zárva van, így egy felügyelet nélküli gép egyébként elérhetetlen lenne.) A telepítés csak hozzáadja a kulcsaidat — az SSH démon egyéb hitelesítési beállításain nem lazít.
 
 Amikor a `tailscale_authkey` jelen van, a gép helyette az első rendszerindításkor csatlakozik a tailnetedhez: a Tailscale az ISO mellékelt csomagjaiból települ, a tűzfal engedélyezi a tailnet interfészt, és egy háttérfeladat lefuttatja a csatlakozást, amint a gép ténylegesen hálózathoz jut, és addig próbálkozik újra, amíg nem sikerül. Használj újrahasználható, előzetesen engedélyezett kulcsot, hogy egyetlen meghajtóimage sok gépet ki tudjon szolgálni.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Ezután csatold a VM-hez az Omarchy ISO mellé. Íme egy teljes Proxmox példa:
+Ezután csatold a VM-hez az Fristad ISO mellé. Íme egy teljes Proxmox példa:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

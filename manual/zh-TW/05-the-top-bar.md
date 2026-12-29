@@ -1,14 +1,14 @@
 # 頂部列
 
-螢幕頂部那條就是 Omarchy 列。它不是外掛上去的狀態列，而是 Omarchy shell 的一部分，也就是那個長時間執行的 Quickshell 程序，同一個程序也負責繪製選單、通知、OSD 彈出視窗和鎖定畫面。這就是為什麼它的主題能跟其他一切完美搭配，也為什麼面板會立即打開，而不是再啟動一個新的應用程式。
+螢幕頂部那條就是 Fristad 列。它不是外掛上去的狀態列，而是 Fristad shell 的一部分，也就是那個長時間執行的 Quickshell 程序，同一個程序也負責繪製選單、通知、OSD 彈出視窗和鎖定畫面。這就是為什麼它的主題能跟其他一切完美搭配，也為什麼面板會立即打開，而不是再啟動一個新的應用程式。
 
 它也是桌面上唯一永遠在螢幕上的部分，所以值得搞清楚那些小圖示到底都在做什麼。
 
 ## 預設有哪些東西
 
-這條列分成三個區塊。左邊是 Omarchy 標誌（選單啟動器）和工作區指示器。中間是狀態指示器、時鐘、Elsewhen（世界時鐘）、天氣，以及 Omarchy 更新徽章。右邊則是：系統匣、鍵盤配置（當你設定了不只一種配置或輸入法時）、agents、bluetooth、網路、音訊、顯示和電源。
+這條列分成三個區塊。左邊是 Fristad 標誌（選單啟動器）和工作區指示器。中間是狀態指示器、時鐘、Elsewhen（世界時鐘）、天氣，以及 Fristad 更新徽章。右邊則是：系統匣、鍵盤配置（當你設定了不只一種配置或輸入法時）、agents、bluetooth、網路、音訊、顯示和電源。
 
-其中有幾個只有在有話要說時才會出現。鍵盤配置只有在你設定了不只一種配置或輸入法時才會出現。更新徽章只有在有 Omarchy 更新等著你時才會出現。
+其中有幾個只有在有話要說時才會出現。鍵盤配置只有在你設定了不只一種配置或輸入法時才會出現。更新徽章只有在有 Fristad 更新等著你時才會出現。
 
 ## 到處點一點
 
@@ -16,7 +16,7 @@
 
 | 小工具 | 左鍵 | 右鍵 | 中鍵 / 捲動 |
 | --- | --- | --- | --- |
-| 選單 | Omarchy 選單 | 新終端機 | — |
+| 選單 | Fristad 選單 | 新終端機 | — |
 | 工作區 | 在這台螢幕上聚焦該工作區 | — | 捲動：下一個 / 上一個工作區 |
 | 時鐘 | 行事曆彈出視窗 | 切換標籤格式 | 中鍵：時區選擇器 |
 | 世界時鐘 | 世界時鐘面板 | 重新整理 | 中鍵：重新整理 |
@@ -30,7 +30,7 @@
 | 媒體 | 播放 / 暫停 | 封面圖彈出視窗 | 中鍵：下一首 · 捲動：上一首 / 下一首 |
 | Agents | Agents 面板 | 啟動你的 agent | 中鍵：重新整理使用量 |
 | 系統匣 | 將游標停留以展開抽屜 | 在 chevron 上按右鍵進行管理 | — |
-| Omarchy 更新 | 執行更新 | — | — |
+| Fristad 更新 | 執行更新 | — | — |
 
 那張表裡的東西並不是全都開箱就在你的列上。媒體小工具（MPRIS 正在播放，附捲動的曲目和演出者）和麥克風小工具都已內建，但預設關閉——想要的話就自己加上去，方法如下所述。
 
@@ -68,7 +68,7 @@
 
 還有兩個小工具只有在你從 **Install → Service** 安裝了對應的服務後才會出現在列上，而且兩個都值得了解一下，因為它們不只是回報狀態。
 
-**Tailscale** 面板可以連線和中斷 tailnet、在帳號之間切換，並選擇一個 exit node（你自己的機器和 Mullvad 地區都會出現在那份清單裡）。它也能瀏覽你的機器——選好一台後，按 `s` 就能透過 Taildrop 把檔案傳給它，這是把檔案移到你的手機或另一台筆記型電腦最快的方法。`c` 會複製該機器的 IP，`n` 複製它的名稱，`d` 則複製它的完整 DNS 名稱。每列機器上也有一個傳送按鈕，如果你比較想用點的。在終端機裡做同樣的事就是 `omarchy tailscale send <machine> [file...]`。
+**Tailscale** 面板可以連線和中斷 tailnet、在帳號之間切換，並選擇一個 exit node（你自己的機器和 Mullvad 地區都會出現在那份清單裡）。它也能瀏覽你的機器——選好一台後，按 `s` 就能透過 Taildrop 把檔案傳給它，這是把檔案移到你的手機或另一台筆記型電腦最快的方法。`c` 會複製該機器的 IP，`n` 複製它的名稱，`d` 則複製它的完整 DNS 名稱。每列機器上也有一個傳送按鈕，如果你比較想用點的。在終端機裡做同樣的事就是 `fristad tailscale send <machine> [file...]`。
 
 **Dropbox** 面板負責登入、顯示你用了多少儲存空間，並列出最近同步的檔案。
 
@@ -95,19 +95,19 @@
 同樣的事也有指令可用，這正是你在設定 [dotfiles](31-dotfiles.md) 時想要的：
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-要完全新增或移除一個小工具，請使用 plugin 指令。`omarchy plugin list` 會印出 shell 認識的每個小工具及其 id，然後：
+要完全新增或移除一個小工具，請使用 plugin 指令。`fristad plugin list` 會印出 shell 認識的每個小工具及其 id，然後：
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## 隱藏這條列
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## 設定檔
 
-這一切都存在 `~/.config/omarchy/shell.json` 裡，放在 `bar` 鍵之下。這是一個精簡版：
+這一切都存在 `~/.config/fristad/shell.json` 裡，放在 `bar` 鍵之下。這是一個精簡版：
 
 ```json
 {
@@ -125,20 +125,20 @@ omarchy plugin disable omarchy.weather
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-每個小工具都是五個 layout 陣列之一中的一個項目，而且它的設定就內嵌在那個項目上——沒有分開的設定檔，也沒有 `config` 子物件。時鐘的 `format`、`formatAlt`（右鍵切換會切到的格式）和 `verticalFormat` 全都直接放在 `{ "id": "omarchy.clock" }` 上。
+每個小工具都是五個 layout 陣列之一中的一個項目，而且它的設定就內嵌在那個項目上——沒有分開的設定檔，也沒有 `config` 子物件。時鐘的 `format`、`formatAlt`（右鍵切換會切到的格式）和 `verticalFormat` 全都直接放在 `{ "id": "fristad.clock" }` 上。
 
 `center` 是這條列中間的盒子：裡面的一切會作為一組在螢幕上置中。`centerBegin` 和 `centerEnd` 掛在盒子的兩側，這就是為什麼就算天氣和更新徽章來來去去，時鐘也能穩穩待在正中央。把不只一個小工具放進 `center`，它們就會一起置中；把它留空，`centerBegin` 和 `centerEnd` 就會在這條列中間相遇。
 
-有一條規則值得內化：**一旦你有了自己的 `shell.json`，它就是權威**。在你自訂任何東西之前，shell 會讀 Omarchy 的預設檔案。你一旦拖曳了某個小工具、執行 `omarchy bar`，或自己編輯了那個檔案，它就是你的了——沒有深層合併，所以未來 Omarchy 版本中的新預設小工具不會自動出現在你的列上。`omarchy bar defaults` 隨時能把出廠配置放回去，讓你從乾淨的狀態開始。
+有一條規則值得內化：**一旦你有了自己的 `shell.json`，它就是權威**。在你自訂任何東西之前，shell 會讀 Fristad 的預設檔案。你一旦拖曳了某個小工具、執行 `fristad bar`，或自己編輯了那個檔案，它就是你的了——沒有深層合併，所以未來 Fristad 版本中的新預設小工具不會自動出現在你的列上。`fristad bar defaults` 隨時能把出廠配置放回去，讓你從乾淨的狀態開始。
 
 同一個檔案也在頂層、`bar` 鍵之外，存放你的閒置計時：`idle.screensaver` 和 `idle.lock`，兩者都是自你閒置起算的秒數。所以預設的螢幕保護程式會在 150 秒時啟動，鎖定則在 300 秒時啟動。

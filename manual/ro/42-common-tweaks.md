@@ -1,8 +1,8 @@
 # Ajustări frecvente
 
-Aceasta este o colecție de personalizări frecvente ale configurației Omarchy. Reține că, ocazional, ar putea fi necesar ca actualizările de sistem să restaureze anumite configurații la starea lor originală. Dacă se întâmplă acest lucru, modificările tale nu se vor pierde, ci vor fi puse într-un fișier `.bak.<timestamp>` lângă original.
+Aceasta este o colecție de personalizări frecvente ale configurației Fristad. Reține că, ocazional, ar putea fi necesar ca actualizările de sistem să restaureze anumite configurații la starea lor originală. Dacă se întâmplă acest lucru, modificările tale nu se vor pierde, ci vor fi puse într-un fișier `.bak.<timestamp>` lângă original.
 
-Dacă strici ceva, poți restaura configurațiile individuale la configurația lor originală prin _Update > Config_ din meniul Omarchy. Dacă strici _chiar_ totul, poți reseta toate configurațiile prin `omarchy reinstall configs` sau poți reinstala fiecare pachet și configurație implicite cu `omarchy reinstall`.
+Dacă strici ceva, poți restaura configurațiile individuale la configurația lor originală prin _Update > Config_ din meniul Fristad. Dacă strici _chiar_ totul, poți reseta toate configurațiile prin `fristad reinstall configs` sau poți reinstala fiecare pachet și configurație implicite cu `fristad reinstall`.
 
 ### Afișează permanent toate pictogramele din tray
 
@@ -10,7 +10,7 @@ Dacă strici ceva, poți restaura configurațiile individuale la configurația l
 
 ### Colțuri rotunjite ale ferestrelor
 
-Designul implicit al Omarchy folosește colțuri pătrate, dar dacă vrei să îndulcești puțin acest aspect, alege _Appearance > Windows > Window Corners > Rounded Corners_ din meniul Omarchy sau rulează `omarchy hyprland corners rounded`. _Theme Corners_ revine la valoarea folosită de temă. Pentru a-ți alege propria rază, rămâi pe _Theme Corners_ (`omarchy hyprland corners theme`), deoarece Rounded și Sharp se încarcă după configurația ta și o suprascriu, și decomentează rotunjirea în `~/.config/hypr/looknfeel.lua`:
+Designul implicit al Fristad folosește colțuri pătrate, dar dacă vrei să îndulcești puțin acest aspect, alege _Appearance > Windows > Window Corners > Rounded Corners_ din meniul Fristad sau rulează `fristad hyprland corners rounded`. _Theme Corners_ revine la valoarea folosită de temă. Pentru a-ți alege propria rază, rămâi pe _Theme Corners_ (`fristad hyprland corners theme`), deoarece Rounded și Sharp se încarcă după configurația ta și o suprascriu, și decomentează rotunjirea în `~/.config/hypr/looknfeel.lua`:
 
 ```
 hl.config({

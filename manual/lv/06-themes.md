@@ -1,12 +1,11 @@
 # Tēmas
 
-Omarchy komplektā ir divdesmit trīs skaistas tēmas. Tās varat izvēlēties Omarchy izvēlnes sadaļā _Izskats > Tēma_ (`Super + Space`) vai doties tieši uz tēmu atlasītāju ar `Super + Ctrl + T`.
+Fristad komplektā ir divdesmit trīs skaistas tēmas. Tās varat izvēlēties Fristad izvēlnes sadaļā _Izskats > Tēma_ (`Super + Space`) vai doties tieši uz tēmu atlasītāju ar `Super + Ctrl + T`.
 
-Katru tēmu veido darbvirsmas, termināļa, neovim, aktivitāšu ekrāna (btop), jūsu pārlūka (Chrome, Chromium, Edge vai Brave) un visas Omarchy čaulas noformējums: augšējā josla, izvēlne, paziņojumi, OSD un bloķēšanas ekrāns. (Obsidian gadījumā Omarchy tēma lietotnē manuāli jāizvēlas sadaļā _Izskats > Tēmas_).
+Katru tēmu veido darbvirsmas, termināļa, neovim, aktivitāšu ekrāna (btop), jūsu pārlūka (Chrome, Chromium, Edge vai Brave) un visas Fristad čaulas noformējums: augšējā josla, izvēlne, paziņojumi, OSD un bloķēšanas ekrāns. (Obsidian gadījumā Fristad tēma lietotnē manuāli jāizvēlas sadaļā _Izskats > Tēmas_).
 
 Tēmām ir fona attēlu kopa, no kuras varat izvēlēties ar `Super + Ctrl + W`.
 
-Vēl vairāk tēmu atradīsiet [papildu tēmu lapā](https://omarchy.org/themes/) vai pat varat [izveidot savu tēmu](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Lietotņu palaidējā un dokā ikonas ir uzzīmētas jūsu tēmas krāsās, tāp
 - _Arcade_ tās pašas lietotnes zīmē kā 8 bitu pikseļu mākslu, kā to darītu sena spēļu konsole.
 - _Original_ katru lietotni rāda ar ikonu, ko tai devis tās veidotājs.
 
-Cita cilvēka izveidotu ikonu kopu varat instalēt ar _Instalēt > Stils > Ikonas_ (vai `omarchy icons install <git url>`) un atkal noņemt sadaļā _Noņemt > Ikonas_. _Atjaunināt > Papildu ikonas_ iegūst jūsu instalēto kopu jaunāko versiju.
+Cita cilvēka izveidotu ikonu kopu varat instalēt ar _Instalēt > Stils > Ikonas_ (vai `fristad icons install <git url>`) un atkal noņemt sadaļā _Noņemt > Ikonas_. _Atjaunināt > Papildu ikonas_ iegūst jūsu instalēto kopu jaunāko versiju.
 
-Lai izveidotu savu, ielieciet ikonas mapē `~/.config/omarchy/icons/<name>/`, vienu failu katrai lietotnei, nosauktu pēc lietotnes `.desktop` faila `Icon=` rindas. Fails, kura nosaukums beidzas ar `.svg`, tiek rādīts tāds, kāds tas ir. Fails, kura nosaukums beidzas ar `.svg.tpl`, tiek zīmēts tēmas krāsās: vietā, kur jābūt krāsai, rakstiet `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` vai `{{ icon_shadow }}`. Noklusējuma kopa mapē `/usr/share/omarchy/icons/papercraft/` ir laba vieta, no kuras sākt. Pievienojiet `preview.png`, lai jūsu kopa tiktu rādīta atlasītājā; bez tā Omarchy priekšskatījumu uzzīmē no jūsu ikonām. Lai mainītu vienu noklusējuma kopas ikonu, ielieciet savu versiju mapē `~/.config/omarchy/icons/papercraft/`.
+Lai izveidotu savu, ielieciet ikonas mapē `~/.config/fristad/icons/<name>/`, vienu failu katrai lietotnei, nosauktu pēc lietotnes `.desktop` faila `Icon=` rindas. Fails, kura nosaukums beidzas ar `.svg`, tiek rādīts tāds, kāds tas ir. Fails, kura nosaukums beidzas ar `.svg.tpl`, tiek zīmēts tēmas krāsās: vietā, kur jābūt krāsai, rakstiet `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` vai `{{ icon_shadow }}`. Noklusējuma kopa mapē `/usr/share/fristad/icons/papercraft/` ir laba vieta, no kuras sākt. Pievienojiet `preview.png`, lai jūsu kopa tiktu rādīta atlasītājā; bez tā Fristad priekšskatījumu uzzīmē no jūsu ikonām. Lai mainītu vienu noklusējuma kopas ikonu, ielieciet savu versiju mapē `~/.config/fristad/icons/papercraft/`.
 
 ### Sāknēšana un pieteikšanās
 
-Ekrāns, kas datora startēšanas laikā prasa jūsu diska paroli, un pieteikšanās ekrāns arī seko tēmai. Katru reizi, kad pārslēdzat tēmas, tie iegūst tās fonu, tekstu, akcenta un sarkanās krāsas, tāpēc nav atsevišķa atbloķēšanas noformējuma, ko izvēlēties. Apple Silicon Mac datoros diska paroles ekrāns saglabā Omarchy noklusējuma izskatu neatkarīgi no tēmas.
+Ekrāns, kas datora startēšanas laikā prasa jūsu diska paroli, un pieteikšanās ekrāns arī seko tēmai. Katru reizi, kad pārslēdzat tēmas, tie iegūst tās fonu, tekstu, akcenta un sarkanās krāsas, tāpēc nav atsevišķa atbloķēšanas noformējuma, ko izvēlēties. Apple Silicon Mac datoros diska paroles ekrāns saglabā Fristad noklusējuma izskatu neatkarīgi no tēmas.

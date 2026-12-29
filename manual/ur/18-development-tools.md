@@ -2,7 +2,7 @@
 
 ## متبادل ایڈیٹرز
 
-Omarchy نئی انسٹالز پر Plain کو ڈیفالٹ ایڈیٹر کے طور پر ساتھ لاتا ہے اور [Neovim](https://neovim.io/) پہلے سے انسٹال ہوتا ہے، لیکن اگر آپ کو کچھ زیادہ مرکزی دھارے کا اور مانوس چاہیے تو آپ Omarchy Menu (`Super + Space`) چلا کر _Install > Editor_ کے تحت آپشنز دیکھ سکتے ہیں۔ وہاں ہم نے VSCode، Grok Build (سابقہ Cursor)، Zed، Sublime Text، Helix، Vim اور Emacs درج کر رکھے ہیں۔ اگر آپ کو وہ نہ ملے جس کی آپ تلاش کر رہے ہیں تو _Install > Package_ دیکھیں اور دیکھیں کہ آیا وہ کسی Arch پیکیج میں موجود نہیں ہے (اور اگر نہ ہو تو AUR چیک کرنے کے لیے _Install > AUR_ آزمائیں)۔
+Fristad نئی انسٹالز پر Plain کو ڈیفالٹ ایڈیٹر کے طور پر ساتھ لاتا ہے اور [Neovim](https://neovim.io/) پہلے سے انسٹال ہوتا ہے، لیکن اگر آپ کو کچھ زیادہ مرکزی دھارے کا اور مانوس چاہیے تو آپ Fristad Menu (`Super + Space`) چلا کر _Install > Editor_ کے تحت آپشنز دیکھ سکتے ہیں۔ وہاں ہم نے VSCode، Grok Build (سابقہ Cursor)، Zed، Sublime Text، Helix، Vim اور Emacs درج کر رکھے ہیں۔ اگر آپ کو وہ نہ ملے جس کی آپ تلاش کر رہے ہیں تو _Install > Package_ دیکھیں اور دیکھیں کہ آیا وہ کسی Arch پیکیج میں موجود نہیں ہے (اور اگر نہ ہو تو AUR چیک کرنے کے لیے _Install > AUR_ آزمائیں)۔
 
 اصل `vi` ایڈیٹر بھی شروع سے ہی دستیاب ہے۔ ٹرمینل میں کسی فائل میں ترمیم کرنے کے لیے `vi filename` چلائیں۔
 
@@ -12,7 +12,7 @@ Omarchy نئی انسٹالز پر Plain کو ڈیفالٹ ایڈیٹر کے ط�
 
 ## ماحول
 
-Omarchy، Omarchy Menu (`Super + Space`) کے _Install > Development_ سیکشن کے ذریعے ڈیولپمنٹ ماحولوں کی پوری ایک جماعت سیٹ اپ کرنے کی سہولت دیتا ہے۔ بلاشبہ آپ کو وہاں _Ruby on Rails_ ملے گا، لیکن JavaScript کے تینوں بڑے رن ٹائمز (Node.js، Bun، Deno) بھی ملیں گے، اور ساتھ ہی Laravel اور Symfony جیسے مقبول PHP فریم ورکس بھی۔ اوہ، اور Go، Rust، Python، Java، Elixir (Phoenix کے ساتھ)، .NET، OCaml، Zig، Clojure اور Scala بھی موجود ہیں۔ یہ واقعی بہت وسیع انتخاب ہے!
+Fristad، Fristad Menu (`Super + Space`) کے _Install > Development_ سیکشن کے ذریعے ڈیولپمنٹ ماحولوں کی پوری ایک جماعت سیٹ اپ کرنے کی سہولت دیتا ہے۔ بلاشبہ آپ کو وہاں _Ruby on Rails_ ملے گا، لیکن JavaScript کے تینوں بڑے رن ٹائمز (Node.js، Bun، Deno) بھی ملیں گے، اور ساتھ ہی Laravel اور Symfony جیسے مقبول PHP فریم ورکس بھی۔ اوہ، اور Go، Rust، Python، Java، Elixir (Phoenix کے ساتھ)، .NET، OCaml، Zig، Clojure اور Scala بھی موجود ہیں۔ یہ واقعی بہت وسیع انتخاب ہے!
 
 ان میں سے زیادہ تر ماحولوں کو [Mise](https://mise.jdx.dev/) کے ذریعے منظم کیا جاتا ہے۔ یہ ایک ایسا ٹول ہے جو آپ کو ایک ہی مشین پر کسی پروگرامنگ زبان کے متعدد ورژن انسٹال اور چلانے دیتا ہے۔ یہ Ruby کے لیے rbenv یا rvm جیسا، یا Python کے لیے virtualenv جیسا ہے، لیکن یہ بہت سے مختلف ماحولوں کے لیے کام کرتا ہے۔
 
@@ -20,17 +20,17 @@ Omarchy، Omarchy Menu (`Super + Space`) کے _Install > Development_ سیکشن
 
 ## پہلے سے انسٹال شدہ CLI ٹولز
 
-`uv`، Node.js اور `playwright-cli` (ایجنٹس کے لیے انسٹال شدہ Chrome استعمال کرتے ہوئے براؤزر چلانے کے لیے) پیکیجز کے طور پر انسٹال آتے ہیں، اور `omarchy update` انہیں باقی سسٹم کے ساتھ اپ ٹو ڈیٹ رکھتا ہے۔ [Hunk](https://github.com/modem-dev/hunk) اور GitHub، Basecamp، Cloudflare اور HEY CLIs _Install > CLI_ کے تحت صرف ایک انتخاب کی دوری پر ہیں، اور [کوڈنگ ایجنٹس](17-ai.md) _Install > AI > CLI_ کے تحت ہیں۔
+`uv`، Node.js اور `playwright-cli` (ایجنٹس کے لیے انسٹال شدہ Chrome استعمال کرتے ہوئے براؤزر چلانے کے لیے) پیکیجز کے طور پر انسٹال آتے ہیں، اور `fristad update` انہیں باقی سسٹم کے ساتھ اپ ٹو ڈیٹ رکھتا ہے۔ [Hunk](https://github.com/modem-dev/hunk) اور GitHub، Basecamp، Cloudflare اور HEY CLIs _Install > CLI_ کے تحت صرف ایک انتخاب کی دوری پر ہیں، اور [کوڈنگ ایجنٹس](17-ai.md) _Install > AI > CLI_ کے تحت ہیں۔
 
-mise صرف ان رن ٹائمز کو منظم کرتا ہے جنہیں آپ _Install > Development_ سے سیٹ اپ کرتے ہیں؛ Omarchy اس کے ذریعے خود سے کچھ بھی انسٹال نہیں کرتا۔ انہیں باقی Omarchy کے ساتھ اپ ڈیٹ کرنے کے لیے `omarchy update` چلائیں؛ `mup` ایلیئس صرف mise کے زیرِ انتظام ٹولز کو اپ ڈیٹ کرتا ہے۔ اپنی کنفیگریشن میں کوئی اور ٹول شامل کرنے کے لیے `mise use -g <tool>` استعمال کریں۔
+mise صرف ان رن ٹائمز کو منظم کرتا ہے جنہیں آپ _Install > Development_ سے سیٹ اپ کرتے ہیں؛ Fristad اس کے ذریعے خود سے کچھ بھی انسٹال نہیں کرتا۔ انہیں باقی Fristad کے ساتھ اپ ڈیٹ کرنے کے لیے `fristad update` چلائیں؛ `mup` ایلیئس صرف mise کے زیرِ انتظام ٹولز کو اپ ڈیٹ کرتا ہے۔ اپنی کنفیگریشن میں کوئی اور ٹول شامل کرنے کے لیے `mise use -g <tool>` استعمال کریں۔
 
 ## Docker
 
-[Docker](https://www.docker.com/) کو شاید ہی کسی تعارف کی ضرورت ہو۔ یہ آپ کو الگ تھلگ کنٹینرز چلانے دیتا ہے، اور Omarchy اسے اچھی طرح چلانے کے لیے درکار ہر چیز انسٹال کرتا ہے، بشمول خود Docker اور [Docker Compose](https://docs.docker.com/compose/)۔
+[Docker](https://www.docker.com/) کو شاید ہی کسی تعارف کی ضرورت ہو۔ یہ آپ کو الگ تھلگ کنٹینرز چلانے دیتا ہے، اور Fristad اسے اچھی طرح چلانے کے لیے درکار ہر چیز انسٹال کرتا ہے، بشمول خود Docker اور [Docker Compose](https://docs.docker.com/compose/)۔
 
-بطور ڈیفالٹ آپ کا یوزر `docker` گروپ میں *نہیں* ہوتا۔ وہ گروپ درحقیقت بغیر پاس ورڈ کے root کے برابر ہے — اس میں موجود کوئی بھی `docker run -v /:/host` چلا کر مشین پر قبضہ کر سکتا ہے — لہٰذا آپ کے طور پر چلنے والا کوئی ایک بدمعاش اسکرپٹ یا ڈیپنڈنسی ورنہ root سے صرف ایک کمانڈ کی دوری پر ہوتی۔ اس لیے کمانڈ لائن پر آپ Docker کو `sudo` کے ساتھ چلاتے ہیں (`sudo docker ps`، `sudo docker compose up`)، اور وہ گرافیکل ٹولز جو ڈیمن سے بات کرتے ہیں — Windows VM — ضرورت پڑنے پر آپ سے اجازت مانگتے ہیں۔ اگر آپ گروپ کے بغیر والے سیٹ اپ کی سہولت واپس چاہتے ہیں اور اس سودے کو سمجھتے ہیں تو اسے **Setup > Security > Sudoless Docker** سے فعال کریں (یا `omarchy-setup-security-sudoless-docker` چلائیں)، جو انتباہ کے بعد آپ کو `docker` گروپ میں شامل کر دیتا ہے؛ پھر سادہ `docker` اور `d` ایلیئس دوبارہ `sudo` کے بغیر کام کرتے ہیں۔
+بطور ڈیفالٹ آپ کا یوزر `docker` گروپ میں *نہیں* ہوتا۔ وہ گروپ درحقیقت بغیر پاس ورڈ کے root کے برابر ہے — اس میں موجود کوئی بھی `docker run -v /:/host` چلا کر مشین پر قبضہ کر سکتا ہے — لہٰذا آپ کے طور پر چلنے والا کوئی ایک بدمعاش اسکرپٹ یا ڈیپنڈنسی ورنہ root سے صرف ایک کمانڈ کی دوری پر ہوتی۔ اس لیے کمانڈ لائن پر آپ Docker کو `sudo` کے ساتھ چلاتے ہیں (`sudo docker ps`، `sudo docker compose up`)، اور وہ گرافیکل ٹولز جو ڈیمن سے بات کرتے ہیں — Windows VM — ضرورت پڑنے پر آپ سے اجازت مانگتے ہیں۔ اگر آپ گروپ کے بغیر والے سیٹ اپ کی سہولت واپس چاہتے ہیں اور اس سودے کو سمجھتے ہیں تو اسے **Setup > Security > Sudoless Docker** سے فعال کریں (یا `fristad-setup-security-sudoless-docker` چلائیں)، جو انتباہ کے بعد آپ کو `docker` گروپ میں شامل کر دیتا ہے؛ پھر سادہ `docker` اور `d` ایلیئس دوبارہ `sudo` کے بغیر کام کرتے ہیں۔
 
-آپ Omarchy menu میں _Install > Development > Docker DB_ استعمال کر کے مقامی ڈیولپمنٹ کے لیے عام ڈیٹا بیسز Docker میں سیٹ اپ کر سکتے ہیں۔
+آپ Fristad menu میں _Install > Development > Docker DB_ استعمال کر کے مقامی ڈیولپمنٹ کے لیے عام ڈیٹا بیسز Docker میں سیٹ اپ کر سکتے ہیں۔
 
 ## GitHub CLI
 

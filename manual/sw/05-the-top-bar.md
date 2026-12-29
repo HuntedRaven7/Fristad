@@ -1,14 +1,14 @@
 # Upau wa Juu
 
-Ukanda ulio kando ya juu ya skrini yako ni upau wa Omarchy. Si upau wa hali uliounganishwa baadaye bali ni sehemu ya ganda la Omarchy, mchakato mmoja wa muda mrefu wa Quickshell ambao pia huchora menyu, arifa, madirisha ibukizi ya OSD, na skrini ya kufunga. Ndiyo maana unaendana kikamilifu na kila kitu kingine na ndiyo maana paneli hufunguka papo hapo badala ya kuanzisha programu mpya.
+Ukanda ulio kando ya juu ya skrini yako ni upau wa Fristad. Si upau wa hali uliounganishwa baadaye bali ni sehemu ya ganda la Fristad, mchakato mmoja wa muda mrefu wa Quickshell ambao pia huchora menyu, arifa, madirisha ibukizi ya OSD, na skrini ya kufunga. Ndiyo maana unaendana kikamilifu na kila kitu kingine na ndiyo maana paneli hufunguka papo hapo badala ya kuanzisha programu mpya.
 
 Pia ni sehemu pekee ya eneo-kazi iliyo kwenye skrini kila wakati, kwa hivyo inafaa kujua kile ambacho michoro midogo hiyo yote hufanya.
 
 ## Kilicho juu yake kwa chaguo-msingi
 
-Upau una sehemu tatu. Upande wa kushoto kuna nembo ya Omarchy (kizindua menyu) na viashiria vya nafasi za kazi. Katikati unapata viashiria vya hali, saa, Elsewhen (saa ya dunia), hali ya hewa, na beji ya sasisho la Omarchy. Upande wa kulia: trei ya mfumo, mpangilio wa kibodi (wakati mpangilio zaidi ya mmoja au mbinu ya ingizo imewekwa), mawakala, bluetooth, mtandao, sauti, onyesho, na nishati.
+Upau una sehemu tatu. Upande wa kushoto kuna nembo ya Fristad (kizindua menyu) na viashiria vya nafasi za kazi. Katikati unapata viashiria vya hali, saa, Elsewhen (saa ya dunia), hali ya hewa, na beji ya sasisho la Fristad. Upande wa kulia: trei ya mfumo, mpangilio wa kibodi (wakati mpangilio zaidi ya mmoja au mbinu ya ingizo imewekwa), mawakala, bluetooth, mtandao, sauti, onyesho, na nishati.
 
-Baadhi ya hizo huonekana tu zinapokuwa na jambo la kusema. Mpangilio wa kibodi huonekana tu ikiwa umeweka mpangilio zaidi ya mmoja au mbinu ya ingizo. Beji ya sasisho huonekana tu wakati kuna sasisho la Omarchy linalosubiri.
+Baadhi ya hizo huonekana tu zinapokuwa na jambo la kusema. Mpangilio wa kibodi huonekana tu ikiwa umeweka mpangilio zaidi ya mmoja au mbinu ya ingizo. Beji ya sasisho huonekana tu wakati kuna sasisho la Fristad linalosubiri.
 
 ## Kubofya huku na kule
 
@@ -16,7 +16,7 @@ Karibu kila wijeti hufanya jambo kwa kubofya kushoto, kulia, na katikati, na kad
 
 | Wijeti | Kushoto | Kulia | Katikati / kusogeza |
 | --- | --- | --- | --- |
-| Menyu | Menyu ya Omarchy | Terminal mpya | — |
+| Menyu | Menyu ya Fristad | Terminal mpya | — |
 | Nafasi za kazi | Lenga nafasi hiyo ya kazi kwenye kichunguzi hiki | — | Kusogeza: nafasi ya kazi inayofuata/iliotangulia |
 | Saa | Dirisha ibukizi la kalenda | Badilisha muundo wa lebo kwa mzunguko | Katikati: kichagua saa za eneo |
 | Saa ya dunia | Paneli ya saa ya dunia | Onyesha upya | Katikati: onyesha upya |
@@ -30,7 +30,7 @@ Karibu kila wijeti hufanya jambo kwa kubofya kushoto, kulia, na katikati, na kad
 | Media | Cheza/sitisha | Dirisha ibukizi la picha ya jalada | Katikati: inayofuata · kusogeza: iliyotangulia/inayofuata |
 | Mawakala | Paneli ya mawakala | Zindua wakala wako | Katikati: onyesha upya matumizi |
 | Trei | Elea ili kufichua droo | Bofya kulia kwenye chevron ili kusimamia | — |
-| Sasisho la Omarchy | Tekeleza sasisho | — | — |
+| Sasisho la Fristad | Tekeleza sasisho | — | — |
 
 Si kila kitu katika jedwali hilo kiko kwenye upau wako mara ya kwanza. Wijeti ya media (MPRIS inayoonyesha kinachochezwa sasa, na wimbo na msanii vinavyosogeza) na wijeti ya maikrofoni zote zimejengwa ndani lakini zimezimwa kwa chaguo-msingi — ziongeze ukizitaka, kama ilivyoelezwa hapa chini.
 
@@ -68,7 +68,7 @@ Kila paneli hutumia kibodi pamoja na kipanya: mishale husogeza, Return huamilish
 
 Wijeti mbili zaidi huonekana kwenye upau tu baada ya kusakinisha huduma inayolingana kutoka **Install → Service**, na zote mbili zinafaa kujulikana kwa sababu hufanya zaidi ya kuripoti hali.
 
-Paneli ya **Tailscale** huunganisha na kutenganisha tailnet, hubadilisha kati ya akaunti, na huchagua nodi ya kutoka (mashine zako mwenyewe na maeneo ya Mullvad huonekana katika orodha hiyo). Pia huvinjari mashine zako — na moja ikichaguliwa, `s` hutuma faili kwake kupitia Taildrop, ambayo ndiyo njia ya haraka zaidi ya kuhamisha faili kwenda kwenye simu yako au kompyuta nyingine ndogo. `c` hunakili IP ya mashine, `n` jina lake, na `d` jina lake kamili la DNS. Pia kuna kitufe cha kutuma kwenye kila safu ya mashine, ikiwa ungependa kubofya. Jambo hilohilo kutoka kwenye terminal ni `omarchy tailscale send <machine> [file...]`.
+Paneli ya **Tailscale** huunganisha na kutenganisha tailnet, hubadilisha kati ya akaunti, na huchagua nodi ya kutoka (mashine zako mwenyewe na maeneo ya Mullvad huonekana katika orodha hiyo). Pia huvinjari mashine zako — na moja ikichaguliwa, `s` hutuma faili kwake kupitia Taildrop, ambayo ndiyo njia ya haraka zaidi ya kuhamisha faili kwenda kwenye simu yako au kompyuta nyingine ndogo. `c` hunakili IP ya mashine, `n` jina lake, na `d` jina lake kamili la DNS. Pia kuna kitufe cha kutuma kwenye kila safu ya mashine, ikiwa ungependa kubofya. Jambo hilohilo kutoka kwenye terminal ni `fristad tailscale send <machine> [file...]`.
 
 Paneli ya **Dropbox** hushughulikia kuingia, huonyesha ni kiasi gani cha hifadhi umetumia, na huorodhesha faili zilizosawazishwa hivi karibuni.
 
@@ -95,19 +95,19 @@ Ukipendelea kuchagua kutoka kwenye menyu, **Appearance → Menu Bar** ina nafasi
 Mambo hayohayo yana amri, ambayo ndiyo unayoitaka kwa usanidi wa [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Kuongeza au kuondoa wijeti kabisa, tumia amri za programu-jalizi. `omarchy plugin list` huchapisha kila wijeti ambayo ganda linaifahamu pamoja na kitambulisho chake, na kisha:
+Kuongeza au kuondoa wijeti kabisa, tumia amri za programu-jalizi. `fristad plugin list` huchapisha kila wijeti ambayo ganda linaifahamu pamoja na kitambulisho chake, na kisha:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Kuficha upau
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Faili ya usanidi
 
-Yote huhifadhiwa katika `~/.config/omarchy/shell.json`, chini ya ufunguo wa `bar`. Hapa kuna toleo lililopunguzwa:
+Yote huhifadhiwa katika `~/.config/fristad/shell.json`, chini ya ufunguo wa `bar`. Hapa kuna toleo lililopunguzwa:
 
 ```json
 {
@@ -125,20 +125,20 @@ Yote huhifadhiwa katika `~/.config/omarchy/shell.json`, chini ya ufunguo wa `bar
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Kila wijeti ni ingizo moja katika mojawapo ya safu tano za mpangilio, na mipangilio yake hukaa moja kwa moja kwenye ingizo hilo — hakuna faili tofauti ya mipangilio na hakuna kitu kidogo cha `config`. `format` ya saa, `formatAlt` (ambayo kubofya kulia hubadilisha kwa mzunguko), na `verticalFormat` vyote hukaa hapo hapo kwenye `{ "id": "omarchy.clock" }`.
+Kila wijeti ni ingizo moja katika mojawapo ya safu tano za mpangilio, na mipangilio yake hukaa moja kwa moja kwenye ingizo hilo — hakuna faili tofauti ya mipangilio na hakuna kitu kidogo cha `config`. `format` ya saa, `formatAlt` (ambayo kubofya kulia hubadilisha kwa mzunguko), na `verticalFormat` vyote hukaa hapo hapo kwenye `{ "id": "fristad.clock" }`.
 
 `center` ni kisanduku kilicho katikati ya upau: kila kitu ndani yake kimewekwa katikati ya skrini kama kikundi kimoja. `centerBegin` na `centerEnd` hushikamana na pande zote mbili za kisanduku, ambayo ndiyo jinsi saa hubaki katikati kabisa hata wakati hali ya hewa na beji ya sasisho vinakuja na kuondoka. Weka wijeti zaidi ya moja katika `center` na zitawekwa katikati pamoja; kiache tupu na `centerBegin` na `centerEnd` hukutana katikati ya upau.
 
-Kanuni moja inafaa kuizingatia ndani: **mara tu unapokuwa na `shell.json` yako mwenyewe, ndiyo ya mwisho**. Hadi utakapobinafsisha chochote, ganda husoma faili chaguo-msingi ya Omarchy. Wakati unapoburuta wijeti, kutekeleza `omarchy bar`, au kuhariri faili mwenyewe, unaimiliki — hakuna muunganiko wa kina, kwa hivyo wijeti mpya chaguo-msingi katika matoleo yajayo ya Omarchy hazitaonekana kwenye upau wako kiotomatiki. `omarchy bar defaults` hurejesha mpangilio uliotolewa wakati wowote unapotaka kuanza upya.
+Kanuni moja inafaa kuizingatia ndani: **mara tu unapokuwa na `shell.json` yako mwenyewe, ndiyo ya mwisho**. Hadi utakapobinafsisha chochote, ganda husoma faili chaguo-msingi ya Fristad. Wakati unapoburuta wijeti, kutekeleza `fristad bar`, au kuhariri faili mwenyewe, unaimiliki — hakuna muunganiko wa kina, kwa hivyo wijeti mpya chaguo-msingi katika matoleo yajayo ya Fristad hazitaonekana kwenye upau wako kiotomatiki. `fristad bar defaults` hurejesha mpangilio uliotolewa wakati wowote unapotaka kuanza upya.
 
 Faili hilohilo pia huhifadhi muda wako wa kutotenda kazi katika kiwango cha juu, nje ya ufunguo wa `bar`: `idle.screensaver` na `idle.lock`, zote kwa sekunde tangu ulipoacha kutenda kazi. Kwa hivyo kinga skrini chaguo-msingi huanza baada ya sekunde 150 na kufuli baada ya 300.

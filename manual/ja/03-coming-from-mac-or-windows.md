@@ -1,12 +1,12 @@
 # MacやWindowsから来た人のために
 
-macOSやWindowsで何年も過ごしてきたなら、指は、脳が覚えたことすら忘れてしまったようなことを百も知っている。この章はその翻訳レイヤーだ。その直感がOmarchyではどこへ行くのかを示す。機能そのものは他の場所で詳しく扱っている。ここでは地図だけを示す。
+macOSやWindowsで何年も過ごしてきたなら、指は、脳が覚えたことすら忘れてしまったようなことを百も知っている。この章はその翻訳レイヤーだ。その直感がFristadではどこへ行くのかを示す。機能そのものは他の場所で詳しく扱っている。ここでは地図だけを示す。
 
 ### Superがすべての中心だ
 
-CmdやWindowsキーの周りに築き上げてきた筋肉の記憶はすべて、1つのキーに引き継がれる。Superだ。PCキーボードのWindowsキーのことであり、Omarchyのほぼすべてのホットキーの起点になる。
+CmdやWindowsキーの周りに築き上げてきた筋肉の記憶はすべて、1つのキーに引き継がれる。Superだ。PCキーボードのWindowsキーのことであり、Fristadのほぼすべてのホットキーの起点になる。
 
-SpotlightやRaycastやスタートメニューを開こうとする反射は、`Super + Space`になる。これでOmarchyメニューが開く。アプリの起動、設定の変更、ソフトウェアのインストール、画面のキャプチャ、ほぼ何でもできる。入力し始めれば絞り込める。`Super + Alt + Space`は、Launchpadのように、すべてのアプリを1つのグリッドに表示する。[ナビゲーション](04-navigation.md)を参照。
+SpotlightやRaycastやスタートメニューを開こうとする反射は、`Super + Space`になる。これでFristadメニューが開く。アプリの起動、設定の変更、ソフトウェアのインストール、画面のキャプチャ、ほぼ何でもできる。入力し始めれば絞り込める。`Super + Alt + Space`は、Launchpadのように、すべてのアプリを1つのグリッドに表示する。[ナビゲーション](04-navigation.md)を参照。
 
 ### デスクトップアイコンはなく、ドックは邪魔にならない
 
@@ -22,20 +22,20 @@ SpotlightやRaycastやスタートメニューを開こうとする反射は、`
 
 ### コピーとペーストはそのまま使える
 
-MacではどこでもCmd + Cだった。WindowsではどこでもCtrl + Cだった。ターミナルを除いて。そこではプログラムが終了してしまう。Omarchyは`Super + C`、`Super + X`、`Super + V`を提供し、ターミナルを含め、どこでも使える。シェル用に別の反射を覚える必要はない。
+MacではどこでもCmd + Cだった。WindowsではどこでもCtrl + Cだった。ターミナルを除いて。そこではプログラムが終了してしまう。Fristadは`Super + C`、`Super + X`、`Super + V`を提供し、ターミナルを含め、どこでも使える。シェル用に別の反射を覚える必要はない。
 
 Windows派の人へ。Win + Vのクリップボード履歴は`Super + Ctrl + V`にあり、テキストだけでなく画像も保持する。[統合クリップボードと履歴](08-unified-clipboard-history.md)を参照。
 
 ### 翻訳表
 
-| あなたが手を伸ばすもの | Omarchyでは |
+| あなたが手を伸ばすもの | Fristadでは |
 | ------------- | ---------- |
-| Spotlight / Raycast / スタートメニュー | `Super + Space` — Omarchyメニュー |
+| Spotlight / Raycast / スタートメニュー | `Super + Space` — Fristadメニュー |
 | AirDrop | LocalSend、`Super + Ctrl + S`経由 — [GUIs](22-guis.md)を参照 |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C`または`Print Screen` — [スクリーンショットと録画](12-screenshots-recording.md)を参照 |
 | Notification Center | `Super + Shift + Alt + ,`の通知履歴 |
 | Time Machine（システム用） | アップデートのたびに自動で[システムスナップショット](47-system-snapshots.md) |
-| App Store / インストーラーのダウンロード | メニューの_インストール_、または`omarchy pkg add` — [その他のパッケージ](29-other-packages.md)を参照 |
+| App Store / インストーラーのダウンロード | メニューの_インストール_、または`fristad pkg add` — [その他のパッケージ](29-other-packages.md)を参照 |
 | システム設定 / コントロールパネル | メニューの_セットアップ_。プレーンな設定ファイルを編集する — [dotfiles](31-dotfiles.md)を参照 |
 | Finder / File Explorer | Files、`Super + Shift + F` — [GUIs](22-guis.md)を参照 |
 | Safari / Edge | `Super + Shift + Return`のGoogle Chrome。_セットアップ > デフォルト > ブラウザ_で別のものを選ぶ — [ブラウザ](23-browsers.md)を参照 |
@@ -46,7 +46,7 @@ Windows派の人へ。Win + Vのクリップボード履歴は`Super + Ctrl + V`
 
 多くの設定は、クリックして回るパネルではなく、編集するテキストファイルの中にある。原始的に聞こえるが、すべての調整を見て、次のマシンにコピーして、バージョン管理に入れられると気づくまでは、だ。_セットアップ_メニューは、まさに適切なファイルへ直行させ、終わったら再起動が必要なものを再起動する。
 
-アップデートは1つのコマンド、_アップデート > Omarchy_を通して届く。これがOmarchy自体とシステム上のすべてのパッケージをアップデートし、まずスナップショットを取る。ランダムに煩わせるアプリごとのアップデーターはない。[アップデート](30-updates.md)を参照。
+アップデートは1つのコマンド、_アップデート > Fristad_を通して届く。これがFristad自体とシステム上のすべてのパッケージをアップデートし、まずスナップショットを取る。ランダムに煩わせるアプリごとのアップデーターはない。[アップデート](30-updates.md)を参照。
 
 ソフトウェアは、ダウンロードしたインストーラーからではなく、パッケージマネージャーから来る。
 
@@ -54,7 +54,7 @@ Windows派の人へ。Win + Vのクリップボード履歴は`Super + Ctrl + V`
 
 ### Macハードウェアでは
 
-OmarchyはIntel Macで快適に動き、Omarchy for Apple SiliconではM1、M2、M3 Macでも動く。[Macサポート](44-mac-support.md)を参照。そしてキーボードは優しい。Omarchyは何もリマップせず、LinuxはCommandキーをSuperとして扱う。だからSuperはCmdが常あった場所にちょうど座っている。親指は引っ越しに気づかないだろう。
+FristadはIntel Macで快適に動き、Fristad for Apple SiliconではM1、M2、M3 Macでも動く。[Macサポート](44-mac-support.md)を参照。そしてキーボードは優しい。Fristadは何もリマップせず、LinuxはCommandキーをSuperとして扱う。だからSuperはCmdが常あった場所にちょうど座っている。親指は引っ越しに気づかないだろう。
 
 ### 2週間与えてみてほしい
 

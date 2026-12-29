@@ -1,12 +1,12 @@
 # Perėjus iš Mac ar Windows
 
-Jei metų metus praleidai su macOS ar Windows, tavo pirštai žino šimtą dalykų, kurių smegenys jau pamiršo, kad kada nors išmoko. Šis skyrius yra vertimo sluoksnis: kur tie instinktai atsiduria Omarchy. Pačios funkcijos išsamiai aprašytos kitur — čia tik žemėlapis.
+Jei metų metus praleidai su macOS ar Windows, tavo pirštai žino šimtą dalykų, kurių smegenys jau pamiršo, kad kada nors išmoko. Šis skyrius yra vertimo sluoksnis: kur tie instinktai atsiduria Fristad. Pačios funkcijos išsamiai aprašytos kitur — čia tik žemėlapis.
 
 ### Super yra visko centras
 
-Visa raumenų atmintis, kurią susikūrei aplink Cmd ar Windows klavišą, perkeliama į vieną klavišą: Super. Tai Windows klavišas PC klaviatūroje, ir jis yra beveik visų Omarchy sparčiųjų klavišų pagrindas.
+Visa raumenų atmintis, kurią susikūrei aplink Cmd ar Windows klavišą, perkeliama į vieną klavišą: Super. Tai Windows klavišas PC klaviatūroje, ir jis yra beveik visų Fristad sparčiųjų klavišų pagrindas.
 
-Tavo Spotlight, Raycast ar Start meniu refleksas tampa `Super + Space`. Tai atidaro Omarchy meniu, kuris paleidžia programas, keičia nustatymus, diegia programinę įrangą, daro ekrano kopijas — beveik viską. Pradėk rašyti, kad filtruotum. `Super + Alt + Space` rodo visas programas viename tinklelyje, kaip tai daro Launchpad. Žr. [navigaciją](04-navigation.md).
+Tavo Spotlight, Raycast ar Start meniu refleksas tampa `Super + Space`. Tai atidaro Fristad meniu, kuris paleidžia programas, keičia nustatymus, diegia programinę įrangą, daro ekrano kopijas — beveik viską. Pradėk rašyti, kad filtruotum. `Super + Alt + Space` rodo visas programas viename tinklelyje, kaip tai daro Launchpad. Žr. [navigaciją](04-navigation.md).
 
 ### Jokių darbalaukio piktogramų, o dokas nesimaišo
 
@@ -22,20 +22,20 @@ Darbo sritys atrodys pažįstamos: tai macOS Spaces arba Windows virtualūs darb
 
 ### Kopijavimas ir įklijavimas tiesiog veikia
 
-Mac kompiuteryje visur turėjai Cmd + C. Windows kompiuteryje visur turėjai Ctrl + C — išskyrus terminalą, kur tai užmuša tavo programą. Omarchy duoda tau `Super + C`, `Super + X` ir `Super + V`, ir jie veikia visur, įskaitant terminalą. Nereikia mokytis atskiro reflekso apvalkalui.
+Mac kompiuteryje visur turėjai Cmd + C. Windows kompiuteryje visur turėjai Ctrl + C — išskyrus terminalą, kur tai užmuša tavo programą. Fristad duoda tau `Super + C`, `Super + X` ir `Super + V`, ir jie veikia visur, įskaitant terminalą. Nereikia mokytis atskiro reflekso apvalkalui.
 
 Windows žmonės: tavo Win + V iškarpinės istorija gyvena ant `Super + Ctrl + V`, ir joje laikomi ir vaizdai, ir tekstas. Žr. [vieningą iškarpinę ir istoriją](08-unified-clipboard-history.md).
 
 ### Vertimo lentelė
 
-| Ko ieškai | Omarchy sistemoje |
+| Ko ieškai | Fristad sistemoje |
 | ------------- | ---------- |
-| Spotlight / Raycast / Start meniu | `Super + Space` — Omarchy meniu |
+| Spotlight / Raycast / Start meniu | `Super + Space` — Fristad meniu |
 | AirDrop | LocalSend, per `Super + Ctrl + S` — žr. [GUI](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` arba `Print Screen` — žr. [ekrano kopijas ir įrašymą](12-screenshots-recording.md) |
 | Notification Center | Pranešimų istorija ant `Super + Shift + Alt + ,` |
 | Time Machine (sistemai) | Automatinės [sistemos momentinės kopijos](47-system-snapshots.md) su kiekvienu atnaujinimu |
-| App Store / diegimo programos atsisiuntimas | _Install_ meniu arba `omarchy pkg add` — žr. [kitus paketus](29-other-packages.md) |
+| App Store / diegimo programos atsisiuntimas | _Install_ meniu arba `fristad pkg add` — žr. [kitus paketus](29-other-packages.md) |
 | System Settings / Control Panel | _Setup_ meniu, kuris redaguoja paprastus konfigūracijos failus — žr. [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files, ant `Super + Shift + F` — žr. [GUI](22-guis.md) |
 | Safari / Edge | Google Chrome ant `Super + Shift + Return`; pasirink kitą skiltyje _Setup > Defaults > Browser_ — žr. [naršykles](23-browsers.md) |
@@ -46,7 +46,7 @@ Windows žmonės: tavo Win + V iškarpinės istorija gyvena ant `Super + Ctrl + 
 
 Daug nustatymų gyvena tekstiniuose failuose, kuriuos redaguoji, o ne skydeliuose, kuriuos spaudinėji. Tai skamba primityviai, kol nesupranti, kad tai reiškia, jog kiekvieną pakeitimą galima pamatyti, nukopijuoti į kitą savo kompiuterį ir laikyti versijų valdyme. _Setup_ meniu iškart nuveda tave į reikiamą failą ir, kai baigi, iš naujo paleidžia tai, ką reikia paleisti iš naujo.
 
-Atnaujinimai ateina per vieną komandą — _Update > Omarchy_ — kuri atnaujina pačią Omarchy ir kiekvieną sistemos paketą, prieš tai padarydama momentinę kopiją. Jokių atskirų programų atnaujintojų, kurie erzintų atsitiktiniais momentais. Žr. [atnaujinimus](30-updates.md).
+Atnaujinimai ateina per vieną komandą — _Update > Fristad_ — kuri atnaujina pačią Fristad ir kiekvieną sistemos paketą, prieš tai padarydama momentinę kopiją. Jokių atskirų programų atnaujintojų, kurie erzintų atsitiktiniais momentais. Žr. [atnaujinimus](30-updates.md).
 
 Programinė įranga ateina iš paketų tvarkyklės, o ne iš atsisiųstų diegimo programų.
 
@@ -54,7 +54,7 @@ Ir kai uždarai langą, programa tikrai išsijungia. Nėra macOS limbo, kur prog
 
 ### Mac aparatinė įranga
 
-Omarchy gerai veikia Intel Mac kompiuteriuose ir M1, M2 bei M3 Mac kompiuteriuose su Omarchy for Apple Silicon. Žr. [Mac palaikymą](44-mac-support.md). Ir klaviatūra tau palanki: Omarchy nieko neperpriskiria, o Linux laiko Command klavišą Super klavišu, todėl Super yra tiksliai ten, kur visada buvo Cmd. Tavo nykštys persikėlimo nepastebės.
+Fristad gerai veikia Intel Mac kompiuteriuose ir M1, M2 bei M3 Mac kompiuteriuose su Fristad for Apple Silicon. Žr. [Mac palaikymą](44-mac-support.md). Ir klaviatūra tau palanki: Fristad nieko neperpriskiria, o Linux laiko Command klavišą Super klavišu, todėl Super yra tiksliai ten, kur visada buvo Cmd. Tavo nykštys persikėlimo nepastebės.
 
 ### Duok tam dvi savaites
 

@@ -8,7 +8,7 @@ Cada atajo de teclado está en un plano, definido por sus modificadores, y cada 
 
 | Plano | Qué va ahí | Ejemplos |
 | --- | --- | --- |
-| `Super + key` | El sistema: ventanas, espacios de trabajo, diseños y menús principales | `Super + Space` menú de Omarchy, `Super + W` cerrar ventana, `Super + F` pantalla completa |
+| `Super + key` | El sistema: ventanas, espacios de trabajo, diseños y menús principales | `Super + Space` menú de Fristad, `Super + W` cerrar ventana, `Super + F` pantalla completa |
 | `Super + Shift + key` | Aplicaciones | `Super + Shift + B` navegador, `Super + Shift + E` correo, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Paneles y menús del sistema | `Super + Ctrl + A` audio, `Super + Ctrl + N` red, `Super + Ctrl + C` menú de captura |
 | `Super + Ctrl + Alt + key` | Acciones rápidas y avisos | `Super + Ctrl + Alt + T` mostrar la hora, `Super + Ctrl + Alt + B` batería, `Super + Ctrl + Alt + C` captura de pantalla |
@@ -34,7 +34,7 @@ Si una configuración predeterminada no te conviene (por ejemplo, quieres `Super
 
 | Atajo | Función |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menú de Omarchy (aplicaciones y todo lo demás)    |
+| `Super + Space`           | Menú de Fristad (aplicaciones y todo lo demás)    |
 | `Super + Alt + Space` | Cuadrícula de aplicaciones |
 | `Super + Escape` | Menú del sistema (suspender, reiniciar, etc.)  |
 | `Super + Ctrl + L` | Bloquear la computadora |
@@ -121,7 +121,7 @@ El redimensionado usa las dos teclas a la derecha del 0, sea lo que sea que tu t
 | `Super + Ctrl + .` | Transcodificar multimedia |
 | `Super + Shift + Ctrl + A` | Iniciar tu agente predeterminado |
 | `Power` tecla | Menú del sistema |
-| `Super + Shift + Copilot` tecla | Menú de Omarchy |
+| `Super + Shift + Copilot` tecla | Menú de Fristad |
 
 ## Ajustes
 
@@ -187,7 +187,7 @@ Cambia/agrega combinaciones en `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Pegar    |
 | `Super + Ctrl + V`           | Gestor del portapapeles    |
 
-Normalmente en Linux, necesitas `Ctrl + Shift + C/V` para copiar y pegar en la terminal y `Ctrl + C/V` para hacerlo en cualquier otro lugar. Estos atajos unificados de portapapeles de Omarchy funcionan en todas partes.
+Normalmente en Linux, necesitas `Ctrl + Shift + C/V` para copiar y pegar en la terminal y `Ctrl + C/V` para hacerlo en cualquier otro lugar. Estos atajos unificados de portapapeles de Fristad funcionan en todas partes.
 
 ## Captura
 
@@ -209,7 +209,7 @@ Normalmente en Linux, necesitas `Ctrl + Shift + C/V` para copiar y pegar en la t
 
 Con las grabaciones de pantalla, el atajo primero pregunta qué audio quieres, luego empieza a grabar. Presiónalo de nuevo para detener. Consulta [capturas de pantalla y grabación](12-screenshots-recording.md) para ver los detalles.
 
-Todas las opciones de captura también están disponibles en _Trigger > Capture_ del menú de Omarchy (`Super + Space`).
+Todas las opciones de captura también están disponibles en _Trigger > Capture_ del menú de Fristad (`Super + Space`).
 
 ## Notificaciones
 
@@ -231,9 +231,9 @@ Todas las opciones de captura también están disponibles en _Trigger > Capture_
 | `Super + Backspace` | Alternar la transparencia de una ventana |
 | `Super + Ctrl + Backspace` | Alternar la relación de aspecto cuadrada de una sola ventana |
 
-Las imágenes de fondo adicionales están en `~/.config/omarchy/backgrounds/<theme name>`. También disponibles mediante _Install > Style > Background_ en el menú de Omarchy.
+Las imágenes de fondo adicionales están en `~/.config/fristad/backgrounds/<theme name>`. También disponibles mediante _Install > Style > Background_ en el menú de Fristad.
 
-Todas las opciones de estilo también están disponibles en _Appearance_ del menú de Omarchy (`Super + Space`).
+Todas las opciones de estilo también están disponibles en _Appearance_ del menú de Fristad (`Super + Space`).
 
 ## Alternar opciones
 
@@ -334,7 +334,7 @@ Estas funciones deben ejecutarse dentro de una sesión de Tmux.
 
 ## Ghostty Terminal
 
-La terminal Ghostty se instala usando _Install > Terminal_ mediante el menú de Omarchy.
+La terminal Ghostty se instala usando _Install > Terminal_ mediante el menú de Fristad.
 
 | Atajo | Función |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Puedes usar `Super + Ctrl + E` para mostrar un selector de emojis completo que p
 | `Shift + CapsLock Space N` | Tu nombre (como lo ingresaste en la configuración)  |
 | `Shift + CapsLock Space E` | Tu correo electrónico (como lo ingresaste en la configuración)  |
 
-Puedes agregar más por tu cuenta editando `~/.XCompose`, luego ejecutando `omarchy restart xcompose` en la terminal para que se apliquen los cambios.
+Puedes agregar más por tu cuenta editando `~/.XCompose`, luego ejecutando `fristad restart xcompose` en la terminal para que se apliquen los cambios.

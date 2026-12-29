@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-# omarchy-boot-sync's boot images take /etc/kernel/cmdline, Omarchy's defaults
+# fristad-boot-sync's boot images take /etc/kernel/cmdline, Fristad's defaults
 # and every /etc/cmdline.d drop-in. A machine with no drop-ins (no
 # hibernation, no hardware quirks) still gets its command line.
 
@@ -16,13 +16,13 @@ assemble() {
     set -euo pipefail
     source <(sed -n "/^assemble_cmdline() {/,/^}/p" "$1")
     assemble_cmdline "$2"
-  ' _ "$ROOT/bin/omarchy-boot-sync" "$tmp/root"
+  ' _ "$ROOT/bin/fristad-boot-sync" "$tmp/root"
 }
 
 mkdir -p "$tmp/root/etc/kernel"
 echo "root=/dev/mapper/root rw" >"$tmp/root/etc/kernel/cmdline"
-export OMARCHY_BOOT_CMDLINE_DEFAULTS=$tmp/defaults
-echo "quiet splash" >"$OMARCHY_BOOT_CMDLINE_DEFAULTS"
+export FRISTAD_BOOT_CMDLINE_DEFAULTS=$tmp/defaults
+echo "quiet splash" >"$FRISTAD_BOOT_CMDLINE_DEFAULTS"
 
 # The exit status counts: the image build stops on a failed assembly.
 out=$(assemble) && [[ $out == "root=/dev/mapper/root rw quiet splash" ]] ||
@@ -45,13 +45,13 @@ derive() {
     source <(sed -n "/^\(kv_get\|image_dir\|image_get\|derive_image\)() {/,/^}/p; /^\(image_dir\|image_get\)() {.*}$/p" "$1")
     STORE=$2
     derive_image source "$3"
-  ' _ "$ROOT/bin/omarchy-boot-sync" "$tmp/store" "$1"
+  ' _ "$ROOT/bin/fristad-boot-sync" "$tmp/store" "$1"
 }
 
 mkdir -p "$tmp/store/images/source"
 printf 'k\n' >"$tmp/store/images/source/vmlinuz"
 printf 'i\n' >"$tmp/store/images/source/initramfs.img"
-printf 'PKGBASE=linux-omarchy\nKVER=7.2\nCMDLINE=root=1 resume_offset=1\nCREATED=now\n' >"$tmp/store/images/source/manifest"
+printf 'PKGBASE=linux-fristad\nKVER=7.2\nCMDLINE=root=1 resume_offset=1\nCREATED=now\n' >"$tmp/store/images/source/manifest"
 derived='root=1 resume_offset=2 acpi_osi=!Linux&x|y\z'
 image=$(derive "$derived") || fail "an image is derived"
 [[ $(sed -n 's/^CMDLINE=//p' "$tmp/store/images/$image/manifest") == "$derived" ]] ||
@@ -66,7 +66,7 @@ with_sb() {
     source <(sed -n "/^SECURE_BOOT_SWITCHES=/p; /^cmdline_with_secure_boot() {/,/^}/p" "$1")
     cd "$2"
     cmdline_with_secure_boot "$3"
-  ' _ "$ROOT/bin/omarchy-boot-sync" "$tmp/glob" "$1"
+  ' _ "$ROOT/bin/fristad-boot-sync" "$tmp/glob" "$1"
 }
 
 mkdir -p "$tmp/glob"

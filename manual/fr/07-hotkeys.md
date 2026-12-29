@@ -8,7 +8,7 @@ Chaque raccourci clavier se trouve sur un plan, défini par ses modificateurs, e
 
 | Plan | Ce qui s'y trouve | Exemples |
 | --- | --- | --- |
-| `Super + key` | Le système : fenêtres, espaces de travail, dispositions et menus principaux | `Super + Space` menu Omarchy, `Super + W` fermer la fenêtre, `Super + F` plein écran |
+| `Super + key` | Le système : fenêtres, espaces de travail, dispositions et menus principaux | `Super + Space` menu Fristad, `Super + W` fermer la fenêtre, `Super + F` plein écran |
 | `Super + Shift + key` | Applications | `Super + Shift + B` navigateur, `Super + Shift + E` e-mail, `Super + Shift + N` éditeur |
 | `Super + Ctrl + key` | Panneaux et menus système | `Super + Ctrl + A` audio, `Super + Ctrl + N` réseau, `Super + Ctrl + C` menu de capture |
 | `Super + Ctrl + Alt + key` | Actions rapides et informations | `Super + Ctrl + Alt + T` afficher l'heure, `Super + Ctrl + Alt + B` batterie, `Super + Ctrl + Alt + C` capture d'écran |
@@ -34,7 +34,7 @@ Si un réglage par défaut ne vous convient pas (par exemple si vous voulez `Sup
 
 | Raccourci clavier                  | Fonction              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menu Omarchy (applications et tout le reste)    |
+| `Super + Space`           | Menu Fristad (applications et tout le reste)    |
 | `Super + Alt + Space` | Grille des applications |
 | `Super + Escape` | Menu système (mise en veille, redémarrage, etc.)  |
 | `Super + Ctrl + L` | Verrouiller l'ordinateur |
@@ -121,7 +121,7 @@ Le redimensionnement utilise les deux touches à droite de 0, quelle que soit l'
 | `Super + Ctrl + .` | Transcoder un média |
 | `Super + Shift + Ctrl + A` | Démarrer votre agent par défaut |
 | `Power` key | Menu système |
-| `Super + Shift + Copilot` key | Menu Omarchy |
+| `Super + Shift + Copilot` key | Menu Fristad |
 
 ## Réglages
 
@@ -187,7 +187,7 @@ Modifier/ajouter des liaisons dans `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Coller    |
 | `Super + Ctrl + V`           | Gestionnaire de presse-papiers    |
 
-Habituellement sous Linux, vous avez besoin de `Ctrl + Shift + C/V` pour copier-coller dans le terminal et de `Ctrl + C/V` pour le faire partout ailleurs. Ces raccourcis de presse-papiers unifiés d'Omarchy fonctionnent partout.
+Habituellement sous Linux, vous avez besoin de `Ctrl + Shift + C/V` pour copier-coller dans le terminal et de `Ctrl + C/V` pour le faire partout ailleurs. Ces raccourcis de presse-papiers unifiés d'Fristad fonctionnent partout.
 
 ## Capture
 
@@ -209,7 +209,7 @@ Habituellement sous Linux, vous avez besoin de `Ctrl + Shift + C/V` pour copier-
 
 Avec les enregistrements d'écran, le raccourci clavier demande d'abord quel audio vous voulez, puis démarre l'enregistrement. Appuyez à nouveau dessus pour l'arrêter. Voir [captures d'écran et enregistrement](12-screenshots-recording.md) pour les détails.
 
-Toutes les options de capture sont également accessibles sous _Déclencheur > Capture_ dans le menu Omarchy (`Super + Space`).
+Toutes les options de capture sont également accessibles sous _Déclencheur > Capture_ dans le menu Fristad (`Super + Space`).
 
 ## Notifications
 
@@ -231,9 +231,9 @@ Toutes les options de capture sont également accessibles sous _Déclencheur > C
 | `Super + Backspace` | Basculer la transparence d'une fenêtre |
 | `Super + Ctrl + Backspace` | Basculer le format carré pour une seule fenêtre |
 
-Les images d'arrière-plan supplémentaires se trouvent dans `~/.config/omarchy/backgrounds/<theme name>`. Également disponible via _Installer > Style > Arrière-plan_ dans le menu Omarchy.
+Les images d'arrière-plan supplémentaires se trouvent dans `~/.config/fristad/backgrounds/<theme name>`. Également disponible via _Installer > Style > Arrière-plan_ dans le menu Fristad.
 
-Toutes les options de style sont également accessibles sous _Apparence_ dans le menu Omarchy (`Super + Space`).
+Toutes les options de style sont également accessibles sous _Apparence_ dans le menu Fristad (`Super + Space`).
 
 ## Bascules
 
@@ -334,7 +334,7 @@ Ces fonctions doivent être exécutées dans une session Tmux.
 
 ## Terminal Ghostty
 
-Le terminal Ghostty s'installe via _Installer > Terminal_ dans le menu Omarchy.
+Le terminal Ghostty s'installe via _Installer > Terminal_ dans le menu Fristad.
 
 | Raccourci clavier                  | Fonction              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Vous pouvez utiliser `Super + Ctrl + E` pour afficher un sélecteur d'émojis co
 | `Shift + CapsLock Space N` | Votre nom (tel que saisi lors de la configuration)  |
 | `Shift + CapsLock Space E` | Votre e-mail (tel que saisi lors de la configuration)  |
 
-Vous pouvez en ajouter d'autres en modifiant `~/.XCompose`, puis en exécutant `omarchy restart xcompose` dans le terminal pour que les changements soient pris en compte.
+Vous pouvez en ajouter d'autres en modifiant `~/.XCompose`, puis en exécutant `fristad restart xcompose` dans le terminal pour que les changements soient pris en compte.

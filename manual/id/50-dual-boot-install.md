@@ -1,6 +1,6 @@
 # Instalasi Dual Boot
 
-Anda dapat menginstal Omarchy ke satu partisi bersamaan dengan Windows atau instalasi lain.
+Anda dapat menginstal Fristad ke satu partisi bersamaan dengan Windows atau instalasi lain.
 
 Metode instalasi ini tetap dilengkapi enkripsi LUKS untuk partisi tersebut secara default, jadi pada dasarnya tidak berbeda dengan instalasi ke seluruh drive dan hanya memerlukan ruang kosong yang tersedia di disk.
 
@@ -14,17 +14,17 @@ Jika Windows menggunakan BitLocker, [matikan terlebih dahulu](#bitlocker). Kemud
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Masukkan jumlah yang ingin Anda gunakan untuk mengecilkan volume. Perlu diperhatikan bahwa jumlah ini akan menjadi ukuran instalasi Omarchy Anda nantinya, termasuk partisi boot.
+ Masukkan jumlah yang ingin Anda gunakan untuk mengecilkan volume. Perlu diperhatikan bahwa jumlah ini akan menjadi ukuran instalasi Fristad Anda nantinya, termasuk partisi boot.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Setelah selesai, Anda akan melihat sesuatu seperti ini, dengan bagian berukuran 50GB sebagai tempat kita akan menginstal Omarchy dalam contoh ini.
+Setelah selesai, Anda akan melihat sesuatu seperti ini, dengan bagian berukuran 50GB sebagai tempat kita akan menginstal Fristad dalam contoh ini.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Menginstal Omarchy
+## Menginstal Fristad
 
-Proses instalasi Omarchy pada dasarnya sama seperti biasanya. Setelah Anda memilih disk, Anda akan diberi opsi **Free space install**. Pilih opsi tersebut untuk mencegah penghapusan seluruh disk.
+Proses instalasi Fristad pada dasarnya sama seperti biasanya. Setelah Anda memilih disk, Anda akan diberi opsi **Free space install**. Pilih opsi tersebut untuk mencegah penghapusan seluruh disk.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Pastikan semuanya sudah benar dan tunggu instalasi selesai seperti biasanya.
 
 ## Memilih OS Anda saat boot
 
-Jalankan `omarchy-boot-backend` untuk melihat menu boot mana yang Anda miliki:
+Jalankan `fristad-boot-backend` untuk melihat menu boot mana yang Anda miliki:
 
 - **`systemd-boot`:** Windows akan muncul di menu dengan sendirinya. Jika menu tidak muncul, tahan `Space` saat komputer menyala. Jika Windows tidak tercantum, pilih Windows Boot Manager dari menu boot komputer Anda sendiri.
 - **`limine`:** Jalankan `limine-scan` untuk menambahkan Windows ke menu. Tekan tombol apa saja segera setelah Limine mulai untuk membuka menu.
@@ -48,4 +48,4 @@ Jika Anda mengaktifkan kembali BitLocker nanti, [tangguhkan](48-security.md#wind
 
 ## Menginstal Ulang Windows
 
-Jika komputer ini dikirim bersama Windows, kunci produknya tersimpan di firmware. Jalankan `omarchy windows key` untuk mencetaknya, agar Anda dapat mengaktifkan Windows lagi jika Anda pernah menginstal ulang Windows di mesin ini.
+Jika komputer ini dikirim bersama Windows, kunci produknya tersimpan di firmware. Jalankan `fristad windows key` untuk mencetaknya, agar Anda dapat mengaktifkan Windows lagi jika Anda pernah menginstal ulang Windows di mesin ini.

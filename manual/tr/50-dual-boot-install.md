@@ -1,6 +1,6 @@
 # Çift Önyüklemeli Kurulum
 
-Omarchy'yi Windows'un veya diğer kurulumların yanına tek bir bölüme kurabilirsiniz.
+Fristad'yi Windows'un veya diğer kurulumların yanına tek bir bölüme kurabilirsiniz.
 
 Bu kurulum yöntemi varsayılan olarak bölüm için hâlâ LUKS şifrelemesiyle gelir, bu yüzden aslında tam sürücü kurulumundan farkı yoktur ve yalnızca diskte kullanılabilir boş alan olmasını gerektirir.
 
@@ -14,17 +14,17 @@ Windows BitLocker kullanıyorsa, önce [kapatın](#bitlocker). Ardından bölüm
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Birimi ne kadar küçültmek istediğinizi girin. Bunun, önyükleme bölümü dahil olmak üzere gelecekteki Omarchy kurulumunuzun boyutu olacağını unutmayın.
+ Birimi ne kadar küçültmek istediğinizi girin. Bunun, önyükleme bölümü dahil olmak üzere gelecekteki Fristad kurulumunuzun boyutu olacağını unutmayın.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Bitirdiğinizde, bu örnekte Omarchy'yi kuracağımız yer olan 50GB'lik bölüme benzer bir şey görmelisiniz.
+Bitirdiğinizde, bu örnekte Fristad'yi kuracağımız yer olan 50GB'lik bölüme benzer bir şey görmelisiniz.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Omarchy'yi Kurma
+## Fristad'yi Kurma
 
-Omarchy için kurulum süreci aslında normaldekiyle aynıdır. Diskinizi seçtikten sonra size **Free space install** seçeneği sunulacaktır. Tam diskin silinmesini önlemek için bu seçeneği seçin.
+Fristad için kurulum süreci aslında normaldekiyle aynıdır. Diskinizi seçtikten sonra size **Free space install** seçeneği sunulacaktır. Tam diskin silinmesini önlemek için bu seçeneği seçin.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Her şeyin iyi göründüğünü onaylayın ve kurulumun normal şekilde bitmesi
 
 ## Önyükleme sırasında işletim sisteminizi seçme
 
-Hangi önyükleme menüsüne sahip olduğunuzu görmek için `omarchy-boot-backend` komutunu çalıştırın:
+Hangi önyükleme menüsüne sahip olduğunuzu görmek için `fristad-boot-backend` komutunu çalıştırın:
 
 - **`systemd-boot`:** Windows menüde kendiliğinden görünür. Menü görünmezse, bilgisayar başlarken `Space` tuşunu basılı tutun. Windows listelenmiyorsa, bunun yerine bilgisayarınızın kendi önyükleme menüsünden Windows Boot Manager'ı seçin.
 - **`limine`:** Windows'u menüye eklemek için `limine-scan` komutunu çalıştırın. Menüyü açmak için Limine başlar başlamaz herhangi bir tuşa basın.
@@ -48,4 +48,4 @@ BitLocker'ı daha sonra tekrar açarsanız, Secure Boot'u kurmadan önce [askıy
 
 ## Windows'u Yeniden Kurma
 
-Bu bilgisayar Windows ile geldiyse, ürün anahtarı ürün yazılımında saklanır. Yazdırmak için `omarchy windows key` komutunu çalıştırın, böylece Windows'u bu makineye bir gün yeniden kurarsanız tekrar etkinleştirebilirsiniz.
+Bu bilgisayar Windows ile geldiyse, ürün anahtarı ürün yazılımında saklanır. Yazdırmak için `fristad windows key` komutunu çalıştırın, böylece Windows'u bu makineye bir gün yeniden kurarsanız tekrar etkinleştirebilirsiniz.

@@ -4,13 +4,13 @@ import qs.Ui
 
 BarWidget {
   id: root
-  moduleName: "omarchy.system-update"
+  moduleName: "fristad.system-update"
 
-  readonly property var updateService: bar && bar.shell ? bar.shell.firstPartyServiceFor("omarchy.system-update") : null
+  readonly property var updateService: bar && bar.shell ? bar.shell.firstPartyServiceFor("fristad.system-update") : null
   readonly property bool updateAvailable: !!(updateService && updateService.updateAvailable)
 
   function runUpdate() {
-    if (root.bar) root.bar.run("omarchy-launch-floating-terminal-with-presentation omarchy-update")
+    if (root.bar) root.bar.run("fristad-launch-floating-terminal-with-presentation fristad-update")
   }
 
   visible: updateAvailable

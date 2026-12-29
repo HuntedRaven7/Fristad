@@ -1,12 +1,11 @@
 # Tema
 
-Omarchy hadir dengan dua puluh tiga tema yang indah. Kamu bisa memilih di antaranya melalui _Tampilan > Tema_ di Menu Omarchy (`Super + Space`) atau langsung melompat ke pemilih tema menggunakan `Super + Ctrl + T`.
+Fristad hadir dengan dua puluh tiga tema yang indah. Kamu bisa memilih di antaranya melalui _Tampilan > Tema_ di Menu Fristad (`Super + Space`) atau langsung melompat ke pemilih tema menggunakan `Super + Ctrl + T`.
 
-Setiap tema memberi gaya pada desktop, terminal, neovim, layar aktivitas (btop), browser kamu (Chrome, Chromium, Edge atau Brave), dan seluruh shell Omarchy: bar atas, menu, notifikasi, OSD, dan layar kunci. (Untuk Obsidian, kamu harus memilih tema Omarchy secara manual melalui _Tampilan > Tema_ di dalam aplikasi tersebut).
+Setiap tema memberi gaya pada desktop, terminal, neovim, layar aktivitas (btop), browser kamu (Chrome, Chromium, Edge atau Brave), dan seluruh shell Fristad: bar atas, menu, notifikasi, OSD, dan layar kunci. (Untuk Obsidian, kamu harus memilih tema Fristad secara manual melalui _Tampilan > Tema_ di dalam aplikasi tersebut).
 
 Tema memiliki serangkaian gambar latar belakang yang bisa kamu pilih di antaranya menggunakan `Super + Ctrl + W`.
 
-Kamu bisa menemukan lebih banyak tema lagi di [halaman tema ekstra](https://omarchy.org/themes/) atau bahkan [membuat tema kamu sendiri](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Ikon-ikon di peluncur aplikasi dan dock digambar dengan warna tema kamu, jadi ik
 - _Arcade_ menggambar aplikasi yang sama sebagai seni piksel 8-bit, seperti yang akan dilakukan konsol game lama.
 - _Original_ menampilkan setiap aplikasi dengan ikon yang diberikan oleh pembuatnya.
 
-Kamu bisa memasang set ikon buatan orang lain dengan _Pasang > Gaya > Ikon_ (atau `omarchy icons install <git url>`), dan menghapusnya lagi di bawah _Hapus > Ikon_. _Perbarui > Ikon Ekstra_ mengambil versi terbaru dari set yang telah kamu pasang.
+Kamu bisa memasang set ikon buatan orang lain dengan _Pasang > Gaya > Ikon_ (atau `fristad icons install <git url>`), dan menghapusnya lagi di bawah _Hapus > Ikon_. _Perbarui > Ikon Ekstra_ mengambil versi terbaru dari set yang telah kamu pasang.
 
-Untuk membuat set kamu sendiri, letakkan ikon-ikon kamu di `~/.config/omarchy/icons/<name>/`, satu file per aplikasi, diberi nama sesuai baris `Icon=` dari file `.desktop` aplikasi tersebut. File yang berakhiran `.svg` ditampilkan apa adanya. File yang berakhiran `.svg.tpl` digambar dengan warna tema: tulis `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` atau `{{ icon_shadow }}` di tempat warna seharusnya berada. Set default di `/usr/share/omarchy/icons/papercraft/` adalah tempat yang baik untuk memulai. Tambahkan `preview.png` untuk menampilkan set kamu di pemilih; tanpa file tersebut, Omarchy menggambar pratinjau dari ikon-ikon kamu. Untuk mengubah satu ikon dari set default, letakkan versi kamu di `~/.config/omarchy/icons/papercraft/`.
+Untuk membuat set kamu sendiri, letakkan ikon-ikon kamu di `~/.config/fristad/icons/<name>/`, satu file per aplikasi, diberi nama sesuai baris `Icon=` dari file `.desktop` aplikasi tersebut. File yang berakhiran `.svg` ditampilkan apa adanya. File yang berakhiran `.svg.tpl` digambar dengan warna tema: tulis `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` atau `{{ icon_shadow }}` di tempat warna seharusnya berada. Set default di `/usr/share/fristad/icons/papercraft/` adalah tempat yang baik untuk memulai. Tambahkan `preview.png` untuk menampilkan set kamu di pemilih; tanpa file tersebut, Fristad menggambar pratinjau dari ikon-ikon kamu. Untuk mengubah satu ikon dari set default, letakkan versi kamu di `~/.config/fristad/icons/papercraft/`.
 
 ### Boot dan login
 
-Layar yang meminta kata sandi drive kamu saat komputer menyala, dan layar login, juga mengikuti tema. Setiap kali kamu berganti tema, keduanya mengambil latar belakang, teks, aksen, dan warna merahnya, jadi tidak ada desain buka kunci terpisah yang perlu dipilih. Di Mac Apple Silicon, layar kata sandi drive tetap mempertahankan tampilan default Omarchy apa pun temanya.
+Layar yang meminta kata sandi drive kamu saat komputer menyala, dan layar login, juga mengikuti tema. Setiap kali kamu berganti tema, keduanya mengambil latar belakang, teks, aksen, dan warna merahnya, jadi tidak ada desain buka kunci terpisah yang perlu dipilih. Di Mac Apple Silicon, layar kata sandi drive tetap mempertahankan tampilan default Fristad apa pun temanya.

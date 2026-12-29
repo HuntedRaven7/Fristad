@@ -1,14 +1,14 @@
 # Ang Bar sa Itaas
 
-Ang strip sa tuktok ng iyong screen ay ang Omarchy bar. Hindi ito isang status bar na idinikit lang, kundi bahagi ng Omarchy shell, ang iisang matagal na tumatakbong proseso ng Quickshell na siya ring gumuguhit ng menu, mga notification, mga OSD popup, at lock screen. Kaya perpekto itong tumutugma sa tema ng lahat ng iba pa at kaya agad na bumubukas ang isang panel imbes na magbukas ng bagong app.
+Ang strip sa tuktok ng iyong screen ay ang Fristad bar. Hindi ito isang status bar na idinikit lang, kundi bahagi ng Fristad shell, ang iisang matagal na tumatakbong proseso ng Quickshell na siya ring gumuguhit ng menu, mga notification, mga OSD popup, at lock screen. Kaya perpekto itong tumutugma sa tema ng lahat ng iba pa at kaya agad na bumubukas ang isang panel imbes na magbukas ng bagong app.
 
 Ito rin ang nag-iisang bahagi ng desktop na laging nasa screen, kaya sulit na malaman kung ano ang ginagawa ng lahat ng maliliit na glyph na iyon.
 
 ## Ano ang nasa nito bilang default
 
-May tatlong seksyon ang bar. Sa kaliwa nakaupo ang logo ng Omarchy (ang launcher ng menu) at ang mga indicator ng workspace. Sa gitna makukuha mo ang mga status indicator, ang orasan, ang Elsewhen (isang world clock), ang panahon, at isang badge ng update ng Omarchy. Sa kanan: ang system tray, ang keyboard layout (kapag higit sa isang layout o input method ang naka-configure), mga agent, bluetooth, network, audio, display, at power.
+May tatlong seksyon ang bar. Sa kaliwa nakaupo ang logo ng Fristad (ang launcher ng menu) at ang mga indicator ng workspace. Sa gitna makukuha mo ang mga status indicator, ang orasan, ang Elsewhen (isang world clock), ang panahon, at isang badge ng update ng Fristad. Sa kanan: ang system tray, ang keyboard layout (kapag higit sa isang layout o input method ang naka-configure), mga agent, bluetooth, network, audio, display, at power.
 
-Lumalabas lang ang ilan sa mga iyon kapag may sasabihin sila. Lumalabas lang ang keyboard layout kung higit sa isang layout o input method ang na-configure mo. Lumalabas lang ang update badge kapag may update ng Omarchy na naghihintay.
+Lumalabas lang ang ilan sa mga iyon kapag may sasabihin sila. Lumalabas lang ang keyboard layout kung higit sa isang layout o input method ang na-configure mo. Lumalabas lang ang update badge kapag may update ng Fristad na naghihintay.
 
 ## Pag-click kung saan-saan
 
@@ -16,7 +16,7 @@ Halos lahat ng widget ay may ginagawa sa left, right, at middle click, at marami
 
 | Widget | Kaliwa | Kanan | Gitna / scroll |
 | --- | --- | --- | --- |
-| Menu | Menu ng Omarchy | Bagong terminal | — |
+| Menu | Menu ng Fristad | Bagong terminal | — |
 | Workspaces | I-focus ang workspace na iyon sa monitor na ito | — | Scroll: susunod/nakaraang workspace |
 | Clock | Popup ng kalendaryo | Palitan nang paikot ang format ng label | Gitna: tagapili ng timezone |
 | World clock | Panel ng world clock | I-refresh | Gitna: i-refresh |
@@ -30,7 +30,7 @@ Halos lahat ng widget ay may ginagawa sa left, right, at middle click, at marami
 | Media | I-play/i-pause | Popup ng cover art | Gitna: susunod · scroll: nakaraan/susunod |
 | Agents | Panel ng mga agent | Ilunsad ang iyong agent | Gitna: i-refresh ang usage |
 | Tray | I-hover para ipakita ang drawer | I-right-click ang chevron para pamahalaan | — |
-| Omarchy update | Patakbuhin ang update | — | — |
+| Fristad update | Patakbuhin ang update | — | — |
 
 Hindi lahat ng nasa talahanayang iyon ay nasa bar mo agad. Ang media widget (MPRIS na now-playing, na may nag-i-scroll na track at artist) at ang microphone widget ay parehong built-in pero naka-off bilang default — idagdag mo sila kung gusto mo, gaya ng inilalarawan sa ibaba.
 
@@ -68,7 +68,7 @@ Binibilang ng `Super + Ctrl + 1-9` ang mga panel mula kaliwa pakanan sa kanang s
 
 Dalawa pang widget ang lumalabas sa bar kapag na-install mo lang ang katugmang serbisyo mula sa **Install → Service**, at sulit na malaman ang dalawa dahil higit pa sa pag-uulat ng status ang ginagawa nila.
 
-Kumokonekta at dumidiskonekta ang panel ng **Tailscale** sa tailnet, nagpapalit sa pagitan ng mga account, at pumipili ng exit node (parehong lumalabas sa listahang iyon ang sarili mong mga makina at ang mga rehiyon ng Mullvad). Nagba-browse din ito ng iyong mga makina — at kapag may napili, nagpapadala ang `s` ng mga file papunta rito sa pamamagitan ng Taildrop, na pinakamabilis na paraan para maglipat ng file papunta sa iyong telepono o sa ibang laptop. Kinokopya ng `c` ang IP ng makina, ng `n` ang pangalan nito, at ng `d` ang buong DNS name nito. May send button din sa bawat hilera ng makina, kung mas gusto mong mag-click. Ang parehong bagay mula sa terminal ay `omarchy tailscale send <machine> [file...]`.
+Kumokonekta at dumidiskonekta ang panel ng **Tailscale** sa tailnet, nagpapalit sa pagitan ng mga account, at pumipili ng exit node (parehong lumalabas sa listahang iyon ang sarili mong mga makina at ang mga rehiyon ng Mullvad). Nagba-browse din ito ng iyong mga makina — at kapag may napili, nagpapadala ang `s` ng mga file papunta rito sa pamamagitan ng Taildrop, na pinakamabilis na paraan para maglipat ng file papunta sa iyong telepono o sa ibang laptop. Kinokopya ng `c` ang IP ng makina, ng `n` ang pangalan nito, at ng `d` ang buong DNS name nito. May send button din sa bawat hilera ng makina, kung mas gusto mong mag-click. Ang parehong bagay mula sa terminal ay `fristad tailscale send <machine> [file...]`.
 
 Pinangangasiwaan ng panel ng **Dropbox** ang pag-login, ipinapakita kung gaano karaming storage ang nagamit mo na, at inililista ang mga kamakailang na-sync na file.
 
@@ -95,19 +95,19 @@ Kung mas gusto mong pumili mula sa isang menu, nasa **Appearance → Menu Bar** 
 May mga command din ang parehong mga bagay, na siyang gusto mo para sa isang setup ng [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Para magdagdag o mag-alis ng widget nang buo, gamitin ang mga plugin command. Inipi-print ng `omarchy plugin list` ang bawat widget na alam ng shell kasama ang id nito, at pagkatapos:
+Para magdagdag o mag-alis ng widget nang buo, gamitin ang mga plugin command. Inipi-print ng `fristad plugin list` ang bawat widget na alam ng shell kasama ang id nito, at pagkatapos:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Pagtatago ng bar
@@ -116,7 +116,7 @@ Tinotoggle ng `Super + Shift + Space` ang bar na i-off at ibalik nang hindi pina
 
 ## Ang config file
 
-Nakaimbak ang lahat ng ito sa `~/.config/omarchy/shell.json`, sa ilalim ng `bar` key. Narito ang isang pinaikling bersyon:
+Nakaimbak ang lahat ng ito sa `~/.config/fristad/shell.json`, sa ilalim ng `bar` key. Narito ang isang pinaikling bersyon:
 
 ```json
 {
@@ -125,20 +125,20 @@ Nakaimbak ang lahat ng ito sa `~/.config/omarchy/shell.json`, sa ilalim ng `bar`
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Ang bawat widget ay isang entry sa isa sa limang layout array, at nakaupo ang mga setting nito nang inline sa entry na iyon — walang hiwalay na settings file at walang `config` sub-object. Ang `format`, `formatAlt` (kung ano ang pinapalitan nang paikot ng right-click), at `verticalFormat` ng orasan ay pawang nandoon mismo sa `{ "id": "omarchy.clock" }`.
+Ang bawat widget ay isang entry sa isa sa limang layout array, at nakaupo ang mga setting nito nang inline sa entry na iyon — walang hiwalay na settings file at walang `config` sub-object. Ang `format`, `formatAlt` (kung ano ang pinapalitan nang paikot ng right-click), at `verticalFormat` ng orasan ay pawang nandoon mismo sa `{ "id": "fristad.clock" }`.
 
 Ang `center` ay ang kahon sa gitna ng bar: lahat ng nasa loob nito ay nakagitna sa screen bilang isang grupo. Nakasabit ang `centerBegin` at `centerEnd` sa alinman sa dalawang panig ng kahon, na kung paano nananatiling nasa pinakagitna ang orasan kahit pa dumarating at umaalis ang panahon at ang update badge. Maglagay ng higit sa isang widget sa `center` at magkakasama silang nakagitna; iwan itong walang laman at magtatagpo ang `centerBegin` at `centerEnd` sa gitna ng bar.
 
-Isang patakarang sulit na isaloob: **kapag may sarili ka nang `shell.json`, ito ang canonical**. Hanggang wala ka pang kino-customize, binabasa ng shell ang default file ng Omarchy. Sa sandaling mag-drag ka ng widget, magpatakbo ng `omarchy bar`, o mag-edit ka mismo ng file, sa iyo na ito — walang deep merge, kaya hindi kusang lalabas sa bar mo ang mga bagong default widget sa mga susunod na release ng Omarchy. Ibinabalik ng `omarchy bar defaults` ang ipinadalang layout tuwing gusto mo ng malinis na panimula.
+Isang patakarang sulit na isaloob: **kapag may sarili ka nang `shell.json`, ito ang canonical**. Hanggang wala ka pang kino-customize, binabasa ng shell ang default file ng Fristad. Sa sandaling mag-drag ka ng widget, magpatakbo ng `fristad bar`, o mag-edit ka mismo ng file, sa iyo na ito — walang deep merge, kaya hindi kusang lalabas sa bar mo ang mga bagong default widget sa mga susunod na release ng Fristad. Ibinabalik ng `fristad bar defaults` ang ipinadalang layout tuwing gusto mo ng malinis na panimula.
 
 Hinahawakan din ng parehong file ang iyong mga idle timing sa top level, sa labas ng `bar` key: `idle.screensaver` at `idle.lock`, parehong nasa segundo mula nang naging idle ka. Kaya nagsisimula ang default screensaver sa 150 segundo at ang lock sa 300.

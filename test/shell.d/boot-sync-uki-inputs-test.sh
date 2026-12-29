@@ -15,11 +15,11 @@ awk '
   /^[a-z_]+\(\) \{/ { copying = 1 }
   copying { print }
   /^}/ { copying = 0 }
-' "$ROOT/bin/omarchy-boot-sync" >"$test_tmp/functions"
+' "$ROOT/bin/fristad-boot-sync" >"$test_tmp/functions"
 
 inputs() {
   bash -c 'set -euo pipefail; source "$1/functions"; UKI_CONFIG=$1/uki.conf HWIDS=$1/hwids
-    omarchy-hw-aarch64() { false; }; uki_inputs | sha256sum' _ "$test_tmp"
+    fristad-hw-aarch64() { false; }; uki_inputs | sha256sum' _ "$test_tmp"
 }
 
 none=$(inputs) || fail "no uki.conf is no input"

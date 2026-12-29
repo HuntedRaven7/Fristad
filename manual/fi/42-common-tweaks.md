@@ -1,8 +1,8 @@
 # Yleiset säädöt
 
-Tämä on kokoelma Omarchy-kokoonpanon yleisiä räätälöintejä. Huomaa, että järjestelmäpäivitysten yhteydessä tietyt määritykset on toisinaan palautettava alkuperäiseen tilaansa. Jos näin käy, muutoksesi eivät katoa, vaan ne siirretään alkuperäisen tiedoston viereen `.bak.<timestamp>`-tiedostoon.
+Tämä on kokoelma Fristad-kokoonpanon yleisiä räätälöintejä. Huomaa, että järjestelmäpäivitysten yhteydessä tietyt määritykset on toisinaan palautettava alkuperäiseen tilaansa. Jos näin käy, muutoksesi eivät katoa, vaan ne siirretään alkuperäisen tiedoston viereen `.bak.<timestamp>`-tiedostoon.
 
-Jos sotket jotain, voit palauttaa yksittäiset määritykset alkuperäiseen kokoonpanoonsa Omarchy-valikon kohdasta _Update > Config_. Jos _todella_ sotket kaiken, voit nollata kaikki määritykset komennolla `omarchy reinstall configs` tai asentaa kaikki oletuspaketit ja -määritykset uudelleen komennolla `omarchy reinstall`.
+Jos sotket jotain, voit palauttaa yksittäiset määritykset alkuperäiseen kokoonpanoonsa Fristad-valikon kohdasta _Update > Config_. Jos _todella_ sotket kaiken, voit nollata kaikki määritykset komennolla `fristad reinstall configs` tai asentaa kaikki oletuspaketit ja -määritykset uudelleen komennolla `fristad reinstall`.
 
 ### Näytä kaikki ilmaisinalueen kuvakkeet koko ajan
 
@@ -10,7 +10,7 @@ Oletuksena ilmaisinalueen kuvakkeet, kuten Dropbox, 1password tai Steam, on piil
 
 ### Pyöristetyt ikkunoiden kulmat
 
-Omarchyn oletusulkoasu käyttää teräviä kulmia, mutta jos haluat pehmentää sitä hieman, valitse Omarchy-valikosta _Appearance > Windows > Window Corners > Rounded Corners_ tai aja `omarchy hyprland corners rounded`. _Theme Corners_ palauttaa käyttöön teeman käyttämän vaihtoehdon. Jos haluat valita oman säteen, pysy vaihtoehdossa _Theme Corners_ (`omarchy hyprland corners theme`), koska Rounded ja Sharp ladataan oman määritystiedostosi jälkeen ja ohittavat sen, ja poista kommentointi pyöristykseltä tiedostossa `~/.config/hypr/looknfeel.lua`:
+Fristadn oletusulkoasu käyttää teräviä kulmia, mutta jos haluat pehmentää sitä hieman, valitse Fristad-valikosta _Appearance > Windows > Window Corners > Rounded Corners_ tai aja `fristad hyprland corners rounded`. _Theme Corners_ palauttaa käyttöön teeman käyttämän vaihtoehdon. Jos haluat valita oman säteen, pysy vaihtoehdossa _Theme Corners_ (`fristad hyprland corners theme`), koska Rounded ja Sharp ladataan oman määritystiedostosi jälkeen ja ohittavat sen, ja poista kommentointi pyöristykseltä tiedostossa `~/.config/hypr/looknfeel.lua`:
 
 ```
 hl.config({

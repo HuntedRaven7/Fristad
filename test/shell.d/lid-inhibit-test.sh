@@ -7,7 +7,7 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 # The watcher half opens its event stream with {fd}> redirection.
 (( BASH_VERSINFO[0] * 100 + BASH_VERSINFO[1] >= 401 )) || fail "this test runs under bash 4.1 or newer" "$BASH_VERSION"
 
-lid_inhibit="$ROOT/bin/omarchy-system-lid-inhibit"
+lid_inhibit="$ROOT/bin/fristad-system-lid-inhibit"
 
 test_tmp=$(mktemp -d)
 watch_pid=""
@@ -74,26 +74,26 @@ mkdir -p "$fake_bin"
 cat >"$fake_bin/systemd-run" <<'SH'
 #!/bin/bash
 
-if [[ -e $OMARCHY_TEST_UNIT_STATE ]]; then
-  printf 'refused\n' >>"$OMARCHY_TEST_CALL_LOG"
+if [[ -e $FRISTAD_TEST_UNIT_STATE ]]; then
+  printf 'refused\n' >>"$FRISTAD_TEST_CALL_LOG"
   echo "Unit already loaded" >&2
   exit 1
 fi
 
-printf 'start %s\n' "$*" >>"$OMARCHY_TEST_CALL_LOG"
-touch "$OMARCHY_TEST_UNIT_STATE"
+printf 'start %s\n' "$*" >>"$FRISTAD_TEST_CALL_LOG"
+touch "$FRISTAD_TEST_UNIT_STATE"
 SH
 
 cat >"$fake_bin/systemctl" <<'SH'
 #!/bin/bash
 
 case "$*" in
-  "--user is-active --quiet omarchy-lid-inhibit.service")
-    [[ -e $OMARCHY_TEST_UNIT_STATE ]]
+  "--user is-active --quiet fristad-lid-inhibit.service")
+    [[ -e $FRISTAD_TEST_UNIT_STATE ]]
     ;;
-  "--user stop omarchy-lid-inhibit.service")
-    printf 'stop\n' >>"$OMARCHY_TEST_CALL_LOG"
-    rm -f "$OMARCHY_TEST_UNIT_STATE"
+  "--user stop fristad-lid-inhibit.service")
+    printf 'stop\n' >>"$FRISTAD_TEST_CALL_LOG"
+    rm -f "$FRISTAD_TEST_UNIT_STATE"
     ;;
   *)
     exit 2
@@ -105,35 +105,35 @@ cat >"$fake_bin/busctl" <<'SH'
 #!/bin/bash
 
 [[ $* == *" HandleLidSwitchDocked" ]] || exit 1
-[[ -f $OMARCHY_TEST_BUSCTL_FAIL ]] && exit 1
-printf 's "%s"\n' "$OMARCHY_TEST_DOCKED_ACTION"
+[[ -f $FRISTAD_TEST_BUSCTL_FAIL ]] && exit 1
+printf 's "%s"\n' "$FRISTAD_TEST_DOCKED_ACTION"
 SH
 
-cat >"$fake_bin/omarchy-hw-laptop" <<'SH'
+cat >"$fake_bin/fristad-hw-laptop" <<'SH'
 #!/bin/bash
 
-[[ $OMARCHY_TEST_LAPTOP == 1 ]]
+[[ $FRISTAD_TEST_LAPTOP == 1 ]]
 SH
 
 cat >"$fake_bin/hyprctl" <<'SH'
 #!/bin/bash
 
 [[ $* == "monitors all -j" ]] || exit 0
-[[ -f $OMARCHY_TEST_HYPRCTL_FAIL ]] && exit 1
-cat "$OMARCHY_TEST_MONITORS"
+[[ -f $FRISTAD_TEST_HYPRCTL_FAIL ]] && exit 1
+cat "$FRISTAD_TEST_MONITORS"
 SH
 
 chmod +x "$fake_bin"/*
 
-export OMARCHY_DRM_PATH="$drm_path"
-export OMARCHY_TEST_UNIT_STATE="$unit_state"
-export OMARCHY_TEST_CALL_LOG="$call_log"
-export OMARCHY_TEST_MONITORS="$monitors"
-export OMARCHY_TEST_HYPRCTL_FAIL="$hyprctl_fail"
-export OMARCHY_TEST_BUSCTL_FAIL="$busctl_fail"
-export OMARCHY_CGROUP_PATH="$cgroup"
-export OMARCHY_TEST_DOCKED_ACTION=ignore
-export OMARCHY_TEST_LAPTOP=1
+export FRISTAD_DRM_PATH="$drm_path"
+export FRISTAD_TEST_UNIT_STATE="$unit_state"
+export FRISTAD_TEST_CALL_LOG="$call_log"
+export FRISTAD_TEST_MONITORS="$monitors"
+export FRISTAD_TEST_HYPRCTL_FAIL="$hyprctl_fail"
+export FRISTAD_TEST_BUSCTL_FAIL="$busctl_fail"
+export FRISTAD_CGROUP_PATH="$cgroup"
+export FRISTAD_TEST_DOCKED_ACTION=ignore
+export FRISTAD_TEST_LAPTOP=1
 
 # Arguments come in pairs: connector and status. The card itself sits beside
 # its connectors, as in sysfs.
@@ -194,13 +194,13 @@ pass "a caller outside the user manager binds the inhibitor to nothing"
 
 # The watcher runs in a scope of the user manager; the inhibitor stops with it.
 reset_unit
-watcher_scope='app-Hyprland-omarchy\x2dhyprland\x2dmonitor\x2dwatch-f1fda151.scope'
+watcher_scope='app-Hyprland-fristad\x2dhyprland\x2dmonitor\x2dwatch-f1fda151.scope'
 printf '0::/user.slice/user-1000.slice/user@1000.service/app.slice/app-graphical.slice/%s\n' "$watcher_scope" >"$cgroup"
 sync_inhibit
 start=$(grep '^start' "$call_log")
 # systemd-run unquotes property values: a single backslash would name a unit
 # that does not exist, and the inhibitor would never start.
-bound_scope='app-Hyprland-omarchy\\x2dhyprland\\x2dmonitor\\x2dwatch-f1fda151.scope'
+bound_scope='app-Hyprland-fristad\\x2dhyprland\\x2dmonitor\\x2dwatch-f1fda151.scope'
 [[ $start == *"--property=BindsTo=$bound_scope --property=After=$bound_scope "* ]] ||
   fail "the inhibitor is bound to the watcher's unit" "$start"
 printf '0::/user.slice/user-1000.slice/session-3.scope\n' >"$cgroup"
@@ -293,7 +293,7 @@ pass "HDMI and DisplayPort displays, which logind counts, take no inhibitor"
 reset_unit
 write_connectors card2-USB-2 connected
 write_monitors "$clamshell"
-OMARCHY_TEST_LAPTOP=0 sync_inhibit
+FRISTAD_TEST_LAPTOP=0 sync_inhibit
 [[ ! -s $call_log ]] || fail "a machine without a lid takes no inhibitor" "$(<"$call_log")"
 pass "a machine without a lid takes no inhibitor"
 
@@ -301,11 +301,11 @@ pass "a machine without a lid takes no inhibitor"
 reset_unit
 write_connectors card2-eDP-1 connected card2-USB-2 connected
 write_monitors "$clamshell"
-OMARCHY_TEST_DOCKED_ACTION=suspend sync_inhibit
+FRISTAD_TEST_DOCKED_ACTION=suspend sync_inhibit
 [[ ! -s $call_log ]] || fail "a docked lid set to suspend takes no inhibitor" "$(<"$call_log")"
 sync_inhibit
 held || fail "the inhibitor is taken under the default docked action"
-OMARCHY_TEST_DOCKED_ACTION=suspend sync_inhibit
+FRISTAD_TEST_DOCKED_ACTION=suspend sync_inhibit
 ! held || fail "changing the docked lid action away from ignore releases the inhibitor"
 pass "the inhibitor follows logind's docked lid action"
 
@@ -334,7 +334,7 @@ pass "a USB-C display beside an HDMI one still holds the inhibitor"
 cat >"$fake_bin/socat" <<'SH'
 #!/bin/bash
 
-exec cat "$OMARCHY_TEST_EVENTS"
+exec cat "$FRISTAD_TEST_EVENTS"
 SH
 
 logind_events="$test_tmp/logind-events"
@@ -345,40 +345,40 @@ printf "0\n" >"$external_active"
 cat >"$fake_bin/gdbus" <<'SH'
 #!/bin/bash
 
-printf '%s\n' "$$" >"$OMARCHY_TEST_GDBUS_PID"
-exec cat "$OMARCHY_TEST_LOGIND_EVENTS"
+printf '%s\n' "$$" >"$FRISTAD_TEST_GDBUS_PID"
+exec cat "$FRISTAD_TEST_LOGIND_EVENTS"
 SH
 
 cat >"$fake_bin/sleep" <<'SH'
 #!/bin/bash
 
-if [[ -e ${OMARCHY_TEST_SLEEP_HOLD:-} ]]; then
+if [[ -e ${FRISTAD_TEST_SLEEP_HOLD:-} ]]; then
   exec /usr/bin/sleep infinity
 fi
 exec /usr/bin/sleep "$(awk -v d="${1:-0}" 'BEGIN { printf "%g", d / 10 }')"
 SH
 
-cat >"$fake_bin/omarchy-hyprland-monitor-clamshell" <<'SH'
+cat >"$fake_bin/fristad-hyprland-monitor-clamshell" <<'SH'
 #!/bin/bash
 
-if [[ -e ${OMARCHY_TEST_CLAMSHELL_HOLD:-} ]]; then
+if [[ -e ${FRISTAD_TEST_CLAMSHELL_HOLD:-} ]]; then
   /usr/bin/sleep infinity &
-  printf '%s\n' "$!" >"$OMARCHY_TEST_CLAMSHELL_HOLD"
+  printf '%s\n' "$!" >"$FRISTAD_TEST_CLAMSHELL_HOLD"
   wait "$!"
 fi
 exit 0
 SH
 
-cat >"$fake_bin/omarchy-hyprland-monitor-external-active" <<'SH'
+cat >"$fake_bin/fristad-hyprland-monitor-external-active" <<'SH'
 #!/bin/bash
 
-if [[ -e $OMARCHY_TEST_EXTERNAL_ACTIVE ]]; then
-  exit "$(<"$OMARCHY_TEST_EXTERNAL_ACTIVE")"
+if [[ -e $FRISTAD_TEST_EXTERNAL_ACTIVE ]]; then
+  exit "$(<"$FRISTAD_TEST_EXTERNAL_ACTIVE")"
 fi
 exit 1
 SH
 
-cat >"$fake_bin/omarchy-hyprland-monitor-modeless" <<'SH'
+cat >"$fake_bin/fristad-hyprland-monitor-modeless" <<'SH'
 #!/bin/bash
 
 exit 1
@@ -386,11 +386,11 @@ SH
 
 # Each sync the watcher runs is logged, so the test can wait for its retries
 # and logind events to have run rather than for a time.
-cat >"$fake_bin/omarchy-system-lid-inhibit" <<'SH'
+cat >"$fake_bin/fristad-system-lid-inhibit" <<'SH'
 #!/bin/bash
 
-printf 'sync\n' >>"$OMARCHY_TEST_SYNC_LOG"
-exec "$OMARCHY_TEST_LID_INHIBIT" "$@"
+printf 'sync\n' >>"$FRISTAD_TEST_SYNC_LOG"
+exec "$FRISTAD_TEST_LID_INHIBIT" "$@"
 SH
 
 chmod +x "$fake_bin"/*
@@ -404,15 +404,15 @@ start_watcher() {
   PATH="$fake_bin:$PATH" \
   XDG_RUNTIME_DIR="$test_tmp" \
   HYPRLAND_INSTANCE_SIGNATURE=test \
-  OMARCHY_TEST_EVENTS="$events" \
-  OMARCHY_TEST_LOGIND_EVENTS="$logind_events" \
-  OMARCHY_TEST_GDBUS_PID="$gdbus_pid_file" \
-  OMARCHY_TEST_EXTERNAL_ACTIVE="$external_active" \
-  OMARCHY_TEST_SLEEP_HOLD="$test_tmp/sleep-hold" \
-  OMARCHY_TEST_CLAMSHELL_HOLD="$test_tmp/clamshell-hold" \
-  OMARCHY_TEST_SYNC_LOG="$sync_log" \
-  OMARCHY_TEST_LID_INHIBIT="$lid_inhibit" \
-    setsid "$ROOT/bin/omarchy-hyprland-monitor-watch" &
+  FRISTAD_TEST_EVENTS="$events" \
+  FRISTAD_TEST_LOGIND_EVENTS="$logind_events" \
+  FRISTAD_TEST_GDBUS_PID="$gdbus_pid_file" \
+  FRISTAD_TEST_EXTERNAL_ACTIVE="$external_active" \
+  FRISTAD_TEST_SLEEP_HOLD="$test_tmp/sleep-hold" \
+  FRISTAD_TEST_CLAMSHELL_HOLD="$test_tmp/clamshell-hold" \
+  FRISTAD_TEST_SYNC_LOG="$sync_log" \
+  FRISTAD_TEST_LID_INHIBIT="$lid_inhibit" \
+    setsid "$ROOT/bin/fristad-hyprland-monitor-watch" &
   watch_pid=$!
 
   exec {events_fd}<>"$events"
@@ -441,12 +441,12 @@ syncs_since() {
 }
 
 lock_free() {
-  flock -n "$test_tmp/omarchy-monitor-clamshell.lock" true
+  flock -n "$test_tmp/fristad-monitor-clamshell.lock" true
 }
 
 watcher_procs_at_most() {
   local count
-  count=$(pgrep -s "$watch_pid" -f 'omarchy-hyprland-monitor-watch' | wc -l)
+  count=$(pgrep -s "$watch_pid" -f 'fristad-hyprland-monitor-watch' | wc -l)
   (( count <= $1 ))
 }
 
@@ -620,15 +620,15 @@ held || fail "the inhibitor is still held right before contended undock"
 # Undocking while the clamshell lock stays busy past the entire 1/3/7s retry
 # window must still stop gdbus promptly, keep one coalesced waiter beyond the
 # retry window, and release the inhibitor as soon as the lock clears.
-rm -f "$test_tmp/omarchy-monitor-clamshell.lock.wait"
-exec {hold_fd}>"$test_tmp/omarchy-monitor-clamshell.lock"
+rm -f "$test_tmp/fristad-monitor-clamshell.lock.wait"
+exec {hold_fd}>"$test_tmp/fristad-monitor-clamshell.lock"
 flock "$hold_fd"
 write_connectors card2-eDP-1 connected card2-USB-2 disconnected
 write_monitors '[{"name":"eDP-1","disabled":false}]'
 rm -f "$external_active"
 printf 'monitorremovedv2>>2,USB-2,Display\n' >&"$events_fd"
 await gdbus_gone || fail "undocking stops the logind monitor promptly even while the clamshell lock is busy" "pid=$gdbus_pid"
-await test -e "$test_tmp/omarchy-monitor-clamshell.lock.wait" ||
+await test -e "$test_tmp/fristad-monitor-clamshell.lock.wait" ||
   fail "contended undock queues one coalesced waiter beyond the retry window"
 exec {hold_fd}>&-
 hold_fd=""
@@ -689,7 +689,7 @@ stop_watcher
 write_connectors card2-eDP-1 connected card2-USB-2 connected
 write_monitors "$clamshell"
 printf '0\n' >"$external_active"
-OMARCHY_CLAMSHELL_BACKSTOP_SECONDS=1 start_watcher
+FRISTAD_CLAMSHELL_BACKSTOP_SECONDS=1 start_watcher
 await syncs_since 0 4 || fail "backstop test finishes startup retries" "$(<"$sync_log")"
 await watcher_procs_at_most 2 || fail "startup retries finish before backstop fires"
 await lock_free || fail "lock is free before backstop fires"
@@ -750,15 +750,15 @@ printf '0\n' >"$external_active"
 PATH="$fake_bin:$PATH" \
 XDG_RUNTIME_DIR="$test_tmp" \
 HYPRLAND_INSTANCE_SIGNATURE=test \
-OMARCHY_TEST_EVENTS="$events" \
-OMARCHY_TEST_LOGIND_EVENTS="$logind_events" \
-OMARCHY_TEST_GDBUS_PID="$gdbus_pid_file" \
-OMARCHY_TEST_EXTERNAL_ACTIVE="$external_active" \
-OMARCHY_TEST_SLEEP_HOLD="$test_tmp/sleep-hold" \
-OMARCHY_TEST_CLAMSHELL_HOLD="$test_tmp/clamshell-hold" \
-OMARCHY_TEST_SYNC_LOG="$sync_log" \
-OMARCHY_TEST_LID_INHIBIT="$lid_inhibit" \
-  "$ROOT/bin/omarchy-hyprland-monitor-watch" &
+FRISTAD_TEST_EVENTS="$events" \
+FRISTAD_TEST_LOGIND_EVENTS="$logind_events" \
+FRISTAD_TEST_GDBUS_PID="$gdbus_pid_file" \
+FRISTAD_TEST_EXTERNAL_ACTIVE="$external_active" \
+FRISTAD_TEST_SLEEP_HOLD="$test_tmp/sleep-hold" \
+FRISTAD_TEST_CLAMSHELL_HOLD="$test_tmp/clamshell-hold" \
+FRISTAD_TEST_SYNC_LOG="$sync_log" \
+FRISTAD_TEST_LID_INHIBIT="$lid_inhibit" \
+  "$ROOT/bin/fristad-hyprland-monitor-watch" &
 watch_pid=$!
 exec {events_fd}<>"$events"
 exec {logind_fd}<>"$logind_events"

@@ -6,7 +6,7 @@ Files (Folio) adalah pengelola berkas grafis. `Super + Shift + F` membukanya, da
 
 Colokkan stik USB atau kartu SD dan ia terpasang secara otomatis, jadi langsung muncul di bilah sisi. Untuk hal yang lebih rumit — memformat drive, memeriksa kesehatan SMART, membuat partisi — jalankan _Disks_ dari peluncur aplikasi (`Super + Space`).
 
-Drive terenkripsi akan meminta kata sandinya saat dicolokkan. Agar satu drive bisa terbuka sendiri, tambahkan keyfile ke dalamnya dengan `sudo cryptsetup luksAddKey /dev/sdX1 <keyfile>` dan letakkan keyfile itu di `~/.config/omarchy/drive-keys/<UUID>`, dinamai menurut UUID yang dicetak `lsblk -dno UUID /dev/sdX1` untuk partisi terenkripsi tersebut, dan hanya bisa dibaca olehmu (`chmod 600`). Jika keyfile itu hilang atau ditolak, kamu akan diminta memasukkan kata sandi seperti biasa.
+Drive terenkripsi akan meminta kata sandinya saat dicolokkan. Agar satu drive bisa terbuka sendiri, tambahkan keyfile ke dalamnya dengan `sudo cryptsetup luksAddKey /dev/sdX1 <keyfile>` dan letakkan keyfile itu di `~/.config/fristad/drive-keys/<UUID>`, dinamai menurut UUID yang dicetak `lsblk -dno UUID /dev/sdX1` untuk partisi terenkripsi tersebut, dan hanya bisa dibaca olehmu (`chmod 600`). Jika keyfile itu hilang atau ditolak, kamu akan diminta memasukkan kata sandi seperti biasa.
 
 Klik dua kali mengikuti pengaturan bawaan yang masuk akal: gambar, video, dan musik dibuka di Omaview, PDF di Document Viewer, Markdown di Omawrite, dan teks biasa di editormu, Plain kecuali kamu memilih yang lain di _Setup > Defaults > Editor_.
 
@@ -22,11 +22,11 @@ Obsidian gratis untuk semua keperluan, termasuk penggunaan pribadi, komersial, d
 
 Obsidian juga menawarkan [add-on komersial untuk sinkronisasi](https://obsidian.md/sync) dengan aplikasi seluler di iOS dan Android. (https://obsidian.md/pricing).
 
-Kamu memulai Obsidian dengan `Super + Shift + O`. Untuk menggunakan sinkronisasi tema, kamu harus memilih tema `Omarchy` di pengaturan.
+Kamu memulai Obsidian dengan `Super + Shift + O`. Untuk menggunakan sinkronisasi tema, kamu harus memilih tema `Fristad` di pengaturan.
 
 ## Omawrite
 
-[Omawrite](https://github.com/omacom-io/omawrite) adalah aplikasi penulisan Markdown Omarchy sendiri yang sangat sederhana. Tanpa vault, tanpa plugin, hanya kamu dan kata-kata.
+[Omawrite](https://github.com/omacom-io/omawrite) adalah aplikasi penulisan Markdown Fristad sendiri yang sangat sederhana. Tanpa vault, tanpa plugin, hanya kamu dan kata-kata.
 
 Kamu memulai Omawrite dengan `Super + Shift + W`.
 
@@ -46,18 +46,18 @@ Kamu memulai Aether melalui peluncur aplikasi (`Super + Space`).
 
 [LocalSend](https://localsend.org/) memungkinkanmu mengirim berkas ke perangkat lain di jaringan yang sama yang menjalankan aplikasi ini, seperti AirDrop milik Apple. Namun ia lintas platform, jadi kamu bisa mengirim berkas ke dan dari Windows, macOS, Android, iOS, dan tentu saja Linux.
 
-Kamu dapat membuka menu Share pada `Super + Ctrl + S` atau di _Trigger > Share_ dalam menu Omarchy. Ia memberimu empat pilihan:
+Kamu dapat membuka menu Share pada `Super + Ctrl + S` atau di _Trigger > Share_ dalam menu Fristad. Ia memberimu empat pilihan:
 
 - **Clipboard** mengirim apa pun yang telah kamu salin sebagai berkas teks. Bagus untuk memindahkan tautan atau potongan teks ke ponselmu tanpa mengirim email ke diri sendiri.
 - **File** membuka pemilih berkas tempat kamu dapat memilih beberapa sekaligus.
 - **Folder** mengirim seluruh direktori.
 - **Receive** membuka LocalSend yang sesungguhnya agar perangkat lain dapat mengirim sesuatu kepadamu.
 
-Hal yang sama bekerja dari terminal dengan `omarchy share clipboard`, `omarchy share file [path]`, dan `omarchy share folder [path]`. Hilangkan jalurnya dan kamu akan mendapatkan pemilihnya.
+Hal yang sama bekerja dari terminal dengan `fristad share clipboard`, `fristad share file [path]`, dan `fristad share folder [path]`. Hilangkan jalurnya dan kamu akan mendapatkan pemilihnya.
 
 Kamu juga dapat mengirim langsung dari pengelola berkas: klik kanan pilihan apa pun di Files dan bagikan dengan LocalSend.
 
-Firewall Omarchy tertutup secara bawaan kecuali untuk port LocalSend, jadi ini langsung bekerja pada instalasi baru. Lihat [keamanan](48-security.md).
+Firewall Fristad tertutup secara bawaan kecuali untuk port LocalSend, jadi ini langsung bekerja pada instalasi baru. Lihat [keamanan](48-security.md).
 
 ## LibreOffice
 
@@ -67,25 +67,25 @@ Kamu memulai LibreOffice melalui peluncur aplikasi (`Super + Space`).
 
 ## Hype
 
-[Hype](https://github.com/omacom/hype) adalah aplikasi presentasi Omarchy sendiri yang sangat sederhana. Dekmu adalah satu berkas Markdown dengan gambar dan videonya di sampingnya: tulis setiap slide di bawah pratinjau langsung, seret slide ke urutannya, lalu presentasikan dalam layar penuh atau ekspor ke PDF dan PowerPoint. Ia bahkan mengambil tema Omarchy-mu.
+[Hype](https://github.com/omacom/hype) adalah aplikasi presentasi Fristad sendiri yang sangat sederhana. Dekmu adalah satu berkas Markdown dengan gambar dan videonya di sampingnya: tulis setiap slide di bawah pratinjau langsung, seret slide ke urutannya, lalu presentasikan dalam layar penuh atau ekspor ke PDF dan PowerPoint. Ia bahkan mengambil tema Fristad-mu.
 
 Kamu memulai Hype melalui peluncur aplikasi (`Super + Space`). Tekan `?` di dalamnya untuk melihat setiap pintasan.
 
 ## Signed
 
-[Signed](https://github.com/omacom/signed) adalah cara Omarchy sendiri yang sangat sederhana untuk menandatangani PDF dan mengisinya. Letakkan tanda tangan tersimpanmu, teks, dan tanggal hari ini di mana saja pada sebuah halaman, lalu simpan salinan bertanda tangan di samping aslinya. Lihat [Mengisi PDF](27-filling-out-pdfs.md) untuk caranya.
+[Signed](https://github.com/omacom/signed) adalah cara Fristad sendiri yang sangat sederhana untuk menandatangani PDF dan mengisinya. Letakkan tanda tangan tersimpanmu, teks, dan tanggal hari ini di mana saja pada sebuah halaman, lalu simpan salinan bertanda tangan di samping aslinya. Lihat [Mengisi PDF](27-filling-out-pdfs.md) untuk caranya.
 
 Kamu memulai Signed melalui peluncur aplikasi (`Super + Space`), atau membuka PDF dengannya dari pengelola berkas.
 
 ## Game Vibes
 
-Game Vibes, di peluncur aplikasi (`Super + Space`), adalah tempat permainan kecil Omarchy berada: Checkmate, permainan catur 3D melawan teman atau lawan bawaan; Cards, solitaire Klondike; Death Wish, platformer presisi piksel dengan sepuluh ruangan penuh duri dan gergaji; dan Neon Swarm, penembak arkade. Masing-masing adalah satu halaman web yang mengikuti temamu. Pilih satu dengan tombol panah dan `Enter`, dan kembali ke daftar dengan `Esc` dari layar judul permainan atau `Q` saat dijeda. Ia terbuka dalam layar penuh: `Super + F` menjadikannya jendela, dan `Super + W` menutupnya.
+Game Vibes, di peluncur aplikasi (`Super + Space`), adalah tempat permainan kecil Fristad berada: Checkmate, permainan catur 3D melawan teman atau lawan bawaan; Cards, solitaire Klondike; Death Wish, platformer presisi piksel dengan sepuluh ruangan penuh duri dan gergaji; dan Neon Swarm, penembak arkade. Masing-masing adalah satu halaman web yang mengikuti temamu. Pilih satu dengan tombol panah dan `Enter`, dan kembali ke daftar dengan `Esc` dari layar judul permainan atau `Q` saat dijeda. Ia terbuka dalam layar penuh: `Super + F` menjadikannya jendela, dan `Super + W` menutupnya.
 
-Permainan yang kamu buat dengan agen juga muncul di sini: pilih _Make something cool → Game_ di panel agen dan jelaskan satu permainan, atau sebutkan permainan yang sudah ada di Game Vibes untuk terus mengerjakannya. Agen menyalinnya ke `~/Games/vibes`, tempat ia menjadi milikmu untuk diubah, dan membukanya saat selesai. Kamu dapat membuat salinan itu sendiri dengan `omarchy games vibes copy <game>`. Permainan yang dibagikan orang lain dipasang seperti tema: pilih _Install > Gaming > Game Vibes_ dan tempel alamat git-nya, atau jalankan `omarchy games vibes install <git-repo-url>`. _Remove > Gaming_ menghapusnya lagi, dan _Update > Game Vibes Games_ mengambil versi baru. Permainan memuat three.js dari web, jadi mereka membutuhkan koneksi untuk memulai.
+Permainan yang kamu buat dengan agen juga muncul di sini: pilih _Make something cool → Game_ di panel agen dan jelaskan satu permainan, atau sebutkan permainan yang sudah ada di Game Vibes untuk terus mengerjakannya. Agen menyalinnya ke `~/Games/vibes`, tempat ia menjadi milikmu untuk diubah, dan membukanya saat selesai. Kamu dapat membuat salinan itu sendiri dengan `fristad games vibes copy <game>`. Permainan yang dibagikan orang lain dipasang seperti tema: pilih _Install > Gaming > Game Vibes_ dan tempel alamat git-nya, atau jalankan `fristad games vibes install <git-repo-url>`. _Remove > Gaming_ menghapusnya lagi, dan _Update > Game Vibes Games_ mengambil versi baru. Permainan memuat three.js dari web, jadi mereka membutuhkan koneksi untuk memulai.
 
 ## Omacalc
 
-[Omacalc](https://github.com/omacom-io/omacalc) adalah kalkulator Omarchy sendiri yang sangat sederhana, yang terbuka dalam jendela mengambang.
+[Omacalc](https://github.com/omacom-io/omacalc) adalah kalkulator Fristad sendiri yang sangat sederhana, yang terbuka dalam jendela mengambang.
 
 Kamu memulai Omacalc dengan `Super + Shift + Q` (atau tombol kalkulator, jika keyboardmu memilikinya).
 
@@ -93,11 +93,11 @@ Kamu memulai Omacalc dengan `Super + Shift + Q` (atau tombol kalkulator, jika ke
 
 [Signal](https://signal.org/) adalah pelopor pesan terenkripsi E2E, dan pilihan komunikasi yang bagus untuk siapa pun yang lebih suka tidak melalui salah satu konglomerat teknologi besar.
 
-Kamu memulai Signal dengan `Super + Shift + G`. Ia bukan bagian dari instalasi dasar, jadi pertama kali kamu menekan itu, Omarchy akan menawarkan untuk memasangnya untukmu (ia juga ada di _Install > Service_ dalam menu Omarchy).
+Kamu memulai Signal dengan `Super + Shift + G`. Ia bukan bagian dari instalasi dasar, jadi pertama kali kamu menekan itu, Fristad akan menawarkan untuk memasangnya untukmu (ia juga ada di _Install > Service_ dalam menu Fristad).
 
 ## Omaview
 
-[Omaview](https://github.com/omacom/omaview) adalah penampil gambar dan pemutar media Omarchy sendiri yang sangat sederhana: satu jendela untuk foto, video, dan musikmu. Buka sebuah foto dan tombol panah melangkah melalui isi foldernya yang lain, `N` dan `P` melakukannya untuk apa pun, dan `Ctrl + M` menampilkan seluruh folder sebagai kisi. Ia juga menampilkan foto HEIC, AVIF, dan JPEG XL, dan melanjutkan dari tempat terakhirmu berhenti pada apa pun yang panjang.
+[Omaview](https://github.com/omacom/omaview) adalah penampil gambar dan pemutar media Fristad sendiri yang sangat sederhana: satu jendela untuk foto, video, dan musikmu. Buka sebuah foto dan tombol panah melangkah melalui isi foldernya yang lain, `N` dan `P` melakukannya untuk apa pun, dan `Ctrl + M` menampilkan seluruh folder sebagai kisi. Ia juga menampilkan foto HEIC, AVIF, dan JPEG XL, dan melanjutkan dari tempat terakhirmu berhenti pada apa pun yang panjang.
 
 Tekan `F` untuk layar penuh, `E` untuk mengedit gambar di Omasnap atau memangkas video di Omacut, `Ctrl + P` untuk mencetak gambar, dan `Delete` untuk memindahkan berkas ke Trash (`Ctrl + Z` mengembalikannya). Tekan `?` di dalamnya untuk melihat setiap pintasan.
 
@@ -105,13 +105,13 @@ Kamu memulai Omaview sebagai _Media Viewer_ melalui peluncur aplikasi (`Super + 
 
 ## Omacut
 
-[Omacut](https://github.com/omacom-io/omacut) adalah pemangkas video Omarchy sendiri yang sangat sederhana. Saat yang kamu butuhkan hanyalah memotong awal dan akhir sebuah klip, ia mengalahkan membuka editor video lengkap.
+[Omacut](https://github.com/omacom-io/omacut) adalah pemangkas video Fristad sendiri yang sangat sederhana. Saat yang kamu butuhkan hanyalah memotong awal dan akhir sebuah klip, ia mengalahkan membuka editor video lengkap.
 
 Kamu memulai Omacut melalui peluncur aplikasi (`Super + Space`).
 
 ## Monologue
 
-[Monologue](https://github.com/omacom/monologue) adalah perekam webcam Omarchy sendiri yang sangat sederhana. Pilih kamera dan mikrofonmu sekali, lalu tekan `Space` untuk merekam, dan lagi untuk menjeda dan melanjutkan pengambilan yang sama. Ia selalu merekam pada resolusi tertinggi kameramu, dengan meter mikrofon langsung agar kamu dapat memeriksa levelmu sebelum mulai.
+[Monologue](https://github.com/omacom/monologue) adalah perekam webcam Fristad sendiri yang sangat sederhana. Pilih kamera dan mikrofonmu sekali, lalu tekan `Space` untuk merekam, dan lagi untuk menjeda dan melanjutkan pengambilan yang sama. Ia selalu merekam pada resolusi tertinggi kameramu, dengan meter mikrofon langsung agar kamu dapat memeriksa levelmu sebelum mulai.
 
 Hentikan pengambilan dan ia langsung terbuka di editor bawaan. Klik dua kali sebuah klip untuk membaginya, seret pegangannya untuk memangkas setiap bagian, dan hapus bagian yang tidak kamu inginkan. Lalu simpan sebagai MP4. Rekaman aslimu disimpan sampai kamu membuangnya, jadi kamu selalu dapat kembali dan memotongnya dengan cara berbeda.
 

@@ -1,8 +1,8 @@
 # Installationer uden opsyn
 
-Omarchy ISO'en kan installere sig selv uden nogen ved tastaturet. Hvis installationsprogrammet finder et ekstra drev med mærkatet `cidata`, som indeholder dets konfigurationsfiler, kopierer det dem derfra, springer opsætningsguiden helt over og genstarter af sig selv til det færdige system. Ingen særlig ISO-bygning, ingen ekstra post i opstartsmenuen — uden et sådant drev tilsluttet ændrer intet sig, og du får den normale guide.
+Fristad ISO'en kan installere sig selv uden nogen ved tastaturet. Hvis installationsprogrammet finder et ekstra drev med mærkatet `cidata`, som indeholder dets konfigurationsfiler, kopierer det dem derfra, springer opsætningsguiden helt over og genstarter af sig selv til det færdige system. Ingen særlig ISO-bygning, ingen ekstra post i opstartsmenuen — uden et sådant drev tilsluttet ændrer intet sig, og du får den normale guide.
 
-Det gør Omarchy oplagt som basisimage til midlertidige udviklingsmiljøer: opret en VM i Proxmox eller med Packer, start den, indtast diskadgangskoden, når den genstarter, og log ind via SSH. `cidata` er cloud-inits `NoCloud`-mærkat, så alle de almindelige virtualiseringsværktøjer ved allerede, hvordan man tilslutter et sådant drev.
+Det gør Fristad oplagt som basisimage til midlertidige udviklingsmiljøer: opret en VM i Proxmox eller med Packer, start den, indtast diskadgangskoden, når den genstarter, og log ind via SSH. `cidata` er cloud-inits `NoCloud`-mærkat, så alle de almindelige virtualiseringsværktøjer ved allerede, hvordan man tilslutter et sådant drev.
 
 ## Konfigurationsfilerne
 
@@ -17,13 +17,13 @@ Filerne er præcis dem, installationsprogrammets egen guide skriver, så den nem
 
 Generer hashen af adgangskoden til `user_credentials.json` med `openssl passwd -6 "yourpassword"`.
 
-Navn og e-mail til git-commits er ikke en del af installationen. Indstil dem, når maskinen er oppe at køre, f.eks. via SSH, med `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Navn og e-mail til git-commits er ikke en del af installationen. Indstil dem, når maskinen er oppe at køre, f.eks. via SSH, med `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Du kan også lægge en tom fil ved navn `defer-provisioning` ind i stedet for `user_credentials.json`. Det kører den samme [installation med klargøring til en anden ejer](02-getting-started.md), som du kan udløse interaktivt: maskinen installeres uden personlige oplysninger, og den, der starter den først, vælger sit tastatur og opretter sin bruger. Det er den tilstand, der skal bruges til kloningsmaskiner, hvor drevet slet ikke bør indeholde nogens legitimationsoplysninger.
 
 ## SSH-adgang
 
-Når `authorized_keys` er til stede, opsætter installationen nøglerne som brugerens `~/.ssh/authorized_keys`, aktiverer `sshd` og åbner firewallen for den. (En almindelig Omarchy-installation leveres med openssh med tjenesten deaktiveret og porten lukket, så en maskine uden opsyn ellers ville være umulig at nå.) Installationen tilføjer kun dine nøgler — den lempeliggør ingen af SSH-daemonens øvrige godkendelsesindstillinger.
+Når `authorized_keys` er til stede, opsætter installationen nøglerne som brugerens `~/.ssh/authorized_keys`, aktiverer `sshd` og åbner firewallen for den. (En almindelig Fristad-installation leveres med openssh med tjenesten deaktiveret og porten lukket, så en maskine uden opsyn ellers ville være umulig at nå.) Installationen tilføjer kun dine nøgler — den lempeliggør ingen af SSH-daemonens øvrige godkendelsesindstillinger.
 
 Når `tailscale_authkey` er til stede, tilslutter maskinen sig i stedet dit tailnet ved første opstart: Tailscale installeres fra ISO'ens medfølgende pakker, firewallen tillader tailnet-grænsefladen, og et baggrundsjob kører tilslutningen, så snart maskinen rent faktisk har netværk, og bliver ved med at prøve, indtil det lykkes. Brug en genanvendelig, forhåndsgodkendt nøgle, så ét drevimage kan betjene mange maskiner.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Tilslut den derefter til VM'en ved siden af Omarchy ISO'en. Her er et komplet Proxmox-eksempel:
+Tilslut den derefter til VM'en ved siden af Fristad ISO'en. Her er et komplet Proxmox-eksempel:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

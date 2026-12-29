@@ -1,8 +1,8 @@
 # Suiteálacha Gan Freastal
 
-Is féidir le ISO Omarchy é féin a shuiteáil gan éinne ar an méarchlár. Má aimsíonn an suiteálaí an dara diosca leis an lipéad `cidata` air agus a chomhaid chumraíochta á n-iompar aige, cóipeálann sé as iad, scipeálann sé an treoraí socraithe ar fad, agus atosaíonn sé isteach sa chóras críochnaithe leis féin. Ní gá tógáil ISO ar leith, ní gá iontráil bhreise ar an roghchlár tosaithe — gan diosca mar sin ceangailte, ní athraíonn rud ar bith agus faigheann tú an treoraí gnáthúil.
+Is féidir le ISO Fristad é féin a shuiteáil gan éinne ar an méarchlár. Má aimsíonn an suiteálaí an dara diosca leis an lipéad `cidata` air agus a chomhaid chumraíochta á n-iompar aige, cóipeálann sé as iad, scipeálann sé an treoraí socraithe ar fad, agus atosaíonn sé isteach sa chóras críochnaithe leis féin. Ní gá tógáil ISO ar leith, ní gá iontráil bhreise ar an roghchlár tosaithe — gan diosca mar sin ceangailte, ní athraíonn rud ar bith agus faigheann tú an treoraí gnáthúil.
 
-Fágann sé sin go bhfuil Omarchy ar fheabhas mar íomhá bhunúsach do thimpeallachtaí forbartha indiúscartha: cruthaigh VM in Proxmox nó le Packer, tosaithe é, clóscríobh pasfhocal an diosca nuair a atosaíonn sé, téigh isteach le SSH. Is é `cidata` lipéad `NoCloud` cloud-init, mar sin tá a fhios ag na huirlisí coitianta fíorúlaithe go léir cheana féin conas diosca mar sin a cheangal.
+Fágann sé sin go bhfuil Fristad ar fheabhas mar íomhá bhunúsach do thimpeallachtaí forbartha indiúscartha: cruthaigh VM in Proxmox nó le Packer, tosaithe é, clóscríobh pasfhocal an diosca nuair a atosaíonn sé, téigh isteach le SSH. Is é `cidata` lipéad `NoCloud` cloud-init, mar sin tá a fhios ag na huirlisí coitianta fíorúlaithe go léir cheana féin conas diosca mar sin a cheangal.
 
 ## Na comhaid chumraíochta
 
@@ -17,13 +17,13 @@ Is iad na comhaid go díreach an méid a scríobhann treoraí an tsuiteálaí f�
 
 Gin an haiseáil pasfhocail do `user_credentials.json` le `openssl passwd -6 "yourpassword"`.
 
-Níl an t-ainm agus an ríomhphost do thiomantasanna git mar chuid den tsuiteáil. Socraigh iad nuair a bhíonn an meaisín ar bun, trí SSH mar shampla, le `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Níl an t-ainm agus an ríomhphost do thiomantasanna git mar chuid den tsuiteáil. Socraigh iad nuair a bhíonn an meaisín ar bun, trí SSH mar shampla, le `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Is féidir leat comhad folamh darb ainm `defer-provisioning` a chur isteach in áit `user_credentials.json` freisin. Ritheann sé sin an tsuiteáil chéanna [ullmhaithe d'úinéir eile](02-getting-started.md) is féidir leat a thionscnamh go hidirghníomhach: suiteálann an meaisín gan aon sonraí pearsanta, agus roghnaíonn an chéad duine a thosaíonn é a mhéarchlár agus cruthaíonn siad a n-úsáideoir. Sin é an mód do rigí íomháithe, áit nach cóir don diosca dintiúir éinne ar bith a iompar.
 
 ## Rochtain SSH
 
-Nuair a bhíonn `authorized_keys` ann, socraíonn an tsuiteáil na heochracha mar `~/.ssh/authorized_keys` an úsáideora, cumasaíonn sí `sshd`, agus osclaíonn sí an balla dóiteáin dó. (Tagann suiteáil réamhshocraithe Omarchy le openssh agus an tseirbhís díchumasaithe agus an port dúnta, mar sin ní bheadh meaisín gan freastal insroichte murach sin.) Ní chuireann an tsuiteáil ach d'eochracha leis — ní scaoileann sí aon cheann de shocruithe fíordheimhnithe eile an deamhain SSH.
+Nuair a bhíonn `authorized_keys` ann, socraíonn an tsuiteáil na heochracha mar `~/.ssh/authorized_keys` an úsáideora, cumasaíonn sí `sshd`, agus osclaíonn sí an balla dóiteáin dó. (Tagann suiteáil réamhshocraithe Fristad le openssh agus an tseirbhís díchumasaithe agus an port dúnta, mar sin ní bheadh meaisín gan freastal insroichte murach sin.) Ní chuireann an tsuiteáil ach d'eochracha leis — ní scaoileann sí aon cheann de shocruithe fíordheimhnithe eile an deamhain SSH.
 
 Nuair a bhíonn `tailscale_authkey` ann, téann an meaisín isteach i do tailnet ar an gcéad tosaithe ina ionad sin: suiteáiltear Tailscale ó phacáistí cuachta an ISO, ceadaíonn an balla dóiteáin comhéadan an tailnet, agus ritheann jab cúlra an teacht isteach a luaithe a bhíonn líonra ag an meaisín i ndáiríre, ag athiarraidh go dtí go n-éiríonn leis. Úsáid eochair in-athúsáidte, réamhúdaraithe ionas gur féidir le híomhá diosca amháin freastal ar go leor meaisíní.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Ansin ceangail é leis an VM in éineacht le ISO Omarchy. Seo sampla iomlán Proxmox:
+Ansin ceangail é leis an VM in éineacht le ISO Fristad. Seo sampla iomlán Proxmox:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

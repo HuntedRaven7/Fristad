@@ -8,7 +8,7 @@ Svaki prečac nalazi se na jednoj razini, određenoj svojim modifikatorima, i sv
 
 | Razina | Što se tamo nalazi | Primjeri |
 | --- | --- | --- |
-| `Super + key` | Sustav: prozori, radni prostori, rasporedi i osnovni izbornici | `Super + Space` Omarchy izbornik, `Super + W` zatvori prozor, `Super + F` cijeli zaslon |
+| `Super + key` | Sustav: prozori, radni prostori, rasporedi i osnovni izbornici | `Super + Space` Fristad izbornik, `Super + W` zatvori prozor, `Super + F` cijeli zaslon |
 | `Super + Shift + key` | Aplikacije | `Super + Shift + B` preglednik, `Super + Shift + E` e-pošta, `Super + Shift + N` uređivač |
 | `Super + Ctrl + key` | Ploče i izbornici sustava | `Super + Ctrl + A` audio, `Super + Ctrl + N` mreža, `Super + Ctrl + C` izbornik snimanja |
 | `Super + Ctrl + Alt + key` | Brze radnje i obavijesti | `Super + Ctrl + Alt + T` prikaži vrijeme, `Super + Ctrl + Alt + B` baterija, `Super + Ctrl + Alt + C` snimka zaslona |
@@ -34,7 +34,7 @@ Ako vam zadana postavka ne odgovara (recimo da želite `Super + Shift + S` za sn
 
 | Prečac                  | Funkcija              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy izbornik (aplikacije i sve ostalo)    |
+| `Super + Space`           | Fristad izbornik (aplikacije i sve ostalo)    |
 | `Super + Alt + Space` | Mreža aplikacija |
 | `Super + Escape` | Izbornik sustava (mirovanje, ponovno pokretanje itd.)  |
 | `Super + Ctrl + L` | Zaključaj računalo |
@@ -121,7 +121,7 @@ Promjena veličine koristi dvije tipke desno od 0, što god vaša tipkovnica isp
 | `Super + Ctrl + .` | Transkodiraj medije |
 | `Super + Shift + Ctrl + A` | Pokreni svog zadanog agenta |
 | `Power` key | Izbornik sustava |
-| `Super + Shift + Copilot` key | Omarchy izbornik |
+| `Super + Shift + Copilot` key | Fristad izbornik |
 
 ## Prilagodbe
 
@@ -187,7 +187,7 @@ Promijenite/dodajte povezivanja u `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Zalijepi    |
 | `Super + Ctrl + V`           | Upravitelj međuspremnika    |
 
-Obično na Linuxu trebate `Ctrl + Shift + C/V` za kopiranje i lijepljenje u terminalu i `Ctrl + C/V` da biste to učinili svugdje drugdje. Ovi objedinjeni Omarchy prečaci međuspremnika rade posvuda.
+Obično na Linuxu trebate `Ctrl + Shift + C/V` za kopiranje i lijepljenje u terminalu i `Ctrl + C/V` da biste to učinili svugdje drugdje. Ovi objedinjeni Fristad prečaci međuspremnika rade posvuda.
 
 ## Snimanje
 
@@ -209,7 +209,7 @@ Obično na Linuxu trebate `Ctrl + Shift + C/V` za kopiranje i lijepljenje u term
 
 Kod snimanja zaslona prečac prvo pita koji zvuk želite, zatim započinje snimanje. Pritisnite ga ponovno za zaustavljanje. Pogledajte [snimke zaslona i snimanje](12-screenshots-recording.md) za detalje.
 
-Sve mogućnosti snimanja također su dostupne pod _Trigger > Capture_ u Omarchy izborniku (`Super + Space`).
+Sve mogućnosti snimanja također su dostupne pod _Trigger > Capture_ u Fristad izborniku (`Super + Space`).
 
 ## Obavijesti
 
@@ -231,9 +231,9 @@ Sve mogućnosti snimanja također su dostupne pod _Trigger > Capture_ u Omarchy 
 | `Super + Backspace` | Uključi/isključi prozirnost na prozoru |
 | `Super + Ctrl + Backspace` | Uključi/isključi kvadratni omjer jednog prozora |
 
-Dodatne pozadinske slike nalaze se u `~/.config/omarchy/backgrounds/<theme name>`. Također dostupno putem _Install > Style > Background_ u Omarchy izborniku.
+Dodatne pozadinske slike nalaze se u `~/.config/fristad/backgrounds/<theme name>`. Također dostupno putem _Install > Style > Background_ u Fristad izborniku.
 
-Sve mogućnosti stila također su dostupne pod _Appearance_ u Omarchy izborniku (`Super + Space`).
+Sve mogućnosti stila također su dostupne pod _Appearance_ u Fristad izborniku (`Super + Space`).
 
 ## Prebacivanja
 
@@ -334,7 +334,7 @@ Ove funkcije moraju se pokrenuti unutar Tmux sesije.
 
 ## Ghostty Terminal
 
-Ghostty terminal instalira se pomoću _Install > Terminal_ putem Omarchy izbornika.
+Ghostty terminal instalira se pomoću _Install > Terminal_ putem Fristad izbornika.
 
 | Prečac                  | Funkcija              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Možete koristiti `Super + Ctrl + E` za prikaz potpunog birača emojija koji će
 | `Shift + CapsLock Space N` | Vaše ime (kako je uneseno pri postavljanju)  |
 | `Shift + CapsLock Space E` | Vaša e-pošta (kako je unesena pri postavljanju)  |
 
-Možete dodati još svojih uređivanjem `~/.XCompose`, zatim pokretanjem `omarchy restart xcompose` u terminalu da se promjene preuzmu.
+Možete dodati još svojih uređivanjem `~/.XCompose`, zatim pokretanjem `fristad restart xcompose` u terminalu da se promjene preuzmu.

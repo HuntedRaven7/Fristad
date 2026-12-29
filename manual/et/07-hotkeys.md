@@ -8,7 +8,7 @@ Iga kiirklahv asub tasandil, mille määravad selle modifikaatorid, ja igal tasa
 
 | Tasand | Mis seal asub | Näited |
 | --- | --- | --- |
-| `Super + key` | Süsteem: aknad, tööruumid, paigutused ja põhimenüüd | `Super + Space` Omarchy menüü, `Super + W` sulge aken, `Super + F` täisekraan |
+| `Super + key` | Süsteem: aknad, tööruumid, paigutused ja põhimenüüd | `Super + Space` Fristad menüü, `Super + W` sulge aken, `Super + F` täisekraan |
 | `Super + Shift + key` | Rakendused | `Super + Shift + B` brauser, `Super + Shift + E` e-post, `Super + Shift + N` redaktor |
 | `Super + Ctrl + key` | Paneelid ja süsteemimenüüd | `Super + Ctrl + A` heli, `Super + Ctrl + N` võrk, `Super + Ctrl + C` jäädvustusmenüü |
 | `Super + Ctrl + Alt + key` | Kiirtoimingud ja teadaanded | `Super + Ctrl + Alt + T` näita aega, `Super + Ctrl + Alt + B` aku, `Super + Ctrl + Alt + C` ekraanitõmmis |
@@ -34,7 +34,7 @@ Kui vaikevalik sulle ei sobi (näiteks soovid ekraanitõmmiste jaoks Windowsi ko
 
 | Kiirklahv                  | Funktsioon              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy menüü (rakendused ja kõik muu)    |
+| `Super + Space`           | Fristad menüü (rakendused ja kõik muu)    |
 | `Super + Alt + Space` | Rakenduste ruudustik |
 | `Super + Escape` | Süsteemimenüü (peatamine, taaskäivitamine jne)  |
 | `Super + Ctrl + L` | Lukusta arvuti |
@@ -121,7 +121,7 @@ Suuruse muutmine kasutab kahte klahvi, mis on 0-st paremal, ükskõik mida sinu 
 | `Super + Ctrl + .` | Transkoodi meediat |
 | `Super + Shift + Ctrl + A` | Käivita oma vaikeagent |
 | `Power` key | Süsteemimenüü |
-| `Super + Shift + Copilot` key | Omarchy menüü |
+| `Super + Shift + Copilot` key | Fristad menüü |
 
 ## Kohandused
 
@@ -187,7 +187,7 @@ Muuda/lisa seoseid failis `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Kleebi    |
 | `Super + Ctrl + V`           | Lõikelaua haldur    |
 
-Tavaliselt on Linuxis terminalis kopeerimiseks ja kleepimiseks vaja `Ctrl + Shift + C/V` ja kõikjal mujal `Ctrl + C/V`. Need Omarchy ühtsed lõikelaua kiirklahvid töötavad kõikjal.
+Tavaliselt on Linuxis terminalis kopeerimiseks ja kleepimiseks vaja `Ctrl + Shift + C/V` ja kõikjal mujal `Ctrl + C/V`. Need Fristad ühtsed lõikelaua kiirklahvid töötavad kõikjal.
 
 ## Jäädvustamine
 
@@ -209,7 +209,7 @@ Tavaliselt on Linuxis terminalis kopeerimiseks ja kleepimiseks vaja `Ctrl + Shif
 
 Ekraanisalvestuste puhul küsib kiirklahv kõigepealt, millist heli soovid, seejärel alustab salvestamist. Peatamiseks vajuta seda uuesti. Üksikasju vaata jaotisest [ekraanitõmmised ja salvestamine](12-screenshots-recording.md).
 
-Kõik jäädvustusvalikud on kättesaadavad ka Omarchy menüü (`Super + Space`) jaotise _Trigger > Capture_ alt.
+Kõik jäädvustusvalikud on kättesaadavad ka Fristad menüü (`Super + Space`) jaotise _Trigger > Capture_ alt.
 
 ## Teavitused
 
@@ -231,9 +231,9 @@ Kõik jäädvustusvalikud on kättesaadavad ka Omarchy menüü (`Super + Space`)
 | `Super + Backspace` | Lülita akna läbipaistvust |
 | `Super + Ctrl + Backspace` | Lülita üksiku akna ruudukujulist kuvasuhet |
 
-Täiendavad taustapildid asuvad kaustas `~/.config/omarchy/backgrounds/<theme name>`. Saadaval ka Omarchy menüü jaotise _Install > Style > Background_ kaudu.
+Täiendavad taustapildid asuvad kaustas `~/.config/fristad/backgrounds/<theme name>`. Saadaval ka Fristad menüü jaotise _Install > Style > Background_ kaudu.
 
-Kõik stiilivalikud on kättesaadavad ka Omarchy menüü (`Super + Space`) jaotise _Appearance_ alt.
+Kõik stiilivalikud on kättesaadavad ka Fristad menüü (`Super + Space`) jaotise _Appearance_ alt.
 
 ## Lülitid
 
@@ -334,7 +334,7 @@ Neid funktsioone tuleb käitada Tmuxi seansi sees.
 
 ## Ghostty terminal
 
-Ghostty terminal installitakse Omarchy menüü kaudu jaotises _Install > Terminal_.
+Ghostty terminal installitakse Fristad menüü kaudu jaotises _Install > Terminal_.
 
 | Kiirklahv                  | Funktsioon              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Võid kasutada klahvikombinatsiooni `Super + Ctrl + E`, et näidata täielikku e
 | `Shift + CapsLock Space N` | Sinu nimi (nagu seadistamisel sisestatud)  |
 | `Shift + CapsLock Space E` | Sinu e-posti aadress (nagu seadistamisel sisestatud)  |
 
-Saad ise juurde lisada, muutes faili `~/.XCompose` ja käivitades seejärel terminalis käsu `omarchy restart xcompose`, et muudatused rakenduksid.
+Saad ise juurde lisada, muutes faili `~/.XCompose` ja käivitades seejärel terminalis käsu `fristad restart xcompose`, et muudatused rakenduksid.

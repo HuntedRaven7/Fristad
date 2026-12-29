@@ -8,7 +8,7 @@
 
 | プレーン | そこに置かれるもの | 例 |
 | --- | --- | --- |
-| `Super + key` | システム: ウィンドウ、ワークスペース、レイアウト、中核メニュー | `Super + Space` Omarchy メニュー、`Super + W` ウィンドウを閉じる、`Super + F` 全画面 |
+| `Super + key` | システム: ウィンドウ、ワークスペース、レイアウト、中核メニュー | `Super + Space` Fristad メニュー、`Super + W` ウィンドウを閉じる、`Super + F` 全画面 |
 | `Super + Shift + key` | アプリ | `Super + Shift + B` ブラウザ、`Super + Shift + E` メール、`Super + Shift + N` エディター |
 | `Super + Ctrl + key` | パネルとシステムメニュー | `Super + Ctrl + A` オーディオ、`Super + Ctrl + N` ネットワーク、`Super + Ctrl + C` キャプチャメニュー |
 | `Super + Ctrl + Alt + key` | クイックアクションと通知表示 | `Super + Ctrl + Alt + T` 時刻を表示、`Super + Ctrl + Alt + B` バッテリー、`Super + Ctrl + Alt + C` スクリーンショット |
@@ -34,7 +34,7 @@
 
 | ホットキー                  | 機能              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy メニュー (アプリとその他すべて)    |
+| `Super + Space`           | Fristad メニュー (アプリとその他すべて)    |
 | `Super + Alt + Space` | アプリグリッド |
 | `Super + Escape` | システムメニュー (サスペンド、再起動など)  |
 | `Super + Ctrl + L` | コンピューターをロック |
@@ -121,7 +121,7 @@
 | `Super + Ctrl + .` | メディアをトランスコード |
 | `Super + Shift + Ctrl + A` | デフォルトのエージェントを開始 |
 | `Power` キー | システムメニュー |
-| `Super + Shift + Copilot` キー | Omarchy メニュー |
+| `Super + Shift + Copilot` キー | Fristad メニュー |
 
 ## 調整
 
@@ -187,7 +187,7 @@
 | `Super + V`           | ペースト    |
 | `Super + Ctrl + V`           | クリップボードマネージャー    |
 
-Linux では通常、ターミナルでコピー＆ペーストするには `Ctrl + Shift + C/V` が必要で、それ以外では `Ctrl + C/V` を使う。これらの Omarchy の統合クリップボード用ホットキーはどこでも使える。
+Linux では通常、ターミナルでコピー＆ペーストするには `Ctrl + Shift + C/V` が必要で、それ以外では `Ctrl + C/V` を使う。これらの Fristad の統合クリップボード用ホットキーはどこでも使える。
 
 ## キャプチャ
 
@@ -209,7 +209,7 @@ Linux では通常、ターミナルでコピー＆ペーストするには `Ctr
 
 画面録画では、ホットキーを押すとまずどの音声が欲しいか聞かれ、それから録画が始まる。もう一度押すと停止する。詳細は [スクリーンショットと録画](12-screenshots-recording.md) を見よ。
 
-すべてのキャプチャオプションは、Omarchy メニュー (`Super + Space`) の _Trigger > Capture_ からも使える。
+すべてのキャプチャオプションは、Fristad メニュー (`Super + Space`) の _Trigger > Capture_ からも使える。
 
 ## 通知
 
@@ -231,9 +231,9 @@ Linux では通常、ターミナルでコピー＆ペーストするには `Ctr
 | `Super + Backspace` | ウィンドウの透明度を切り替え |
 | `Super + Ctrl + Backspace` | 単一ウィンドウの正方形アスペクトを切り替え |
 
-追加の背景画像は `~/.config/omarchy/backgrounds/<theme name>` にある。Omarchy メニューの _Install > Style > Background_ からも使える。
+追加の背景画像は `~/.config/fristad/backgrounds/<theme name>` にある。Fristad メニューの _Install > Style > Background_ からも使える。
 
-すべてのスタイルオプションは、Omarchy メニュー (`Super + Space`) の _Appearance_ からも使える。
+すべてのスタイルオプションは、Fristad メニュー (`Super + Space`) の _Appearance_ からも使える。
 
 ## 切り替え
 
@@ -334,7 +334,7 @@ Linux では通常、ターミナルでコピー＆ペーストするには `Ctr
 
 ## Ghostty Terminal
 
-Ghostty ターミナルは Omarchy メニューの _Install > Terminal_ からインストールする。
+Ghostty ターミナルは Fristad メニューの _Install > Terminal_ からインストールする。
 
 | ホットキー                  | 機能              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Ghostty ターミナルは Omarchy メニューの _Install > Terminal_ から�
 | `Shift + CapsLock Space N` | あなたの名前 (セットアップ時に入力したもの)  |
 | `Shift + CapsLock Space E` | あなたのメールアドレス (セットアップ時に入力したもの)  |
 
-自分のものを追加するには `~/.XCompose` を編集し、ターミナルで `omarchy restart xcompose` を実行して変更を反映させる。
+自分のものを追加するには `~/.XCompose` を編集し、ターミナルで `fristad restart xcompose` を実行して変更を反映させる。

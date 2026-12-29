@@ -1,14 +1,14 @@
 # トップバー
 
-画面の上部に沿った帯がOmarchyバーだ。これは後付けのステータスバーではなく、Omarchyシェルの一部であり、メニュー、通知、OSDポップアップ、ロック画面も描画する、単一の長寿命なQuickshellプロセスだ。だからこそ、他のすべてと完璧にテーマが合い、パネルは新しいアプリを起動するのではなく瞬時に開く。
+画面の上部に沿った帯がFristadバーだ。これは後付けのステータスバーではなく、Fristadシェルの一部であり、メニュー、通知、OSDポップアップ、ロック画面も描画する、単一の長寿命なQuickshellプロセスだ。だからこそ、他のすべてと完璧にテーマが合い、パネルは新しいアプリを起動するのではなく瞬時に開く。
 
 これはデスクトップで唯一、常に画面に表示されている部分でもある。だから、あの小さなグリフが全部何をするのかを知っておく価値がある。
 
 ## デフォルトで表示されるもの
 
-バーには3つのセクションがある。左側にはOmarchyロゴ（メニューランチャー）とワークスペースインジケーターがある。中央にはステータスインジケーター、時計、Elsewhen（世界時計）、天気、そしてOmarchyアップデートバッジがある。右側には、システムトレイ、キーボードレイアウト（複数のレイアウトまたは入力方式が設定されている場合）、エージェント、Bluetooth、ネットワーク、オーディオ、ディスプレイ、そして電源がある。
+バーには3つのセクションがある。左側にはFristadロゴ（メニューランチャー）とワークスペースインジケーターがある。中央にはステータスインジケーター、時計、Elsewhen（世界時計）、天気、そしてFristadアップデートバッジがある。右側には、システムトレイ、キーボードレイアウト（複数のレイアウトまたは入力方式が設定されている場合）、エージェント、Bluetooth、ネットワーク、オーディオ、ディスプレイ、そして電源がある。
 
-そのうちいくつかは、伝えることがあるときだけ表示される。キーボードレイアウトは、複数のレイアウトまたは入力方式を設定した場合にだけ表示される。アップデートバッジは、Omarchyのアップデートが待機しているときだけ表示される。
+そのうちいくつかは、伝えることがあるときだけ表示される。キーボードレイアウトは、複数のレイアウトまたは入力方式を設定した場合にだけ表示される。アップデートバッジは、Fristadのアップデートが待機しているときだけ表示される。
 
 ## クリック操作
 
@@ -16,7 +16,7 @@
 
 | ウィジェット | 左クリック | 右クリック | 中クリック／スクロール |
 | --- | --- | --- | --- |
-| メニュー | Omarchyメニュー | 新しいターミナル | — |
+| メニュー | Fristadメニュー | 新しいターミナル | — |
 | ワークスペース | このモニターでそのワークスペースにフォーカスする | — | スクロール：次の／前のワークスペース |
 | 時計 | カレンダーポップアップ | ラベル形式を切り替える | 中クリック：タイムゾーン選択 |
 | 世界時計 | 世界時計パネル | 更新 | 中クリック：更新 |
@@ -30,7 +30,7 @@
 | メディア | 再生／一時停止 | カバーアートのポップアップ | 中クリック：次へ ・ スクロール：前へ／次へ |
 | エージェント | エージェントパネル | エージェントを起動する | 中クリック：使用量を更新する |
 | トレイ | ホバーしてドロワーを表示する | シェブロンを右クリックして管理する | — |
-| Omarchyアップデート | アップデートを実行する | — | — |
+| Fristadアップデート | アップデートを実行する | — | — |
 
 あの表のすべてが、最初からバーにあるわけではない。メディアウィジェット（MPRISの再生中表示で、トラックとアーティストがスクロールする）とマイクウィジェットは、どちらも組み込みだがデフォルトではオフだ。欲しければ、以下で説明するように追加できる。
 
@@ -68,7 +68,7 @@
 
 **インストール → サービス**から対応するサービスをインストールして初めてバーに表示されるウィジェットがあと2つある。どちらもステータスを報告する以上のことをするので、知っておく価値がある。
 
-**Tailscale**パネルはtailnetへの接続と切断、アカウントの切り替え、出口ノードの選択を行う（自分のマシンとMullvadの地域の両方がそのリストに表示される）。マシンの閲覧もでき、1つを選択した状態で`s`を押すとTaildrop経由でそのマシンにファイルを送る。これは携帯電話や別のノートパソコンへファイルを移動する最速の方法だ。`c`はそのマシンのIPをコピーし、`n`はその名前、`d`はその完全なDNS名をコピーする。各マシンの行には送信ボタンもあるので、クリックしたいならそれでよい。ターミナルから同じことをするには`omarchy tailscale send <machine> [file...]`だ。
+**Tailscale**パネルはtailnetへの接続と切断、アカウントの切り替え、出口ノードの選択を行う（自分のマシンとMullvadの地域の両方がそのリストに表示される）。マシンの閲覧もでき、1つを選択した状態で`s`を押すとTaildrop経由でそのマシンにファイルを送る。これは携帯電話や別のノートパソコンへファイルを移動する最速の方法だ。`c`はそのマシンのIPをコピーし、`n`はその名前、`d`はその完全なDNS名をコピーする。各マシンの行には送信ボタンもあるので、クリックしたいならそれでよい。ターミナルから同じことをするには`fristad tailscale send <machine> [file...]`だ。
 
 **Dropbox**パネルはログインを処理し、使用したストレージ容量を表示し、最近同期されたファイルを一覧表示する。
 
@@ -95,19 +95,19 @@
 同じことにはコマンドもある。それが[ドットファイル](31-dotfiles.md)のセットアップで欲しくなるものだ。
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-ウィジェットをまるごと追加したり削除したりするには、プラグインコマンドを使う。`omarchy plugin list`はシェルが知っているすべてのウィジェットをそのidとともに表示し、続いてこうする。
+ウィジェットをまるごと追加したり削除したりするには、プラグインコマンドを使う。`fristad plugin list`はシェルが知っているすべてのウィジェットをそのidとともに表示し、続いてこうする。
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## バーを隠す
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## 設定ファイル
 
-すべては`~/.config/omarchy/shell.json`に、`bar`キーの下に保存される。切り詰めたバージョンがこれだ。
+すべては`~/.config/fristad/shell.json`に、`bar`キーの下に保存される。切り詰めたバージョンがこれだ。
 
 ```json
 {
@@ -125,20 +125,20 @@ omarchy plugin disable omarchy.weather
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-すべてのウィジェットは5つのレイアウト配列のうち1つの中の1エントリであり、その設定はそのエントリにインラインで置かれる。別個の設定ファイルはなく、`config`サブオブジェクトもない。時計の`format`、`formatAlt`（右クリックで切り替わる先）、そして`verticalFormat`は、すべて`{ "id": "omarchy.clock" }`のすぐそこにある。
+すべてのウィジェットは5つのレイアウト配列のうち1つの中の1エントリであり、その設定はそのエントリにインラインで置かれる。別個の設定ファイルはなく、`config`サブオブジェクトもない。時計の`format`、`formatAlt`（右クリックで切り替わる先）、そして`verticalFormat`は、すべて`{ "id": "fristad.clock" }`のすぐそこにある。
 
 `center`はバーの中央にあるボックスだ。その中のすべては、画面上で1つのグループとして中央に配置される。`centerBegin`と`centerEnd`はボックスのどちらかの側からぶら下がる。これにより、天気やアップデートバッジが現れたり消えたりしても、時計はど真ん中に留まる。`center`に複数のウィジェットを入れると、それらは一緒に中央に配置される。空にしておくと、`centerBegin`と`centerEnd`はバーの中央で出会う。
 
-内面化する価値のあるルールが1つある。**自分の`shell.json`を持った瞬間、それが正となる**。何もカスタマイズするまでは、シェルはOmarchyのデフォルトファイルを読み取る。ウィジェットをドラッグしたり、`omarchy bar`を実行したり、自分でファイルを編集したりした瞬間、それは自分のものになる。深いマージはないので、今後のOmarchyリリースの新しいデフォルトウィジェットは、バーに自動的には表示されない。`omarchy bar defaults`は、いつでもまっさらな状態が欲しいときに、出荷時のレイアウトに戻す。
+内面化する価値のあるルールが1つある。**自分の`shell.json`を持った瞬間、それが正となる**。何もカスタマイズするまでは、シェルはFristadのデフォルトファイルを読み取る。ウィジェットをドラッグしたり、`fristad bar`を実行したり、自分でファイルを編集したりした瞬間、それは自分のものになる。深いマージはないので、今後のFristadリリースの新しいデフォルトウィジェットは、バーに自動的には表示されない。`fristad bar defaults`は、いつでもまっさらな状態が欲しいときに、出荷時のレイアウトに戻す。
 
 同じファイルには、トップレベルに、`bar`キーの外に、アイドル時間設定も保持される。`idle.screensaver`と`idle.lock`で、どちらもアイドルになってからの秒数だ。だから、デフォルトのスクリーンセーバーは150秒で始まり、ロックは300秒で始まる。

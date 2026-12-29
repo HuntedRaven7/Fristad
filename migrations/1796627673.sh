@@ -1,13 +1,13 @@
 echo "Use a linear 55-80 °C T2 Mac fan curve to prevent thermal throttling"
 
-if ! omarchy-hw-pci 106b:1801 106b:1802; then
+if ! fristad-hw-pci 106b:1801 106b:1802; then
   exit 0
 fi
 
 fan_conf=/etc/t2fand.conf
 [[ ! -L $fan_conf && -f $fan_conf && -r $fan_conf ]] || exit 0
 
-# Only replace Omarchy's unmodified 60/85 exponential default so custom curves
+# Only replace Fristad's unmodified 60/85 exponential default so custom curves
 # and multi-fan configs such as Mac Pro stay untouched.
 old_default=$(cat <<'CONF'
 [Fan1]

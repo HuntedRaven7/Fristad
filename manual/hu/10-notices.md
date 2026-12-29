@@ -10,7 +10,7 @@ A kártyák azt kínálják, amit hordoznak: _Copy code_ lehetőséget az ellen�
 
 A `Super + ,` bezárja a legújabb értesítést, vagy megnyitja, amire mutat, ha kínál ilyet, a `Super + Alt + ,` csak az utolsót zárja be, a `Super + Shift + ,` mindet bezárja, a `Super + Shift + Alt + ,` pedig megnyitja az előzményeket. Egér nélküli használatukhoz nyomd meg a `Super + Ctrl + ,` billentyűkombinációt. A legújabb értesítés lesz kiválasztva, a gombjai pedig számozva jelennek meg: nyomj meg egy számot az egyik használatához, az `Enter` billentyűt az értesítésre kattintáshoz, a `↑` és `↓` billentyűt az értesítések közötti mozgáshoz, a `Delete` billentyűt az egyik bezárásához, az `Esc` billentyűt pedig a billentyűzet visszaadásához. Néhány másodpercnyi tétlenség után magától is elenged.
 
-Az értesítések elnémítása visszatartja őket, kivéve az Omarchy saját megerősítéseit, a vészjelzéseket és az ellenőrző kódokat, amelyeket egy pillanattal ezelőtt kértél. Az utolsó néhányat — visszatartottakat és nem visszatartottakat egyaránt — a `Super + Shift + Alt + ,` billentyűkombinációval teheted vissza a képernyőre. Az előzmények egy napig maradnak meg.
+Az értesítések elnémítása visszatartja őket, kivéve az Fristad saját megerősítéseit, a vészjelzéseket és az ellenőrző kódokat, amelyeket egy pillanattal ezelőtt kértél. Az utolsó néhányat — visszatartottakat és nem visszatartottakat egyaránt — a `Super + Shift + Alt + ,` billentyűkombinációval teheted vissza a képernyőre. Az előzmények egy napig maradnak meg.
 
 ## Gyorsbillentyűs jelzések
 
@@ -26,9 +26,9 @@ Az értesítések elnémítása visszatartja őket, kivéve az Omarchy saját me
 
  ![notice-weather](images/notice-weather.webp)
 
-A helyet az IP-címed alapján érzékeli a rendszer, ami általában elég pontos, de nem mindig. Rögzítheted az `omarchy weather location --set Malibu` paranccsal, vagy pontos lehetsz koordináták hozzáadásával: `omarchy weather location --set Malibu 34.0259,-118.7798`. Futtasd az `omarchy weather location` parancsot önmagában, hogy lásd, szerinte hol vagy, a `--clear` kapcsolóval pedig visszatérhetsz az automatikus érzékeléshez.
+A helyet az IP-címed alapján érzékeli a rendszer, ami általában elég pontos, de nem mindig. Rögzítheted az `fristad weather location --set Malibu` paranccsal, vagy pontos lehetsz koordináták hozzáadásával: `fristad weather location --set Malibu 34.0259,-118.7798`. Futtasd az `fristad weather location` parancsot önmagában, hogy lásd, szerinte hol vagy, a `--clear` kapcsolóval pedig visszatérhetsz az automatikus érzékeléshez.
 
-A mértékegységek a rögzített hely országát követik, ha van mentett ország, egy keresési javaslat kiválasztása pedig elmenti annak országát helyetted. A CLI-ből kétbetűs kódot adj meg: az `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` parancs °C-ban tartja Melbourne-t egy `en_US` munkamenetben akkor is, ha a wttr.in nem érhető el. Mentett ország nélkül a mértékegységek a wttr.in által jelentett országot követik, majd a munkamenet területi beállítását.
+A mértékegységek a rögzített hely országát követik, ha van mentett ország, egy keresési javaslat kiválasztása pedig elmenti annak országát helyetted. A CLI-ből kétbetűs kódot adj meg: az `fristad weather location --set Melbourne -37.8136,144.9631 --country AU` parancs °C-ban tartja Melbourne-t egy `en_US` munkamenetben akkor is, ha a wttr.in nem érhető el. Mentett ország nélkül a mértékegységek a wttr.in által jelentett országot követik, majd a munkamenet területi beállítását.
 
 ### Akkumulátor
 

@@ -1,12 +1,12 @@
 # Prechod z Macu alebo Windowsu
 
-Ak ste roky strávili na macOS alebo Windowse, vaše prsty vedia sto vecí, ktoré váš mozog už dávno zabudol, že sa niekedy naučil. Táto kapitola je prekladová vrstva: kam tie inštinkty v Omarchy patria. Samotné funkcie sú podrobne rozobraté inde — toto je len mapa.
+Ak ste roky strávili na macOS alebo Windowse, vaše prsty vedia sto vecí, ktoré váš mozog už dávno zabudol, že sa niekedy naučil. Táto kapitola je prekladová vrstva: kam tie inštinkty v Fristad patria. Samotné funkcie sú podrobne rozobraté inde — toto je len mapa.
 
 ### Super je stredom všetkého
 
-Všetka svalová pamäť, ktorú ste si vybudovali okolo Cmd alebo klávesu Windows, sa prenesie na jeden kláves: Super. To je kláves Windows na PC klávesnici a je kotvou takmer každej klávesovej skratky v Omarchy.
+Všetka svalová pamäť, ktorú ste si vybudovali okolo Cmd alebo klávesu Windows, sa prenesie na jeden kláves: Super. To je kláves Windows na PC klávesnici a je kotvou takmer každej klávesovej skratky v Fristad.
 
-Váš reflex na Spotlight, Raycast alebo ponuku Štart sa stane `Super + Space`. Tým sa otvorí menu Omarchy, ktoré spúšťa aplikácie, mení nastavenia, inštaluje softvér, zachytáva obrazovku — takmer všetko. Začnite písať a filtrujte. `Super + Alt + Space` zobrazí všetky aplikácie na jednej mriežke, tak ako to robí Launchpad. Pozrite si [navigáciu](04-navigation.md).
+Váš reflex na Spotlight, Raycast alebo ponuku Štart sa stane `Super + Space`. Tým sa otvorí menu Fristad, ktoré spúšťa aplikácie, mení nastavenia, inštaluje softvér, zachytáva obrazovku — takmer všetko. Začnite písať a filtrujte. `Super + Alt + Space` zobrazí všetky aplikácie na jednej mriežke, tak ako to robí Launchpad. Pozrite si [navigáciu](04-navigation.md).
 
 ### Žiadne ikony na ploche a dok zostáva mimo cesty
 
@@ -22,20 +22,20 @@ Pracovné priestory vám budú povedomé: sú to macOS Spaces alebo virtuálne p
 
 ### Kopírovanie a vkladanie jednoducho funguje
 
-Na Macu ste mali Cmd + C všade. Na Windowse ste mali Ctrl + C všade — okrem terminálu, kde vám zabije program. Omarchy vám dá `Super + C`, `Super + X` a `Super + V` a fungujú všade vrátane terminálu. Nemusíte sa učiť žiadny samostatný reflex pre shell.
+Na Macu ste mali Cmd + C všade. Na Windowse ste mali Ctrl + C všade — okrem terminálu, kde vám zabije program. Fristad vám dá `Super + C`, `Super + X` a `Super + V` a fungujú všade vrátane terminálu. Nemusíte sa učiť žiadny samostatný reflex pre shell.
 
 Ľudia z Windowsu: vaša história schránky Win + V žije na `Super + Ctrl + V` a uchováva obrázky aj text. Pozrite si [jednotnú schránku a históriu](08-unified-clipboard-history.md).
 
 ### Prekladová tabuľka
 
-| Po čom siahate | V Omarchy |
+| Po čom siahate | V Fristad |
 | ------------- | ---------- |
-| Spotlight / Raycast / Start menu | `Super + Space` — menu Omarchy |
+| Spotlight / Raycast / Start menu | `Super + Space` — menu Fristad |
 | AirDrop | LocalSend, pomocou `Super + Ctrl + S` — pozrite si [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` alebo `Print Screen` — pozrite si [snímky obrazovky a nahrávanie](12-screenshots-recording.md) |
 | Notification Center | História hlásení na `Super + Shift + Alt + ,` |
 | Time Machine (pre systém) | Automatické [snímky systému](47-system-snapshots.md) pri každej aktualizácii |
-| App Store / sťahovanie inštalátora | _Inštalovať_ v menu alebo `omarchy pkg add` — pozrite si [ďalšie balíčky](29-other-packages.md) |
+| App Store / sťahovanie inštalátora | _Inštalovať_ v menu alebo `fristad pkg add` — pozrite si [ďalšie balíčky](29-other-packages.md) |
 | System Settings / Control Panel | _Nastavenie_ v menu, ktoré upravuje obyčajné konfiguračné súbory — pozrite si [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files, na `Super + Shift + F` — pozrite si [GUIs](22-guis.md) |
 | Safari / Edge | Google Chrome na `Super + Shift + Return`; iný si vyberte v _Nastavenie > Predvolené > Prehliadač_ — pozrite si [prehliadače](23-browsers.md) |
@@ -46,7 +46,7 @@ Na Macu ste mali Cmd + C všade. Na Windowse ste mali Ctrl + C všade — okrem 
 
 Veľa nastavení žije v textových súboroch, ktoré upravujete, nie v paneloch, cez ktoré sa preklikávate. Znie to primitívne, kým si neuvedomíte, že to znamená, že každú úpravu môžete vidieť, skopírovať na svoj ďalší počítač a dať pod správu verzií. Menu _Nastavenie_ vás hodí priamo do správneho súboru a keď skončíte, reštartuje všetko, čo reštart potrebuje.
 
-Aktualizácie prichádzajú cez jeden príkaz — _Aktualizácia > Omarchy_ — ktorý aktualizuje samotné Omarchy aj každý balíček v systéme a najprv vytvorí snímku. Žiadne aktualizátory jednotlivých aplikácií, ktoré by vás otravovali v náhodných chvíľach. Pozrite si [aktualizácie](30-updates.md).
+Aktualizácie prichádzajú cez jeden príkaz — _Aktualizácia > Fristad_ — ktorý aktualizuje samotné Fristad aj každý balíček v systéme a najprv vytvorí snímku. Žiadne aktualizátory jednotlivých aplikácií, ktoré by vás otravovali v náhodných chvíľach. Pozrite si [aktualizácie](30-updates.md).
 
 Softvér pochádza zo správcu balíčkov, nie zo stiahnutých inštalátorov.
 
@@ -54,7 +54,7 @@ A keď okno zavriete, aplikácia sa skutočne ukončí. Neexistuje žiadny medzi
 
 ### Na hardvéri Mac
 
-Omarchy beží dobre na Intel Macoch a na Macoch s M1, M2 a M3 s Omarchy for Apple Silicon. Pozrite si [podporu Macu](44-mac-support.md). A klávesnica je k vám láskavá: Omarchy nič nepremapováva a Linux zaobchádza s klávesom Command ako so Super, takže Super sedí presne tam, kde vždy bolo Cmd. Váš palec si presun ani nevšimne.
+Fristad beží dobre na Intel Macoch a na Macoch s M1, M2 a M3 s Fristad for Apple Silicon. Pozrite si [podporu Macu](44-mac-support.md). A klávesnica je k vám láskavá: Fristad nič nepremapováva a Linux zaobchádza s klávesom Command ako so Super, takže Super sedí presne tam, kde vždy bolo Cmd. Váš palec si presun ani nevšimne.
 
 ### Dajte tomu dva týždne
 

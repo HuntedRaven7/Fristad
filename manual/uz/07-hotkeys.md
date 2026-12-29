@@ -8,7 +8,7 @@ Har bir tezkor tugma o‘z modifikatorlari bilan belgilanadigan tekislikda joyla
 
 | Tekislik | U yerda nimalar joylashgan | Misollar |
 | --- | --- | --- |
-| `Super + key` | Tizim: oynalar, ish maydonlari, joylashuvlar va asosiy menyular | `Super + Space` Omarchy menyusi, `Super + W` oynani yopish, `Super + F` to‘liq ekran |
+| `Super + key` | Tizim: oynalar, ish maydonlari, joylashuvlar va asosiy menyular | `Super + Space` Fristad menyusi, `Super + W` oynani yopish, `Super + F` to‘liq ekran |
 | `Super + Shift + key` | Ilovalar | `Super + Shift + B` brauzer, `Super + Shift + E` elektron pochta, `Super + Shift + N` muharrir |
 | `Super + Ctrl + key` | Panellar va tizim menyulari | `Super + Ctrl + A` audio, `Super + Ctrl + N` tarmoq, `Super + Ctrl + C` tasvirga olish menyusi |
 | `Super + Ctrl + Alt + key` | Tezkor amallar va xabarnomalar | `Super + Ctrl + Alt + T` vaqtni ko‘rsatish, `Super + Ctrl + Alt + B` batareya, `Super + Ctrl + Alt + C` skrinshot |
@@ -34,7 +34,7 @@ Agar standart variant sizga mos kelmasa (aytaylik, Windows dagi kabi skrinshotla
 
 | Tezkor tugma                  | Funksiya              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy menyusi (ilovalar va qolgan hamma narsa)    |
+| `Super + Space`           | Fristad menyusi (ilovalar va qolgan hamma narsa)    |
 | `Super + Alt + Space` | Ilovalar panjarasi |
 | `Super + Escape` | Tizim menyusi (kutish rejimi, qayta ishga tushirish va h.k.)  |
 | `Super + Ctrl + L` | Kompyuterni qulflash |
@@ -121,7 +121,7 @@ O‘lcham o‘zgartirishda 0 ning o‘ng tomonidagi ikkita tugma ishlatiladi, kl
 | `Super + Ctrl + .` | Mediani transkodlash |
 | `Super + Shift + Ctrl + A` | Standart agentingizni ishga tushirish |
 | `Power` key | Tizim menyusi |
-| `Super + Shift + Copilot` key | Omarchy menyusi |
+| `Super + Shift + Copilot` key | Fristad menyusi |
 
 ## Sozlashlar
 
@@ -187,7 +187,7 @@ Bog‘lanishlarni `~/.config/hypr/bindings.lua` da o‘zgartiring/qo‘shing.
 | `Super + V`           | Joylashtirish    |
 | `Super + Ctrl + V`           | Almashuv buferi menejeri    |
 
-Odatda Linux da terminalda nusxalab joylashtirish uchun `Ctrl + Shift + C/V`, qolgan hamma joyda esa `Ctrl + C/V` kerak bo‘ladi. Ushbu Omarchy ning birlashtirilgan almashuv buferi tezkor tugmalari hamma joyda ishlaydi.
+Odatda Linux da terminalda nusxalab joylashtirish uchun `Ctrl + Shift + C/V`, qolgan hamma joyda esa `Ctrl + C/V` kerak bo‘ladi. Ushbu Fristad ning birlashtirilgan almashuv buferi tezkor tugmalari hamma joyda ishlaydi.
 
 ## Tasvirga olish
 
@@ -209,7 +209,7 @@ Odatda Linux da terminalda nusxalab joylashtirish uchun `Ctrl + Shift + C/V`, qo
 
 Ekran yozuvlari bilan tezkor tugma avval qaysi audioni xohlashingizni so‘raydi, keyin yozishni boshlaydi. To‘xtatish uchun yana bosing. Tafsilotlar uchun [skrinshotlar va yozib olish](12-screenshots-recording.md) ga qarang.
 
-Tasvirga olishning barcha variantlari Omarchy menyusidagi (`Super + Space`) _Ishga tushirish > Tasvirga olish_ ostida ham mavjud.
+Tasvirga olishning barcha variantlari Fristad menyusidagi (`Super + Space`) _Ishga tushirish > Tasvirga olish_ ostida ham mavjud.
 
 ## Bildirishnomalar
 
@@ -231,9 +231,9 @@ Tasvirga olishning barcha variantlari Omarchy menyusidagi (`Super + Space`) _Ish
 | `Super + Backspace` | Oynada shaffoflikni almashtirish |
 | `Super + Ctrl + Backspace` | Bitta oynaning kvadrat nisbatini almashtirish |
 
-Qo‘shimcha fon rasmlari `~/.config/omarchy/backgrounds/<theme name>` da joylashgan. Shuningdek Omarchy menyusidagi _O‘rnatish > Uslub > Fon_ orqali ham mavjud.
+Qo‘shimcha fon rasmlari `~/.config/fristad/backgrounds/<theme name>` da joylashgan. Shuningdek Fristad menyusidagi _O‘rnatish > Uslub > Fon_ orqali ham mavjud.
 
-Uslubning barcha variantlari Omarchy menyusidagi (`Super + Space`) _Tashqi ko‘rinish_ ostida ham mavjud.
+Uslubning barcha variantlari Fristad menyusidagi (`Super + Space`) _Tashqi ko‘rinish_ ostida ham mavjud.
 
 ## Almashtirishlar
 
@@ -334,7 +334,7 @@ Ushbu funksiyalar Tmux sessiyasi ichida ishga tushirilishi kerak.
 
 ## Ghostty Terminal
 
-Ghostty terminali Omarchy menyusi orqali _O‘rnatish > Terminal_ yordamida o‘rnatiladi.
+Ghostty terminali Fristad menyusi orqali _O‘rnatish > Terminal_ yordamida o‘rnatiladi.
 
 | Tezkor tugma                  | Funksiya              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ To‘liq emoji tanlagichni ko‘rsatish uchun `Super + Ctrl + E` dan foydalanish
 | `Shift + CapsLock Space N` | Ismingiz (sozlashda kiritilganidek)  |
 | `Shift + CapsLock Space E` | Elektron pochtangiz (sozlashda kiritilganidek)  |
 
-`~/.XCompose` ni tahrirlash orqali o‘zingiznikidan ko‘proq qo‘shishingiz mumkin, keyin o‘zgarishlar qabul qilinishi uchun terminalda `omarchy restart xcompose` ni ishga tushiring.
+`~/.XCompose` ni tahrirlash orqali o‘zingiznikidan ko‘proq qo‘shishingiz mumkin, keyin o‘zgarishlar qabul qilinishi uchun terminalda `fristad restart xcompose` ni ishga tushiring.

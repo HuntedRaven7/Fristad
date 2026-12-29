@@ -1,14 +1,14 @@
 # A felső sáv
 
-A képernyő tetején végigfutó csík az Omarchy sáv. Nem egy rácsavarozott állapotsáv, hanem az Omarchy shell része, azé az egyetlen, hosszan futó Quickshell folyamaté, amely a menüt, az értesítéseket, az OSD felugró ablakokat és a zárolási képernyőt is rajzolja. Ezért illeszkedik tökéletesen minden máshoz a témája, és ezért nyílik meg egy panel azonnal, új alkalmazás indítása helyett.
+A képernyő tetején végigfutó csík az Fristad sáv. Nem egy rácsavarozott állapotsáv, hanem az Fristad shell része, azé az egyetlen, hosszan futó Quickshell folyamaté, amely a menüt, az értesítéseket, az OSD felugró ablakokat és a zárolási képernyőt is rajzolja. Ezért illeszkedik tökéletesen minden máshoz a témája, és ezért nyílik meg egy panel azonnal, új alkalmazás indítása helyett.
 
 Ez az egyetlen olyan része az asztalnak, amely mindig a képernyőn van, ezért érdemes tudni, mit csinálnak azok a kis jelek.
 
 ## Mi van rajta alapértelmezetten
 
-A sávnak három szakasza van. Bal oldalt ül az Omarchy logó (a menüindító) és a munkaterület-jelzők. Középen kapod az állapotjelzőket, az órát, az Elsewhen-t (egy világórát), az időjárást és egy Omarchy frissítési jelvényt. Jobb oldalt: a rendszertálca, a billentyűzetkiosztás (amikor egynél több kiosztás vagy beviteli módszer van beállítva), az ügynökök, a Bluetooth, a hálózat, a hang, a kijelző és az energia.
+A sávnak három szakasza van. Bal oldalt ül az Fristad logó (a menüindító) és a munkaterület-jelzők. Középen kapod az állapotjelzőket, az órát, az Elsewhen-t (egy világórát), az időjárást és egy Fristad frissítési jelvényt. Jobb oldalt: a rendszertálca, a billentyűzetkiosztás (amikor egynél több kiosztás vagy beviteli módszer van beállítva), az ügynökök, a Bluetooth, a hálózat, a hang, a kijelző és az energia.
 
-Ezek közül néhány csak akkor jelenik meg, amikor van mondanivalója. A billentyűzetkiosztás csak akkor jelenik meg, ha egynél több kiosztást vagy beviteli módszert állítottál be. A frissítési jelvény csak akkor jelenik meg, amikor Omarchy frissítés vár.
+Ezek közül néhány csak akkor jelenik meg, amikor van mondanivalója. A billentyűzetkiosztás csak akkor jelenik meg, ha egynél több kiosztást vagy beviteli módszert állítottál be. A frissítési jelvény csak akkor jelenik meg, amikor Fristad frissítés vár.
 
 ## Kattintgatás
 
@@ -16,7 +16,7 @@ Szinte minden widget csinál valamit bal, jobb és középső kattintásra, és 
 
 | Widget | Bal | Jobb | Középső / görgetés |
 | --- | --- | --- | --- |
-| Menü | Omarchy menü | Új terminál | — |
+| Menü | Fristad menü | Új terminál | — |
 | Munkaterületek | Fókusz arra a munkaterületre ezen a monitoron | — | Görgetés: következő/előző munkaterület |
 | Óra | Naptár felugró ablak | A címkeformátum váltása | Középső: időzóna-választó |
 | Világóra | Világóra panel | Frissítés | Középső: frissítés |
@@ -30,7 +30,7 @@ Szinte minden widget csinál valamit bal, jobb és középső kattintásra, és 
 | Média | Lejátszás/szünet | Borítókép felugró ablak | Középső: következő · görgetés: előző/következő |
 | Ügynökök | Ügynökök panel | Az ügynököd indítása | Középső: használat frissítése |
 | Tálca | Vidd fölé az egeret a fiók felfedéséhez | Kattints jobb gombbal a jelre a kezeléshez | — |
-| Omarchy frissítés | A frissítés futtatása | — | — |
+| Fristad frissítés | A frissítés futtatása | — | — |
 
 Nem minden szerepel azonnal a sávodon abból, ami ebben a táblázatban van. A média widget (MPRIS most szóló, görgetődő számmal és előadóval) és a mikrofon widget is be van építve, de alapértelmezetten ki van kapcsolva — add hozzá őket, ha akarod, az alábbiakban leírtak szerint.
 
@@ -68,7 +68,7 @@ A `Super + Ctrl + 1-9` a jobb szakaszban balról jobbra számozza a paneleket, k
 
 Két további widget jelenik meg a sávon csak akkor, ha telepíted a megfelelő szolgáltatást a **Telepítés → Szolgáltatás** menüpontból, és mindkettőt érdemes ismerni, mert többet tesznek, mint állapotot jelentenek.
 
-A **Tailscale** panel csatlakoztat a tailnethez és leválaszt róla, vált a fiókok között, és kilépési csomópontot választ (saját gépeid és a Mullvad régiók is megjelennek azon a listán). Tallózza a gépeidet is — és egy kiválasztott géppel az `s` fájlokat küld neki Taildrop-on keresztül, ami a leggyorsabb módja annak, hogy fájlt juttass a telefonodra vagy egy másik laptopra. A `c` másolja a gép IP-címét, az `n` a nevét, a `d` pedig a teljes DNS-nevét. Minden gépsoron van küldés gomb is, ha inkább kattintanál. Ugyanez a terminálból: `omarchy tailscale send <machine> [file...]`.
+A **Tailscale** panel csatlakoztat a tailnethez és leválaszt róla, vált a fiókok között, és kilépési csomópontot választ (saját gépeid és a Mullvad régiók is megjelennek azon a listán). Tallózza a gépeidet is — és egy kiválasztott géppel az `s` fájlokat küld neki Taildrop-on keresztül, ami a leggyorsabb módja annak, hogy fájlt juttass a telefonodra vagy egy másik laptopra. A `c` másolja a gép IP-címét, az `n` a nevét, a `d` pedig a teljes DNS-nevét. Minden gépsoron van küldés gomb is, ha inkább kattintanál. Ugyanez a terminálból: `fristad tailscale send <machine> [file...]`.
 
 A **Dropbox** panel kezeli a bejelentkezést, megmutatja, mennyi tárhelyet használtál, és felsorolja a nemrég szinkronizált fájlokat.
 
@@ -95,19 +95,19 @@ Ha inkább menüből választanál, a **Megjelenés → Menüsáv** tartalmazza 
 Ugyanezekhez parancsok is tartoznak, ami az, amit egy [dotfiles](31-dotfiles.md) beállításhoz akarsz:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Egy widget teljes hozzáadásához vagy eltávolításához használd a bővítményparancsokat. Az `omarchy plugin list` kinyomtat minden widgetet, amelyet a shell ismer, az azonosítójával együtt, és ezután:
+Egy widget teljes hozzáadásához vagy eltávolításához használd a bővítményparancsokat. Az `fristad plugin list` kinyomtat minden widgetet, amelyet a shell ismer, az azonosítójával együtt, és ezután:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## A sáv elrejtése
@@ -116,7 +116,7 @@ A `Super + Shift + Space` kapcsolja ki és vissza a sávot a shell leölése né
 
 ## A konfigurációs fájl
 
-Mindez a `~/.config/omarchy/shell.json` fájlban tárolódik, a `bar` kulcs alatt. Itt egy rövidített változat:
+Mindez a `~/.config/fristad/shell.json` fájlban tárolódik, a `bar` kulcs alatt. Itt egy rövidített változat:
 
 ```json
 {
@@ -125,20 +125,20 @@ Mindez a `~/.config/omarchy/shell.json` fájlban tárolódik, a `bar` kulcs alat
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Minden widget egy bejegyzés az öt elrendezési tömb egyikében, és a beállításai soron belül, azon a bejegyzésen ülnek — nincs külön beállításfájl és nincs `config` alobjektum. Az óra `format`, `formatAlt` (amire a jobb kattintás vált) és `verticalFormat` értéke mind ott él közvetlenül a `{ "id": "omarchy.clock" }` bejegyzésen.
+Minden widget egy bejegyzés az öt elrendezési tömb egyikében, és a beállításai soron belül, azon a bejegyzésen ülnek — nincs külön beállításfájl és nincs `config` alobjektum. Az óra `format`, `formatAlt` (amire a jobb kattintás vált) és `verticalFormat` értéke mind ott él közvetlenül a `{ "id": "fristad.clock" }` bejegyzésen.
 
 A `center` a sáv közepén lévő doboz: minden, ami benne van, egy csoportként a képernyő közepére kerül. A `centerBegin` és a `centerEnd` a doboz két oldalán lógnak, így marad az óra hajszálpontosan középen, miközben az időjárás és a frissítési jelvény jön és megy. Tegyél egynél több widgetet a `center`-be, és együtt kerülnek középre; hagyd üresen, és a `centerBegin` és a `centerEnd` a sáv közepén találkoznak.
 
-Egy szabály, amelyet érdemes megjegyezni: **amint megvan a saját `shell.json` fájlod, az a mérvadó**. Amíg semmit nem szabtál testre, a shell az Omarchy alapértelmezett fájlját olvassa. Abban a pillanatban, amikor elhúzol egy widgetet, futtatod az `omarchy bar` parancsot, vagy magad szerkeszted a fájlt, a tiéd — nincs mély összeolvasztás, így a jövőbeli Omarchy kiadások új alapértelmezett widgetjei nem jelennek meg automatikusan a sávodon. Az `omarchy bar defaults` visszaállítja a szállított elrendezést, amikor tiszta lappal akarsz indulni.
+Egy szabály, amelyet érdemes megjegyezni: **amint megvan a saját `shell.json` fájlod, az a mérvadó**. Amíg semmit nem szabtál testre, a shell az Fristad alapértelmezett fájlját olvassa. Abban a pillanatban, amikor elhúzol egy widgetet, futtatod az `fristad bar` parancsot, vagy magad szerkeszted a fájlt, a tiéd — nincs mély összeolvasztás, így a jövőbeli Fristad kiadások új alapértelmezett widgetjei nem jelennek meg automatikusan a sávodon. Az `fristad bar defaults` visszaállítja a szállított elrendezést, amikor tiszta lappal akarsz indulni.
 
 Ugyanez a fájl tartalmazza az üresjárati időzítéseidet is a legfelső szinten, a `bar` kulcson kívül: az `idle.screensaver` és az `idle.lock`, mindkettő másodpercben számítva attól, hogy üresjáratba kerültél. Így az alapértelmezett képernyővédő 150 másodpercnél kapcsol be, a zárolás pedig 300-nál.

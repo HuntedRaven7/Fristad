@@ -7,7 +7,7 @@ source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-dtb_dir="$tmp/dtbs/linux-omarchy/qcom"
+dtb_dir="$tmp/dtbs/linux-fristad/qcom"
 proc_dir="$tmp/proc"
 uki_conf="$tmp/uki.conf"
 stub="$tmp/linuxaa64.efi.stub"
@@ -37,11 +37,11 @@ write_dtb "$dtb_dir/x1e80100-lenovo-yoga-slim7x-el2.dtb" "lenovo,yoga-slim7x" "q
 printf '%s\0' "asus,zenbook-14-ux3480qa" "qcom,x1p42100" >"$proc_dir/device-tree/compatible"
 
 run_update() {
-  OMARCHY_QUALCOMM_DTB_ROOT="$tmp/dtbs" \
-    OMARCHY_QUALCOMM_UKI_CONFIG="$uki_conf" \
-    OMARCHY_QUALCOMM_UKI_STUB="$stub" \
-    OMARCHY_PROC_ROOT="$proc_dir" \
-    "$ROOT/bin/omarchy-update-qualcomm-device-trees" "$@"
+  FRISTAD_QUALCOMM_DTB_ROOT="$tmp/dtbs" \
+    FRISTAD_QUALCOMM_UKI_CONFIG="$uki_conf" \
+    FRISTAD_QUALCOMM_UKI_STUB="$stub" \
+    FRISTAD_PROC_ROOT="$proc_dir" \
+    "$ROOT/bin/fristad-update-qualcomm-device-trees" "$@"
 }
 
 # Exact FDT_PROP length matching picks the Zenbook DTB and ignores the longer
@@ -72,12 +72,12 @@ grep -Fqx "DeviceTree=$dtb_dir/x1p42100-asus-zenbook-14-ux3480qa.dtb" "$uki_conf
   fail "HOOK_CALLER=limine-mkinitcpio-install refreshes uki.conf" "$(<"$uki_conf")"
 pass "skips non-build Limine hook callers and runs for limine-mkinitcpio-install"
 
-# systemd-boot rebuilds invoke pre-hooks with HOOK_CALLER=omarchy-boot-rebuild.
+# systemd-boot rebuilds invoke pre-hooks with HOOK_CALLER=fristad-boot-rebuild.
 rm -f "$dtb_dir/x1e80100-lenovo-yoga-slim7x.dtb"
 write_dtb "$dtb_dir/x1e80100-hp-omnibook-x.dtb" "hp,omnibook-x" "qcom,x1e80100"
-HOOK_CALLER=omarchy-boot-rebuild run_update >/dev/null
+HOOK_CALLER=fristad-boot-rebuild run_update >/dev/null
 ! grep -Fq "x1e80100-lenovo-yoga-slim7x.dtb" "$uki_conf" ||
-  fail "HOOK_CALLER=omarchy-boot-rebuild drops removed DTBs from uki.conf" "$(<"$uki_conf")"
+  fail "HOOK_CALLER=fristad-boot-rebuild drops removed DTBs from uki.conf" "$(<"$uki_conf")"
 grep -Fq "$dtb_dir/x1e80100-hp-omnibook-x.dtb" "$uki_conf" ||
-  fail "HOOK_CALLER=omarchy-boot-rebuild adds new DTBs to uki.conf" "$(<"$uki_conf")"
-pass "refreshes uki.conf for HOOK_CALLER=omarchy-boot-rebuild"
+  fail "HOOK_CALLER=fristad-boot-rebuild adds new DTBs to uki.conf" "$(<"$uki_conf")"
+pass "refreshes uki.conf for HOOK_CALLER=fristad-boot-rebuild"

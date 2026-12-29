@@ -1,12 +1,12 @@
 # Mac 또는 Windows에서 넘어오기
 
-macOS나 Windows를 수년간 써왔다면, 당신의 손가락은 뇌가 배웠다는 사실조차 잊어버린 수백 가지를 기억하고 있다. 이 장은 번역 계층이다. 그 본능들이 Omarchy에서는 어디로 가는지 알려준다. 각 기능 자체는 다른 곳에서 깊이 다루므로, 여기는 지도일 뿐이다.
+macOS나 Windows를 수년간 써왔다면, 당신의 손가락은 뇌가 배웠다는 사실조차 잊어버린 수백 가지를 기억하고 있다. 이 장은 번역 계층이다. 그 본능들이 Fristad에서는 어디로 가는지 알려준다. 각 기능 자체는 다른 곳에서 깊이 다루므로, 여기는 지도일 뿐이다.
 
 ### Super가 모든 것의 중심이다
 
-Cmd나 Windows 키를 중심으로 쌓아온 모든 근육 기억은 단 하나의 키, Super로 옮겨 간다. PC 키보드에 있는 바로 그 Windows 키이며, Omarchy의 거의 모든 단축키의 기준점이다.
+Cmd나 Windows 키를 중심으로 쌓아온 모든 근육 기억은 단 하나의 키, Super로 옮겨 간다. PC 키보드에 있는 바로 그 Windows 키이며, Fristad의 거의 모든 단축키의 기준점이다.
 
-Spotlight나 Raycast, 시작 메뉴를 떠올리는 반사 행동은 `Super + Space`가 된다. 그러면 앱을 실행하고, 설정을 바꾸고, 소프트웨어를 설치하고, 화면을 캡처하는 등 거의 모든 일을 하는 Omarchy 메뉴가 열린다. 입력을 시작하면 필터링된다. `Super + Alt + Space`는 Launchpad처럼 모든 앱을 하나의 격자로 보여준다. [탐색](04-navigation.md)을 보라.
+Spotlight나 Raycast, 시작 메뉴를 떠올리는 반사 행동은 `Super + Space`가 된다. 그러면 앱을 실행하고, 설정을 바꾸고, 소프트웨어를 설치하고, 화면을 캡처하는 등 거의 모든 일을 하는 Fristad 메뉴가 열린다. 입력을 시작하면 필터링된다. `Super + Alt + Space`는 Launchpad처럼 모든 앱을 하나의 격자로 보여준다. [탐색](04-navigation.md)을 보라.
 
 ### 바탕화면 아이콘이 없고, 독은 방해하지 않는다
 
@@ -22,20 +22,20 @@ Spotlight나 Raycast, 시작 메뉴를 떠올리는 반사 행동은 `Super + Sp
 
 ### 복사하고 붙여넣기가 그냥 된다
 
-Mac에서는 어디서나 Cmd + C를 썼다. Windows에서는 어디서나 Ctrl + C를 썼다. 단, 터미널에서는 프로그램이 종료된다는 점만 빼고. Omarchy는 `Super + C`, `Super + X`, `Super + V`를 제공하며, 터미널을 포함해 어디서나 작동한다. 셸을 위해 별도의 반사 행동을 배울 필요가 없다.
+Mac에서는 어디서나 Cmd + C를 썼다. Windows에서는 어디서나 Ctrl + C를 썼다. 단, 터미널에서는 프로그램이 종료된다는 점만 빼고. Fristad는 `Super + C`, `Super + X`, `Super + V`를 제공하며, 터미널을 포함해 어디서나 작동한다. 셸을 위해 별도의 반사 행동을 배울 필요가 없다.
 
 Windows 사용자 여러분, Win + V 클립보드 기록은 `Super + Ctrl + V`에 있으며, 텍스트뿐 아니라 이미지도 보관한다. [통합 클립보드와 기록](08-unified-clipboard-history.md)을 보라.
 
 ### 번역 표
 
-| 당신이 찾게 되는 것 | Omarchy에서는 |
+| 당신이 찾게 되는 것 | Fristad에서는 |
 | ------------- | ---------- |
-| Spotlight / Raycast / 시작 메뉴 | `Super + Space` — Omarchy 메뉴 |
+| Spotlight / Raycast / 시작 메뉴 | `Super + Space` — Fristad 메뉴 |
 | AirDrop | LocalSend, `Super + Ctrl + S` 사용 — [GUI](22-guis.md) 참조 |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` 또는 `Print Screen` — [스크린샷과 녹화](12-screenshots-recording.md) 참조 |
 | Notification Center | `Super + Shift + Alt + ,`의 알림 기록 |
 | Time Machine (시스템용) | 모든 업데이트 시 자동 [시스템 스냅샷](47-system-snapshots.md) |
-| App Store / 설치 프로그램 다운로드 | 메뉴의 _Install_, 또는 `omarchy pkg add` — [기타 패키지](29-other-packages.md) 참조 |
+| App Store / 설치 프로그램 다운로드 | 메뉴의 _Install_, 또는 `fristad pkg add` — [기타 패키지](29-other-packages.md) 참조 |
 | 시스템 설정 / 제어판 | 일반 설정 파일을 편집하는 메뉴의 _Setup_ — [dotfiles](31-dotfiles.md) 참조 |
 | Finder / 파일 탐색기 | Files, `Super + Shift + F` — [GUI](22-guis.md) 참조 |
 | Safari / Edge | `Super + Shift + Return`의 Google Chrome; _Setup > Defaults > Browser_에서 다른 것을 선택 — [브라우저](23-browsers.md) 참조 |
@@ -46,7 +46,7 @@ Windows 사용자 여러분, Win + V 클립보드 기록은 `Super + Ctrl + V`�
 
 많은 설정이 클릭하며 돌아다니는 패널이 아니라, 당신이 편집하는 텍스트 파일에 있다. 모든 조정을 눈으로 확인하고, 다음 컴퓨터에 복사하고, 버전 관리에 넣을 수 있다는 사실을 깨닫기 전까지는 원시적으로 들린다. _Setup_ 메뉴는 당신을 곧바로 올바른 파일로 데려가며, 작업을 마치면 재시작이 필요한 것은 무엇이든 재시작한다.
 
-업데이트는 먼저 스냅샷을 만든 뒤 Omarchy 자체와 시스템의 모든 패키지를 업데이트하는 단 하나의 명령, _Update > Omarchy_로 이뤄진다. 앱마다 제멋대로 당신을 귀찮게 하는 업데이터는 없다. [업데이트](30-updates.md)를 보라.
+업데이트는 먼저 스냅샷을 만든 뒤 Fristad 자체와 시스템의 모든 패키지를 업데이트하는 단 하나의 명령, _Update > Fristad_로 이뤄진다. 앱마다 제멋대로 당신을 귀찮게 하는 업데이터는 없다. [업데이트](30-updates.md)를 보라.
 
 소프트웨어는 다운로드한 설치 프로그램이 아니라 패키지 관리자에서 온다.
 
@@ -54,7 +54,7 @@ Windows 사용자 여러분, Win + V 클립보드 기록은 `Super + Ctrl + V`�
 
 ### Mac 하드웨어에서
 
-Omarchy는 Intel Mac에서, 그리고 Omarchy for Apple Silicon을 사용하면 M1, M2, M3 Mac에서도 잘 실행된다. [Mac 지원](44-mac-support.md)을 보라. 키보드도 친절하다. Omarchy는 아무것도 다시 매핑하지 않으며, Linux는 Command 키를 Super로 취급하므로 Super가 Cmd가 늘 있던 바로 그 자리에 있다. 엄지손가락은 변화를 눈치채지 못할 것이다.
+Fristad는 Intel Mac에서, 그리고 Fristad for Apple Silicon을 사용하면 M1, M2, M3 Mac에서도 잘 실행된다. [Mac 지원](44-mac-support.md)을 보라. 키보드도 친절하다. Fristad는 아무것도 다시 매핑하지 않으며, Linux는 Command 키를 Super로 취급하므로 Super가 Cmd가 늘 있던 바로 그 자리에 있다. 엄지손가락은 변화를 눈치채지 못할 것이다.
 
 ### 2주를 줘보라
 

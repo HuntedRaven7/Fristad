@@ -8,7 +8,7 @@ Fiecare tastă rapidă stă pe un plan, stabilit de modificatorii ei, și fiecar
 
 | Plan | Ce se află acolo | Exemple |
 | --- | --- | --- |
-| `Super + key` | Sistemul: ferestre, spații de lucru, aspecte și meniuri principale | `Super + Space` meniul Omarchy, `Super + W` închide fereastra, `Super + F` ecran complet |
+| `Super + key` | Sistemul: ferestre, spații de lucru, aspecte și meniuri principale | `Super + Space` meniul Fristad, `Super + W` închide fereastra, `Super + F` ecran complet |
 | `Super + Shift + key` | Aplicații | `Super + Shift + B` browser, `Super + Shift + E` email, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Panouri și meniuri de sistem | `Super + Ctrl + A` audio, `Super + Ctrl + N` rețea, `Super + Ctrl + C` meniul de captură |
 | `Super + Ctrl + Alt + key` | Acțiuni rapide și notificări | `Super + Ctrl + Alt + T` afișează ora, `Super + Ctrl + Alt + B` baterie, `Super + Ctrl + Alt + C` captură de ecran |
@@ -34,7 +34,7 @@ Dacă o combinație implicită nu ți se potrivește (să zicem că vrei `Super 
 
 | Tastă rapidă                  | Funcție              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Meniul Omarchy (aplicații și orice altceva)    |
+| `Super + Space`           | Meniul Fristad (aplicații și orice altceva)    |
 | `Super + Alt + Space` | Grila de aplicații |
 | `Super + Escape` | Meniu de sistem (suspendare, repornire etc.)  |
 | `Super + Ctrl + L` | Blochează computerul |
@@ -121,7 +121,7 @@ Redimensionarea folosește cele două taste din dreapta lui 0, orice ar fi tipă
 | `Super + Ctrl + .` | Transcodează media |
 | `Super + Shift + Ctrl + A` | Pornește agentul tău implicit |
 | `Power` key | Meniu de sistem |
-| `Super + Shift + Copilot` key | Meniul Omarchy |
+| `Super + Shift + Copilot` key | Meniul Fristad |
 
 ## Ajustări
 
@@ -187,7 +187,7 @@ Schimbă/adaugă combinații în `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Lipește    |
 | `Super + Ctrl + V`           | Manager de clipboard    |
 
-De obicei, pe Linux, ai nevoie de `Ctrl + Shift + C/V` ca să copiezi'n'lipești în terminal și de `Ctrl + C/V` ca să faci asta peste tot altundeva. Aceste taste rapide unificate pentru clipboard din Omarchy funcționează peste tot.
+De obicei, pe Linux, ai nevoie de `Ctrl + Shift + C/V` ca să copiezi'n'lipești în terminal și de `Ctrl + C/V` ca să faci asta peste tot altundeva. Aceste taste rapide unificate pentru clipboard din Fristad funcționează peste tot.
 
 ## Captură
 
@@ -209,7 +209,7 @@ De obicei, pe Linux, ai nevoie de `Ctrl + Shift + C/V` ca să copiezi'n'lipești
 
 La înregistrările ecranului, tasta rapidă întreabă mai întâi ce sunet vrei, apoi începe înregistrarea. Apas-o din nou pentru a opri. Vezi [capturi de ecran și înregistrare](12-screenshots-recording.md) pentru detalii.
 
-Toate opțiunile de captură sunt accesibile și sub _Trigger > Capture_ în meniul Omarchy (`Super + Space`).
+Toate opțiunile de captură sunt accesibile și sub _Trigger > Capture_ în meniul Fristad (`Super + Space`).
 
 ## Notificări
 
@@ -231,9 +231,9 @@ Toate opțiunile de captură sunt accesibile și sub _Trigger > Capture_ în men
 | `Super + Backspace` | Comută transparența unei ferestre |
 | `Super + Ctrl + Backspace` | Comută raportul pătrat pentru o singură fereastră |
 
-Imaginile suplimentare de fundal se află în `~/.config/omarchy/backgrounds/<theme name>`. Disponibile și prin _Install > Style > Background_ în meniul Omarchy.
+Imaginile suplimentare de fundal se află în `~/.config/fristad/backgrounds/<theme name>`. Disponibile și prin _Install > Style > Background_ în meniul Fristad.
 
-Toate opțiunile de stil sunt accesibile și sub _Appearance_ în meniul Omarchy (`Super + Space`).
+Toate opțiunile de stil sunt accesibile și sub _Appearance_ în meniul Fristad (`Super + Space`).
 
 ## Comutatoare
 
@@ -334,7 +334,7 @@ Aceste funcții trebuie rulate în interiorul unei sesiuni Tmux.
 
 ## Terminalul Ghostty
 
-Terminalul Ghostty este instalat folosind _Install > Terminal_ din meniul Omarchy.
+Terminalul Ghostty este instalat folosind _Install > Terminal_ din meniul Fristad.
 
 | Tastă rapidă                  | Funcție              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Poți folosi `Super + Ctrl + E` pentru a afișa un selector complet de emoji car
 | `Shift + CapsLock Space N` | Numele tău (așa cum a fost introdus la configurare)  |
 | `Shift + CapsLock Space E` | Emailul tău (așa cum a fost introdus la configurare)  |
 
-Poți adăuga mai multe proprii editând `~/.XCompose`, apoi rulând `omarchy restart xcompose` în terminal pentru ca modificările să fie preluate.
+Poți adăuga mai multe proprii editând `~/.XCompose`, apoi rulând `fristad restart xcompose` în terminal pentru ca modificările să fie preluate.

@@ -1,10 +1,10 @@
 # Mac-ni qo'llab-quvvatlash
 
-## Apple Silicon uchun Omarchy
+## Apple Silicon uchun Fristad
 
-Apple Silicon uchun Omarchy — bu Omarchy 4.5 bilan birinchi marta chiqarilgan rasmiy Omacom yechimi. U macOS yoniga o'rnatiladi va Mac ishga tushganda ikkalasidan birini tanlaysiz.
+Apple Silicon uchun Fristad — bu Fristad 4.5 bilan birinchi marta chiqarilgan rasmiy Omacom yechimi. U macOS yoniga o'rnatiladi va Mac ishga tushganda ikkalasidan birini tanlaysiz.
 
-Omarchy Mac haqida bildirishnoma oldingizmi? [Omarchy Mac-dan o'tish](#coming-from-omarchy-mac) bo'limiga o'ting.
+Fristad Mac haqida bildirishnoma oldingizmi? [Fristad Mac-dan o'tish](#coming-from-fristad-mac) bo'limiga o'ting.
 
 U quyidagi Mac-larda ishlaydi:
 
@@ -20,57 +20,57 @@ U quyidagi Mac-larda ishlaydi:
 
 M4 va undan yangi Mac-lar hali qo'llab-quvvatlanmaydi. M4 qo'llab-quvvatlovi edge kanalida sinovdan o'tkazilmoqda va keyingi navbatda keladi. O'rnatuvchi biror narsani o'zgartirishdan oldin Mac-ingizni tekshiradi.
 
-Har qanday Apple Silicon Mac-da, jumladan M4 va undan yangilarida ham, Omarchy-ni [Try Omarchy](https://github.com/omacom/try-omarchy) yordamida virtual mashinada ishga tushirishingiz mumkin.
+Har qanday Apple Silicon Mac-da, jumladan M4 va undan yangilarida ham, Fristad-ni [Try Fristad](https://github.com/omacom/try-fristad) yordamida virtual mashinada ishga tushirishingiz mumkin.
 
 ### Sizga nima kerak bo'ladi
 
 - macOS 15 Sequoia yoki undan yangiroq versiya va administrator hisobi
-- Omarchy uchun bo'sh disk maydoni. O'rnatuvchi o'lcham taklif qiladi va uni o'zgartirishga imkon beradi.
+- Fristad uchun bo'sh disk maydoni. O'rnatuvchi o'lcham taklif qiladi va uni o'zgartirishga imkon beradi.
 - Mac-ingizning zaxira nusxasi, quvvat va internet aloqasi. O'rnatish bir necha gigabayt yuklab oladi.
 
 ### O'rnatish
 
-Siz macOS-dan o'rnatasiz. Omarchy Installer-ni [Homebrew](https://brew.sh) yordamida o'rnating:
+Siz macOS-dan o'rnatasiz. Fristad Installer-ni [Homebrew](https://brew.sh) yordamida o'rnating:
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Yoki Omarchy Installer-ni [omarchy.org](https://omarchy.org/#install) saytidan yuklab olib, uni oching.
+Yoki Fristad Installer-ni [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) saytidan yuklab olib, uni oching.
 
-O'rnatuvchi Mac-ingizni tekshiradi, sizga rejani ko'rsatadi va macOS bo'limini kichraytirish orqali Omarchy uchun joy ochadi. macOS diskda qoladi va USB disk kerak emas. Birinchi bosqich tugagach, u macOS Recovery-da sozlashni yakunlash bo'yicha sizga yo'l-yo'riq beradi: o'chiring, "Loading startup options" yozuvi paydo bo'lguncha quvvat tugmasini bosib turing, Omarchy-ni tanlang va bosqichlarni bajaring.
+O'rnatuvchi Mac-ingizni tekshiradi, sizga rejani ko'rsatadi va macOS bo'limini kichraytirish orqali Fristad uchun joy ochadi. macOS diskda qoladi va USB disk kerak emas. Birinchi bosqich tugagach, u macOS Recovery-da sozlashni yakunlash bo'yicha sizga yo'l-yo'riq beradi: o'chiring, "Loading startup options" yozuvi paydo bo'lguncha quvvat tugmasini bosib turing, Fristad-ni tanlang va bosqichlarni bajaring.
 
-Birinchi ishga tushirishda Omarchy o'z diskini shifrlaydigan parol so'raydi. Tiklash kaliti yo'q: parolni unutsangiz, Omarchy fayllaringizni tiklab bo'lmaydi.
+Birinchi ishga tushirishda Fristad o'z diskini shifrlaydigan parol so'raydi. Tiklash kaliti yo'q: parolni unutsangiz, Fristad fayllaringizni tiklab bo'lmaydi.
 
-Keyinchalik Omarchy va macOS o'rtasida almashish uchun o'chiring, so'ng ishga tushirish variantlari paydo bo'lguncha quvvat tugmasini bosib turing va ulardan birini tanlang.
+Keyinchalik Fristad va macOS o'rtasida almashish uchun o'chiring, so'ng ishga tushirish variantlari paydo bo'lguncha quvvat tugmasini bosib turing va ulardan birini tanlang.
 
-### Omarchy Mac-dan o'tish
+### Fristad Mac-dan o'tish
 
-Omarchy Mac endi Apple Silicon uchun Omarchy tarkibiga kirdi va uni ishlatgan har bir Mac qo'llab-quvvatlanadi. Joriy o'rnatishingiz ishlashda davom etadi va uning tizim paketlari hamon yangilanadi, lekin u boshqa Omarchy yangilanishlarini olmaydi. Hech qanday muddat yo'q va joyida yangilash ham yo'q: siz zaxira nusxa yaratasiz, eski o'rnatishni olib tashlaysiz, yangidan o'rnatasiz va tiklaysiz. 2 dan 5 gacha bo'lgan bosqichlar macOS-da bajariladi, shuning uchun qayta ishga tushirishdan oldin ushbu sahifani telefoningizda oching.
+Fristad Mac endi Apple Silicon uchun Fristad tarkibiga kirdi va uni ishlatgan har bir Mac qo'llab-quvvatlanadi. Joriy o'rnatishingiz ishlashda davom etadi va uning tizim paketlari hamon yangilanadi, lekin u boshqa Fristad yangilanishlarini olmaydi. Hech qanday muddat yo'q va joyida yangilash ham yo'q: siz zaxira nusxa yaratasiz, eski o'rnatishni olib tashlaysiz, yangidan o'rnatasiz va tiklaysiz. 2 dan 5 gacha bo'lgan bosqichlar macOS-da bajariladi, shuning uchun qayta ishga tushirishdan oldin ushbu sahifani telefoningizda oching.
 
-1. **Omarchy-dan, Mac-dan tashqariga zaxira nusxa yarating.** Eski o'rnatishni olib tashlash uni o'chirib yuboradi va macOS Omarchy diskini o'qiy olmaydi. Uy papkangizni tashqi diskka yoki boshqa kompyuterga nusxalang, jumladan SSH va GPG kalitlarini, brauzer profillarini va yuborilmagan ishlarni ham. Paketlar ro'yxatingizni `pacman -Qqe > ~/packages.txt` bilan saqlang. macOS-ning ham zaxira nusxasini yarating, chunki olib tashlash ham, o'rnatish ham uning diskini qayta o'lchamlaydi.
+1. **Fristad-dan, Mac-dan tashqariga zaxira nusxa yarating.** Eski o'rnatishni olib tashlash uni o'chirib yuboradi va macOS Fristad diskini o'qiy olmaydi. Uy papkangizni tashqi diskka yoki boshqa kompyuterga nusxalang, jumladan SSH va GPG kalitlarini, brauzer profillarini va yuborilmagan ishlarni ham. Paketlar ro'yxatingizni `pacman -Qqe > ~/packages.txt` bilan saqlang. macOS-ning ham zaxira nusxasini yarating, chunki olib tashlash ham, o'rnatish ham uning diskini qayta o'lchamlaydi.
 2. **Mac-ingizni macOS-da ishga tushiring.** O'chiring, ishga tushirish variantlari paydo bo'lguncha quvvat tugmasini bosib turing va macOS-ni tanlang.
-3. [O'rnatish](#installing) bo'limida ko'rsatilganidek **Omarchy Installer-ni o'rnating**.
-4. **Eski o'rnatishni olib tashlang.** Omarchy Installer-ni oching va Installation > Remove Omarchy-ni tanlang. U nimani o'chirishini ko'rsatadi va bo'sh joyni macOS-ga qaytaradi. Agar u o'rnatishingizni tanimasa, diskni o'zgartirmasdan to'xtaydi. Bo'limlarni qo'lda o'chirish macOS-ni o'chirib yuborishi mumkin, shuning uchun buni qilish o'rniga [Discord](https://discord.gg/tXFUdasqhY) da yordam so'rang.
-5. O'rnatuvchi bilan **Apple Silicon uchun Omarchy-ni o'rnating**.
+3. [O'rnatish](#installing) bo'limida ko'rsatilganidek **Fristad Installer-ni o'rnating**.
+4. **Eski o'rnatishni olib tashlang.** Fristad Installer-ni oching va Installation > Remove Fristad-ni tanlang. U nimani o'chirishini ko'rsatadi va bo'sh joyni macOS-ga qaytaradi. Agar u o'rnatishingizni tanimasa, diskni o'zgartirmasdan to'xtaydi. Bo'limlarni qo'lda o'chirish macOS-ni o'chirib yuborishi mumkin, shuning uchun buni qilish o'rniga [Discord](https://github.com/HuntedRaven7/Fristad/discussions) da yordam so'rang.
+5. O'rnatuvchi bilan **Apple Silicon uchun Fristad-ni o'rnating**.
 6. **Fayllaringizni tiklang.** Barcha `~/.config` ni yangi standart sozlamalar ustiga nusxalash o'rniga sozlamalaringizni birma-bir qaytarib keling, chunki eski sozlamalar ularning ustidan yozishi mumkin.
 
 ### Bilish foydali
 
 - M1 va M2 MacBook-larda uyqudan uyg'onish uchun qopqoqni oching yoki quvvat tugmasini bosing.
-- Savollar yoki muammolar: bizning [Discord](https://discord.gg/tXFUdasqhY) imizda so'rang.
+- Savollar yoki muammolar: bizning [Discord](https://github.com/HuntedRaven7/Fristad/discussions) imizda so'rang.
 
-[O'rnatuvchining README](https://github.com/omacom/omarchy-mac-installer#readme) si chiqarish kanallari, o'rnatuvchini yangilash va Omarchy-ni olib tashlashni qamrab oladi.
+[O'rnatuvchining README](https://github.com/HuntedRaven7/fristad-mac-installer#readme) si chiqarish kanallari, o'rnatuvchini yangilash va Fristad-ni olib tashlashni qamrab oladi.
 
 ## Intel Mac-lar
 
-Oddiy testda biz 2019-yilgi MacBook Pro-ga shunchaki Omarchy o'rnatish orqali 36% unumdorlik o'sishiga erisha oldik.
+Oddiy testda biz 2019-yilgi MacBook Pro-ga shunchaki Fristad o'rnatish orqali 36% unumdorlik o'sishiga erisha oldik.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Mac-ga Omarchy o'rnatish
+### Mac-ga Fristad o'rnatish
 
-Omarchy hozirda o'rnatilgan **yagona** OS bo'lishnigina qo'llab-quvvatlaydi. O'rnatish davomida disk tozalanadi va MacOS endi ishga tushirib bo'lmaydigan holga keladi.
+Fristad hozirda o'rnatilgan **yagona** OS bo'lishnigina qo'llab-quvvatlaydi. O'rnatish davomida disk tozalanadi va MacOS endi ishga tushirib bo'lmaydigan holga keladi.
 
 Xohlasangiz, uni keyinroq ham Internet Recovery orqali tiklashingiz mumkin.
 
@@ -99,13 +99,13 @@ O'rnatuvchi Mac uskunasini aniqlaydi va kerakli tuzatishlarni avtomatik qo'llayd
 
 ### Ma'lum cheklovlar
 
-Hamjamiyat a'zolari ushbu qiyinchiliklarga yechimlar ustida doimiy ishlamoqda, shuning uchun agar bular siz uchun muammo bo'lsa, bizning [Discord](https://discord.gg/tXFUdasqhY) imizdagi #omarchy-on-other kanaliga qo'shiling va ularni hal qilishning dolzarb usullari bor-yo'qligini ko'ring.
+Hamjamiyat a'zolari ushbu qiyinchiliklarga yechimlar ustida doimiy ishlamoqda, shuning uchun agar bular siz uchun muammo bo'lsa, bizning [Discord](https://github.com/HuntedRaven7/Fristad/discussions) imizdagi #fristad-on-other kanaliga qo'shiling va ularni hal qilishning dolzarb usullari bor-yo'qligini ko'ring.
 
 #### FaceTime HD kamerasi
 
 Kamera drayveri Mac gibernatsiyaga o'tganda yuklangan bo'lsa mashinani osib qo'yadi, shuning uchun u avval tushiriladi. Ilova kamera ochiq holda turganda uni tushirib bo'lmaydi, shuning uchun gibernatsiya ilova nomi ko'rsatilgan bildirishnoma bilan bekor qilinadi: uni yoping va yana gibernatsiyaga o'tkazing. Bunga batareya kritik darajada bo'lganda avtomatik gibernatsiyaga o'tish va suspend-then-hibernate ham kiradi, u esa suspend-dan oldin rad etiladi. Oddiy suspend kamera ochiq bo'lganda drayverning o'zi tomonidan bildirishnomasiz rad etiladi.
 
-Kameraning proshivkasi Apple-dan yuklab olinadi, shuning uchun kamera faqat Mac onlayn bo'lgandan keyingina ishlaydi. Yuklab olish ishga tushirishda boshlanadi va muammo tarmoqda bo'lsa, har 15 daqiqada qayta uriniladi; agar Apple fayli o'zgargan bo'lsa, u to'xtaydi va Omarchy yangilanishini kutadi. Agar kamera ko'rinmasa, `journalctl -u facetimehd-firmware-fetcher` nima uchunligini aytadi, `sudo systemctl restart facetimehd-firmware-fetcher` yana urinib ko'radi va agar yuklab olish tugagan bo'lsa-yu, lekin kamera hamon bo'lmasa, qayta ishga tushirish drayverni yuklaydi.
+Kameraning proshivkasi Apple-dan yuklab olinadi, shuning uchun kamera faqat Mac onlayn bo'lgandan keyingina ishlaydi. Yuklab olish ishga tushirishda boshlanadi va muammo tarmoqda bo'lsa, har 15 daqiqada qayta uriniladi; agar Apple fayli o'zgargan bo'lsa, u to'xtaydi va Fristad yangilanishini kutadi. Agar kamera ko'rinmasa, `journalctl -u facetimehd-firmware-fetcher` nima uchunligini aytadi, `sudo systemctl restart facetimehd-firmware-fetcher` yana urinib ko'radi va agar yuklab olish tugagan bo'lsa-yu, lekin kamera hamon bo'lmasa, qayta ishga tushirish drayverni yuklaydi.
 
 #### T1 chipiga ega qurilmalar
 
@@ -150,4 +150,4 @@ Ushbu modellarda o'rnatuvchi avtomatik ravishda tuzatilgan `linux-t2` yadrosini,
 - Yorqinlik boshqaruvi hech qanday ta'sir ko'rsatmaydi
 - Uyqu mashinani osib qo'yadi; uni faqat quvvatni o'chirib-yoqish tiklaydi
 
-Ushbu model uchun hamjamiyat patcheri displey, ovoz va yorqinlikni tuzatadi: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Ushbu model uchun hamjamiyat patcheri displey, ovoz va yorqinlikni tuzatadi: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

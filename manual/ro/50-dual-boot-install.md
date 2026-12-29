@@ -1,6 +1,6 @@
 # Instalare dual boot
 
-Poți instala Omarchy pe o singură partiție alături de Windows sau de alte instalări.
+Poți instala Fristad pe o singură partiție alături de Windows sau de alte instalări.
 
 Această metodă de instalare include în continuare criptarea LUKS pentru partiție în mod implicit, așa că, în practică, nu este cu nimic diferită de instalarea pe întregul disc și pur și simplu necesită spațiu liber disponibil pe disc.
 
@@ -14,17 +14,17 @@ Dacă Windows folosește BitLocker, [dezactivează-l](#bitlocker) mai întâi. A
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Introdu cantitatea cu care dorești să micșorezi volumul. Reține că aceasta va fi dimensiunea viitoarei tale instalări Omarchy, inclusiv partiția de boot.
+ Introdu cantitatea cu care dorești să micșorezi volumul. Reține că aceasta va fi dimensiunea viitoarei tale instalări Fristad, inclusiv partiția de boot.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Când ai terminat, ar trebui să vezi ceva asemănător, unde secțiunea de 50GB este locul în care vom instala Omarchy în acest exemplu.
+Când ai terminat, ar trebui să vezi ceva asemănător, unde secțiunea de 50GB este locul în care vom instala Fristad în acest exemplu.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Instalarea Omarchy
+## Instalarea Fristad
 
-Procesul de instalare Omarchy este, în practică, același ca în mod normal. După ce îți selectezi discul, ți se va oferi opțiunea **Instalare în spațiul liber**. Selectează acea opțiune pentru a preveni ștergerea întregului disc.
+Procesul de instalare Fristad este, în practică, același ca în mod normal. După ce îți selectezi discul, ți se va oferi opțiunea **Instalare în spațiul liber**. Selectează acea opțiune pentru a preveni ștergerea întregului disc.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Confirmă că totul arată bine și așteaptă să se termine instalarea ca în 
 
 ## Alegerea sistemului de operare la pornire
 
-Rulează `omarchy-boot-backend` ca să vezi ce meniu de pornire ai:
+Rulează `fristad-boot-backend` ca să vezi ce meniu de pornire ai:
 
 - **`systemd-boot`:** Windows apare singur în meniu. Dacă meniul nu apare, ține apăsat `Space` în timp ce computerul pornește. Dacă Windows nu este în listă, alege în schimb Windows Boot Manager din meniul de pornire propriu al computerului tău.
 - **`limine`:** Rulează `limine-scan` ca să adaugi Windows în meniu. Apasă orice tastă imediat ce pornește Limine ca să deschizi meniul.
@@ -48,4 +48,4 @@ Dacă reactivezi BitLocker mai târziu, [suspendă-l](48-security.md#windows-and
 
 ## Reinstalarea Windows
 
-Dacă acest computer a fost livrat cu Windows, cheia lui de produs este stocată în firmware. Rulează `omarchy windows key` ca să o afișezi, pentru a putea activa din nou Windows dacă îl reinstalezi vreodată pe această mașină.
+Dacă acest computer a fost livrat cu Windows, cheia lui de produs este stocată în firmware. Rulează `fristad windows key` ca să o afișezi, pentru a putea activa din nou Windows dacă îl reinstalezi vreodată pe această mașină.

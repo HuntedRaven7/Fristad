@@ -2,7 +2,7 @@
 
 ## Alternativní editory
 
-Omarchy se u nových instalací dodává s Plain jako výchozím editorem a s předinstalovaným [Neovim](https://neovim.io/), ale pokud byste chtěli něco trochu mainstreamovějšího a povědomějšího, můžete spustit Omarchy Menu (`Super + Space`) a podívat se na možnosti v nabídce _Install > Editor_. Najdete tam uvedené VSCode, Grok Build (dříve Cursor), Zed, Sublime Text, Helix, Vim a Emacs. Pokud nenajdete, co hledáte, podívejte se do _Install > Package_ a zjistěte, jestli to není v nějakém balíčku Arch (a pokud ne, zkuste _Install > AUR_ a zkontrolujte AUR).
+Fristad se u nových instalací dodává s Plain jako výchozím editorem a s předinstalovaným [Neovim](https://neovim.io/), ale pokud byste chtěli něco trochu mainstreamovějšího a povědomějšího, můžete spustit Fristad Menu (`Super + Space`) a podívat se na možnosti v nabídce _Install > Editor_. Najdete tam uvedené VSCode, Grok Build (dříve Cursor), Zed, Sublime Text, Helix, Vim a Emacs. Pokud nenajdete, co hledáte, podívejte se do _Install > Package_ a zjistěte, jestli to není v nějakém balíčku Arch (a pokud ne, zkuste _Install > AUR_ a zkontrolujte AUR).
 
 Původní editor `vi` je také k dispozici hned po vybalení. Soubor v terminálu upravíte spuštěním `vi filename`.
 
@@ -12,7 +12,7 @@ Celosystémový výchozí editor můžete nastavit v nabídce `Setup > Defaults 
 
 ## Prostředí
 
-Omarchy podporuje nastavení celé řady vývojových prostředí prostřednictvím sekce _Install > Development_ v Omarchy Menu (`Super + Space`). Samozřejmě tam najdete _Ruby on Rails_, ale také všechny tři hlavní běhová prostředí pro JavaScript (Node.js, Bun, Deno) a také oblíbené PHP frameworky jako Laravel a Symfony. Jo, a je tam také Go, Rust, Python, Java, Elixir (s Phoenix), .NET, OCaml, Zig, Clojure a Scala. Je to opravdu široký výběr!
+Fristad podporuje nastavení celé řady vývojových prostředí prostřednictvím sekce _Install > Development_ v Fristad Menu (`Super + Space`). Samozřejmě tam najdete _Ruby on Rails_, ale také všechny tři hlavní běhová prostředí pro JavaScript (Node.js, Bun, Deno) a také oblíbené PHP frameworky jako Laravel a Symfony. Jo, a je tam také Go, Rust, Python, Java, Elixir (s Phoenix), .NET, OCaml, Zig, Clojure a Scala. Je to opravdu široký výběr!
 
 Většinu těchto prostředí spravuje [Mise](https://mise.jdx.dev/). Je to nástroj, který vám umožňuje nainstalovat a spouštět více verzí programovacího jazyka na stejném počítači. Je jako rbenv nebo rvm pro Ruby nebo virtualenv pro Python, ale funguje pro celou řadu různých prostředí.
 
@@ -20,17 +20,17 @@ Chcete-li si nainstalovat například Ruby, spustíte `mise use -g ruby`, čím�
 
 ## Předinstalované nástroje CLI
 
-`uv`, Node.js a `playwright-cli` (aby agenti mohli ovládat prohlížeč pomocí nainstalovaného Chrome) jsou nainstalovány jako balíčky a `omarchy update` je udržuje aktuální spolu se zbytkem systému. [Hunk](https://github.com/modem-dev/hunk) a CLI pro GitHub, Basecamp, Cloudflare a HEY máte na dosah jednoho výběru v nabídce _Install > CLI_ a [programovací agenty](17-ai.md) v nabídce _Install > AI > CLI_.
+`uv`, Node.js a `playwright-cli` (aby agenti mohli ovládat prohlížeč pomocí nainstalovaného Chrome) jsou nainstalovány jako balíčky a `fristad update` je udržuje aktuální spolu se zbytkem systému. [Hunk](https://github.com/modem-dev/hunk) a CLI pro GitHub, Basecamp, Cloudflare a HEY máte na dosah jednoho výběru v nabídce _Install > CLI_ a [programovací agenty](17-ai.md) v nabídce _Install > AI > CLI_.
 
-mise spravuje pouze běhová prostředí, která si nastavíte z nabídky _Install > Development_; Omarchy přes ni sama od sebe nic neinstaluje. Spusťte `omarchy update`, abyste je aktualizovali společně se zbytkem Omarchy; alias `mup` aktualizuje pouze nástroje spravované přes mise. Chcete-li do své vlastní konfigurace přidat další nástroj, použijte `mise use -g <tool>`.
+mise spravuje pouze běhová prostředí, která si nastavíte z nabídky _Install > Development_; Fristad přes ni sama od sebe nic neinstaluje. Spusťte `fristad update`, abyste je aktualizovali společně se zbytkem Fristad; alias `mup` aktualizuje pouze nástroje spravované přes mise. Chcete-li do své vlastní konfigurace přidat další nástroj, použijte `mise use -g <tool>`.
 
 ## Docker
 
-[Docker](https://www.docker.com/) sotva potřebuje představovat. Umožňuje vám spouštět izolované kontejnery a Omarchy nainstaluje vše potřebné k jeho bezproblémovému provozu, včetně samotného Dockeru a [Docker Compose](https://docs.docker.com/compose/).
+[Docker](https://www.docker.com/) sotva potřebuje představovat. Umožňuje vám spouštět izolované kontejnery a Fristad nainstaluje vše potřebné k jeho bezproblémovému provozu, včetně samotného Dockeru a [Docker Compose](https://docs.docker.com/compose/).
 
-Ve výchozím nastavení váš uživatel *není* ve skupině `docker`. Tato skupina je v podstatě root bez hesla — cokoli v ní může spustit `docker run -v /:/host` a převzít kontrolu nad počítačem — takže jediný podvodný skript nebo závislost běžící pod vaším účtem by jinak byly od roota vzdálené jen jeden příkaz. Na příkazové řádce proto spouštíte Docker pomocí `sudo` (`sudo docker ps`, `sudo docker compose up`) a grafické nástroje, které komunikují s démonem — VM s Windows — si vyžádají autorizaci, když ji potřebují. Pokud chcete zpět pohodlí nastavení bez skupiny a chápete kompromis, který to obnáší, aktivujte ho v nabídce **Setup > Security > Sudoless Docker** (nebo spusťte `omarchy-setup-security-sudoless-docker`), což vás po zobrazení varování přidá do skupiny `docker`; pak prosté `docker` a alias `d` opět fungují bez `sudo`.
+Ve výchozím nastavení váš uživatel *není* ve skupině `docker`. Tato skupina je v podstatě root bez hesla — cokoli v ní může spustit `docker run -v /:/host` a převzít kontrolu nad počítačem — takže jediný podvodný skript nebo závislost běžící pod vaším účtem by jinak byly od roota vzdálené jen jeden příkaz. Na příkazové řádce proto spouštíte Docker pomocí `sudo` (`sudo docker ps`, `sudo docker compose up`) a grafické nástroje, které komunikují s démonem — VM s Windows — si vyžádají autorizaci, když ji potřebují. Pokud chcete zpět pohodlí nastavení bez skupiny a chápete kompromis, který to obnáší, aktivujte ho v nabídce **Setup > Security > Sudoless Docker** (nebo spusťte `fristad-setup-security-sudoless-docker`), což vás po zobrazení varování přidá do skupiny `docker`; pak prosté `docker` a alias `d` opět fungují bez `sudo`.
 
-Běžné databáze pro lokální vývoj v Dockeru si můžete nastavit pomocí nabídky _Install > Development > Docker DB_ v nabídce Omarchy.
+Běžné databáze pro lokální vývoj v Dockeru si můžete nastavit pomocí nabídky _Install > Development > Docker DB_ v nabídce Fristad.
 
 ## GitHub CLI
 

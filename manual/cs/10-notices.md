@@ -10,7 +10,7 @@ Karty nabízejí to, co nesou: _Zkopírovat kód_ u ověřovacích kódů (uchov
 
 `Super + ,` zavře nejnovější notifikaci, nebo otevře to, na co ukazuje, když to nabízí, `Super + Alt + ,` zavře pouze tu poslední, `Super + Shift + ,` zavře všechny a `Super + Shift + Alt + ,` otevře historii. Chcete-li je používat bez myši, stiskněte `Super + Ctrl + ,`. Vybere se nejnovější notifikace a její tlačítka se očíslují: stisknutím čísla jedno použijete, klávesou `Enter` na notifikaci kliknete, klávesami `↑` a `↓` se přesouváte mezi notifikacemi, klávesou `Delete` jednu zavřete a klávesou `Esc` klávesnici opět uvolníte. Po několika sekundách nečinnosti se uvolní i sama.
 
-Ztlumení notifikací je pozdrží, s výjimkou vlastních potvrzení Omarchy, nouzových upozornění a ověřovacích kódů, které jste si před chvílí vyžádali. Posledních několik jich vrátíte na obrazovku, ať už pozdržených, nebo ne, pomocí `Super + Shift + Alt + ,`. Historie se uchovává jeden den.
+Ztlumení notifikací je pozdrží, s výjimkou vlastních potvrzení Fristad, nouzových upozornění a ověřovacích kódů, které jste si před chvílí vyžádali. Posledních několik jich vrátíte na obrazovku, ať už pozdržených, nebo ne, pomocí `Super + Shift + Alt + ,`. Historie se uchovává jeden den.
 
 ## Oznámení klávesových zkratek
 
@@ -26,9 +26,9 @@ Ztlumení notifikací je pozdrží, s výjimkou vlastních potvrzení Omarchy, n
 
  ![notice-weather](images/notice-weather.webp)
 
-Poloha se zjišťuje z vaší IP adresy, což obvykle stačí, ale ne vždy. Můžete ji upřesnit pomocí `omarchy weather location --set Malibu`, nebo být přesní přidáním souřadnic: `omarchy weather location --set Malibu 34.0259,-118.7798`. Samotné spuštění `omarchy weather location` ukáže, kde si myslí, že jste, a `--clear` vrátí zpět automatické zjišťování.
+Poloha se zjišťuje z vaší IP adresy, což obvykle stačí, ale ne vždy. Můžete ji upřesnit pomocí `fristad weather location --set Malibu`, nebo být přesní přidáním souřadnic: `fristad weather location --set Malibu 34.0259,-118.7798`. Samotné spuštění `fristad weather location` ukáže, kde si myslí, že jste, a `--clear` vrátí zpět automatické zjišťování.
 
-Jednotky se řídí zemí připnutého místa, pokud je nějaká uložená, a výběr návrhu z vyhledávání vám jeho zemi uloží. Z CLI předejte dvoupísmenný kód: `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` ponechá Melbourne ve °C v relaci `en_US`, i když je wttr.in nedostupný. Bez uložené země se jednotky řídí zemí hlášenou službou wttr.in a poté národním prostředím relace.
+Jednotky se řídí zemí připnutého místa, pokud je nějaká uložená, a výběr návrhu z vyhledávání vám jeho zemi uloží. Z CLI předejte dvoupísmenný kód: `fristad weather location --set Melbourne -37.8136,144.9631 --country AU` ponechá Melbourne ve °C v relaci `en_US`, i když je wttr.in nedostupný. Bez uložené země se jednotky řídí zemí hlášenou službou wttr.in a poté národním prostředím relace.
 
 ### Baterie
 

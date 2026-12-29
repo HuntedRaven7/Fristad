@@ -1,12 +1,11 @@
 # Témata
 
-Omarchy přichází s dvaceti třemi krásnými tématy. Můžete mezi nimi vybírat přes _Vzhled > Téma_ v nabídce Omarchy Menu (`Super + Space`), nebo skočit rovnou do výběru témat pomocí `Super + Ctrl + T`.
+Fristad přichází s dvaceti třemi krásnými tématy. Můžete mezi nimi vybírat přes _Vzhled > Téma_ v nabídce Fristad Menu (`Super + Space`), nebo skočit rovnou do výběru témat pomocí `Super + Ctrl + T`.
 
-Každé téma upravuje vzhled plochy, terminálu, neovim, obrazovky aktivity (btop), vašeho prohlížeče (Chrome, Chromium, Edge nebo Brave) a celého shellu Omarchy: horní lišty, nabídky, oznámení, OSD a zamykací obrazovky. (U Obsidianu musíte téma Omarchy vybrat ručně přes _Vzhled > Témata_ přímo v aplikaci).
+Každé téma upravuje vzhled plochy, terminálu, neovim, obrazovky aktivity (btop), vašeho prohlížeče (Chrome, Chromium, Edge nebo Brave) a celého shellu Fristad: horní lišty, nabídky, oznámení, OSD a zamykací obrazovky. (U Obsidianu musíte téma Fristad vybrat ručně přes _Vzhled > Témata_ přímo v aplikaci).
 
 Témata mají sadu obrázků na pozadí, mezi kterými můžete vybírat pomocí `Super + Ctrl + W`.
 
-Další témata najdete na [stránce s dalšími tématy](https://omarchy.org/themes/), nebo si dokonce můžete [vytvořit vlastní téma](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Ikony ve spouštěči aplikací a v doku jsou vykreslené v barvách vašeho té
 - _Arcade_ kreslí tytéž aplikace jako 8bitový pixel art, jako by je kreslila stará herní konzole.
 - _Original_ zobrazuje každou aplikaci s ikonou, kterou jí dal její tvůrce.
 
-Sadu ikon, kterou vytvořil někdo jiný, můžete nainstalovat přes _Instalace > Styl > Ikony_ (nebo příkazem `omarchy icons install <git url>`) a opět ji odebrat pod _Odebrat > Ikony_. _Aktualizace > Další ikony_ stáhne nejnovější verzi sad, které máte nainstalované.
+Sadu ikon, kterou vytvořil někdo jiný, můžete nainstalovat přes _Instalace > Styl > Ikony_ (nebo příkazem `fristad icons install <git url>`) a opět ji odebrat pod _Odebrat > Ikony_. _Aktualizace > Další ikony_ stáhne nejnovější verzi sad, které máte nainstalované.
 
-Chcete-li vytvořit vlastní, umístěte své ikony do `~/.config/omarchy/icons/<name>/`, jeden soubor pro každou aplikaci, pojmenovaný podle řádku `Icon=` v souboru `.desktop` dané aplikace. Soubor končící na `.svg` se zobrazí tak, jak je. Soubor končící na `.svg.tpl` se vykreslí v barvách tématu: tam, kam patří barva, napište `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` nebo `{{ icon_shadow }}`. Výchozí sada v `/usr/share/omarchy/icons/papercraft/` je dobrým výchozím místem. Přidejte `preview.png`, aby se vaše sada zobrazovala ve výběru; bez něj Omarchy nakreslí náhled z vašich ikon. Chcete-li změnit jedinou ikonu výchozí sady, umístěte svou verzi do `~/.config/omarchy/icons/papercraft/`.
+Chcete-li vytvořit vlastní, umístěte své ikony do `~/.config/fristad/icons/<name>/`, jeden soubor pro každou aplikaci, pojmenovaný podle řádku `Icon=` v souboru `.desktop` dané aplikace. Soubor končící na `.svg` se zobrazí tak, jak je. Soubor končící na `.svg.tpl` se vykreslí v barvách tématu: tam, kam patří barva, napište `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` nebo `{{ icon_shadow }}`. Výchozí sada v `/usr/share/fristad/icons/papercraft/` je dobrým výchozím místem. Přidejte `preview.png`, aby se vaše sada zobrazovala ve výběru; bez něj Fristad nakreslí náhled z vašich ikon. Chcete-li změnit jedinou ikonu výchozí sady, umístěte svou verzi do `~/.config/fristad/icons/papercraft/`.
 
 ### Spouštění a přihlašování
 
-Obrazovka, která při spuštění počítače žádá heslo k disku, i přihlašovací obrazovka se rovněž řídí tématem. Pokaždé, když téma přepnete, převezmou jeho barvy pozadí, textu, zvýraznění i červenou, takže není třeba vybírat samostatný vzhled odemykání. Na počítačích Mac s Apple Silicon si obrazovka pro heslo k disku zachovává výchozí vzhled Omarchy bez ohledu na téma.
+Obrazovka, která při spuštění počítače žádá heslo k disku, i přihlašovací obrazovka se rovněž řídí tématem. Pokaždé, když téma přepnete, převezmou jeho barvy pozadí, textu, zvýraznění i červenou, takže není třeba vybírat samostatný vzhled odemykání. Na počítačích Mac s Apple Silicon si obrazovka pro heslo k disku zachovává výchozí vzhled Fristad bez ohledu na téma.

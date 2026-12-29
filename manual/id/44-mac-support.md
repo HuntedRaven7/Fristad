@@ -1,10 +1,10 @@
 # Dukungan Mac
 
-## Omarchy untuk Apple Silicon
+## Fristad untuk Apple Silicon
 
-Omarchy untuk Apple Silicon adalah solusi resmi Omacom, pertama kali dirilis bersama Omarchy 4.5. Ia terinstal berdampingan dengan macOS, dan Anda memilih di antara keduanya saat Mac Anda menyala.
+Fristad untuk Apple Silicon adalah solusi resmi Omacom, pertama kali dirilis bersama Fristad 4.5. Ia terinstal berdampingan dengan macOS, dan Anda memilih di antara keduanya saat Mac Anda menyala.
 
-Mendapat pemberitahuan tentang Omarchy Mac? Buka [Beralih dari Omarchy Mac](#coming-from-omarchy-mac).
+Mendapat pemberitahuan tentang Fristad Mac? Buka [Beralih dari Fristad Mac](#coming-from-fristad-mac).
 
 Ia berjalan pada Mac berikut:
 
@@ -20,57 +20,57 @@ Ia berjalan pada Mac berikut:
 
 Mac M4 dan yang lebih baru belum didukung. Dukungan M4 sedang diuji di kanal edge dan akan menyusul berikutnya. Penginstal memeriksa Mac Anda sebelum mengubah apa pun.
 
-Di Mac Apple Silicon mana pun, termasuk M4 dan yang lebih baru, Anda dapat menjalankan Omarchy di mesin virtual dengan [Try Omarchy](https://github.com/omacom/try-omarchy).
+Di Mac Apple Silicon mana pun, termasuk M4 dan yang lebih baru, Anda dapat menjalankan Fristad di mesin virtual dengan [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Yang Anda butuhkan
 
 - macOS 15 Sequoia atau yang lebih baru, dan akun administrator
-- Ruang disk kosong untuk Omarchy. Penginstal menyarankan sebuah ukuran dan membiarkan Anda mengubahnya.
+- Ruang disk kosong untuk Fristad. Penginstal menyarankan sebuah ukuran dan membiarkan Anda mengubahnya.
 - Cadangan Mac Anda, daya, dan koneksi internet. Instalasi mengunduh beberapa gigabita.
 
 ### Menginstal
 
-Anda menginstal dari macOS. Instal Omarchy Installer dengan [Homebrew](https://brew.sh):
+Anda menginstal dari macOS. Instal Fristad Installer dengan [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Atau unduh Omarchy Installer dari [omarchy.org](https://omarchy.org/#install) dan buka.
+Atau unduh Fristad Installer dari [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) dan buka.
 
-Penginstal memeriksa Mac Anda, menunjukkan rencananya kepada Anda, dan menyediakan ruang untuk Omarchy dengan mengecilkan partisi macOS. macOS tetap ada di disk dan tidak perlu drive USB. Saat tahap pertama selesai, ia memandu Anda menyelesaikan penyiapan di macOS Recovery: matikan, tahan tombol daya hingga "Loading startup options" muncul, pilih Omarchy, dan ikuti langkah-langkahnya.
+Penginstal memeriksa Mac Anda, menunjukkan rencananya kepada Anda, dan menyediakan ruang untuk Fristad dengan mengecilkan partisi macOS. macOS tetap ada di disk dan tidak perlu drive USB. Saat tahap pertama selesai, ia memandu Anda menyelesaikan penyiapan di macOS Recovery: matikan, tahan tombol daya hingga "Loading startup options" muncul, pilih Fristad, dan ikuti langkah-langkahnya.
 
-Saat boot pertama, Omarchy meminta kata sandi yang mengenkripsi disknya. Tidak ada kunci pemulihan: jika Anda lupa kata sandinya, file Omarchy Anda tidak dapat dipulihkan.
+Saat boot pertama, Fristad meminta kata sandi yang mengenkripsi disknya. Tidak ada kunci pemulihan: jika Anda lupa kata sandinya, file Fristad Anda tidak dapat dipulihkan.
 
-Untuk beralih antara Omarchy dan macOS nanti, matikan, lalu tahan tombol daya hingga opsi startup muncul dan pilih salah satu.
+Untuk beralih antara Fristad dan macOS nanti, matikan, lalu tahan tombol daya hingga opsi startup muncul dan pilih salah satu.
 
-### Beralih dari Omarchy Mac
+### Beralih dari Fristad Mac
 
-Omarchy Mac kini menjadi bagian dari Omarchy untuk Apple Silicon, dan setiap Mac yang menjalankannya didukung. Instalasi Anda saat ini tetap berjalan, dan paket sistemnya tetap diperbarui, tetapi ia tidak lagi mendapatkan pembaruan Omarchy. Tidak ada tenggat waktu dan tidak ada peningkatan di tempat: Anda mencadangkan, menghapus instalasi lama, menginstal dari awal, dan memulihkan. Langkah 2 sampai 5 berlangsung di macOS, jadi buka halaman ini di ponsel Anda sebelum Anda memulai ulang.
+Fristad Mac kini menjadi bagian dari Fristad untuk Apple Silicon, dan setiap Mac yang menjalankannya didukung. Instalasi Anda saat ini tetap berjalan, dan paket sistemnya tetap diperbarui, tetapi ia tidak lagi mendapatkan pembaruan Fristad. Tidak ada tenggat waktu dan tidak ada peningkatan di tempat: Anda mencadangkan, menghapus instalasi lama, menginstal dari awal, dan memulihkan. Langkah 2 sampai 5 berlangsung di macOS, jadi buka halaman ini di ponsel Anda sebelum Anda memulai ulang.
 
-1. **Cadangkan dari Omarchy, di luar Mac.** Menghapus instalasi lama akan menghapusnya, dan macOS tidak dapat membaca disk Omarchy. Salin folder home Anda ke drive eksternal atau komputer lain, termasuk kunci SSH dan GPG, profil browser, dan pekerjaan yang belum di-push. Simpan daftar paket Anda dengan `pacman -Qqe > ~/packages.txt`. Cadangkan juga macOS, karena menghapus dan menginstal sama-sama mengubah ukuran disknya.
+1. **Cadangkan dari Fristad, di luar Mac.** Menghapus instalasi lama akan menghapusnya, dan macOS tidak dapat membaca disk Fristad. Salin folder home Anda ke drive eksternal atau komputer lain, termasuk kunci SSH dan GPG, profil browser, dan pekerjaan yang belum di-push. Simpan daftar paket Anda dengan `pacman -Qqe > ~/packages.txt`. Cadangkan juga macOS, karena menghapus dan menginstal sama-sama mengubah ukuran disknya.
 2. **Nyalakan Mac Anda di macOS.** Matikan, tahan tombol daya hingga opsi startup muncul, dan pilih macOS.
-3. **Instal Omarchy Installer** seperti yang ditunjukkan di [Menginstal](#installing).
-4. **Hapus instalasi lama.** Buka Omarchy Installer dan pilih Installation > Remove Omarchy. Ia menunjukkan apa yang akan dihapusnya dan mengembalikan ruangnya ke macOS. Jika ia tidak mengenali instalasi Anda, ia berhenti tanpa mengubah disk. Minta bantuan di [Discord](https://discord.gg/tXFUdasqhY) daripada menghapus partisi secara manual, yang dapat menghapus macOS.
-5. **Instal Omarchy untuk Apple Silicon** dengan penginstal.
+3. **Instal Fristad Installer** seperti yang ditunjukkan di [Menginstal](#installing).
+4. **Hapus instalasi lama.** Buka Fristad Installer dan pilih Installation > Remove Fristad. Ia menunjukkan apa yang akan dihapusnya dan mengembalikan ruangnya ke macOS. Jika ia tidak mengenali instalasi Anda, ia berhenti tanpa mengubah disk. Minta bantuan di [Discord](https://github.com/HuntedRaven7/Fristad/discussions) daripada menghapus partisi secara manual, yang dapat menghapus macOS.
+5. **Instal Fristad untuk Apple Silicon** dengan penginstal.
 6. **Pulihkan file Anda.** Kembalikan pengaturan Anda sedikit demi sedikit daripada menyalin seluruh `~/.config` menimpa default baru, karena pengaturan lama dapat menimpanya.
 
 ### Patut diketahui
 
 - Di MacBook M1 dan M2, bangunkan dari tidur dengan membuka tutupnya atau menekan tombol daya.
-- Pertanyaan atau masalah: tanyakan di [Discord](https://discord.gg/tXFUdasqhY) kami.
+- Pertanyaan atau masalah: tanyakan di [Discord](https://github.com/HuntedRaven7/Fristad/discussions) kami.
 
-[README penginstal](https://github.com/omacom/omarchy-mac-installer#readme) mencakup kanal rilis, memperbarui penginstal, dan menghapus Omarchy.
+[README penginstal](https://github.com/HuntedRaven7/fristad-mac-installer#readme) mencakup kanal rilis, memperbarui penginstal, dan menghapus Fristad.
 
 ## Mac Intel
 
-Dalam pengujian sederhana, kami berhasil memperoleh peningkatan kinerja 36% pada MacBook Pro 2019 hanya dengan menginstal Omarchy.
+Dalam pengujian sederhana, kami berhasil memperoleh peningkatan kinerja 36% pada MacBook Pro 2019 hanya dengan menginstal Fristad.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Menginstal Omarchy di Mac
+### Menginstal Fristad di Mac
 
-Omarchy saat ini hanya mendukung menjadi **satu-satunya** OS yang terinstal. Selama instalasi, drive akan dihapus dan MacOS tidak lagi dapat di-boot.
+Fristad saat ini hanya mendukung menjadi **satu-satunya** OS yang terinstal. Selama instalasi, drive akan dihapus dan MacOS tidak lagi dapat di-boot.
 
 Anda masih dapat memulihkannya nanti melalui Internet Recovery jika mau.
 
@@ -99,13 +99,13 @@ Penginstal mendeteksi perangkat keras Mac dan menerapkan perbaikan yang dibutuhk
 
 ### Keterbatasan yang Diketahui
 
-Anggota komunitas terus-menerus mengerjakan solusi untuk tantangan-tantangan ini, jadi jika ini bermasalah bagi Anda, bergabunglah dengan #omarchy-on-other di [Discord](https://discord.gg/tXFUdasqhY) kami dan lihat apakah ada metode terbaru untuk mengatasinya.
+Anggota komunitas terus-menerus mengerjakan solusi untuk tantangan-tantangan ini, jadi jika ini bermasalah bagi Anda, bergabunglah dengan #fristad-on-other di [Discord](https://github.com/HuntedRaven7/Fristad/discussions) kami dan lihat apakah ada metode terbaru untuk mengatasinya.
 
 #### Kamera FaceTime HD
 
 Driver kamera membuat mesin hang jika dimuat saat Mac berhibernasi, jadi ia dibongkar terlebih dahulu. Ia tidak dapat dibongkar saat ada aplikasi yang membuka kamera, jadi hibernasi dibatalkan dengan pemberitahuan yang menyebutkan nama aplikasinya: tutup aplikasi itu dan berhibernasi lagi. Itu termasuk berhibernasi secara otomatis saat baterai kritis, dan suspend-then-hibernate, yang ditolak sebelum ia suspend. Suspend biasa ditolak oleh driver itu sendiri saat kamera terbuka, tanpa pemberitahuan.
 
-Firmware kamera diunduh dari Apple, jadi kamera hanya bekerja setelah Mac online. Pengunduhan dimulai saat boot dan dicoba ulang setiap 15 menit selagi jaringan menjadi masalahnya; jika file Apple telah berubah, ia berhenti dan menunggu pembaruan Omarchy. Jika kamera tidak muncul, `journalctl -u facetimehd-firmware-fetcher` menjelaskan alasannya, `sudo systemctl restart facetimehd-firmware-fetcher` mencoba lagi, dan reboot memuat driver jika pengunduhan selesai tetapi kamera masih belum ada.
+Firmware kamera diunduh dari Apple, jadi kamera hanya bekerja setelah Mac online. Pengunduhan dimulai saat boot dan dicoba ulang setiap 15 menit selagi jaringan menjadi masalahnya; jika file Apple telah berubah, ia berhenti dan menunggu pembaruan Fristad. Jika kamera tidak muncul, `journalctl -u facetimehd-firmware-fetcher` menjelaskan alasannya, `sudo systemctl restart facetimehd-firmware-fetcher` mencoba lagi, dan reboot memuat driver jika pengunduhan selesai tetapi kamera masih belum ada.
 
 #### Perangkat dengan Chip T1
 
@@ -150,4 +150,4 @@ Pada model-model ini, penginstal secara otomatis menyiapkan kernel `linux-t2` ya
 - Kontrol kecerahan tidak berpengaruh
 - Tidur membuat mesin hang; hanya power cycle yang dapat memulihkannya
 
-Patcher komunitas untuk model ini memperbaiki layar, suara, dan kecerahan: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Patcher komunitas untuk model ini memperbaiki layar, suara, dan kecerahan: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

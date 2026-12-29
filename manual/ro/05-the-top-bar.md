@@ -1,14 +1,14 @@
 # Bara de sus
 
-Fâșia de-a lungul părții de sus a ecranului tău este bara Omarchy. Nu este o bară de stare atașată ulterior, ci parte din shell-ul Omarchy, singurul proces Quickshell cu viață lungă care desenează și meniul, notificările, ferestrele pop-up OSD și ecranul de blocare. De aceea se potrivește tematic perfect cu tot restul și de aceea un panou se deschide instantaneu, în loc să pornească o aplicație nouă.
+Fâșia de-a lungul părții de sus a ecranului tău este bara Fristad. Nu este o bară de stare atașată ulterior, ci parte din shell-ul Fristad, singurul proces Quickshell cu viață lungă care desenează și meniul, notificările, ferestrele pop-up OSD și ecranul de blocare. De aceea se potrivește tematic perfect cu tot restul și de aceea un panou se deschide instantaneu, în loc să pornească o aplicație nouă.
 
 Este și singura bucată din desktop care este mereu pe ecran, așa că merită să știi ce fac toate glifele acelea mici.
 
 ## Ce este pe ea în mod implicit
 
-Bara are trei secțiuni. În stânga stă logo-ul Omarchy (lansatorul de meniu) și indicatorii spațiilor de lucru. În centru primești indicatorii de stare, ceasul, Elsewhen (un ceas mondial), vremea și o insignă de actualizare Omarchy. În dreapta: tava de sistem, dispunerea tastaturii (când este configurată mai mult de o dispunere sau o metodă de intrare), agenții, bluetooth, rețeaua, audio, afișajul și alimentarea.
+Bara are trei secțiuni. În stânga stă logo-ul Fristad (lansatorul de meniu) și indicatorii spațiilor de lucru. În centru primești indicatorii de stare, ceasul, Elsewhen (un ceas mondial), vremea și o insignă de actualizare Fristad. În dreapta: tava de sistem, dispunerea tastaturii (când este configurată mai mult de o dispunere sau o metodă de intrare), agenții, bluetooth, rețeaua, audio, afișajul și alimentarea.
 
-Câteva dintre ele apar numai când au ceva de spus. Dispunerea tastaturii apare numai dacă ai configurat mai mult de o dispunere sau o metodă de intrare. Insigna de actualizare apare numai când așteaptă o actualizare Omarchy.
+Câteva dintre ele apar numai când au ceva de spus. Dispunerea tastaturii apare numai dacă ai configurat mai mult de o dispunere sau o metodă de intrare. Insigna de actualizare apare numai când așteaptă o actualizare Fristad.
 
 ## Explorarea prin clicuri
 
@@ -16,7 +16,7 @@ Aproape fiecare widget face ceva la clic stânga, dreapta și mijlociu, iar cât
 
 | Widget | Stânga | Dreapta | Mijloc / derulare |
 | --- | --- | --- | --- |
-| Meniu | Meniul Omarchy | Terminal nou | — |
+| Meniu | Meniul Fristad | Terminal nou | — |
 | Spații de lucru | Focalizează spațiul de lucru respectiv pe acest monitor | — | Derulare: spațiul de lucru următor/anterior |
 | Ceas | Fereastră pop-up cu calendar | Parcurge ciclic formatul etichetei | Mijloc: selector de fus orar |
 | Ceas mondial | Panou ceas mondial | Reîmprospătează | Mijloc: reîmprospătare |
@@ -30,7 +30,7 @@ Aproape fiecare widget face ceva la clic stânga, dreapta și mijlociu, iar cât
 | Media | Redare/pauză | Fereastră pop-up cu coperta | Mijloc: următorul · derulare: anterior/următor |
 | Agenți | Panou agenți | Lansează agentul tău | Mijloc: reîmprospătează utilizarea |
 | Tavă | Treci cu mouse-ul pentru a dezvălui sertarul | Clic dreapta pe chevron pentru gestionare | — |
-| Actualizare Omarchy | Rulează actualizarea | — | — |
+| Actualizare Fristad | Rulează actualizarea | — | — |
 
 Nu tot ce este în tabelul acela este pe bara ta din prima. Atât widgetul media (MPRIS cu ce se redă acum, cu piesa și artistul derulându-se), cât și widgetul de microfon sunt integrate, dar oprite în mod implicit — adaugă-le dacă le vrei, cum se descrie mai jos.
 
@@ -68,7 +68,7 @@ Fiecare panou acceptă tastatura la fel de bine ca mouse-ul: săgețile mută, R
 
 Două widgeturi în plus apar pe bară numai după ce instalezi serviciul corespunzător din **Instalare → Serviciu**, și ambele merită cunoscute, pentru că fac mai mult decât să raporteze starea.
 
-Panoul **Tailscale** conectează și deconectează tailnet-ul, comută între conturi și alege un nod de ieșire (atât mașinile tale, cât și regiunile Mullvad apar în lista aceea). Îți răsfoiește și mașinile — iar cu una selectată, `s` trimite fișiere către ea prin Taildrop, care este cel mai rapid mod de a muta un fișier pe telefonul tău sau pe alt laptop. `c` copiază IP-ul mașinii, `n` numele ei, iar `d` numele ei DNS complet. Există și un buton de trimitere pe fiecare rând de mașină, dacă preferi să dai clic. Același lucru din terminal este `omarchy tailscale send <machine> [file...]`.
+Panoul **Tailscale** conectează și deconectează tailnet-ul, comută între conturi și alege un nod de ieșire (atât mașinile tale, cât și regiunile Mullvad apar în lista aceea). Îți răsfoiește și mașinile — iar cu una selectată, `s` trimite fișiere către ea prin Taildrop, care este cel mai rapid mod de a muta un fișier pe telefonul tău sau pe alt laptop. `c` copiază IP-ul mașinii, `n` numele ei, iar `d` numele ei DNS complet. Există și un buton de trimitere pe fiecare rând de mașină, dacă preferi să dai clic. Același lucru din terminal este `fristad tailscale send <machine> [file...]`.
 
 Panoul **Dropbox** se ocupă de autentificare, arată cât spațiu de stocare ai folosit și listează fișierele sincronizate recent.
 
@@ -95,19 +95,19 @@ Dacă preferi să alegi dintr-un meniu, **Aspect → Bara de meniu** are poziți
 Aceleași lucruri au comenzi, care este ce vrei pentru o configurare cu [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Pentru a adăuga sau elimina complet un widget, folosește comenzile de plugin. `omarchy plugin list` afișează fiecare widget pe care shell-ul îl cunoaște, cu id-ul lui, și apoi:
+Pentru a adăuga sau elimina complet un widget, folosește comenzile de plugin. `fristad plugin list` afișează fiecare widget pe care shell-ul îl cunoaște, cu id-ul lui, și apoi:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Ascunderea barei
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Fișierul de configurare
 
-Totul este stocat în `~/.config/omarchy/shell.json`, sub cheia `bar`. Iată o versiune prescurtată:
+Totul este stocat în `~/.config/fristad/shell.json`, sub cheia `bar`. Iată o versiune prescurtată:
 
 ```json
 {
@@ -125,20 +125,20 @@ Totul este stocat în `~/.config/omarchy/shell.json`, sub cheia `bar`. Iată o v
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Fiecare widget este o intrare într-una dintre cele cinci matrice de aspect, iar setările lui stau inline pe intrarea aceea — nu există un fișier de setări separat și niciun sub-obiect `config`. `format`, `formatAlt` (la care trece clicul dreapta ciclic) și `verticalFormat` ale ceasului trăiesc toate chiar acolo, pe `{ "id": "omarchy.clock" }`.
+Fiecare widget este o intrare într-una dintre cele cinci matrice de aspect, iar setările lui stau inline pe intrarea aceea — nu există un fișier de setări separat și niciun sub-obiect `config`. `format`, `formatAlt` (la care trece clicul dreapta ciclic) și `verticalFormat` ale ceasului trăiesc toate chiar acolo, pe `{ "id": "fristad.clock" }`.
 
 `center` este caseta din mijlocul barei: tot ce este în ea este centrat pe ecran ca un singur grup. `centerBegin` și `centerEnd` atârnă de o parte și de alta a casetei, așa rămâne ceasul fix în centru chiar și când vremea și insigna de actualizare vin și pleacă. Pune mai mult de un widget în `center` și vor fi centrate împreună; las-o goală și `centerBegin` și `centerEnd` se întâlnesc în mijlocul barei.
 
-O regulă care merită interiorizată: **odată ce ai propriul `shell.json`, el este canonic**. Până personalizezi ceva, shell-ul citește fișierul implicit al Omarchy. În clipa în care tragi un widget, rulezi `omarchy bar` sau editezi fișierul tu însuți, este al tău — nu există îmbinare profundă, așa că widgeturile implicite noi din versiunile viitoare Omarchy nu vor apărea automat pe bara ta. `omarchy bar defaults` pune aspectul livrat la loc oricând vrei să începi de la zero.
+O regulă care merită interiorizată: **odată ce ai propriul `shell.json`, el este canonic**. Până personalizezi ceva, shell-ul citește fișierul implicit al Fristad. În clipa în care tragi un widget, rulezi `fristad bar` sau editezi fișierul tu însuți, este al tău — nu există îmbinare profundă, așa că widgeturile implicite noi din versiunile viitoare Fristad nu vor apărea automat pe bara ta. `fristad bar defaults` pune aspectul livrat la loc oricând vrei să începi de la zero.
 
 Același fișier ține și timpii tăi de inactivitate la nivelul superior, în afara cheii `bar`: `idle.screensaver` și `idle.lock`, ambele în secunde de când ai devenit inactiv. Așa că protectorul de ecran implicit pornește la 150 de secunde, iar blocarea la 300.

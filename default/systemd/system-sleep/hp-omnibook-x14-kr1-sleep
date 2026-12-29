@@ -24,17 +24,17 @@ if (( EUID == 0 )); then
 else
   sysfs=${HP_OMNIBOOK_SLEEP_SYSFS:-/sys}
   run_dir=${HP_OMNIBOOK_SLEEP_RUN_DIR:-/run}
-  running_kernel=${OMARCHY_HP_OMNIBOOK_X14_KR1_RUNNING_KERNEL:-$(uname -r)}
+  running_kernel=${FRISTAD_HP_OMNIBOOK_X14_KR1_RUNNING_KERNEL:-$(uname -r)}
 fi
 
-if ! omarchy-hw-match-device-tree hp,omnibook-x14-kr1xxx; then
+if ! fristad-hw-match-device-tree hp,omnibook-x14-kr1xxx; then
   exit 0
 fi
 
-if [[ $running_kernel != *-omarchy ]]; then
+if [[ $running_kernel != *-fristad ]]; then
   exit 0
 fi
-running_ver=${running_kernel%-omarchy}
+running_ver=${running_kernel%-fristad}
 if [[ -z $running_ver ]] || (( $(vercmp "$running_ver" 7.3.6-23) < 0 )); then
   exit 0
 fi

@@ -1,10 +1,10 @@
 # Podpora Macov
 
-## Omarchy pre Apple Silicon
+## Fristad pre Apple Silicon
 
-Omarchy pre Apple Silicon je oficiálne riešenie od Omacom, prvýkrát vydané s Omarchy 4.5. Inštaluje sa vedľa macOS a pri spustení Macu si vyberiete medzi týmito dvoma systémami.
+Fristad pre Apple Silicon je oficiálne riešenie od Omacom, prvýkrát vydané s Fristad 4.5. Inštaluje sa vedľa macOS a pri spustení Macu si vyberiete medzi týmito dvoma systémami.
 
-Dostali ste upozornenie o Omarchy Mac? Prejdite na [Prechod z Omarchy Mac](#coming-from-omarchy-mac).
+Dostali ste upozornenie o Fristad Mac? Prejdite na [Prechod z Fristad Mac](#coming-from-fristad-mac).
 
 Beží na týchto Macoch:
 
@@ -20,57 +20,57 @@ Beží na týchto Macoch:
 
 Macy s M4 a novšie zatiaľ nie sú podporované. Podpora M4 sa testuje na edge kanáli a príde ako ďalšia. Inštalátor skontroluje váš Mac skôr, než čokoľvek zmení.
 
-Na ktoromkoľvek Apple Silicon Macu vrátane M4 a novších môžete Omarchy spustiť vo virtuálnom stroji pomocou [Try Omarchy](https://github.com/omacom/try-omarchy).
+Na ktoromkoľvek Apple Silicon Macu vrátane M4 a novších môžete Fristad spustiť vo virtuálnom stroji pomocou [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Čo potrebujete
 
 - macOS 15 Sequoia alebo novší a účet správcu
-- Voľné miesto na disku pre Omarchy. Inštalátor navrhne veľkosť a umožní vám ju zmeniť.
+- Voľné miesto na disku pre Fristad. Inštalátor navrhne veľkosť a umožní vám ju zmeniť.
 - Zálohu Macu, napájanie a internetové pripojenie. Inštalácia sťahuje niekoľko gigabajtov.
 
 ### Inštalácia
 
-Inštalujete z macOS. Nainštalujte si Omarchy Installer pomocou [Homebrew](https://brew.sh):
+Inštalujete z macOS. Nainštalujte si Fristad Installer pomocou [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Alebo si stiahnite Omarchy Installer z [omarchy.org](https://omarchy.org/#install) a otvorte ho.
+Alebo si stiahnite Fristad Installer z [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) a otvorte ho.
 
-Inštalátor skontroluje váš Mac, ukáže vám plán a urobí miesto pre Omarchy zmenšením oddielu macOS. macOS zostáva na disku a nie je potrebný žiadny USB disk. Po dokončení prvej fázy vás prevedie dokončením nastavenia v macOS Recovery: vypnite počítač, podržte tlačidlo napájania, kým sa nezobrazí „Loading startup options“, vyberte Omarchy a postupujte podľa krokov.
+Inštalátor skontroluje váš Mac, ukáže vám plán a urobí miesto pre Fristad zmenšením oddielu macOS. macOS zostáva na disku a nie je potrebný žiadny USB disk. Po dokončení prvej fázy vás prevedie dokončením nastavenia v macOS Recovery: vypnite počítač, podržte tlačidlo napájania, kým sa nezobrazí „Loading startup options“, vyberte Fristad a postupujte podľa krokov.
 
-Pri prvom spustení si Omarchy vyžiada heslo, ktoré zašifruje jeho disk. Neexistuje žiadny kľúč na obnovenie: ak heslo zabudnete, vaše súbory v Omarchy sa nebudú dať obnoviť.
+Pri prvom spustení si Fristad vyžiada heslo, ktoré zašifruje jeho disk. Neexistuje žiadny kľúč na obnovenie: ak heslo zabudnete, vaše súbory v Fristad sa nebudú dať obnoviť.
 
-Ak chcete neskôr prepínať medzi Omarchy a macOS, vypnite počítač, potom podržte tlačidlo napájania, kým sa nezobrazia možnosti spustenia, a vyberte jednu z nich.
+Ak chcete neskôr prepínať medzi Fristad a macOS, vypnite počítač, potom podržte tlačidlo napájania, kým sa nezobrazia možnosti spustenia, a vyberte jednu z nich.
 
-### Prechod z Omarchy Mac
+### Prechod z Fristad Mac
 
-Omarchy Mac je teraz súčasťou Omarchy pre Apple Silicon a podporovaný je každý Mac, na ktorom bežal. Vaša aktuálna inštalácia beží ďalej a jej systémové balíčky sa stále aktualizujú, ale už nedostáva žiadne ďalšie aktualizácie Omarchy. Neexistuje žiadny termín ani aktualizácia na mieste: zazálohujte, odstráňte starú inštaláciu, nainštalujte nanovo a obnovte. Kroky 2 až 5 sa vykonávajú v macOS, takže si túto stránku otvorte na telefóne skôr, než reštartujete.
+Fristad Mac je teraz súčasťou Fristad pre Apple Silicon a podporovaný je každý Mac, na ktorom bežal. Vaša aktuálna inštalácia beží ďalej a jej systémové balíčky sa stále aktualizujú, ale už nedostáva žiadne ďalšie aktualizácie Fristad. Neexistuje žiadny termín ani aktualizácia na mieste: zazálohujte, odstráňte starú inštaláciu, nainštalujte nanovo a obnovte. Kroky 2 až 5 sa vykonávajú v macOS, takže si túto stránku otvorte na telefóne skôr, než reštartujete.
 
-1. **Zálohujte z Omarchy, mimo Mac.** Odstránením starej inštalácie sa vymaže a macOS nedokáže čítať disk Omarchy. Skopírujte svoj domovský priečinok na externý disk alebo do iného počítača vrátane kľúčov SSH a GPG, profilov prehliadača a neodoslanej práce. Uložte si zoznam balíčkov pomocou `pacman -Qqe > ~/packages.txt`. Zálohujte aj macOS, pretože odstránenie aj inštalácia menia veľkosť jeho disku.
+1. **Zálohujte z Fristad, mimo Mac.** Odstránením starej inštalácie sa vymaže a macOS nedokáže čítať disk Fristad. Skopírujte svoj domovský priečinok na externý disk alebo do iného počítača vrátane kľúčov SSH a GPG, profilov prehliadača a neodoslanej práce. Uložte si zoznam balíčkov pomocou `pacman -Qqe > ~/packages.txt`. Zálohujte aj macOS, pretože odstránenie aj inštalácia menia veľkosť jeho disku.
 2. **Spustite Mac v macOS.** Vypnite počítač, podržte tlačidlo napájania, kým sa nezobrazia možnosti spustenia, a vyberte macOS.
-3. **Nainštalujte Omarchy Installer** podľa postupu v časti [Inštalácia](#installing).
-4. **Odstráňte starú inštaláciu.** Otvorte Omarchy Installer a vyberte Installation > Remove Omarchy. Ukáže vám, čo vymaže, a vráti miesto macOS. Ak vašu inštaláciu nerozpozná, zastaví sa bez zmeny disku. Požiadajte o pomoc na [Discord](https://discord.gg/tXFUdasqhY) namiesto ručného mazania oddielov, ktoré môže vymazať macOS.
-5. **Nainštalujte Omarchy pre Apple Silicon** pomocou inštalátora.
+3. **Nainštalujte Fristad Installer** podľa postupu v časti [Inštalácia](#installing).
+4. **Odstráňte starú inštaláciu.** Otvorte Fristad Installer a vyberte Installation > Remove Fristad. Ukáže vám, čo vymaže, a vráti miesto macOS. Ak vašu inštaláciu nerozpozná, zastaví sa bez zmeny disku. Požiadajte o pomoc na [Discord](https://github.com/HuntedRaven7/Fristad/discussions) namiesto ručného mazania oddielov, ktoré môže vymazať macOS.
+5. **Nainštalujte Fristad pre Apple Silicon** pomocou inštalátora.
 6. **Obnovte svoje súbory.** Nastavenia obnovujte po častiach namiesto kopírovania celého `~/.config` cez nové predvolené nastavenia, pretože staré nastavenia ich môžu prepísať.
 
 ### Dobré vedieť
 
 - Na MacBookoch s M1 a M2 prebuďte počítač zo spánku otvorením veka alebo stlačením tlačidla napájania.
-- Otázky alebo problémy: pýtajte sa na našom [Discord](https://discord.gg/tXFUdasqhY).
+- Otázky alebo problémy: pýtajte sa na našom [Discord](https://github.com/HuntedRaven7/Fristad/discussions).
 
-[README inštalátora](https://github.com/omacom/omarchy-mac-installer#readme) pokrýva kanály vydaní, aktualizáciu inštalátora a odstránenie Omarchy.
+[README inštalátora](https://github.com/HuntedRaven7/fristad-mac-installer#readme) pokrýva kanály vydaní, aktualizáciu inštalátora a odstránenie Fristad.
 
 ## Intel Macy
 
-V jednoduchom teste sa nám podarilo dosiahnuť 36 % nárast výkonu na MacBooku Pro z roku 2019 len nainštalovaním Omarchy.
+V jednoduchom teste sa nám podarilo dosiahnuť 36 % nárast výkonu na MacBooku Pro z roku 2019 len nainštalovaním Fristad.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Inštalácia Omarchy na Macu
+### Inštalácia Fristad na Macu
 
-Omarchy momentálne podporuje len to, že je **jediným** nainštalovaným OS. Počas inštalácie sa disk vymaže a MacOS už nebude možné spustiť.
+Fristad momentálne podporuje len to, že je **jediným** nainštalovaným OS. Počas inštalácie sa disk vymaže a MacOS už nebude možné spustiť.
 
 Neskôr ho stále môžete obnoviť cez Internet Recovery, ak budete chcieť.
 
@@ -99,13 +99,13 @@ Inštalátor zistí hardvér Macu a automaticky použije potrebné opravy: ovlá
 
 ### Známe obmedzenia
 
-Členovia komunity neustále pracujú na riešeniach týchto problémov, takže ak vám robia ťažkosti, pripojte sa k #omarchy-on-other na našom [Discord](https://discord.gg/tXFUdasqhY) a zistite, či existujú nejaké aktuálne metódy na ich riešenie.
+Členovia komunity neustále pracujú na riešeniach týchto problémov, takže ak vám robia ťažkosti, pripojte sa k #fristad-on-other na našom [Discord](https://github.com/HuntedRaven7/Fristad/discussions) a zistite, či existujú nejaké aktuálne metódy na ich riešenie.
 
 #### Kamera FaceTime HD
 
 Ovládač kamery zasekne počítač, ak je načítaný pri hibernácii Macu, preto sa najprv odpojí. Nemožno ho odpojiť, keď má niektorá aplikácia kameru otvorenú, takže hibernácia sa zruší s oznámením, ktoré pomenuje aplikáciu: zatvorte ju a hibernujte znova. To zahŕňa automatickú hibernáciu pri kritickej úrovni batérie a suspend-then-hibernate, ktoré sa odmietne ešte pred uspaním. Bežné uspanie odmietne samotný ovládač, keď je kamera otvorená, bez oznámenia.
 
-Firmvér kamery sa sťahuje od Apple, takže kamera funguje až vtedy, keď bol Mac online. Sťahovanie sa spustí pri štarte a opakuje sa každých 15 minút, kým je problémom sieť; ak sa súbor od Apple zmenil, zastaví sa a čaká na aktualizáciu Omarchy. Ak sa kamera nezobrazí, `journalctl -u facetimehd-firmware-fetcher` povie prečo, `sudo systemctl restart facetimehd-firmware-fetcher` to skúsi znova a reštart načíta ovládač, ak sa sťahovanie dokončilo, ale kamera tam stále nie je.
+Firmvér kamery sa sťahuje od Apple, takže kamera funguje až vtedy, keď bol Mac online. Sťahovanie sa spustí pri štarte a opakuje sa každých 15 minút, kým je problémom sieť; ak sa súbor od Apple zmenil, zastaví sa a čaká na aktualizáciu Fristad. Ak sa kamera nezobrazí, `journalctl -u facetimehd-firmware-fetcher` povie prečo, `sudo systemctl restart facetimehd-firmware-fetcher` to skúsi znova a reštart načíta ovládač, ak sa sťahovanie dokončilo, ale kamera tam stále nie je.
 
 #### Zariadenia s čipom T1
 
@@ -150,4 +150,4 @@ Na týchto modeloch inštalátor automaticky nastaví opravené jadro `linux-t2`
 - Ovládanie jasu nemá žiadny účinok
 - Spánok zasekne počítač; obnoví ho len vypnutie a zapnutie napájania
 
-Komunitný patcher pre tento model opravuje displej, zvuk a jas: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Komunitný patcher pre tento model opravuje displej, zvuk a jas: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

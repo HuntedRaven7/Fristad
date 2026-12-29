@@ -1,8 +1,8 @@
 # Usakinishaji Bila Mtumiaji
 
-ISO ya Omarchy inaweza kujisakinisha bila mtu yeyote kwenye kibodi. Ikiwa kisakinishaji kitakuta hifadhi ya pili yenye lebo `cidata` iliyobeba faili zake za usanidi, hukinakili, huruka mchawi wa usanidi kabisa, na huwasha upya yenyewe kwenye mfumo uliokamilika. Hakuna muundo maalum wa ISO, hakuna kipengee cha ziada kwenye menyu ya kuwasha — bila hifadhi kama hiyo iliyounganishwa, hakuna kinachobadilika na unapata mchawi wa kawaida.
+ISO ya Fristad inaweza kujisakinisha bila mtu yeyote kwenye kibodi. Ikiwa kisakinishaji kitakuta hifadhi ya pili yenye lebo `cidata` iliyobeba faili zake za usanidi, hukinakili, huruka mchawi wa usanidi kabisa, na huwasha upya yenyewe kwenye mfumo uliokamilika. Hakuna muundo maalum wa ISO, hakuna kipengee cha ziada kwenye menyu ya kuwasha — bila hifadhi kama hiyo iliyounganishwa, hakuna kinachobadilika na unapata mchawi wa kawaida.
 
-Hii hufanya Omarchy kuwa bora kama picha ya msingi kwa mazingira ya maendeleo yanayotumika na kutupwa: unda VM katika Proxmox au kwa Packer, iwashe, andika nenosiri la diski inapowasha upya, ingia kwa SSH. `cidata` ni lebo ya cloud-init `NoCloud`, kwa hivyo zana zote za kawaida za kuunda mashine pepe tayari zinajua jinsi ya kuunganisha hifadhi kama hiyo.
+Hii hufanya Fristad kuwa bora kama picha ya msingi kwa mazingira ya maendeleo yanayotumika na kutupwa: unda VM katika Proxmox au kwa Packer, iwashe, andika nenosiri la diski inapowasha upya, ingia kwa SSH. `cidata` ni lebo ya cloud-init `NoCloud`, kwa hivyo zana zote za kawaida za kuunda mashine pepe tayari zinajua jinsi ya kuunganisha hifadhi kama hiyo.
 
 ## Faili za usanidi
 
@@ -17,13 +17,13 @@ Faili hizo ni hasa zile ambazo mchawi wa kisakinishaji chenyewe huandika, kwa hi
 
 Tengeneza hashi ya nenosiri kwa `user_credentials.json` kwa `openssl passwd -6 "yourpassword"`.
 
-Jina na barua pepe kwa ajili ya commit za git si sehemu ya usakinishaji. Viweke mara tu mashine inapokuwa imewashwa, kwa SSH kwa mfano, kwa `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Jina na barua pepe kwa ajili ya commit za git si sehemu ya usakinishaji. Viweke mara tu mashine inapokuwa imewashwa, kwa SSH kwa mfano, kwa `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Unaweza pia kuweka faili tupu yenye jina `defer-provisioning` badala ya `user_credentials.json`. Hiyo huendesha [usakinishaji wa kumwandalia mmiliki mwingine](02-getting-started.md) ule ule ambao unaweza kuuanzisha kwa maingiliano: mashine husakinishwa bila taarifa zozote za kibinafsi, na yeyote anayeiwasha kwanza huchagua kibodi yake na kuunda mtumiaji wake. Hiyo ndiyo hali kwa ajili ya vifaa vya kuunda picha, ambapo hifadhi haipaswi kubeba sifa za mtu yeyote kabisa.
 
 ## Ufikiaji wa SSH
 
-Wakati `authorized_keys` ipo, usakinishaji huweka funguo hizo kama `~/.ssh/authorized_keys` ya mtumiaji, huwasha `sshd`, na kuifungulia firewall. (Usakinishaji wa kawaida wa Omarchy huja na openssh huku huduma ikiwa imezimwa na mlango ukiwa umefungwa, kwa hivyo mashine isiyosimamiwa isingeweza kufikiwa vinginevyo.) Usakinishaji huongeza funguo zako tu — hailegezi mipangilio mingine yoyote ya uthibitishaji ya daemon ya SSH.
+Wakati `authorized_keys` ipo, usakinishaji huweka funguo hizo kama `~/.ssh/authorized_keys` ya mtumiaji, huwasha `sshd`, na kuifungulia firewall. (Usakinishaji wa kawaida wa Fristad huja na openssh huku huduma ikiwa imezimwa na mlango ukiwa umefungwa, kwa hivyo mashine isiyosimamiwa isingeweza kufikiwa vinginevyo.) Usakinishaji huongeza funguo zako tu — hailegezi mipangilio mingine yoyote ya uthibitishaji ya daemon ya SSH.
 
 Wakati `tailscale_authkey` ipo, mashine hujiunga na tailnet yako kwenye kuwasha kwa kwanza badala yake: Tailscale husakinishwa kutoka kwenye vifurushi vilivyojumuishwa kwenye ISO, firewall huruhusu kiolesura cha tailnet, na kazi ya nyuma huendesha uunganishaji mara tu mashine inapopata mtandao kweli, ikijaribu tena hadi ifanikiwe. Tumia ufunguo unaoweza kutumika tena, ulioidhinishwa mapema ili picha moja ya hifadhi iweze kuhudumia mashine nyingi.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Kisha iunganishe kwenye VM pamoja na ISO ya Omarchy. Huu hapa ni mfano kamili wa Proxmox:
+Kisha iunganishe kwenye VM pamoja na ISO ya Fristad. Huu hapa ni mfano kamili wa Proxmox:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

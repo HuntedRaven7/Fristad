@@ -11,9 +11,9 @@ import "services"
 ShellRoot {
   id: root
 
-  readonly property string resultPath: Quickshell.env("OMARCHY_QML_TEST_RESULT")
-  readonly property string snapshotPath: Quickshell.env("OMARCHY_QML_TEST_SNAPSHOT")
-  readonly property string snapshotNextPath: Quickshell.env("OMARCHY_QML_TEST_SNAPSHOT_NEXT")
+  readonly property string resultPath: Quickshell.env("FRISTAD_QML_TEST_RESULT")
+  readonly property string snapshotPath: Quickshell.env("FRISTAD_QML_TEST_SNAPSHOT")
+  readonly property string snapshotNextPath: Quickshell.env("FRISTAD_QML_TEST_SNAPSHOT_NEXT")
   property var failures: []
   property bool revealed: false
   property bool resultWritten: false
@@ -49,7 +49,7 @@ ShellRoot {
   function startCacheCheck() {
     if (resultWritten) return
     if (!snapshotPath || !snapshotNextPath) {
-      fail("missing OMARCHY_QML_TEST_SNAPSHOT or OMARCHY_QML_TEST_SNAPSHOT_NEXT")
+      fail("missing FRISTAD_QML_TEST_SNAPSHOT or FRISTAD_QML_TEST_SNAPSHOT_NEXT")
       writeResult()
       return
     }
@@ -109,12 +109,12 @@ ShellRoot {
 
   QtObject {
     id: fakeHost
-    property var services: ({ "omarchy.background": fakeBgService })
+    property var services: ({ "fristad.background": fakeBgService })
     property bool pluginReloading: false
     property var pluginRegistry: null
     property var bar: ({})
     function firstPartyServiceFor(id) {
-      return id === "omarchy.background" ? fakeBgService : null
+      return id === "fristad.background" ? fakeBgService : null
     }
   }
 

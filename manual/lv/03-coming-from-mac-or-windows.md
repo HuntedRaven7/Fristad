@@ -1,12 +1,12 @@
 # Ja tu nāc no Mac vai Windows
 
-Ja esi gadiem ilgi strādājis ar macOS vai Windows, tavi pirksti zina simt lietu, ko smadzenes ir aizmirsušas, ka vispār ir iemācījušās. Šī nodaļa ir tulkošanas slānis: kur šie instinkti nonāk sistēmā Omarchy. Pašas funkcijas ir padziļināti aprakstītas citur — šis ir tikai karte.
+Ja esi gadiem ilgi strādājis ar macOS vai Windows, tavi pirksti zina simt lietu, ko smadzenes ir aizmirsušas, ka vispār ir iemācījušās. Šī nodaļa ir tulkošanas slānis: kur šie instinkti nonāk sistēmā Fristad. Pašas funkcijas ir padziļināti aprakstītas citur — šis ir tikai karte.
 
 ### Super ir visa centrs
 
-Visas muskuļu atmiņas, ko esi izveidojis ap Cmd vai Windows taustiņu, pāriet uz vienu taustiņu: Super. Tas ir Windows taustiņš uz PC klaviatūras, un tas ir enkurs gandrīz katram īsinājumtaustiņam sistēmā Omarchy.
+Visas muskuļu atmiņas, ko esi izveidojis ap Cmd vai Windows taustiņu, pāriet uz vienu taustiņu: Super. Tas ir Windows taustiņš uz PC klaviatūras, un tas ir enkurs gandrīz katram īsinājumtaustiņam sistēmā Fristad.
 
-Tavs Spotlight, Raycast vai sākuma izvēlnes reflekss kļūst par `Super + Space`. Tas atver Omarchy izvēlni, kas palaiž lietotnes, maina iestatījumus, instalē programmatūru, tver ekrānu — gandrīz visu. Sāc rakstīt, lai filtrētu. `Super + Alt + Space` parāda visas lietotnes vienā režģī, tāpat kā Launchpad. Skati [navigāciju](04-navigation.md).
+Tavs Spotlight, Raycast vai sākuma izvēlnes reflekss kļūst par `Super + Space`. Tas atver Fristad izvēlni, kas palaiž lietotnes, maina iestatījumus, instalē programmatūru, tver ekrānu — gandrīz visu. Sāc rakstīt, lai filtrētu. `Super + Alt + Space` parāda visas lietotnes vienā režģī, tāpat kā Launchpad. Skati [navigāciju](04-navigation.md).
 
 ### Nekādu ikonu uz darbvirsmas, un doks netraucē
 
@@ -22,20 +22,20 @@ Darbvietas šķitīs pazīstamas: tās ir macOS Spaces vai Windows virtuālās d
 
 ### Kopēšana un ielīmēšana vienkārši strādā
 
-Mac datorā tev visur bija Cmd + C. Windows datorā tev visur bija Ctrl + C — izņemot termināli, kur tas nogalina tavu programmu. Omarchy tev dod `Super + C`, `Super + X` un `Super + V`, un tie strādā visur, arī terminālī. Nekāda atsevišķa refleksa, ko mācīties čaulai.
+Mac datorā tev visur bija Cmd + C. Windows datorā tev visur bija Ctrl + C — izņemot termināli, kur tas nogalina tavu programmu. Fristad tev dod `Super + C`, `Super + X` un `Super + V`, un tie strādā visur, arī terminālī. Nekāda atsevišķa refleksa, ko mācīties čaulai.
 
 Windows cilvēki: jūsu Win + V starpliktuves vēsture dzīvo uz `Super + Ctrl + V`, un tā glabā gan attēlus, gan tekstu. Skati [vienotā starpliktuve un vēsture](08-unified-clipboard-history.md).
 
 ### Tulkošanas tabula
 
-| Pēc kā tu sniedzies | Omarchy |
+| Pēc kā tu sniedzies | Fristad |
 | ------------- | ---------- |
-| Spotlight / Raycast / Start menu | `Super + Space` — Omarchy izvēlne |
+| Spotlight / Raycast / Start menu | `Super + Space` — Fristad izvēlne |
 | AirDrop | LocalSend, ar `Super + Ctrl + S` — skati [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` vai `Print Screen` — skati [ekrānuzņēmumi un ierakstīšana](12-screenshots-recording.md) |
 | Notification Center | Paziņojumu vēsture uz `Super + Shift + Alt + ,` |
 | Time Machine (sistēmai) | Automātiski [sistēmas momentuzņēmumi](47-system-snapshots.md) katrā atjauninājumā |
-| App Store / instalētāja lejupielāde | _Install_ izvēlnē vai `omarchy pkg add` — skati [citas pakotnes](29-other-packages.md) |
+| App Store / instalētāja lejupielāde | _Install_ izvēlnē vai `fristad pkg add` — skati [citas pakotnes](29-other-packages.md) |
 | System Settings / Control Panel | _Setup_ izvēlnē, kas rediģē vienkāršus konfigurācijas failus — skati [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files, uz `Super + Shift + F` — skati [GUIs](22-guis.md) |
 | Safari / Edge | Google Chrome uz `Super + Shift + Return`; izvēlies citu sadaļā _Setup > Defaults > Browser_ — skati [pārlūki](23-browsers.md) |
@@ -46,7 +46,7 @@ Windows cilvēki: jūsu Win + V starpliktuves vēsture dzīvo uz `Super + Ctrl +
 
 Daudzi iestatījumi dzīvo teksta failos, ko tu rediģē, nevis paneļos, kuros klikšķini. Tas izklausās primitīvi, līdz saproti, ka tas nozīmē, ka katru pielāgojumu var redzēt, nokopēt uz nākamo datoru un ievietot versiju vadībā. _Setup_ izvēlne tevi iemet tieši pareizajā failā un restartē visu, kas jārestartē, kad esi pabeidzis.
 
-Atjauninājumi nāk caur vienu komandu — _Update > Omarchy_ — kas atjaunina pašu Omarchy un katru pakotni sistēmā, pirms tam izveidojot momentuzņēmumu. Nekādu atsevišķu lietotņu atjauninātāju, kas baksta tevi nejaušos brīžos. Skati [atjauninājumus](30-updates.md).
+Atjauninājumi nāk caur vienu komandu — _Update > Fristad_ — kas atjaunina pašu Fristad un katru pakotni sistēmā, pirms tam izveidojot momentuzņēmumu. Nekādu atsevišķu lietotņu atjauninātāju, kas baksta tevi nejaušos brīžos. Skati [atjauninājumus](30-updates.md).
 
 Programmatūra nāk no pakotņu pārvaldnieka, nevis no lejupielādētiem instalētājiem.
 
@@ -54,7 +54,7 @@ Un, kad tu aizver logu, lietotne patiešām aizveras. Nav nekādas macOS rakstur
 
 ### Uz Mac aparatūras
 
-Omarchy labi strādā Intel Mac datoros un M1, M2 un M3 Mac datoros ar Omarchy for Apple Silicon. Skati [Mac atbalstu](44-mac-support.md). Un klaviatūra ir tev laipna: Omarchy neko nepārkartē, un Linux Command taustiņu uztver kā Super, tāpēc Super atrodas tieši tur, kur vienmēr bija Cmd. Tavs īkšķis pārcelšanos nepamanīs.
+Fristad labi strādā Intel Mac datoros un M1, M2 un M3 Mac datoros ar Fristad for Apple Silicon. Skati [Mac atbalstu](44-mac-support.md). Un klaviatūra ir tev laipna: Fristad neko nepārkartē, un Linux Command taustiņu uztver kā Super, tāpēc Super atrodas tieši tur, kur vienmēr bija Cmd. Tavs īkšķis pārcelšanos nepamanīs.
 
 ### Dod tam divas nedēļas
 

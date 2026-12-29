@@ -1,10 +1,10 @@
 # Sokongan Mac
 
-## Omarchy for Apple Silicon
+## Fristad for Apple Silicon
 
-Omarchy for Apple Silicon ialah penyelesaian rasmi Omacom, pertama kali dikeluarkan dengan Omarchy 4.5. Ia dipasang bersebelahan dengan macOS, dan anda memilih antara kedua-duanya apabila Mac anda bermula.
+Fristad for Apple Silicon ialah penyelesaian rasmi Omacom, pertama kali dikeluarkan dengan Fristad 4.5. Ia dipasang bersebelahan dengan macOS, dan anda memilih antara kedua-duanya apabila Mac anda bermula.
 
-Terima notis tentang Omarchy Mac? Pergi ke [Berasal daripada Omarchy Mac](#coming-from-omarchy-mac).
+Terima notis tentang Fristad Mac? Pergi ke [Berasal daripada Fristad Mac](#coming-from-fristad-mac).
 
 Ia berjalan pada Mac berikut:
 
@@ -20,57 +20,57 @@ Ia berjalan pada Mac berikut:
 
 Mac M4 dan yang lebih baharu belum disokong lagi. Sokongan M4 sedang diuji pada saluran edge dan akan datang seterusnya. Pemasang menyemak Mac anda sebelum ia mengubah apa-apa.
 
-Pada mana-mana Mac Apple Silicon, termasuk M4 dan yang lebih baharu, anda boleh menjalankan Omarchy dalam mesin maya dengan [Try Omarchy](https://github.com/omacom/try-omarchy).
+Pada mana-mana Mac Apple Silicon, termasuk M4 dan yang lebih baharu, anda boleh menjalankan Fristad dalam mesin maya dengan [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Apa yang anda perlukan
 
 - macOS 15 Sequoia atau yang lebih baharu, dan akaun pentadbir
-- Ruang cakera kosong untuk Omarchy. Pemasang mencadangkan saiz dan membenarkan anda mengubahnya.
+- Ruang cakera kosong untuk Fristad. Pemasang mencadangkan saiz dan membenarkan anda mengubahnya.
 - Salinan sandaran Mac anda, kuasa, dan sambungan internet. Pemasangan memuat turun beberapa gigabait.
 
 ### Pemasangan
 
-Anda memasang daripada macOS. Pasang Omarchy Installer dengan [Homebrew](https://brew.sh):
+Anda memasang daripada macOS. Pasang Fristad Installer dengan [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Atau muat turun Omarchy Installer daripada [omarchy.org](https://omarchy.org/#install) dan bukanya.
+Atau muat turun Fristad Installer daripada [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) dan bukanya.
 
-Pemasang menyemak Mac anda, menunjukkan pelannya kepada anda, dan menyediakan ruang untuk Omarchy dengan mengecilkan partition macOS. macOS kekal pada cakera dan tiada pemacu USB diperlukan. Apabila peringkat pertama selesai, ia membimbing anda menyelesaikan persediaan dalam macOS Recovery: matikan, tahan butang kuasa sehingga "Loading startup options" muncul, pilih Omarchy, dan ikut langkah-langkahnya.
+Pemasang menyemak Mac anda, menunjukkan pelannya kepada anda, dan menyediakan ruang untuk Fristad dengan mengecilkan partition macOS. macOS kekal pada cakera dan tiada pemacu USB diperlukan. Apabila peringkat pertama selesai, ia membimbing anda menyelesaikan persediaan dalam macOS Recovery: matikan, tahan butang kuasa sehingga "Loading startup options" muncul, pilih Fristad, dan ikut langkah-langkahnya.
 
-Pada but pertama, Omarchy meminta kata laluan yang menyulitkan cakeranya. Tiada kunci pemulihan: jika anda terlupa kata laluan, fail Omarchy anda tidak dapat dipulihkan.
+Pada but pertama, Fristad meminta kata laluan yang menyulitkan cakeranya. Tiada kunci pemulihan: jika anda terlupa kata laluan, fail Fristad anda tidak dapat dipulihkan.
 
-Untuk bertukar antara Omarchy dan macOS kemudian, matikan, kemudian tahan butang kuasa sehingga pilihan permulaan muncul dan pilih satu.
+Untuk bertukar antara Fristad dan macOS kemudian, matikan, kemudian tahan butang kuasa sehingga pilihan permulaan muncul dan pilih satu.
 
-### Berasal daripada Omarchy Mac
+### Berasal daripada Fristad Mac
 
-Omarchy Mac kini sebahagian daripada Omarchy for Apple Silicon, dan setiap Mac yang menjalankannya disokong. Pemasangan semasa anda terus berjalan, dan pakej sistemnya masih dikemas kini, tetapi ia tidak lagi menerima kemas kini Omarchy. Tiada tarikh akhir dan tiada naik taraf di tempat: anda membuat sandaran, membuang pemasangan lama, memasang baharu, dan memulihkan. Langkah 2 hingga 5 berlaku dalam macOS, jadi buka halaman ini pada telefon anda sebelum anda memulakan semula.
+Fristad Mac kini sebahagian daripada Fristad for Apple Silicon, dan setiap Mac yang menjalankannya disokong. Pemasangan semasa anda terus berjalan, dan pakej sistemnya masih dikemas kini, tetapi ia tidak lagi menerima kemas kini Fristad. Tiada tarikh akhir dan tiada naik taraf di tempat: anda membuat sandaran, membuang pemasangan lama, memasang baharu, dan memulihkan. Langkah 2 hingga 5 berlaku dalam macOS, jadi buka halaman ini pada telefon anda sebelum anda memulakan semula.
 
-1. **Buat sandaran daripada Omarchy, di luar Mac.** Membuang pemasangan lama akan memadamkannya, dan macOS tidak dapat membaca cakera Omarchy. Salin folder home anda ke pemacu luaran atau komputer lain, termasuk kunci SSH dan GPG, profil pelayar dan kerja yang belum ditolak. Simpan senarai pakej anda dengan `pacman -Qqe > ~/packages.txt`. Buat sandaran macOS juga, kerana membuang dan memasang kedua-duanya mengubah saiz cakeranya.
+1. **Buat sandaran daripada Fristad, di luar Mac.** Membuang pemasangan lama akan memadamkannya, dan macOS tidak dapat membaca cakera Fristad. Salin folder home anda ke pemacu luaran atau komputer lain, termasuk kunci SSH dan GPG, profil pelayar dan kerja yang belum ditolak. Simpan senarai pakej anda dengan `pacman -Qqe > ~/packages.txt`. Buat sandaran macOS juga, kerana membuang dan memasang kedua-duanya mengubah saiz cakeranya.
 2. **Mulakan Mac anda dalam macOS.** Matikan, tahan butang kuasa sehingga pilihan permulaan muncul, dan pilih macOS.
-3. **Pasang Omarchy Installer** seperti yang ditunjukkan dalam [Pemasangan](#installing).
-4. **Buang pemasangan lama.** Buka Omarchy Installer dan pilih Installation > Remove Omarchy. Ia menunjukkan apa yang akan dipadam dan mengembalikan ruang kepada macOS. Jika ia tidak mengenali pemasangan anda, ia berhenti tanpa mengubah cakera. Minta bantuan dalam [Discord](https://discord.gg/tXFUdasqhY) daripada memadam partition secara manual, yang boleh memadam macOS.
-5. **Pasang Omarchy for Apple Silicon** dengan pemasang.
+3. **Pasang Fristad Installer** seperti yang ditunjukkan dalam [Pemasangan](#installing).
+4. **Buang pemasangan lama.** Buka Fristad Installer dan pilih Installation > Remove Fristad. Ia menunjukkan apa yang akan dipadam dan mengembalikan ruang kepada macOS. Jika ia tidak mengenali pemasangan anda, ia berhenti tanpa mengubah cakera. Minta bantuan dalam [Discord](https://github.com/HuntedRaven7/Fristad/discussions) daripada memadam partition secara manual, yang boleh memadam macOS.
+5. **Pasang Fristad for Apple Silicon** dengan pemasang.
 6. **Pulihkan fail anda.** Pulihkan tetapan anda sedikit demi sedikit daripada menyalin semua `~/.config` ke atas tetapan lalai baharu, kerana tetapan lama boleh mengatasinya.
 
 ### Perlu diketahui
 
 - Pada MacBook M1 dan M2, bangun daripada tidur dengan membuka penutup atau menekan butang kuasa.
-- Soalan atau masalah: tanya dalam [Discord](https://discord.gg/tXFUdasqhY) kami.
+- Soalan atau masalah: tanya dalam [Discord](https://github.com/HuntedRaven7/Fristad/discussions) kami.
 
-[README pemasang](https://github.com/omacom/omarchy-mac-installer#readme) merangkumi saluran keluaran, mengemas kini pemasang dan membuang Omarchy.
+[README pemasang](https://github.com/HuntedRaven7/fristad-mac-installer#readme) merangkumi saluran keluaran, mengemas kini pemasang dan membuang Fristad.
 
 ## Mac Intel
 
-Dalam satu ujian ringkas, kami berjaya mencapai peningkatan prestasi 36% pada MacBook Pro 2019 hanya dengan memasang Omarchy.
+Dalam satu ujian ringkas, kami berjaya mencapai peningkatan prestasi 36% pada MacBook Pro 2019 hanya dengan memasang Fristad.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Memasang Omarchy pada Mac
+### Memasang Fristad pada Mac
 
-Omarchy hanya menyokong menjadi **satu-satunya** OS yang dipasang buat masa ini. Semasa pemasangan, pemacu akan dipadam sepenuhnya dan MacOS tidak lagi boleh dibut.
+Fristad hanya menyokong menjadi **satu-satunya** OS yang dipasang buat masa ini. Semasa pemasangan, pemacu akan dipadam sepenuhnya dan MacOS tidak lagi boleh dibut.
 
 Anda masih boleh memulihkannya kemudian melalui Internet Recovery jika anda mahu.
 
@@ -99,13 +99,13 @@ Pemasang mengesan perkakasan Mac dan menggunakan pembaikan yang diperlukan secar
 
 ### Had Diketahui
 
-Ahli komuniti sentiasa berusaha mencari penyelesaian untuk cabaran ini jadi jika ini bermasalah untuk anda, sertai #omarchy-on-other dalam [Discord](https://discord.gg/tXFUdasqhY) kami dan lihat jika ada sebarang kaedah terkini untuk menyelesaikannya.
+Ahli komuniti sentiasa berusaha mencari penyelesaian untuk cabaran ini jadi jika ini bermasalah untuk anda, sertai #fristad-on-other dalam [Discord](https://github.com/HuntedRaven7/Fristad/discussions) kami dan lihat jika ada sebarang kaedah terkini untuk menyelesaikannya.
 
 #### Kamera FaceTime HD
 
 Pemacu kamera membuatkan mesin tergantung jika ia dimuatkan apabila Mac berhibernasi, jadi ia dinyahmuatkan terlebih dahulu. Ia tidak boleh dinyahmuatkan semasa aplikasi membuka kamera, jadi hibernasi dibatalkan dengan pemberitahuan yang menamakan aplikasi itu: tutup aplikasi itu dan berhibernasi semula. Itu termasuk berhibernasi secara automatik apabila bateri kritikal, dan suspend-then-hibernate, yang ditolak sebelum ia suspend. Suspend biasa ditolak oleh pemacu itu sendiri semasa kamera terbuka, tanpa pemberitahuan.
 
-Firmware kamera dimuat turun daripada Apple, jadi kamera hanya berfungsi sebaik sahaja Mac telah dalam talian. Muat turun bermula semasa but dan dicuba semula setiap 15 minit selagi masalahnya ialah rangkaian; jika fail Apple telah berubah, ia berhenti dan menunggu kemas kini Omarchy. Jika kamera tidak muncul, `journalctl -u facetimehd-firmware-fetcher` memberitahu sebabnya, `sudo systemctl restart facetimehd-firmware-fetcher` mencuba lagi, dan but semula memuatkan pemacu jika muat turun telah selesai tetapi kamera masih tiada.
+Firmware kamera dimuat turun daripada Apple, jadi kamera hanya berfungsi sebaik sahaja Mac telah dalam talian. Muat turun bermula semasa but dan dicuba semula setiap 15 minit selagi masalahnya ialah rangkaian; jika fail Apple telah berubah, ia berhenti dan menunggu kemas kini Fristad. Jika kamera tidak muncul, `journalctl -u facetimehd-firmware-fetcher` memberitahu sebabnya, `sudo systemctl restart facetimehd-firmware-fetcher` mencuba lagi, dan but semula memuatkan pemacu jika muat turun telah selesai tetapi kamera masih tiada.
 
 #### Peranti dengan Cip T1
 
@@ -150,4 +150,4 @@ Ianya iMac 27-inch 2017 tiada cip T2, jadi pemasang menyediakannya seperti Mac I
 - Kawalan kecerahan tiada kesan
 - Tidur membuatkan mesin tergantung; hanya kitaran kuasa dapat memulihkannya
 
-Penampal komuniti untuk model ini membaiki paparan, bunyi dan kecerahan: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Penampal komuniti untuk model ini membaiki paparan, bunyi dan kecerahan: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

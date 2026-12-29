@@ -1,6 +1,6 @@
 # Dual Boot Install
 
-You're able to install Omarchy to a single partition alongside Windows or other installations.
+You're able to install Fristad to a single partition alongside Windows or other installations.
 
 This installation method still encrypts the partition with LUKS, so it's effectively no different than a full-drive install and simply requires free space to be available on the disk.
 
@@ -14,17 +14,17 @@ If Windows uses BitLocker, [turn it off](#bitlocker) first. Then right-click the
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Input the amount you'd like to shrink the volume by. Note that this will be the size of your future Omarchy install inclusive of the boot partition.
+ Input the amount you'd like to shrink the volume by. Note that this will be the size of your future Fristad install inclusive of the boot partition.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-When you're finished, you should see something like this where the 50GB section is where we'll install Omarchy in this example.
+When you're finished, you should see something like this where the 50GB section is where we'll install Fristad in this example.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Installing Omarchy
+## Installing Fristad
 
-The install process for Omarchy is effectively the same as normal. After you select your disk, you'll be given the option of **Free space install**. Select that option to prevent wiping the full disk.
+The install process for Fristad is effectively the same as normal. After you select your disk, you'll be given the option of **Free space install**. Select that option to prevent wiping the full disk.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Confirm that everything looks good and wait for the install to finish like norma
 
 ## Choosing your OS at boot
 
-Run `omarchy-boot-backend` to see which boot menu you have:
+Run `fristad-boot-backend` to see which boot menu you have:
 
 - **`systemd-boot`:** Windows shows up in the menu by itself. If the menu doesn't appear, hold `Space` while the computer starts. If Windows isn't listed, pick Windows Boot Manager from your computer's own boot menu instead.
 - **`limine`:** Run `limine-scan` to add Windows to the menu. Press any key as soon as Limine starts to open the menu.
@@ -44,8 +44,8 @@ The installer stops if the disk still uses BitLocker. In Windows, turn off BitLo
 
  ![dual-boot-7](images/dual-boot-7.webp)
 
-If you turn BitLocker back on later, start Windows from your computer's own boot menu rather than Omarchy's. Started from Omarchy's menu, Windows asks for its BitLocker recovery key. And [suspend BitLocker](48-security.md#windows-and-bitlocker) before setting up Secure Boot.
+If you turn BitLocker back on later, start Windows from your computer's own boot menu rather than Fristad's. Started from Fristad's menu, Windows asks for its BitLocker recovery key. And [suspend BitLocker](48-security.md#windows-and-bitlocker) before setting up Secure Boot.
 
 ## Reinstalling Windows
 
-If this computer shipped with Windows, its product key is stored in the firmware. Run `omarchy windows key` to print it, so you can activate Windows again if you ever reinstall it on this machine.
+If this computer shipped with Windows, its product key is stored in the firmware. Run `fristad windows key` to print it, so you can activate Windows again if you ever reinstall it on this machine.

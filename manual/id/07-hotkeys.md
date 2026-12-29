@@ -8,7 +8,7 @@ Setiap tombol pintas berada di sebuah bidang, ditentukan oleh pengubahnya, dan s
 
 | Bidang | Apa saja yang ada di sana | Contoh |
 | --- | --- | --- |
-| `Super + key` | Sistem: jendela, ruang kerja, tata letak, dan menu inti | `Super + Space` menu Omarchy, `Super + W` tutup jendela, `Super + F` layar penuh |
+| `Super + key` | Sistem: jendela, ruang kerja, tata letak, dan menu inti | `Super + Space` menu Fristad, `Super + W` tutup jendela, `Super + F` layar penuh |
 | `Super + Shift + key` | Aplikasi | `Super + Shift + B` browser, `Super + Shift + E` email, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Panel dan menu sistem | `Super + Ctrl + A` audio, `Super + Ctrl + N` jaringan, `Super + Ctrl + C` menu tangkap |
 | `Super + Ctrl + Alt + key` | Tindakan cepat dan pemberitahuan | `Super + Ctrl + Alt + T` tampilkan waktu, `Super + Ctrl + Alt + B` baterai, `Super + Ctrl + Alt + C` tangkapan layar |
@@ -34,7 +34,7 @@ Jika bawaan tidak cocok untuk Anda (misalnya Anda ingin `Super + Shift + S` untu
 
 | Tombol Pintas | Fungsi |
 | ----------------------- | --------------------- |
-| `Super + Space` | Menu Omarchy (aplikasi dan segala hal lainnya) |
+| `Super + Space` | Menu Fristad (aplikasi dan segala hal lainnya) |
 | `Super + Alt + Space` | Kisi aplikasi |
 | `Super + Escape` | Menu sistem (tangguhkan, mulai ulang, dll) |
 | `Super + Ctrl + L` | Kunci komputer |
@@ -121,7 +121,7 @@ Pengubahan ukuran menggunakan dua tombol di kanan 0, apa pun yang tercetak pada 
 | `Super + Ctrl + .` | Transkode media |
 | `Super + Shift + Ctrl + A` | Mulai agen bawaan Anda |
 | `Power` key | Menu sistem |
-| `Super + Shift + Copilot` key | Menu Omarchy |
+| `Super + Shift + Copilot` key | Menu Fristad |
 
 ## Penyesuaian
 
@@ -187,7 +187,7 @@ Ubah/tambah ikatan di `~/.config/hypr/bindings.lua`.
 | `Super + V` | Tempel |
 | `Super + Ctrl + V` | Manajer clipboard |
 
-Biasanya di Linux, Anda perlu `Ctrl + Shift + C/V` untuk salin dan tempel di terminal dan `Ctrl + C/V` untuk melakukannya di semua tempat lain. Tombol pintas clipboard universal Omarchy ini bekerja di mana-mana.
+Biasanya di Linux, Anda perlu `Ctrl + Shift + C/V` untuk salin dan tempel di terminal dan `Ctrl + C/V` untuk melakukannya di semua tempat lain. Tombol pintas clipboard universal Fristad ini bekerja di mana-mana.
 
 ## Penangkapan
 
@@ -209,7 +209,7 @@ Biasanya di Linux, Anda perlu `Ctrl + Shift + C/V` untuk salin dan tempel di ter
 
 Dengan perekaman layar, tombol pintas pertama-tama menanyakan audio mana yang Anda inginkan, lalu mulai merekam. Tekan lagi untuk berhenti. Lihat [tangkapan layar dan perekaman](12-screenshots-recording.md) untuk detailnya.
 
-Semua opsi penangkapan juga dapat diakses di bawah _Pemicu > Tangkap_ di menu Omarchy (`Super + Space`).
+Semua opsi penangkapan juga dapat diakses di bawah _Pemicu > Tangkap_ di menu Fristad (`Super + Space`).
 
 ## Notifikasi
 
@@ -231,9 +231,9 @@ Semua opsi penangkapan juga dapat diakses di bawah _Pemicu > Tangkap_ di menu Om
 | `Super + Backspace` | Alihkan transparansi pada jendela |
 | `Super + Ctrl + Backspace` | Alihkan aspek persegi jendela tunggal |
 
-Gambar latar belakang tambahan ada di `~/.config/omarchy/backgrounds/<theme name>`. Juga tersedia melalui _Pasang > Gaya > Latar Belakang_ di menu Omarchy.
+Gambar latar belakang tambahan ada di `~/.config/fristad/backgrounds/<theme name>`. Juga tersedia melalui _Pasang > Gaya > Latar Belakang_ di menu Fristad.
 
-Semua opsi gaya juga dapat diakses di bawah _Tampilan_ di menu Omarchy (`Super + Space`).
+Semua opsi gaya juga dapat diakses di bawah _Tampilan_ di menu Fristad (`Super + Space`).
 
 ## Pengalih
 
@@ -334,7 +334,7 @@ Fungsi-fungsi ini harus dijalankan di dalam sesi Tmux.
 
 ## Terminal Ghostty
 
-Terminal Ghostty dipasang menggunakan _Pasang > Terminal_ melalui menu Omarchy.
+Terminal Ghostty dipasang menggunakan _Pasang > Terminal_ melalui menu Fristad.
 
 | Tombol Pintas | Fungsi |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Anda dapat menggunakan `Super + Ctrl + E` untuk menampilkan pemilih emoji lengka
 | `Shift + CapsLock Space N` | Nama Anda (seperti yang dimasukkan saat pengaturan) |
 | `Shift + CapsLock Space E` | Email Anda (seperti yang dimasukkan saat pengaturan) |
 
-Anda dapat menambahkan lebih banyak milik Anda sendiri dengan mengedit `~/.XCompose`, lalu menjalankan `omarchy restart xcompose` di terminal agar perubahan diterapkan.
+Anda dapat menambahkan lebih banyak milik Anda sendiri dengan mengedit `~/.XCompose`, lalu menjalankan `fristad restart xcompose` di terminal agar perubahan diterapkan.

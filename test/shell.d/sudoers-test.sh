@@ -16,16 +16,16 @@ trap 'rm -rf "$test_tmp"' EXIT
 # (which sudoers reads as "any arguments"), widens a grant and fails here. A new
 # drop-in needs a row: the grant it carries is reviewed here or nowhere.
 declare -A expected=(
-  [omarchy-chromium-claude]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-install-chromium-claude ""'
-  [omarchy-dns]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-dns Cloudflare, /usr/bin/omarchy-dns Google, /usr/bin/omarchy-dns AliDNS, /usr/bin/omarchy-dns DHCP'
-  [omarchy-locale-generate]="%wheel ALL=(root) NOPASSWD: $(jq -rs 'add | keys | map("/usr/bin/omarchy-locale-generate " + .) | join(", ")' "$registry" "$ROOT/default/i18n/regions.json")"
-  [omarchy-network-speedtest]='%wheel ALL=(root) NOPASSWD: /usr/bin/iw ^dev [A-Za-z0-9_][A-Za-z0-9_.-]* scan abort$'
-  [omarchy-passwd-tries]='Defaults passwd_tries=10'
-  [omarchy-sudo-no-lecture]='Defaults lecture=never'
-  [omarchy-sudo-timeout]='Defaults timestamp_timeout=10'
-  [omarchy-theme-browser]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-theme-set-browser-policy [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
-  [omarchy-theme-splash]='%wheel ALL=(root) NOPASSWD: /usr/bin/omarchy-theme-set-splash-colors [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f] [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f] [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f] [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
-  [omarchy-tzupdate]='%wheel ALL=(root) NOPASSWD: /usr/bin/timedatectl ^set-timezone [A-Za-z0-9_+][A-Za-z0-9_+.-]*(/[A-Za-z0-9_+][A-Za-z0-9_+.-]*)*$'
+  [fristad-chromium-claude]='%wheel ALL=(root) NOPASSWD: /usr/bin/fristad-install-chromium-claude ""'
+  [fristad-dns]='%wheel ALL=(root) NOPASSWD: /usr/bin/fristad-dns Cloudflare, /usr/bin/fristad-dns Google, /usr/bin/fristad-dns AliDNS, /usr/bin/fristad-dns DHCP'
+  [fristad-locale-generate]="%wheel ALL=(root) NOPASSWD: $(jq -rs 'add | keys | map("/usr/bin/fristad-locale-generate " + .) | join(", ")' "$registry" "$ROOT/default/i18n/regions.json")"
+  [fristad-network-speedtest]='%wheel ALL=(root) NOPASSWD: /usr/bin/iw ^dev [A-Za-z0-9_][A-Za-z0-9_.-]* scan abort$'
+  [fristad-passwd-tries]='Defaults passwd_tries=10'
+  [fristad-sudo-no-lecture]='Defaults lecture=never'
+  [fristad-sudo-timeout]='Defaults timestamp_timeout=10'
+  [fristad-theme-browser]='%wheel ALL=(root) NOPASSWD: /usr/bin/fristad-theme-set-browser-policy [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
+  [fristad-theme-splash]='%wheel ALL=(root) NOPASSWD: /usr/bin/fristad-theme-set-splash-colors [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f] [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f] [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f] [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
+  [fristad-tzupdate]='%wheel ALL=(root) NOPASSWD: /usr/bin/timedatectl ^set-timezone [A-Za-z0-9_+][A-Za-z0-9_+.-]*(/[A-Za-z0-9_+][A-Za-z0-9_+.-]*)*$'
 )
 
 rules_in() {
@@ -96,34 +96,34 @@ while IFS='|' read -r name verdict command args; do
     [[ $verdict == "refuse" ]] || fail "etc/sudoers.d/$name permits '$command $args'"
   fi
 done <<'ROWS'
-omarchy-tzupdate|permit|/usr/bin/timedatectl|set-timezone UTC
-omarchy-tzupdate|permit|/usr/bin/timedatectl|set-timezone America/Argentina/Buenos_Aires
-omarchy-tzupdate|permit|/usr/bin/timedatectl|set-timezone Etc/GMT+5
-omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone
-omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone UTC -H host
-omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone -M machine UTC
-omarchy-tzupdate|refuse|/usr/bin/timedatectl|-H host set-timezone UTC
-omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone ../../etc/shadow
-omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone /etc/localtime
-omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-timezone America//New_York
-omarchy-tzupdate|refuse|/usr/bin/timedatectl|set-ntp false
-omarchy-tzupdate|refuse|/usr/bin/tzupdate|
-omarchy-chromium-claude|permit|/usr/bin/omarchy-install-chromium-claude|
-omarchy-chromium-claude|refuse|/usr/bin/omarchy-install-chromium-claude|--anything
-omarchy-chromium-claude|refuse|/usr/bin/omarchy-install-chromium-claude|/etc/shadow
-omarchy-network-speedtest|permit|/usr/bin/iw|dev wlan0 scan abort
-omarchy-network-speedtest|permit|/usr/bin/iw|dev wlP4p1s0 scan abort
-omarchy-network-speedtest|permit|/usr/bin/iw|dev wlp0s20f3 scan abort
-omarchy-network-speedtest|permit|/usr/bin/iw|dev wifi_0.1-a scan abort
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan trigger
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan abort extra
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev -wlan0 scan abort
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev .wlan0 scan abort
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev ../wlan0 scan abort
-omarchy-network-speedtest|refuse|/usr/bin/iw|dev wlan0 set power_save off
-omarchy-network-speedtest|refuse|/usr/bin/iw|reg set US
-omarchy-network-speedtest|refuse|/usr/bin/iw|
+fristad-tzupdate|permit|/usr/bin/timedatectl|set-timezone UTC
+fristad-tzupdate|permit|/usr/bin/timedatectl|set-timezone America/Argentina/Buenos_Aires
+fristad-tzupdate|permit|/usr/bin/timedatectl|set-timezone Etc/GMT+5
+fristad-tzupdate|refuse|/usr/bin/timedatectl|set-timezone
+fristad-tzupdate|refuse|/usr/bin/timedatectl|set-timezone UTC -H host
+fristad-tzupdate|refuse|/usr/bin/timedatectl|set-timezone -M machine UTC
+fristad-tzupdate|refuse|/usr/bin/timedatectl|-H host set-timezone UTC
+fristad-tzupdate|refuse|/usr/bin/timedatectl|set-timezone ../../etc/shadow
+fristad-tzupdate|refuse|/usr/bin/timedatectl|set-timezone /etc/localtime
+fristad-tzupdate|refuse|/usr/bin/timedatectl|set-timezone America//New_York
+fristad-tzupdate|refuse|/usr/bin/timedatectl|set-ntp false
+fristad-tzupdate|refuse|/usr/bin/tzupdate|
+fristad-chromium-claude|permit|/usr/bin/fristad-install-chromium-claude|
+fristad-chromium-claude|refuse|/usr/bin/fristad-install-chromium-claude|--anything
+fristad-chromium-claude|refuse|/usr/bin/fristad-install-chromium-claude|/etc/shadow
+fristad-network-speedtest|permit|/usr/bin/iw|dev wlan0 scan abort
+fristad-network-speedtest|permit|/usr/bin/iw|dev wlP4p1s0 scan abort
+fristad-network-speedtest|permit|/usr/bin/iw|dev wlp0s20f3 scan abort
+fristad-network-speedtest|permit|/usr/bin/iw|dev wifi_0.1-a scan abort
+fristad-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan
+fristad-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan trigger
+fristad-network-speedtest|refuse|/usr/bin/iw|dev wlan0 scan abort extra
+fristad-network-speedtest|refuse|/usr/bin/iw|dev -wlan0 scan abort
+fristad-network-speedtest|refuse|/usr/bin/iw|dev .wlan0 scan abort
+fristad-network-speedtest|refuse|/usr/bin/iw|dev ../wlan0 scan abort
+fristad-network-speedtest|refuse|/usr/bin/iw|dev wlan0 set power_save off
+fristad-network-speedtest|refuse|/usr/bin/iw|reg set US
+fristad-network-speedtest|refuse|/usr/bin/iw|
 ROWS
 pass "the timezone rule admits zone names and refuses everything else"
 pass "the Claude extension rule admits the helper with no arguments and nothing else"
@@ -131,7 +131,7 @@ pass "the speed test rule admits only scan abort on valid interface names"
 
 # --- Root halves resolve helpers from a trusted PATH ---
 
-# Under sudo, a dev link (etc/sudoers.d/omarchy-dev-path) prepends a
+# Under sudo, a dev link (etc/sudoers.d/fristad-dev-path) prepends a
 # user-writable checkout bin/ to secure_path, so each helper must pin PATH to
 # system directories once it holds root. Each runs as root inside a user and
 # mount namespace, with /etc bound to a scratch copy so nothing it writes or
@@ -173,42 +173,42 @@ SH
       fail "root $1 resolves system helpers from a trusted PATH, not the invocation PATH" "ran: $(tr '\n' ' ' <"$poison_ran")"
   }
 
-  # omarchy-dns with no argument only reads the DNS config.
+  # fristad-dns with no argument only reads the DNS config.
   etc=$(scratch_etc dns)
-  as_root "$etc" "$ROOT/bin/omarchy-dns" </dev/null >/dev/null 2>&1 ||
-    fail "root omarchy-dns runs its read-only trusted-PATH probe"
-  assert_trusted_path omarchy-dns
+  as_root "$etc" "$ROOT/bin/fristad-dns" </dev/null >/dev/null 2>&1 ||
+    fail "root fristad-dns runs its read-only trusted-PATH probe"
+  assert_trusted_path fristad-dns
 
-  # omarchy-locale-generate reads only the packaged registry and the real
+  # fristad-locale-generate reads only the packaged registry and the real
   # locale.gen as root: the test overrides below would otherwise enable
   # sv_SE for a code the packaged registry does not know.
   etc=$(scratch_etc locale)
   printf '#sv_SE.UTF-8 UTF-8\n' >"$etc/locale.gen"
   printf '#sv_SE.UTF-8 UTF-8\n' >"$test_tmp/override.gen"
   printf '{"zz": {"locale": "sv_SE.UTF-8"}}\n' >"$test_tmp/override.json"
-  if OMARCHY_LOCALE_REGISTRY="$test_tmp/override.json" OMARCHY_LOCALE_GEN="$test_tmp/override.gen" \
-    as_root "$etc" "$ROOT/bin/omarchy-locale-generate" zz </dev/null >/dev/null 2>&1; then
-    fail "root omarchy-locale-generate ignores a caller's registry override"
+  if FRISTAD_LOCALE_REGISTRY="$test_tmp/override.json" FRISTAD_LOCALE_GEN="$test_tmp/override.gen" \
+    as_root "$etc" "$ROOT/bin/fristad-locale-generate" zz </dev/null >/dev/null 2>&1; then
+    fail "root fristad-locale-generate ignores a caller's registry override"
   fi
   [[ $(<"$test_tmp/override.gen") == "#sv_SE.UTF-8 UTF-8" && $(<"$etc/locale.gen") == "#sv_SE.UTF-8 UTF-8" ]] ||
-    fail "root omarchy-locale-generate ignores the caller's locale.gen and registry overrides"
-  assert_trusted_path omarchy-locale-generate
+    fail "root fristad-locale-generate ignores the caller's locale.gen and registry overrides"
+  assert_trusted_path fristad-locale-generate
 
   # A code the packaged registry knows gets as far as locale.gen, which has to
   # be /etc's, not the caller's. localedef then fails to add to the
   # host's locale archive, which it could do if the test ran as real root.
   if (( EUID == 0 )); then
     skip "running as root; skipping the root locale.gen override probe, whose localedef would add to this machine's locale archive"
-  elif [[ $(jq -r '.sv.locale // empty' /usr/share/omarchy/default/i18n/locales.json 2>/dev/null) == "sv_SE.UTF-8" ]]; then
-    OMARCHY_LOCALE_GEN="$test_tmp/override.gen" \
-      as_root "$etc" "$ROOT/bin/omarchy-locale-generate" sv </dev/null >/dev/null 2>&1 || true
+  elif [[ $(jq -r '.sv.locale // empty' /usr/share/fristad/default/i18n/locales.json 2>/dev/null) == "sv_SE.UTF-8" ]]; then
+    FRISTAD_LOCALE_GEN="$test_tmp/override.gen" \
+      as_root "$etc" "$ROOT/bin/fristad-locale-generate" sv </dev/null >/dev/null 2>&1 || true
     [[ $(<"$test_tmp/override.gen") == "#sv_SE.UTF-8 UTF-8" && $(<"$etc/locale.gen") == "sv_SE.UTF-8 UTF-8" ]] ||
-      fail "root omarchy-locale-generate enables the locale in /etc/locale.gen, not the caller's" "$(<"$etc/locale.gen")"
+      fail "root fristad-locale-generate enables the locale in /etc/locale.gen, not the caller's" "$(<"$etc/locale.gen")"
   else
-    skip "Omarchy's packaged locale registry is not installed; skipping the root locale.gen override probe"
+    skip "Fristad's packaged locale registry is not installed; skipping the root locale.gen override probe"
   fi
 
-  # omarchy-theme-set-browser-policy writes its fixed policy directories: a
+  # fristad-theme-set-browser-policy writes its fixed policy directories: a
   # planted color.json directory or symlink is replaced, a planted managed
   # directory symlink and a browser that is not installed are left alone.
   etc=$(scratch_etc browser)
@@ -217,22 +217,22 @@ SH
   printf 'original\n' >"$test_tmp/pwn"
   ln -s "$test_tmp/pwn" "$etc/brave/policies/managed/color.json"
   ln -s "$test_tmp/attacker" "$etc/opt/edge/policies/managed"
-  as_root "$etc" "$ROOT/bin/omarchy-theme-set-browser-policy" 1c2027 </dev/null >/dev/null 2>&1 ||
-    fail "root omarchy-theme-set-browser-policy writes the policy directories"
-  assert_trusted_path omarchy-theme-set-browser-policy
+  as_root "$etc" "$ROOT/bin/fristad-theme-set-browser-policy" 1c2027 </dev/null >/dev/null 2>&1 ||
+    fail "root fristad-theme-set-browser-policy writes the policy directories"
+  assert_trusted_path fristad-theme-set-browser-policy
   for browser in chromium brave; do
     policy="$etc/$browser/policies/managed/color.json"
     [[ -f $policy && ! -L $policy ]] ||
-      fail "root omarchy-theme-set-browser-policy replaces a planted $browser color.json with a file"
+      fail "root fristad-theme-set-browser-policy replaces a planted $browser color.json with a file"
     [[ $(jq -r .BrowserThemeColor "$policy") == "#1c2027" ]] ||
-      fail "root omarchy-theme-set-browser-policy writes the color into $browser's policy"
+      fail "root fristad-theme-set-browser-policy writes the color into $browser's policy"
   done
   [[ $(<"$test_tmp/pwn") == "original" ]] ||
-    fail "root omarchy-theme-set-browser-policy does not write through a planted color.json symlink"
+    fail "root fristad-theme-set-browser-policy does not write through a planted color.json symlink"
   [[ -z $(ls -A "$test_tmp/attacker") ]] ||
-    fail "root omarchy-theme-set-browser-policy skips a managed directory that is a symlink"
+    fail "root fristad-theme-set-browser-policy skips a managed directory that is a symlink"
   [[ ! -e $etc/opt/chrome ]] ||
-    fail "root omarchy-theme-set-browser-policy does not create a policy root for a browser that is not installed"
+    fail "root fristad-theme-set-browser-policy does not create a policy root for a browser that is not installed"
 
   pass "root helpers resolve system tools from a trusted PATH and honor no caller overrides"
 else
@@ -260,9 +260,9 @@ SH
 chmod +x "$stub_bin/pkexec"
 
 # sudo answers listings the way it would with STUB_DROPIN installed beside
-# Omarchy's blanket %wheel rule: every command is permitted, and only the long
+# Fristad's blanket %wheel rule: every command is permitted, and only the long
 # listing (-l -l) prints the tags that show the drop-in's passwordless grant.
-# STUB_DROPIN empty stands for an install whose omarchy-settings predates it,
+# STUB_DROPIN empty stands for an install whose fristad-settings predates it,
 # or a user outside %wheel. Anything else is the elevation itself, logged.
 {
   echo '#!/bin/bash'
@@ -306,8 +306,8 @@ while IFS='|' read -r dropin command arg want; do
   if [[ $want == sudo* ]]; then
     # A dev-linked checkout elevates the packaged path like everyone else,
     # rather than handing sudo a path no rule can name.
-    got=$(OMARCHY_PATH="$test_tmp/checkout" elevation_for "$dropin" "$command" "$arg")
-    [[ $got == "$want" ]] || fail "$command $arg elevates the system install wherever OMARCHY_PATH points" "got: $got"
+    got=$(FRISTAD_PATH="$test_tmp/checkout" elevation_for "$dropin" "$command" "$arg")
+    [[ $got == "$want" ]] || fail "$command $arg elevates the system install wherever FRISTAD_PATH points" "got: $got"
 
     # Without the grant there is no terminal for sudo's prompt, so polkit asks.
     got=$(elevation_for "" "$command" "$arg")
@@ -315,13 +315,13 @@ while IFS='|' read -r dropin command arg want; do
       fail "$command $arg falls back to polkit where the sudoers grant is not installed" "got: $got"
   fi
 done <<'ROWS'
-omarchy-dns|omarchy-dns|Cloudflare|sudo /usr/bin/omarchy-dns Cloudflare
-omarchy-dns|omarchy-dns|Google|sudo /usr/bin/omarchy-dns Google
-omarchy-dns|omarchy-dns|AliDNS|sudo /usr/bin/omarchy-dns AliDNS
-omarchy-dns|omarchy-dns|DHCP|sudo /usr/bin/omarchy-dns DHCP
-omarchy-dns|omarchy-dns|cloudflare|sudo /usr/bin/omarchy-dns Cloudflare
-omarchy-dns|omarchy-dns|Custom|pkexec /usr/bin/omarchy-dns Custom
-omarchy-theme-browser|omarchy-theme-set-browser-policy|1c2027|sudo /usr/bin/omarchy-theme-set-browser-policy 1c2027
+fristad-dns|fristad-dns|Cloudflare|sudo /usr/bin/fristad-dns Cloudflare
+fristad-dns|fristad-dns|Google|sudo /usr/bin/fristad-dns Google
+fristad-dns|fristad-dns|AliDNS|sudo /usr/bin/fristad-dns AliDNS
+fristad-dns|fristad-dns|DHCP|sudo /usr/bin/fristad-dns DHCP
+fristad-dns|fristad-dns|cloudflare|sudo /usr/bin/fristad-dns Cloudflare
+fristad-dns|fristad-dns|Custom|pkexec /usr/bin/fristad-dns Custom
+fristad-theme-browser|fristad-theme-set-browser-policy|1c2027|sudo /usr/bin/fristad-theme-set-browser-policy 1c2027
 ROWS
 pass "helpers take the passwordless sudo grant where it reaches and polkit elsewhere"
 
@@ -331,7 +331,7 @@ pass "helpers take the passwordless sudo grant where it reaches and polkit elsew
 claude_extension_elevation() {
   : >"$test_tmp/elevation"
   STUB_DROPIN="${1:+$sudoers_dir/$1}" ELEVATION_LOG="$test_tmp/elevation" PATH="$stub_bin:$PATH" \
-    bash "$ROOT/bin/omarchy-install-chromium-claude" </dev/null >/dev/null 2>&1 || true
+    bash "$ROOT/bin/fristad-install-chromium-claude" </dev/null >/dev/null 2>&1 || true
   cat "$test_tmp/elevation"
 }
 if [[ -f /usr/share/chromium/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json &&
@@ -339,11 +339,11 @@ if [[ -f /usr/share/chromium/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json &&
   -f /usr/share/microsoft-edge/extensions/fcoeoabgfenejglbffodgkkbkcdhcgfn.json ]]; then
   skip "the Claude extension is already seeded here; skipping its elevation check"
 else
-  got=$(claude_extension_elevation omarchy-chromium-claude)
-  [[ $got == "sudo /usr/bin/omarchy-install-chromium-claude" ]] ||
+  got=$(claude_extension_elevation fristad-chromium-claude)
+  [[ $got == "sudo /usr/bin/fristad-install-chromium-claude" ]] ||
     fail "the Claude extension installer takes the passwordless grant without a terminal" "got: $got"
   got=$(claude_extension_elevation "")
-  [[ $got == "pkexec /usr/bin/omarchy-install-chromium-claude" ]] ||
+  [[ $got == "pkexec /usr/bin/fristad-install-chromium-claude" ]] ||
     fail "the Claude extension installer falls back to polkit without the grant" "got: $got"
   pass "the Claude extension installer takes the passwordless grant and polkit elsewhere"
 fi
@@ -359,11 +359,11 @@ expect_rejected() {
 }
 
 for bad in "" 1C2027 abc12 abc1234 1c202g ../../etc/passwd "1c2027 1c2027" '$(id)' "1c2027;id" "#1c2027"; do
-  expect_rejected omarchy-theme-browser omarchy-theme-set-browser-policy "$bad"
+  expect_rejected fristad-theme-browser fristad-theme-set-browser-policy "$bad"
 done
-expect_rejected omarchy-theme-browser omarchy-theme-set-browser-policy 1c2027 ffffff
+expect_rejected fristad-theme-browser fristad-theme-set-browser-policy 1c2027 ffffff
 for bad in Quad9 "Cloudflare;id" "Cloudflare Google"; do
-  expect_rejected omarchy-dns omarchy-dns "$bad"
+  expect_rejected fristad-dns fristad-dns "$bad"
 done
-expect_rejected omarchy-dns omarchy-dns Cloudflare Google
+expect_rejected fristad-dns fristad-dns Cloudflare Google
 pass "helpers reject malformed arguments before elevating"

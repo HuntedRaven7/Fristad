@@ -1,12 +1,11 @@
 # Motywy
 
-Omarchy zawiera dwadzieścia trzy piękne motywy. Możesz wybierać spośród nich w menu Omarchy (`Super + Space`), w sekcji _Wygląd > Motyw_, albo przejść bezpośrednio do selektora motywów za pomocą `Super + Ctrl + T`.
+Fristad zawiera dwadzieścia trzy piękne motywy. Możesz wybierać spośród nich w menu Fristad (`Super + Space`), w sekcji _Wygląd > Motyw_, albo przejść bezpośrednio do selektora motywów za pomocą `Super + Ctrl + T`.
 
-Każdy motyw nadaje styl pulpitowi, terminalowi, neovim, ekranowi aktywności (btop), Twojej przeglądarce (Chrome, Chromium, Edge lub Brave) oraz całej powłoce Omarchy: górnemu paskowi, menu, powiadomieniom, OSD i ekranowi blokady. (W przypadku Obsidian musisz ręcznie wybrać motyw Omarchy w aplikacji, w sekcji _Wygląd > Motywy_).
+Każdy motyw nadaje styl pulpitowi, terminalowi, neovim, ekranowi aktywności (btop), Twojej przeglądarce (Chrome, Chromium, Edge lub Brave) oraz całej powłoce Fristad: górnemu paskowi, menu, powiadomieniom, OSD i ekranowi blokady. (W przypadku Obsidian musisz ręcznie wybrać motyw Fristad w aplikacji, w sekcji _Wygląd > Motywy_).
 
 Motywy mają zestaw obrazów tła, spośród których możesz wybierać za pomocą `Super + Ctrl + W`.
 
-Możesz znaleźć jeszcze więcej motywów na [stronie z dodatkowymi motywami](https://omarchy.org/themes/) albo nawet [stworzyć własny motyw](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Ikony w programie uruchamiającym aplikacje i w doku są rysowane w kolorach Two
 - _Arcade_ rysuje te same aplikacje jako 8-bitową grafikę pikselową, tak jak zrobiłaby to stara konsola do gier.
 - _Original_ pokazuje każdą aplikację z ikoną nadaną jej przez jej twórcę.
 
-Zestaw ikon stworzony przez kogoś innego możesz zainstalować w sekcji _Instaluj > Styl > Ikony_ (albo za pomocą `omarchy icons install <git url>`), a usunąć go ponownie w sekcji _Usuń > Ikony_. _Aktualizuj > Dodatkowe ikony_ pobiera najnowszą wersję zainstalowanych przez Ciebie zestawów.
+Zestaw ikon stworzony przez kogoś innego możesz zainstalować w sekcji _Instaluj > Styl > Ikony_ (albo za pomocą `fristad icons install <git url>`), a usunąć go ponownie w sekcji _Usuń > Ikony_. _Aktualizuj > Dodatkowe ikony_ pobiera najnowszą wersję zainstalowanych przez Ciebie zestawów.
 
-Aby stworzyć własny zestaw, umieść swoje ikony w `~/.config/omarchy/icons/<name>/`, jeden plik na aplikację, nazwany zgodnie z wierszem `Icon=` z pliku `.desktop` aplikacji. Plik kończący się na `.svg` jest wyświetlany tak, jak jest. Plik kończący się na `.svg.tpl` jest rysowany w kolorach motywu: wpisz `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` lub `{{ icon_shadow }}` tam, gdzie ma się znaleźć kolor. Domyślny zestaw w `/usr/share/omarchy/icons/papercraft/` to dobre miejsce, od którego warto zacząć. Dodaj `preview.png`, aby pokazać swój zestaw w selektorze; bez niego Omarchy narysuje podgląd na podstawie Twoich ikon. Aby zmienić pojedynczą ikonę domyślnego zestawu, umieść swoją wersję w `~/.config/omarchy/icons/papercraft/`.
+Aby stworzyć własny zestaw, umieść swoje ikony w `~/.config/fristad/icons/<name>/`, jeden plik na aplikację, nazwany zgodnie z wierszem `Icon=` z pliku `.desktop` aplikacji. Plik kończący się na `.svg` jest wyświetlany tak, jak jest. Plik kończący się na `.svg.tpl` jest rysowany w kolorach motywu: wpisz `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` lub `{{ icon_shadow }}` tam, gdzie ma się znaleźć kolor. Domyślny zestaw w `/usr/share/fristad/icons/papercraft/` to dobre miejsce, od którego warto zacząć. Dodaj `preview.png`, aby pokazać swój zestaw w selektorze; bez niego Fristad narysuje podgląd na podstawie Twoich ikon. Aby zmienić pojedynczą ikonę domyślnego zestawu, umieść swoją wersję w `~/.config/fristad/icons/papercraft/`.
 
 ### Uruchamianie i logowanie
 
-Ekran, który prosi o hasło do dysku podczas uruchamiania komputera, oraz ekran logowania również podążają za motywem. Za każdym razem, gdy zmieniasz motyw, przejmują jego tło, kolor tekstu, kolor akcentu i czerwony kolor, więc nie ma osobnego projektu odblokowywania do wyboru. Na komputerach Mac z Apple Silicon ekran hasła do dysku zachowuje domyślny wygląd Omarchy niezależnie od motywu.
+Ekran, który prosi o hasło do dysku podczas uruchamiania komputera, oraz ekran logowania również podążają za motywem. Za każdym razem, gdy zmieniasz motyw, przejmują jego tło, kolor tekstu, kolor akcentu i czerwony kolor, więc nie ma osobnego projektu odblokowywania do wyboru. Na komputerach Mac z Apple Silicon ekran hasła do dysku zachowuje domyślny wygląd Fristad niezależnie od motywu.

@@ -1,10 +1,10 @@
 # Mac-tuki
 
-## Omarchy Apple Siliconille
+## Fristad Apple Siliconille
 
-Omarchy Apple Siliconille on virallinen Omacom-ratkaisu, joka julkaistiin ensimmäisen kerran Omarchy 4.5:n yhteydessä. Se asentuu macOS:n rinnalle, ja valitset niiden välillä Macin käynnistyessä.
+Fristad Apple Siliconille on virallinen Omacom-ratkaisu, joka julkaistiin ensimmäisen kerran Fristad 4.5:n yhteydessä. Se asentuu macOS:n rinnalle, ja valitset niiden välillä Macin käynnistyessä.
 
-Saitko ilmoituksen Omarchy Macista? Siirry kohtaan [Tuletko Omarchy Macista](#coming-from-omarchy-mac).
+Saitko ilmoituksen Fristad Macista? Siirry kohtaan [Tuletko Fristad Macista](#coming-from-fristad-mac).
 
 Se toimii näillä Maceilla:
 
@@ -20,57 +20,57 @@ Se toimii näillä Maceilla:
 
 M4:ää ja uudempia Maceja ei tueta vielä. M4-tuki on testissä edge-kanavalla ja tulee seuraavaksi. Asennusohjelma tarkistaa Macisi ennen kuin se muuttaa mitään.
 
-Millä tahansa Apple Silicon Macilla, myös M4:llä ja uudemmilla, voit ajaa Omarchyä virtuaalikoneessa [Try Omarchy](https://github.com/omacom/try-omarchy) -sovelluksella.
+Millä tahansa Apple Silicon Macilla, myös M4:llä ja uudemmilla, voit ajaa Fristadä virtuaalikoneessa [Try Fristad](https://github.com/omacom/try-fristad) -sovelluksella.
 
 ### Mitä tarvitset
 
 - macOS 15 Sequoia tai uudempi sekä järjestelmänvalvojan tili
-- Vapaata levytilaa Omarchylle. Asennusohjelma ehdottaa kokoa ja antaa muuttaa sitä.
+- Vapaata levytilaa Fristadlle. Asennusohjelma ehdottaa kokoa ja antaa muuttaa sitä.
 - Varmuuskopio Macistasi, virtaa ja internetyhteys. Asennus lataa useita gigatavuja.
 
 ### Asentaminen
 
-Asennat macOS:sta käsin. Asenna Omarchy Installer [Homebrew](https://brew.sh) -ohjelmalla:
+Asennat macOS:sta käsin. Asenna Fristad Installer [Homebrew](https://brew.sh) -ohjelmalla:
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Tai lataa Omarchy Installer osoitteesta [omarchy.org](https://omarchy.org/#install) ja avaa se.
+Tai lataa Fristad Installer osoitteesta [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) ja avaa se.
 
-Asennusohjelma tarkistaa Macisi, näyttää sinulle suunnitelman ja tekee tilaa Omarchylle pienentämällä macOS-osiota. macOS jää levylle eikä USB-asemaa tarvita. Kun ensimmäinen vaihe on valmis, se opastaa sinut viimeistelemään asennuksen macOS Recoveryssä: sammuta, pidä virtapainiketta painettuna, kunnes näkyviin tulee ”Loading startup options”, valitse Omarchy ja seuraa ohjeita.
+Asennusohjelma tarkistaa Macisi, näyttää sinulle suunnitelman ja tekee tilaa Fristadlle pienentämällä macOS-osiota. macOS jää levylle eikä USB-asemaa tarvita. Kun ensimmäinen vaihe on valmis, se opastaa sinut viimeistelemään asennuksen macOS Recoveryssä: sammuta, pidä virtapainiketta painettuna, kunnes näkyviin tulee ”Loading startup options”, valitse Fristad ja seuraa ohjeita.
 
-Ensimmäisellä käynnistyksellä Omarchy pyytää salasanaa, joka salaa sen levyn. Palautusavainta ei ole: jos unohdat salasanan, Omarchy-tiedostojasi ei voi palauttaa.
+Ensimmäisellä käynnistyksellä Fristad pyytää salasanaa, joka salaa sen levyn. Palautusavainta ei ole: jos unohdat salasanan, Fristad-tiedostojasi ei voi palauttaa.
 
-Vaihtaaksesi Omarchyn ja macOS:n välillä myöhemmin, sammuta, pidä sitten virtapainiketta painettuna, kunnes käynnistysvaihtoehdot tulevat näkyviin, ja valitse toinen.
+Vaihtaaksesi Fristadn ja macOS:n välillä myöhemmin, sammuta, pidä sitten virtapainiketta painettuna, kunnes käynnistysvaihtoehdot tulevat näkyviin, ja valitse toinen.
 
-### Tuletko Omarchy Macista
+### Tuletko Fristad Macista
 
-Omarchy Mac on nyt osa Omarchy Apple Siliconille -ratkaisua, ja jokainen Mac, jolla se toimi, on tuettu. Nykyinen asennuksesi toimii edelleen ja sen järjestelmäpaketit päivittyvät yhä, mutta se ei saa enää Omarchy-päivityksiä. Määräaikaa ei ole eikä päivittäminen paikallaan onnistu: varmuuskopioit, poistat vanhan asennuksen, asennat puhtaalta pöydältä ja palautat. Vaiheet 2–5 tapahtuvat macOS:ssa, joten avaa tämä sivu puhelimellasi ennen kuin käynnistät uudelleen.
+Fristad Mac on nyt osa Fristad Apple Siliconille -ratkaisua, ja jokainen Mac, jolla se toimi, on tuettu. Nykyinen asennuksesi toimii edelleen ja sen järjestelmäpaketit päivittyvät yhä, mutta se ei saa enää Fristad-päivityksiä. Määräaikaa ei ole eikä päivittäminen paikallaan onnistu: varmuuskopioit, poistat vanhan asennuksen, asennat puhtaalta pöydältä ja palautat. Vaiheet 2–5 tapahtuvat macOS:ssa, joten avaa tämä sivu puhelimellasi ennen kuin käynnistät uudelleen.
 
-1. **Varmuuskopioi Omarchystä, pois Macilta.** Vanhan asennuksen poistaminen pyyhkii sen, eikä macOS osaa lukea Omarchy-levyä. Kopioi kotikansiosi ulkoiselle asemalle tai toiselle tietokoneelle, mukaan lukien SSH- ja GPG-avaimet, selainten profiilit ja työntämätön työ. Tallenna pakettluettelosi komennolla `pacman -Qqe > ~/packages.txt`. Varmuuskopioi myös macOS, koska sekä poistaminen että asentaminen muuttavat sen levyn kokoa.
+1. **Varmuuskopioi Fristadstä, pois Macilta.** Vanhan asennuksen poistaminen pyyhkii sen, eikä macOS osaa lukea Fristad-levyä. Kopioi kotikansiosi ulkoiselle asemalle tai toiselle tietokoneelle, mukaan lukien SSH- ja GPG-avaimet, selainten profiilit ja työntämätön työ. Tallenna pakettluettelosi komennolla `pacman -Qqe > ~/packages.txt`. Varmuuskopioi myös macOS, koska sekä poistaminen että asentaminen muuttavat sen levyn kokoa.
 2. **Käynnistä Macisi macOS:ään.** Sammuta, pidä virtapainiketta painettuna, kunnes käynnistysvaihtoehdot tulevat näkyviin, ja valitse macOS.
-3. **Asenna Omarchy Installer** kohdan [Asentaminen](#installing) mukaisesti.
-4. **Poista vanha asennus.** Avaa Omarchy Installer ja valitse Installation > Remove Omarchy. Se näyttää, mitä se poistaa, ja palauttaa tilan macOS:lle. Jos se ei tunnista asennustasi, se pysähtyy muuttamatta levyä. Pyydä apua [Discord](https://discord.gg/tXFUdasqhY) -palvelussa sen sijaan, että poistaisit osioita käsin, mikä voi pyyhkiä macOS:n.
-5. **Asenna Omarchy Apple Siliconille** asennusohjelmalla.
+3. **Asenna Fristad Installer** kohdan [Asentaminen](#installing) mukaisesti.
+4. **Poista vanha asennus.** Avaa Fristad Installer ja valitse Installation > Remove Fristad. Se näyttää, mitä se poistaa, ja palauttaa tilan macOS:lle. Jos se ei tunnista asennustasi, se pysähtyy muuttamatta levyä. Pyydä apua [Discord](https://github.com/HuntedRaven7/Fristad/discussions) -palvelussa sen sijaan, että poistaisit osioita käsin, mikä voi pyyhkiä macOS:n.
+5. **Asenna Fristad Apple Siliconille** asennusohjelmalla.
 6. **Palauta tiedostosi.** Tuo asetuksesi takaisin osa kerrallaan sen sijaan, että kopioisit koko `~/.config`-kansion uusien oletusten päälle, sillä vanhat asetukset voivat ohittaa ne.
 
 ### Hyvä tietää
 
 - M1- ja M2-MacBookeilla herätä lepotilasta avaamalla kansi tai painamalla virtapainiketta.
-- Kysymyksiä tai ongelmia: kysy [Discord](https://discord.gg/tXFUdasqhY) -palvelussamme.
+- Kysymyksiä tai ongelmia: kysy [Discord](https://github.com/HuntedRaven7/Fristad/discussions) -palvelussamme.
 
-[Asennusohjelman README](https://github.com/omacom/omarchy-mac-installer#readme) käsittelee julkaisukanavia, asennusohjelman päivittämistä ja Omarchyn poistamista.
+[Asennusohjelman README](https://github.com/HuntedRaven7/fristad-mac-installer#readme) käsittelee julkaisukanavia, asennusohjelman päivittämistä ja Fristadn poistamista.
 
 ## Intel-Macit
 
-Yksinkertaisessa testissä saimme vuoden 2019 MacBook Prolla 36 %:n suorituskykyparannuksen pelkästään asentamalla Omarchyn.
+Yksinkertaisessa testissä saimme vuoden 2019 MacBook Prolla 36 %:n suorituskykyparannuksen pelkästään asentamalla Fristadn.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Omarchyn asentaminen Macille
+### Fristadn asentaminen Macille
 
-Omarchy tukee tällä hetkellä vain olemista **ainoana** asennettuna käyttöjärjestelmänä. Asennuksen aikana asema pyyhitään, eikä MacOS ole enää käynnistettävissä.
+Fristad tukee tällä hetkellä vain olemista **ainoana** asennettuna käyttöjärjestelmänä. Asennuksen aikana asema pyyhitään, eikä MacOS ole enää käynnistettävissä.
 
 Voit silti palauttaa sen myöhemmin Internet Recoveryllä, jos haluat.
 
@@ -99,13 +99,13 @@ Asennusohjelma tunnistaa Mac-laitteiston ja ottaa tarvittavat korjaukset käytt�
 
 ### Tunnetut rajoitukset
 
-Yhteisön jäsenet työskentelevät jatkuvasti ratkaisujen parissa näihin haasteisiin, joten jos nämä ovat sinulle ongelmallisia, liity kanavalle #omarchy-on-other [Discord](https://discord.gg/tXFUdasqhY) -palvelussamme ja katso, onko niiden ratkaisemiseen ajantasaisia menetelmiä.
+Yhteisön jäsenet työskentelevät jatkuvasti ratkaisujen parissa näihin haasteisiin, joten jos nämä ovat sinulle ongelmallisia, liity kanavalle #fristad-on-other [Discord](https://github.com/HuntedRaven7/Fristad/discussions) -palvelussamme ja katso, onko niiden ratkaisemiseen ajantasaisia menetelmiä.
 
 #### FaceTime HD -kamera
 
 Kameran ajuri jumittaa koneen, jos se on ladattuna Macin siirtyessä horrostilaan, joten se poistetaan käytöstä ensin. Sitä ei voi poistaa käytöstä, kun sovelluksella on kamera avoinna, joten horrostila peruutetaan ilmoituksella, jossa nimetään sovellus: sulje se ja siirry horrostilaan uudelleen. Tämä koskee myös automaattista horrostilaa kriittisen akun yhteydessä sekä suspend-then-hibernate-toimintoa, joka estetään ennen kuin se keskeyttää toiminnan. Tavallisen keskeytystilan ajuri itse estää kameran ollessa avoinna, ilman ilmoitusta.
 
-Kameran laiteohjelmisto ladataan Applelta, joten kamera toimii vasta, kun Mac on ollut verkossa. Lataus alkaa käynnistyksessä ja sitä yritetään uudelleen 15 minuutin välein, kun ongelmana on verkko; jos Applen tiedosto on muuttunut, se pysähtyy ja odottaa Omarchy-päivitystä. Jos kamera ei tule näkyviin, `journalctl -u facetimehd-firmware-fetcher` kertoo syyn, `sudo systemctl restart facetimehd-firmware-fetcher` yrittää uudelleen, ja uudelleenkäynnistys lataa ajurin, jos lataus valmistui mutta kamera ei silti ole siellä.
+Kameran laiteohjelmisto ladataan Applelta, joten kamera toimii vasta, kun Mac on ollut verkossa. Lataus alkaa käynnistyksessä ja sitä yritetään uudelleen 15 minuutin välein, kun ongelmana on verkko; jos Applen tiedosto on muuttunut, se pysähtyy ja odottaa Fristad-päivitystä. Jos kamera ei tule näkyviin, `journalctl -u facetimehd-firmware-fetcher` kertoo syyn, `sudo systemctl restart facetimehd-firmware-fetcher` yrittää uudelleen, ja uudelleenkäynnistys lataa ajurin, jos lataus valmistui mutta kamera ei silti ole siellä.
 
 #### Laitteet, joissa on T1-siru
 
@@ -150,4 +150,4 @@ Vuoden 2017 27-tuumaisessa iMacissa ei ole T2-sirua, joten asennusohjelma määr
 - Kirkkauden säätö ei vaikuta
 - Lepotila jumittaa koneen; vain virran katkaiseminen ja kytkeminen uudelleen palauttaa sen
 
-Yhteisön tekemä korjaustyökalu tälle mallille korjaa näytön, äänen ja kirkkauden: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Yhteisön tekemä korjaustyökalu tälle mallille korjaa näytön, äänen ja kirkkauden: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

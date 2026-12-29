@@ -8,7 +8,7 @@ Varje kortkommando ligger på ett plan, bestämt av dess modifierare, och varje 
 
 | Plan | Vad som finns där | Exempel |
 | --- | --- | --- |
-| `Super + key` | Systemet: fönster, arbetsytor, layouter och kärnmenyer | `Super + Space` Omarchy-menyn, `Super + W` stäng fönster, `Super + F` helskärm |
+| `Super + key` | Systemet: fönster, arbetsytor, layouter och kärnmenyer | `Super + Space` Fristad-menyn, `Super + W` stäng fönster, `Super + F` helskärm |
 | `Super + Shift + key` | Appar | `Super + Shift + B` webbläsare, `Super + Shift + E` e-post, `Super + Shift + N` redigerare |
 | `Super + Ctrl + key` | Paneler och systemmenyer | `Super + Ctrl + A` ljud, `Super + Ctrl + N` nätverk, `Super + Ctrl + C` fångstmeny |
 | `Super + Ctrl + Alt + key` | Snabbåtgärder och notiser | `Super + Ctrl + Alt + T` visa tid, `Super + Ctrl + Alt + B` batteri, `Super + Ctrl + Alt + C` skärmbild |
@@ -34,7 +34,7 @@ Om en standardinställning inte passar dig (säg att du vill ha `Super + Shift +
 
 | Kortkommando | Funktion |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy-menyn (appar och allt annat)    |
+| `Super + Space`           | Fristad-menyn (appar och allt annat)    |
 | `Super + Alt + Space` | Apprutnät |
 | `Super + Escape` | Systemmeny (viloläge, omstart osv.)  |
 | `Super + Ctrl + L` | Lås datorn |
@@ -121,7 +121,7 @@ Storleksändring använder de två tangenterna till höger om 0, vad ditt tangen
 | `Super + Ctrl + .` | Omkoda media |
 | `Super + Shift + Ctrl + A` | Starta din standardagent |
 | `Power` key | Systemmeny |
-| `Super + Shift + Copilot` key | Omarchy-menyn |
+| `Super + Shift + Copilot` key | Fristad-menyn |
 
 ## Justeringar
 
@@ -187,7 +187,7 @@ Storleksändring använder de två tangenterna till höger om 0, vad ditt tangen
 | `Super + V`           | Klistra in    |
 | `Super + Ctrl + V`           | Urklippshanterare    |
 
-Vanligtvis på Linux behöver du `Ctrl + Shift + C/V` för att kopiera och klistra in i terminalen och `Ctrl + C/V` för att göra det överallt annars. De här enhetliga urklippskortkommandona i Omarchy fungerar överallt.
+Vanligtvis på Linux behöver du `Ctrl + Shift + C/V` för att kopiera och klistra in i terminalen och `Ctrl + C/V` för att göra det överallt annars. De här enhetliga urklippskortkommandona i Fristad fungerar överallt.
 
 ## Fångst
 
@@ -209,7 +209,7 @@ Vanligtvis på Linux behöver du `Ctrl + Shift + C/V` för att kopiera och klist
 
 Med skärminspelningar frågar kortkommandot först vilket ljud du vill ha, sedan startar inspelningen. Tryck på det igen för att stoppa. Se [skärmbilder och inspelning](12-screenshots-recording.md) för detaljerna.
 
-Alla fångstalternativ finns också under _Trigger > Capture_ i Omarchy-menyn (`Super + Space`).
+Alla fångstalternativ finns också under _Trigger > Capture_ i Fristad-menyn (`Super + Space`).
 
 ## Aviseringar
 
@@ -231,9 +231,9 @@ Alla fångstalternativ finns också under _Trigger > Capture_ i Omarchy-menyn (`
 | `Super + Backspace` | Växla transparens på ett fönster |
 | `Super + Ctrl + Backspace` | Växla kvadratiskt format för enskilt fönster |
 
-Extra bakgrundsbilder finns i `~/.config/omarchy/backgrounds/<theme name>`. Finns också via _Install > Style > Background_ i Omarchy-menyn.
+Extra bakgrundsbilder finns i `~/.config/fristad/backgrounds/<theme name>`. Finns också via _Install > Style > Background_ i Fristad-menyn.
 
-Alla stilalternativ finns också under _Appearance_ i Omarchy-menyn (`Super + Space`).
+Alla stilalternativ finns också under _Appearance_ i Fristad-menyn (`Super + Space`).
 
 ## Växlar
 
@@ -334,7 +334,7 @@ Dessa funktioner måste köras inuti en Tmux-session.
 
 ## Ghostty Terminal
 
-Ghostty-terminalen installeras med _Install > Terminal_ via Omarchy-menyn.
+Ghostty-terminalen installeras med _Install > Terminal_ via Fristad-menyn.
 
 | Kortkommando | Funktion |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Du kan använda `Super + Ctrl + E` för att visa en komplett emojiväljare som l
 | `Shift + CapsLock Space N` | Ditt namn (som angavs vid installationen)  |
 | `Shift + CapsLock Space E` | Din e-post (som angavs vid installationen)  |
 
-Du kan lägga till fler egna genom att redigera `~/.XCompose` och sedan köra `omarchy restart xcompose` i terminalen för att ändringarna ska plockas upp.
+Du kan lägga till fler egna genom att redigera `~/.XCompose` och sedan köra `fristad restart xcompose` i terminalen för att ändringarna ska plockas upp.

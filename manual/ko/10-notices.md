@@ -10,7 +10,7 @@
 
 `Super + ,`는 가장 최근 알림을 닫거나, 해당 기능이 제공될 경우 알림이 가리키는 대상을 엽니다. `Super + Alt + ,`는 마지막 알림만 닫고, `Super + Shift + ,`는 모두 닫으며, `Super + Shift + Alt + ,`는 기록을 엽니다. 마우스 없이 사용하려면 `Super + Ctrl + ,`를 누르세요. 가장 최근 알림이 선택되고 해당 버튼에 번호가 매겨집니다. 번호를 눌러 버튼을 사용하고, `Enter`를 눌러 알림을 클릭하고, `↑`와 `↓`로 알림 사이를 이동하고, `Delete`로 알림 하나를 닫고, `Esc`로 키보드를 돌려줍니다. 몇 초간 입력이 없으면 자동으로 해제되기도 합니다.
 
-알림을 무음으로 설정하면 알림이 보류되지만, Omarchy 자체 확인, 긴급 알림, 방금 요청한 인증 코드는 예외입니다. 보류 여부와 관계없이 최근 몇 개를 `Super + Shift + Alt + ,`로 다시 화면에 띄울 수 있습니다. 기록은 하루 동안 보관됩니다.
+알림을 무음으로 설정하면 알림이 보류되지만, Fristad 자체 확인, 긴급 알림, 방금 요청한 인증 코드는 예외입니다. 보류 여부와 관계없이 최근 몇 개를 `Super + Shift + Alt + ,`로 다시 화면에 띄울 수 있습니다. 기록은 하루 동안 보관됩니다.
 
 ## 단축키 알림
 
@@ -26,9 +26,9 @@
 
  ![notice-weather](images/notice-weather.webp)
 
-위치는 IP 주소를 기준으로 감지되며 보통은 충분히 가깝지만, 항상 그런 것은 아닙니다. `omarchy weather location --set Malibu`로 위치를 고정할 수 있으며, 좌표를 추가하면 정확하게 지정할 수 있습니다. `omarchy weather location --set Malibu 34.0259,-118.7798`. `omarchy weather location`만 실행하면 현재 인식된 위치를 확인할 수 있고, `--clear`를 사용하면 자동 감지로 돌아갑니다.
+위치는 IP 주소를 기준으로 감지되며 보통은 충분히 가깝지만, 항상 그런 것은 아닙니다. `fristad weather location --set Malibu`로 위치를 고정할 수 있으며, 좌표를 추가하면 정확하게 지정할 수 있습니다. `fristad weather location --set Malibu 34.0259,-118.7798`. `fristad weather location`만 실행하면 현재 인식된 위치를 확인할 수 있고, `--clear`를 사용하면 자동 감지로 돌아갑니다.
 
-단위는 저장된 고정 위치의 국가를 따르며, 검색 제안을 선택하면 해당 국가가 함께 저장됩니다. CLI에서는 두 글자 코드를 전달하세요. `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU`는 wttr.in을 사용할 수 없는 경우에도 `en_US` 세션에서 Melbourne을 °C로 유지합니다. 저장된 국가가 없으면 단위는 wttr.in이 보고한 국가를 따르고, 그다음으로 세션의 로캘을 따릅니다.
+단위는 저장된 고정 위치의 국가를 따르며, 검색 제안을 선택하면 해당 국가가 함께 저장됩니다. CLI에서는 두 글자 코드를 전달하세요. `fristad weather location --set Melbourne -37.8136,144.9631 --country AU`는 wttr.in을 사용할 수 없는 경우에도 `en_US` 세션에서 Melbourne을 °C로 유지합니다. 저장된 국가가 없으면 단위는 wttr.in이 보고한 국가를 따르고, 그다음으로 세션의 로캘을 따릅니다.
 
 ### 배터리
 

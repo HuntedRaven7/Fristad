@@ -1,9 +1,9 @@
-mkdir -p ~/.config/omarchy
+mkdir -p ~/.config/fristad
 
-cat >~/.config/omarchy/agent.conf <<EOF
-helper=$HOME/.local/share/omarchy/bin/omarchy-agent
+cat >~/.config/fristad/agent.conf <<EOF
+helper=$HOME/.local/share/fristad/bin/fristad-agent
 EOF
 
-cat >"$HOME/.local/bin/omarchy-shim" <<EOF
-exec "$OMARCHY_PATH/bin/omarchy-agent" "$@"
+cat >"$HOME/.local/bin/fristad-shim" <<EOF
+exec "$FRISTAD_PATH/bin/fristad-agent" "$@"
 EOF

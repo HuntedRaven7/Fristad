@@ -8,7 +8,7 @@ Každá klávesová skratka sedí na jednej rovine určenej jej modifikátormi a
 
 | Rovina | Čo tam žije | Príklady |
 | --- | --- | --- |
-| `Super + key` | Systém: okná, pracovné priestory, rozloženia a hlavné menu | `Super + Space` menu Omarchy, `Super + W` zavrieť okno, `Super + F` celá obrazovka |
+| `Super + key` | Systém: okná, pracovné priestory, rozloženia a hlavné menu | `Super + Space` menu Fristad, `Super + W` zavrieť okno, `Super + F` celá obrazovka |
 | `Super + Shift + key` | Aplikácie | `Super + Shift + B` prehliadač, `Super + Shift + E` e-mail, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Panely a systémové menu | `Super + Ctrl + A` zvuk, `Super + Ctrl + N` sieť, `Super + Ctrl + C` menu snímania |
 | `Super + Ctrl + Alt + key` | Rýchle akcie a upozornenia | `Super + Ctrl + Alt + T` zobraziť čas, `Super + Ctrl + Alt + B` batéria, `Super + Ctrl + Alt + C` snímka obrazovky |
@@ -34,7 +34,7 @@ Ak vám predvolená nevyhovuje (povedzme, že chcete `Super + Shift + S` na sní
 
 | Klávesová skratka                  | Funkcia              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Menu Omarchy (aplikácie a všetko ostatné)    |
+| `Super + Space`           | Menu Fristad (aplikácie a všetko ostatné)    |
 | `Super + Alt + Space` | Mriežka aplikácií |
 | `Super + Escape` | Systémové menu (uspať, reštartovať atď.)  |
 | `Super + Ctrl + L` | Zamknúť počítač |
@@ -121,7 +121,7 @@ Zmena veľkosti používa dva klávesy napravo od 0, nech už na nich vaša klá
 | `Super + Ctrl + .` | Prekódovať médiá |
 | `Super + Shift + Ctrl + A` | Spustiť predvoleného agenta |
 | `Power` key | Systémové menu |
-| `Super + Shift + Copilot` key | Menu Omarchy |
+| `Super + Shift + Copilot` key | Menu Fristad |
 
 ## Úpravy
 
@@ -187,7 +187,7 @@ Zmeňte/pridajte väzby v `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Prilepiť    |
 | `Super + Ctrl + V`           | Správca schránky    |
 
-Na Linuxe zvyčajne potrebujete `Ctrl + Shift + C/V` na kopírovanie a prilepovanie v termináli a `Ctrl + C/V` na to všade inde. Tieto zjednotené klávesové skratky schránky v Omarchy fungujú všade.
+Na Linuxe zvyčajne potrebujete `Ctrl + Shift + C/V` na kopírovanie a prilepovanie v termináli a `Ctrl + C/V` na to všade inde. Tieto zjednotené klávesové skratky schránky v Fristad fungujú všade.
 
 ## Snímanie
 
@@ -209,7 +209,7 @@ Na Linuxe zvyčajne potrebujete `Ctrl + Shift + C/V` na kopírovanie a prilepova
 
 Pri nahrávaní obrazovky sa klávesová skratka najprv opýta, ktorý zvuk chcete, potom začne nahrávať. Opätovným stlačením zastavíte. Podrobnosti nájdete v [snímky obrazovky a nahrávanie](12-screenshots-recording.md).
 
-Všetky možnosti snímania sú dostupné aj pod _Trigger > Capture_ v menu Omarchy (`Super + Space`).
+Všetky možnosti snímania sú dostupné aj pod _Trigger > Capture_ v menu Fristad (`Super + Space`).
 
 ## Oznámenia
 
@@ -231,9 +231,9 @@ Všetky možnosti snímania sú dostupné aj pod _Trigger > Capture_ v menu Omar
 | `Super + Backspace` | Prepnúť priehľadnosť okna |
 | `Super + Ctrl + Backspace` | Prepnúť štvorcový pomer strán jedného okna |
 
-Ďalšie obrázky pozadia žijú v `~/.config/omarchy/backgrounds/<theme name>`. Dostupné aj cez _Install > Style > Background_ v menu Omarchy.
+Ďalšie obrázky pozadia žijú v `~/.config/fristad/backgrounds/<theme name>`. Dostupné aj cez _Install > Style > Background_ v menu Fristad.
 
-Všetky možnosti štýlu sú dostupné aj pod _Appearance_ v menu Omarchy (`Super + Space`).
+Všetky možnosti štýlu sú dostupné aj pod _Appearance_ v menu Fristad (`Super + Space`).
 
 ## Prepínače
 
@@ -334,7 +334,7 @@ Tieto funkcie musíte spustiť vnútri relácie Tmux.
 
 ## Terminál Ghostty
 
-Terminál Ghostty sa inštaluje pomocou _Install > Terminal_ cez menu Omarchy.
+Terminál Ghostty sa inštaluje pomocou _Install > Terminal_ cez menu Fristad.
 
 | Klávesová skratka                  | Funkcia              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Pomocou `Super + Ctrl + E` môžete zobraziť kompletný výber emoji, ktorý vl
 | `Shift + CapsLock Space N` | Vaše meno (ako bolo zadané pri nastavení)  |
 | `Shift + CapsLock Space E` | Váš e-mail (ako bol zadaný pri nastavení)  |
 
-Ďalšie vlastné môžete pridať úpravou `~/.XCompose`, potom spustením `omarchy restart xcompose` v termináli, aby sa zmeny načítali.
+Ďalšie vlastné môžete pridať úpravou `~/.XCompose`, potom spustením `fristad restart xcompose` v termináli, aby sa zmeny načítali.

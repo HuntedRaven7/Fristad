@@ -8,7 +8,7 @@ Hver genvejstast ligger på et plan, bestemt af dens modifikationstaster, og hve
 
 | Plan | Hvad der hører hjemme der | Eksempler |
 | --- | --- | --- |
-| `Super + key` | Systemet: vinduer, arbejdsområder, layouts og kernemenuer | `Super + Space` Omarchy-menu, `Super + W` luk vindue, `Super + F` fuld skærm |
+| `Super + key` | Systemet: vinduer, arbejdsområder, layouts og kernemenuer | `Super + Space` Fristad-menu, `Super + W` luk vindue, `Super + F` fuld skærm |
 | `Super + Shift + key` | Programmer | `Super + Shift + B` browser, `Super + Shift + E` e-mail, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Paneler og systemmenuer | `Super + Ctrl + A` lyd, `Super + Ctrl + N` netværk, `Super + Ctrl + C` optagelsesmenu |
 | `Super + Ctrl + Alt + key` | Hurtige handlinger og meddelelser | `Super + Ctrl + Alt + T` vis klokkeslæt, `Super + Ctrl + Alt + B` batteri, `Super + Ctrl + Alt + C` skærmbillede |
@@ -34,7 +34,7 @@ Hvis en standardindstilling ikke passer dig (sig, at du vil have `Super + Shift 
 
 | Genvejstast                  | Funktion              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy-menu (programmer og alt andet)    |
+| `Super + Space`           | Fristad-menu (programmer og alt andet)    |
 | `Super + Alt + Space` | Programgitter |
 | `Super + Escape` | Systemmenu (dvale, genstart osv.)  |
 | `Super + Ctrl + L` | Lås computer |
@@ -121,7 +121,7 @@ På en touchpad skifter stryg med tre og fire fingre arbejdsområder, flytter vi
 | `Super + Ctrl + .` | Transkod medier |
 | `Super + Shift + Ctrl + A` | Start din standardagent |
 | `Power`-tast | Systemmenu |
-| `Super + Shift + Copilot`-tast | Omarchy-menu |
+| `Super + Shift + Copilot`-tast | Fristad-menu |
 
 ## Justeringer
 
@@ -187,7 +187,7 @@ Skift/tilføj bindinger i `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Sæt ind    |
 | `Super + Ctrl + V`           | Udklipsholderhåndtering    |
 
-Normalt på Linux skal du bruge `Ctrl + Shift + C/V` for at kopiere og sætte ind i terminalen og `Ctrl + C/V` for at gøre det alle andre steder. Disse samlede Omarchy-genvejstaster til udklipsholderen fungerer overalt.
+Normalt på Linux skal du bruge `Ctrl + Shift + C/V` for at kopiere og sætte ind i terminalen og `Ctrl + C/V` for at gøre det alle andre steder. Disse samlede Fristad-genvejstaster til udklipsholderen fungerer overalt.
 
 ## Optagelse
 
@@ -209,7 +209,7 @@ Normalt på Linux skal du bruge `Ctrl + Shift + C/V` for at kopiere og sætte in
 
 Ved skærmoptagelser spørger genvejstasten først, hvilken lyd du vil have, og starter derefter optagelsen. Tryk på den igen for at stoppe. Se [skærmbilleder og optagelse](12-screenshots-recording.md) for detaljerne.
 
-Alle optagelsesmuligheder er også tilgængelige under _Udløser > Optagelse_ i Omarchy-menuen (`Super + Space`).
+Alle optagelsesmuligheder er også tilgængelige under _Udløser > Optagelse_ i Fristad-menuen (`Super + Space`).
 
 ## Notifikationer
 
@@ -231,9 +231,9 @@ Alle optagelsesmuligheder er også tilgængelige under _Udløser > Optagelse_ i 
 | `Super + Backspace` | Slå gennemsigtighed til/fra på et vindue |
 | `Super + Ctrl + Backspace` | Slå kvadratisk format for enkeltvindue til/fra |
 
-Ekstra baggrundsbilleder ligger i `~/.config/omarchy/backgrounds/<theme name>`. Også tilgængelige via _Installér > Stil > Baggrund_ i Omarchy-menuen.
+Ekstra baggrundsbilleder ligger i `~/.config/fristad/backgrounds/<theme name>`. Også tilgængelige via _Installér > Stil > Baggrund_ i Fristad-menuen.
 
-Alle stilmuligheder er også tilgængelige under _Udseende_ i Omarchy-menuen (`Super + Space`).
+Alle stilmuligheder er også tilgængelige under _Udseende_ i Fristad-menuen (`Super + Space`).
 
 ## Til/fra
 
@@ -334,7 +334,7 @@ Disse funktioner skal køres inde i en Tmux-session.
 
 ## Ghostty Terminal
 
-Ghostty-terminalen installeres med _Installér > Terminal_ via Omarchy-menuen.
+Ghostty-terminalen installeres med _Installér > Terminal_ via Fristad-menuen.
 
 | Genvejstast                  | Funktion              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Du kan bruge `Super + Ctrl + E` til at vise en komplet emoji-vælger, der lægge
 | `Shift + CapsLock Space N` | Dit navn (som indtastet under opsætning)  |
 | `Shift + CapsLock Space E` | Din e-mail (som indtastet under opsætning)  |
 
-Du kan tilføje flere af dine egne ved at redigere `~/.XCompose` og derefter køre `omarchy restart xcompose` i terminalen for at få ændringerne registreret.
+Du kan tilføje flere af dine egne ved at redigere `~/.XCompose` og derefter køre `fristad restart xcompose` i terminalen for at få ændringerne registreret.

@@ -1,10 +1,10 @@
 # Maci tugi
 
-## Omarchy Apple Siliconile
+## Fristad Apple Siliconile
 
-Omarchy Apple Siliconile on Omacomi ametlik lahendus, mis ilmus esimest korda koos Omarchy 4.5-ga. See paigaldatakse macOS-i kõrvale ja Maci käivitumisel valid nende kahe vahel.
+Fristad Apple Siliconile on Omacomi ametlik lahendus, mis ilmus esimest korda koos Fristad 4.5-ga. See paigaldatakse macOS-i kõrvale ja Maci käivitumisel valid nende kahe vahel.
 
-Said teate Omarchy Maci kohta? Mine jaotisse [Kui tuled Omarchy Macilt](#coming-from-omarchy-mac).
+Said teate Fristad Maci kohta? Mine jaotisse [Kui tuled Fristad Macilt](#coming-from-fristad-mac).
 
 See töötab neil Macidel:
 
@@ -20,57 +20,57 @@ See töötab neil Macidel:
 
 M4 ja uuemaid Mace veel ei toetata. M4 tugi on edge-kanalil testimises ja tuleb järgmisena. Paigaldaja kontrollib su Maci, enne kui midagi muudab.
 
-Igal Apple Siliconiga Macil, ka M4-l ja uuematel, saad Omarchyt virtuaalmasinas käitada [Try Omarchy](https://github.com/omacom/try-omarchy) abil.
+Igal Apple Siliconiga Macil, ka M4-l ja uuematel, saad Fristadt virtuaalmasinas käitada [Try Fristad](https://github.com/omacom/try-fristad) abil.
 
 ### Mida sul vaja on
 
 - macOS 15 Sequoia või uuemat ja administraatori kontot
-- Omarchy jaoks vaba kettaruumi. Paigaldaja soovitab suuruse ja laseb sul seda muuta.
+- Fristad jaoks vaba kettaruumi. Paigaldaja soovitab suuruse ja laseb sul seda muuta.
 - Maci varukoopiat, toidet ja internetiühendust. Paigaldus laadib alla mitu gigabaiti.
 
 ### Paigaldamine
 
-Paigaldad macOS-ist. Paigalda Omarchy Installer [Homebrew](https://brew.sh) abil:
+Paigaldad macOS-ist. Paigalda Fristad Installer [Homebrew](https://brew.sh) abil:
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Või laadi Omarchy Installer alla saidilt [omarchy.org](https://omarchy.org/#install) ja ava see.
+Või laadi Fristad Installer alla saidilt [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) ja ava see.
 
-Paigaldaja kontrollib su Maci, näitab sulle plaani ja teeb Omarchyle ruumi, kahandades macOS-i partitsiooni. macOS jääb kettale alles ja USB-draivi pole vaja. Kui esimene etapp on valmis, juhendab see sind seadistuse lõpetamisel macOS Recovery's: lülita arvuti välja, hoia toitenuppu all, kuni ilmub "Loading startup options", vali Omarchy ja järgi juhiseid.
+Paigaldaja kontrollib su Maci, näitab sulle plaani ja teeb Fristadle ruumi, kahandades macOS-i partitsiooni. macOS jääb kettale alles ja USB-draivi pole vaja. Kui esimene etapp on valmis, juhendab see sind seadistuse lõpetamisel macOS Recovery's: lülita arvuti välja, hoia toitenuppu all, kuni ilmub "Loading startup options", vali Fristad ja järgi juhiseid.
 
-Esimesel käivitamisel küsib Omarchy parooli, mis krüpteerib selle ketta. Taastevõtit pole: kui parooli unustad, ei saa su Omarchy faile taastada.
+Esimesel käivitamisel küsib Fristad parooli, mis krüpteerib selle ketta. Taastevõtit pole: kui parooli unustad, ei saa su Fristad faile taastada.
 
-Et hiljem Omarchy ja macOS-i vahel vahetada, lülita arvuti välja, seejärel hoia toitenuppu all, kuni käivitusvalikud ilmuvad, ja vali üks.
+Et hiljem Fristad ja macOS-i vahel vahetada, lülita arvuti välja, seejärel hoia toitenuppu all, kuni käivitusvalikud ilmuvad, ja vali üks.
 
-### Kui tuled Omarchy Macilt
+### Kui tuled Fristad Macilt
 
-Omarchy Mac on nüüd osa Omarchy for Apple Siliconist ja iga Mac, millel see töötas, on toetatud. Su praegune paigaldus töötab edasi ja selle süsteemipakette uuendatakse endiselt, kuid Omarchy uuendusi see enam ei saa. Tähtaega pole ja kohapealset uuendamist pole: teed varukoopia, eemaldad vana paigalduse, paigaldad puhtalt ja taastad. Sammud 2–5 tehakse macOS-is, nii et ava see leht telefonis enne taaskäivitamist.
+Fristad Mac on nüüd osa Fristad for Apple Siliconist ja iga Mac, millel see töötas, on toetatud. Su praegune paigaldus töötab edasi ja selle süsteemipakette uuendatakse endiselt, kuid Fristad uuendusi see enam ei saa. Tähtaega pole ja kohapealset uuendamist pole: teed varukoopia, eemaldad vana paigalduse, paigaldad puhtalt ja taastad. Sammud 2–5 tehakse macOS-is, nii et ava see leht telefonis enne taaskäivitamist.
 
-1. **Tee varukoopia Omarchyst, Macist väljapoole.** Vana paigalduse eemaldamine kustutab selle ja macOS ei oska Omarchy ketast lugeda. Kopeeri oma kodukataloog välisele draivile või teise arvutisse, kaasa arvatud SSH- ja GPG-võtmed, brauseri profiilid ja üles saatmata töö. Salvesta oma pakettide loend käsuga `pacman -Qqe > ~/packages.txt`. Tee varukoopia ka macOS-ist, sest nii eemaldamine kui ka paigaldamine muudavad selle ketta suurust.
+1. **Tee varukoopia Fristadst, Macist väljapoole.** Vana paigalduse eemaldamine kustutab selle ja macOS ei oska Fristad ketast lugeda. Kopeeri oma kodukataloog välisele draivile või teise arvutisse, kaasa arvatud SSH- ja GPG-võtmed, brauseri profiilid ja üles saatmata töö. Salvesta oma pakettide loend käsuga `pacman -Qqe > ~/packages.txt`. Tee varukoopia ka macOS-ist, sest nii eemaldamine kui ka paigaldamine muudavad selle ketta suurust.
 2. **Käivita Mac macOS-is.** Lülita välja, hoia toitenuppu all, kuni käivitusvalikud ilmuvad, ja vali macOS.
-3. **Paigalda Omarchy Installer**, nagu on näidatud jaotises [Paigaldamine](#installing).
-4. **Eemalda vana paigaldus.** Ava Omarchy Installer ja vali Installation > Remove Omarchy. See näitab, mida see kustutab, ja tagastab ruumi macOS-ile. Kui see su paigaldust ära ei tunne, peatub see ketast muutmata. Küsi abi [Discordist](https://discord.gg/tXFUdasqhY) selle asemel, et partitsioone käsitsi kustutada, mis võib macOS-i kustutada.
-5. **Paigalda Omarchy for Apple Silicon** paigaldaja abil.
+3. **Paigalda Fristad Installer**, nagu on näidatud jaotises [Paigaldamine](#installing).
+4. **Eemalda vana paigaldus.** Ava Fristad Installer ja vali Installation > Remove Fristad. See näitab, mida see kustutab, ja tagastab ruumi macOS-ile. Kui see su paigaldust ära ei tunne, peatub see ketast muutmata. Küsi abi [Discordist](https://github.com/HuntedRaven7/Fristad/discussions) selle asemel, et partitsioone käsitsi kustutada, mis võib macOS-i kustutada.
+5. **Paigalda Fristad for Apple Silicon** paigaldaja abil.
 6. **Taasta oma failid.** Too sätted tagasi tükkhaaval, selle asemel et kopeerida kogu `~/.config` uute vaikesätete peale, sest vanad sätted võivad need üle kirjutada.
 
 ### Hea teada
 
 - M1- ja M2-MacBookidel ärata arvuti unerežiimist kaane avamise või toitenupu vajutamisega.
-- Küsimused või probleemid: küsi meie [Discordis](https://discord.gg/tXFUdasqhY).
+- Küsimused või probleemid: küsi meie [Discordis](https://github.com/HuntedRaven7/Fristad/discussions).
 
-[Paigaldaja README](https://github.com/omacom/omarchy-mac-installer#readme) käsitleb väljalaskekanaleid, paigaldaja uuendamist ja Omarchy eemaldamist.
+[Paigaldaja README](https://github.com/HuntedRaven7/fristad-mac-installer#readme) käsitleb väljalaskekanaleid, paigaldaja uuendamist ja Fristad eemaldamist.
 
 ## Inteli Macid
 
-Lihtsas testis saavutasime 2019. aasta MacBook Prol ainuüksi Omarchy paigaldamisega 36% jõudluse kasvu.
+Lihtsas testis saavutasime 2019. aasta MacBook Prol ainuüksi Fristad paigaldamisega 36% jõudluse kasvu.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Omarchy paigaldamine Macile
+### Fristad paigaldamine Macile
 
-Omarchy toetab praegu ainult paigaldust ainsa operatsioonisüsteemina. Paigaldamise ajal pühitakse draiv puhtaks ja macOS ei ole enam käivitatav.
+Fristad toetab praegu ainult paigaldust ainsa operatsioonisüsteemina. Paigaldamise ajal pühitakse draiv puhtaks ja macOS ei ole enam käivitatav.
 
 Soovi korral saad selle hiljem Internet Recovery kaudu siiski taastada.
 
@@ -99,13 +99,13 @@ Paigaldaja tuvastab Maci riistvara ja rakendab vajalikud parandused automaatselt
 
 ### Teadaolevad piirangud
 
-Kogukonna liikmed töötavad pidevalt nende probleemide lahenduste kallal, nii et kui need tekitavad sulle probleeme, liitu meie [Discordis](https://discord.gg/tXFUdasqhY) kanaliga #omarchy-on-other ja vaata, kas nende lahendamiseks on ajakohaseid meetodeid.
+Kogukonna liikmed töötavad pidevalt nende probleemide lahenduste kallal, nii et kui need tekitavad sulle probleeme, liitu meie [Discordis](https://github.com/HuntedRaven7/Fristad/discussions) kanaliga #fristad-on-other ja vaata, kas nende lahendamiseks on ajakohaseid meetodeid.
 
 #### FaceTime HD kaamera
 
 Kaamera draiver paneb masina hanguma, kui see on Maci talveunne jäämise ajal laaditud, seega laaditakse see enne maha. Seda ei saa maha laadida, kui mõnel rakendusel on kaamera avatud, seega tühistatakse talveuni teavitusega, milles nimetatakse rakendus: sulge see ja jää uuesti talveunne. See hõlmab ka automaatset talveunne jäämist kriitilise aku taseme korral ja suspend-then-hibernate'i, millest keeldutakse enne unerežiimi jäämist. Tavalise unerežiimi lükkab draiver ise tagasi, kui kaamera on avatud, ilma teavituseta.
 
-Kaamera püsivara laaditakse Apple'ilt alla, seega töötab kaamera alles siis, kui Mac on võrgus olnud. Allalaadimine algab käivitamisel ja seda proovitakse iga 15 minuti tagant uuesti, kui probleem on võrgus; kui Apple'i fail on muutunud, see peatub ja ootab Omarchy uuendust. Kui kaamerat ei ilmu, ütleb `journalctl -u facetimehd-firmware-fetcher`, miks, `sudo systemctl restart facetimehd-firmware-fetcher` proovib uuesti ja taaskäivitamine laadib draiveri, kui allalaadimine lõppes, kuid kaamerat ikka pole.
+Kaamera püsivara laaditakse Apple'ilt alla, seega töötab kaamera alles siis, kui Mac on võrgus olnud. Allalaadimine algab käivitamisel ja seda proovitakse iga 15 minuti tagant uuesti, kui probleem on võrgus; kui Apple'i fail on muutunud, see peatub ja ootab Fristad uuendust. Kui kaamerat ei ilmu, ütleb `journalctl -u facetimehd-firmware-fetcher`, miks, `sudo systemctl restart facetimehd-firmware-fetcher` proovib uuesti ja taaskäivitamine laadib draiveri, kui allalaadimine lõppes, kuid kaamerat ikka pole.
 
 #### T1-kiibiga seadmed
 
@@ -150,4 +150,4 @@ Neil mudelitel seadistab paigaldaja automaatselt paigatud `linux-t2` kerneli, T2
 - Heleduse reguleerimine ei mõju
 - Unerežiim paneb masina hanguma; seda taastab ainult toite välja- ja sisselülitamine
 
-Selle mudeli kogukonna parandustööriist parandab ekraani, heli ja heleduse: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Selle mudeli kogukonna parandustööriist parandab ekraani, heli ja heleduse: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

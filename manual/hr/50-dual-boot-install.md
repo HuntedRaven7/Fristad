@@ -1,6 +1,6 @@
 # Instalacija s dvostrukim pokretanjem
 
-Omarchy možete instalirati na jednu particiju uz Windows ili druge instalacije.
+Fristad možete instalirati na jednu particiju uz Windows ili druge instalacije.
 
 Ova metoda instalacije i dalje prema zadanim postavkama dolazi s LUKS šifriranjem za particiju, pa se zapravo ni po čemu ne razlikuje od instalacije na cijeli disk i jednostavno zahtijeva da na disku bude dostupnog slobodnog prostora.
 
@@ -14,17 +14,17 @@ Ako Windows koristi BitLocker, prvo ga [isključite](#bitlocker). Zatim desnom t
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Unesite iznos za koji želite smanjiti volumen. Imajte na umu da će to biti veličina vaše buduće instalacije sustava Omarchy, uključujući particiju za pokretanje.
+ Unesite iznos za koji želite smanjiti volumen. Imajte na umu da će to biti veličina vaše buduće instalacije sustava Fristad, uključujući particiju za pokretanje.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Kada završite, trebali biste vidjeti nešto slično ovome, pri čemu je odjeljak od 50GB u ovom primjeru mjesto na koje ćemo instalirati Omarchy.
+Kada završite, trebali biste vidjeti nešto slično ovome, pri čemu je odjeljak od 50GB u ovom primjeru mjesto na koje ćemo instalirati Fristad.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Instalacija sustava Omarchy
+## Instalacija sustava Fristad
 
-Postupak instalacije sustava Omarchy zapravo je isti kao i inače. Nakon što odaberete disk, dobit ćete opciju **Instalacija na slobodan prostor**. Odaberite tu opciju kako biste spriječili brisanje cijelog diska.
+Postupak instalacije sustava Fristad zapravo je isti kao i inače. Nakon što odaberete disk, dobit ćete opciju **Instalacija na slobodan prostor**. Odaberite tu opciju kako biste spriječili brisanje cijelog diska.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Potvrdite da sve izgleda dobro i pričekajte da instalacija završi kao i inače
 
 ## Odabir operacijskog sustava pri pokretanju
 
-Pokrenite `omarchy-boot-backend` kako biste vidjeli koji izbornik za pokretanje imate:
+Pokrenite `fristad-boot-backend` kako biste vidjeli koji izbornik za pokretanje imate:
 
 - **`systemd-boot`:** Windows se sam pojavljuje u izborniku. Ako se izbornik ne pojavi, držite `Space` dok se računalo pokreće. Ako Windows nije na popisu, umjesto toga odaberite Windows Boot Manager u vlastitom izborniku za pokretanje računala.
 - **`limine`:** Pokrenite `limine-scan` kako biste Windows dodali u izbornik. Pritisnite bilo koju tipku čim se Limine pokrene kako biste otvorili izbornik.
@@ -48,4 +48,4 @@ Ako kasnije ponovno uključite BitLocker, [obustavite ga](48-security.md#windows
 
 ## Ponovna instalacija sustava Windows
 
-Ako je ovo računalo isporučeno sa sustavom Windows, njegov ključ proizvoda pohranjen je u firmveru. Pokrenite `omarchy windows key` kako biste ga ispisali, pa ćete moći ponovno aktivirati Windows ako ga ikada ponovno instalirate na ovo računalo.
+Ako je ovo računalo isporučeno sa sustavom Windows, njegov ključ proizvoda pohranjen je u firmveru. Pokrenite `fristad windows key` kako biste ga ispisali, pa ćete moći ponovno aktivirati Windows ako ga ikada ponovno instalirate na ovo računalo.

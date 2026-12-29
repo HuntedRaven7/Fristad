@@ -1,12 +1,11 @@
 # Temos
 
-Omarchy pateikiama su dvidešimt trimis gražiomis temomis. Galite rinktis iš jų per _Išvaizda > Tema_ Omarchy meniu (`Super + Space`) arba pereiti tiesiai prie temų pasirinkimo naudodami `Super + Ctrl + T`.
+Fristad pateikiama su dvidešimt trimis gražiomis temomis. Galite rinktis iš jų per _Išvaizda > Tema_ Fristad meniu (`Super + Space`) arba pereiti tiesiai prie temų pasirinkimo naudodami `Super + Ctrl + T`.
 
-Kiekviena tema suformuoja darbalaukio, terminalo, neovim, aktyvumo ekrano (btop), jūsų naršyklės (Chrome, Chromium, Edge arba Brave) ir visos Omarchy aplinkos stilių: viršutinę juostą, meniu, pranešimus, OSD ir užrakinimo ekraną. (Obsidian programoje Omarchy temą turite rankiniu būdu pasirinkti programoje per _Išvaizda > Temos_). 
+Kiekviena tema suformuoja darbalaukio, terminalo, neovim, aktyvumo ekrano (btop), jūsų naršyklės (Chrome, Chromium, Edge arba Brave) ir visos Fristad aplinkos stilių: viršutinę juostą, meniu, pranešimus, OSD ir užrakinimo ekraną. (Obsidian programoje Fristad temą turite rankiniu būdu pasirinkti programoje per _Išvaizda > Temos_). 
 
 Temos turi foninių vaizdų rinkinį, iš kurio galite rinktis naudodami `Super + Ctrl + W`.
 
-Dar daugiau temų galite rasti [papildomų temų puslapyje](https://omarchy.org/themes/) arba net [sukurti savo temą](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Programų paleidimo priemonėje ir doke esančios piktogramos nupieštos jūsų 
 - _Arcade_ tas pačias programas piešia kaip 8 bitų pikselių grafiką, kaip būtų dariusi sena žaidimų konsolė.
 - _Original_ kiekvieną programą rodo su piktograma, kurią jai suteikė jos kūrėjas.
 
-Kito sukurta piktogramų rinkinį galite įdiegti per _Įdiegti > Stilius > Piktogramos_ (arba `omarchy icons install <git url>`), o vėl jį pašalinti skiltyje _Pašalinti > Piktogramos_. _Atnaujinti > Papildomos piktogramos_ atsiunčia naujausią jūsų įdiegtų rinkinių versiją.
+Kito sukurta piktogramų rinkinį galite įdiegti per _Įdiegti > Stilius > Piktogramos_ (arba `fristad icons install <git url>`), o vėl jį pašalinti skiltyje _Pašalinti > Piktogramos_. _Atnaujinti > Papildomos piktogramos_ atsiunčia naujausią jūsų įdiegtų rinkinių versiją.
 
-Norėdami sukurti savąjį, įkelkite savo piktogramas į `~/.config/omarchy/icons/<name>/`, po vieną failą kiekvienai programai, pavadintą pagal programos `.desktop` failo eilutę `Icon=`. Failas, besibaigiantis `.svg`, rodomas toks, koks yra. Failas, besibaigiantis `.svg.tpl`, nupiešiamas temos spalvomis: rašykite `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` arba `{{ icon_shadow }}` ten, kur turi būti spalva. Numatytasis rinkinys `/usr/share/omarchy/icons/papercraft/` yra gera vieta, nuo kurios galima pradėti. Pridėkite `preview.png`, kad jūsų rinkinys būtų rodomas pasirinkimo priemonėje; be jo Omarchy nupieš peržiūrą iš jūsų piktogramų. Norėdami pakeisti vieną numatytojo rinkinio piktogramą, įkelkite savo versiją į `~/.config/omarchy/icons/papercraft/`.
+Norėdami sukurti savąjį, įkelkite savo piktogramas į `~/.config/fristad/icons/<name>/`, po vieną failą kiekvienai programai, pavadintą pagal programos `.desktop` failo eilutę `Icon=`. Failas, besibaigiantis `.svg`, rodomas toks, koks yra. Failas, besibaigiantis `.svg.tpl`, nupiešiamas temos spalvomis: rašykite `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` arba `{{ icon_shadow }}` ten, kur turi būti spalva. Numatytasis rinkinys `/usr/share/fristad/icons/papercraft/` yra gera vieta, nuo kurios galima pradėti. Pridėkite `preview.png`, kad jūsų rinkinys būtų rodomas pasirinkimo priemonėje; be jo Fristad nupieš peržiūrą iš jūsų piktogramų. Norėdami pakeisti vieną numatytojo rinkinio piktogramą, įkelkite savo versiją į `~/.config/fristad/icons/papercraft/`.
 
 ### Paleidimas ir prisijungimas
 
-Ekranas, kuriame paleidžiant kompiuterį prašoma jūsų disko slaptažodžio, ir prisijungimo ekranas taip pat paklūsta temai. Kaskart perjungus temas, jie perima jos fono, teksto, akcento ir raudoną spalvas, todėl nėra jokio atskiro atrakinimo dizaino, kurį reikėtų rinktis. Apple Silicon Mac kompiuteriuose disko slaptažodžio ekranas išlaiko numatytąją Omarchy išvaizdą, kad ir kokia būtų tema.
+Ekranas, kuriame paleidžiant kompiuterį prašoma jūsų disko slaptažodžio, ir prisijungimo ekranas taip pat paklūsta temai. Kaskart perjungus temas, jie perima jos fono, teksto, akcento ir raudoną spalvas, todėl nėra jokio atskiro atrakinimo dizaino, kurį reikėtų rinktis. Apple Silicon Mac kompiuteriuose disko slaptažodžio ekranas išlaiko numatytąją Fristad išvaizdą, kad ir kokia būtų tema.

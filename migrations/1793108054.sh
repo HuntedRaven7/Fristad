@@ -1,3 +1,3 @@
-echo "Install the native Omarchy screensaver"
+echo "Install the native Fristad screensaver"
 
-omarchy-pkg-add omarchy-screensaver
+fristad-pkg-add fristad-screensaver

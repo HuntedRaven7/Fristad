@@ -1,6 +1,6 @@
 # Instalación con arranque dual
 
-Puedes instalar Omarchy en una sola partición junto a Windows u otras instalaciones.
+Puedes instalar Fristad en una sola partición junto a Windows u otras instalaciones.
 
 Este método de instalación sigue incluyendo cifrado LUKS para la partición de forma predeterminada, así que en la práctica no es diferente a usar todo el disco y simplemente requiere que haya espacio libre disponible en el disco.
 
@@ -14,17 +14,17 @@ Si Windows usa BitLocker, primero [desactívalo](#bitlocker). Luego haz clic der
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Ingresa la cantidad en la que quieres reducir el volumen. Ten en cuenta que ese será el tamaño de tu futura instalación de Omarchy, incluida la partición de arranque.
+ Ingresa la cantidad en la que quieres reducir el volumen. Ten en cuenta que ese será el tamaño de tu futura instalación de Fristad, incluida la partición de arranque.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Cuando termines, deberías ver algo como esto, donde la sección de 50GB es donde instalaremos Omarchy en este ejemplo.
+Cuando termines, deberías ver algo como esto, donde la sección de 50GB es donde instalaremos Fristad en este ejemplo.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Instalar Omarchy
+## Instalar Fristad
 
-El proceso de instalación de Omarchy es en la práctica el mismo de siempre. Después de seleccionar tu disco, tendrás la opción **Instalación en espacio libre**. Selecciona esa opción para evitar borrar todo el disco.
+El proceso de instalación de Fristad es en la práctica el mismo de siempre. Después de seleccionar tu disco, tendrás la opción **Instalación en espacio libre**. Selecciona esa opción para evitar borrar todo el disco.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Confirma que todo se vea bien y espera a que la instalación termine como de cos
 
 ## Elegir tu sistema operativo al arrancar
 
-Ejecuta `omarchy-boot-backend` para ver qué menú de arranque tienes:
+Ejecuta `fristad-boot-backend` para ver qué menú de arranque tienes:
 
 - **`systemd-boot`:** Windows aparece en el menú por sí solo. Si el menú no aparece, mantén presionada `Space` mientras la computadora arranca. Si Windows no aparece en la lista, elige Windows Boot Manager desde el menú de arranque propio de tu computadora.
 - **`limine`:** Ejecuta `limine-scan` para agregar Windows al menú. Presiona cualquier tecla en cuanto arranque Limine para abrir el menú.
@@ -48,4 +48,4 @@ Si vuelves a activar BitLocker más adelante, [suspéndelo](48-security.md#windo
 
 ## Reinstalar Windows
 
-Si esta computadora venía con Windows, su clave de producto está almacenada en el firmware. Ejecuta `omarchy windows key` para imprimirla, para que puedas activar Windows de nuevo si alguna vez lo reinstalas en esta máquina.
+Si esta computadora venía con Windows, su clave de producto está almacenada en el firmware. Ejecuta `fristad windows key` para imprimirla, para que puedas activar Windows de nuevo si alguna vez lo reinstalas en esta máquina.

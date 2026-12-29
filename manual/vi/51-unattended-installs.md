@@ -1,8 +1,8 @@
 # Cài đặt không cần giám sát
 
-ISO của Omarchy có thể tự cài đặt mà không cần ai ngồi trước bàn phím. Nếu trình cài đặt tìm thấy một ổ đĩa thứ hai có nhãn `cidata` chứa các tệp cấu hình của nó, nó sẽ sao chép chúng ra, bỏ qua hoàn toàn trình hướng dẫn thiết lập, và tự khởi động lại vào hệ thống đã hoàn thiện. Không cần bản dựng ISO đặc biệt, không cần thêm mục nào vào menu khởi động — nếu không gắn ổ đĩa như vậy, không có gì thay đổi và bạn vẫn nhận được trình hướng dẫn bình thường.
+ISO của Fristad có thể tự cài đặt mà không cần ai ngồi trước bàn phím. Nếu trình cài đặt tìm thấy một ổ đĩa thứ hai có nhãn `cidata` chứa các tệp cấu hình của nó, nó sẽ sao chép chúng ra, bỏ qua hoàn toàn trình hướng dẫn thiết lập, và tự khởi động lại vào hệ thống đã hoàn thiện. Không cần bản dựng ISO đặc biệt, không cần thêm mục nào vào menu khởi động — nếu không gắn ổ đĩa như vậy, không có gì thay đổi và bạn vẫn nhận được trình hướng dẫn bình thường.
 
-Điều này khiến Omarchy trở thành một image nền tuyệt vời cho các môi trường dev dùng một lần: tạo một VM trong Proxmox hoặc bằng Packer, khởi động nó, nhập mật khẩu ổ đĩa khi nó khởi động lại, rồi SSH vào. `cidata` là nhãn `NoCloud` của cloud-init, vì vậy mọi công cụ ảo hóa phổ biến đều đã biết cách gắn một ổ đĩa như vậy.
+Điều này khiến Fristad trở thành một image nền tuyệt vời cho các môi trường dev dùng một lần: tạo một VM trong Proxmox hoặc bằng Packer, khởi động nó, nhập mật khẩu ổ đĩa khi nó khởi động lại, rồi SSH vào. `cidata` là nhãn `NoCloud` của cloud-init, vì vậy mọi công cụ ảo hóa phổ biến đều đã biết cách gắn một ổ đĩa như vậy.
 
 ## Các tệp cấu hình
 
@@ -17,13 +17,13 @@ Các tệp này chính xác là những gì trình hướng dẫn của chính t
 
 Tạo hash mật khẩu cho `user_credentials.json` bằng `openssl passwd -6 "yourpassword"`.
 
-Tên và email cho các commit của git không phải là một phần của quá trình cài đặt. Hãy đặt chúng sau khi máy đã hoạt động, chẳng hạn qua SSH, bằng `omarchy setup git --name "Jane Doe" --email jane@example.com`.
+Tên và email cho các commit của git không phải là một phần của quá trình cài đặt. Hãy đặt chúng sau khi máy đã hoạt động, chẳng hạn qua SSH, bằng `fristad setup git --name "Jane Doe" --email jane@example.com`.
 
 Bạn cũng có thể thả vào một tệp trống có tên `defer-provisioning` thay cho `user_credentials.json`. Việc đó sẽ chạy cùng một [quá trình cài đặt chuẩn bị cho một chủ sở hữu khác](02-getting-started.md) mà bạn có thể kích hoạt trong chế độ tương tác: máy được cài đặt mà không có bất kỳ thông tin cá nhân nào, và người đầu tiên khởi động nó sẽ chọn bàn phím của họ và tạo người dùng của họ. Đó là chế độ dành cho các dàn máy tạo image, nơi ổ đĩa hoàn toàn không nên mang theo thông tin đăng nhập của bất kỳ ai.
 
 ## Truy cập SSH
 
-Khi có `authorized_keys`, quá trình cài đặt sẽ thiết lập các khóa này thành `~/.ssh/authorized_keys` của người dùng, bật `sshd`, và mở tường lửa cho nó. (Một bản cài đặt Omarchy nguyên bản đi kèm openssh với dịch vụ bị vô hiệu hóa và cổng bị đóng, vì vậy một máy không được giám sát nếu không sẽ không thể tiếp cận được.) Quá trình cài đặt chỉ thêm các khóa của bạn — nó không nới lỏng bất kỳ cài đặt xác thực nào khác của daemon SSH.
+Khi có `authorized_keys`, quá trình cài đặt sẽ thiết lập các khóa này thành `~/.ssh/authorized_keys` của người dùng, bật `sshd`, và mở tường lửa cho nó. (Một bản cài đặt Fristad nguyên bản đi kèm openssh với dịch vụ bị vô hiệu hóa và cổng bị đóng, vì vậy một máy không được giám sát nếu không sẽ không thể tiếp cận được.) Quá trình cài đặt chỉ thêm các khóa của bạn — nó không nới lỏng bất kỳ cài đặt xác thực nào khác của daemon SSH.
 
 Khi có `tailscale_authkey`, thay vào đó máy sẽ tham gia tailnet của bạn ngay lần khởi động đầu tiên: Tailscale được cài đặt từ các gói đi kèm trong ISO, tường lửa cho phép giao diện tailnet, và một tác vụ nền sẽ thực hiện việc tham gia ngay khi máy thực sự có mạng, thử lại cho đến khi thành công. Hãy dùng một khóa có thể tái sử dụng và đã được cấp phép trước để một image ổ đĩa có thể phục vụ nhiều máy.
 
@@ -37,16 +37,16 @@ cp user_configuration.json user_credentials.json authorized_keys cidata/
 genisoimage -output cidata.iso -volid cidata -joliet -rock cidata/
 ```
 
-Sau đó gắn nó vào VM cùng với ISO của Omarchy. Đây là một ví dụ đầy đủ với Proxmox:
+Sau đó gắn nó vào VM cùng với ISO của Fristad. Đây là một ví dụ đầy đủ với Proxmox:
 
 ```bash
-qm create 101 --name my-omarchy \
+qm create 101 --name my-fristad \
   --bios ovmf --machine q35 --cpu host --cores 4 --memory 8192 \
   --ostype l26 --scsihw virtio-scsi-single \
   --efidisk0 local-lvm:0,efitype=4m,pre-enrolled-keys=0 \
   --scsi0 local-lvm:40,discard=on,iothread=1 \
   --net0 virtio,bridge=vmbr0 --vga virtio --serial0 socket \
-  --ide2 local:iso/omarchy.iso,media=cdrom \
+  --ide2 local:iso/fristad.iso,media=cdrom \
   --ide3 local:iso/cidata.iso,media=cdrom \
   --boot order='scsi0;ide2'
 

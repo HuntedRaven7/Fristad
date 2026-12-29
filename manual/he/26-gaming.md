@@ -1,14 +1,14 @@
 # גיימינג
 
-Omarchy לא נועדה רק ל-_pRoDUcTiVItY_, היא נועדה גם לכיף, ומה יותר כיף מגיימינג? Omarchy מגיעה עם חבילה שלמה של אפשרויות גיימינג — Steam ו-RetroArch למשחקים מקוריים ורטרו, Epic Games Launcher, Battle.net, Lutris ו-Heroic לחנויות שאינן Steam, Moonlight להזרמה ממחשב, Xbox Cloud Gaming + NVIDIA GeForce NOW לגיימינג בענן, ועוד Minecraft שתמיד איתנו.
+Fristad לא נועדה רק ל-_pRoDUcTiVItY_, היא נועדה גם לכיף, ומה יותר כיף מגיימינג? Fristad מגיעה עם חבילה שלמה של אפשרויות גיימינג — Steam ו-RetroArch למשחקים מקוריים ורטרו, Epic Games Launcher, Battle.net, Lutris ו-Heroic לחנויות שאינן Steam, Moonlight להזרמה ממחשב, Xbox Cloud Gaming + NVIDIA GeForce NOW לגיימינג בענן, ועוד Minecraft שתמיד איתנו.
 
 בזכות העבודה המדהימה של Valve על [שכבת התאימות Proton](https://en.wikipedia.org/wiki/Proton_(software)), יש כיום עשרות אלפי משחקים מודרניים שניתן לשחק בהם ב-Linux. אה, וידעתם ש-[Steam Deck](https://store.steampowered.com/steamdeck/) מריץ בעצם Arch!
 
-כל מתקיני הגיימינג נמצאים תחת _התקנה > גיימינג_ בתפריט Omarchy (`Super + Space`). אם תרצו אי פעם לבטל אחד מהם, השתמשו ב-_הסרה > גיימינג_. Epic Games, Minecraft, NVIDIA GeForce NOW, Battle.net, Lutris ו-Heroic מוצעים במחשבי x86 בלבד.
+כל מתקיני הגיימינג נמצאים תחת _התקנה > גיימינג_ בתפריט Fristad (`Super + Space`). אם תרצו אי פעם לבטל אחד מהם, השתמשו ב-_הסרה > גיימינג_. Epic Games, Minecraft, NVIDIA GeForce NOW, Battle.net, Lutris ו-Heroic מוצעים במחשבי x86 בלבד.
 
 ## Steam
 
-התקינו את [Steam](https://store.steampowered.com/) על ידי בחירת _התקנה > גיימינג > Steam_ מתפריט Omarchy (`Super + Space`).
+התקינו את [Steam](https://store.steampowered.com/) על ידי בחירת _התקנה > גיימינג > Steam_ מתפריט Fristad (`Super + Space`).
 
 לאחר ההתקנה, תוכלו להפעיל את Steam באמצעות `Super + Space`.
 
@@ -18,11 +18,11 @@ Omarchy לא נועדה רק ל-_pRoDUcTiVItY_, היא נועדה גם לכיף,
 
 ## Epic Games
 
-התקינו את [Epic Games Launcher](https://launcher.epicgames.com/) על ידי בחירת _התקנה > גיימינג > Epic Games_ מתפריט Omarchy (`Super + Space`).
+התקינו את [Epic Games Launcher](https://launcher.epicgames.com/) על ידי בחירת _התקנה > גיימינג > Epic Games_ מתפריט Fristad (`Super + Space`).
 
 ### Fortnite
 
-Fortnite רץ על Omarchy בגרסת הבטא של Epic ל-Linux, במחשבי Intel ו-AMD עם Secure Boot מוגדר:
+Fortnite רץ על Fristad בגרסת הבטא של Epic ל-Linux, במחשבי Intel ו-AMD עם Secure Boot מוגדר:
 
 1. הגדירו [Secure Boot](48-security.md#secure-boot).
 2. התקינו את Epic Games Launcher, התחברו, והתקינו את Fortnite.
@@ -32,7 +32,7 @@ Fortnite רץ על Omarchy בגרסת הבטא של Epic ל-Linux, במחשבי 
 
 ## RetroArch
 
-התקינו את [RetroArch](https://www.retroarch.com/) על ידי בחירת _התקנה > גיימינג > RetroArch_ מתפריט Omarchy (`Super + Space`). הוא מגיע עם הסט המלא של ליבות libretro, כך שכל המערכות הקלאסיות מכוסות.
+התקינו את [RetroArch](https://www.retroarch.com/) על ידי בחירת _התקנה > גיימינג > RetroArch_ מתפריט Fristad (`Super + Space`). הוא מגיע עם הסט המלא של ליבות libretro, כך שכל המערכות הקלאסיות מכוסות.
 
 RetroArch מוגדר מראש במלואו עם שיידר CRT Royale היפה למראה רטרו מושלם.
 
@@ -48,7 +48,7 @@ RetroArch מוגדר מראש במלואו עם שיידר CRT Royale היפה �
 
 ## Xbox Cloud Gaming
 
-התקינו את יישום הרשת Xbox Cloud Gaming על ידי בחירת _התקנה > גיימינג > Xbox Cloud Gaming_ מתפריט Omarchy (`Super + Space`). זהו "רק" יישום רשת לשירות, אבל הוא עולה מהר ורץ נהדר ב-1080p.
+התקינו את יישום הרשת Xbox Cloud Gaming על ידי בחירת _התקנה > גיימינג > Xbox Cloud Gaming_ מתפריט Fristad (`Super + Space`). זהו "רק" יישום רשת לשירות, אבל הוא עולה מהר ורץ נהדר ב-1080p.
 
 במקומות שבהם השירות זמין, Fortnite מוזרם בחינם עם חשבון Microsoft, ומנויי Game Pass עם משחק בענן פותחים את שאר הקטלוג.
 
@@ -56,13 +56,13 @@ RetroArch מוגדר מראש במלואו עם שיידר CRT Royale היפה �
 
 ## NVIDIA GeForce Now
 
-התקינו את שירות הגיימינג בענן [NVIDIA GeForce NOW](https://www.nvidia.com/en-us/geforce-now/) על ידי בחירת _התקנה > גיימינג > NVIDIA GeForce NOW_ מתפריט Omarchy (`Super + Space`). עוד דרך נהדרת לשחק בכותרים שאינם זמינים באופן מקורי ב-Linux.
+התקינו את שירות הגיימינג בענן [NVIDIA GeForce NOW](https://www.nvidia.com/en-us/geforce-now/) על ידי בחירת _התקנה > גיימינג > NVIDIA GeForce NOW_ מתפריט Fristad (`Super + Space`). עוד דרך נהדרת לשחק בכותרים שאינם זמינים באופן מקורי ב-Linux.
 
  ![gaming-geforce-now](images/gaming-geforce-now.webp)
 
 ## Minecraft
 
-התקינו את Minecraft על ידי בחירת _התקנה > גיימינג > Minecraft_ מתפריט Omarchy (`Super + Space`).
+התקינו את Minecraft על ידי בחירת _התקנה > גיימינג > Minecraft_ מתפריט Fristad (`Super + Space`).
 
 כמו Steam, שימו לב שייתכן שייקח זמן לאחר ההתחברות או ההפעלה עד שהמסך הבא יופיע, ולא תקבלו שום חיווי בזמן ההמתנה.
 
@@ -72,32 +72,32 @@ RetroArch מוגדר מראש במלואו עם שיידר CRT Royale היפה �
 
 בקרי Xbox פשוט עובדים. חברו אחד בכבל USB, או צמדו אותו באמצעות Bluetooth (`Super + Ctrl + B`).
 
-אם בקר אלחוטי ממשיך להבהב לאחר הצימוד, הריצו את _התקנה > גיימינג > Xbox Controllers_ מתפריט Omarchy (`Super + Space`) אם הוא נמצא שם, אחר כך שכחו את הבקר וצמדו אותו שוב. ייתכן שגם מכשירי Bluetooth אחרים יצטרכו צימוד מחדש.
+אם בקר אלחוטי ממשיך להבהב לאחר הצימוד, הריצו את _התקנה > גיימינג > Xbox Controllers_ מתפריט Fristad (`Super + Space`) אם הוא נמצא שם, אחר כך שכחו את הבקר וצמדו אותו שוב. ייתכן שגם מכשירי Bluetooth אחרים יצטרכו צימוד מחדש.
 
-אם התקנתם ליבה אחרת או מנעתם מליבת Omarchy להתעדכן, _התקנה > גיימינג > Xbox Controllers_ מוסיף תמיכת Bluetooth לשימוש כאשר Secure Boot כבוי. כדי לעבור לדרייבר החתום, חזרו לליבת Omarchy בלבד, אפשרו לה להתעדכן, ואז הריצו את `omarchy install gaming xbox-controllers`.
+אם התקנתם ליבה אחרת או מנעתם מליבת Fristad להתעדכן, _התקנה > גיימינג > Xbox Controllers_ מוסיף תמיכת Bluetooth לשימוש כאשר Secure Boot כבוי. כדי לעבור לדרייבר החתום, חזרו לליבת Fristad בלבד, אפשרו לה להתעדכן, ואז הריצו את `fristad install gaming xbox-controllers`.
 
 ## Moonlight (הזרמת משחקים ממחשב)
 
-התקינו את [לקוח Moonlight](https://github.com/moonlight-stream/moonlight-qt) על ידי בחירת _התקנה > גיימינג > Moonlight_ מתפריט Omarchy (`Super + Space`), ותוכלו להזרים משחקים ממחשב Windows שמריץ את [Sunshine](https://app.lizardbyte.dev/Sunshine/).
+התקינו את [לקוח Moonlight](https://github.com/moonlight-stream/moonlight-qt) על ידי בחירת _התקנה > גיימינג > Moonlight_ מתפריט Fristad (`Super + Space`), ותוכלו להזרים משחקים ממחשב Windows שמריץ את [Sunshine](https://app.lizardbyte.dev/Sunshine/).
 
-אם שני המחשבים מחוברים בחיבור קווי, הזרם מרגיש מקומי. הגדירו רזולוציה מקורית, 120Hz וקצב סיביות מרבי, ותוכלו לשחק במשחקים ל-Windows בלבד כמו Valorant או Call of Duty משולחן העבודה של Omarchy שלכם.
+אם שני המחשבים מחוברים בחיבור קווי, הזרם מרגיש מקומי. הגדירו רזולוציה מקורית, 120Hz וקצב סיביות מרבי, ותוכלו לשחק במשחקים ל-Windows בלבד כמו Valorant או Call of Duty משולחן העבודה של Fristad שלכם.
 
-תוכלו גם להפוך מחשב Omarchy למארח על ידי הרצת `omarchy install service sunshine`, שמתקין את Sunshine ופותח את פורטי ההזרמה של Moonlight עבור ה-LAN וה-Tailscale שלכם.
+תוכלו גם להפוך מחשב Fristad למארח על ידי הרצת `fristad install service sunshine`, שמתקין את Sunshine ופותח את פורטי ההזרמה של Moonlight עבור ה-LAN וה-Tailscale שלכם.
 
 ## Battle.net
 
-התקינו את [Battle.net](https://eu.shop.battle.net/en-us) על ידי בחירת _התקנה > גיימינג > Battle.net_ מתפריט Omarchy (`Super + Space`). זה נותן לכם כותרים כמו Diablo, Starcraft ו-World of Warcraft כהתקנה עצמאית שרצה תחת GE-Proton — בלי צורך ב-Steam, Lutris או Heroic.
+התקינו את [Battle.net](https://eu.shop.battle.net/en-us) על ידי בחירת _התקנה > גיימינג > Battle.net_ מתפריט Fristad (`Super + Space`). זה נותן לכם כותרים כמו Diablo, Starcraft ו-World of Warcraft כהתקנה עצמאית שרצה תחת GE-Proton — בלי צורך ב-Steam, Lutris או Heroic.
 
  ![gaming-starcraft](images/gaming-starcraft.webp)
 
 ## Lutris (משחקי Windows)
 
-התקינו את [Lutris](https://lutris.net/) על ידי בחירת _התקנה > גיימינג > Lutris_ מתפריט Omarchy (`Super + Space`). Lutris היא הדרך לשחק במשחקי Windows מחנויות כמו EA ו-Ubisoft Connect שאין להן מתקין משלהן למעלה.
+התקינו את [Lutris](https://lutris.net/) על ידי בחירת _התקנה > גיימינג > Lutris_ מתפריט Fristad (`Super + Space`). Lutris היא הדרך לשחק במשחקי Windows מחנויות כמו EA ו-Ubisoft Connect שאין להן מתקין משלהן למעלה.
 
 ההתקנה קצת מקרטעת ונראית לפעמים כאילו כלום לא קורה — פשוט היו סבלניים, זה עובד ברקע.
 
 ## Heroic Launcher
 
-התקינו את [Heroic Launcher](https://heroicgameslauncher.com/) על ידי בחירת _התקנה > גיימינג > Heroic Launcher_ מתפריט Omarchy (`Super + Space`). Heroic הוא משגר בקוד פתוח למשחקים מ-GOG ומ-Amazon Prime Gaming, והוא יכול להריץ גם את ספריית Epic Games שלכם.
+התקינו את [Heroic Launcher](https://heroicgameslauncher.com/) על ידי בחירת _התקנה > גיימינג > Heroic Launcher_ מתפריט Fristad (`Super + Space`). Heroic הוא משגר בקוד פתוח למשחקים מ-GOG ומ-Amazon Prime Gaming, והוא יכול להריץ גם את ספריית Epic Games שלכם.
 
 כמו Lutris, הוא יכול להרגיש איטי ומקרטע בזמן התקנת משחקים. תנו לו זמן.

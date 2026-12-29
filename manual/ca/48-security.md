@@ -1,30 +1,30 @@
 # Seguretat
 
-Omarchy es pren la seguretat extremadament seriosament. Aquest vol ser un sistema operatiu que puguis fer servir per fer _Treball Real_ al _Món Real_. On perdre un portàtil no pugui derivar en una emergència de seguretat. Així que això és el que fem:
+Fristad es pren la seguretat extremadament seriosament. Aquest vol ser un sistema operatiu que puguis fer servir per fer _Treball Real_ al _Món Real_. On perdre un portàtil no pugui derivar en una emergència de seguretat. Així que això és el que fem:
 
 1. *El xifratge de disc complet està sempre activat*: Aquest és el pas més important per garantir la protecció física de les teves dades. Si perds l'ordinador o te'l roben, les dades estan completament xifrades amb el LUKS estàndard (Linux Unified Key Setup).
 2. *El tallafoc està activat per defecte*: Tot el trànsit entrant està bloquejat per defecte, amb unes quantes excepcions: el port 53317 per a [LocalSend](https://localsend.org/); les consultes DNS al resolutor propi de l'ordinador a l'adreça del pont de Docker (172.17.0.1), acceptades des dels intervals d'adreces privades que Docker assigna als seus contenidors; i el DNS de multidifusió (port 5353), que permet que les impressores i altres dispositius de la teva xarxa es trobin entre ells i també hi anuncia el nom del teu ordinador. A més d'aquestes, el tallafoc manté els permisos estàndard d'UFW per al ping, per obtenir una adreça del teu encaminador (DHCP) i per a la descoberta UPnP. Fins i tot ssh està desactivat fins que l'actives mitjançant _Setup > Security > SSHD_, que autoritza la teva clau SSH, desactiva els inicis de sessió amb contrasenya i només llavors obre el port 22 (amb limitació de velocitat contra la força bruta). Fins i tot limitem l'accés a Docker amb la configuració d'[ufw-docker](https://github.com/chaifeng/ufw-docker) per evitar que els teus contenidors quedin exposats accidentalment al món.
-3. *Arch sempre té les actualitzacions més recents*: Arch, la distribució subjacent sobre la qual està construït Omarchy, és una distribució de llançament continu. Això significa que qualsevol vulnerabilitat de seguretat que es descobreixi i es corregeixi en qualsevol paquet està disponible ràpidament per instal·lar-la amb `omarchy-update`. D'aquesta manera sempre executes les versions més recents i segures de tot.
-4. *Omarchy manté els seus propis paquets i mirall*: Per defecte, Omarchy només depèn de paquets dels repositoris core/extra/multilib propis d'Arch (els d'Arch Linux ARM en màquines ARM) i del seu propi Repositori de Paquets d'Omarchy. Pots instal·lar programari directament des de l'AUR, però la instal·lació base no ho fa — només unes quantes instal·lacions opcionals, com els navegadors de tercers, obtenen paquets de l'AUR.
-5. *Cloudflare ens protegeix dels DDoS*: La infraestructura de distribució d'Omarchy — les ISO, els paquets d'Omarchy, el mirall d'Arch — està protegida darrere el formidable escut contra DDoS de Cloudflare i allotjada a la seva CDN. Això proporciona una disponibilitat excel·lent.
+3. *Arch sempre té les actualitzacions més recents*: Arch, la distribució subjacent sobre la qual està construït Fristad, és una distribució de llançament continu. Això significa que qualsevol vulnerabilitat de seguretat que es descobreixi i es corregeixi en qualsevol paquet està disponible ràpidament per instal·lar-la amb `fristad-update`. D'aquesta manera sempre executes les versions més recents i segures de tot.
+4. *Fristad manté els seus propis paquets i mirall*: Per defecte, Fristad només depèn de paquets dels repositoris core/extra/multilib propis d'Arch (els d'Arch Linux ARM en màquines ARM) i del seu propi Repositori de Paquets d'Fristad. Pots instal·lar programari directament des de l'AUR, però la instal·lació base no ho fa — només unes quantes instal·lacions opcionals, com els navegadors de tercers, obtenen paquets de l'AUR.
+5. *Cloudflare ens protegeix dels DDoS*: La infraestructura de distribució d'Fristad — les ISO, els paquets d'Fristad, el mirall d'Arch — està protegida darrere el formidable escut contra DDoS de Cloudflare i allotjada a la seva CDN. Això proporciona una disponibilitat excel·lent.
 
 ## Canviar les teves contrasenyes
 
-Tens dues contrasenyes en una instal·lació xifrada: la que desbloqueja la unitat a l'arrencada i la que fas servir per iniciar sessió i amb `sudo`. La configuració inicial fa que siguin la mateixa. _Update > Password_ al menú d'Omarchy canvia totes dues alhora, de manera que es mantenen iguals: demana la contrasenya actual de la unitat, després la nova, canvia la de la unitat i després estableix la teva contrasenya d'inici de sessió perquè coincideixi. Sense xifratge de la unitat, canvia només la teva contrasenya d'inici de sessió. Si un canvi s'interromp, torna a executar _Update > Password_: demana la contrasenya que desbloqueja la unitat ara, acaba el canvi i hi estableix la teva contrasenya d'inici de sessió. Per canviar la contrasenya d'una altra unitat xifrada, executa `omarchy-drive-password` en un terminal.
+Tens dues contrasenyes en una instal·lació xifrada: la que desbloqueja la unitat a l'arrencada i la que fas servir per iniciar sessió i amb `sudo`. La configuració inicial fa que siguin la mateixa. _Update > Password_ al menú d'Fristad canvia totes dues alhora, de manera que es mantenen iguals: demana la contrasenya actual de la unitat, després la nova, canvia la de la unitat i després estableix la teva contrasenya d'inici de sessió perquè coincideixi. Sense xifratge de la unitat, canvia només la teva contrasenya d'inici de sessió. Si un canvi s'interromp, torna a executar _Update > Password_: demana la contrasenya que desbloqueja la unitat ara, acaba el canvi i hi estableix la teva contrasenya d'inici de sessió. Per canviar la contrasenya d'una altra unitat xifrada, executa `fristad-drive-password` en un terminal.
 
 ## Passar una màquina que ja has fet servir
 
-Si lliures la teva màquina a algú altre, no cal que la reinstal·lis. Executa _Remove > Factory Reset_ al menú d'Omarchy, escriu `reset` per confirmar, introdueix la contrasenya de xifratge de la unitat si te la demana i reinicia. Això esborra tots els comptes d'usuari i tot el que hi ha a `/home`, llença tots els paquets i canvis del sistema que hagis fet des de la instal·lació i neteja la identitat de la màquina — connexions de xarxa, claus d'amfitrió i tot. El que torna a arrencar és l'assistent de configuració de la primera arrencada, a punt perquè el seu nou propietari introdueixi el seu propi nom i una contrasenya, que també desbloqueja la unitat si està xifrada.
+Si lliures la teva màquina a algú altre, no cal que la reinstal·lis. Executa _Remove > Factory Reset_ al menú d'Fristad, escriu `reset` per confirmar, introdueix la contrasenya de xifratge de la unitat si te la demana i reinicia. Això esborra tots els comptes d'usuari i tot el que hi ha a `/home`, llença tots els paquets i canvis del sistema que hagis fet des de la instal·lació i neteja la identitat de la màquina — connexions de xarxa, claus d'amfitrió i tot. El que torna a arrencar és l'assistent de configuració de la primera arrencada, a punt perquè el seu nou propietari introdueixi el seu propi nom i una contrasenya, que també desbloqueja la unitat si està xifrada.
 
-Funciona restaurant la instantània de referència que fa l'instal·lador, de manera que només està disponible en màquines instal·lades des de la ISO d'Omarchy. I en una unitat instal·lada sense xifratge, com permetien els instal·ladors més antics, un restabliment és una supressió més que un esborrat segur, de manera que si les dades eren sensibles, fes en canvi una instal·lació nova.
+Funciona restaurant la instantània de referència que fa l'instal·lador, de manera que només està disponible en màquines instal·lades des de la ISO d'Fristad. I en una unitat instal·lada sense xifratge, com permetien els instal·ladors més antics, un restabliment és una supressió més que un esborrat segur, de manera que si les dades eren sensibles, fes en canvi una instal·lació nova.
 
 ## Sudo sense contrasenya
 
-De vegades vols que `sudo` deixi de demanar-la, molt sovint quan un agent d'IA està fent una llarga tirada de treball del sistema per tu. _Setup > Security > Passwordless Sudo_ demana durant quant de temps vols permetre l'accés: **15 minuts**, **1 hora**, **1 dia** o **permanentment**. Mentre l'accés està actiu, apareix una icona d'advertiment vermella al costat dels altres indicadors de la barra de menú. Fes-hi clic o torna a executar l'ordre per desactivar l'accés. També pots passar el teu propi nombre de minuts (d'1 a 1440) amb `omarchy-sudo-passwordless 30`, o fer servir `omarchy-sudo-passwordless permanent`.
+De vegades vols que `sudo` deixi de demanar-la, molt sovint quan un agent d'IA està fent una llarga tirada de treball del sistema per tu. _Setup > Security > Passwordless Sudo_ demana durant quant de temps vols permetre l'accés: **15 minuts**, **1 hora**, **1 dia** o **permanentment**. Mentre l'accés està actiu, apareix una icona d'advertiment vermella al costat dels altres indicadors de la barra de menú. Fes-hi clic o torna a executar l'ordre per desactivar l'accés. També pots passar el teu propi nombre de minuts (d'1 a 1440) amb `fristad-sudo-passwordless 30`, o fer servir `fristad-sudo-passwordless permanent`.
 
 L'accés temporitzat caduca automàticament, inclòs immediatament després de reprendre d'una suspensió que hagi superat la data límit. Reiniciar l'ordinador l'acaba abans d'hora. L'accés permanent sobreviu als reinicis i es manté activat fins que el desactivis.
 
-Actualitzar o eliminar el paquet de configuració d'Omarchy acaba qualsevol concessió temporal abans que canviï el seu suport de caducitat. Si l'ordre informa d'un error d'autorització o de neteja, resol-lo abans de provar d'activar una altra concessió; un error no vol dir que l'accés sense contrasenya estigui inactiu.
+Actualitzar o eliminar el paquet de configuració d'Fristad acaba qualsevol concessió temporal abans que canviï el seu suport de caducitat. Si l'ordre informa d'un error d'autorització o de neteja, resol-lo abans de provar d'activar una altra concessió; un error no vol dir que l'accés sense contrasenya estigui inactiu.
 
 Tingues-ho clar: mentre està activat, qualsevol cosa que s'executi com el teu usuari pot fer qualsevol cosa com a root sense que li ho demanin. Aquesta és tota la intenció, i també és tot el risc.
 
@@ -41,10 +41,10 @@ Secure Boot fa que el teu ordinador comprovi que el carregador d'arrencada i el 
 ### Abans de començar
 
 - Si també fas servir Windows amb BitLocker, [suspen BitLocker](#windows-and-bitlocker) abans de canviar res a la configuració UEFI.
-- Executa `omarchy update` i reinicia si t'ho demana.
+- Executa `fristad update` i reinicia si t'ho demana.
 - A la configuració UEFI, activa **TPM 2.0** (sovint anomenat Intel PTT o AMD fTPM) i **IOMMU** (Intel VT-d o AMD-Vi).
 - La teva configuració UEFI t'ha de permetre esborrar les claus de Secure Boot. Alguns portàtils, com molts Razer Blades, no ho permeten i encara no poden fer servir Secure Boot.
-- Executa `omarchy-boot-backend`. Si diu `limine`, fes servir _Setup > Security > Secure Boot_ al menú d'Omarchy (`Super + Space`) en lloc dels passos següents. Primer trasllada el teu ordinador a systemd-boot, el carregador d'arrencada que Secure Boot necessita, cosa que requereix dos reinicis i no es pot desfer, i després et guia per activar Secure Boot. El trasllat suprimeix les teves instantànies més antigues, i Windows pot desaparèixer del menú d'arrencada, de manera que assegura't que el menú d'arrencada propi del teu ordinador pot iniciar Windows abans de començar. Si aquest element de menú no hi és, Secure Boot no està disponible en aquesta instal·lació.
+- Executa `fristad-boot-backend`. Si diu `limine`, fes servir _Setup > Security > Secure Boot_ al menú d'Fristad (`Super + Space`) en lloc dels passos següents. Primer trasllada el teu ordinador a systemd-boot, el carregador d'arrencada que Secure Boot necessita, cosa que requereix dos reinicis i no es pot desfer, i després et guia per activar Secure Boot. El trasllat suprimeix les teves instantànies més antigues, i Windows pot desaparèixer del menú d'arrencada, de manera que assegura't que el menú d'arrencada propi del teu ordinador pot iniciar Windows abans de començar. Si aquest element de menú no hi és, Secure Boot no està disponible en aquesta instal·lació.
 - La hibernació no funciona mentre Secure Boot està activat, i algunes instantànies més antigues no es poden restaurar.
 
 ### Activar Secure Boot
@@ -52,17 +52,17 @@ Secure Boot fa que el teu ordinador comprovi que el carregador d'arrencada i el 
 1. Comprova si el teu ordinador està a punt.
 
    ```bash
-   sudo omarchy boot secure --check
+   sudo fristad boot secure --check
    ```
 
    Si no imprimeix res, estàs a punt. Si informa d'un problema, soluciona'l (vegeu [Resolució de problemes](#troubleshooting)) i torna a executar la comprovació.
 
-2. Si ja has configurat Omarchy Secure Boot i has conservat les seves claus, o gestiones les teves claus amb `sbctl`, salta al pas 3. Si depens d'altres claus personalitzades de Secure Boot, atura't aquí i consulta-ho amb qui gestioni aquestes claus. Esborrar-les pot impedir que un altre sistema operatiu arrenqui. En cas contrari, reinicia a la configuració UEFI amb `systemctl reboot --firmware-setup`, esborra totes les claus de Secure Boot tal com es mostra a la taula següent, i després desa i surt.
+2. Si ja has configurat Fristad Secure Boot i has conservat les seves claus, o gestiones les teves claus amb `sbctl`, salta al pas 3. Si depens d'altres claus personalitzades de Secure Boot, atura't aquí i consulta-ho amb qui gestioni aquestes claus. Esborrar-les pot impedir que un altre sistema operatiu arrenqui. En cas contrari, reinicia a la configuració UEFI amb `systemctl reboot --firmware-setup`, esborra totes les claus de Secure Boot tal com es mostra a la taula següent, i després desa i surt.
 
-3. De tornada a Omarchy, activa Secure Boot i reinicia:
+3. De tornada a Fristad, activa Secure Boot i reinicia:
 
    ```bash
-   sudo omarchy boot secure enable
+   sudo fristad boot secure enable
    ```
 
 4. La majoria d'ordinadors activen Secure Boot per si sols després d'això. Si el teu no ho fa, activa'l a la configuració UEFI. En plaques ASUS, estableix també **OS Type** a **Windows UEFI Mode**.
@@ -70,7 +70,7 @@ Secure Boot fa que el teu ordinador comprovi que el carregador d'arrencada i el 
 5. Comprova que funciona. Totes les línies haurien de dir `PASS`:
 
    ```bash
-   sudo omarchy boot secure status
+   sudo fristad boot secure status
    ```
 
 6. Si has suspès BitLocker, arrenca a Windows i [torna a activar-lo](#windows-and-bitlocker).
@@ -108,10 +108,10 @@ manage-bde -protectors -enable C:
 
 1. Si fas servir Windows amb BitLocker, [suspen-lo](#windows-and-bitlocker) primer.
 2. Reinicia a la configuració UEFI amb `systemctl reboot --firmware-setup` i estableix **Secure Boot** a **Disabled**.
-3. De tornada a Omarchy, executa:
+3. De tornada a Fristad, executa:
 
    ```bash
-   sudo omarchy boot secure disable
+   sudo fristad boot secure disable
    ```
 
 4. Si has suspès BitLocker, arrenca a Windows i [torna a activar-lo](#windows-and-bitlocker).
@@ -120,17 +120,15 @@ manage-bde -protectors -enable C:
 
 | Problema | Solució |
 |---|---|
-| La comprovació esmenta mòduls DKMS | Secure Boot no pot carregar controladors que el teu ordinador hagi construït ell mateix. Elimina el paquet `-dkms` que nomena i la seva carpeta restant a `/var/lib/dkms`, o substitueix-lo per la versió signada d'Omarchy, com ara `linux-omarchy-nvidia-open` per a `nvidia-open-dkms`. Per a comandaments de Xbox, executa `omarchy install gaming xbox-controllers`. Els controladors signats necessiten que `linux-omarchy` sigui el teu únic nucli i que no estigui retingut de les actualitzacions. |
+| La comprovació esmenta mòduls DKMS | Secure Boot no pot carregar controladors que el teu ordinador hagi construït ell mateix. Elimina el paquet `-dkms` que nomena i la seva carpeta restant a `/var/lib/dkms`, o substitueix-lo per la versió signada d'Fristad, com ara `linux-fristad-nvidia-open` per a `nvidia-open-dkms`. Per a comandaments de Xbox, executa `fristad install gaming xbox-controllers`. Els controladors signats necessiten que `linux-fristad` sigui el teu únic nucli i que no estigui retingut de les actualitzacions. |
 | Falta TPM 2.0 | Activa **TPM 2.0** (Intel PTT o AMD fTPM) a la configuració UEFI. Si hi ha una configuració de banc PCR, tria **SHA-256**. |
 | IOMMU no està disponible | Activa **Intel VT-d** o **AMD-Vi** a la configuració UEFI. |
-| `iommu.passthrough=0 missing or overridden` | Executa `sudo omarchy-boot-rebuild` i reinicia. |
+| `iommu.passthrough=0 missing or overridden` | Executa `sudo fristad-boot-rebuild` i reinicia. |
 | Un error de clau `immutable` durant la inscripció | El teu microprogramari pot haver esborrat només una clau. Si estàs configurant amb claus noves, fes servir l'opció que esborri **totes** les claus de Secure Boot. |
 | `SecureBoot=0` després de reiniciar | Activa **Secure Boot** a la configuració UEFI. En plaques ASUS, estableix també **OS Type** a **Windows UEFI Mode**. |
-| Un error d'`extra signature` | Una altra eina, com ara `sbctl sign`, ha tornat a signar els fitxers d'arrencada d'Omarchy. Executa `sudo omarchy boot secure status` i fes servir `sudo sbctl remove-file <path>` per a cada camí llistat a la línia `sbctl tracking`. Si l'error nomena el nucli, reinstal·la'l amb `sudo pacman -S linux-omarchy`. Si nomena el carregador, executa `sudo pacman -S systemd-boot-omarchy-signed`. Després executa `sudo omarchy-boot-rebuild`. No facis servir `sbctl sign` als fitxers d'Omarchy. |
+| Un error d'`extra signature` | Una altra eina, com ara `sbctl sign`, ha tornat a signar els fitxers d'arrencada d'Fristad. Executa `sudo fristad boot secure status` i fes servir `sudo sbctl remove-file <path>` per a cada camí llistat a la línia `sbctl tracking`. Si l'error nomena el nucli, reinstal·la'l amb `sudo pacman -S linux-fristad`. Si nomena el carregador, executa `sudo pacman -S systemd-boot-fristad-signed`. Després executa `sudo fristad-boot-rebuild`. No facis servir `sbctl sign` als fitxers d'Fristad. |
 | El restabliment de fàbrica o la restauració d'una instantània es nega a executar-se | [Desactiva Secure Boot](#turn-off-secure-boot) primer. |
 
 ## Claus de signatura
 
-La clau pública per a totes les signatures d'ISO i el paquet del repositori d'Omarchy és `40DFB630FF42BCFFB047046CF0134EE680CAC571` ([verifica-la a openpgp.org](https://keys.openpgp.org/search?q=pkgs%40omarchy.org)). El paquet `omarchy/omarchy-keyring` també la conté i es farà servir per desplegar sense problemes qualsevol actualització potencial.
 
-Pots trobar la signatura de qualsevol versió d'ISO afegint `.sig` a la seva URL, com `https://iso.omarchy.org/omarchy-x.x.x-x86.iso.sig` o `https://iso.omarchy.org/omarchy-x.x.x-aarch64.iso.sig`.

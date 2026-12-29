@@ -8,7 +8,7 @@ Kiekvienas spartusis klavišas yra tam tikroje plokštumoje, kurią nustato jo m
 
 | Plokštuma | Kas joje yra | Pavyzdžiai |
 | --- | --- | --- |
-| `Super + key` | Sistema: langai, darbo erdvės, išdėstymai ir pagrindiniai meniu | `Super + Space` Omarchy meniu, `Super + W` uždaryti langą, `Super + F` per visą ekraną |
+| `Super + key` | Sistema: langai, darbo erdvės, išdėstymai ir pagrindiniai meniu | `Super + Space` Fristad meniu, `Super + W` uždaryti langą, `Super + F` per visą ekraną |
 | `Super + Shift + key` | Programos | `Super + Shift + B` naršyklė, `Super + Shift + E` el. paštas, `Super + Shift + N` redaktorius |
 | `Super + Ctrl + key` | Skydeliai ir sistemos meniu | `Super + Ctrl + A` garsas, `Super + Ctrl + N` tinklas, `Super + Ctrl + C` fiksavimo meniu |
 | `Super + Ctrl + Alt + key` | Greiti veiksmai ir pranešimai | `Super + Ctrl + Alt + T` rodyti laiką, `Super + Ctrl + Alt + B` baterija, `Super + Ctrl + Alt + C` ekrano kopija |
@@ -34,7 +34,7 @@ Jei numatytasis susiejimas jums netinka (tarkime, norite `Super + Shift + S` ekr
 
 | Spartusis klavišas | Funkcija |
 | ----------------------- | --------------------- |
-| `Super + Space` | Omarchy meniu (programos ir visa kita) |
+| `Super + Space` | Fristad meniu (programos ir visa kita) |
 | `Super + Alt + Space` | Programų tinklelis |
 | `Super + Escape` | Sistemos meniu (pristabdymas, paleidimas iš naujo ir kt.) |
 | `Super + Ctrl + L` | Užrakinti kompiuterį |
@@ -121,7 +121,7 @@ Dydis keičiamas dviem klavišais dešinėje nuo 0, kad ir kas ant jų būtų at
 | `Super + Ctrl + .` | Perkoduoti mediją |
 | `Super + Shift + Ctrl + A` | Paleisti numatytąjį agentą |
 | `Power` key | Sistemos meniu |
-| `Super + Shift + Copilot` key | Omarchy meniu |
+| `Super + Shift + Copilot` key | Fristad meniu |
 
 ## Koregavimai
 
@@ -187,7 +187,7 @@ Keiskite / pridėkite susiejimus faile `~/.config/hypr/bindings.lua`.
 | `Super + V` | Įklijuoti |
 | `Super + Ctrl + V` | Iškarpinės tvarkyklė |
 
-Paprastai Linux sistemoje terminale kopijuoti ir įklijuoti reikia `Ctrl + Shift + C/V`, o visur kitur – `Ctrl + C/V`. Šie Omarchy suvienodinti iškarpinės spartieji klavišai veikia visur.
+Paprastai Linux sistemoje terminale kopijuoti ir įklijuoti reikia `Ctrl + Shift + C/V`, o visur kitur – `Ctrl + C/V`. Šie Fristad suvienodinti iškarpinės spartieji klavišai veikia visur.
 
 ## Fiksavimas
 
@@ -209,7 +209,7 @@ Paprastai Linux sistemoje terminale kopijuoti ir įklijuoti reikia `Ctrl + Shift
 
 Įrašant ekraną, spartusis klavišas pirmiausia paklausia, kokio garso norite, tada pradeda įrašyti. Paspauskite jį dar kartą, kad sustabdytumėte. Išsamesnės informacijos žr. [ekrano kopijos ir įrašymas](12-screenshots-recording.md).
 
-Visos fiksavimo parinktys taip pat pasiekiamos Omarchy meniu (`Super + Space`) skiltyje _Trigger > Capture_.
+Visos fiksavimo parinktys taip pat pasiekiamos Fristad meniu (`Super + Space`) skiltyje _Trigger > Capture_.
 
 ## Pranešimai
 
@@ -231,9 +231,9 @@ Visos fiksavimo parinktys taip pat pasiekiamos Omarchy meniu (`Super + Space`) s
 | `Super + Backspace` | Perjungti lango skaidrumą |
 | `Super + Ctrl + Backspace` | Perjungti vieno lango kvadrato kraštinių santykį |
 
-Papildomi fono paveikslėliai yra `~/.config/omarchy/backgrounds/<theme name>`. Taip pat pasiekiama Omarchy meniu per _Install > Style > Background_.
+Papildomi fono paveikslėliai yra `~/.config/fristad/backgrounds/<theme name>`. Taip pat pasiekiama Fristad meniu per _Install > Style > Background_.
 
-Visos stiliaus parinktys taip pat pasiekiamos Omarchy meniu (`Super + Space`) skiltyje _Appearance_.
+Visos stiliaus parinktys taip pat pasiekiamos Fristad meniu (`Super + Space`) skiltyje _Appearance_.
 
 ## Perjungikliai
 
@@ -334,7 +334,7 @@ Priešdėlio klavišas yra `Ctrl + Space` (`Ctrl + B` taip pat veikia). Šiuos s
 
 ## Ghostty Terminal
 
-Ghostty terminalas įdiegiamas Omarchy meniu per _Install > Terminal_.
+Ghostty terminalas įdiegiamas Fristad meniu per _Install > Terminal_.
 
 | Spartusis klavišas | Funkcija |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Galite naudoti `Super + Ctrl + E`, kad būtų parodytas visas jaustukų parinkik
 | `Shift + CapsLock Space N` | Jūsų vardas (kaip įvesta sąrankos metu) |
 | `Shift + CapsLock Space E` | Jūsų el. paštas (kaip įvesta sąrankos metu) |
 
-Galite pridėti daugiau savų redaguodami `~/.XCompose`, tada terminale paleiskite `omarchy restart xcompose`, kad pakeitimai būtų pritaikyti.
+Galite pridėti daugiau savų redaguodami `~/.XCompose`, tada terminale paleiskite `fristad restart xcompose`, kad pakeitimai būtų pritaikyti.

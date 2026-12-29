@@ -1,14 +1,14 @@
 # 상단 바
 
-화면 상단을 따라 있는 띠가 Omarchy 바이다. 볼트로 덧붙인 상태 표시줄이 아니라 Omarchy 셸의 일부로, 메뉴, 알림, OSD 팝업, 잠금 화면도 그리는 하나의 오래 실행되는 Quickshell 프로세스이다. 그래서 다른 모든 것과 완벽하게 테마가 맞고, 패널이 새 앱을 실행하는 대신 즉시 열린다.
+화면 상단을 따라 있는 띠가 Fristad 바이다. 볼트로 덧붙인 상태 표시줄이 아니라 Fristad 셸의 일부로, 메뉴, 알림, OSD 팝업, 잠금 화면도 그리는 하나의 오래 실행되는 Quickshell 프로세스이다. 그래서 다른 모든 것과 완벽하게 테마가 맞고, 패널이 새 앱을 실행하는 대신 즉시 열린다.
 
 또한 항상 화면에 있는 유일한 데스크톱 요소이기도 하므로, 그 작은 글리프들이 무엇을 하는지 알아둘 가치가 있다.
 
 ## 기본으로 표시되는 것
 
-바에는 세 개의 구역이 있다. 왼쪽에는 Omarchy 로고(메뉴 실행기)와 작업 공간 표시기가 있다. 가운데에는 상태 표시기, 시계, Elsewhen(세계 시계), 날씨, Omarchy 업데이트 배지가 있다. 오른쪽에는 시스템 트레이, 키보드 레이아웃(레이아웃이나 입력 방식이 하나보다 많이 구성된 경우), 에이전트, 블루투스, 네트워크, 오디오, 디스플레이, 전원이 있다.
+바에는 세 개의 구역이 있다. 왼쪽에는 Fristad 로고(메뉴 실행기)와 작업 공간 표시기가 있다. 가운데에는 상태 표시기, 시계, Elsewhen(세계 시계), 날씨, Fristad 업데이트 배지가 있다. 오른쪽에는 시스템 트레이, 키보드 레이아웃(레이아웃이나 입력 방식이 하나보다 많이 구성된 경우), 에이전트, 블루투스, 네트워크, 오디오, 디스플레이, 전원이 있다.
 
-그중 몇 가지는 할 말이 있을 때만 나타난다. 키보드 레이아웃은 레이아웃이나 입력 방식을 하나보다 많이 구성했을 때만 나타난다. 업데이트 배지는 기다리고 있는 Omarchy 업데이트가 있을 때만 나타난다.
+그중 몇 가지는 할 말이 있을 때만 나타난다. 키보드 레이아웃은 레이아웃이나 입력 방식을 하나보다 많이 구성했을 때만 나타난다. 업데이트 배지는 기다리고 있는 Fristad 업데이트가 있을 때만 나타난다.
 
 ## 클릭해 보기
 
@@ -16,7 +16,7 @@
 
 | 위젯 | 왼쪽 | 오른쪽 | 가운데 / 스크롤 |
 | --- | --- | --- | --- |
-| 메뉴 | Omarchy 메뉴 | 새 터미널 | — |
+| 메뉴 | Fristad 메뉴 | 새 터미널 | — |
 | 작업 공간 | 이 모니터에서 해당 작업 공간에 초점 맞추기 | — | 스크롤: 다음/이전 작업 공간 |
 | 시계 | 캘린더 팝업 | 레이블 형식 순환 | 가운데: 시간대 선택기 |
 | 세계 시계 | 세계 시계 패널 | 새로고침 | 가운데: 새로고침 |
@@ -30,7 +30,7 @@
 | 미디어 | 재생/일시 정지 | 커버 아트 팝업 | 가운데: 다음 · 스크롤: 이전/다음 |
 | 에이전트 | 에이전트 패널 | 에이전트 실행 | 가운데: 사용량 새로고침 |
 | 트레이 | 가리키면 서랍 표시 | 셰브런을 오른쪽 클릭해 관리 | — |
-| Omarchy 업데이트 | 업데이트 실행 | — | — |
+| Fristad 업데이트 | 업데이트 실행 | — | — |
 
 그 표에 있는 전부가 처음부터 바에 있는 것은 아니다. 미디어 위젯(MPRIS 현재 재생 중, 트랙과 아티스트가 스크롤됨)과 마이크 위젯은 둘 다 내장되어 있지만 기본으로는 꺼져 있다 — 원하면 아래 설명대로 추가하라.
 
@@ -68,7 +68,7 @@
 
 **설치 → 서비스**에서 맞는 서비스를 설치해야만 바에 나타나는 위젯이 두 개 더 있는데, 둘 다 상태 보고 이상의 일을 하므로 알아둘 가치가 있다.
 
-**Tailscale** 패널은 tailnet을 연결하고 끊고, 계정을 전환하고, 종료 노드를 고른다(자신의 기기와 Mullvad 지역이 모두 그 목록에 나타난다). 기기를 탐색하기도 한다 — 하나를 선택한 상태에서 `s`를 누르면 Taildrop으로 파일을 보내는데, 이는 파일을 휴대폰이나 다른 노트북으로 옮기는 가장 빠른 방법이다. `c`는 기기의 IP를, `n`은 그 이름을, `d`는 전체 DNS 이름을 복사한다. 클릭하는 쪽을 선호한다면 각 기기 줄에도 보내기 버튼이 있다. 터미널에서 같은 일을 하는 것은 `omarchy tailscale send <machine> [file...]`이다.
+**Tailscale** 패널은 tailnet을 연결하고 끊고, 계정을 전환하고, 종료 노드를 고른다(자신의 기기와 Mullvad 지역이 모두 그 목록에 나타난다). 기기를 탐색하기도 한다 — 하나를 선택한 상태에서 `s`를 누르면 Taildrop으로 파일을 보내는데, 이는 파일을 휴대폰이나 다른 노트북으로 옮기는 가장 빠른 방법이다. `c`는 기기의 IP를, `n`은 그 이름을, `d`는 전체 DNS 이름을 복사한다. 클릭하는 쪽을 선호한다면 각 기기 줄에도 보내기 버튼이 있다. 터미널에서 같은 일을 하는 것은 `fristad tailscale send <machine> [file...]`이다.
 
 **Dropbox** 패널은 로그인을 처리하고, 사용한 저장 공간이 얼마나 되는지 보여주고, 최근에 동기화된 파일을 나열한다.
 
@@ -95,19 +95,19 @@
 같은 일들에 명령도 있는데, 이는 [dotfiles](31-dotfiles.md) 설정에 원하는 것이다:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-위젯을 아예 추가하거나 제거하려면, 플러그인 명령을 사용하라. `omarchy plugin list`는 셀이 아는 모든 위젯을 그 id와 함께 출력하고, 그다음은 이렇다:
+위젯을 아예 추가하거나 제거하려면, 플러그인 명령을 사용하라. `fristad plugin list`는 셀이 아는 모든 위젯을 그 id와 함께 출력하고, 그다음은 이렇다:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## 바 숨기기
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## 구성 파일
 
-전부 `~/.config/omarchy/shell.json`에, `bar` 키 아래에 저장된다. 잘라낸 버전은 이렇다:
+전부 `~/.config/fristad/shell.json`에, `bar` 키 아래에 저장된다. 잘라낸 버전은 이렇다:
 
 ```json
 {
@@ -125,20 +125,20 @@ omarchy plugin disable omarchy.weather
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-모든 위젯은 다섯 개의 레이아웃 배열 중 하나에 있는 항목 하나이며, 그 설정은 그 항목에 인라인으로 붙어 있다 — 별도의 설정 파일도 없고 `config` 하위 객체도 없다. 시계의 `format`, `formatAlt`(오른쪽 클릭이 순환해 가는 대상), `verticalFormat`은 모두 바로 거기 `{ "id": "omarchy.clock" }`에 산다.
+모든 위젯은 다섯 개의 레이아웃 배열 중 하나에 있는 항목 하나이며, 그 설정은 그 항목에 인라인으로 붙어 있다 — 별도의 설정 파일도 없고 `config` 하위 객체도 없다. 시계의 `format`, `formatAlt`(오른쪽 클릭이 순환해 가는 대상), `verticalFormat`은 모두 바로 거기 `{ "id": "fristad.clock" }`에 산다.
 
 `center`는 바 가운데의 상자이다: 그 안에 있는 모든 것은 하나의 그룹으로 화면 가운데에 놓인다. `centerBegin`과 `centerEnd`는 상자의 양쪽에 매달리는데, 날씨와 업데이트 배지가 왔다 갔다 해도 시계가 정중앙에 머무는 방식이 바로 이것이다. `center`에 위젯을 하나보다 많이 넣으면 그것들은 함께 가운데에 놓인다; 비워두면 `centerBegin`과 `centerEnd`가 바 가운데에서 만난다.
 
-내면화할 가치가 있는 규칙 하나: **자신의 `shell.json`이 생기면, 그것이 정본이다**. 아무것도 사용자 지정하지 않는 한, 셸은 Omarchy의 기본 파일을 읽는다. 위젯을 끌거나, `omarchy bar`를 실행하거나, 파일을 직접 편집하는 순간, 그것은 당신의 것이 된다 — 깊은 병합은 없으므로, 앞으로의 Omarchy 릴리스에 나오는 새 기본 위젯은 바에 자동으로 나타나지 않는다. 깨끗한 상태로 시작하고 싶을 때마다 `omarchy bar defaults`가 출고 시 레이아웃을 되돌려놓는다.
+내면화할 가치가 있는 규칙 하나: **자신의 `shell.json`이 생기면, 그것이 정본이다**. 아무것도 사용자 지정하지 않는 한, 셸은 Fristad의 기본 파일을 읽는다. 위젯을 끌거나, `fristad bar`를 실행하거나, 파일을 직접 편집하는 순간, 그것은 당신의 것이 된다 — 깊은 병합은 없으므로, 앞으로의 Fristad 릴리스에 나오는 새 기본 위젯은 바에 자동으로 나타나지 않는다. 깨끗한 상태로 시작하고 싶을 때마다 `fristad bar defaults`가 출고 시 레이아웃을 되돌려놓는다.
 
 같은 파일은 `bar` 키 바깥의 최상위 수준에 유휴 시간도 담고 있다: `idle.screensaver`와 `idle.lock`, 둘 다 유휴 상태가 된 지 몇 초인지를 나타낸다. 그래서 기본 화면 보호기는 150초에 시작하고 잠금은 300초에 시작한다.

@@ -20,7 +20,7 @@ trap 'rm -rf "$TMPDIR"' EXIT
 
 mkdir -p "$TMPDIR/bin"
 STATE="$TMPDIR/hyprsunset-temp"
-SHELL_LOG="$TMPDIR/omarchy-shell-log"
+SHELL_LOG="$TMPDIR/fristad-shell-log"
 
 cat >"$TMPDIR/bin/hyprctl" <<'SH'
 #!/bin/bash
@@ -48,18 +48,18 @@ cat >"$TMPDIR/bin/pgrep" <<'SH'
 exit 0
 SH
 
-cat >"$TMPDIR/bin/omarchy-shell" <<'SH'
+cat >"$TMPDIR/bin/fristad-shell" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$OMARCHY_SHELL_LOG"
+printf '%s\n' "$*" >>"$FRISTAD_SHELL_LOG"
 SH
 
-chmod +x "$TMPDIR/bin/hyprctl" "$TMPDIR/bin/pgrep" "$TMPDIR/bin/omarchy-shell"
+chmod +x "$TMPDIR/bin/hyprctl" "$TMPDIR/bin/pgrep" "$TMPDIR/bin/fristad-shell"
 
 nightlight_cli() {
   PATH="$TMPDIR/bin:$ROOT/bin:$PATH" \
   HYPRSUNSET_STATE="$STATE" \
-  OMARCHY_SHELL_LOG="$SHELL_LOG" \
-    "$ROOT/bin/omarchy-toggle-nightlight" "$@"
+  FRISTAD_SHELL_LOG="$SHELL_LOG" \
+    "$ROOT/bin/fristad-toggle-nightlight" "$@"
 }
 
 nightlight_status() {
@@ -114,7 +114,7 @@ BOOT_PENDING="$TMPDIR/boot-pending"
 printf '#!/bin/bash\n[[ $* == *etimes* ]] && echo "${HYPRSUNSET_AGE:-100}"\n' >"$TMPDIR/bin/ps"
 cat >"$TMPDIR/bin/sleep" <<'SH'
 #!/bin/bash
-printf 'sleep %s\n' "$*" >>"$OMARCHY_SHELL_LOG"
+printf 'sleep %s\n' "$*" >>"$FRISTAD_SHELL_LOG"
 if [[ -e $BOOT_PENDING ]]; then
   rm -f "$BOOT_PENDING"
   printf '6000\n' >"$HYPRSUNSET_STATE"
@@ -151,7 +151,7 @@ for help_arg in -h --help; do
   status=0
   nightlight_cli "$help_arg" >"$TMPDIR/out" 2>"$TMPDIR/err" || status=$?
   (( status == 0 )) || fail "nightlight $help_arg exits 0" "exit $status"
-  [[ $(<"$TMPDIR/out") == "Usage: omarchy-toggle-nightlight [--status]" ]] ||
+  [[ $(<"$TMPDIR/out") == "Usage: fristad-toggle-nightlight [--status]" ]] ||
     fail "nightlight $help_arg prints usage to stdout" "$(<"$TMPDIR/out")"
   [[ ! -s $TMPDIR/err ]] || fail "nightlight $help_arg writes nothing to stderr" "$(<"$TMPDIR/err")"
   [[ $(<"$STATE") == "6500" && ! -s $SHELL_LOG ]] ||
@@ -165,7 +165,7 @@ for bad_args in "bogus" "--status bogus" "--help bogus"; do
   nightlight_cli "${args[@]}" >"$TMPDIR/out" 2>"$TMPDIR/err" || status=$?
   (( status == 1 )) || fail "nightlight $bad_args exits 1" "exit $status"
   [[ ! -s $TMPDIR/out ]] || fail "nightlight $bad_args writes nothing to stdout" "$(<"$TMPDIR/out")"
-  [[ $(<"$TMPDIR/err") == "Usage: omarchy-toggle-nightlight [--status]" ]] ||
+  [[ $(<"$TMPDIR/err") == "Usage: fristad-toggle-nightlight [--status]" ]] ||
     fail "nightlight $bad_args prints usage to stderr" "$(<"$TMPDIR/err")"
   [[ $(<"$STATE") == "6500" && ! -s $SHELL_LOG ]] ||
     fail "nightlight $bad_args leaves state unchanged"

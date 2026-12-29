@@ -1,6 +1,6 @@
 # Installazione in dual boot
 
-Puoi installare Omarchy in una singola partizione accanto a Windows o ad altre installazioni.
+Puoi installare Fristad in una singola partizione accanto a Windows o ad altre installazioni.
 
 Questo metodo di installazione include comunque la crittografia LUKS per la partizione per impostazione predefinita, quindi in pratica non è diverso dall'installazione sull'intero disco e richiede semplicemente che sul disco sia disponibile spazio libero.
 
@@ -14,17 +14,17 @@ Se Windows usa BitLocker, [disattivalo](#bitlocker) prima. Poi fai clic con il p
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Inserisci la quantità di cui vuoi ridurre il volume. Tieni presente che questa sarà la dimensione della tua futura installazione di Omarchy, inclusa la partizione di avvio.
+ Inserisci la quantità di cui vuoi ridurre il volume. Tieni presente che questa sarà la dimensione della tua futura installazione di Fristad, inclusa la partizione di avvio.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Quando hai finito, dovresti vedere qualcosa del genere, in cui la sezione da 50GB è quella in cui installeremo Omarchy in questo esempio.
+Quando hai finito, dovresti vedere qualcosa del genere, in cui la sezione da 50GB è quella in cui installeremo Fristad in questo esempio.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Installazione di Omarchy
+## Installazione di Fristad
 
-Il processo di installazione di Omarchy è in pratica lo stesso del solito. Dopo aver selezionato il disco, ti verrà presentata l'opzione **Installazione nello spazio libero**. Seleziona quell'opzione per evitare di cancellare l'intero disco.
+Il processo di installazione di Fristad è in pratica lo stesso del solito. Dopo aver selezionato il disco, ti verrà presentata l'opzione **Installazione nello spazio libero**. Seleziona quell'opzione per evitare di cancellare l'intero disco.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Conferma che tutto sia a posto e attendi che l'installazione finisca come al sol
 
 ## Scegliere il sistema operativo all'avvio
 
-Esegui `omarchy-boot-backend` per vedere quale menu di avvio hai:
+Esegui `fristad-boot-backend` per vedere quale menu di avvio hai:
 
 - **`systemd-boot`:** Windows compare nel menu da solo. Se il menu non compare, tieni premuto `Space` mentre il computer si avvia. Se Windows non è elencato, scegli invece Windows Boot Manager dal menu di avvio del computer.
 - **`limine`:** Esegui `limine-scan` per aggiungere Windows al menu. Premi un tasto qualsiasi appena Limine si avvia per aprire il menu.
@@ -48,4 +48,4 @@ Se riattivi BitLocker in un secondo momento, [sospendilo](48-security.md#windows
 
 ## Reinstallare Windows
 
-Se questo computer è stato fornito con Windows, il suo codice Product Key è memorizzato nel firmware. Esegui `omarchy windows key` per stamparlo, così potrai attivare di nuovo Windows se mai lo reinstallassi su questa macchina.
+Se questo computer è stato fornito con Windows, il suo codice Product Key è memorizzato nel firmware. Esegui `fristad windows key` per stamparlo, così potrai attivare di nuovo Windows se mai lo reinstallassi su questa macchina.

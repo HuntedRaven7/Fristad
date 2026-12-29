@@ -1,14 +1,14 @@
 # Thanh trên cùng
 
-Dải nằm dọc phía trên cùng màn hình của bạn là thanh Omarchy. Nó không phải một thanh trạng thái gắn thêm vào mà là một phần của Omarchy shell, tiến trình Quickshell duy nhất chạy lâu dài, cũng là thứ vẽ menu, các thông báo, các popup OSD, và màn hình khóa. Đó là lý do nó khớp theme hoàn hảo với mọi thứ còn lại và lý do một panel mở ra tức thì thay vì phải khởi chạy một ứng dụng mới.
+Dải nằm dọc phía trên cùng màn hình của bạn là thanh Fristad. Nó không phải một thanh trạng thái gắn thêm vào mà là một phần của Fristad shell, tiến trình Quickshell duy nhất chạy lâu dài, cũng là thứ vẽ menu, các thông báo, các popup OSD, và màn hình khóa. Đó là lý do nó khớp theme hoàn hảo với mọi thứ còn lại và lý do một panel mở ra tức thì thay vì phải khởi chạy một ứng dụng mới.
 
 Nó cũng là phần duy nhất của desktop luôn hiện trên màn hình, nên rất đáng để biết tất cả những glyph nhỏ đó làm gì.
 
 ## Mặc định có những gì trên đó
 
-Thanh có ba phần. Ở bên trái là logo Omarchy (trình khởi chạy menu) và các chỉ báo workspace. Ở giữa bạn có các chỉ báo trạng thái, đồng hồ, Elsewhen (một đồng hồ thế giới), thời tiết, và một huy hiệu cập nhật Omarchy. Ở bên phải: khay hệ thống, bố cục bàn phím (khi có nhiều hơn một bố cục hoặc phương thức nhập được cấu hình), agents, bluetooth, mạng, âm thanh, màn hình, và nguồn.
+Thanh có ba phần. Ở bên trái là logo Fristad (trình khởi chạy menu) và các chỉ báo workspace. Ở giữa bạn có các chỉ báo trạng thái, đồng hồ, Elsewhen (một đồng hồ thế giới), thời tiết, và một huy hiệu cập nhật Fristad. Ở bên phải: khay hệ thống, bố cục bàn phím (khi có nhiều hơn một bố cục hoặc phương thức nhập được cấu hình), agents, bluetooth, mạng, âm thanh, màn hình, và nguồn.
 
-Một vài trong số đó chỉ xuất hiện khi chúng có điều gì đó để nói. Bố cục bàn phím chỉ xuất hiện nếu bạn đã cấu hình nhiều hơn một bố cục hoặc phương thức nhập. Huy hiệu cập nhật chỉ xuất hiện khi có một bản cập nhật Omarchy đang chờ.
+Một vài trong số đó chỉ xuất hiện khi chúng có điều gì đó để nói. Bố cục bàn phím chỉ xuất hiện nếu bạn đã cấu hình nhiều hơn một bố cục hoặc phương thức nhập. Huy hiệu cập nhật chỉ xuất hiện khi có một bản cập nhật Fristad đang chờ.
 
 ## Nhấp chuột khắp nơi
 
@@ -16,7 +16,7 @@ Hầu như mọi widget đều làm một điều gì đó khi nhấp trái, ph�
 
 | Widget | Nhấp trái | Nhấp phải | Nhấp giữa / cuộn |
 | --- | --- | --- | --- |
-| Menu | Menu Omarchy | Terminal mới | — |
+| Menu | Menu Fristad | Terminal mới | — |
 | Workspaces | Chuyển tiêu điểm đến workspace đó trên màn hình này | — | Cuộn: workspace tiếp theo/trước |
 | Đồng hồ | Popup lịch | Chuyển vòng qua các định dạng nhãn | Nhấp giữa: bộ chọn múi giờ |
 | Đồng hồ thế giới | Panel đồng hồ thế giới | Làm mới | Nhấp giữa: làm mới |
@@ -30,7 +30,7 @@ Hầu như mọi widget đều làm một điều gì đó khi nhấp trái, ph�
 | Phương tiện | Phát/tạm dừng | Popup ảnh bìa | Nhấp giữa: tiếp theo · cuộn: trước/tiếp theo |
 | Agents | Panel agents | Khởi chạy agent của bạn | Nhấp giữa: làm mới mức sử dụng |
 | Khay | Di chuột để hiện ngăn kéo | Nhấp phải vào chevron để quản lý | — |
-| Cập nhật Omarchy | Chạy cập nhật | — | — |
+| Cập nhật Fristad | Chạy cập nhật | — | — |
 
 Không phải mọi thứ trong bảng đó đều có sẵn trên thanh của bạn ngay từ đầu. Widget phương tiện (MPRIS đang phát, với bài hát và nghệ sĩ cuộn) và widget micrô đều được tích hợp sẵn nhưng tắt theo mặc định — hãy thêm chúng nếu bạn muốn, như mô tả bên dưới.
 
@@ -68,7 +68,7 @@ Mọi panel đều nhận bàn phím cũng như chuột: các phím mũi tên di
 
 Hai widget nữa xuất hiện trên thanh chỉ khi bạn cài đặt dịch vụ tương ứng từ **Install → Service**, và cả hai đều đáng biết vì chúng làm nhiều hơn là chỉ báo cáo trạng thái.
 
-Panel **Tailscale** kết nối và ngắt kết nối tailnet, chuyển đổi giữa các tài khoản, và chọn một exit node (cả máy của chính bạn và các vùng Mullvad đều xuất hiện trong danh sách đó). Nó cũng duyệt các máy của bạn — và khi một máy được chọn, `s` gửi tệp đến nó qua Taildrop, đó là cách nhanh nhất để chuyển một tệp đến điện thoại hoặc một laptop khác của bạn. `c` sao chép IP của máy, `n` tên của nó, và `d` tên DNS đầy đủ của nó. Cũng có một nút gửi trên mỗi hàng máy, nếu bạn thích nhấp chuột hơn. Điều tương tự từ terminal là `omarchy tailscale send <machine> [file...]`.
+Panel **Tailscale** kết nối và ngắt kết nối tailnet, chuyển đổi giữa các tài khoản, và chọn một exit node (cả máy của chính bạn và các vùng Mullvad đều xuất hiện trong danh sách đó). Nó cũng duyệt các máy của bạn — và khi một máy được chọn, `s` gửi tệp đến nó qua Taildrop, đó là cách nhanh nhất để chuyển một tệp đến điện thoại hoặc một laptop khác của bạn. `c` sao chép IP của máy, `n` tên của nó, và `d` tên DNS đầy đủ của nó. Cũng có một nút gửi trên mỗi hàng máy, nếu bạn thích nhấp chuột hơn. Điều tương tự từ terminal là `fristad tailscale send <machine> [file...]`.
 
 Panel **Dropbox** xử lý đăng nhập, hiển thị lượng lưu trữ bạn đã dùng, và liệt kê các tệp đã đồng bộ gần đây.
 
@@ -95,19 +95,19 @@ Nếu bạn thích chọn từ một menu hơn, **Appearance → Menu Bar** có 
 Những thứ tương tự cũng có các lệnh, đó là điều bạn muốn cho một thiết lập [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Để thêm hoặc xóa hoàn toàn một widget, hãy dùng các lệnh plugin. `omarchy plugin list` in ra mọi widget shell biết cùng với id của nó, và sau đó:
+Để thêm hoặc xóa hoàn toàn một widget, hãy dùng các lệnh plugin. `fristad plugin list` in ra mọi widget shell biết cùng với id của nó, và sau đó:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Ẩn thanh
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Tệp cấu hình
 
-Tất cả được lưu trữ trong `~/.config/omarchy/shell.json`, dưới khóa `bar`. Đây là một phiên bản rút gọn:
+Tất cả được lưu trữ trong `~/.config/fristad/shell.json`, dưới khóa `bar`. Đây là một phiên bản rút gọn:
 
 ```json
 {
@@ -125,20 +125,20 @@ Tất cả được lưu trữ trong `~/.config/omarchy/shell.json`, dưới kh�
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Mỗi widget là một mục trong một trong năm mảng layout, và các cài đặt của nó nằm ngay trên mục đó — không có tệp cài đặt riêng và không có đối tượng con `config`. `format`, `formatAlt` (thứ mà nhấp phải chuyển vòng đến), và `verticalFormat` của đồng hồ đều nằm ngay ở đó trên `{ "id": "omarchy.clock" }`.
+Mỗi widget là một mục trong một trong năm mảng layout, và các cài đặt của nó nằm ngay trên mục đó — không có tệp cài đặt riêng và không có đối tượng con `config`. `format`, `formatAlt` (thứ mà nhấp phải chuyển vòng đến), và `verticalFormat` của đồng hồ đều nằm ngay ở đó trên `{ "id": "fristad.clock" }`.
 
 `center` là hộp ở giữa thanh: mọi thứ trong đó được căn giữa trên màn hình như một nhóm. `centerBegin` và `centerEnd` treo vào hai phía của hộp, đó là cách đồng hồ giữ đúng ở chính giữa ngay cả khi thời tiết và huy hiệu cập nhật đến rồi đi. Đặt nhiều hơn một widget trong `center` và chúng được căn giữa cùng nhau; để nó trống và `centerBegin` và `centerEnd` gặp nhau ở giữa thanh.
 
-Một quy tắc đáng ghi nhớ: **một khi bạn có `shell.json` của riêng mình, nó là chuẩn gốc**. Cho đến khi bạn tùy chỉnh bất cứ thứ gì, shell đọc tệp mặc định của Omarchy. Ngay khoảnh khắc bạn kéo một widget, chạy `omarchy bar`, hoặc tự sửa tệp, bạn sở hữu nó — không có hợp nhất sâu nào cả, nên các widget mặc định mới trong các bản phát hành Omarchy tương lai sẽ không tự động xuất hiện trên thanh của bạn. `omarchy bar defaults` đặt lại layout gốc bất cứ khi nào bạn muốn một khởi đầu sạch.
+Một quy tắc đáng ghi nhớ: **một khi bạn có `shell.json` của riêng mình, nó là chuẩn gốc**. Cho đến khi bạn tùy chỉnh bất cứ thứ gì, shell đọc tệp mặc định của Fristad. Ngay khoảnh khắc bạn kéo một widget, chạy `fristad bar`, hoặc tự sửa tệp, bạn sở hữu nó — không có hợp nhất sâu nào cả, nên các widget mặc định mới trong các bản phát hành Fristad tương lai sẽ không tự động xuất hiện trên thanh của bạn. `fristad bar defaults` đặt lại layout gốc bất cứ khi nào bạn muốn một khởi đầu sạch.
 
 Cùng tệp đó cũng giữ các thời gian chờ của bạn ở cấp trên cùng, ngoài khóa `bar`: `idle.screensaver` và `idle.lock`, cả hai đều tính bằng giây kể từ khi bạn chuyển sang trạng thái chờ. Vì vậy trình bảo vệ màn hình mặc định khởi động ở 150 giây và khóa ở 300 giây.

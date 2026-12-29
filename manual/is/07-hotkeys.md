@@ -8,7 +8,7 @@ Sérhver flýtilykill situr á plani, sem breytitakkar hans ákveða, og hvert p
 
 | Plan | Hvað býr þar | Dæmi |
 | --- | --- | --- |
-| `Super + key` | Kerfið: gluggar, vinnusvæði, skipulag og kjarnavalmyndir | `Super + Space` Omarchy-valmynd, `Super + W` loka glugga, `Super + F` fullur skjár |
+| `Super + key` | Kerfið: gluggar, vinnusvæði, skipulag og kjarnavalmyndir | `Super + Space` Fristad-valmynd, `Super + W` loka glugga, `Super + F` fullur skjár |
 | `Super + Shift + key` | Forrit | `Super + Shift + B` vafri, `Super + Shift + E` tölvupóstur, `Super + Shift + N` ritill |
 | `Super + Ctrl + key` | Spjöld og kerfisvalmyndir | `Super + Ctrl + A` hljóð, `Super + Ctrl + N` net, `Super + Ctrl + C` upptökuvalmynd |
 | `Super + Ctrl + Alt + key` | Flýtiaðgerðir og tilkynningar | `Super + Ctrl + Alt + T` sýna tíma, `Super + Ctrl + Alt + B` rafhlaða, `Super + Ctrl + Alt + C` skjámynd |
@@ -34,7 +34,7 @@ Ef sjálfgefið val hentar þér ekki (segjum að þú viljir `Super + Shift + S
 
 | Flýtilykill | Virkni |
 | ----------------------- | --------------------- |
-| `Super + Space` | Omarchy-valmynd (forrit og allt annað) |
+| `Super + Space` | Fristad-valmynd (forrit og allt annað) |
 | `Super + Alt + Space` | Forritayfirlit |
 | `Super + Escape` | Kerfisvalmynd (svæfa, endurræsa o.s.frv.) |
 | `Super + Ctrl + L` | Læsa tölvu |
@@ -121,7 +121,7 @@ Stærðarbreyting notar tvo lyklana hægra megin við 0, hvað sem lyklaborðið
 | `Super + Ctrl + .` | Umkóða margmiðlunarefni |
 | `Super + Shift + Ctrl + A` | Ræsa sjálfgefna agentinn þinn |
 | `Power` key | Kerfisvalmynd |
-| `Super + Shift + Copilot` key | Omarchy-valmynd |
+| `Super + Shift + Copilot` key | Fristad-valmynd |
 
 ## Stillingar
 
@@ -187,7 +187,7 @@ Breyttu/bættu við bindingum í `~/.config/hypr/bindings.lua`.
 | `Super + V` | Líma |
 | `Super + Ctrl + V` | Klemmuspjaldsstjóri |
 
-Venjulega á Linux þarftu `Ctrl + Shift + C/V` til að afrita og líma í útstöðinni og `Ctrl + C/V` til að gera það alls staðar annars staðar. Þessir sameinuðu klemmuspjaldsflýtilyklar Omarchy virka alls staðar.
+Venjulega á Linux þarftu `Ctrl + Shift + C/V` til að afrita og líma í útstöðinni og `Ctrl + C/V` til að gera það alls staðar annars staðar. Þessir sameinuðu klemmuspjaldsflýtilyklar Fristad virka alls staðar.
 
 ## Upptaka
 
@@ -209,7 +209,7 @@ Venjulega á Linux þarftu `Ctrl + Shift + C/V` til að afrita og líma í útst
 
 Með skjáupptökum spyr flýtilykillinn fyrst hvaða hljóð þú vilt, byrjar síðan upptökuna. Ýttu á hann aftur til að stöðva. Sjá [skjámyndir og upptaka](12-screenshots-recording.md) fyrir nánari upplýsingar.
 
-Allir upptökuvalkostir eru einnig aðgengilegir undir _Trigger > Capture_ í Omarchy-valmyndinni (`Super + Space`).
+Allir upptökuvalkostir eru einnig aðgengilegir undir _Trigger > Capture_ í Fristad-valmyndinni (`Super + Space`).
 
 ## Tilkynningar
 
@@ -231,9 +231,9 @@ Allir upptökuvalkostir eru einnig aðgengilegir undir _Trigger > Capture_ í Om
 | `Super + Backspace` | Skipta á gegnsæi á glugga |
 | `Super + Ctrl + Backspace` | Skipta á ferningslaga hlutfalli fyrir einn glugga |
 
-Aukabakgrunnsmyndir búa í `~/.config/omarchy/backgrounds/<theme name>`. Einnig aðgengilegt í gegnum _Install > Style > Background_ í Omarchy-valmyndinni.
+Aukabakgrunnsmyndir búa í `~/.config/fristad/backgrounds/<theme name>`. Einnig aðgengilegt í gegnum _Install > Style > Background_ í Fristad-valmyndinni.
 
-Allir stílvalkostir eru einnig aðgengilegir undir _Appearance_ í Omarchy-valmyndinni (`Super + Space`).
+Allir stílvalkostir eru einnig aðgengilegir undir _Appearance_ í Fristad-valmyndinni (`Super + Space`).
 
 ## Rofar
 
@@ -334,7 +334,7 @@ Forskeytislykillinn er `Ctrl + Space` (`Ctrl + B` virkar líka). Þú getur brey
 
 ## Ghostty-útstöð
 
-Ghostty-útstöðin er sett upp með _Install > Terminal_ í gegnum Omarchy-valmyndina.
+Ghostty-útstöðin er sett upp með _Install > Terminal_ í gegnum Fristad-valmyndina.
 
 | Flýtilykill | Virkni |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Ghostty-útstöðin er sett upp með _Install > Terminal_ í gegnum Omarchy-valm
 | `Shift + CapsLock Space N` | Nafnið þitt (eins og það var slegið inn við uppsetningu) |
 | `Shift + CapsLock Space E` | Netfangið þitt (eins og það var slegið inn við uppsetningu) |
 
-Þú getur bætt við fleiri af þínum eigin með því að breyta `~/.XCompose` og keyra síðan `omarchy restart xcompose` í útstöðinni til að breytingarnar taki gildi.
+Þú getur bætt við fleiri af þínum eigin með því að breyta `~/.XCompose` og keyra síðan `fristad restart xcompose` í útstöðinni til að breytingarnar taki gildi.

@@ -1,10 +1,10 @@
 # Podpora za Mac
 
-## Omarchy za Apple Silicon
+## Fristad za Apple Silicon
 
-Omarchy za Apple Silicon je uradna rešitev Omacom, prvič izdana z Omarchy 4.5. Namesti se poleg macOS, med obema pa izberete ob zagonu Maca.
+Fristad za Apple Silicon je uradna rešitev Omacom, prvič izdana z Fristad 4.5. Namesti se poleg macOS, med obema pa izberete ob zagonu Maca.
 
-Ste prejeli obvestilo o Omarchy Mac? Pojdite na [Prihajate z Omarchy Mac](#coming-from-omarchy-mac).
+Ste prejeli obvestilo o Fristad Mac? Pojdite na [Prihajate z Fristad Mac](#coming-from-fristad-mac).
 
 Deluje na teh Macih:
 
@@ -20,57 +20,57 @@ Deluje na teh Macih:
 
 Maci s čipom M4 in novejši še niso podprti. Podpora za M4 se preizkuša na kanalu edge in je na vrsti naslednja. Namestitveni program preveri vaš Mac, preden karkoli spremeni.
 
-Na kateremkoli Macu s čipom Apple Silicon, vključno z M4 in novejšimi, lahko Omarchy poganjate v navideznem stroju s [Try Omarchy](https://github.com/omacom/try-omarchy).
+Na kateremkoli Macu s čipom Apple Silicon, vključno z M4 in novejšimi, lahko Fristad poganjate v navideznem stroju s [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### Kaj potrebujete
 
 - macOS 15 Sequoia ali novejši in skrbniški račun
-- Prost prostor na disku za Omarchy. Namestitveni program predlaga velikost in vam omogoča, da jo spremenite.
+- Prost prostor na disku za Fristad. Namestitveni program predlaga velikost in vam omogoča, da jo spremenite.
 - Varnostno kopijo Maca, napajanje in internetno povezavo. Namestitev prenese več gigabajtov.
 
 ### Namestitev
 
-Nameščate iz macOS. Namestitveni program Omarchy namestite s [Homebrew](https://brew.sh):
+Nameščate iz macOS. Namestitveni program Fristad namestite s [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Ali pa prenesite namestitveni program Omarchy z [omarchy.org](https://omarchy.org/#install) in ga odprite.
+Ali pa prenesite namestitveni program Fristad z [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) in ga odprite.
 
-Namestitveni program preveri vaš Mac, vam pokaže načrt in naredi prostor za Omarchy tako, da zmanjša particijo macOS. macOS ostane na disku in pogon USB ni potreben. Ko je prva faza končana, vas vodi skozi dokončanje nastavitve v macOS Recovery: izklopite računalnik, držite gumb za vklop, dokler se ne prikaže »Loading startup options«, izberite Omarchy in sledite korakom.
+Namestitveni program preveri vaš Mac, vam pokaže načrt in naredi prostor za Fristad tako, da zmanjša particijo macOS. macOS ostane na disku in pogon USB ni potreben. Ko je prva faza končana, vas vodi skozi dokončanje nastavitve v macOS Recovery: izklopite računalnik, držite gumb za vklop, dokler se ne prikaže »Loading startup options«, izberite Fristad in sledite korakom.
 
-Ob prvem zagonu Omarchy zahteva geslo, ki šifrira njegov disk. Obnovitvenega ključa ni: če geslo pozabite, datotek Omarchy ni mogoče obnoviti.
+Ob prvem zagonu Fristad zahteva geslo, ki šifrira njegov disk. Obnovitvenega ključa ni: če geslo pozabite, datotek Fristad ni mogoče obnoviti.
 
-Če želite pozneje preklopiti med Omarchy in macOS, izklopite računalnik, nato držite gumb za vklop, dokler se ne prikažejo možnosti zagona, in izberite eno.
+Če želite pozneje preklopiti med Fristad in macOS, izklopite računalnik, nato držite gumb za vklop, dokler se ne prikažejo možnosti zagona, in izberite eno.
 
-### Prihajate z Omarchy Mac
+### Prihajate z Fristad Mac
 
-Omarchy Mac je zdaj del Omarchy za Apple Silicon in vsak Mac, na katerem je deloval, je podprt. Vaša trenutna namestitev še naprej deluje in njeni sistemski paketi se še naprej posodabljajo, vendar ne prejema več posodobitev Omarchy. Roka ni in nadgradnje na mestu ni: naredite varnostno kopijo, odstranite staro namestitev, namestite na novo in obnovite. Koraki od 2 do 5 potekajo v macOS, zato to stran odprite na telefonu, preden znova zaženete računalnik.
+Fristad Mac je zdaj del Fristad za Apple Silicon in vsak Mac, na katerem je deloval, je podprt. Vaša trenutna namestitev še naprej deluje in njeni sistemski paketi se še naprej posodabljajo, vendar ne prejema več posodobitev Fristad. Roka ni in nadgradnje na mestu ni: naredite varnostno kopijo, odstranite staro namestitev, namestite na novo in obnovite. Koraki od 2 do 5 potekajo v macOS, zato to stran odprite na telefonu, preden znova zaženete računalnik.
 
-1. **Ustvarite varnostno kopijo iz Omarchy, zunaj Maca.** Z odstranitvijo stare namestitve se ta izbriše, macOS pa ne more brati diska Omarchy. Kopirajte svojo domačo mapo na zunanji pogon ali drug računalnik, vključno s ključi SSH in GPG, profili brskalnika in neposlanim delom. Seznam paketov shranite z `pacman -Qqe > ~/packages.txt`. Ustvarite varnostno kopijo tudi macOS, saj odstranjevanje in nameščanje spremenita velikost njegovega diska.
+1. **Ustvarite varnostno kopijo iz Fristad, zunaj Maca.** Z odstranitvijo stare namestitve se ta izbriše, macOS pa ne more brati diska Fristad. Kopirajte svojo domačo mapo na zunanji pogon ali drug računalnik, vključno s ključi SSH in GPG, profili brskalnika in neposlanim delom. Seznam paketov shranite z `pacman -Qqe > ~/packages.txt`. Ustvarite varnostno kopijo tudi macOS, saj odstranjevanje in nameščanje spremenita velikost njegovega diska.
 2. **Zaženite Mac v macOS.** Izklopite ga, držite gumb za vklop, dokler se ne prikažejo možnosti zagona, in izberite macOS.
-3. **Namestite namestitveni program Omarchy**, kot je prikazano v [Namestitev](#installing).
-4. **Odstranite staro namestitev.** Odprite namestitveni program Omarchy in izberite Installation > Remove Omarchy. Pokaže, kaj bo izbrisal, in vrne prostor macOS. Če vaše namestitve ne prepozna, se ustavi, ne da bi spremenil disk. Za pomoč vprašajte na [Discord](https://discord.gg/tXFUdasqhY), namesto da particije brišete ročno, kar lahko izbriše macOS.
-5. **Namestite Omarchy za Apple Silicon** z namestitvenim programom.
+3. **Namestite namestitveni program Fristad**, kot je prikazano v [Namestitev](#installing).
+4. **Odstranite staro namestitev.** Odprite namestitveni program Fristad in izberite Installation > Remove Fristad. Pokaže, kaj bo izbrisal, in vrne prostor macOS. Če vaše namestitve ne prepozna, se ustavi, ne da bi spremenil disk. Za pomoč vprašajte na [Discord](https://github.com/HuntedRaven7/Fristad/discussions), namesto da particije brišete ročno, kar lahko izbriše macOS.
+5. **Namestite Fristad za Apple Silicon** z namestitvenim programom.
 6. **Obnovite svoje datoteke.** Nastavitve obnavljajte postopoma, namesto da celotno `~/.config` kopirate prek novih privzetih nastavitev, saj jih lahko stare nastavitve prepišejo.
 
 ### Dobro je vedeti
 
 - Pri MacBookih z M1 in M2 Mac zbudite iz spanja tako, da odprete pokrov ali pritisnete gumb za vklop.
-- Vprašanja ali težave: vprašajte na našem [Discord](https://discord.gg/tXFUdasqhY).
+- Vprašanja ali težave: vprašajte na našem [Discord](https://github.com/HuntedRaven7/Fristad/discussions).
 
-[README namestitvenega programa](https://github.com/omacom/omarchy-mac-installer#readme) pokriva kanale izdaj, posodabljanje namestitvenega programa in odstranitev Omarchy.
+[README namestitvenega programa](https://github.com/HuntedRaven7/fristad-mac-installer#readme) pokriva kanale izdaj, posodabljanje namestitvenega programa in odstranitev Fristad.
 
 ## Maci z Intelom
 
-V preprostem preizkusu smo na MacBooku Pro iz leta 2019 samo z namestitvijo Omarchy dosegli 36 % boljšo zmogljivost.
+V preprostem preizkusu smo na MacBooku Pro iz leta 2019 samo z namestitvijo Fristad dosegli 36 % boljšo zmogljivost.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Namestitev Omarchy na Macu
+### Namestitev Fristad na Macu
 
-Omarchy trenutno podpira le to, da je **edini** nameščeni OS. Med namestitvijo bo pogon izbrisan in MacOS ne bo več mogoče zagnati.
+Fristad trenutno podpira le to, da je **edini** nameščeni OS. Med namestitvijo bo pogon izbrisan in MacOS ne bo več mogoče zagnati.
 
 Pozneje ga lahko še vedno obnovite prek Internet Recovery, če želite.
 
@@ -99,13 +99,13 @@ Namestitveni program zazna strojno opremo Mac in samodejno uporabi potrebne popr
 
 ### Znane omejitve
 
-Člani skupnosti nenehno delajo na rešitvah za te izzive, zato se jim, če so ti za vas problematični, pridružite v #omarchy-on-other na našem [Discord](https://discord.gg/tXFUdasqhY) in preverite, ali obstajajo kakšne posodobljene metode za njihovo odpravljanje.
+Člani skupnosti nenehno delajo na rešitvah za te izzive, zato se jim, če so ti za vas problematični, pridružite v #fristad-on-other na našem [Discord](https://github.com/HuntedRaven7/Fristad/discussions) in preverite, ali obstajajo kakšne posodobljene metode za njihovo odpravljanje.
 
 #### Kamera FaceTime HD
 
 Gonilnik kamere obesi napravo, če je naložen, ko Mac preide v hibernacijo, zato se pred tem razloži. Ni ga mogoče razložiti, medtem ko ima aplikacija odprto kamero, zato se hibernacija prekliče z obvestilom, ki poimenuje aplikacijo: zaprite jo in znova hibernirajte. To vključuje samodejno hibernacijo pri kritično nizki ravni baterije in suspend-then-hibernate, ki je zavrnjena, preden se naprava zaustavi. Običajno zaustavitev gonilnik sam zavrne, medtem ko je kamera odprta, brez obvestila.
 
-Vdelana programska oprema kamere se prenese od Apple, zato kamera deluje šele, ko je bil Mac na spletu. Prenos se začne ob zagonu in se poskusi znova vsakih 15 minut, medtem ko je težava omrežje; če se je Applova datoteka spremenila, se ustavi in počaka na posodobitev Omarchy. Če se kamera ne prikaže, `journalctl -u facetimehd-firmware-fetcher` pove, zakaj, `sudo systemctl restart facetimehd-firmware-fetcher` poskusi znova, ponovni zagon pa naloži gonilnik, če se je prenos končal, kamera pa še vedno ni prisotna.
+Vdelana programska oprema kamere se prenese od Apple, zato kamera deluje šele, ko je bil Mac na spletu. Prenos se začne ob zagonu in se poskusi znova vsakih 15 minut, medtem ko je težava omrežje; če se je Applova datoteka spremenila, se ustavi in počaka na posodobitev Fristad. Če se kamera ne prikaže, `journalctl -u facetimehd-firmware-fetcher` pove, zakaj, `sudo systemctl restart facetimehd-firmware-fetcher` poskusi znova, ponovni zagon pa naloži gonilnik, če se je prenos končal, kamera pa še vedno ni prisotna.
 
 #### Naprave s čipom T1
 
@@ -150,4 +150,4 @@ Na teh modelih namestitveni program samodejno nastavi popravljeno jedro `linux-t
 - Nadzor svetlosti nima učinka
 - Spanje obesi napravo; obnovi jo le izklop in vnovični vklop
 
-Popravljalnik skupnosti za ta model odpravlja težave z zaslonom, zvokom in svetlostjo: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Popravljalnik skupnosti za ta model odpravlja težave z zaslonom, zvokom in svetlostjo: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

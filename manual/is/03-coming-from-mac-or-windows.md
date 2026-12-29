@@ -1,12 +1,12 @@
 # Að koma frá Mac eða Windows
 
-Ef þú hefur eytt árum á macOS eða Windows þekkja fingurnir hundrað hluti sem heilinn hefur gleymt að hann hafi nokkurn tíma lært. Þessi kafli er þýðingarlagið: hvert þessi viðbrögð fara í Omarchy. Fjallað er ítarlega um eiginleikana sjálfa annars staðar — þetta er bara kortið.
+Ef þú hefur eytt árum á macOS eða Windows þekkja fingurnir hundrað hluti sem heilinn hefur gleymt að hann hafi nokkurn tíma lært. Þessi kafli er þýðingarlagið: hvert þessi viðbrögð fara í Fristad. Fjallað er ítarlega um eiginleikana sjálfa annars staðar — þetta er bara kortið.
 
 ### Super er miðpunktur alls
 
-Öll vöðvaminni sem þú hefur byggt upp í kringum Cmd eða Windows-lykilinn flytjast yfir á einn lykil: Super. Það er Windows-lykillinn á PC-lyklaborði og hann er akkerið fyrir næstum alla flýtilykla í Omarchy.
+Öll vöðvaminni sem þú hefur byggt upp í kringum Cmd eða Windows-lykilinn flytjast yfir á einn lykil: Super. Það er Windows-lykillinn á PC-lyklaborði og hann er akkerið fyrir næstum alla flýtilykla í Fristad.
 
-Viðbragðið þitt við Spotlight eða Raycast eða Start-valmynd verður `Super + Space`. Það opnar Omarchy-valmyndina, sem ræsir forrit, breytir stillingum, setur upp hugbúnað, fangar skjáinn — eiginlega allt. Byrjaðu að skrifa til að sía. `Super + Alt + Space` sýnir öll forrit á einu rúðuneti, eins og Launchpad gerir. Sjá [leiðsögn](04-navigation.md).
+Viðbragðið þitt við Spotlight eða Raycast eða Start-valmynd verður `Super + Space`. Það opnar Fristad-valmyndina, sem ræsir forrit, breytir stillingum, setur upp hugbúnað, fangar skjáinn — eiginlega allt. Byrjaðu að skrifa til að sía. `Super + Alt + Space` sýnir öll forrit á einu rúðuneti, eins og Launchpad gerir. Sjá [leiðsögn](04-navigation.md).
 
 ### Engin tákn á skjáborði og dockið heldur sig til hlés
 
@@ -22,20 +22,20 @@ Vinnusvæði munu virðast kunnugleg: þau eru macOS Spaces eða sýndarskjábor
 
 ### Afrita og líma virkar bara
 
-Á Mac hafðir þú Cmd + C alls staðar. Á Windows hafðir þú Ctrl + C alls staðar — nema í skjáherminum, þar sem það drepur forritið þitt. Omarchy gefur þér `Super + C`, `Super + X` og `Super + V` og þau virka alls staðar, líka í skjáherminum. Engin sérstök viðbrögð þarf að læra fyrir skelina.
+Á Mac hafðir þú Cmd + C alls staðar. Á Windows hafðir þú Ctrl + C alls staðar — nema í skjáherminum, þar sem það drepur forritið þitt. Fristad gefur þér `Super + C`, `Super + X` og `Super + V` og þau virka alls staðar, líka í skjáherminum. Engin sérstök viðbrögð þarf að læra fyrir skelina.
 
 Windows-fólk: Win + V klippiborðssagan þín býr á `Super + Ctrl + V` og hún geymir myndir jafnt sem texta. Sjá [sameinað klippiborð og saga](08-unified-clipboard-history.md).
 
 ### Þýðingartaflan
 
-| Þú grípur í | Í Omarchy |
+| Þú grípur í | Í Fristad |
 | ------------- | ---------- |
-| Spotlight / Raycast / Start-valmynd | `Super + Space` — Omarchy-valmyndin |
+| Spotlight / Raycast / Start-valmynd | `Super + Space` — Fristad-valmyndin |
 | AirDrop | LocalSend, með `Super + Ctrl + S` — sjá [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` eða `Print Screen` — sjá [skjámyndir og upptaka](12-screenshots-recording.md) |
 | Notification Center | Tilkynningasaga á `Super + Shift + Alt + ,` |
 | Time Machine (fyrir kerfið) | Sjálfvirkar [kerfisaugnabliksmyndir](47-system-snapshots.md) við hverja uppfærslu |
-| App Store / að hlaða niður uppsetningarforriti | _Setja upp_ í valmyndinni, eða `omarchy pkg add` — sjá [aðrir pakkar](29-other-packages.md) |
+| App Store / að hlaða niður uppsetningarforriti | _Setja upp_ í valmyndinni, eða `fristad pkg add` — sjá [aðrir pakkar](29-other-packages.md) |
 | System Settings / Control Panel | _Uppsetning_ í valmyndinni, sem breytir einföldum stillingarskrám — sjá [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files, á `Super + Shift + F` — sjá [GUIs](22-guis.md) |
 | Safari / Edge | Google Chrome á `Super + Shift + Return`; veldu annan undir _Uppsetning > Sjálfgefið > Vafri_ — sjá [vafrar](23-browsers.md) |
@@ -46,7 +46,7 @@ Windows-fólk: Win + V klippiborðssagan þín býr á `Super + Ctrl + V` og hú
 
 Margar stillingar búa í textaskrám sem þú breytir, ekki spjöldum sem þú smellir þig í gegnum. Það hljómar frumstætt þar til þú áttar þig á að það þýðir að hægt er að sjá hverja breytingu, afrita hana á næstu vélina þína og setja hana í útgáfustýringu. _Uppsetning_-valmyndin setur þig beint í rétta skrá og endurræsir það sem þarf að endurræsa þegar þú hefur lokið við.
 
-Uppfærslur koma með einni skipun — _Uppfæra > Omarchy_ — sem uppfærir Omarchy sjálft og hvern pakka á kerfinu og tekur augnabliksmynd fyrst. Engin uppfærsluforrit fyrir hvert forrit að nöldra í þér af handahófi. Sjá [uppfærslur](30-updates.md).
+Uppfærslur koma með einni skipun — _Uppfæra > Fristad_ — sem uppfærir Fristad sjálft og hvern pakka á kerfinu og tekur augnabliksmynd fyrst. Engin uppfærsluforrit fyrir hvert forrit að nöldra í þér af handahófi. Sjá [uppfærslur](30-updates.md).
 
 Hugbúnaður kemur frá pakkastjóra, ekki frá niðurhöluðum uppsetningarforritum.
 
@@ -54,7 +54,7 @@ Og þegar þú lokar glugga hættir forritið í alvörunni. Það er ekkert mac
 
 ### Á Mac-vélbúnaði
 
-Omarchy keyrir vel á Intel Mac-tölvum og á M1, M2 og M3 Mac-tölvum með Omarchy for Apple Silicon. Sjá [Mac-stuðningur](44-mac-support.md). Og lyklaborðið er þér vingjarnlegt: Omarchy endurtengir ekkert og Linux meðhöndlar Command-lykilinn sem Super, svo Super situr nákvæmlega þar sem Cmd var alltaf. Þumallinn þinn mun ekki taka eftir flutningnum.
+Fristad keyrir vel á Intel Mac-tölvum og á M1, M2 og M3 Mac-tölvum með Fristad for Apple Silicon. Sjá [Mac-stuðningur](44-mac-support.md). Og lyklaborðið er þér vingjarnlegt: Fristad endurtengir ekkert og Linux meðhöndlar Command-lykilinn sem Super, svo Super situr nákvæmlega þar sem Cmd var alltaf. Þumallinn þinn mun ekki taka eftir flutningnum.
 
 ### Gefðu því tvær vikur
 

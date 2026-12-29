@@ -10,7 +10,7 @@ Kartice ponujajo, kar prinašajo: _Kopiraj kodo_ za potrditvene kode (ki se ne s
 
 `Super + ,` zapre najnovejše obvestilo ali odpre tisto, na kar kaže, kadar to ponuja, `Super + Alt + ,` zapre samo zadnje, `Super + Shift + ,` zapre vsa, `Super + Shift + Alt + ,` pa odpre zgodovino. Če jih želite uporabiti brez miške, pritisnite `Super + Ctrl + ,`. Izbrano je najnovejše obvestilo, njegovi gumbi pa so oštevilčeni: pritisnite številko, da uporabite enega od njih, `Enter`, da kliknete obvestilo, `↑` in `↓`, da se premikate med obvestili, `Delete`, da zaprete eno od njih, in `Esc`, da tipkovnico vrnete nazaj. Po nekaj sekundah nedejavnosti se tudi samo od sebe sprosti.
 
-Utišanje obvestil jih zadrži, razen lastnih potrditev sistema Omarchy, nujnih opozoril in potrditvenih kod, ki ste jih pred trenutkom zahtevali. Zadnjih nekaj jih vrnete na zaslon, ne glede na to, ali so bila zadržana ali ne, z `Super + Shift + Alt + ,`. Zgodovina se hrani en dan.
+Utišanje obvestil jih zadrži, razen lastnih potrditev sistema Fristad, nujnih opozoril in potrditvenih kod, ki ste jih pred trenutkom zahtevali. Zadnjih nekaj jih vrnete na zaslon, ne glede na to, ali so bila zadržana ali ne, z `Super + Shift + Alt + ,`. Zgodovina se hrani en dan.
 
 ## Obvestila na bližnjice
 
@@ -26,9 +26,9 @@ Utišanje obvestil jih zadrži, razen lastnih potrditev sistema Omarchy, nujnih 
 
  ![notice-weather](images/notice-weather.webp)
 
-Lokacija se določi iz vašega naslova IP, kar je običajno dovolj natančno, vendar ne vedno. Lahko jo pripnete z `omarchy weather location --set Malibu` ali ste povsem natančni z dodajanjem koordinat: `omarchy weather location --set Malibu 34.0259,-118.7798`. Zaženite `omarchy weather location` samostojno, da vidite, kje meni, da ste, in `--clear`, da se vrnete na samodejno zaznavanje.
+Lokacija se določi iz vašega naslova IP, kar je običajno dovolj natančno, vendar ne vedno. Lahko jo pripnete z `fristad weather location --set Malibu` ali ste povsem natančni z dodajanjem koordinat: `fristad weather location --set Malibu 34.0259,-118.7798`. Zaženite `fristad weather location` samostojno, da vidite, kje meni, da ste, in `--clear`, da se vrnete na samodejno zaznavanje.
 
-Kadar je shranjen pripet kraj, enote sledijo državi tega kraja, z izbiro predloga iskanja pa se njegova država shrani namesto vas. Iz CLI podajte dvopismensko kodo: `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` ohrani Melbourne v °C v seji `en_US`, tudi kadar wttr.in ni na voljo. Brez shranjene države enote sledijo državi, ki jo sporoči wttr.in, nato pa jeziku seje.
+Kadar je shranjen pripet kraj, enote sledijo državi tega kraja, z izbiro predloga iskanja pa se njegova država shrani namesto vas. Iz CLI podajte dvopismensko kodo: `fristad weather location --set Melbourne -37.8136,144.9631 --country AU` ohrani Melbourne v °C v seji `en_US`, tudi kadar wttr.in ni na voljo. Brez shranjene države enote sledijo državi, ki jo sporoči wttr.in, nato pa jeziku seje.
 
 ### Baterija
 

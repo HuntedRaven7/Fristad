@@ -8,7 +8,7 @@ Jokainen pikanäppäin sijaitsee tasolla, jonka sen muunnosnäppäimet määrä�
 
 | Taso | Mitä siellä sijaitsee | Esimerkkejä |
 | --- | --- | --- |
-| `Super + key` | Järjestelmä: ikkunat, työtilat, asettelut ja ydinvalikot | `Super + Space` Omarchy-valikko, `Super + W` sulje ikkuna, `Super + F` koko näyttö |
+| `Super + key` | Järjestelmä: ikkunat, työtilat, asettelut ja ydinvalikot | `Super + Space` Fristad-valikko, `Super + W` sulje ikkuna, `Super + F` koko näyttö |
 | `Super + Shift + key` | Sovellukset | `Super + Shift + B` selain, `Super + Shift + E` sähköposti, `Super + Shift + N` editori |
 | `Super + Ctrl + key` | Paneelit ja järjestelmävalikot | `Super + Ctrl + A` ääni, `Super + Ctrl + N` verkko, `Super + Ctrl + C` kaappausvalikko |
 | `Super + Ctrl + Alt + key` | Pikatoiminnot ja ilmoitukset | `Super + Ctrl + Alt + T` näytä aika, `Super + Ctrl + Alt + B` akku, `Super + Ctrl + Alt + C` kuvakaappaus |
@@ -34,7 +34,7 @@ Jos oletus ei sovi sinulle (sanotaan, että haluat yhdistelmän `Super + Shift +
 
 | Pikanäppäin                  | Toiminto              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Omarchy-valikko (sovellukset ja kaikki muu)    |
+| `Super + Space`           | Fristad-valikko (sovellukset ja kaikki muu)    |
 | `Super + Alt + Space` | Sovellusruudukko |
 | `Super + Escape` | Järjestelmävalikko (lepotila, uudelleenkäynnistys jne.)  |
 | `Super + Ctrl + L` | Lukitse tietokone |
@@ -121,7 +121,7 @@ Koon muuttamiseen käytetään kahta 0:n oikealla puolella olevaa näppäintä, 
 | `Super + Ctrl + .` | Transkoodaa media |
 | `Super + Shift + Ctrl + A` | Käynnistä oletusagenttisi |
 | `Power` key | Järjestelmävalikko |
-| `Super + Shift + Copilot` key | Omarchy-valikko |
+| `Super + Shift + Copilot` key | Fristad-valikko |
 
 ## Säädöt
 
@@ -187,7 +187,7 @@ Muuta/lisää sidontoja tiedostossa `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Liitä    |
 | `Super + Ctrl + V`           | Leikepöydän hallinta    |
 
-Yleensä Linuxissa tarvitset yhdistelmän `Ctrl + Shift + C/V` kopioimiseen ja liittämiseen päätteessä ja yhdistelmän `Ctrl + C/V` tehdäksesi sen kaikkialla muualla. Nämä Omarchyn yhtenäistetyt leikepöydän pikanäppäimet toimivat kaikkialla.
+Yleensä Linuxissa tarvitset yhdistelmän `Ctrl + Shift + C/V` kopioimiseen ja liittämiseen päätteessä ja yhdistelmän `Ctrl + C/V` tehdäksesi sen kaikkialla muualla. Nämä Fristadn yhtenäistetyt leikepöydän pikanäppäimet toimivat kaikkialla.
 
 ## Kaappaus
 
@@ -209,7 +209,7 @@ Yleensä Linuxissa tarvitset yhdistelmän `Ctrl + Shift + C/V` kopioimiseen ja l
 
 Näytön tallennuksissa pikanäppäin kysyy ensin, minkä äänen haluat, ja aloittaa sitten tallennuksen. Paina sitä uudelleen lopettaaksesi. Katso yksityiskohdat kohdasta [kuvakaappaukset ja tallennus](12-screenshots-recording.md).
 
-Kaikki kaappausvaihtoehdot ovat käytettävissä myös kohdassa _Trigger > Capture_ Omarchy-valikossa (`Super + Space`).
+Kaikki kaappausvaihtoehdot ovat käytettävissä myös kohdassa _Trigger > Capture_ Fristad-valikossa (`Super + Space`).
 
 ## Ilmoitukset
 
@@ -231,9 +231,9 @@ Kaikki kaappausvaihtoehdot ovat käytettävissä myös kohdassa _Trigger > Captu
 | `Super + Backspace` | Vaihda ikkunan läpinäkyvyys käyttöön/pois |
 | `Super + Ctrl + Backspace` | Vaihda yksittäisen ikkunan neliömäinen kuvasuhde käyttöön/pois |
 
-Ylimääräiset taustakuvat sijaitsevat kansiossa `~/.config/omarchy/backgrounds/<theme name>`. Saatavilla myös kohdassa _Install > Style > Background_ Omarchy-valikossa.
+Ylimääräiset taustakuvat sijaitsevat kansiossa `~/.config/fristad/backgrounds/<theme name>`. Saatavilla myös kohdassa _Install > Style > Background_ Fristad-valikossa.
 
-Kaikki tyylivaihtoehdot ovat käytettävissä myös kohdassa _Appearance_ Omarchy-valikossa (`Super + Space`).
+Kaikki tyylivaihtoehdot ovat käytettävissä myös kohdassa _Appearance_ Fristad-valikossa (`Super + Space`).
 
 ## Kytkimet
 
@@ -334,7 +334,7 @@ Nämä funktiot on suoritettava Tmux-istunnon sisällä.
 
 ## Ghostty-pääte
 
-Ghostty-pääte asennetaan kohdassa _Install > Terminal_ Omarchy-valikon kautta.
+Ghostty-pääte asennetaan kohdassa _Install > Terminal_ Fristad-valikon kautta.
 
 | Pikanäppäin                  | Toiminto              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Voit käyttää yhdistelmää `Super + Ctrl + E` näyttääksesi täydellisen em
 | `Shift + CapsLock Space N` | Nimesi (kuten se syötettiin asennuksessa)  |
 | `Shift + CapsLock Space E` | Sähköpostisi (kuten se syötettiin asennuksessa)  |
 
-Voit lisätä omiasi muokkaamalla tiedostoa `~/.XCompose` ja suorittamalla sitten päätteessä komennon `omarchy restart xcompose`, jotta muutokset otetaan käyttöön.
+Voit lisätä omiasi muokkaamalla tiedostoa `~/.XCompose` ja suorittamalla sitten päätteessä komennon `fristad restart xcompose`, jotta muutokset otetaan käyttöön.

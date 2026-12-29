@@ -1,10 +1,10 @@
 # Tacaíocht do Mac
 
-## Omarchy do Apple Silicon
+## Fristad do Apple Silicon
 
-Is réiteach oifigiúil Omacom é Omarchy do Apple Silicon, a eisíodh den chéad uair le Omarchy 4.5. Suiteálann sé in aice le macOS, agus roghnaíonn tú idir an dá cheann nuair a thosaíonn do Mac.
+Is réiteach oifigiúil Omacom é Fristad do Apple Silicon, a eisíodh den chéad uair le Fristad 4.5. Suiteálann sé in aice le macOS, agus roghnaíonn tú idir an dá cheann nuair a thosaíonn do Mac.
 
-Fuair tú fógra faoi Omarchy Mac? Téigh go dtí [Ag teacht ó Omarchy Mac](#coming-from-omarchy-mac).
+Fuair tú fógra faoi Fristad Mac? Téigh go dtí [Ag teacht ó Fristad Mac](#coming-from-fristad-mac).
 
 Ritheann sé ar na Macanna seo:
 
@@ -20,57 +20,57 @@ Ritheann sé ar na Macanna seo:
 
 Níl tacaíocht do Macanna M4 agus níos nuaí ann fós. Tá tacaíocht M4 á tástáil ar an gcainéal edge agus tiocfaidh sí ina dhiaidh sin. Seiceálann an suiteálaí do Mac sula n-athraíonn sé aon rud.
 
-Ar aon Mac Apple Silicon, M4 agus níos nuaí san áireamh, is féidir leat Omarchy a rith i meaisín fíorúil le [Try Omarchy](https://github.com/omacom/try-omarchy).
+Ar aon Mac Apple Silicon, M4 agus níos nuaí san áireamh, is féidir leat Fristad a rith i meaisín fíorúil le [Try Fristad](https://github.com/omacom/try-fristad).
 
 ### A bhfuil uait
 
 - macOS 15 Sequoia nó níos déanaí, agus cuntas riarthóra
-- Spás diosca saor do Omarchy. Molann an suiteálaí méid agus ligeann sé duit é a athrú.
+- Spás diosca saor do Fristad. Molann an suiteálaí méid agus ligeann sé duit é a athrú.
 - Cúltaca de do Mac, cumhacht, agus nasc idirlín. Íoslódálann an tsuiteáil roinnt gigibheart.
 
 ### Suiteáil
 
-Suiteálann tú ó macOS. Suiteáil an Omarchy Installer le [Homebrew](https://brew.sh):
+Suiteálann tú ó macOS. Suiteáil an Fristad Installer le [Homebrew](https://brew.sh):
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Nó íoslódáil an Omarchy Installer ó [omarchy.org](https://omarchy.org/#install) agus oscail é.
+Nó íoslódáil an Fristad Installer ó [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) agus oscail é.
 
-Seiceálann an suiteálaí do Mac, taispeánann sé an plean duit, agus déanann sé spás do Omarchy trí dheighilt macOS a laghdú. Fanann macOS ar an diosca agus níl tiomántán USB ag teastáil. Nuair atá an chéad chéim déanta, treoraíonn sé tú tríd an socrú a chríochnú in macOS Recovery: múch an ríomhaire, coinnigh an cnaipe cumhachta go dtí go dtaispeántar "Loading startup options", roghnaigh Omarchy, agus lean na céimeanna.
+Seiceálann an suiteálaí do Mac, taispeánann sé an plean duit, agus déanann sé spás do Fristad trí dheighilt macOS a laghdú. Fanann macOS ar an diosca agus níl tiomántán USB ag teastáil. Nuair atá an chéad chéim déanta, treoraíonn sé tú tríd an socrú a chríochnú in macOS Recovery: múch an ríomhaire, coinnigh an cnaipe cumhachta go dtí go dtaispeántar "Loading startup options", roghnaigh Fristad, agus lean na céimeanna.
 
-Ar an gcéad tosú, iarrann Omarchy pasfhocal a chriptíonn a dhiosca. Níl eochair aisghabhála ann: má dhéanann tú dearmad ar an bpasfhocal, ní féidir do chomhaid Omarchy a aisghabháil.
+Ar an gcéad tosú, iarrann Fristad pasfhocal a chriptíonn a dhiosca. Níl eochair aisghabhála ann: má dhéanann tú dearmad ar an bpasfhocal, ní féidir do chomhaid Fristad a aisghabháil.
 
-Chun aistriú idir Omarchy agus macOS níos déanaí, múch an ríomhaire, ansin coinnigh an cnaipe cumhachta go dtí go dtaispeántar na roghanna tosaithe agus roghnaigh ceann acu.
+Chun aistriú idir Fristad agus macOS níos déanaí, múch an ríomhaire, ansin coinnigh an cnaipe cumhachta go dtí go dtaispeántar na roghanna tosaithe agus roghnaigh ceann acu.
 
-### Ag teacht ó Omarchy Mac
+### Ag teacht ó Fristad Mac
 
-Tá Omarchy Mac anois mar chuid de Omarchy do Apple Silicon, agus tacaítear le gach Mac a rith é. Leanann do shuiteáil reatha ag rith, agus nuashonraíonn a pacáistí córais fós, ach ní fhaigheann sí nuashonruithe Omarchy a thuilleadh. Níl spriocdháta ann agus níl uasghrádú in-áit ann: déanann tú cúltaca, bainann tú an seansuiteáil, suiteálann tú ó thús, agus aisghabhann tú. Tarlaíonn céimeanna 2 go 5 in macOS, mar sin oscail an leathanach seo ar do ghuthán sula n-atosaíonn tú.
+Tá Fristad Mac anois mar chuid de Fristad do Apple Silicon, agus tacaítear le gach Mac a rith é. Leanann do shuiteáil reatha ag rith, agus nuashonraíonn a pacáistí córais fós, ach ní fhaigheann sí nuashonruithe Fristad a thuilleadh. Níl spriocdháta ann agus níl uasghrádú in-áit ann: déanann tú cúltaca, bainann tú an seansuiteáil, suiteálann tú ó thús, agus aisghabhann tú. Tarlaíonn céimeanna 2 go 5 in macOS, mar sin oscail an leathanach seo ar do ghuthán sula n-atosaíonn tú.
 
-1. **Déan cúltaca ó Omarchy, amach ón Mac.** Scriosann baint na seansuiteála í, agus ní féidir le macOS diosca Omarchy a léamh. Cóipeáil d'fhillteán baile chuig tiomántán seachtrach nó ríomhaire eile, eochracha SSH agus GPG, próifílí brabhsálaí agus obair neamhbhrúite san áireamh. Sábháil do liosta pacáistí le `pacman -Qqe > ~/packages.txt`. Déan cúltaca de macOS freisin, ós rud é go n-athraíonn baint agus suiteáil araon méid a dhiosca.
+1. **Déan cúltaca ó Fristad, amach ón Mac.** Scriosann baint na seansuiteála í, agus ní féidir le macOS diosca Fristad a léamh. Cóipeáil d'fhillteán baile chuig tiomántán seachtrach nó ríomhaire eile, eochracha SSH agus GPG, próifílí brabhsálaí agus obair neamhbhrúite san áireamh. Sábháil do liosta pacáistí le `pacman -Qqe > ~/packages.txt`. Déan cúltaca de macOS freisin, ós rud é go n-athraíonn baint agus suiteáil araon méid a dhiosca.
 2. **Tosaigh do Mac in macOS.** Múch an ríomhaire, coinnigh an cnaipe cumhachta go dtí go dtaispeántar na roghanna tosaithe, agus roghnaigh macOS.
-3. **Suiteáil an Omarchy Installer** mar a thaispeántar in [Suiteáil](#installing).
-4. **Bain an seansuiteáil.** Oscail an Omarchy Installer agus roghnaigh Installation > Remove Omarchy. Taispeánann sé a bhfuil sé chun a scriosadh agus tugann sé an spás ar ais do macOS. Mura n-aithníonn sé do shuiteáil, stopann sé gan an diosca a athrú. Iarr cabhair in [Discord](https://discord.gg/tXFUdasqhY) seachas deighiltí a scriosadh de láimh, rud a d'fhéadfadh macOS a scriosadh.
-5. **Suiteáil Omarchy do Apple Silicon** leis an suiteálaí.
+3. **Suiteáil an Fristad Installer** mar a thaispeántar in [Suiteáil](#installing).
+4. **Bain an seansuiteáil.** Oscail an Fristad Installer agus roghnaigh Installation > Remove Fristad. Taispeánann sé a bhfuil sé chun a scriosadh agus tugann sé an spás ar ais do macOS. Mura n-aithníonn sé do shuiteáil, stopann sé gan an diosca a athrú. Iarr cabhair in [Discord](https://github.com/HuntedRaven7/Fristad/discussions) seachas deighiltí a scriosadh de láimh, rud a d'fhéadfadh macOS a scriosadh.
+5. **Suiteáil Fristad do Apple Silicon** leis an suiteálaí.
 6. **Aisghabh do chomhaid.** Tabhair do shocruithe ar ais píosa ar phíosa seachas an `~/.config` ar fad a chóipeáil thar na réamhshocruithe nua, ós rud é gur féidir le seansocruithe iad a shárú.
 
 ### Maith a fhios
 
 - Ar MacBookanna M1 agus M2, múscail ó chodladh tríd an gclúdach a oscailt nó an cnaipe cumhachta a bhrú.
-- Ceisteanna nó fadhbanna: iarr inár [Discord](https://discord.gg/tXFUdasqhY).
+- Ceisteanna nó fadhbanna: iarr inár [Discord](https://github.com/HuntedRaven7/Fristad/discussions).
 
-Clúdaíonn [README an tsuiteálaí](https://github.com/omacom/omarchy-mac-installer#readme) cainéil eisiúna, an suiteálaí a nuashonrú agus Omarchy a bhaint.
+Clúdaíonn [README an tsuiteálaí](https://github.com/HuntedRaven7/fristad-mac-installer#readme) cainéil eisiúna, an suiteálaí a nuashonrú agus Fristad a bhaint.
 
 ## Macanna Intel
 
-I dtástáil shimplí, d'éirigh linn gnóthachain feidhmíochta 36% a bhaint amach ar MacBook Pro 2019 díreach trí Omarchy a shuiteáil.
+I dtástáil shimplí, d'éirigh linn gnóthachain feidhmíochta 36% a bhaint amach ar MacBook Pro 2019 díreach trí Fristad a shuiteáil.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Omarchy a shuiteáil ar Mac
+### Fristad a shuiteáil ar Mac
 
-Ní thacaíonn Omarchy faoi láthair ach le bheith mar an t-aon OS suiteáilte. Le linn na suiteála, scriosfar an tiomántán agus ní bheidh MacOS intosaithe a thuilleadh.
+Ní thacaíonn Fristad faoi láthair ach le bheith mar an t-aon OS suiteáilte. Le linn na suiteála, scriosfar an tiomántán agus ní bheidh MacOS intosaithe a thuilleadh.
 
 Is féidir leat é a aisghabháil fós níos déanaí trí Internet Recovery más mian leat.
 
@@ -99,13 +99,13 @@ Aimsíonn an suiteálaí crua-earraí Mac agus cuireann sé na réitigh riachtan
 
 ### Teorainneacha Aitheanta
 
-Bíonn baill den phobal ag obair i gcónaí ar réitigh do na dúshláin seo, mar sin má chruthaíonn siad fadhb duit, bí páirteach in #omarchy-on-other inár [Discord](https://discord.gg/tXFUdasqhY) agus féach an bhfuil modhanna cothrom le dáta ar bith ann chun iad a réiteach.
+Bíonn baill den phobal ag obair i gcónaí ar réitigh do na dúshláin seo, mar sin má chruthaíonn siad fadhb duit, bí páirteach in #fristad-on-other inár [Discord](https://github.com/HuntedRaven7/Fristad/discussions) agus féach an bhfuil modhanna cothrom le dáta ar bith ann chun iad a réiteach.
 
 #### Ceamara FaceTime HD
 
 Crochann tiománaí an cheamara an meaisín má bhíonn sé lódáilte nuair a théann an Mac i gcodladh geimhridh, mar sin dílódáiltear ar dtús é. Ní féidir é a dhílódáil agus aip a bhfuil an ceamara ar oscailt aici, mar sin cealaítear an codladh geimhridh le fógra a ainmníonn an aip: dún í agus téigh i gcodladh geimhridh arís. Áirítear leis sin dul i gcodladh geimhridh go huathoibríoch ar chadhnra criticiúil, agus fionraí-ansin-codladh-geimhridh, a dhiúltaítear sula gcuirtear ar fionraí é. Diúltaíonn an tiománaí féin gnáthfhionraí agus an ceamara ar oscailt, gan fhógra.
 
-Íoslódáiltear firmware an cheamara ó Apple, mar sin ní oibríonn an ceamara go dtí go mbeidh an Mac ar líne. Tosaíonn an íoslódáil ag an tosú agus déantar iarracht arís gach 15 nóiméad fad is é an líonra an fhadhb; má tá comhad Apple athraithe, stopann sé agus fanann sé le nuashonrú Omarchy. Mura dtaispeántar an ceamara, insíonn `journalctl -u facetimehd-firmware-fetcher` cén fáth, déanann `sudo systemctl restart facetimehd-firmware-fetcher` iarracht arís, agus lódálann atusú an tiománaí má críochnaíodh an íoslódáil ach mura bhfuil an ceamara ann fós.
+Íoslódáiltear firmware an cheamara ó Apple, mar sin ní oibríonn an ceamara go dtí go mbeidh an Mac ar líne. Tosaíonn an íoslódáil ag an tosú agus déantar iarracht arís gach 15 nóiméad fad is é an líonra an fhadhb; má tá comhad Apple athraithe, stopann sé agus fanann sé le nuashonrú Fristad. Mura dtaispeántar an ceamara, insíonn `journalctl -u facetimehd-firmware-fetcher` cén fáth, déanann `sudo systemctl restart facetimehd-firmware-fetcher` iarracht arís, agus lódálann atusú an tiománaí má críochnaíodh an íoslódáil ach mura bhfuil an ceamara ann fós.
 
 #### Gléasanna le Slis T1
 
@@ -150,4 +150,4 @@ Níl slis T2 ag iMac 27-orlach 2017, mar sin socraíonn an suiteálaí é mar na
 - Níl aon éifeacht ag an rialú gile
 - Crochann codladh an meaisín; ní aisghabhann ach timthriall cumhachta é
 
-Deisíonn paisteálaí pobail don tsamhail seo an taispeántas, an fhuaim agus an ghile: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Deisíonn paisteálaí pobail don tsamhail seo an taispeántas, an fhuaim agus an ghile: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

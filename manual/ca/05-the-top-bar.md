@@ -1,14 +1,14 @@
 # La barra superior
 
-La franja de la part superior de la pantalla és la barra d'Omarchy. No és una barra d'estat enganxada com un afegit, sinó part de l'intèrpret d'Omarchy, l'únic procés Quickshell de llarga durada que també dibuixa el menú, les notificacions, les finestres emergents de l'OSD i la pantalla de bloqueig. Per això el tema hi encaixa perfectament amb tot la resta i un panell s'obre a l'instant en lloc d'engegar una aplicació nova.
+La franja de la part superior de la pantalla és la barra d'Fristad. No és una barra d'estat enganxada com un afegit, sinó part de l'intèrpret d'Fristad, l'únic procés Quickshell de llarga durada que també dibuixa el menú, les notificacions, les finestres emergents de l'OSD i la pantalla de bloqueig. Per això el tema hi encaixa perfectament amb tot la resta i un panell s'obre a l'instant en lloc d'engegar una aplicació nova.
 
 També és l'única peça de l'escriptori que sempre és a la pantalla, així que val la pena saber què fan tots aquells petits glifs.
 
 ## Què hi ha per defecte
 
-La barra té tres seccions. A l'esquerra hi ha el logotip d'Omarchy (el llançador del menú) i els indicadors d'espais de treball. Al centre hi tens els indicadors d'estat, el rellotge, Elsewhen (un rellotge mundial), el temps i una insígnia d'actualització d'Omarchy. A la dreta: la safata del sistema, la disposició del teclat (quan hi ha més d'una disposició o mètode d'entrada configurat), els agents, el bluetooth, la xarxa, l'àudio, la pantalla i l'energia.
+La barra té tres seccions. A l'esquerra hi ha el logotip d'Fristad (el llançador del menú) i els indicadors d'espais de treball. Al centre hi tens els indicadors d'estat, el rellotge, Elsewhen (un rellotge mundial), el temps i una insígnia d'actualització d'Fristad. A la dreta: la safata del sistema, la disposició del teclat (quan hi ha més d'una disposició o mètode d'entrada configurat), els agents, el bluetooth, la xarxa, l'àudio, la pantalla i l'energia.
 
-Alguns d'aquests només apareixen quan tenen alguna cosa a dir. La disposició del teclat només apareix si has configurat més d'una disposició o mètode d'entrada. La insígnia d'actualització només apareix quan hi ha una actualització d'Omarchy pendent.
+Alguns d'aquests només apareixen quan tenen alguna cosa a dir. La disposició del teclat només apareix si has configurat més d'una disposició o mètode d'entrada. La insígnia d'actualització només apareix quan hi ha una actualització d'Fristad pendent.
 
 ## Fer clic per aquí i per allà
 
@@ -16,7 +16,7 @@ Gairebé tots els components fan alguna cosa amb el clic esquerre, dret i del mi
 
 | Component | Esquerre | Dret | Botó del mig / desplaçament |
 | --- | --- | --- | --- |
-| Menú | Menú d'Omarchy | Terminal nou | — |
+| Menú | Menú d'Fristad | Terminal nou | — |
 | Espais de treball | Centra aquell espai de treball en aquest monitor | — | Desplaçament: espai de treball següent/anterior |
 | Rellotge | Finestra emergent del calendari | Canvia el format de l'etiqueta | Botó del mig: selector de fus horari |
 | Rellotge mundial | Panell del rellotge mundial | Actualitza | Botó del mig: actualitza |
@@ -30,7 +30,7 @@ Gairebé tots els components fan alguna cosa amb el clic esquerre, dret i del mi
 | Multimèdia | Reprodueix/pausa | Finestra emergent de la caràtula | Botó del mig: següent · desplaçament: anterior/següent |
 | Agents | Panell d'agents | Obre el teu agent | Botó del mig: actualitza l'ús |
 | Safata | Passa el cursor per damunt per mostrar el calaix | Clic dret al galó per gestionar-lo | — |
-| Actualització d'Omarchy | Executa l'actualització | — | — |
+| Actualització d'Fristad | Executa l'actualització | — | — |
 
 No tot el que hi ha en aquesta taula és a la teva barra de sèrie. El component multimèdia (MPRIS en reproducció, amb una pista i un artista que es desplacen) i el component del micròfon són integrats però estan desactivats per defecte: afegeix-los si els vols, tal com es descriu més avall.
 
@@ -68,7 +68,7 @@ Tots els panells accepten el teclat a més del ratolí: les fletxes mouen, Retur
 
 Apareixen dos components més a la barra només quan instal·les el servei corresponent des d'**Instal·la → Servei**, i tots dos val la pena conèixer-los perquè fan més que informar de l'estat.
 
-El panell de **Tailscale** connecta i desconnecta la tailnet, canvia entre comptes i tria un node de sortida (les teves màquines pròpies i les regions de Mullvad apareixen les unes i les altres en aquesta llista). També explora les teves màquines, i amb una de seleccionada, `s` li envia fitxers per Taildrop, que és la manera més ràpida de traslladar un fitxer al teu telèfon o a un altre ordinador portàtil. `c` copia la IP de la màquina, `n` el seu nom i `d` el seu nom DNS complet. També hi ha un botó d'enviament a cada fila de màquina, si prefereixes fer clic. La mateixa cosa des del terminal és `omarchy tailscale send <machine> [file...]`.
+El panell de **Tailscale** connecta i desconnecta la tailnet, canvia entre comptes i tria un node de sortida (les teves màquines pròpies i les regions de Mullvad apareixen les unes i les altres en aquesta llista). També explora les teves màquines, i amb una de seleccionada, `s` li envia fitxers per Taildrop, que és la manera més ràpida de traslladar un fitxer al teu telèfon o a un altre ordinador portàtil. `c` copia la IP de la màquina, `n` el seu nom i `d` el seu nom DNS complet. També hi ha un botó d'enviament a cada fila de màquina, si prefereixes fer clic. La mateixa cosa des del terminal és `fristad tailscale send <machine> [file...]`.
 
 El panell de **Dropbox** gestiona l'inici de sessió, mostra quant emmagatzematge has fet servir i llista els fitxers sincronitzats recentment.
 
@@ -95,19 +95,19 @@ Si prefereixes triar d'un menú, **Aparença → Barra de menú** té la posici�
 Aquestes mateixes coses tenen ordres, que és el que vols per a una configuració de [dotfiles](31-dotfiles.md):
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Per afegir o treure un component del tot, fes servir les ordres de complements. `omarchy plugin list` imprimeix tots els components que coneix l'intèrpret amb el seu id, i després:
+Per afegir o treure un component del tot, fes servir les ordres de complements. `fristad plugin list` imprimeix tots els components que coneix l'intèrpret amb el seu id, i després:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Amagar la barra
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## El fitxer de configuració
 
-Tot es desa a `~/.config/omarchy/shell.json`, sota la clau `bar`. N'aquí una versió retallada:
+Tot es desa a `~/.config/fristad/shell.json`, sota la clau `bar`. N'aquí una versió retallada:
 
 ```json
 {
@@ -125,20 +125,20 @@ Tot es desa a `~/.config/omarchy/shell.json`, sota la clau `bar`. N'aquí una ve
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Cada component és una entrada en un dels cinc arranjaments de distribució, i els seus ajustos hi són en línia en aquella entrada: no hi ha cap fitxer d'ajustos a part i cap subobjecte `config`. El `format` del rellotge, `formatAlt` (a què passa cíclicament el clic dret) i `verticalFormat` viuen tots allà mateix, a `{ "id": "omarchy.clock" }`.
+Cada component és una entrada en un dels cinc arranjaments de distribució, i els seus ajustos hi són en línia en aquella entrada: no hi ha cap fitxer d'ajustos a part i cap subobjecte `config`. El `format` del rellotge, `formatAlt` (a què passa cíclicament el clic dret) i `verticalFormat` viuen tots allà mateix, a `{ "id": "fristad.clock" }`.
 
 `center` és la caixa del centre de la barra: tot el que hi ha dins està centrat a la pantalla com un sol grup. `centerBegin` i `centerEnd` pengen de tots dos costats de la caixa, que és com el rellotge es manté exactament centrat fins i tot mentre el temps i la insígnia d'actualització van i vénen. Posa més d'un component a `center` i estaran centrats junts; deixa-ho buit i `centerBegin` i `centerEnd` es trobaran al centre de la barra.
 
-Una regla que val la pena interioritzar: **una vegada que tens el teu propi `shell.json`, és canònic**. Fins que no personalitzes res, l'intèrpret llegeix el fitxer per defecte d'Omarchy. En el moment que arrossegues un component, executes `omarchy bar` o edites el fitxer tu mateix, és teu: no hi ha fusió profunda, així que els components nous per defecte de les versions futures d'Omarchy no apareixeran automàticament a la teva barra. `omarchy bar defaults` torna a posar la distribució subministrada sempre que vulguis partir de zero.
+Una regla que val la pena interioritzar: **una vegada que tens el teu propi `shell.json`, és canònic**. Fins que no personalitzes res, l'intèrpret llegeix el fitxer per defecte d'Fristad. En el moment que arrossegues un component, executes `fristad bar` o edites el fitxer tu mateix, és teu: no hi ha fusió profunda, així que els components nous per defecte de les versions futures d'Fristad no apareixeran automàticament a la teva barra. `fristad bar defaults` torna a posar la distribució subministrada sempre que vulguis partir de zero.
 
 El mateix fitxer també desa els teus temps d'inactivitat al nivell superior, fora de la clau `bar`: `idle.screensaver` i `idle.lock`, tots dos en segons des que vas quedar inactiu. Així, l'estalvi de pantalla per defecte entra en acció als 150 segons i el bloqueig als 300.

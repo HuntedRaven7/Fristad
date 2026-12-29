@@ -1,14 +1,14 @@
 # Ülemine riba
 
-Ekraani ülemises servas olev riba on Omarchy riba. See ei ole külge poogitud olekuriba, vaid osa Omarchy kestast, ühest pikaajalisest Quickshelli protsessist, mis joonistab välja ka menüü, teavitused, OSD hüpikud ja lukustuskuva. Seepärast sobitub see teemast täiuslikult kõige muuga ja paneel avaneb kohe, selle asemel et käivitada uue rakenduse.
+Ekraani ülemises servas olev riba on Fristad riba. See ei ole külge poogitud olekuriba, vaid osa Fristad kestast, ühest pikaajalisest Quickshelli protsessist, mis joonistab välja ka menüü, teavitused, OSD hüpikud ja lukustuskuva. Seepärast sobitub see teemast täiuslikult kõige muuga ja paneel avaneb kohe, selle asemel et käivitada uue rakenduse.
 
 See on ka ainus töölaua osa, mis on alati ekraanil, seega tasub teada, mida kõik need väikesed märkid teevad.
 
 ## Mis sellel vaikimisi on
 
-Ribal on kolm osa. Vasakul istuvad Omarchy logo (menüükäivitaja) ja tööruumide indikaatorid. Keskel on olekuindikaatorid, kell, Elsewhen (maailmakell), ilm ja Omarchy värskenduse märk. Paremal: süsteemisalv, klaviatuuripaigutus (kui on seadistatud rohkem kui üks paigutus või sisendmeetod), agendid, bluetooth, võrk, heli, ekraan ja toide.
+Ribal on kolm osa. Vasakul istuvad Fristad logo (menüükäivitaja) ja tööruumide indikaatorid. Keskel on olekuindikaatorid, kell, Elsewhen (maailmakell), ilm ja Fristad värskenduse märk. Paremal: süsteemisalv, klaviatuuripaigutus (kui on seadistatud rohkem kui üks paigutus või sisendmeetod), agendid, bluetooth, võrk, heli, ekraan ja toide.
 
-Mõni neist ilmub ainult siis, kui tal on midagi öelda. Klaviatuuripaigutus ilmub ainult siis, kui oled seadistanud rohkem kui ühe paigutuse või sisendmeetodi. Värskenduse märk ilmub ainult siis, kui Omarchy värskendus ootab.
+Mõni neist ilmub ainult siis, kui tal on midagi öelda. Klaviatuuripaigutus ilmub ainult siis, kui oled seadistanud rohkem kui ühe paigutuse või sisendmeetodi. Värskenduse märk ilmub ainult siis, kui Fristad värskendus ootab.
 
 ## Klõpsamine
 
@@ -16,7 +16,7 @@ Peaaegu iga vidin teeb midagi vasaku, parema ja keskmise klõpsu peale ning mitu
 
 | Vidin | Vasak | Parem | Keskmine / kerimine |
 | --- | --- | --- | --- |
-| Menüü | Omarchy menüü | Uus terminal | — |
+| Menüü | Fristad menüü | Uus terminal | — |
 | Tööruumid | Keskendu sellele tööruumile sellel monitoril | — | Kerimine: järgmine/eelmine tööruum |
 | Kell | Kalendri hüpikaken | Vaheta sildi vormingut | Keskmine: ajavööndi valija |
 | Maailmakell | Maailmakella paneel | Värskenda | Keskmine: värskenda |
@@ -30,7 +30,7 @@ Peaaegu iga vidin teeb midagi vasaku, parema ja keskmise klõpsu peale ning mitu
 | Meedia | Esita/peata | Kaanepildi hüpikaken | Keskmine: järgmine · kerimine: eelmine/järgmine |
 | Agendid | Agentide paneel | Käivita oma agent | Keskmine: värskenda kasutust |
 | Salv | Hõlju sahtli näitamiseks | Paremklõps noolekesel haldamiseks | — |
-| Omarchy värskendus | Käivita värskendus | — | — |
+| Fristad värskendus | Käivita värskendus | — | — |
 
 Kõik sellest tabelist ei ole su ribal karbist võttes. Meediavidin (MPRIS praegu taasesitatav, keriva loo ja esitajaga) ja mikrofonividin on mõlemad sisse ehitatud, kuid vaikimisi väljas — lisa need soovi korral, nagu allpool kirjeldatud.
 
@@ -68,7 +68,7 @@ Iga paneel võtab nii klaviatuuri kui ka hiirt: nooled liiguvad, Return aktiveer
 
 Kaks vidinat veel ilmuvad ribale alles siis, kui installid sobiva teenuse **Installimine → Teenus** alt, ja mõlemat tasub teada, kuna nad teevad rohkemat kui lihtsalt olekut teatada.
 
-**Tailscale** paneel ühendab ja lahutab tailnet-i, vahetab kontosid ja valib väljundisõlme (su enda masinad ja Mullvadi piirkonnad on mõlemad selles loendis). Samuti sirvib see sinu masinaid — ja kui üks on valitud, siis `s` saadab sellele Taildropi kaudu failid, mis on kiireim viis faili oma telefoni või teise sülearvutisse liigutada. `c` kopeerib masina IP, `n` selle nime ja `d` selle täieliku DNS nime. Igal masina real on samuti saatmisnupp, kui eelistad klõpsata. Sama asi terminalist on `omarchy tailscale send <machine> [file...]`.
+**Tailscale** paneel ühendab ja lahutab tailnet-i, vahetab kontosid ja valib väljundisõlme (su enda masinad ja Mullvadi piirkonnad on mõlemad selles loendis). Samuti sirvib see sinu masinaid — ja kui üks on valitud, siis `s` saadab sellele Taildropi kaudu failid, mis on kiireim viis faili oma telefoni või teise sülearvutisse liigutada. `c` kopeerib masina IP, `n` selle nime ja `d` selle täieliku DNS nime. Igal masina real on samuti saatmisnupp, kui eelistad klõpsata. Sama asi terminalist on `fristad tailscale send <machine> [file...]`.
 
 **Dropbox** paneel tegeleb sisselogimisega, näitab, kui palju salvestusruumi oled kasutanud, ja loendab hiljuti sünkroonitud faile.
 
@@ -95,19 +95,19 @@ Kui eelistad menüüst valida, siis **Välimus → Menüüriba** all on asukoht,
 Samad asjad on olemas käskudena, mida sa tahad [dotfiles](31-dotfiles.md) seadistuse jaoks:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Vidina täielikuks lisamiseks või eemaldamiseks kasuta plugina käske. `omarchy plugin list` prindib iga vidina, mida kest teab koos oma id-ga, ja seejärel:
+Vidina täielikuks lisamiseks või eemaldamiseks kasuta plugina käske. `fristad plugin list` prindib iga vidina, mida kest teab koos oma id-ga, ja seejärel:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Riba peitmine
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Seadistusfail
 
-Kõik see hoitakse `~/.config/omarchy/shell.json` failis `bar` võtme all. Siin on kärbitud versioon:
+Kõik see hoitakse `~/.config/fristad/shell.json` failis `bar` võtme all. Siin on kärbitud versioon:
 
 ```json
 {
@@ -125,20 +125,20 @@ Kõik see hoitakse `~/.config/omarchy/shell.json` failis `bar` võtme all. Siin 
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Iga vidin on üks kirje ühes viiest paigutuse massiivist ja selle seaded istuvad selle kirje peal realiseselt — eraldi seadistusfaili ei ole ja ei ole ka `config` alamobjekti. Kella `format`, `formatAlt` (milleni paremklõps läheb) ja `verticalFormat` elavad kõik otse seal `{ "id": "omarchy.clock" }` peal.
+Iga vidin on üks kirje ühes viiest paigutuse massiivist ja selle seaded istuvad selle kirje peal realiseselt — eraldi seadistusfaili ei ole ja ei ole ka `config` alamobjekti. Kella `format`, `formatAlt` (milleni paremklõps läheb) ja `verticalFormat` elavad kõik otse seal `{ "id": "fristad.clock" }` peal.
 
 `center` on kast riba keskkoha: kõik selles olev on ühe rühmana ekraani keskel keskele joondatud. `centerBegin` ja `centerEnd` ripuvad kasti kummagi külje otsas, mille tõttu kell püsib täpselt keskel ka siis, kui ilm ja värskenduse märk tulevad ja lähevad. Pane rohkem kui üks vidin `center` sisse ja need joondatakse keskele koos; jäta see tühjaks ja `centerBegin` ning `centerEnd` kohtuvad riba keskkoha.
 
-Üks reegel, mida tasub endale selgeks teha: **kui sul on oma `shell.json`, on see kanon**. Kuni sa midagi ei kohanda, loeb kest Omarchy vaikimisi faili. Hetkel, kui vidinat lohistad, `omarchy bar` käsku käivitad või faili ise redigeerid, kuulub see sulle — sügavühendust ei ole, nii et uued vaikimisi vidinad tulevastes Omarchy väljaannetes ei ilmu sinu ribale automaatselt. `omarchy bar defaults` paneb tarnitud paigutuse tagasi iga kord, kui soovid puhta lehe pealt alustada.
+Üks reegel, mida tasub endale selgeks teha: **kui sul on oma `shell.json`, on see kanon**. Kuni sa midagi ei kohanda, loeb kest Fristad vaikimisi faili. Hetkel, kui vidinat lohistad, `fristad bar` käsku käivitad või faili ise redigeerid, kuulub see sulle — sügavühendust ei ole, nii et uued vaikimisi vidinad tulevastes Fristad väljaannetes ei ilmu sinu ribale automaatselt. `fristad bar defaults` paneb tarnitud paigutuse tagasi iga kord, kui soovid puhta lehe pealt alustada.
 
 Samas failis on ka sinu jõudeaja seaded ülemisel tasemel, väljaspool `bar` võtit: `idle.screensaver` ja `idle.lock`, mõlemad sekundites alates hetkest, mil sa jõude läksid. Nõnda käivitub vaikimisi ekraanisäästja 150 sekundi kohal ja lukk 300 kohal.

@@ -8,7 +8,7 @@ Elke sneltoets zit op een niveau, bepaald door de modificatietoetsen, en elk niv
 
 | Niveau | Wat daar zit | Voorbeelden |
 | --- | --- | --- |
-| `Super + key` | Het systeem: vensters, werkruimtes, lay-outs en kernmenu's | `Super + Space` Omarchy-menu, `Super + W` venster sluiten, `Super + F` volledig scherm |
+| `Super + key` | Het systeem: vensters, werkruimtes, lay-outs en kernmenu's | `Super + Space` Fristad-menu, `Super + W` venster sluiten, `Super + F` volledig scherm |
 | `Super + Shift + key` | Apps | `Super + Shift + B` browser, `Super + Shift + E` e-mail, `Super + Shift + N` editor |
 | `Super + Ctrl + key` | Panelen en systeemmenu's | `Super + Ctrl + A` audio, `Super + Ctrl + N` netwerk, `Super + Ctrl + C` vastlegmenu |
 | `Super + Ctrl + Alt + key` | Snelle acties en meldingen | `Super + Ctrl + Alt + T` tijd weergeven, `Super + Ctrl + Alt + B` batterij, `Super + Ctrl + Alt + C` schermafbeelding |
@@ -34,7 +34,7 @@ Als een standaardinstelling je niet bevalt (stel dat je `Super + Shift + S` wilt
 
 | Sneltoets | Functie |
 | --- | --- |
-| `Super + Space` | Omarchy-menu (apps en alles wat er verder is) |
+| `Super + Space` | Fristad-menu (apps en alles wat er verder is) |
 | `Super + Alt + Space` | App-overzicht |
 | `Super + Escape` | Systeemmenu (slaapstand, herstarten, enz.) |
 | `Super + Ctrl + L` | Computer vergrendelen |
@@ -121,7 +121,7 @@ Voor formaat wijzigen gebruik je de twee toetsen rechts van 0, wat je toetsenbor
 | `Super + Ctrl + .` | Media transcoderen |
 | `Super + Shift + Ctrl + A` | Je standaardagent starten |
 | `Power` toets | Systeemmenu |
-| `Super + Shift + Copilot` toets | Omarchy-menu |
+| `Super + Shift + Copilot` toets | Fristad-menu |
 
 ## Aanpassingen
 
@@ -187,7 +187,7 @@ Wijzig/voeg combinaties toe in `~/.config/hypr/bindings.lua`.
 | `Super + V` | Plakken |
 | `Super + Ctrl + V` | Klembordmanager |
 
-Op Linux heb je normaal `Ctrl + Shift + C/V` nodig om te kopiëren-en-plakken in de terminal en `Ctrl + C/V` om dat overal elders te doen. Deze uniforme klembordsneltoetsen van Omarchy werken overal.
+Op Linux heb je normaal `Ctrl + Shift + C/V` nodig om te kopiëren-en-plakken in de terminal en `Ctrl + C/V` om dat overal elders te doen. Deze uniforme klembordsneltoetsen van Fristad werken overal.
 
 ## Vastleggen
 
@@ -209,7 +209,7 @@ Op Linux heb je normaal `Ctrl + Shift + C/V` nodig om te kopiëren-en-plakken in
 
 Bij schermopnames vraagt de sneltoets eerst welke audio je wilt, en start daarna de opname. Druk hem opnieuw in om te stoppen. Zie [schermafbeeldingen en opnames](12-screenshots-recording.md) voor de details.
 
-Alle vastlegopties zijn ook beschikbaar onder _Trigger > Capture_ in het Omarchy-menu (`Super + Space`).
+Alle vastlegopties zijn ook beschikbaar onder _Trigger > Capture_ in het Fristad-menu (`Super + Space`).
 
 ## Meldingen
 
@@ -231,9 +231,9 @@ Alle vastlegopties zijn ook beschikbaar onder _Trigger > Capture_ in het Omarchy
 | `Super + Backspace` | Transparantie van een venster in-/uitschakelen |
 | `Super + Ctrl + Backspace` | Vierkante verhouding voor één venster in-/uitschakelen |
 
-Extra achtergrondafbeeldingen staan in `~/.config/omarchy/backgrounds/<theme name>`. Ook beschikbaar via _Install > Style > Background_ in het Omarchy-menu.
+Extra achtergrondafbeeldingen staan in `~/.config/fristad/backgrounds/<theme name>`. Ook beschikbaar via _Install > Style > Background_ in het Fristad-menu.
 
-Alle stijlopties zijn ook beschikbaar onder _Appearance_ in het Omarchy-menu (`Super + Space`).
+Alle stijlopties zijn ook beschikbaar onder _Appearance_ in het Fristad-menu (`Super + Space`).
 
 ## Schakelaars
 
@@ -334,7 +334,7 @@ Deze functies moeten binnen een Tmux-sessie worden uitgevoerd.
 
 ## Ghostty Terminal
 
-De Ghostty-terminal wordt geïnstalleerd via _Install > Terminal_ in het Omarchy-menu.
+De Ghostty-terminal wordt geïnstalleerd via _Install > Terminal_ in het Fristad-menu.
 
 | Sneltoets | Functie |
 | --- | --- |
@@ -425,4 +425,4 @@ Je kunt `Super + Ctrl + E` gebruiken om een volledige emoji-kiezer te tonen die 
 | `Shift + CapsLock Space N` | Je naam (zoals ingevoerd tijdens de installatie) |
 | `Shift + CapsLock Space E` | Je e-mail (zoals ingevoerd tijdens de installatie) |
 
-Je kunt er zelf meer toevoegen door `~/.XCompose` te bewerken, en daarna `omarchy restart xcompose` in de terminal uit te voeren zodat de wijzigingen worden overgenomen.
+Je kunt er zelf meer toevoegen door `~/.XCompose` te bewerken, en daarna `fristad restart xcompose` in de terminal uit te voeren zodat de wijzigingen worden overgenomen.

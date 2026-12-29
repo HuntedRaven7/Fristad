@@ -1,12 +1,11 @@
 # Teemad
 
-Omarchyga on kaasas kakskümmend kolm ilusat teemat. Neid saad valida Omarchy menüüs (`Super + Space`) jaotise _Välimus > Teema_ kaudu või hüpata otse teemavalijasse klahvikombinatsiooniga `Super + Ctrl + T`.
+Fristadga on kaasas kakskümmend kolm ilusat teemat. Neid saad valida Fristad menüüs (`Super + Space`) jaotise _Välimus > Teema_ kaudu või hüpata otse teemavalijasse klahvikombinatsiooniga `Super + Ctrl + T`.
 
-Iga teema kujundab töölauda, terminali, neovimi, tegevusekraani (btop), sinu brauserit (Chrome, Chromium, Edge või Brave) ja kogu Omarchy kesta: ülemist riba, menüüd, teavitusi, OSD-d ja lukustuskuva. (Obsidiani puhul pead Omarchy teema käsitsi valima rakenduse sees jaotise _Välimus > Teemad_ kaudu).
+Iga teema kujundab töölauda, terminali, neovimi, tegevusekraani (btop), sinu brauserit (Chrome, Chromium, Edge või Brave) ja kogu Fristad kesta: ülemist riba, menüüd, teavitusi, OSD-d ja lukustuskuva. (Obsidiani puhul pead Fristad teema käsitsi valima rakenduse sees jaotise _Välimus > Teemad_ kaudu).
 
 Teemadel on hulk taustapilte, mille vahel saad valida klahvikombinatsiooniga `Super + Ctrl + W`.
 
-Veel rohkem teemasid leiad [lisateemade lehelt](https://omarchy.org/themes/) või saad isegi [oma teema teha](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Rakenduste käivitaja ja doki ikoonid on joonistatud sinu teema värvides, seega
 - _Arcade_ joonistab samad rakendused 8-bitise pikselkunstina, nagu vana mängukonsool teeks.
 - _Original_ näitab iga rakendust ikooniga, mille selle tegija sellele andis.
 
-Kellegi teise tehtud ikoonikomplekti saad paigaldada jaotise _Paigalda > Stiil > Ikoonid_ kaudu (või käsuga `omarchy icons install <git url>`) ja selle uuesti eemaldada jaotise _Eemalda > Ikoonid_ alt. _Värskenda > Lisaikoonid_ toob ära sinu paigaldatud komplektide uusima versiooni.
+Kellegi teise tehtud ikoonikomplekti saad paigaldada jaotise _Paigalda > Stiil > Ikoonid_ kaudu (või käsuga `fristad icons install <git url>`) ja selle uuesti eemaldada jaotise _Eemalda > Ikoonid_ alt. _Värskenda > Lisaikoonid_ toob ära sinu paigaldatud komplektide uusima versiooni.
 
-Oma komplekti tegemiseks pane oma ikoonid kausta `~/.config/omarchy/icons/<name>/`, iga rakenduse kohta üks fail, mille nimi vastab rakenduse `.desktop` faili reale `Icon=`. Faili, mis lõpeb laiendiga `.svg`, näidatakse sellisena, nagu see on. Fail, mis lõpeb laiendiga `.svg.tpl`, joonistatakse teema värvides: kirjuta `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` või `{{ icon_shadow }}` kohta, kuhu värv kuulub. Vaikekomplekt kaustas `/usr/share/omarchy/icons/papercraft/` on hea koht, kust alustada. Lisa fail `preview.png`, et oma komplekti valijas näidata; ilma selleta joonistab Omarchy eelvaate sinu ikoonidest. Vaikekomplekti ühe ikooni muutmiseks pane oma versioon kausta `~/.config/omarchy/icons/papercraft/`.
+Oma komplekti tegemiseks pane oma ikoonid kausta `~/.config/fristad/icons/<name>/`, iga rakenduse kohta üks fail, mille nimi vastab rakenduse `.desktop` faili reale `Icon=`. Faili, mis lõpeb laiendiga `.svg`, näidatakse sellisena, nagu see on. Fail, mis lõpeb laiendiga `.svg.tpl`, joonistatakse teema värvides: kirjuta `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` või `{{ icon_shadow }}` kohta, kuhu värv kuulub. Vaikekomplekt kaustas `/usr/share/fristad/icons/papercraft/` on hea koht, kust alustada. Lisa fail `preview.png`, et oma komplekti valijas näidata; ilma selleta joonistab Fristad eelvaate sinu ikoonidest. Vaikekomplekti ühe ikooni muutmiseks pane oma versioon kausta `~/.config/fristad/icons/papercraft/`.
 
 ### Käivitamine ja sisselogimine
 
-Kuva, mis küsib arvuti käivitumisel sinu ketta parooli, ja sisselogimiskuva järgivad samuti teemat. Iga kord, kui teemat vahetad, võtavad need üle selle tausta-, teksti-, aktsendi- ja punase värvi, seega pole vaja eraldi avamiskujundust valida. Apple Silicon Macidel säilitab ketta parooli kuva Omarchy vaikeilme olenemata teemast.
+Kuva, mis küsib arvuti käivitumisel sinu ketta parooli, ja sisselogimiskuva järgivad samuti teemat. Iga kord, kui teemat vahetad, võtavad need üle selle tausta-, teksti-, aktsendi- ja punase värvi, seega pole vaja eraldi avamiskujundust valida. Apple Silicon Macidel säilitab ketta parooli kuva Fristad vaikeilme olenemata teemast.

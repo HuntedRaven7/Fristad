@@ -1,12 +1,11 @@
 # 테마
 
-Omarchy에는 아름다운 테마가 스물세 개 기본으로 들어 있다. Omarchy Menu(`Super + Space`)에서 _Appearance > Theme_을 통해 테마를 고르거나, `Super + Ctrl + T`로 테마 선택 화면으로 바로 이동할 수 있다.
+Fristad에는 아름다운 테마가 스물세 개 기본으로 들어 있다. Fristad Menu(`Super + Space`)에서 _Appearance > Theme_을 통해 테마를 고르거나, `Super + Ctrl + T`로 테마 선택 화면으로 바로 이동할 수 있다.
 
-각 테마는 데스크톱, 터미널, neovim, 활동 화면(btop), 브라우저(Chrome, Chromium, Edge 또는 Brave), 그리고 상단 바, 메뉴, 알림, OSD, 잠금 화면을 아우르는 Omarchy 셸 전체의 스타일을 바꾼다. (Obsidian에서는 앱 안의 _Appearance > Themes_에서 Omarchy 테마를 직접 선택해야 한다).
+각 테마는 데스크톱, 터미널, neovim, 활동 화면(btop), 브라우저(Chrome, Chromium, Edge 또는 Brave), 그리고 상단 바, 메뉴, 알림, OSD, 잠금 화면을 아우르는 Fristad 셸 전체의 스타일을 바꾼다. (Obsidian에서는 앱 안의 _Appearance > Themes_에서 Fristad 테마를 직접 선택해야 한다).
 
 테마마다 배경 이미지 세트가 들어 있으며, `Super + Ctrl + W`로 그중에서 고를 수 있다.
 
-[추가 테마 페이지](https://omarchy.org/themes/)에서 더 많은 테마를 찾거나, [직접 테마를 만들](43-making-your-own-theme.md) 수도 있다.
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ _Starship_
 - _Arcade_는 같은 앱들을 옛날 게임 콘솔처럼 8비트 픽셀 아트로 그린다.
 - _Original_은 모든 앱을 만든 사람이 제공한 아이콘 그대로 보여준다.
 
-다른 사람이 만든 아이콘 세트는 _Install > Style > Icons_ (또는 `omarchy icons install <git url>`)로 설치할 수 있고, _Remove > Icons_에서 다시 제거할 수 있다. _Update > Extra Icons_는 설치한 세트의 최신 버전을 가져온다.
+다른 사람이 만든 아이콘 세트는 _Install > Style > Icons_ (또는 `fristad icons install <git url>`)로 설치할 수 있고, _Remove > Icons_에서 다시 제거할 수 있다. _Update > Extra Icons_는 설치한 세트의 최신 버전을 가져온다.
 
-직접 만들려면 아이콘을 `~/.config/omarchy/icons/<name>/`에 넣되, 앱당 파일 하나씩, 앱의 `.desktop` 파일에 있는 `Icon=` 줄을 따서 이름을 붙인다. `.svg`로 끝나는 파일은 있는 그대로 표시된다. `.svg.tpl`로 끝나는 파일은 테마 색상으로 그려진다: 색상이 들어갈 자리에 `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` 또는 `{{ icon_shadow }}`를 쓰면 된다. `/usr/share/omarchy/icons/papercraft/`에 있는 기본 세트에서 출발하는 것이 좋다. `preview.png`를 추가하면 선택 화면에 내 세트가 표시된다; 없으면 Omarchy가 아이콘으로 미리보기를 그린다. 기본 세트의 아이콘 하나만 바꾸려면 내 버전을 `~/.config/omarchy/icons/papercraft/`에 넣으면 된다.
+직접 만들려면 아이콘을 `~/.config/fristad/icons/<name>/`에 넣되, 앱당 파일 하나씩, 앱의 `.desktop` 파일에 있는 `Icon=` 줄을 따서 이름을 붙인다. `.svg`로 끝나는 파일은 있는 그대로 표시된다. `.svg.tpl`로 끝나는 파일은 테마 색상으로 그려진다: 색상이 들어갈 자리에 `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` 또는 `{{ icon_shadow }}`를 쓰면 된다. `/usr/share/fristad/icons/papercraft/`에 있는 기본 세트에서 출발하는 것이 좋다. `preview.png`를 추가하면 선택 화면에 내 세트가 표시된다; 없으면 Fristad가 아이콘으로 미리보기를 그린다. 기본 세트의 아이콘 하나만 바꾸려면 내 버전을 `~/.config/fristad/icons/papercraft/`에 넣으면 된다.
 
 ### 부팅과 로그인
 
-컴퓨터가 시작될 때 드라이브 암호를 묻는 화면과 로그인 화면도 테마를 따른다. 테마를 바꿀 때마다 배경, 텍스트, 강조, 빨간색을 테마에서 가져오므로 따로 고를 잠금 해제 디자인이 없다. Apple Silicon Mac에서는 드라이브 암호 화면이 어떤 테마에서든 Omarchy의 기본 모습을 유지한다.
+컴퓨터가 시작될 때 드라이브 암호를 묻는 화면과 로그인 화면도 테마를 따른다. 테마를 바꿀 때마다 배경, 텍스트, 강조, 빨간색을 테마에서 가져오므로 따로 고를 잠금 해제 디자인이 없다. Apple Silicon Mac에서는 드라이브 암호 화면이 어떤 테마에서든 Fristad의 기본 모습을 유지한다.

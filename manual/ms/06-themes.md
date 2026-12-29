@@ -1,12 +1,11 @@
 # Tema
 
-Omarchy didatangkan dengan dua puluh tiga tema yang cantik. Anda boleh memilih antaranya melalui _Penampilan > Tema_ dalam Menu Omarchy (`Super + Space`) atau terus lompat ke pemilih tema menggunakan `Super + Ctrl + T`.
+Fristad didatangkan dengan dua puluh tiga tema yang cantik. Anda boleh memilih antaranya melalui _Penampilan > Tema_ dalam Menu Fristad (`Super + Space`) atau terus lompat ke pemilih tema menggunakan `Super + Ctrl + T`.
 
-Setiap tema menggayakan desktop, terminal, neovim, skrin aktiviti (btop), pelayar anda (Chrome, Chromium, Edge atau Brave), dan keseluruhan shell Omarchy: bar atas, menu, pemberitahuan, OSD, dan skrin kunci. (Untuk Obsidian, anda mesti memilih tema Omarchy secara manual melalui _Penampilan > Tema_ di dalam aplikasi tersebut).
+Setiap tema menggayakan desktop, terminal, neovim, skrin aktiviti (btop), pelayar anda (Chrome, Chromium, Edge atau Brave), dan keseluruhan shell Fristad: bar atas, menu, pemberitahuan, OSD, dan skrin kunci. (Untuk Obsidian, anda mesti memilih tema Fristad secara manual melalui _Penampilan > Tema_ di dalam aplikasi tersebut).
 
 Tema mempunyai satu set imej latar belakang yang boleh anda pilih antaranya menggunakan `Super + Ctrl + W`.
 
-Anda boleh menemui lebih banyak tema di [halaman tema tambahan](https://omarchy.org/themes/) atau [buat tema anda sendiri](43-making-your-own-theme.md).
 
  ![tokyo-night](../themes/tokyo-night/preview.png)
 _Tokyo Night_
@@ -85,10 +84,10 @@ Ikon dalam pelancar aplikasi dan dock dilukis dalam warna tema anda, jadi ia ber
 - _Arcade_ melukis aplikasi yang sama sebagai seni piksel 8-bit, seperti yang akan dilakukan oleh konsol permainan lama.
 - _Original_ menunjukkan setiap aplikasi dengan ikon yang diberikan oleh pembuatnya.
 
-Anda boleh memasang set ikon yang dibuat oleh orang lain dengan _Pasang > Gaya > Ikon_ (atau `omarchy icons install <git url>`), dan membuangnya semula di bawah _Buang > Ikon_. _Kemas Kini > Ikon Tambahan_ mengambil versi terkini bagi set yang telah anda pasang.
+Anda boleh memasang set ikon yang dibuat oleh orang lain dengan _Pasang > Gaya > Ikon_ (atau `fristad icons install <git url>`), dan membuangnya semula di bawah _Buang > Ikon_. _Kemas Kini > Ikon Tambahan_ mengambil versi terkini bagi set yang telah anda pasang.
 
-Untuk membuat set anda sendiri, letakkan ikon anda di `~/.config/omarchy/icons/<name>/`, satu fail untuk setiap aplikasi, dinamakan sempena baris `Icon=` dalam fail `.desktop` aplikasi tersebut. Fail yang berakhir dengan `.svg` ditunjukkan seperti sedia ada. Fail yang berakhir dengan `.svg.tpl` dilukis dalam warna tema: tulis `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` atau `{{ icon_shadow }}` di tempat warna sepatutnya diletakkan. Set lalai di `/usr/share/omarchy/icons/papercraft/` ialah tempat yang baik untuk bermula. Tambah `preview.png` untuk menunjukkan set anda dalam pemilih; tanpanya, Omarchy melukis pratonton daripada ikon anda. Untuk menukar satu ikon tunggal daripada set lalai, letakkan versi anda di `~/.config/omarchy/icons/papercraft/`.
+Untuk membuat set anda sendiri, letakkan ikon anda di `~/.config/fristad/icons/<name>/`, satu fail untuk setiap aplikasi, dinamakan sempena baris `Icon=` dalam fail `.desktop` aplikasi tersebut. Fail yang berakhir dengan `.svg` ditunjukkan seperti sedia ada. Fail yang berakhir dengan `.svg.tpl` dilukis dalam warna tema: tulis `{{ icon_main }}`, `{{ icon_mark }}`, `{{ icon_paper }}`, `{{ icon_body }}`, `{{ icon_edge }}`, `{{ icon_ink }}` atau `{{ icon_shadow }}` di tempat warna sepatutnya diletakkan. Set lalai di `/usr/share/fristad/icons/papercraft/` ialah tempat yang baik untuk bermula. Tambah `preview.png` untuk menunjukkan set anda dalam pemilih; tanpanya, Fristad melukis pratonton daripada ikon anda. Untuk menukar satu ikon tunggal daripada set lalai, letakkan versi anda di `~/.config/fristad/icons/papercraft/`.
 
 ### But dan log masuk
 
-Skrin yang meminta kata laluan pemacu anda apabila komputer dimulakan, dan skrin log masuk, turut mengikut tema. Setiap kali anda menukar tema, ia mengambil latar belakang, teks, warna aksen, dan warna merahnya, jadi tiada reka bentuk buka kunci berasingan untuk dipilih. Pada Mac Apple Silicon, skrin kata laluan pemacu mengekalkan rupa lalai Omarchy walau apa pun temanya.
+Skrin yang meminta kata laluan pemacu anda apabila komputer dimulakan, dan skrin log masuk, turut mengikut tema. Setiap kali anda menukar tema, ia mengambil latar belakang, teks, warna aksen, dan warna merahnya, jadi tiada reka bentuk buka kunci berasingan untuk dipilih. Pada Mac Apple Silicon, skrin kata laluan pemacu mengekalkan rupa lalai Fristad walau apa pun temanya.

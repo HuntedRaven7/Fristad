@@ -120,8 +120,8 @@ pass "the holder lets go at its time limit when no session comes"
 fake_bin=$test_tmp/bin
 hold_fixture=$test_tmp/hold
 mkdir -p "$fake_bin"
-sed -e "s|/run/omarchy-splash-hold/adopt|$adopt|g" \
-    -e "s|/run/omarchy-splash/session.pid|$test_tmp/session.pid|g" \
+sed -e "s|/run/fristad-splash-hold/adopt|$adopt|g" \
+    -e "s|/run/fristad-splash/session.pid|$test_tmp/session.pid|g" \
     "$hold" >"$hold_fixture"
 grep -qF "$adopt" "$hold_fixture" || fail "hold fixture writes its adoption marker in the test dir"
 cat >"$fake_bin/pidof" <<'SH'

@@ -1,12 +1,12 @@
 # Ag Teacht ó Mac nó Windows
 
-Má tá blianta caite agat ar macOS nó Windows, tá céad rud ar eolas ag do mhéara a bhfuil dearmad déanta ag d'inchinn gur fhoghlaim sí riamh iad. Is é an chaibidil seo an ciseal aistriúcháin: cá dtéann na hintinn sin in Omarchy. Tá na gnéithe féin clúdaithe go domhain in áiteanna eile — níl anseo ach an mapa.
+Má tá blianta caite agat ar macOS nó Windows, tá céad rud ar eolas ag do mhéara a bhfuil dearmad déanta ag d'inchinn gur fhoghlaim sí riamh iad. Is é an chaibidil seo an ciseal aistriúcháin: cá dtéann na hintinn sin in Fristad. Tá na gnéithe féin clúdaithe go domhain in áiteanna eile — níl anseo ach an mapa.
 
 ### Is é Super lár gach ní
 
-Aistríonn an chuimhne mhatánach ar fad atá tógtha agat timpeall Cmd nó eochair Windows go heochair amháin: Super. Sin í eochair Windows ar mhéarchlár PC, agus is í ancaire beagnach gach hotkey in Omarchy í.
+Aistríonn an chuimhne mhatánach ar fad atá tógtha agat timpeall Cmd nó eochair Windows go heochair amháin: Super. Sin í eochair Windows ar mhéarchlár PC, agus is í ancaire beagnach gach hotkey in Fristad í.
 
-Éiríonn do fhrithluail Spotlight nó Raycast nó roghchlár Start mar `Super + Space`. Osclaíonn sin roghchlár Omarchy, a sheolann aipeanna, a athraíonn socruithe, a shuiteálann bogearraí, a ghabhann an scáileán — beagnach gach rud. Tosaigh ag clóscríobh chun scagadh. Taispeánann `Super + Alt + Space` gach aip ar ghreille amháin, mar a dhéanann Launchpad. Féach [nascleanúint](04-navigation.md).
+Éiríonn do fhrithluail Spotlight nó Raycast nó roghchlár Start mar `Super + Space`. Osclaíonn sin roghchlár Fristad, a sheolann aipeanna, a athraíonn socruithe, a shuiteálann bogearraí, a ghabhann an scáileán — beagnach gach rud. Tosaigh ag clóscríobh chun scagadh. Taispeánann `Super + Alt + Space` gach aip ar ghreille amháin, mar a dhéanann Launchpad. Féach [nascleanúint](04-navigation.md).
 
 ### Gan deilbhíní deisce, agus fanann an dock as an mbealach
 
@@ -22,20 +22,20 @@ Beidh spásanna oibre eolach: is iad macOS Spaces nó deasca fíorúla Windows i
 
 ### Oibríonn cóipeáil agus greamú gan stró
 
-Ar an Mac bhí Cmd + C agat i ngach áit. Ar Windows bhí Ctrl + C agat i ngach áit — ach amháin an teirminéal, áit a maraíonn sé do chlár. Tugann Omarchy `Super + C`, `Super + X`, agus `Super + V` duit, agus oibríonn siad i ngach áit, an teirminéal san áireamh. Gan fhrithluail ar leith le foghlaim don bhlaosc.
+Ar an Mac bhí Cmd + C agat i ngach áit. Ar Windows bhí Ctrl + C agat i ngach áit — ach amháin an teirminéal, áit a maraíonn sé do chlár. Tugann Fristad `Super + C`, `Super + X`, agus `Super + V` duit, agus oibríonn siad i ngach áit, an teirminéal san áireamh. Gan fhrithluail ar leith le foghlaim don bhlaosc.
 
 A lucht Windows: tá do stair gearrthaisce Win + V beo ar `Super + Ctrl + V`, agus coinníonn sí íomhánna chomh maith le téacs. Féach [gearrthaisce aontaithe & stair](08-unified-clipboard-history.md).
 
 ### An tábla aistriúcháin
 
-| A shíneann tú chuige | In Omarchy |
+| A shíneann tú chuige | In Fristad |
 | ------------- | ---------- |
-| Spotlight / Raycast / roghchlár Start | `Super + Space` — roghchlár Omarchy |
+| Spotlight / Raycast / roghchlár Start | `Super + Space` — roghchlár Fristad |
 | AirDrop | LocalSend, trí `Super + Ctrl + S` — féach [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` nó `Print Screen` — féach [seatanna scáileáin & taifeadadh](12-screenshots-recording.md) |
 | Notification Center | Stair fógraí ar `Super + Shift + Alt + ,` |
 | Time Machine (don chóras) | [Seatanna córais](47-system-snapshots.md) uathoibríocha ar gach nuashonrú |
-| App Store / suiteálaí a íoslódáil | _Install_ sa roghchlár, nó `omarchy pkg add` — féach [pacáistí eile](29-other-packages.md) |
+| App Store / suiteálaí a íoslódáil | _Install_ sa roghchlár, nó `fristad pkg add` — féach [pacáistí eile](29-other-packages.md) |
 | System Settings / Control Panel | _Setup_ sa roghchlár, a chuireann comhaid chumraíochta shimplí in eagar — féach [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files, ar `Super + Shift + F` — féach [GUIs](22-guis.md) |
 | Safari / Edge | Google Chrome ar `Super + Shift + Return`; roghnaigh ceann eile faoi _Setup > Defaults > Browser_ — féach [brabhsálaithe](23-browsers.md) |
@@ -46,7 +46,7 @@ A lucht Windows: tá do stair gearrthaisce Win + V beo ar `Super + Ctrl + V`, ag
 
 Tá go leor socruithe i gcomhaid téacs a chuireann tú in eagar, ní i bpainéil a chliceálann tú tríothu. Fuaimeann sé sin bunúsach go dtí go dtuigeann tú go gciallaíonn sé gur féidir gach athrú a fheiceáil, a chóipeáil go dtí do chéad mheaisín eile, agus a chur faoi rialú leaganacha. Titeann an roghchlár _Setup_ díreach isteach sa chomhad ceart thú agus atosaíonn sé pé rud a chaithfidh atosú nuair a bhíonn tú críochnaithe.
 
-Tagann nuashonruithe trí ordú amháin — _Update > Omarchy_ — a nuashonraíonn Omarchy féin agus gach pacáiste ar an gcóras, agus a thógann seat córais ar dtús. Gan nuashonróirí in aghaidh na haip ag bodhrú ort go randamach. Féach [nuashonruithe](30-updates.md).
+Tagann nuashonruithe trí ordú amháin — _Update > Fristad_ — a nuashonraíonn Fristad féin agus gach pacáiste ar an gcóras, agus a thógann seat córais ar dtús. Gan nuashonróirí in aghaidh na haip ag bodhrú ort go randamach. Féach [nuashonruithe](30-updates.md).
 
 Tagann bogearraí ó bhainisteoir pacáistí, ní ó shuiteálaithe íoslódáilte.
 
@@ -54,7 +54,7 @@ Agus nuair a dhúnann tú fuinneog, éiríonn an aip as i ndáiríre. Níl aon l
 
 ### Ar chrua-earraí Mac
 
-Ritheann Omarchy go maith ar Intel Macs, agus ar M1, M2 agus M3 Macs le Omarchy for Apple Silicon. Féach [tacaíocht Mac](44-mac-support.md). Agus tá an méarchlár cineálta leat: ní athmhapálann Omarchy aon rud, agus caitheann Linux leis an eochair Command mar Super, mar sin suíonn Super díreach san áit a raibh Cmd i gcónaí. Ní thabharfaidh d'ordóg an t-aistriú faoi deara.
+Ritheann Fristad go maith ar Intel Macs, agus ar M1, M2 agus M3 Macs le Fristad for Apple Silicon. Féach [tacaíocht Mac](44-mac-support.md). Agus tá an méarchlár cineálta leat: ní athmhapálann Fristad aon rud, agus caitheann Linux leis an eochair Command mar Super, mar sin suíonn Super díreach san áit a raibh Cmd i gcónaí. Ní thabharfaidh d'ordóg an t-aistriú faoi deara.
 
 ### Tabhair coicís dó
 

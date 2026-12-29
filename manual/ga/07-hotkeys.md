@@ -8,7 +8,7 @@ Tá gach eochair aicearra ar phlána, arna shocrú ag a modhnóirí, agus tá ja
 
 | Plána | Cad atá ina chónaí ann | Samplaí |
 | --- | --- | --- |
-| `Super + key` | An córas: fuinneoga, spásanna oibre, leaganacha amach, agus croí-roghchláir | `Super + Space` roghchlár Omarchy, `Super + W` dún fuinneog, `Super + F` lánscáileán |
+| `Super + key` | An córas: fuinneoga, spásanna oibre, leaganacha amach, agus croí-roghchláir | `Super + Space` roghchlár Fristad, `Super + W` dún fuinneog, `Super + F` lánscáileán |
 | `Super + Shift + key` | Aipeanna | `Super + Shift + B` brabhsálaí, `Super + Shift + E` ríomhphost, `Super + Shift + N` eagarthóir |
 | `Super + Ctrl + key` | Painéil agus roghchláir chórais | `Super + Ctrl + A` fuaim, `Super + Ctrl + N` líonra, `Super + Ctrl + C` roghchlár gabhála |
 | `Super + Ctrl + Alt + key` | Gníomhartha tapa agus fógraí | `Super + Ctrl + Alt + T` taispeáin an t-am, `Super + Ctrl + Alt + B` cadhnra, `Super + Ctrl + Alt + C` seat scáileáin |
@@ -34,7 +34,7 @@ Mura n-oireann réamhshocrú duit (abair gur mian leat `Super + Shift + S` le ha
 
 | Eochair aicearra                  | Feidhm              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Roghchlár Omarchy (aipeanna agus gach rud eile)    |
+| `Super + Space`           | Roghchlár Fristad (aipeanna agus gach rud eile)    |
 | `Super + Alt + Space` | Eangach aipeanna |
 | `Super + Escape` | Roghchlár an chórais (cuir ar fionraí, atosaigh, srl)  |
 | `Super + Ctrl + L` | Glasáil an ríomhaire |
@@ -121,7 +121,7 @@ Ar thaibhleog tadhaill, aistríonn svaidhpeanna trí mhéar agus ceithre mhéar 
 | `Super + Ctrl + .` | Traschódaigh meáin |
 | `Super + Shift + Ctrl + A` | Tosaigh do ghníomhaire réamhshocraithe |
 | `Power` eochair | Roghchlár an chórais |
-| `Super + Shift + Copilot` eochair | Roghchlár Omarchy |
+| `Super + Shift + Copilot` eochair | Roghchlár Fristad |
 
 ## Coigeartuithe
 
@@ -187,7 +187,7 @@ Athraigh/cuir ceangail leis in `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Greamaigh    |
 | `Super + Ctrl + V`           | Bainisteoir gearrthaisce    |
 
-De ghnáth ar Linux, bíonn `Ctrl + Shift + C/V` ag teastáil uait chun copy'n'paste a dhéanamh sa teirminéal agus `Ctrl + C/V` chun é a dhéanamh i ngach áit eile. Oibríonn na heochracha aicearra gearrthaisce aontaithe Omarchy seo i ngach áit.
+De ghnáth ar Linux, bíonn `Ctrl + Shift + C/V` ag teastáil uait chun copy'n'paste a dhéanamh sa teirminéal agus `Ctrl + C/V` chun é a dhéanamh i ngach áit eile. Oibríonn na heochracha aicearra gearrthaisce aontaithe Fristad seo i ngach áit.
 
 ## Gabháil
 
@@ -209,7 +209,7 @@ De ghnáth ar Linux, bíonn `Ctrl + Shift + C/V` ag teastáil uait chun copy'n'p
 
 Le taifeadtaí scáileáin, fiafraíonn an eochair aicearra ar dtús cén fhuaim atá uait, ansin tosaíonn sé ag taifeadadh. Brúigh arís é chun stopadh. Féach [seatanna scáileáin agus taifeadadh](12-screenshots-recording.md) le haghaidh na sonraí.
 
-Tá gach rogha gabhála inrochtana freisin faoi _Trigger > Capture_ sa roghchlár Omarchy (`Super + Space`).
+Tá gach rogha gabhála inrochtana freisin faoi _Trigger > Capture_ sa roghchlár Fristad (`Super + Space`).
 
 ## Fógraí
 
@@ -231,9 +231,9 @@ Tá gach rogha gabhála inrochtana freisin faoi _Trigger > Capture_ sa roghchlá
 | `Super + Backspace` | Scoránaigh trédhearcacht ar fhuinneog |
 | `Super + Ctrl + Backspace` | Scoránaigh gné chearnógach aonfhuinneoge |
 
-Tá íomhánna cúlra breise ina gcónaí in `~/.config/omarchy/backgrounds/<theme name>`. Ar fáil freisin trí _Install > Style > Background_ sa roghchlár Omarchy.
+Tá íomhánna cúlra breise ina gcónaí in `~/.config/fristad/backgrounds/<theme name>`. Ar fáil freisin trí _Install > Style > Background_ sa roghchlár Fristad.
 
-Tá gach rogha stíle inrochtana freisin faoi _Appearance_ sa roghchlár Omarchy (`Super + Space`).
+Tá gach rogha stíle inrochtana freisin faoi _Appearance_ sa roghchlár Fristad (`Super + Space`).
 
 ## Scoránaigh
 
@@ -334,7 +334,7 @@ Ní mór na feidhmeanna seo a rith taobh istigh de sheisiún Tmux.
 
 ## Teirminéal Ghostty
 
-Suiteáiltear teirminéal Ghostty ag úsáid _Install > Terminal_ trí roghchlár Omarchy.
+Suiteáiltear teirminéal Ghostty ag úsáid _Install > Terminal_ trí roghchlár Fristad.
 
 | Eochair aicearra                  | Feidhm              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Is féidir leat `Super + Ctrl + E` a úsáid chun roghnóir emoji iomlán a thai
 | `Shift + CapsLock Space N` | D'ainm (mar a cuireadh isteach é ag an socrú)  |
 | `Shift + CapsLock Space E` | Do ríomhphost (mar a cuireadh isteach é ag an socrú)  |
 
-Is féidir leat níos mó díobh féin a chur leis trí `~/.XCompose` a chur in eagar, ansin `omarchy restart xcompose` a rith sa teirminéal chun na hathruithe a phiocadh suas.
+Is féidir leat níos mó díobh féin a chur leis trí `~/.XCompose` a chur in eagar, ansin `fristad restart xcompose` a rith sa teirminéal chun na hathruithe a phiocadh suas.

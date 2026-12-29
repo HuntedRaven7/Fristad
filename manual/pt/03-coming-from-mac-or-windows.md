@@ -1,12 +1,12 @@
 # Vir do Mac ou do Windows
 
-Se passaste anos no macOS ou no Windows, os teus dedos sabem cem coisas que o teu cérebro já esqueceu que alguma vez aprendeu. Este capítulo é a camada de tradução: para onde vão esses instintos no Omarchy. As funcionalidades em si estão explicadas em profundidade noutros capítulos — isto é apenas o mapa.
+Se passaste anos no macOS ou no Windows, os teus dedos sabem cem coisas que o teu cérebro já esqueceu que alguma vez aprendeu. Este capítulo é a camada de tradução: para onde vão esses instintos no Fristad. As funcionalidades em si estão explicadas em profundidade noutros capítulos — isto é apenas o mapa.
 
 ### O Super é o centro de tudo
 
-Toda a memória muscular que construíste à volta do Cmd ou da tecla Windows transfere-se para uma tecla: Super. É a tecla Windows num teclado de PC, e é a âncora de quase todos os atalhos no Omarchy.
+Toda a memória muscular que construíste à volta do Cmd ou da tecla Windows transfere-se para uma tecla: Super. É a tecla Windows num teclado de PC, e é a âncora de quase todos os atalhos no Fristad.
 
-O teu reflexo do Spotlight, do Raycast ou do menu Iniciar passa a ser `Super + Space`. Isso abre o menu do Omarchy, que lança aplicações, altera definições, instala software, captura o ecrã — praticamente tudo. Começa a escrever para filtrar. `Super + Alt + Space` mostra todas as aplicações numa única grelha, como faz o Launchpad. Ver [navegação](04-navigation.md).
+O teu reflexo do Spotlight, do Raycast ou do menu Iniciar passa a ser `Super + Space`. Isso abre o menu do Fristad, que lança aplicações, altera definições, instala software, captura o ecrã — praticamente tudo. Começa a escrever para filtrar. `Super + Alt + Space` mostra todas as aplicações numa única grelha, como faz o Launchpad. Ver [navegação](04-navigation.md).
 
 ### Sem ícones no ambiente de trabalho, e a dock fica fora do caminho
 
@@ -22,20 +22,20 @@ As áreas de trabalho vão parecer-te familiares: são os Spaces do macOS ou os 
 
 ### Copiar e colar funciona sem complicações
 
-No Mac tinhas o Cmd + C em todo o lado. No Windows tinhas o Ctrl + C em todo o lado — exceto no terminal, onde mata o programa. O Omarchy dá-te `Super + C`, `Super + X` e `Super + V`, e funcionam em todo o lado, incluindo no terminal. Sem um reflexo separado para aprenderes para a shell.
+No Mac tinhas o Cmd + C em todo o lado. No Windows tinhas o Ctrl + C em todo o lado — exceto no terminal, onde mata o programa. O Fristad dá-te `Super + C`, `Super + X` e `Super + V`, e funcionam em todo o lado, incluindo no terminal. Sem um reflexo separado para aprenderes para a shell.
 
 Para quem vem do Windows: o histórico da área de transferência do Win + V vive no `Super + Ctrl + V`, e guarda imagens além de texto. Ver [área de transferência unificada e histórico](08-unified-clipboard-history.md).
 
 ### A tabela de tradução
 
-| Aquilo que procuras | No Omarchy |
+| Aquilo que procuras | No Fristad |
 | ------------- | ---------- |
-| Spotlight / Raycast / Start menu | `Super + Space` — o menu do Omarchy |
+| Spotlight / Raycast / Start menu | `Super + Space` — o menu do Fristad |
 | AirDrop | LocalSend, via `Super + Ctrl + S` — ver [GUIs](22-guis.md) |
 | Cmd + Shift + 4 / Win + Shift + S | `Super + Ctrl + Alt + C` ou `Print Screen` — ver [capturas de ecrã e gravação](12-screenshots-recording.md) |
 | Notification Center | Histórico de notificações em `Super + Shift + Alt + ,` |
 | Time Machine (para o sistema) | [snapshots do sistema](47-system-snapshots.md) automáticos em cada atualização |
-| App Store / descarregar um instalador | _Install_ no menu, ou `omarchy pkg add` — ver [outros pacotes](29-other-packages.md) |
+| App Store / descarregar um instalador | _Install_ no menu, ou `fristad pkg add` — ver [outros pacotes](29-other-packages.md) |
 | System Settings / Control Panel | _Setup_ no menu, que edita ficheiros de configuração simples — ver [dotfiles](31-dotfiles.md) |
 | Finder / File Explorer | Files, em `Super + Shift + F` — ver [GUIs](22-guis.md) |
 | Safari / Edge | Google Chrome em `Super + Shift + Return`; escolhe outro em _Setup > Defaults > Browser_ — ver [navegadores](23-browsers.md) |
@@ -46,7 +46,7 @@ Para quem vem do Windows: o histórico da área de transferência do Win + V viv
 
 Muitas definições vivem em ficheiros de texto que editas, não em painéis por onde clicas. Isso soa primitivo até perceberes que significa que cada ajuste pode ser visto, copiado para a tua próxima máquina e colocado sob controlo de versões. O menu _Setup_ deixa-te logo no ficheiro certo e reinicia o que precisar de ser reiniciado quando terminares.
 
-As atualizações chegam através de um único comando — _Update > Omarchy_ — que atualiza o próprio Omarchy e todos os pacotes do sistema, criando primeiro um snapshot. Sem atualizadores por aplicação a chatear-te a horas aleatórias. Ver [atualizações](30-updates.md).
+As atualizações chegam através de um único comando — _Update > Fristad_ — que atualiza o próprio Fristad e todos os pacotes do sistema, criando primeiro um snapshot. Sem atualizadores por aplicação a chatear-te a horas aleatórias. Ver [atualizações](30-updates.md).
 
 O software vem de um gestor de pacotes, não de instaladores descarregados.
 
@@ -54,7 +54,7 @@ E quando fechas uma janela, a aplicação fecha mesmo. Não há aquele limbo do 
 
 ### Em hardware Mac
 
-O Omarchy corre bem em Macs Intel, e em Macs M1, M2 e M3 com o Omarchy for Apple Silicon. Ver [suporte para Mac](44-mac-support.md). E o teclado é simpático contigo: o Omarchy não remapeia nada, e o Linux trata a tecla Command como Super, por isso o Super fica exatamente onde o Cmd sempre esteve. O teu polegar nem vai notar a mudança.
+O Fristad corre bem em Macs Intel, e em Macs M1, M2 e M3 com o Fristad for Apple Silicon. Ver [suporte para Mac](44-mac-support.md). E o teclado é simpático contigo: o Fristad não remapeia nada, e o Linux trata a tecla Command como Super, por isso o Super fica exatamente onde o Cmd sempre esteve. O teu polegar nem vai notar a mudança.
 
 ### Dá-lhe duas semanas
 

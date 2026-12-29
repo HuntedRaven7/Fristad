@@ -1,14 +1,14 @@
 # Yläpalkki
 
-Näytön yläreunassa kulkeva kaistale on Omarchy-palkki. Se ei ole päälle liimattu tilapalkki, vaan osa Omarchy-kuorta, sitä yhtä pitkään käynnissä olevaa Quickshell-prosessia, joka piirtää myös valikon, ilmoitukset, OSD-ponnahdusikkunat ja lukitusnäytön. Siksi sen teema sopii täydellisesti kaikkeen muuhun ja siksi paneeli aukeaa heti sen sijaan, että käynnistäisi uuden sovelluksen.
+Näytön yläreunassa kulkeva kaistale on Fristad-palkki. Se ei ole päälle liimattu tilapalkki, vaan osa Fristad-kuorta, sitä yhtä pitkään käynnissä olevaa Quickshell-prosessia, joka piirtää myös valikon, ilmoitukset, OSD-ponnahdusikkunat ja lukitusnäytön. Siksi sen teema sopii täydellisesti kaikkeen muuhun ja siksi paneeli aukeaa heti sen sijaan, että käynnistäisi uuden sovelluksen.
 
 Se on myös ainoa työpöydän osa, joka on aina näytöllä, joten kannattaa tietää, mitä kaikki nuo pienet kuviot tekevät.
 
 ## Mikä siinä on oletuksena
 
-Palkissa on kolme osiota. Vasemmalla ovat Omarchy-logo (valikon käynnistin) ja työtilojen ilmaisimet. Keskellä ovat tilailmaisimet, kello, Elsewhen (maailmankello), sää ja Omarchy-päivitysmerkki. Oikealla: järjestelmälokero, näppäimistöasettelu (kun asetteluja tai syöttötapoja on määritetty useampi kuin yksi), agentit, Bluetooth, verkko, ääni, näyttö ja virta.
+Palkissa on kolme osiota. Vasemmalla ovat Fristad-logo (valikon käynnistin) ja työtilojen ilmaisimet. Keskellä ovat tilailmaisimet, kello, Elsewhen (maailmankello), sää ja Fristad-päivitysmerkki. Oikealla: järjestelmälokero, näppäimistöasettelu (kun asetteluja tai syöttötapoja on määritetty useampi kuin yksi), agentit, Bluetooth, verkko, ääni, näyttö ja virta.
 
-Muutama niistä näkyy vain, kun niillä on jotain sanottavaa. Näppäimistöasettelu näkyy vain, jos olet määrittänyt useamman kuin yhden asettelun tai syöttötavan. Päivitysmerkki näkyy vain, kun Omarchy-päivitys odottaa.
+Muutama niistä näkyy vain, kun niillä on jotain sanottavaa. Näppäimistöasettelu näkyy vain, jos olet määrittänyt useamman kuin yhden asettelun tai syöttötavan. Päivitysmerkki näkyy vain, kun Fristad-päivitys odottaa.
 
 ## Klikkailu
 
@@ -16,7 +16,7 @@ Lähes jokainen widgetti tekee jotain vasemmalla, oikealla ja keskimmäisellä n
 
 | Widgetti | Vasen | Oikea | Keski / vieritys |
 | --- | --- | --- | --- |
-| Valikko | Omarchy-valikko | Uusi pääte | — |
+| Valikko | Fristad-valikko | Uusi pääte | — |
 | Työtilat | Kohdista kyseinen työtila tähän näyttöön | — | Vieritys: seuraava/edellinen työtila |
 | Kello | Kalenteriponnahdusikkuna | Vaihda tunnisteen muotoa kierrättäen | Keski: aikavyöhykkeen valitsin |
 | Maailmankello | Maailmankellopaneeli | Päivitä | Keski: päivitä |
@@ -30,7 +30,7 @@ Lähes jokainen widgetti tekee jotain vasemmalla, oikealla ja keskimmäisellä n
 | Media | Toista/keskeytä | Kansikuvan ponnahdusikkuna | Keski: seuraava · vieritys: edellinen/seuraava |
 | Agentit | Agentit-paneeli | Käynnistä agenttisi | Keski: päivitä käyttö |
 | Lokero | Vie osoitin päälle paljastaaksesi laatikon | Napsauta nuolta oikealla painikkeella hallitaksesi | — |
-| Omarchy-päivitys | Suorita päivitys | — | — |
+| Fristad-päivitys | Suorita päivitys | — | — |
 
 Kaikki tuossa taulukossa oleva ei ole palkissasi heti käytössä. Mediawidgetti (MPRIS nyt soi, vierivällä kappaleella ja esittäjällä) ja mikrofoniwidgetti ovat molemmat sisäänrakennettuja, mutta oletuksena pois päältä — lisää ne, jos haluat ne, kuten alla kuvataan.
 
@@ -68,7 +68,7 @@ Jokainen paneeli ottaa vastaan näppäimistön yhtä hyvin kuin hiiren: nuolet l
 
 Kaksi widgettiä lisää ilmestyy palkkiin vasta, kun asennat vastaavan palvelun kohdasta **Asenna → Palvelu**, ja molemmat kannattaa tuntea, koska ne tekevät muutakin kuin raportoivat tilasta.
 
-**Tailscale**-paneeli yhdistää tailnetiin ja katkaisee yhteyden siihen, vaihtaa tilien välillä ja valitsee poistumissolmun (omat koneesi ja Mullvad-alueet näkyvät molemmat siinä luettelossa). Se selaa myös koneitasi — ja kun yksi on valittuna, `s` lähettää sille tiedostoja Taildropin kautta, mikä on nopein tapa siirtää tiedosto puhelimeesi tai toiselle kannettavalle. `c` kopioi koneen IP:n, `n` sen nimen ja `d` sen täyden DNS-nimen. Jokaisella konerivillä on myös lähetyspainike, jos mieluummin napsautat. Sama asia päätteestä on `omarchy tailscale send <machine> [file...]`.
+**Tailscale**-paneeli yhdistää tailnetiin ja katkaisee yhteyden siihen, vaihtaa tilien välillä ja valitsee poistumissolmun (omat koneesi ja Mullvad-alueet näkyvät molemmat siinä luettelossa). Se selaa myös koneitasi — ja kun yksi on valittuna, `s` lähettää sille tiedostoja Taildropin kautta, mikä on nopein tapa siirtää tiedosto puhelimeesi tai toiselle kannettavalle. `c` kopioi koneen IP:n, `n` sen nimen ja `d` sen täyden DNS-nimen. Jokaisella konerivillä on myös lähetyspainike, jos mieluummin napsautat. Sama asia päätteestä on `fristad tailscale send <machine> [file...]`.
 
 **Dropbox**-paneeli hoitaa kirjautumisen, näyttää, kuinka paljon tallennustilaa olet käyttänyt, ja luettelee äskettäin synkronoidut tiedostot.
 
@@ -95,19 +95,19 @@ Jos mieluummin valitset valikosta, kohdassa **Ulkoasu → Valikkopalkki** on sij
 Samoille asioille on komennot, mikä on mitä haluat [dotfiles](31-dotfiles.md)-asetukselle:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Widgetin lisääminen tai poistaminen kokonaan tapahtuu laajennuskomennoilla. `omarchy plugin list` tulostaa jokaisen widgetin, jonka kuori tuntee, sen tunnisteen kera, ja sitten:
+Widgetin lisääminen tai poistaminen kokonaan tapahtuu laajennuskomennoilla. `fristad plugin list` tulostaa jokaisen widgetin, jonka kuori tuntee, sen tunnisteen kera, ja sitten:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Palkin piilottaminen
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Asetustiedosto
 
-Kaikki se on tallennettu tiedostoon `~/.config/omarchy/shell.json`, avaimen `bar` alle. Tässä on karsittu versio:
+Kaikki se on tallennettu tiedostoon `~/.config/fristad/shell.json`, avaimen `bar` alle. Tässä on karsittu versio:
 
 ```json
 {
@@ -125,20 +125,20 @@ Kaikki se on tallennettu tiedostoon `~/.config/omarchy/shell.json`, avaimen `bar
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Jokainen widgetti on yksi merkintä yhdessä viidestä asettelutaulukosta, ja sen asetukset istuvat samassa merkinnässä — erillistä asetustiedostoa ei ole eikä `config`-aliobjektia. Kellon `format`, `formatAlt` (se, johon oikean napsautuksen kierrätys vaihtaa) ja `verticalFormat` elävät kaikki juuri siinä kohdassa `{ "id": "omarchy.clock" }`.
+Jokainen widgetti on yksi merkintä yhdessä viidestä asettelutaulukosta, ja sen asetukset istuvat samassa merkinnässä — erillistä asetustiedostoa ei ole eikä `config`-aliobjektia. Kellon `format`, `formatAlt` (se, johon oikean napsautuksen kierrätys vaihtaa) ja `verticalFormat` elävät kaikki juuri siinä kohdassa `{ "id": "fristad.clock" }`.
 
 `center` on palkin keskellä oleva laatikko: kaikki siinä oleva on keskitetty näytölle yhtenä ryhmänä. `centerBegin` ja `centerEnd` riippuvat laatikon kummaltakin puolelta, mikä on tapa, jolla kello pysyy tismalleen keskellä, vaikka sää ja päivitysmerkki tulevat ja menevät. Laita useampi kuin yksi widgetti kohtaan `center`, niin ne keskittyvät yhdessä; jätä se tyhjäksi, niin `centerBegin` ja `centerEnd` kohtaavat palkin keskellä.
 
-Yksi sääntö kannattaa sisäistää: **kun sinulla on oma `shell.json`, se on kanoninen**. Kunnes mukautat mitään, kuori lukee Omarchyn oletustiedoston. Heti kun vedät widgettiä, suoritat `omarchy bar` tai muokkaat tiedostoa itse, omistat sen — syvää yhdistämistä ei ole, joten tulevien Omarchy-julkaisujen uudet oletuswidgetit eivät ilmesty palkkiisi automaattisesti. `omarchy bar defaults` laittaa mukana toimitetun asettelun takaisin aina, kun haluat puhtaan pöydän.
+Yksi sääntö kannattaa sisäistää: **kun sinulla on oma `shell.json`, se on kanoninen**. Kunnes mukautat mitään, kuori lukee Fristadn oletustiedoston. Heti kun vedät widgettiä, suoritat `fristad bar` tai muokkaat tiedostoa itse, omistat sen — syvää yhdistämistä ei ole, joten tulevien Fristad-julkaisujen uudet oletuswidgetit eivät ilmesty palkkiisi automaattisesti. `fristad bar defaults` laittaa mukana toimitetun asettelun takaisin aina, kun haluat puhtaan pöydän.
 
 Sama tiedosto pitää sisällään myös käyttämättömyysaikasi ylimmällä tasolla, avaimen `bar` ulkopuolella: `idle.screensaver` ja `idle.lock`, molemmat sekunteina siitä, kun menit käyttämättömäksi. Joten oletusnäytönsäästäjä käynnistyy 150 sekunnissa ja lukko 300:ssa.

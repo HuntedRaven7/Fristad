@@ -4,7 +4,7 @@ set -euo pipefail
 
 source "$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)/base-test.sh"
 
-lid_close="$ROOT/bin/omarchy-system-lid-close"
+lid_close="$ROOT/bin/fristad-system-lid-close"
 tmpdir=$(mktemp -d)
 trap 'rm -rf "$tmpdir"' EXIT
 
@@ -19,19 +19,19 @@ setup_scenario() {
 
   local closed="$2" docked="$3" passwordless="${4:-1}"
 
-  cat >"$mock_bin/omarchy-hw-laptop-closed" <<SH
+  cat >"$mock_bin/fristad-hw-laptop-closed" <<SH
 #!/bin/bash
 exit $closed
 SH
-  cat >"$mock_bin/omarchy-hw-external-monitors" <<SH
+  cat >"$mock_bin/fristad-hw-external-monitors" <<SH
 #!/bin/bash
 exit $docked
 SH
-  cat >"$mock_bin/omarchy-setup-security-passwordless-login" <<SH
+  cat >"$mock_bin/fristad-setup-security-passwordless-login" <<SH
 #!/bin/bash
 exit $passwordless
 SH
-  for command in omarchy-system-lock omarchy-hyprland-monitor-clamshell; do
+  for command in fristad-system-lock fristad-hyprland-monitor-clamshell; do
     cat >"$mock_bin/$command" <<SH
 #!/bin/bash
 echo $command >>"\$CALL_LOG"
@@ -51,11 +51,11 @@ run_lid_close() {
 setup_scenario undocked 0 1
 run_lid_close
 
-[[ ${calls[0]} == "omarchy-system-lock" ]] ||
+[[ ${calls[0]} == "fristad-system-lock" ]] ||
   fail "undocked lid close locks before anything else" "calls: ${calls[*]}"
 pass "undocked lid close locks before anything else"
 
-[[ ${calls[1]} == "omarchy-hyprland-monitor-clamshell" ]] ||
+[[ ${calls[1]} == "fristad-hyprland-monitor-clamshell" ]] ||
   fail "undocked lid close still reconciles displays" "calls: ${calls[*]}"
 pass "undocked lid close still reconciles displays"
 
@@ -64,11 +64,11 @@ pass "undocked lid close still reconciles displays"
 setup_scenario docked 0 0
 run_lid_close
 
-[[ ${calls[*]} != *omarchy-system-lock* ]] ||
+[[ ${calls[*]} != *fristad-system-lock* ]] ||
   fail "docked lid close does not lock the session" "calls: ${calls[*]}"
 pass "docked lid close does not lock the session"
 
-[[ ${calls[0]} == "omarchy-hyprland-monitor-clamshell" ]] ||
+[[ ${calls[0]} == "fristad-hyprland-monitor-clamshell" ]] ||
   fail "docked lid close reconciles displays" "calls: ${calls[*]}"
 pass "docked lid close reconciles displays"
 
@@ -77,22 +77,22 @@ pass "docked lid close reconciles displays"
 setup_scenario open 1 1
 run_lid_close
 
-[[ ${calls[*]} != *omarchy-system-lock* ]] ||
+[[ ${calls[*]} != *fristad-system-lock* ]] ||
   fail "an open lid never locks the session" "calls: ${calls[*]}"
 pass "an open lid never locks the session"
 
 # The lid handler runs from a Hyprland binding, so a lock that hangs or fails
 # must not stop the display reconciliation behind it.
 setup_scenario failing_lock 0 1
-cat >"$mock_bin/omarchy-system-lock" <<'SH'
+cat >"$mock_bin/fristad-system-lock" <<'SH'
 #!/bin/bash
-echo omarchy-system-lock >>"$CALL_LOG"
+echo fristad-system-lock >>"$CALL_LOG"
 exit 1
 SH
-chmod +x "$mock_bin/omarchy-system-lock"
+chmod +x "$mock_bin/fristad-system-lock"
 run_lid_close
 
-[[ ${calls[1]} == "omarchy-hyprland-monitor-clamshell" ]] ||
+[[ ${calls[1]} == "fristad-hyprland-monitor-clamshell" ]] ||
   fail "a failing lock still reconciles displays" "calls: ${calls[*]}"
 pass "a failing lock still reconciles displays"
 
@@ -101,34 +101,34 @@ pass "a failing lock still reconciles displays"
 setup_scenario passwordless_login 0 1 0
 run_lid_close
 
-[[ ${calls[*]} != *omarchy-system-lock* ]] ||
+[[ ${calls[*]} != *fristad-system-lock* ]] ||
   fail "undocked lid close does not lock when passwordless login is active" "calls: ${calls[*]}"
 pass "undocked lid close does not lock when passwordless login is active"
 
-[[ ${calls[0]} == "omarchy-hyprland-monitor-clamshell" ]] ||
+[[ ${calls[0]} == "fristad-hyprland-monitor-clamshell" ]] ||
   fail "undocked lid close with passwordless login still reconciles displays" "calls: ${calls[*]}"
 pass "undocked lid close with passwordless login still reconciles displays"
 
 # Lid open: wakes via the lock service when locked, falls back to
-# omarchy-system-wake when unlocked or unreachable, retries a briefly stale
+# fristad-system-wake when unlocked or unreachable, retries a briefly stale
 # closed reading (logind lag on non-ACPI laptops), and never wakes while closed.
-lid_open="$ROOT/bin/omarchy-system-lid-open"
+lid_open="$ROOT/bin/fristad-system-lid-open"
 
 setup_lid_open() {
   setup_scenario "open_$1" "$2" 1
   local shell_reply="${3-ok}" shell_exit="${4:-0}"
 
-  cat >"$mock_bin/omarchy-shell" <<SH
+  cat >"$mock_bin/fristad-shell" <<SH
 #!/bin/bash
-echo "omarchy-shell \$*" >>"\$CALL_LOG"
+echo "fristad-shell \$*" >>"\$CALL_LOG"
 [[ -n "$shell_reply" ]] && printf '%s\n' "$shell_reply"
 exit $shell_exit
 SH
-  cat >"$mock_bin/omarchy-system-wake" <<'SH'
+  cat >"$mock_bin/fristad-system-wake" <<'SH'
 #!/bin/bash
-echo omarchy-system-wake >>"$CALL_LOG"
+echo fristad-system-wake >>"$CALL_LOG"
 SH
-  chmod +x "$mock_bin/omarchy-shell" "$mock_bin/omarchy-system-wake"
+  chmod +x "$mock_bin/fristad-shell" "$mock_bin/fristad-system-wake"
 }
 
 run_lid_open() {
@@ -138,24 +138,24 @@ run_lid_open() {
 
 setup_lid_open locked 1 ok 0
 run_lid_open
-[[ ${calls[0]:-} == "omarchy-shell lock wake" && ${calls[*]} != *omarchy-system-wake* ]] ||
+[[ ${calls[0]:-} == "fristad-shell lock wake" && ${calls[*]} != *fristad-system-wake* ]] ||
   fail "locked lid open wakes through the lock service" "calls: ${calls[*]}"
 pass "locked lid open wakes through the lock service"
 
 setup_lid_open unlocked 1 unlocked 0
 run_lid_open
-[[ ${calls[1]:-} == "omarchy-system-wake" ]] ||
-  fail "unlocked lid open falls back to omarchy-system-wake" "calls: ${calls[*]}"
-pass "unlocked lid open falls back to omarchy-system-wake"
+[[ ${calls[1]:-} == "fristad-system-wake" ]] ||
+  fail "unlocked lid open falls back to fristad-system-wake" "calls: ${calls[*]}"
+pass "unlocked lid open falls back to fristad-system-wake"
 
 setup_lid_open unreachable 1 "" 1
 run_lid_open
-[[ ${calls[1]:-} == "omarchy-system-wake" ]] ||
-  fail "lid open falls back to omarchy-system-wake when omarchy-shell fails" "calls: ${calls[*]}"
-pass "lid open falls back to omarchy-system-wake when omarchy-shell fails"
+[[ ${calls[1]:-} == "fristad-system-wake" ]] ||
+  fail "lid open falls back to fristad-system-wake when fristad-shell fails" "calls: ${calls[*]}"
+pass "lid open falls back to fristad-system-wake when fristad-shell fails"
 
 setup_lid_open stale_closed 0 ok 0
-cat >"$mock_bin/omarchy-hw-laptop-closed" <<SH
+cat >"$mock_bin/fristad-hw-laptop-closed" <<SH
 #!/bin/bash
 if [[ ! -f "$scenario_dir/checked" ]]; then
   touch "$scenario_dir/checked"
@@ -163,14 +163,14 @@ if [[ ! -f "$scenario_dir/checked" ]]; then
 fi
 exit 1
 SH
-chmod +x "$mock_bin/omarchy-hw-laptop-closed"
+chmod +x "$mock_bin/fristad-hw-laptop-closed"
 run_lid_open
-[[ ${calls[0]:-} == "omarchy-shell lock wake" ]] ||
+[[ ${calls[0]:-} == "fristad-shell lock wake" ]] ||
   fail "lid open retries a briefly stale closed reading before skipping wake" "calls: ${calls[*]}"
 pass "lid open retries a briefly stale closed reading before skipping wake"
 
 setup_lid_open closed 0 ok 0
 run_lid_open
-[[ ${calls[0]:-} == "omarchy-hyprland-monitor-clamshell" && ${calls[*]} != *omarchy-shell* && ${calls[*]} != *omarchy-system-wake* ]] ||
+[[ ${calls[0]:-} == "fristad-hyprland-monitor-clamshell" && ${calls[*]} != *fristad-shell* && ${calls[*]} != *fristad-system-wake* ]] ||
   fail "replayed lid-open while closed reconciles displays without waking" "calls: ${calls[*]}"
 pass "replayed lid-open while closed reconciles displays without waking"

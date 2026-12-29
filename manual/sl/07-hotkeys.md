@@ -8,7 +8,7 @@ Vsaka bližnjica sedi na ravnini, ki jo določajo njeni modifikatorji, in vsaka 
 
 | Ravnina | Kaj živi tam | Primeri |
 | --- | --- | --- |
-| `Super + key` | Sistem: okna, delovni prostori, postavitve in glavni meniji | `Super + Space` meni Omarchy, `Super + W` zapri okno, `Super + F` cel zaslon |
+| `Super + key` | Sistem: okna, delovni prostori, postavitve in glavni meniji | `Super + Space` meni Fristad, `Super + W` zapri okno, `Super + F` cel zaslon |
 | `Super + Shift + key` | Aplikacije | `Super + Shift + B` brskalnik, `Super + Shift + E` e-pošta, `Super + Shift + N` urejevalnik |
 | `Super + Ctrl + key` | Plošče in sistemski meniji | `Super + Ctrl + A` zvok, `Super + Ctrl + N` omrežje, `Super + Ctrl + C` meni za zajem |
 | `Super + Ctrl + Alt + key` | Hitra dejanja in obvestila | `Super + Ctrl + Alt + T` pokaži čas, `Super + Ctrl + Alt + B` baterija, `Super + Ctrl + Alt + C` posnetek zaslona |
@@ -34,7 +34,7 @@ Nekaj bližnjic krši ta pravila, ker so priročne. `Shift` s puščico ali `Tab
 
 | Bližnjica                  | Funkcija              |
 | ----------------------- | --------------------- |
-| `Super + Space`           | Meni Omarchy (aplikacije in vse ostalo)    |
+| `Super + Space`           | Meni Fristad (aplikacije in vse ostalo)    |
 | `Super + Alt + Space` | Mreža aplikacij |
 | `Super + Escape` | Sistemski meni (zaustavitev, ponovni zagon itd.)  |
 | `Super + Ctrl + L` | Zakleni računalnik |
@@ -121,7 +121,7 @@ Spreminjanje velikosti uporablja tipki desno od 0, karkoli že tvoja tipkovnica 
 | `Super + Ctrl + .` | Prekodiraj predstavnost |
 | `Super + Shift + Ctrl + A` | Zaženi privzetega agenta |
 | `Power` key | Sistemski meni |
-| `Super + Shift + Copilot` key | Meni Omarchy |
+| `Super + Shift + Copilot` key | Meni Fristad |
 
 ## Prilagoditve
 
@@ -187,7 +187,7 @@ Bližnjice spremeni/dodaj v `~/.config/hypr/bindings.lua`.
 | `Super + V`           | Prilepi    |
 | `Super + Ctrl + V`           | Upravitelj odložišča    |
 
-V Linuxu običajno potrebuješ `Ctrl + Shift + C/V` za kopiranje in lepljenje v terminalu ter `Ctrl + C/V` za to povsod drugje. Te poenotene bližnjice za odložišče v Omarchy delujejo povsod.
+V Linuxu običajno potrebuješ `Ctrl + Shift + C/V` za kopiranje in lepljenje v terminalu ter `Ctrl + C/V` za to povsod drugje. Te poenotene bližnjice za odložišče v Fristad delujejo povsod.
 
 ## Zajem
 
@@ -209,7 +209,7 @@ V Linuxu običajno potrebuješ `Ctrl + Shift + C/V` za kopiranje in lepljenje v 
 
 Pri snemanju zaslona te bližnjica najprej vpraša, kateri zvok želiš, nato začne snemati. Pritisni jo znova za ustavitev. Za podrobnosti glej [posnetki zaslona in snemanje](12-screenshots-recording.md).
 
-Vse možnosti zajema so dostopne tudi pod _Sprožilec > Zajem_ v meniju Omarchy (`Super + Space`).
+Vse možnosti zajema so dostopne tudi pod _Sprožilec > Zajem_ v meniju Fristad (`Super + Space`).
 
 ## Obvestila
 
@@ -231,9 +231,9 @@ Vse možnosti zajema so dostopne tudi pod _Sprožilec > Zajem_ v meniju Omarchy 
 | `Super + Backspace` | Preklopi prosojnost okna |
 | `Super + Ctrl + Backspace` | Preklopi kvadratno razmerje stranic za eno okno |
 
-Dodatne slike za ozadje živijo v `~/.config/omarchy/backgrounds/<theme name>`. Na voljo tudi prek _Namesti > Slog > Ozadje_ v meniju Omarchy.
+Dodatne slike za ozadje živijo v `~/.config/fristad/backgrounds/<theme name>`. Na voljo tudi prek _Namesti > Slog > Ozadje_ v meniju Fristad.
 
-Vse možnosti sloga so dostopne tudi pod _Videz_ v meniju Omarchy (`Super + Space`).
+Vse možnosti sloga so dostopne tudi pod _Videz_ v meniju Fristad (`Super + Space`).
 
 ## Preklopi
 
@@ -334,7 +334,7 @@ Te funkcije moraš zagnati znotraj seje Tmux.
 
 ## Terminal Ghostty
 
-Terminal Ghostty namestiš z _Namesti > Terminal_ prek menija Omarchy.
+Terminal Ghostty namestiš z _Namesti > Terminal_ prek menija Fristad.
 
 | Bližnjica                  | Funkcija              |
 | ----------------------- | --------------------- |
@@ -425,4 +425,4 @@ Z `Super + Ctrl + E` lahko pokažeš celoten izbirnik emodžijev, ki bo izbiro d
 | `Shift + CapsLock Space N` | Tvoje ime (kot si ga vnesel ob namestitvi)  |
 | `Shift + CapsLock Space E` | Tvoj e-poštni naslov (kot si ga vnesel ob namestitvi)  |
 
-Več svojih lahko dodaš z urejanjem `~/.XCompose`, nato pa v terminalu zaženeš `omarchy restart xcompose`, da spremembe začnejo veljati.
+Več svojih lahko dodaš z urejanjem `~/.XCompose`, nato pa v terminalu zaženeš `fristad restart xcompose`, da spremembe začnejo veljati.

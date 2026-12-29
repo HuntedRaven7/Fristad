@@ -1,6 +1,6 @@
 # Kettős rendszerindítású telepítés
 
-Az Omarchy egyetlen partícióra is telepíthető a Windows vagy más telepítések mellé.
+Az Fristad egyetlen partícióra is telepíthető a Windows vagy más telepítések mellé.
 
 Ez a telepítési módszer alapértelmezés szerint továbbra is LUKS titkosítást biztosít a partícióhoz, így gyakorlatilag semmiben nem különbözik a teljes meghajtós telepítéstől, és egyszerűen csak szabad helyre van szükség a lemezen.
 
@@ -14,17 +14,17 @@ Ha a Windows BitLockert használ, először [kapcsold ki](#bitlocker). Ezután k
 
 ![dual-boot-2](images/dual-boot-2.webp)
 
- Add meg, mennyivel szeretnéd zsugorítani a kötetet. Vedd figyelembe, hogy ez lesz a jövőbeli Omarchy telepítésed mérete, beleértve a rendszerindító partíciót is.
+ Add meg, mennyivel szeretnéd zsugorítani a kötetet. Vedd figyelembe, hogy ez lesz a jövőbeli Fristad telepítésed mérete, beleértve a rendszerindító partíciót is.
 
  ![dual-boot-3](images/dual-boot-3.webp)
 
-Amikor elkészültél, valami ehhez hasonlót kell látnod, ahol ebben a példában az 50GB-os rész az, ahová az Omarchyt telepítjük.
+Amikor elkészültél, valami ehhez hasonlót kell látnod, ahol ebben a példában az 50GB-os rész az, ahová az Fristadt telepítjük.
 
  ![dual-boot-4](images/dual-boot-4.webp)
 
-## Az Omarchy telepítése
+## Az Fristad telepítése
 
-Az Omarchy telepítési folyamata gyakorlatilag ugyanaz, mint normál esetben. Miután kiválasztottad a lemezt, megjelenik a **Telepítés szabad helyre** lehetőség. Válaszd ezt a lehetőséget, hogy elkerüld a teljes lemez törlését.
+Az Fristad telepítési folyamata gyakorlatilag ugyanaz, mint normál esetben. Miután kiválasztottad a lemezt, megjelenik a **Telepítés szabad helyre** lehetőség. Válaszd ezt a lehetőséget, hogy elkerüld a teljes lemez törlését.
 
  ![dual-boot-5](images/dual-boot-5.webp)
 
@@ -33,7 +33,7 @@ Erősítsd meg, hogy minden rendben van, és várd meg, amíg a telepítés a sz
 
 ## Az operációs rendszer kiválasztása rendszerindításkor
 
-Futtasd az `omarchy-boot-backend` parancsot, hogy megnézd, melyik rendszerindító menüd van:
+Futtasd az `fristad-boot-backend` parancsot, hogy megnézd, melyik rendszerindító menüd van:
 
 - **`systemd-boot`:** A Windows magától megjelenik a menüben. Ha a menü nem jelenik meg, tartsd nyomva a `Space` billentyűt a számítógép indulása közben. Ha a Windows nem szerepel a listában, helyette válaszd a Windows Boot Manager lehetőséget a számítógép saját rendszerindító menüjéből.
 - **`limine`:** Futtasd a `limine-scan` parancsot a Windows hozzáadásához a menühöz. Nyomj meg bármilyen billentyűt, amint a Limine elindul, a menü megnyitásához.
@@ -48,4 +48,4 @@ Ha később visszakapcsolod a BitLockert, [függeszd fel](48-security.md#windows
 
 ## A Windows újratelepítése
 
-Ha ez a számítógép Windowsszal érkezett, a termékkulcsa a firmware-ben van tárolva. Futtasd az `omarchy windows key` parancsot a kiírásához, így újra aktiválhatod a Windowst, ha valaha újratelepíted ezen a gépen.
+Ha ez a számítógép Windowsszal érkezett, a termékkulcsa a firmware-ben van tárolva. Futtasd az `fristad windows key` parancsot a kiírásához, így újra aktiválhatod a Windowst, ha valaha újratelepíted ezen a gépen.

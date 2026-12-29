@@ -90,7 +90,7 @@ done < <(awk '
 declare -A excl_marker_map=()
 while IFS= read -r file; do
   [[ -n $file ]] && excl_marker_map["$file"]=1
-done < <(grep -Fl '# omarchy:exclusive' "${all_tests[@]}" || true)
+done < <(grep -Fl '# fristad:exclusive' "${all_tests[@]}" || true)
 
 uses_compositor() {
   [[ -n ${comp_map["$1"]:-} ]]
@@ -99,7 +99,7 @@ uses_compositor() {
 # Timing-sensitive files and tests that mutate shared compositor/shell state
 # run one at a time after the parallel batches; everything else runs through
 # a job pool sized to the machine. A file can also opt out of the pool with
-# an `# omarchy:exclusive` marker near its top.
+# an `# fristad:exclusive` marker near its top.
 is_exclusive() {
   local name
   name=$(basename "$1")
@@ -213,7 +213,7 @@ fi
 # Share the headless nested Hyprland lifecycle with test/headless so
 # compositor/Quickshell tests never appear on or steal focus from the user's
 # active screen. Fails closed if a live Wayland socket is present and the
-# private compositor cannot be established; set OMARCHY_TEST_USE_LIVE_COMPOSITOR=1
+# private compositor cannot be established; set FRISTAD_TEST_USE_LIVE_COMPOSITOR=1
 # to use the live session directly (e.g. inside a disposable CI VM).
 source "$ROOT/test/headless"
 trap headless_cleanup EXIT
@@ -226,7 +226,7 @@ fi
 
 # Every file's output is kept after the run, so a failure can be read from
 # its log rather than found by running the suite again.
-workdir=$(mktemp -d -t omarchy-test-shell.XXXXXX)
+workdir=$(mktemp -d -t fristad-test-shell.XXXXXX)
 # Named up front, so test/ci-vm can find this run's logs while it runs, and
 # after a hang, among the directories of the test/shell runs some tests start.
 printf 'Logging every file to %s\n' "$workdir"
@@ -244,10 +244,10 @@ run_one() {
     WAYLAND_DISPLAY="$HEADLESS_WL" \
     HYPRLAND_INSTANCE_SIGNATURE="$HEADLESS_SIG" \
     DBUS_SESSION_BUS_ADDRESS="$HEADLESS_DBUS" \
-    OMARCHY_TEST_HEADLESS_ACTIVE=1 \
+    FRISTAD_TEST_HEADLESS_ACTIVE=1 \
       bash "$test" >"$workdir/$name.out" 2>&1 || status=$?
   else
-    OMARCHY_TEST_HEADLESS_ACTIVE="${OMARCHY_TEST_HEADLESS_ACTIVE:-${HEADLESS_RT:+1}}" \
+    FRISTAD_TEST_HEADLESS_ACTIVE="${FRISTAD_TEST_HEADLESS_ACTIVE:-${HEADLESS_RT:+1}}" \
       bash "$test" >"$workdir/$name.out" 2>&1 || status=$?
   fi
   read -r end _ </proc/uptime
@@ -268,7 +268,7 @@ if (( ${#parallel_noncomp_tests[@]} > 0 )); then
     xargs -0 -P "$(nproc)" -n 1 bash -c 'run_one "$1" 0' _
 fi
 if (( ${#parallel_comp_tests[@]} > 0 )); then
-  comp_jobs="${OMARCHY_TEST_COMP_JOBS:-}"
+  comp_jobs="${FRISTAD_TEST_COMP_JOBS:-}"
   if [[ -z $comp_jobs ]]; then
     if [[ -n $HEADLESS_RT ]]; then
       comp_jobs=$(nproc)

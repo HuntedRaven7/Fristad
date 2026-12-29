@@ -1,10 +1,10 @@
 # Mac-támogatás
 
-## Omarchy Apple Siliconra
+## Fristad Apple Siliconra
 
-Az Omarchy for Apple Silicon hivatalos Omacom-megoldás, amely először az Omarchy 4.5 verzióval jelent meg. A macOS mellé települ, és a Mac indításakor választhatsz a kettő közül.
+Az Fristad for Apple Silicon hivatalos Omacom-megoldás, amely először az Fristad 4.5 verzióval jelent meg. A macOS mellé települ, és a Mac indításakor választhatsz a kettő közül.
 
-Kaptál értesítést az Omarchy Macről? Ugrás ide: [Áttérés az Omarchy Macről](#coming-from-omarchy-mac).
+Kaptál értesítést az Fristad Macről? Ugrás ide: [Áttérés az Fristad Macről](#coming-from-fristad-mac).
 
 Ezeken a Maceken fut:
 
@@ -20,57 +20,57 @@ Ezeken a Maceken fut:
 
 Az M4-es és újabb Macek még nem támogatottak. Az M4 támogatása tesztelés alatt áll az edge csatornán, és következik. A telepítő ellenőrzi a Macedet, mielőtt bármit módosítana.
 
-Bármely Apple Silicon Macen, az M4-es és újabb modelleket is beleértve, virtuális gépben futtathatod az Omarchyt a [Try Omarchy](https://github.com/omacom/try-omarchy) segítségével.
+Bármely Apple Silicon Macen, az M4-es és újabb modelleket is beleértve, virtuális gépben futtathatod az Fristadt a [Try Fristad](https://github.com/omacom/try-fristad) segítségével.
 
 ### Amire szükséged van
 
 - macOS 15 Sequoia vagy újabb, és egy rendszergazdai fiók
-- Szabad lemezterület az Omarchy számára. A telepítő javasol egy méretet, és hagyja módosítani.
+- Szabad lemezterület az Fristad számára. A telepítő javasol egy méretet, és hagyja módosítani.
 - Biztonsági mentés a Macedről, áramellátás és internetkapcsolat. A telepítés több gigabájtot letölt.
 
 ### Telepítés
 
-A macOS-ből telepítesz. Telepítsd az Omarchy Installert a [Homebrew](https://brew.sh) segítségével:
+A macOS-ből telepítesz. Telepítsd az Fristad Installert a [Homebrew](https://brew.sh) segítségével:
 
 ```sh
-brew install omacom/mac/omarchy
+brew install omacom/mac/fristad
 ```
 
-Vagy töltsd le az Omarchy Installert az [omarchy.org](https://omarchy.org/#install) oldalról, és nyisd meg.
+Vagy töltsd le az Fristad Installert az [https://github.com/HuntedRaven7/Fristad](https://github.com/HuntedRaven7/Fristad#install) oldalról, és nyisd meg.
 
-A telepítő ellenőrzi a Macedet, megmutatja a tervet, és helyet csinál az Omarchynak a macOS-partíció zsugorításával. A macOS a lemezen marad, és nincs szükség USB-meghajtóra. Amikor az első szakasz kész, végigvezet a beállítás macOS Recoveryben történő befejezésén: kapcsold ki, tartsd nyomva a bekapcsológombot, amíg meg nem jelenik a „Loading startup options”, válaszd az Omarchyt, és kövesd a lépéseket.
+A telepítő ellenőrzi a Macedet, megmutatja a tervet, és helyet csinál az Fristadnak a macOS-partíció zsugorításával. A macOS a lemezen marad, és nincs szükség USB-meghajtóra. Amikor az első szakasz kész, végigvezet a beállítás macOS Recoveryben történő befejezésén: kapcsold ki, tartsd nyomva a bekapcsológombot, amíg meg nem jelenik a „Loading startup options”, válaszd az Fristadt, és kövesd a lépéseket.
 
-Az első indításkor az Omarchy egy jelszót kér, amely titkosítja a lemezét. Nincs helyreállítási kulcs: ha elfelejted a jelszót, az Omarchy-fájljaid nem állíthatók helyre.
+Az első indításkor az Fristad egy jelszót kér, amely titkosítja a lemezét. Nincs helyreállítási kulcs: ha elfelejted a jelszót, az Fristad-fájljaid nem állíthatók helyre.
 
-Ha később váltani akarsz az Omarchy és a macOS között, kapcsold ki, majd tartsd nyomva a bekapcsológombot, amíg meg nem jelennek az indítási lehetőségek, és válassz egyet.
+Ha később váltani akarsz az Fristad és a macOS között, kapcsold ki, majd tartsd nyomva a bekapcsológombot, amíg meg nem jelennek az indítási lehetőségek, és válassz egyet.
 
-### Áttérés az Omarchy Macről
+### Áttérés az Fristad Macről
 
-Az Omarchy Mac most már az Omarchy for Apple Silicon része, és minden Mac támogatott, amelyen futott. A jelenlegi telepítésed tovább működik, és a rendszercsomagjai továbbra is frissülnek, de több Omarchy-frissítést nem kap. Nincs határidő és nincs helyben történő frissítés: biztonsági mentést készítesz, eltávolítod a régi telepítést, frissen telepítesz, és visszaállítasz. A 2–5. lépés macOS-ben történik, ezért újraindítás előtt nyisd meg ezt az oldalt a telefonodon.
+Az Fristad Mac most már az Fristad for Apple Silicon része, és minden Mac támogatott, amelyen futott. A jelenlegi telepítésed tovább működik, és a rendszercsomagjai továbbra is frissülnek, de több Fristad-frissítést nem kap. Nincs határidő és nincs helyben történő frissítés: biztonsági mentést készítesz, eltávolítod a régi telepítést, frissen telepítesz, és visszaállítasz. A 2–5. lépés macOS-ben történik, ezért újraindítás előtt nyisd meg ezt az oldalt a telefonodon.
 
-1. **Készíts biztonsági mentést az Omarchy alól, a Macen kívülre.** A régi telepítés eltávolítása törli azt, és a macOS nem tudja olvasni az Omarchy-lemezt. Másold a saját mappádat egy külső meghajtóra vagy másik számítógépre, az SSH- és GPG-kulcsokkal, a böngészőprofilokkal és a fel nem töltött munkával együtt. Mentsd el a csomaglistádat a `pacman -Qqe > ~/packages.txt` paranccsal. Készíts biztonsági mentést a macOS-ről is, mivel az eltávolítás és a telepítés is átméretezi a lemezét.
+1. **Készíts biztonsági mentést az Fristad alól, a Macen kívülre.** A régi telepítés eltávolítása törli azt, és a macOS nem tudja olvasni az Fristad-lemezt. Másold a saját mappádat egy külső meghajtóra vagy másik számítógépre, az SSH- és GPG-kulcsokkal, a böngészőprofilokkal és a fel nem töltött munkával együtt. Mentsd el a csomaglistádat a `pacman -Qqe > ~/packages.txt` paranccsal. Készíts biztonsági mentést a macOS-ről is, mivel az eltávolítás és a telepítés is átméretezi a lemezét.
 2. **Indítsd a Macedet macOS-ben.** Kapcsold ki, tartsd nyomva a bekapcsológombot, amíg meg nem jelennek az indítási lehetőségek, és válaszd a macOS-t.
-3. **Telepítsd az Omarchy Installert** a [Telepítés](#installing) részben leírtak szerint.
-4. **Távolítsd el a régi telepítést.** Nyisd meg az Omarchy Installert, és válaszd az Installation > Remove Omarchy lehetőséget. Megmutatja, mit fog törölni, és visszaadja a helyet a macOS-nek. Ha nem ismeri fel a telepítésedet, a lemez módosítása nélkül leáll. Kérj segítséget a [Discord](https://discord.gg/tXFUdasqhY) szerveren, ahelyett hogy kézzel törölnél partíciókat, ami törölheti a macOS-t.
-5. **Telepítsd az Omarchy for Apple Silicont** a telepítővel.
+3. **Telepítsd az Fristad Installert** a [Telepítés](#installing) részben leírtak szerint.
+4. **Távolítsd el a régi telepítést.** Nyisd meg az Fristad Installert, és válaszd az Installation > Remove Fristad lehetőséget. Megmutatja, mit fog törölni, és visszaadja a helyet a macOS-nek. Ha nem ismeri fel a telepítésedet, a lemez módosítása nélkül leáll. Kérj segítséget a [Discord](https://github.com/HuntedRaven7/Fristad/discussions) szerveren, ahelyett hogy kézzel törölnél partíciókat, ami törölheti a macOS-t.
+5. **Telepítsd az Fristad for Apple Silicont** a telepítővel.
 6. **Állítsd vissza a fájljaidat.** A beállításaidat részletekben hozd vissza, ahelyett hogy az összes `~/.config` tartalmat átmásolnád az új alapértelmezésekre, mivel a régi beállítások felülírhatják azokat.
 
 ### Jó tudni
 
 - Az M1-es és M2-es MacBookokon a fedél felnyitásával vagy a bekapcsológomb megnyomásával ébresztheted fel a gépet alvó állapotból.
-- Kérdések vagy problémák: kérdezz a [Discord](https://discord.gg/tXFUdasqhY) szerverünkön.
+- Kérdések vagy problémák: kérdezz a [Discord](https://github.com/HuntedRaven7/Fristad/discussions) szerverünkön.
 
-A [telepítő README-je](https://github.com/omacom/omarchy-mac-installer#readme) tárgyalja a kiadási csatornákat, a telepítő frissítését és az Omarchy eltávolítását.
+A [telepítő README-je](https://github.com/HuntedRaven7/fristad-mac-installer#readme) tárgyalja a kiadási csatornákat, a telepítő frissítését és az Fristad eltávolítását.
 
 ## Intel Macek
 
-Egy egyszerű tesztben 36%-os teljesítménynövekedést értünk el egy 2019-es MacBook Prón pusztán az Omarchy telepítésével.
+Egy egyszerű tesztben 36%-os teljesítménynövekedést értünk el egy 2019-es MacBook Prón pusztán az Fristad telepítésével.
 
- ![macbook-omarchy](images/macbook-omarchy.webp)
+ ![macbook-fristad](images/macbook-fristad.webp)
 
-### Az Omarchy telepítése Macre
+### Az Fristad telepítése Macre
 
-Az Omarchy jelenleg csak egyedüli OS-ként telepítve támogatott. A telepítés során a meghajtó törlődik, és a MacOS többé nem lesz indítható.
+Az Fristad jelenleg csak egyedüli OS-ként telepítve támogatott. A telepítés során a meghajtó törlődik, és a MacOS többé nem lesz indítható.
 
 Később még visszaállíthatod az Internet Recovery segítségével, ha szeretnéd.
 
@@ -99,13 +99,13 @@ A telepítő észleli a Mac hardverét, és automatikusan alkalmazza a szükség
 
 ### Ismert korlátozások
 
-A közösség tagjai folyamatosan dolgoznak ezeknek a kihívásoknak a megoldásán, ezért ha ezek problémát jelentenek neked, csatlakozz az #omarchy-on-other csatornához a [Discord](https://discord.gg/tXFUdasqhY) szerverünkön, és nézd meg, vannak-e naprakész módszerek a megoldásukra.
+A közösség tagjai folyamatosan dolgoznak ezeknek a kihívásoknak a megoldásán, ezért ha ezek problémát jelentenek neked, csatlakozz az #fristad-on-other csatornához a [Discord](https://github.com/HuntedRaven7/Fristad/discussions) szerverünkön, és nézd meg, vannak-e naprakész módszerek a megoldásukra.
 
 #### FaceTime HD kamera
 
 A kamera illesztőprogramja lefagyasztja a gépet, ha be van töltve, amikor a Mac hibernál, ezért előtte kiürítésre kerül. Nem üríthető ki, amíg egy alkalmazás nyitva tartja a kamerát, ezért a hibernálás megszakad egy értesítéssel, amely megnevezi az alkalmazást: zárd be, és hibernálj újra. Ez vonatkozik a kritikus akkumulátorszint esetén történő automatikus hibernálásra, valamint a suspend-then-hibernate folyamatra is, amely még a felfüggesztés előtt elutasításra kerül. A szokásos felfüggesztést maga az illesztőprogram utasítja el, amíg a kamera nyitva van, értesítés nélkül.
 
-A kamera firmware-e az Apple-től töltődik le, ezért a kamera csak akkor működik, ha a Mac már volt online. A letöltés indításkor kezdődik, és 15 percenként újrapróbálkozik, amíg a hálózat a probléma; ha az Apple fájlja megváltozott, leáll, és Omarchy-frissítésre vár. Ha a kamera nem jelenik meg, a `journalctl -u facetimehd-firmware-fetcher` megmondja, miért, a `sudo systemctl restart facetimehd-firmware-fetcher` újrapróbálja, egy újraindítás pedig betölti az illesztőprogramot, ha a letöltés befejeződött, de a kamera még mindig nincs ott.
+A kamera firmware-e az Apple-től töltődik le, ezért a kamera csak akkor működik, ha a Mac már volt online. A letöltés indításkor kezdődik, és 15 percenként újrapróbálkozik, amíg a hálózat a probléma; ha az Apple fájlja megváltozott, leáll, és Fristad-frissítésre vár. Ha a kamera nem jelenik meg, a `journalctl -u facetimehd-firmware-fetcher` megmondja, miért, a `sudo systemctl restart facetimehd-firmware-fetcher` újrapróbálja, egy újraindítás pedig betölti az illesztőprogramot, ha a letöltés befejeződött, de a kamera még mindig nincs ott.
 
 #### T1 chippel rendelkező eszközök
 
@@ -150,4 +150,4 @@ A 2017-es 27 hüvelykes iMacben nincs T2 chip, ezért a telepítő a többi Inte
 - A fényerő-szabályozásnak nincs hatása
 - Az alvó állapot lefagyasztja a gépet; csak a ki- és bekapcsolás állítja helyre
 
-Ehhez a modellhez egy közösségi patchelő javítja a kijelzőt, a hangot és a fényerőt: [omarchy-imac18-3](https://github.com/ahmadtv/omarchy-imac18-3).
+Ehhez a modellhez egy közösségi patchelő javítja a kijelzőt, a hangot és a fényerőt: [fristad-imac18-3](https://github.com/ahmadtv/fristad-imac18-3).

@@ -19,66 +19,66 @@ mkdir -p "$mock_bin" "$work_dir"
 
 cat >"$mock_bin/systemctl" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$OMARCHY_TEST_SYSTEMCTL_LOG"
-[[ ${OMARCHY_TEST_SYSTEMCTL_FAIL:-false} != "true" ]]
+printf '%s\n' "$*" >>"$FRISTAD_TEST_SYSTEMCTL_LOG"
+[[ ${FRISTAD_TEST_SYSTEMCTL_FAIL:-false} != "true" ]]
 SH
 
 cat >"$mock_bin/nm-online" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$OMARCHY_TEST_NM_ONLINE_LOG"
+printf '%s\n' "$*" >>"$FRISTAD_TEST_NM_ONLINE_LOG"
 SH
 
-cat >"$mock_bin/omarchy-default-agent" <<'SH'
+cat >"$mock_bin/fristad-default-agent" <<'SH'
 #!/bin/bash
-printf '%s\n' "${OMARCHY_TEST_DEFAULT_AGENT:-agy}"
+printf '%s\n' "${FRISTAD_TEST_DEFAULT_AGENT:-agy}"
 SH
 
-cat >"$mock_bin/omarchy-agent-account-home" <<'SH'
+cat >"$mock_bin/fristad-agent-account-home" <<'SH'
 #!/bin/bash
-printf '%s\n' "${OMARCHY_TEST_ACCOUNT_HOME:-}"
+printf '%s\n' "${FRISTAD_TEST_ACCOUNT_HOME:-}"
 SH
 
-cat >"$mock_bin/omarchy-cmd-missing" <<'SH'
+cat >"$mock_bin/fristad-cmd-missing" <<'SH'
 #!/bin/bash
 exit 1
 SH
 
-cat >"$mock_bin/omarchy-notification-send" <<'SH'
+cat >"$mock_bin/fristad-notification-send" <<'SH'
 #!/bin/bash
-printf '%s\n' "$*" >>"$OMARCHY_TEST_NOTIFY_LOG"
+printf '%s\n' "$*" >>"$FRISTAD_TEST_NOTIFY_LOG"
 SH
 
-cat >"$mock_bin/omarchy-launch-tui" <<'SH'
+cat >"$mock_bin/fristad-launch-tui" <<'SH'
 #!/bin/bash
 {
   printf 'PWD=%s\n' "$PWD"
   printf 'ARGS='
   printf '%q ' "$@"
   printf '\n'
-} >"$OMARCHY_TEST_TUI_LOG"
+} >"$FRISTAD_TEST_TUI_LOG"
 SH
 
 chmod +x "$mock_bin"/*
 
 run_resume() {
   env -u CLAUDE_CONFIG_DIR -u CODEX_HOME -u GROK_HOME \
-    -u OMARCHY_AGENT_CLAUDE_HOME -u OMARCHY_AGENT_CODEX_HOME -u OMARCHY_AGENT_GROK_HOME \
+    -u FRISTAD_AGENT_CLAUDE_HOME -u FRISTAD_AGENT_CODEX_HOME -u FRISTAD_AGENT_GROK_HOME \
     -u INVOCATION_ID \
     HOME="$test_home" \
     XDG_CONFIG_HOME="$test_home/.config" \
     XDG_STATE_HOME="$test_home/.local/state" \
-    OMARCHY_PATH="$ROOT" \
+    FRISTAD_PATH="$ROOT" \
     PATH="$mock_bin:$ROOT/bin:$PATH" \
-    OMARCHY_TEST_SYSTEMCTL_LOG="$systemctl_log" \
-    OMARCHY_TEST_TUI_LOG="$tui_log" \
-    OMARCHY_TEST_NOTIFY_LOG="$notify_log" \
-    OMARCHY_TEST_NM_ONLINE_LOG="$nm_online_log" \
-    "$ROOT/bin/omarchy-agent-resume" "$@"
+    FRISTAD_TEST_SYSTEMCTL_LOG="$systemctl_log" \
+    FRISTAD_TEST_TUI_LOG="$tui_log" \
+    FRISTAD_TEST_NOTIFY_LOG="$notify_log" \
+    FRISTAD_TEST_NM_ONLINE_LOG="$nm_online_log" \
+    "$ROOT/bin/fristad-agent-resume" "$@"
 }
 
-state_file="$test_home/.local/state/omarchy/agent-resume.json"
-unit_file="$test_home/.config/systemd/user/omarchy-agent-resume.service"
-wants_link="$test_home/.config/systemd/user/graphical-session.target.wants/omarchy-agent-resume.service"
+state_file="$test_home/.local/state/fristad/agent-resume.json"
+unit_file="$test_home/.config/systemd/user/fristad-agent-resume.service"
+wants_link="$test_home/.config/systemd/user/graphical-session.target.wants/fristad-agent-resume.service"
 
 # Initially inactive
 ! run_resume --active || fail "inactive before arming"
@@ -91,9 +91,9 @@ run_resume set --agent agy --session conv-123 --dir "$work_dir" --prompt "Check 
 run_resume --active || fail "active after arming"
 [[ -f $state_file && $(stat -c '%a' "$state_file") == "600" ]] || fail "state file exists with 0600 permissions"
 grep -qxF "KillMode=process" "$unit_file" || fail "unit sets KillMode=process so uwsm-app child survives oneshot exit"
-grep -qxF "ConditionEnvironment=OMARCHY_PATH" "$unit_file" || fail "unit guards OMARCHY_PATH"
+grep -qxF "ConditionEnvironment=FRISTAD_PATH" "$unit_file" || fail "unit guards FRISTAD_PATH"
 grep -qxF "ConditionEnvironment=WAYLAND_DISPLAY" "$unit_file" || fail "unit guards WAYLAND_DISPLAY"
-grep -qxF -- "--user enable omarchy-agent-resume.service" "$systemctl_log" || fail "unit is enabled on set"
+grep -qxF -- "--user enable fristad-agent-resume.service" "$systemctl_log" || fail "unit is enabled on set"
 
 status_out=$(run_resume status)
 [[ $status_out == *"agent:    agy"* && $status_out == *"session:  conv-123"* ]] ||
@@ -110,19 +110,19 @@ runtime_dir="$test_tmp/runtime"
 mkdir -p "$runtime_dir"
 mkfifo "$runtime_dir/uwsm-app-daemon-in" "$runtime_dir/uwsm-app-daemon-out"
 env -u CLAUDE_CONFIG_DIR -u CODEX_HOME -u GROK_HOME \
-  -u OMARCHY_AGENT_CLAUDE_HOME -u OMARCHY_AGENT_CODEX_HOME -u OMARCHY_AGENT_GROK_HOME \
+  -u FRISTAD_AGENT_CLAUDE_HOME -u FRISTAD_AGENT_CODEX_HOME -u FRISTAD_AGENT_GROK_HOME \
   INVOCATION_ID="test-systemd-invocation" \
   XDG_RUNTIME_DIR="$runtime_dir" \
   HOME="$test_home" \
   XDG_CONFIG_HOME="$test_home/.config" \
   XDG_STATE_HOME="$test_home/.local/state" \
-  OMARCHY_PATH="$ROOT" \
+  FRISTAD_PATH="$ROOT" \
   PATH="$mock_bin:$ROOT/bin:$PATH" \
-  OMARCHY_TEST_SYSTEMCTL_LOG="$systemctl_log" \
-  OMARCHY_TEST_TUI_LOG="$tui_log" \
-  OMARCHY_TEST_NOTIFY_LOG="$notify_log" \
-  OMARCHY_TEST_NM_ONLINE_LOG="$nm_online_log" \
-  "$ROOT/bin/omarchy-agent-resume" run
+  FRISTAD_TEST_SYSTEMCTL_LOG="$systemctl_log" \
+  FRISTAD_TEST_TUI_LOG="$tui_log" \
+  FRISTAD_TEST_NOTIFY_LOG="$notify_log" \
+  FRISTAD_TEST_NM_ONLINE_LOG="$nm_online_log" \
+  "$ROOT/bin/fristad-agent-resume" run
 ! run_resume --active || fail "one-shot resume auto-disarms after run"
 [[ ! -e $state_file && ! -L $wants_link ]] || fail "state and wants symlink are removed after run"
 [[ -f $unit_file ]] || fail "unit definition stays available for reloads during resume"
@@ -130,31 +130,31 @@ env -u CLAUDE_CONFIG_DIR -u CODEX_HOME -u GROK_HOME \
 grep -qxF -- "-q -t 30" "$nm_online_log" || fail "run waits for network via nm-online under systemd" "$(cat "$nm_online_log" 2>/dev/null || true)"
 tui_out=$(cat "$tui_log")
 [[ $tui_out == *"PWD=$work_dir"* ]] || fail "run switches to saved working directory" "$tui_out"
-[[ $tui_out == *"ARGS=--app-id=org.omarchy.agent --title=◆\\ Antigravity agy --dangerously-skip-permissions --conversation conv-123 --prompt-interactive Check\\ boot\\ logs "* ]] ||
+[[ $tui_out == *"ARGS=--app-id=org.fristad.agent --title=◆\\ Antigravity agy --dangerously-skip-permissions --conversation conv-123 --prompt-interactive Check\\ boot\\ logs "* ]] ||
   fail "run launches agy with exact conversation ID and prompt" "$tui_out"
 pass "agy resume disarms without daemon-reload, waits for network under systemd, and launches in saved dir"
 
-# Claude preserves explicit CLAUDE_CONFIG_DIR through omarchy-agent for uwsm launch
+# Claude preserves explicit CLAUDE_CONFIG_DIR through fristad-agent for uwsm launch
 rm -f "$tui_log"
 HOME="$test_home" XDG_CONFIG_HOME="$test_home/.config" XDG_STATE_HOME="$test_home/.local/state" \
-  OMARCHY_PATH="$ROOT" PATH="$mock_bin:$ROOT/bin:$PATH" \
-  OMARCHY_TEST_SYSTEMCTL_LOG="$systemctl_log" OMARCHY_TEST_TUI_LOG="$tui_log" \
-  OMARCHY_TEST_NOTIFY_LOG="$notify_log" \
+  FRISTAD_PATH="$ROOT" PATH="$mock_bin:$ROOT/bin:$PATH" \
+  FRISTAD_TEST_SYSTEMCTL_LOG="$systemctl_log" FRISTAD_TEST_TUI_LOG="$tui_log" \
+  FRISTAD_TEST_NOTIFY_LOG="$notify_log" \
   CLAUDE_CONFIG_DIR="$test_home/.claude-work" \
-  "$ROOT/bin/omarchy-agent-resume" set --agent claude --session sess-456 --dir "$work_dir" --prompt "Inspect crash" >/dev/null
+  "$ROOT/bin/fristad-agent-resume" set --agent claude --session sess-456 --dir "$work_dir" --prompt "Inspect crash" >/dev/null
 run_resume run
 ! run_resume --active || fail "claude resume auto-disarms after run"
 tui_out=$(cat "$tui_log")
-[[ $tui_out == *"ARGS=--app-id=org.omarchy.agent env -u CLAUDE_CONFIG_DIR OMARCHY_AGENT_CLAUDE_HOME=$test_home/.claude-work CLAUDE_CONFIG_DIR=$test_home/.claude-work claude --permission-mode auto --resume sess-456 -- Inspect\\ crash "* ]] ||
+[[ $tui_out == *"ARGS=--app-id=org.fristad.agent env -u CLAUDE_CONFIG_DIR FRISTAD_AGENT_CLAUDE_HOME=$test_home/.claude-work CLAUDE_CONFIG_DIR=$test_home/.claude-work claude --permission-mode auto --resume sess-456 -- Inspect\\ crash "* ]] ||
   fail "claude resume carries CLAUDE_CONFIG_DIR and pin and passes --resume" "$tui_out"
 pass "claude resume preserves account home and pin through uwsm launch"
 
 # Main account (empty home) is preserved even if active account changes before login
 rm -f "$tui_log"
-OMARCHY_TEST_ACCOUNT_HOME="" run_resume set --agent codex --continue --dir "$work_dir" --prompt "Resume Main" >/dev/null
-OMARCHY_TEST_ACCOUNT_HOME="$test_home/.codex-work" run_resume run
+FRISTAD_TEST_ACCOUNT_HOME="" run_resume set --agent codex --continue --dir "$work_dir" --prompt "Resume Main" >/dev/null
+FRISTAD_TEST_ACCOUNT_HOME="$test_home/.codex-work" run_resume run
 tui_out=$(cat "$tui_log")
-[[ $tui_out == *"ARGS=--app-id=org.omarchy.agent env -u CODEX_HOME OMARCHY_AGENT_CODEX_HOME= codex --approve-for-me resume --last -- Resume\\ Main "* ]] ||
+[[ $tui_out == *"ARGS=--app-id=org.fristad.agent env -u CODEX_HOME FRISTAD_AGENT_CODEX_HOME= codex --approve-for-me resume --last -- Resume\\ Main "* ]] ||
   fail "codex Main account stays pinned even after switching active account" "$tui_out"
 pass "Main account is preserved across account switches before login"
 
@@ -193,27 +193,27 @@ pass "codex --continue passes multi-line --prompt-file and off is idempotent"
 rm -f "$tui_log"
 run_resume set --agent pi --session pi-1 --dir "$work_dir" --prompt "Check GPU" >/dev/null
 run_resume run
-[[ $(cat "$tui_log") == *"ARGS=--app-id=org.omarchy.agent pi --session pi-1 Check\\ GPU "* ]] ||
+[[ $(cat "$tui_log") == *"ARGS=--app-id=org.fristad.agent pi --session pi-1 Check\\ GPU "* ]] ||
   fail "pi resume passes --session and prompt" "$(cat "$tui_log")"
 
 rm -f "$tui_log"
 run_resume set --agent opencode --continue --dir "$work_dir" --prompt "Check logs" >/dev/null
 run_resume run
-[[ $(cat "$tui_log") == *"ARGS=--app-id=org.omarchy.agent opencode --auto --continue --prompt Check\\ logs "* ]] ||
+[[ $(cat "$tui_log") == *"ARGS=--app-id=org.fristad.agent opencode --auto --continue --prompt Check\\ logs "* ]] ||
   fail "opencode --continue passes --continue and --prompt" "$(cat "$tui_log")"
 
 rm -f "$tui_log"
 run_resume set --agent kilo --session kl-1 --dir "$work_dir" --prompt "-leading-dash" >/dev/null
 run_resume run
-[[ $(cat "$tui_log") == *"ARGS=--app-id=org.omarchy.agent kilo --auto --session kl-1 --prompt=-leading-dash "* ]] ||
+[[ $(cat "$tui_log") == *"ARGS=--app-id=org.fristad.agent kilo --auto --session kl-1 --prompt=-leading-dash "* ]] ||
   fail "kilo resume passes --session and bound --prompt=" "$(cat "$tui_log")"
 
 rm -f "$tui_log"
 run_resume set --agent hermes --dir "$work_dir" --prompt "Verify audio" >/dev/null
 run_resume run
-[[ $(cat "$tui_log") == *"ARGS=--app-id=org.omarchy.agent env -u HERMES_SESSION_SOURCE hermes chat --yolo --tui --query=Verify\\ audio "* ]] ||
-  fail "hermes opens fresh session through omarchy-agent" "$(cat "$tui_log")"
-pass "pi, opencode, kilo, and hermes launch with exact flags through omarchy-agent"
+[[ $(cat "$tui_log") == *"ARGS=--app-id=org.fristad.agent env -u HERMES_SESSION_SOURCE hermes chat --yolo --tui --query=Verify\\ audio "* ]] ||
+  fail "hermes opens fresh session through fristad-agent" "$(cat "$tui_log")"
+pass "pi, opencode, kilo, and hermes launch with exact flags through fristad-agent"
 
 # Validation rejects bad agent/flags and preserves earlier arming if systemctl enable fails
 ! run_resume set --agent cluade --prompt "bad" 2>/dev/null || fail "rejects unknown agent name at set time"
@@ -222,10 +222,10 @@ pass "pi, opencode, kilo, and hermes launch with exact flags through omarchy-age
 ! run_resume set --agent hermes --session s1 --prompt "bad" 2>/dev/null || fail "rejects --session for unsupported harness"
 
 run_resume set --agent agy --session keep-me --dir "$work_dir" --prompt "Keep this" >/dev/null
-! OMARCHY_TEST_SYSTEMCTL_FAIL=true run_resume set --agent claude --prompt "fail" 2>/dev/null || fail "fails when systemctl enable fails"
+! FRISTAD_TEST_SYSTEMCTL_FAIL=true run_resume set --agent claude --prompt "fail" 2>/dev/null || fail "fails when systemctl enable fails"
 run_resume --active || fail "previous arming survives failed re-arm"
 [[ $(jq -r '.session' "$state_file") == "keep-me" ]] || fail "previous state is untouched on failed re-arm"
 run_resume off >/dev/null
-! OMARCHY_TEST_SYSTEMCTL_FAIL=true run_resume set --agent agy --prompt "fail" 2>/dev/null || fail "fails when initial systemctl enable fails"
+! FRISTAD_TEST_SYSTEMCTL_FAIL=true run_resume set --agent agy --prompt "fail" 2>/dev/null || fail "fails when initial systemctl enable fails"
 [[ ! -e $state_file && ! -e $unit_file ]] || fail "cleans up unit if initial systemctl enable fails"
 pass "validates agent and flags at set time and preserves prior state on systemctl failure"

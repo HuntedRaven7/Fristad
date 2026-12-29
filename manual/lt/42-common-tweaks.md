@@ -1,8 +1,8 @@
 # Dažni patobulinimai
 
-Tai dažniausių „Omarchy“ sąrankos pritaikymų rinkinys. Žinokite, kad kartais sistemos atnaujinimams gali prireikti atkurti tam tikrų konfigūracijų pradinę būseną. Jei taip nutiks, jūsų pakeitimai nedings, bet bus perkelti į `.bak.<timestamp>` failą šalia originalo.
+Tai dažniausių „Fristad“ sąrankos pritaikymų rinkinys. Žinokite, kad kartais sistemos atnaujinimams gali prireikti atkurti tam tikrų konfigūracijų pradinę būseną. Jei taip nutiks, jūsų pakeitimai nedings, bet bus perkelti į `.bak.<timestamp>` failą šalia originalo.
 
-Jei ką nors sugadinsite, atskiras konfigūracijas į pradinę sąranką galite atkurti per _Update > Config_ „Omarchy“ meniu. Jei _tikrai_ viską sugadinsite, visas konfigūracijas galite iš naujo nustatyti su `omarchy reinstall configs` arba iš naujo įdiegti kiekvieną numatytąjį paketą ir konfigūraciją su `omarchy reinstall`.
+Jei ką nors sugadinsite, atskiras konfigūracijas į pradinę sąranką galite atkurti per _Update > Config_ „Fristad“ meniu. Jei _tikrai_ viską sugadinsite, visas konfigūracijas galite iš naujo nustatyti su `fristad reinstall configs` arba iš naujo įdiegti kiekvieną numatytąjį paketą ir konfigūraciją su `fristad reinstall`.
 
 ### Visada rodyti visas dėklo piktogramas
 
@@ -10,7 +10,7 @@ Pagal numatytuosius nustatymus dėklo piktogramos, pavyzdžiui, Dropbox, 1passwo
 
 ### Užapvalinti langų kampai
 
-Numatytasis „Omarchy“ dizainas yra su stačiais kampais, bet jei norite jį šiek tiek sušvelninti, „Omarchy“ meniu pasirinkite _Appearance > Windows > Window Corners > Rounded Corners_ arba paleiskite `omarchy hyprland corners rounded`. _Theme Corners_ grąžina tai, ką naudoja tema. Norėdami pasirinkti savo spindulį, likite ties _Theme Corners_ (`omarchy hyprland corners theme`), nes Rounded ir Sharp įkeliami po jūsų konfigūracijos ir ją perrašo, ir atkomentuokite užapvalinimą faile `~/.config/hypr/looknfeel.lua`:
+Numatytasis „Fristad“ dizainas yra su stačiais kampais, bet jei norite jį šiek tiek sušvelninti, „Fristad“ meniu pasirinkite _Appearance > Windows > Window Corners > Rounded Corners_ arba paleiskite `fristad hyprland corners rounded`. _Theme Corners_ grąžina tai, ką naudoja tema. Norėdami pasirinkti savo spindulį, likite ties _Theme Corners_ (`fristad hyprland corners theme`), nes Rounded ir Sharp įkeliami po jūsų konfigūracijos ir ją perrašo, ir atkomentuokite užapvalinimą faile `~/.config/hypr/looknfeel.lua`:
 
 ```
 hl.config({

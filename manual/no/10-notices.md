@@ -10,7 +10,7 @@ Kortene tilbyr det de bærer med seg: _Kopier kode_ for verifiseringskoder (hold
 
 `Super + ,` avviser det nyeste varselet, eller åpner det det peker til når det tilbyr det, `Super + Alt + ,` avviser bare det siste, `Super + Shift + ,` avviser dem alle, og `Super + Shift + Alt + ,` åpner historikken. For å bruke dem uten mus, trykk `Super + Ctrl + ,`. Det nyeste varselet velges og knappene nummereres: trykk et tall for å bruke en, `Enter` for å klikke på varselet, `↑` og `↓` for å flytte mellom varsler, `Delete` for å avvise ett, og `Esc` for å gi tastaturet tilbake. Det slipper også taket på egen hånd etter noen sekunders inaktivitet.
 
-Å dempe varsler holder dem tilbake, unntatt Omarchys egne bekreftelser, nødvarsler og verifiseringskoder, som du ba om for et øyeblikk siden. Sett de siste få tilbake på skjermen, holdt tilbake eller ikke, med `Super + Shift + Alt + ,`. Historikken oppbevares i én dag.
+Å dempe varsler holder dem tilbake, unntatt Fristads egne bekreftelser, nødvarsler og verifiseringskoder, som du ba om for et øyeblikk siden. Sett de siste få tilbake på skjermen, holdt tilbake eller ikke, med `Super + Shift + Alt + ,`. Historikken oppbevares i én dag.
 
 ## Snarveisvarsler
 
@@ -26,9 +26,9 @@ Kortene tilbyr det de bærer med seg: _Kopier kode_ for verifiseringskoder (hold
 
  ![notice-weather](images/notice-weather.webp)
 
-Plasseringen oppdages fra IP-adressen din, som vanligvis er nær nok, men ikke alltid. Du kan presisere den med `omarchy weather location --set Malibu`, eller være nøyaktig ved å legge til koordinater: `omarchy weather location --set Malibu 34.0259,-118.7798`. Kjør `omarchy weather location` alene for å se hvor den tror du er, og `--clear` for å gå tilbake til automatisk oppdagelse.
+Plasseringen oppdages fra IP-adressen din, som vanligvis er nær nok, men ikke alltid. Du kan presisere den med `fristad weather location --set Malibu`, eller være nøyaktig ved å legge til koordinater: `fristad weather location --set Malibu 34.0259,-118.7798`. Kjør `fristad weather location` alene for å se hvor den tror du er, og `--clear` for å gå tilbake til automatisk oppdagelse.
 
-Enheter følger landet til det festede stedet når ett er lagret, og å velge et søkeforslag lagrer landet for deg. Fra CLI, oppgi en tobokstavskode: `omarchy weather location --set Melbourne -37.8136,144.9631 --country AU` beholder Melbourne i °C på en `en_US`-økt selv når wttr.in er utilgjengelig. Uten et lagret land følger enheter landet som wttr.in rapporterer, deretter øktens locale.
+Enheter følger landet til det festede stedet når ett er lagret, og å velge et søkeforslag lagrer landet for deg. Fra CLI, oppgi en tobokstavskode: `fristad weather location --set Melbourne -37.8136,144.9631 --country AU` beholder Melbourne i °C på en `en_US`-økt selv når wttr.in er utilgjengelig. Uten et lagret land følger enheter landet som wttr.in rapporterer, deretter øktens locale.
 
 ### Batteri
 

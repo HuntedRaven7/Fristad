@@ -1,14 +1,14 @@
 # Üst Bar
 
-Ekranınızın üstü boyunca uzanan şerit Omarchy barıdır. Bu, sonradan eklenmiş bir durum çubuğu değil, Omarchy kabuğunun bir parçasıdır; menüyü, bildirimleri, OSD açılır pencerelerini ve kilit ekranını da çizen, uzun ömürlü tek Quickshell sürecidir. Bu yüzden her şeyle kusursuz biçimde temalanır ve bir panel, yeni bir uygulama başlatmak yerine anında açılır.
+Ekranınızın üstü boyunca uzanan şerit Fristad barıdır. Bu, sonradan eklenmiş bir durum çubuğu değil, Fristad kabuğunun bir parçasıdır; menüyü, bildirimleri, OSD açılır pencerelerini ve kilit ekranını da çizen, uzun ömürlü tek Quickshell sürecidir. Bu yüzden her şeyle kusursuz biçimde temalanır ve bir panel, yeni bir uygulama başlatmak yerine anında açılır.
 
 Aynı zamanda masaüstünün her zaman ekranda olan tek parçasıdır, bu yüzden bütün o küçük simgelerin ne işe yaradığını bilmeye değer.
 
 ## Varsayılan olarak üzerinde neler var
 
-Barın üç bölümü vardır. Sol tarafta Omarchy logosu (menü başlatıcısı) ve çalışma alanı göstergeleri bulunur. Merkezde durum göstergelerini, saati, Elsewhen'i (bir dünya saati), hava durumunu ve bir Omarchy güncelleme rozetini alırsınız. Sağda: sistem tepsisi, klavye düzeni (birden fazla düzen veya giriş yöntemi yapılandırıldığında), ajanlar, bluetooth, ağ, ses, ekran ve güç.
+Barın üç bölümü vardır. Sol tarafta Fristad logosu (menü başlatıcısı) ve çalışma alanı göstergeleri bulunur. Merkezde durum göstergelerini, saati, Elsewhen'i (bir dünya saati), hava durumunu ve bir Fristad güncelleme rozetini alırsınız. Sağda: sistem tepsisi, klavye düzeni (birden fazla düzen veya giriş yöntemi yapılandırıldığında), ajanlar, bluetooth, ağ, ses, ekran ve güç.
 
-Bunlardan birkaçı yalnızca söyleyecek bir şeyi olduğunda görünür. Klavye düzeni yalnızca birden fazla düzen veya giriş yöntemi yapılandırdıysanız görünür. Güncelleme rozeti yalnızca bekleyen bir Omarchy güncellemesi olduğunda görünür.
+Bunlardan birkaçı yalnızca söyleyecek bir şeyi olduğunda görünür. Klavye düzeni yalnızca birden fazla düzen veya giriş yöntemi yapılandırdıysanız görünür. Güncelleme rozeti yalnızca bekleyen bir Fristad güncellemesi olduğunda görünür.
 
 ## Etrafta tıklamak
 
@@ -16,7 +16,7 @@ Neredeyse her widget sol, sağ ve orta tıklamada bir şey yapar ve birkaçı ka
 
 | Widget | Sol | Sağ | Orta / kaydırma |
 | --- | --- | --- | --- |
-| Menü | Omarchy menüsü | Yeni terminal | — |
+| Menü | Fristad menüsü | Yeni terminal | — |
 | Çalışma Alanları | Bu monitörde o çalışma alanına odaklan | — | Kaydırma: sonraki/önceki çalışma alanı |
 | Saat | Takvim açılır penceresi | Etiket biçimini döngüyle değiştir | Orta: saat dilimi seçici |
 | Dünya saati | Dünya saati paneli | Yenile | Orta: yenile |
@@ -30,7 +30,7 @@ Neredeyse her widget sol, sağ ve orta tıklamada bir şey yapar ve birkaçı ka
 | Medya | Oynat/duraklat | Kapak resmi açılır penceresi | Orta: sonraki · kaydırma: önceki/sonraki |
 | Ajanlar | Ajanlar paneli | Ajanınızı başlatın | Orta: kullanımı yenile |
 | Tepsi | Çekmeceyi göstermek için üzerine gelin | Yönetmek için chevron simgesine sağ tıklayın | — |
-| Omarchy güncellemesi | Güncellemeyi çalıştırın | — | — |
+| Fristad güncellemesi | Güncellemeyi çalıştırın | — | — |
 
 Bu tablodaki her şey kutudan çıktığı haliyle barınızda değildir. Medya widget'ı (kayan bir parça ve sanatçı bilgisiyle MPRIS şimdi çalıyor) ve mikrofon widget'ı, ikisi de yerleşiktir ama varsayılan olarak kapalıdır — isterseniz aşağıda anlatıldığı gibi ekleyin.
 
@@ -68,7 +68,7 @@ Her panel fare kadar klavyeyi de kabul eder: oklar hareket eder, Return etkinle�
 
 İki widget daha, eşleşen servisi **Yükle → Servis** bölümünden yükledikten sonra barda görünür ve ikisini de bilmeye değer çünkü durum bildirmekten fazlasını yaparlar.
 
-**Tailscale** paneli tailnet'e bağlanır ve bağlantısını keser, hesaplar arasında geçiş yapar ve bir çıkış düğümü seçer (kendi makineleriniz ve Mullvad bölgeleri de o listede görünür). Makinelerinize de göz atar — ve biri seçiliyken `s` ona Taildrop üzerinden dosya gönderir, bu da bir dosyayı telefonunuza veya başka bir dizüstü bilgisayara taşımanın en hızlı yoludur. `c` makinenin IP'sini, `n` adını ve `d` tam DNS adını kopyalar. Her makine satırında bir gönder düğmesi de vardır, tıklamayı tercih ederseniz diye. Terminalden aynı şey `omarchy tailscale send <machine> [file...]` komutudur.
+**Tailscale** paneli tailnet'e bağlanır ve bağlantısını keser, hesaplar arasında geçiş yapar ve bir çıkış düğümü seçer (kendi makineleriniz ve Mullvad bölgeleri de o listede görünür). Makinelerinize de göz atar — ve biri seçiliyken `s` ona Taildrop üzerinden dosya gönderir, bu da bir dosyayı telefonunuza veya başka bir dizüstü bilgisayara taşımanın en hızlı yoludur. `c` makinenin IP'sini, `n` adını ve `d` tam DNS adını kopyalar. Her makine satırında bir gönder düğmesi de vardır, tıklamayı tercih ederseniz diye. Terminalden aynı şey `fristad tailscale send <machine> [file...]` komutudur.
 
 **Dropbox** paneli girişi halleder, ne kadar depolama kullandığınızı gösterir ve yakın zamanda eşitlenen dosyaları listeler.
 
@@ -95,19 +95,19 @@ Bir menüden seçmeyi tercih ederseniz **Görünüm → Menü Çubuğu** konumu 
 Aynı şeylerin komutları da vardır, bir [dotfiles](31-dotfiles.md) kurulumu için istediğiniz de budur:
 
 ```bash
-omarchy bar position bottom
-omarchy bar background glassy  # opaque, glassy, none, or cycle
-omarchy bar move omarchy.weather --section centerBegin --index 0
-omarchy bar move omarchy.bluetooth --section tray  # into the tray's drawer
-omarchy bar set omarchy.clock format "HH:mm"
-omarchy bar defaults          # back to the shipped layout
+fristad bar position bottom
+fristad bar background glassy  # opaque, glassy, none, or cycle
+fristad bar move fristad.weather --section centerBegin --index 0
+fristad bar move fristad.bluetooth --section tray  # into the tray's drawer
+fristad bar set fristad.clock format "HH:mm"
+fristad bar defaults          # back to the shipped layout
 ```
 
-Bir widget'ı tamamen eklemek veya kaldırmak için eklenti komutlarını kullanın. `omarchy plugin list` kabuğun bildiği her widget'ı kimliğiyle yazdırır ve ardından:
+Bir widget'ı tamamen eklemek veya kaldırmak için eklenti komutlarını kullanın. `fristad plugin list` kabuğun bildiği her widget'ı kimliğiyle yazdırır ve ardından:
 
 ```bash
-omarchy plugin enable omarchy.media --section centerEnd
-omarchy plugin disable omarchy.weather
+fristad plugin enable fristad.media --section centerEnd
+fristad plugin disable fristad.weather
 ```
 
 ## Barı gizlemek
@@ -116,7 +116,7 @@ omarchy plugin disable omarchy.weather
 
 ## Yapılandırma dosyası
 
-Tamamı `~/.config/omarchy/shell.json` içinde, `bar` anahtarı altında saklanır. İşte kırpılmış bir sürümü:
+Tamamı `~/.config/fristad/shell.json` içinde, `bar` anahtarı altında saklanır. İşte kırpılmış bir sürümü:
 
 ```json
 {
@@ -125,20 +125,20 @@ Tamamı `~/.config/omarchy/shell.json` içinde, `bar` anahtarı altında saklan�
     "position": "top",
     "background": "none",
     "layout": {
-      "left": [{ "id": "omarchy.menu" }, { "id": "omarchy.workspaces" }],
-      "centerBegin": [{ "id": "omarchy.indicators" }],
-      "center": [{ "id": "omarchy.clock", "format": "HH:mm" }],
-      "centerEnd": [{ "id": "omarchy.weather" }],
-      "right": [{ "id": "omarchy.audio" }, { "id": "omarchy.power" }]
+      "left": [{ "id": "fristad.menu" }, { "id": "fristad.workspaces" }],
+      "centerBegin": [{ "id": "fristad.indicators" }],
+      "center": [{ "id": "fristad.clock", "format": "HH:mm" }],
+      "centerEnd": [{ "id": "fristad.weather" }],
+      "right": [{ "id": "fristad.audio" }, { "id": "fristad.power" }]
     }
   }
 }
 ```
 
-Her widget beş düzen dizisinden birindeki bir girdidir ve ayarları o girdinin üzerinde satır içinde bulunur — ayrı bir ayar dosyası ve `config` alt nesnesi yoktur. Saatin `format`, `formatAlt` (sağ tıklamanın döngüyle geçtiği) ve `verticalFormat` değerlerinin hepsi tam orada, `{ "id": "omarchy.clock" }` üzerinde yaşar.
+Her widget beş düzen dizisinden birindeki bir girdidir ve ayarları o girdinin üzerinde satır içinde bulunur — ayrı bir ayar dosyası ve `config` alt nesnesi yoktur. Saatin `format`, `formatAlt` (sağ tıklamanın döngüyle geçtiği) ve `verticalFormat` değerlerinin hepsi tam orada, `{ "id": "fristad.clock" }` üzerinde yaşar.
 
 `center` barın ortasındaki kutudur: içindeki her şey ekran üzerinde tek grup olarak ortalanır. `centerBegin` ve `centerEnd` kutunun iki yanından sarkar, saat hava durumu ve güncelleme rozeti gelip giderken bile böylece tam merkezde kalır. `center` içine birden fazla widget koyarsanız birlikte ortalanırlar; boş bırakırsanız `centerBegin` ve `centerEnd` barın ortasında buluşur.
 
-İçselleştirmeye değer bir kural: **kendi `shell.json` dosyanız olduğunda artık ölçüt odur**. Herhangi bir şeyi özelleştirene kadar kabuk Omarchy'nin varsayılan dosyasını okur. Bir widget'ı sürüklediğiniz, `omarchy bar` çalıştırdığınız veya dosyayı kendiniz düzenlediğiniz anda sahibi siz olursunuz — derin birleştirme yoktur, bu yüzden gelecek Omarchy sürümlerindeki yeni varsayılan widget'lar barınızda otomatik olarak görünmez. Temiz bir sayfa istediğinizde `omarchy bar defaults` gönderilen düzeni geri koyar.
+İçselleştirmeye değer bir kural: **kendi `shell.json` dosyanız olduğunda artık ölçüt odur**. Herhangi bir şeyi özelleştirene kadar kabuk Fristad'nin varsayılan dosyasını okur. Bir widget'ı sürüklediğiniz, `fristad bar` çalıştırdığınız veya dosyayı kendiniz düzenlediğiniz anda sahibi siz olursunuz — derin birleştirme yoktur, bu yüzden gelecek Fristad sürümlerindeki yeni varsayılan widget'lar barınızda otomatik olarak görünmez. Temiz bir sayfa istediğinizde `fristad bar defaults` gönderilen düzeni geri koyar.
 
 Aynı dosya `bar` anahtarının dışında, üst düzeyde boşta kalma zamanlamalarınızı da tutar: `idle.screensaver` ve `idle.lock`, ikisi de boşta kaldığınızdan bu yana saniye cinsindendir. Böylece varsayılan ekran koruyucu 150 saniyede ve kilit 300 saniyede devreye girer.
