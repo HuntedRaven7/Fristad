@@ -2,16 +2,15 @@
 
 # omarchy:summary=Configure the bar and its widget layout
 # omarchy:group=bar
-# omarchy:subcommand=use <id> — Use a bar option as the active bar
-# omarchy:subcommand=reset — Return to the built-in Omarchy bar
 # omarchy:subcommand=defaults — Restore the default bar and service widgets
 # omarchy:subcommand=position [top|bottom|left|right] — Set the bar position, or print it when given none
 # omarchy:subcommand=background [opaque|glassy|none|cycle] — Set the bar background, or print it when given none
 # omarchy:subcommand=put <id> [placement] — Put a widget on the bar, leaving one already there where it is
 # omarchy:subcommand=move <id> [placement] — Move a widget within or between sections
+# omarchy:subcommand=remove <id> — Remove a widget from the bar
 # omarchy:subcommand=set <id> <key> <value> [--json] [placement] — Set a per-widget option
 # omarchy:subcommand=get <id> <key> — Print a per-widget option
-# omarchy:examples=omarchy bar use local.neon-bar | omarchy bar put omarchy.keyboard-layout --after omarchy.clock | omarchy bar move omarchy.weather --section centerBegin --index 0 | omarchy bar set omarchy.clock format HH:mm
+# omarchy:examples=omarchy bar put omarchy.keyboard-layout --after omarchy.clock | omarchy bar move omarchy.weather --section centerBegin --index 0 | omarchy bar set omarchy.clock format HH:mm
 
 set -euo pipefail
 
@@ -21,8 +20,6 @@ usage() {
   cat <<USAGE
 Usage: omarchy bar <command> [args...]
 
-  use <id>                             Use a bar option as the active bar
-  reset                                Return to the built-in Omarchy bar
   defaults                             Restore the default bar and service widgets
   position [top|bottom|left|right]     Bar position; prints the current one
                                        when given none
@@ -34,6 +31,7 @@ Usage: omarchy bar <command> [args...]
   put <id> [placement]                 Put a widget on the bar, leaving one
                                        that is already there where it is
   move <id> [placement]                Move a widget within or between sections
+  remove <id>                          Remove a widget from the bar
   set <id> <key> <value> [--json] [placement]
                                        Set a per-widget option
   get <id> <key>                       Print a per-widget option
@@ -51,15 +49,12 @@ Placement:
 The center section is the box in the middle of the bar: its widgets are
 centered as one group. centerBegin and centerEnd hang off the box's two edges.
 
-Enable and disable widgets with 'omarchy plugin enable' and
-'omarchy plugin disable'.
-
-'put' places a widget the way 'plugin enable' does, but leaves one that is
-already on the bar where it is, and falls back to the widget's usual spot when
---before / --after names a widget the bar does not carry.
+Widgets are built into the shell; add, move or remove them with 'put', 'move',
+and 'remove'. 'put' leaves a widget that is already on the bar where it is and
+falls back to the widget's usual spot when --before / --after names a widget the
+bar does not carry.
 
 Examples:
-  omarchy bar use local.neon-bar
   omarchy bar put omarchy.keyboard-layout --after omarchy.clock
   omarchy bar move omarchy.media left
   omarchy bar move omarchy.weather --section centerBegin --index 0
@@ -68,12 +63,6 @@ USAGE
 }
 
 # ------------------------------------------------------------------ validation
-
-bar_option_exists() {
-  omarchy-plugin-catalog | jq -e --arg id "$1" '
-    any(.[]; (.kinds | index("bar")) and .barPath != null and .id == $id)
-  ' >/dev/null
-}
 
 validate_section() {
   [[ $1 =~ ^(left|centerBegin|center|centerEnd|tray|right)$ ]] ||
@@ -158,23 +147,6 @@ placement_json() {
 }
 
 # -------------------------------------------------------------------- commands
-
-cmd_use() {
-  local plugin="${1:-}"
-  [[ -n $plugin ]] || fail "bar option id is required"
-  (( $# == 1 )) || fail "use takes a single bar option id"
-  if [[ $plugin == "default" || $plugin == "built-in" ]]; then
-    plugin="omarchy.bar"
-  fi
-  bar_option_exists "$plugin" || fail "$plugin is not a known bar option; run 'omarchy plugin list'"
-
-  if [[ $plugin == "omarchy.bar" ]]; then
-    commit "$NORMALIZE | del(.bar.id)"
-  else
-    commit "$NORMALIZE | .bar.id = \$plugin" --arg plugin "$plugin"
-  fi
-  echo "Using $plugin as the active bar"
-}
 
 cmd_defaults() {
   (( $# == 0 )) || fail "defaults does not take arguments"
@@ -298,17 +270,14 @@ sync_glass() {
   omarchy-restart-hyprctl
 }
 
+# Default placement for the built-in widgets that do not use centerEnd.
+# Mirrors widgetMetadata in shell/services/ShellComponents.qml.
 bar_widget_default_section() {
-  local catalog
-  catalog=$(omarchy-plugin-catalog 2>/dev/null) || {
-    echo "centerEnd"
-    return 0
-  }
-  # A manifest's center means beside the clock, which is centerEnd.
-  jq -r --arg id "$1" '
-    map(select(.id == $id))[0].barWidget.defaultSection // "centerEnd"
-    | if IN("left", "centerBegin", "centerEnd", "tray", "right") then . else "centerEnd" end
-  ' <<<"$catalog"
+  case "$1" in
+    omarchy.active-window) echo "left" ;;
+    omarchy.keyboard-layout|omarchy.camera|omarchy.dropbox|omarchy.elsewhen|omarchy.mv7plus|omarchy.tailscale) echo "right" ;;
+    *) echo "centerEnd" ;;
+  esac
 }
 
 # Asks the shell to place a widget, waiting out one still coming up. Answers 0
@@ -395,7 +364,7 @@ cmd_put() {
     ask_to_put "$id" "$(placement_json)" || return 0
   fi
 
-  [[ $PUT_RESULT != "unknown" ]] || fail "$id is not a known widget; run 'omarchy plugin list'"
+  [[ $PUT_RESULT != "unknown" ]] || fail "$id is not a known bar widget"
   [[ $PUT_RESULT == "ok" ]] || fail "$PUT_RESULT"
   # Says nothing about whether it had to be placed: a widget already on the bar
   # is left where it is, and both outcomes are the same answer to the caller.
@@ -463,6 +432,17 @@ cmd_set() {
   echo "Set $key on $id"
 }
 
+cmd_remove() {
+  local id="${1:-}"
+  [[ -n $id ]] || fail "remove requires a widget id"
+  (( $# == 1 )) || fail "remove takes a single widget id"
+
+  local result
+  result=$(omarchy-shell shell removeBarWidget "$id")
+  [[ $result == "ok" ]] || fail "$result"
+  echo "Removed $id"
+}
+
 # Prints the option from the first instance of the widget on the bar, raw for a
 # string and as JSON otherwise, and fails when no instance sets it.
 cmd_get() {
@@ -513,6 +493,9 @@ case "$command" in
     ;;
   move)
     cmd_move "$@"
+    ;;
+  remove)
+    cmd_remove "$@"
     ;;
   set)
     cmd_set "$@"

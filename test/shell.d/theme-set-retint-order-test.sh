@@ -70,7 +70,7 @@ chmod +x "$commands/retint" "$commands/noop"
 for command in "$ROOT"/bin/omarchy-restart-* "$ROOT"/bin/omarchy-theme-set-* omarchy-hook omarchy-theme-bg-cache; do
   ln -sf retint "$commands/${command##*/}"
 done
-for command in omarchy-theme-set-templates omarchy-theme-set-herdr-machines; do
+for command in omarchy-theme-set-templates; do
   ln -sf noop "$commands/$command"
 done
 cat >"$commands/omarchy-notification-send" <<'STUB'

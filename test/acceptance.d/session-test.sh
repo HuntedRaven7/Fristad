@@ -12,16 +12,11 @@ pass "compositor reports a monitor"
 # The Omarchy shell is running and responsive
 wait_until "omarchy-shell responds to ping" 60 omarchy-shell shell ping
 
-# Core shell plugins are loaded
-plugins=$(omarchy-shell shell listPlugins)
-for plugin in \
-  omarchy.audio omarchy.background omarchy.bar omarchy.bluetooth \
-  omarchy.clipboard omarchy.emojis omarchy.menu \
-  omarchy.monitor omarchy.network omarchy.notifications omarchy.power \
-  omarchy.reminders omarchy.weather; do
-  [[ $plugins == *"$plugin"* ]] || fail "shell plugin is loaded: $plugin" "loaded plugins: $plugins"
-  pass "shell plugin is loaded: $plugin"
-done
+# The shell answers config IPC with the built-in bar layout
+config=$(omarchy-shell shell listShellConfig)
+jq -e '.bar.layout | type == "object"' <<<"$config" >/dev/null ||
+  fail "shell reports its bar layout" "config: $config"
+pass "shell reports its bar layout"
 
 # The bar and background are actually on screen
 wait_until "bar layer is on screen" 30 layer_on_screen "omarchy-bar"

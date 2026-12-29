@@ -18,7 +18,6 @@ Aim for a video between five and seven seconds long that opens on its scene setu
 
 A still can also have a loop under the same name in `backgrounds/loops/`, such as `backgrounds/loops/0-winding-road.mp4`. OWE plays it in the still's place, after the still's intro if it has one, and goes back to the still when animations are turned off or the machine runs on battery, since decoding a loop costs a laptop several watts. It resumes on AC power. The background link keeps naming the still, so the background picker, cycling, theme memory and the lock screen only ever see stills. A loop's first frame is its still and its last frame leads straight back into it, so it repeats without a jump. Keep the motion small and steady through the whole clip, since easing in or out at the ends reads as the picture starting and stopping. Keep a loop to twenty seconds or less, so its file stays small. Encode it as H.264 at no more than the still's size, with one keyframe per loop, no B-frames, and colour tags matching the matrix it was encoded with, so its first frame matches the still on screen. The built-in themes' loops live in [omacom/omarchy-themes-loops](https://github.com/omacom/omarchy-themes-loops), not in this repository, and ship as the `omarchy-themes-loops` package into these same `backgrounds/loops/` directories.
 
-A built-in theme can be limited to the machines it was made for with a `hardware` file listing their top-level device-tree compatible strings, one per line (`omarchy-hw-match-device-tree`); `themes/anduril-bluechip/hardware` holds `anduril,bluechip`. `omarchy-theme-available <name>` answers for one theme; `omarchy-theme-list` and the theme picker (`omarchy-theme-switcher`) leave out a theme made for other hardware, and a theme without the file is offered everywhere. On a machine it does match, that theme is also the one a new user starts on, ahead of the region's (`omarchy-theme-default`, read by `install/user/theme.sh`). The file hides a theme and does not lock it: `omarchy theme set <name>` still applies it anywhere, and a copy in `~/.config/omarchy/themes/` is always listed.
 
 A theme installed from a git repo is held to a much shorter list; see [What an installed theme may not ship](#what-an-installed-theme-may-not-ship).
 
@@ -58,11 +57,11 @@ A theme switch only replaces that file: it never contacts Herdr, touches its `se
 
 The helper holds the theme-switch staging lock while it reads and publishes, so a queued run can't publish an older palette. A palette with unresolved or invalid colors keeps the last good theme and skips without failing the switch.
 
-## What an installed theme may not ship
+## What a theme directory from a repo may not ship
 
 `themes/<name>/` in this repo is Omarchy's own code and is trusted. So is a theme the user wrote by hand in `~/.config/omarchy/themes/<name>/`: it is their machine and their file, and both stage in full.
 
-`omarchy theme install <url>` is different. It clones a stranger's git repo straight into that same directory, so the contents are whatever the theme author pushed. `omarchy-theme-set` tells the two apart the way `omarchy-theme-extras` already does — a `.git` directory means it was cloned, while a plain directory or a symlink to a working copy is the user's own — and from a cloned one it drops only what can run code:
+A theme directory with a `.git` folder came from a repository, so its contents are whatever that author pushed. `omarchy-theme-set` tells the two apart — a `.git` directory means it came from a repo, while a plain directory or a symlink to a working copy is the user's own — and from a repo-sourced one it drops only what can run code:
 
 - any `*.lua` — Hyprland `require`s a theme's `hyprland.lua` and `gum_env.lua` at login, and Neovim loads its `neovim.lua` at startup
 - `alacritty.toml`, `foot.ini`, `ghostty.conf`, `kitty.conf` — each names the program the terminal launches
@@ -74,9 +73,9 @@ A denylist is only right while it is maintained. Adding a template for another t
 
 A theme predating `colors.toml` is not left without a palette: its `alacritty.toml` is read through `omarchy-theme-colors-from-alacritty` into a scratch directory and only the resulting `colors.toml` is staged, so the colors survive and the terminal config does not.
 
-The restriction lives in `omarchy-theme-set` rather than in `omarchy-theme-install` on purpose. Filtering at staging also covers themes installed before the rule existed and files a theme gains later through `omarchy theme update`.
+The restriction lives in `omarchy-theme-set` at staging time so every theme is filtered the same way on every switch.
 
-What this does not cover: a theme distributed as an archive rather than a git repo, extracted into `~/.config/omarchy/themes/` by hand, is indistinguishable from one the user wrote and stages in full. `omarchy theme install` only takes git URLs, so the supported path is always filtered, but the check is a statement about where a theme came from and not a sandbox.
+What this does not cover: a theme extracted into `~/.config/omarchy/themes/` by hand is indistinguishable from one the user wrote and stages in full. The check is a statement about where a theme came from and not a sandbox.
 
 ## `colors.toml`
 

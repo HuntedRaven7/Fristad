@@ -10,7 +10,7 @@ set -e
 # all of this in the background behind one authorization prompt. --terminal,
 # or a session whose shell doesn't answer (SSH, a console), runs it right here.
 # The menu and the first-run invitation start this with no terminal, so with
-# the panel unavailable (its plugin disabled, say) it opens one for itself.
+# the panel unavailable (removed from the bar, say) it opens one for itself.
 if [[ ${1:-} != "--terminal" ]]; then
   if [[ $(omarchy-shell shell summon omarchy.fingerprint 2>/dev/null) == "ok" ]]; then
     exit 0

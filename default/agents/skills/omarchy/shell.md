@@ -56,23 +56,13 @@ omarchy dock unpin folio
 omarchy refresh dock                 # back to the default settings and pinned apps
 ```
 
-## Customizing Built-In Plugins and Widgets
+## Customizing the Shell
 
-To customize a built-in bar widget, never edit `$OMARCHY_PATH/shell/plugins/`.
-Clone it into the user plugin directory instead:
-
-```bash
-omarchy plugin clone omarchy.workspaces
-# Edit ~/.config/omarchy/plugins/<username>.workspaces/; saved changes reload automatically.
-```
-
-Cloning switches the bar to the cloned copy (e.g. `<username>.workspaces`),
-which is yours to edit and survives updates. Follow the omarchy-make-plugin
-skill for the QML you write in it.
-
-Saving a file anywhere under `~/.config/omarchy/plugins/` reloads plugin code
-automatically. If a change somehow fails to apply, force a reload with
-`omarchy-shell shell reloadPlugins`.
+Built-in components live under `$OMARCHY_PATH/shell/plugins/` and are compiled
+into `omarchy-shell`; edit the packaged checkout under your own version control
+rather than cloning a plugin. Arrange widgets with `omarchy bar put`,
+`omarchy bar move`, `omarchy bar remove`, or by editing `~/.config/omarchy/shell.json`.
+A change to the shell code takes effect on `omarchy-restart-shell`.
 
 ## Idle and Lock
 

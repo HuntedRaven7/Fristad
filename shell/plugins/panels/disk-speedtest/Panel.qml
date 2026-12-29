@@ -11,7 +11,6 @@ Item {
   id: root
 
   property var shell: null
-  property var manifest: null
 
   property bool opened: false
   property bool running: false
@@ -47,7 +46,7 @@ Item {
 
   function dismiss() {
     if (shell && typeof shell.hide === "function")
-      shell.hide((manifest && manifest.id) || "omarchy.disk-speedtest")
+      shell.hide("omarchy.disk-speedtest")
     else close()
   }
 

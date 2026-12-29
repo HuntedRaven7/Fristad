@@ -14,7 +14,6 @@ Item {
   id: root
 
   property var shell: null
-  property var manifest: null
 
   readonly property var appLibrary: shell ? shell.appLibrary : null
   readonly property var dockConfig: shell && shell.shellConfig && shell.shellConfig.dock ? shell.shellConfig.dock : ({})

@@ -42,4 +42,4 @@ Renders the Tailscale mark natively as a theme-colored 3×3 dot grid, matching t
 
 ## Add to the bar
 
-This widget ships as first-party plugin `omarchy.tailscale`. Add it with `omarchy plugin enable omarchy.tailscale`, then place it with `omarchy bar move omarchy.tailscale` if desired.
+This widget ships as a built-in component `omarchy.tailscale`. Add it with `omarchy bar put omarchy.tailscale`, then place it with `omarchy bar move omarchy.tailscale` if desired.

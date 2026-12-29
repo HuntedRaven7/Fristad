@@ -113,8 +113,9 @@ omarchy-local-ai
 # on ARM laptops. Back to stock once upstream merges MR !236 and !239.
 omarchy-power-profiles-daemon
 omarchy-screensaver
-omarchy-themes-intros
-omarchy-themes-loops
+# Upstream theme wallpapers, intros and loops are not installed: their
+# individual asset licenses are unverified. Themes without backgrounds get
+# one generated from their palette (omarchy-theme-bg-generate).
 omasnap
 # OWE owns desktop video backgrounds and feeds the lock screen its frames.
 owe

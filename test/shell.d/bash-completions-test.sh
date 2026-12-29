@@ -39,12 +39,10 @@ pass "feature flags still complete their actions"
 re=$(complete_words omarchy re)
 grep -qx reboot <<<"$re" || fail "omarchy re completes the reboot alias" "$re"
 grep -qx restart <<<"$re" || fail "omarchy re still completes restart" "$re"
-# Some commands spell a single route as omarchy:alias=.
-plugin=$(complete_words omarchy plugin "")
-for word in install rm; do
-  grep -qx "$word" <<<"$plugin" || fail "omarchy plugin completes the $word alias" "$plugin"
-done
-pass "alias routes complete like commands"
+# Declared subcommands are offered too.
+bar=$(complete_words omarchy bar "")
+grep -qx remove <<<"$bar" || fail "omarchy bar completes the remove subcommand" "$bar"
+pass "declared subcommands complete like commands"
 
 models=$(complete_words omarchy models "")
 grep -qx "use" <<<"$models" || fail "omarchy models completes declared subcommands" "$models"

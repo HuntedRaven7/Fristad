@@ -13,7 +13,7 @@ set -euo pipefail
 # reach a helper. So constraining those two shapes covers the whole surface.
 #
 # The `::` shape is refused outright, because no helper reachable that way is one
-# a theme or plugin URL has business naming, and `ext::` runs a shell command.
+# a repository URL has business naming, and `ext::` runs a shell command.
 # The `://` shape cannot be refused the same way, since it is also how every
 # legitimate URL arrives -- so it is allowlisted instead. The list is the
 # transports git still connects itself, `git+ssh` and `ssh+git` included: those

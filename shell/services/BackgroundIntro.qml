@@ -18,7 +18,7 @@ Item {
   property bool startupSettled: sessionConsumed
   property bool startupPending: !sessionConsumed
   property bool startupMediaReady: false
-  readonly property bool desktopReady: !host || (!host.pluginReloading && (!host.pluginRegistry || !host.pluginRegistry.scanning) && (!("bar" in host) || !!host.bar))
+  readonly property bool desktopReady: !host || (!("bar" in host) || !!host.bar)
   property bool checked: false
   property string themeToken: ""
   property string transitionToken: ""
@@ -48,10 +48,7 @@ Item {
 
   function finishStartup() {
     if (!cover || !startupSettled) return
-    var registry = host ? host.pluginRegistry : null
-    var backgroundId = registry ? registry.resolveEnabledId("omarchy.background") : ""
-    var disabled = registry && registry.installedPlugins[backgroundId] && !registry.isEnabled(backgroundId)
-    if (!backgroundReady && !disabled) return
+    if (!backgroundReady) return
     cover = false
     if (!themeToken) themeBackground = ""
     startupMediaReady = true
@@ -130,11 +127,6 @@ Item {
     finishStartup()
     if (themeFinishing && backgroundReady) revealTheme()
   }
-  Connections {
-    target: root.host && root.host.pluginRegistry ? root.host.pluginRegistry : null
-    function onPluginsChanged() { root.finishStartup() }
-  }
-
   function prepareTheme(fromPath, token, colors, shell) {
     framePoll.stop()
     frameStatus.consecutiveFailures = 0

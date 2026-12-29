@@ -149,7 +149,6 @@ Run `omarchy --help` for the full list. The most common groups:
 | `omarchy hyprland` | Windows, monitors, layouts | `omarchy hyprland monitor scaling --monitor DP-1 1.5` |
 | `omarchy display` | Text scaling everywhere | `omarchy display text size 14` |
 | `omarchy device` | Touchpad, touchscreen, keyboard top row | `omarchy device touchpad off` |
-| `omarchy plugin` | Manage/clone shell plugins | `omarchy plugin clone omarchy.clock` |
 | `omarchy hook` | Install automation hooks | `omarchy hook install theme-set <script>` |
 | `omarchy install` / `remove` | Curated software installers | `omarchy install browser firefox` |
 | `omarchy pkg` | Package management | `omarchy pkg add <pkg>` |
@@ -281,7 +280,7 @@ When user requests system changes:
 5. **Is it a package install?** Prefer a curated `omarchy install ...` when one exists, else `omarchy pkg add <pkgs...>` (or `omarchy pkg aur add <pkgs...>` for AUR-only packages); see [`apps.md`](apps.md)
 6. **Is it which app opens something?** Use `omarchy default ...` or `xdg-mime`; see [`apps.md`](apps.md)
 7. **Is it an environment variable?** `~/.bashrc` for terminals, `~/.config/uwsm/env.d/` for the desktop; see [`system.md`](system.md)
-8. **Is it built-in shell/plugin code?** Follow [`shell.md`](shell.md); clone it with `omarchy plugin clone`, never edit the packaged copy
+8. **Is it built-in shell code?** Follow [`shell.md`](shell.md) and edit the packaged checkout under version control
 9. **Unsure if command exists?** Run `omarchy commands` (or `omarchy <group> --help` for one group)
 
 ### Reminder Requests

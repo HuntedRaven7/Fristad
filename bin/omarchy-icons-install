@@ -16,14 +16,14 @@ if [[ -z $REPO_URL ]]; then
 fi
 
 # Refuse a URL that names a git option or a transport helper before cloning. The
-# check is shared with omarchy-theme-install and explains itself; a missing
+# check explains itself; a missing
 # checker leaves this non-zero, which refuses the URL rather than cloning it.
 omarchy-git-url-check "$REPO_URL" || exit 1
 
 SETS_DIR="$HOME/.config/omarchy/icons"
 
 # Strip user@host: prefix from scp-style SSH URLs so basename sees just the
-# path, as omarchy-theme-install does.
+# path derived from the URL.
 REPO_PATH="$REPO_URL"
 [[ $REPO_PATH != *"://"* && $REPO_PATH == *:* && ${REPO_PATH%%:*} != */* ]] && REPO_PATH="${REPO_PATH#*:}"
 SET_NAME=$(basename -- "$REPO_PATH" .git | sed -E 's/^omarchy-//; s/-icons$//' | tr '[:upper:]' '[:lower:]')

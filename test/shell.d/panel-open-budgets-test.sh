@@ -20,13 +20,12 @@ setup_scratch_shell
 start_scratch_shell
 wait_scratch_shell
 
-# Registration is asynchronous; wait until the panels answer.
+# Services register asynchronously; wait until the shell answers IPC.
 for _ in {1..80}; do
-  plugins=$(scratch_ipc shell listPlugins 2>/dev/null || true)
-  if jq -e 'map(.id) | contains(["omarchy.audio","omarchy.bluetooth","omarchy.monitor","omarchy.network"])' <<<"$plugins" >/dev/null 2>&1; then
+  if scratch_ipc shell ping >/dev/null 2>&1; then
     break
   fi
-  kill -0 "$SCRATCH_PID" 2>/dev/null || { sed -n '1,120p' "$SCRATCH_LOG" >&2; fail "panel test shell registers its panels"; }
+  kill -0 "$SCRATCH_PID" 2>/dev/null || { sed -n '1,120p' "$SCRATCH_LOG" >&2; fail "panel test shell answers IPC"; }
   sleep 0.1
 done
 
@@ -39,7 +38,7 @@ else
   skip "panel omarchy.power first open and reopen (no battery)"
 fi
 
-# listPlugins reports discovered manifests, not registered IPC handlers:
+# A running shell does not guarantee the widget components have compiled:
 # widget components load asynchronously, so wait until each panel's own
 # handler answers a (harmless, already-closed) close before timing it.
 for panel in "${panels[@]}"; do

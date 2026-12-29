@@ -33,13 +33,10 @@ from pathlib import Path
 
 root = Path(os.environ["ROOT"])
 config = json.loads((root / "config/omarchy/shell.json").read_text())
-manifests = {}
-for manifest_path in (root / "shell/plugins").glob("**/*.manifest.json"):
-  data = json.loads(manifest_path.read_text())
-  manifests[data.get("id", "")] = (manifest_path, data)
-for manifest_path in (root / "shell/plugins").glob("**/manifest.json"):
-  data = json.loads(manifest_path.read_text())
-  manifests[data.get("id", "")] = (manifest_path, data)
+source = (root / "shell/services/ShellComponents.qml").read_text()
+start = source.index("readonly property var components: ({") + len("readonly property var components: ")
+end = source.index("  })", start)
+components = json.loads(source[start:end].strip()[1:].rstrip(",") + "}")
 
 entries = []
 for section in ("left", "centerBegin", "center", "centerEnd", "right"):
@@ -52,28 +49,26 @@ for entry in entries:
   if not widget_id.startswith("omarchy."):
     continue
 
-  row = manifests.get(widget_id)
-  if row is None:
+  component = components.get(widget_id)
+  if component is None:
     missing.append(widget_id)
     continue
-  manifest_path, manifest = row
-
-  if "bar-widget" not in manifest.get("kinds", []):
+  if "bar-widget" not in component.get("kinds", []):
     bad.append(f"{widget_id}: missing bar-widget kind")
-  entry_point = manifest.get("entryPoints", {}).get("barWidget")
+  entry_point = component.get("entryPoints", {}).get("barWidget")
   if not entry_point:
     bad.append(f"{widget_id}: missing barWidget entry point")
-  elif not (manifest_path.parent / entry_point).exists():
+  elif not (root / "shell/plugins" / entry_point).exists():
     bad.append(f"{widget_id}: missing {entry_point}")
 
 if missing or bad:
   for item in missing:
-    print(f"missing manifest for {item}", file=sys.stderr)
+    print(f"missing built-in component for {item}", file=sys.stderr)
   for item in bad:
     print(item, file=sys.stderr)
   sys.exit(1)
 PY
-pass "default bar widget ids resolve to manifests and entry points"
+pass "default bar widget ids resolve to built-in components and entry points"
 
 # The PKGBUILDs live in the omarchy-pkgs checkout, wherever this machine keeps it.
 if find_omarchy_pkgs; then
@@ -232,38 +227,9 @@ cat >"$TMPDIR/home/.config/omarchy/shell.json" <<'JSON'
       "center": [{ "id": "omarchy.clock" }, { "id": "omarchy.weather" }, { "id": "omarchy.system-update" }, { "id": "omarchy.tailscale" }],
       "right": [{ "id": "omarchy.tray" }, { "id": "omarchy.microphone" }, { "id": "omarchy.bluetooth" }]
     }
-  },
-  "plugins": []
+  }
 }
 JSON
-
-mkdir -p "$TMPDIR/home/.config/omarchy/plugins/local.demo-bar"
-cat >"$TMPDIR/home/.config/omarchy/plugins/local.demo-bar/manifest.json" <<'JSON'
-{
-  "schemaVersion": 1,
-  "id": "local.demo-bar",
-  "name": "Demo bar",
-  "version": "1.0.0",
-  "author": "Test",
-  "description": "Replacement bar for config tests",
-  "kinds": ["bar"],
-  "entryPoints": { "bar": "Bar.qml" }
-}
-JSON
-touch "$TMPDIR/home/.config/omarchy/plugins/local.demo-bar/Bar.qml"
-
-if HOME="$TMPDIR/home" OMARCHY_PATH="$ROOT" omarchy-bar use local.nonexistent-bar 2>/dev/null; then
-  fail "bar use accepted an unknown bar option"
-fi
-pass "bar use rejects an unknown bar option"
-
-HOME="$TMPDIR/home" OMARCHY_PATH="$ROOT" omarchy-bar use local.demo-bar
-jq -e '.bar.id == "local.demo-bar"' "$TMPDIR/home/.config/omarchy/shell.json" >/dev/null
-pass "shell config selects a bar option"
-
-HOME="$TMPDIR/home" OMARCHY_PATH="$ROOT" omarchy-bar reset
-jq -e '.bar.id == null' "$TMPDIR/home/.config/omarchy/shell.json" >/dev/null
-pass "shell config resets to built-in bar option"
 
 HOME="$TMPDIR/home" OMARCHY_PATH="$ROOT" omarchy-bar move omarchy.active-window right
 grep -Fqx 'shell moveBarWidget omarchy.active-window {"section":"right"}' \
@@ -282,16 +248,14 @@ pass "bar move rejects conflicting target section syntax"
 
 HOME="$TMPDIR/home" OMARCHY_PATH="$ROOT" omarchy-bar position bottom
 jq -e '
-  .bar.position == "bottom" and
-  .plugins == []
+  .bar.position == "bottom"
 ' "$TMPDIR/home/.config/omarchy/shell.json" >/dev/null
 pass "shell config sets bar position"
 
 HOME="$TMPDIR/home" OMARCHY_PATH="$ROOT" omarchy-bar transparent true
 jq -e '
   .bar.background == "none" and
-  .bar.position == "bottom" and
-  .plugins == []
+  .bar.position == "bottom"
 ' "$TMPDIR/home/.config/omarchy/shell.json" >/dev/null
 pass "shell config sets bar transparency"
 
@@ -467,8 +431,7 @@ mock_path="$mock_bin:$ROOT/bin:$PATH"
 
 HOME="$TMPDIR/home" OMARCHY_PATH="$ROOT" PATH="$mock_path" OMARCHY_TEST_DROPBOX=0 OMARCHY_TEST_TAILSCALE=0 omarchy-bar defaults
 jq -e --slurpfile defaults "$ROOT/config/omarchy/shell.json" '
-  .bar == $defaults[0].bar and
-  .plugins == []
+  .bar == $defaults[0].bar
 ' "$TMPDIR/home/.config/omarchy/shell.json" >/dev/null
 pass "bar defaults restores the stock bar"
 
@@ -481,7 +444,7 @@ jq -e '
   ($right | index("omarchy.dropbox") == $tray + 2) and
   ([.bar.layout[]] | map(ids) | add | map(select(. == "omarchy.tailscale")) | length == 1)
 ' "$TMPDIR/home/.config/omarchy/shell.json" >/dev/null
-pass "bar defaults places plugins for running optional services"
+pass "bar defaults places widgets for running optional services"
 
 HOME="$TMPDIR/home" OMARCHY_PATH="$ROOT" PATH="$mock_path" \
   OMARCHY_TEST_SHELL_DOWN=1 OMARCHY_TEST_DROPBOX=1 OMARCHY_TEST_TAILSCALE=1 \

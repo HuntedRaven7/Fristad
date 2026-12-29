@@ -180,7 +180,7 @@ output=$(shell_call shell ping 2>&1) && fail "a shell that closes without answer
 pass "a connection closed without an answer is reported, not retried"
 
 printf 'partial' >"$mode"
-output=$(shell_call shell listPlugins 2>&1) && fail "a reply cut off before its end fails the call"
+output=$(shell_call shell listShellConfig 2>&1) && fail "a reply cut off before its end fails the call"
 [[ $output == "omarchy-shell is not responding" && ! -s $calls ]] ||
   fail "a reply cut off before its end is reported, not taken or retried" "got: $output"
 pass "a reply cut off before its end is reported, not taken or retried"
@@ -324,7 +324,7 @@ output=$(QS_FAIL_PATH="$scratch_root/shell" session_call "$scratch_root" notific
   fail "unconfigured scratch/worktree path stays isolated from the live session shell" "status=$status output=$output"
 for pair in \
   "shell putBarWidget" \
-  "shell enablePlugin" \
+  "shell removeBarWidget" \
   "shell toggleBarTransparency" \
   "shell summon" \
   "omarchy.elsewhen refresh"; do

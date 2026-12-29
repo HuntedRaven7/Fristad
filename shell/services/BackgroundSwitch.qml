@@ -156,7 +156,7 @@ Item {
     started = true
     // The shell holds the new still before OWE hands the desktop back, so the
     // old one cannot flash between the clip and the still. With the
-    // background plugin disabled the cover still has to come down.
+    // background service unavailable the cover still has to come down.
     if (backgroundService) backgroundService.setBackground(still, true)
     if (clip && coverStatus !== "error") {
       playProc.forToken = token

@@ -21,7 +21,7 @@ fi
 # Refuse a URL that names a git option or a transport helper before cloning.
 omarchy-git-url-check "$REPO_URL" || exit 1
 
-# Named as omarchy-theme-install names a theme: the repository's own name,
+# Named after the repository's own name,
 # without the scp-style host, an omarchy- prefix or a -game suffix. It becomes
 # a folder and a name passed around, so it is held to what a game's name is.
 REPO_PATH="$REPO_URL"
