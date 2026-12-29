@@ -9,7 +9,7 @@ echo "Run the WPA handshake in software on Macs with Broadcom Wi-Fi"
 # The install-time quirk only reaches machines set up after it shipped, and it
 # never covered Macs without a T2 at all, so an existing install on one still
 # cannot join a WPA2/WPA3 transition-mode network. See
-# install/hardware/apple/fix-brcmfmac-supplicant.sh for the failure it fixes and
+# install/hardware/profiles/ (historical Apple Mac quirk) for the failure it fixes and
 # for where this list of brcmfmac PCI IDs comes from.
 dmi_vendor="${FRISTAD_BRCMFMAC_DMI_VENDOR:-/sys/class/dmi/id/sys_vendor}"
 conf="${FRISTAD_BRCMFMAC_CONF:-/etc/modprobe.d/brcmfmac.conf}"
