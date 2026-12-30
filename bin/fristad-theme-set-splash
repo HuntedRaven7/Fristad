@@ -44,7 +44,7 @@ hex() {
 # splash_* key while keeping its desktop palette intact.
 background=$(hex splash_background background 1a1b26)
 foreground=$(hex splash_foreground foreground c0caf5)
-accent=$(hex splash_accent accent a8cd76)
+accent=$(hex splash_accent accent 8c42fb)
 error=$(hex splash_error red f7768e)
 
 # Skip the privileged write when the colors and shutdown icon are already in

@@ -9,7 +9,7 @@ Security vulnerabilities are never filed as public issues; use [private GitHub s
 - `bin/` holds the `fristad-*` commands and the `bin/fristad` router; command metadata is parsed from `# fristad:summary=` headers.
 - `shell/` is the Quickshell desktop, `default/` and `config/` are shipped configs, `migrations/` are one-time per-user repairs, `install/` holds setup and hardware fixups, `themes/` holds palettes, wallpapers, and previews, and `ujust.d/` holds recipe definitions.
 - `docs/` and `agents/skills/` are contributor references, not end-user documentation. There is no manual or website for v1.
-- Fristad releases monthly CalVer stable versions (`YYYY.MM`) with a continuous Gems `testing` channel and an Arch security-advisory fast lane; see [`.github/RELEASE.md`](.github/RELEASE.md).
+- Fristad releases monthly CalVer stable versions (`YYYY.MM`) with a continuous Gems `testing` channel and an Arch security-advisory fast lane; see [`.github/RELEASE.md`](.github/RELEASE.md) and [`docs/versioning.md`](docs/versioning.md).
 
 ## Development setup
 
