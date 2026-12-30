@@ -628,7 +628,7 @@ backup_esp() {
   install -d "$backup/EFI"
   for path in $(esp_boot_paths "$paths"); do
     if [[ -e $esp/$path ]]; then
-      cp -r "$esp/$path" "$backup/$path"
+      cp -R "$esp/$path" "$backup/$path"
     fi
   done
 }
@@ -639,13 +639,14 @@ backup_esp() {
 restore_esp() {
   local esp="$1" backup="$2" new_id="$3" paths="${4:-}" path
   local -a present
+  # shellcheck disable=SC2046 # the helper prints one path per word
   mapfile -t present < <(cd "$esp" && find $(esp_boot_paths "$paths") 2>/dev/null)
   for path in "${present[@]}"; do
     if [[ ! -e $backup/$path ]]; then
       rm -rf "${esp:?}/$path" || return 1
     fi
   done
-  cp -r "$backup/." "$esp/" || return 1
+  cp -R "$backup/." "$esp/" || return 1
   if [[ $new_id =~ ^[0-9a-f]{32}$ ]]; then
     rm -rf "${esp:?}/$new_id"
   fi

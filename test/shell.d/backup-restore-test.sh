@@ -151,7 +151,7 @@ tar -tzf "$archive" | grep -Fx 'config/fristad/shell.json' >/dev/null ||
 tar -tzf "$archive" | grep -Fx 'config/hypr/hyprland.conf' >/dev/null ||
   fail "archive contains relevant app configs"
 for secret in '.env' 'server.key' 'credentials.txt' 'cache/blob' 'logs/latest.log' 'session.lock' 'SingletonSocket'; do
-  if tar -tzf "$archive" | grep -Fq -- "config/fristad/$secret"; then
+  if grep -Fq -- "config/fristad/$secret" < <(tar -tzf "$archive"); then
     fail "backup excludes secret or cache file $secret"
   fi
 done
@@ -165,7 +165,7 @@ pass "backup refuses to overwrite an existing archive without --force"
 secrets_archive="$test_tmp/with-secrets.tar.gz"
 HOME="$backup_home" CALL_LOG="$test_tmp/backup-calls" fristad-backup \
   --output "$secrets_archive" --include-secrets --force >/dev/null
-tar -tzf "$secrets_archive" | grep -Fxq 'config/fristad/server.key' ||
+grep -Fxq 'config/fristad/server.key' < <(tar -tzf "$secrets_archive") ||
   fail "--include-secrets opts in to secret-looking filenames"
 pass "--include-secrets opts in to secret-looking filenames"
 

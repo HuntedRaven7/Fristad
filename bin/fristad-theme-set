@@ -418,21 +418,21 @@ rm -rf "$NEXT_THEME_PATH"
 mkdir -p "$NEXT_THEME_PATH"
 
 # Copy official theme first, then overlay the user's theme on top
-cp -r "$FRISTAD_THEMES_PATH/$THEME_NAME/"* "$NEXT_THEME_PATH/" 2>/dev/null
+cp -R "$FRISTAD_THEMES_PATH/$THEME_NAME/"* "$NEXT_THEME_PATH/" 2>/dev/null
 # The stills, intros and loops ship from fristad-themes-backgrounds,
 # fristad-themes-intros and fristad-themes-loops into the installed tree, never
 # the git checkout, so a dev-linked $FRISTAD_PATH takes them from there.
 packaged_backgrounds="$FRISTAD_PACKAGED_THEMES_PATH/$THEME_NAME/backgrounds"
 if [[ -d $packaged_backgrounds ]]; then
   mkdir -p "$NEXT_THEME_PATH/backgrounds"
-  cp -r --update=none "$packaged_backgrounds/." "$NEXT_THEME_PATH/backgrounds/"
+  cp -R --update=none "$packaged_backgrounds/." "$NEXT_THEME_PATH/backgrounds/"
 fi
 
 if theme_came_from_a_repo "$USER_THEMES_PATH/$THEME_NAME"; then
   stage_installed_theme "$USER_THEMES_PATH/$THEME_NAME"
   report_ignored_theme_files
 else
-  cp -r "$USER_THEMES_PATH/$THEME_NAME/"* "$NEXT_THEME_PATH/" 2>/dev/null
+  cp -R "$USER_THEMES_PATH/$THEME_NAME/"* "$NEXT_THEME_PATH/" 2>/dev/null
 fi
 
 # Generate colors.toml from alacritty.toml if theme is missing colors.toml
