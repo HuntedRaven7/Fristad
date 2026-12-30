@@ -17,7 +17,7 @@ def load_script(filename, module_name):
 
 
 def canonical_variants():
-    """The settled 2x2 matrix, as the monorepo slice is expected to land it."""
+    """The settled matrix: desktop 2x2 plus the #84 server pair."""
     return [
         {
             "name": "fristad",
@@ -25,6 +25,7 @@ def canonical_variants():
             "kernel": "linux",
             "nvidia": False,
             "gaming": False,
+            "server": False,
             "channels": ["stable", "testing"],
         },
         {
@@ -33,6 +34,7 @@ def canonical_variants():
             "kernel": "linux",
             "nvidia": True,
             "gaming": False,
+            "server": False,
             "channels": ["stable", "testing"],
         },
         {
@@ -41,6 +43,7 @@ def canonical_variants():
             "kernel": "linux-cachyos",
             "nvidia": False,
             "gaming": True,
+            "server": False,
             "channels": ["stable", "testing"],
         },
         {
@@ -49,6 +52,25 @@ def canonical_variants():
             "kernel": "linux-cachyos",
             "nvidia": True,
             "gaming": True,
+            "server": False,
+            "channels": ["stable", "testing"],
+        },
+        {
+            "name": "fristad-server",
+            "image": "ghcr.io/example/fristad-server",
+            "kernel": "linux",
+            "nvidia": False,
+            "gaming": False,
+            "server": True,
+            "channels": ["stable", "testing"],
+        },
+        {
+            "name": "fristad-server-nvidia",
+            "image": "ghcr.io/example/fristad-server-nvidia",
+            "kernel": "linux",
+            "nvidia": True,
+            "gaming": False,
+            "server": True,
             "channels": ["stable", "testing"],
         },
     ]

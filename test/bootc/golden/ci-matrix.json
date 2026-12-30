@@ -6,6 +6,7 @@
       "image": "ghcr.io/example/fristad",
       "kernel": "linux",
       "nvidia": false,
+      "server": false,
       "tag": "stable",
       "variant": "fristad"
     },
@@ -15,6 +16,7 @@
       "image": "ghcr.io/example/fristad",
       "kernel": "linux",
       "nvidia": false,
+      "server": false,
       "tag": "testing",
       "variant": "fristad"
     },
@@ -24,6 +26,7 @@
       "image": "ghcr.io/example/fristad-gaming",
       "kernel": "linux-cachyos",
       "nvidia": false,
+      "server": false,
       "tag": "stable",
       "variant": "fristad-gaming"
     },
@@ -33,6 +36,7 @@
       "image": "ghcr.io/example/fristad-gaming",
       "kernel": "linux-cachyos",
       "nvidia": false,
+      "server": false,
       "tag": "testing",
       "variant": "fristad-gaming"
     },
@@ -42,6 +46,7 @@
       "image": "ghcr.io/example/fristad-nvidia",
       "kernel": "linux",
       "nvidia": true,
+      "server": false,
       "tag": "stable",
       "variant": "fristad-nvidia"
     },
@@ -51,6 +56,7 @@
       "image": "ghcr.io/example/fristad-nvidia",
       "kernel": "linux",
       "nvidia": true,
+      "server": false,
       "tag": "testing",
       "variant": "fristad-nvidia"
     },
@@ -60,6 +66,7 @@
       "image": "ghcr.io/example/fristad-nvidia-gaming",
       "kernel": "linux-cachyos",
       "nvidia": true,
+      "server": false,
       "tag": "stable",
       "variant": "fristad-nvidia-gaming"
     },
@@ -69,8 +76,49 @@
       "image": "ghcr.io/example/fristad-nvidia-gaming",
       "kernel": "linux-cachyos",
       "nvidia": true,
+      "server": false,
       "tag": "testing",
       "variant": "fristad-nvidia-gaming"
+    },
+    {
+      "channel": "stable",
+      "gaming": false,
+      "image": "ghcr.io/example/fristad-server",
+      "kernel": "linux",
+      "nvidia": false,
+      "server": true,
+      "tag": "stable",
+      "variant": "fristad-server"
+    },
+    {
+      "channel": "testing",
+      "gaming": false,
+      "image": "ghcr.io/example/fristad-server",
+      "kernel": "linux",
+      "nvidia": false,
+      "server": true,
+      "tag": "testing",
+      "variant": "fristad-server"
+    },
+    {
+      "channel": "stable",
+      "gaming": false,
+      "image": "ghcr.io/example/fristad-server-nvidia",
+      "kernel": "linux",
+      "nvidia": true,
+      "server": true,
+      "tag": "stable",
+      "variant": "fristad-server-nvidia"
+    },
+    {
+      "channel": "testing",
+      "gaming": false,
+      "image": "ghcr.io/example/fristad-server-nvidia",
+      "kernel": "linux",
+      "nvidia": true,
+      "server": true,
+      "tag": "testing",
+      "variant": "fristad-server-nvidia"
     }
   ]
 }

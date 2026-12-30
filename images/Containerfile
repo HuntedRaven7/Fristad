@@ -1,18 +1,19 @@
-# Fristad Arch bootc image. One Containerfile, four variants
+# Fristad Arch bootc image. One Containerfile, six variants
 # (images/variants.json is the matrix authority):
 #   fristad / fristad-nvidia / fristad-gaming / fristad-nvidia-gaming
+#   fristad-server / fristad-server-nvidia  (#84, docs/server.md)
 # Dual track: the same package lists drive the mutable Arch install.
 # Publish is gated off in CI (vars.FRISTAD_BOOTC_PUBLISH) until Edward
 # makes the first-publish call; PR builds validate only.
 #
-# Config layer (#58): every desktop variant consumes the common scratch
+# Config layer (#58): every variant consumes the common scratch
 # layer, channel-matched — a :testing image copies common:testing, a
 # :stable image copies common:stable. The common image is never run;
 # its filesystem tree (configs, defaults, skel, ujust recipes,
 # Brewfiles, units; see docs/common-layer.md) is copied into the image
 # at build time, after packages install so Fristad config wins over
 # package defaults. Server variants (#84) should consume it the same
-# way when they land; nothing here is desktop-specific.
+# way; nothing here is desktop-specific.
 #
 # common:testing is published from main by common-layer.yml;
 # common:stable appears only when a CalVer tag promotes a tested
@@ -58,6 +59,15 @@ RUN pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware \
 # in the image until the next common publish includes them.
 COPY --from=common / /
 COPY system_files/ /
+
+# Server overlay (#84): staged in the common tree under
+# /usr/share/fristad/server/overlay/ so desktop images carry the files
+# harmlessly, but only server variants get them copied into place
+# (key-only sshd drop-in, Docker log rotation, fail2ban jail, service
+# preset). See docs/server.md.
+RUN case "$VARIANT" in \
+      *server*) cp -a /usr/share/fristad/server/overlay/. / ;; \
+    esac
 
 RUN build_files/scripts/20-bootc-layout.sh "$KERNEL" \
  && rm -rf build_files install default \

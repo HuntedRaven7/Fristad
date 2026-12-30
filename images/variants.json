@@ -1,13 +1,15 @@
 {
   "schema": 1,
-  "comment": "Single config authority for the bootc variant matrix (Dakota-style 2x2). CI, promotion, freshness and the website status data all derive from this file; do not duplicate the matrix elsewhere.",
+  "comment": "Single config authority for the bootc variant matrix (desktop Dakota-style 2x2 plus the #84 server pair). CI, promotion, freshness and the website status data all derive from this file; do not duplicate the matrix elsewhere.",
   "registry": "ghcr.io/huntedraven7",
   "channels": ["stable", "testing"],
   "variants": [
-    {"name": "fristad", "image": "ghcr.io/huntedraven7/fristad", "kernel": "linux", "nvidia": false, "gaming": false, "channels": ["stable", "testing"]},
-    {"name": "fristad-nvidia", "image": "ghcr.io/huntedraven7/fristad-nvidia", "kernel": "linux", "nvidia": true, "gaming": false, "channels": ["stable", "testing"]},
-    {"name": "fristad-gaming", "image": "ghcr.io/huntedraven7/fristad-gaming", "kernel": "linux-cachyos", "nvidia": false, "gaming": true, "channels": ["stable", "testing"]},
-    {"name": "fristad-nvidia-gaming", "image": "ghcr.io/huntedraven7/fristad-nvidia-gaming", "kernel": "linux-cachyos", "nvidia": true, "gaming": true, "channels": ["stable", "testing"]}
+    {"name": "fristad", "image": "ghcr.io/huntedraven7/fristad", "kernel": "linux", "nvidia": false, "gaming": false, "server": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-nvidia", "image": "ghcr.io/huntedraven7/fristad-nvidia", "kernel": "linux", "nvidia": true, "gaming": false, "server": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-gaming", "image": "ghcr.io/huntedraven7/fristad-gaming", "kernel": "linux-cachyos", "nvidia": false, "gaming": true, "server": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-nvidia-gaming", "image": "ghcr.io/huntedraven7/fristad-nvidia-gaming", "kernel": "linux-cachyos", "nvidia": true, "gaming": true, "server": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-server", "image": "ghcr.io/huntedraven7/fristad-server", "kernel": "linux", "nvidia": false, "gaming": false, "server": true, "channels": ["stable", "testing"]},
+    {"name": "fristad-server-nvidia", "image": "ghcr.io/huntedraven7/fristad-server-nvidia", "kernel": "linux", "nvidia": true, "gaming": false, "server": true, "channels": ["stable", "testing"]}
   ],
   "common": {"name": "common", "image": "ghcr.io/huntedraven7/common", "channels": ["stable", "testing"]}
 }

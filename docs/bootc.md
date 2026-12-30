@@ -9,8 +9,9 @@ as the contract, not as downloadable releases.
 
 ## Variants
 
-2x2 matrix ([ADR-0003](adr/0003-gaming-matrix-cachyos.md)), each with
-`:stable` and `:testing` channels:
+Desktop 2x2 matrix ([ADR-0003](adr/0003-gaming-matrix-cachyos.md)) plus
+the server pair (#84, [server.md](server.md)), each with `:stable` and
+`:testing` channels:
 
 | Image | Kernel | Notes |
 |---|---|---|
@@ -18,6 +19,8 @@ as the contract, not as downloadable releases.
 | `ghcr.io/huntedraven7/fristad-nvidia` | stock Arch `linux` | NVIDIA driver stack |
 | `ghcr.io/huntedraven7/fristad-gaming` | CachyOS | Steam/gamescope stack, GameMode kept |
 | `ghcr.io/huntedraven7/fristad-nvidia-gaming` | CachyOS | gaming + NVIDIA |
+| `ghcr.io/huntedraven7/fristad-server` | stock Arch `linux` | headless server: key-only sshd, rootful Docker, fail2ban |
+| `ghcr.io/huntedraven7/fristad-server-nvidia` | stock Arch `linux` | server + NVIDIA container toolkit |
 
 Every variant consumes the common layer
 ([common-layer.md](common-layer.md), #58): the image build copies
@@ -30,8 +33,8 @@ on a user machine. `common:testing` is published from `main`;
 `common:stable` is promoted by CalVer tag from a tested digest and
 may not exist yet, in which case CI builds common locally from
 `common/Containerfile` at the same commit rather than substituting
-the other channel's layer. The planned server variants (#84) consume
-common the same way.
+the other channel's layer. The server variants (#84) consume
+common the same way; see [server.md](server.md).
 
 Images use composefs from the start
 ([ADR-0002](adr/0002-composefs-from-start.md)), are signed with cosign

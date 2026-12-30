@@ -1,0 +1,23 @@
+# Server variants (#84: fristad-server / fristad-server-nvidia) on top of
+# the bootc substrate in base.packages (minus flatpak, filtered in
+# 10-install-packages.sh). No desktop package set: the server image does
+# not read install/fristad-base.packages. See docs/server.md.
+#
+# Rootful Docker is the container runtime (Dokploy and the agent
+# container run on it); the daemon socket is never handed to the agent.
+docker
+docker-buildx
+docker-compose
+# Key-only sshd (drop-in in the server overlay) plus brute-force bans.
+openssh
+fail2ban
+# Opt-in only: installed so enabling it is one `ujust enable-tailscale`,
+# but tailscaled is NOT enabled by the server preset and nothing joins a
+# tailnet on first boot. Veto point in docs/server.md.
+tailscale
+# Headless basics the desktop list would otherwise have provided.
+git
+jq
+chrony
+smartmontools
+nftables

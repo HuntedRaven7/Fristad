@@ -4,8 +4,8 @@ Uses hypothesis when it is installed; otherwise falls back to seeded
 stdlib random generation so the suite runs anywhere with no installs
 (the fallback is deterministic: same seed, same cases, every run).
 Invariants, not examples: package lists never silently accept a
-duplicate, the variant matrix is complete exactly when all four 2x2
-cells are present once, generated CI matrices are order-independent,
+duplicate, the variant matrix is complete exactly when all six
+cells (desktop 2x2 + server pair) are present once, generated CI matrices are order-independent,
 and budget comparison is monotone in growth.
 """
 
@@ -49,11 +49,15 @@ def check_package_list_invariant(names):
 
 
 def check_matrix_invariant(variants):
-    """Valid exactly when the 2x2 cells are each present once, correctly."""
+    """Valid exactly when all six cells are each present once, correctly."""
     errors = vv.validate_variants(vv.parse_variants({"variants": variants}))
-    combos = [(v["nvidia"], v["gaming"]) for v in variants]
-    complete = sorted(combos) == [(False, False), (False, True),
-                                   (True, False), (True, True)]
+    combos = [(v["nvidia"], v["gaming"], v["server"]) for v in variants]
+    complete = sorted(combos) == [(False, False, False),
+                                   (False, False, True),
+                                   (False, True, False),
+                                   (True, False, False),
+                                   (True, False, True),
+                                   (True, True, False)]
     if complete:
         assert errors == [], errors
     else:
@@ -110,7 +114,7 @@ class PropertyTest(unittest.TestCase):
             check_matrix_generation_order_independent(variants, shuffled)
             matrix = vv.generate_ci_matrix(shuffled)
             cells = {(c["variant"], c["channel"]) for c in matrix["include"]}
-            self.assertEqual(len(cells), 8)
+            self.assertEqual(len(cells), 12)
 
     def test_budget_comparison_is_monotone(self):
         rng = random.Random(20261229)

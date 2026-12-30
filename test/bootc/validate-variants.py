@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """Validate the Fristad bootc variant matrix (images/variants.json).
 
-The matrix is the Dakota-style 2x2 settled for Fristad: NVIDIA or not,
-gaming or not, giving fristad / fristad-nvidia / fristad-gaming /
-fristad-nvidia-gaming, each published to the stable and testing channels.
-Gaming variants use the CachyOS kernel; the others use stock Arch linux.
+The matrix is the Dakota-style desktop 2x2 settled for Fristad (NVIDIA
+or not, gaming or not: fristad / fristad-nvidia / fristad-gaming /
+fristad-nvidia-gaming) plus the server pair from #84 (fristad-server /
+fristad-server-nvidia, server=true, gaming=false), each published to the
+stable and testing channels. Gaming variants use the CachyOS kernel;
+desktop non-gaming and both server variants use stock Arch linux.
 
 Expected schema (owned by the monorepo slice; this validator is tolerant
 about extra fields so the schema can grow):
 
     {"variants": [{"name": "fristad", "image": "ghcr.io/.../fristad",
                    "kernel": "linux", "nvidia": false, "gaming": false,
-                   "channels": ["stable", "testing"]}, ...]}
+                   "server": false, "channels": ["stable", "testing"]},
+                  ...]}
 
 A bare top-level list of variants is also accepted. If the file does not
 exist yet the validator skips gracefully (exit 0 with a SKIP line) unless
@@ -30,11 +33,15 @@ import re
 import sys
 from pathlib import Path
 
+# Keyed by (nvidia, gaming, server). There is deliberately no
+# server+gaming cell: a gaming server is not a settled variant.
 EXPECTED_NAMES = {
-    (False, False): "fristad",
-    (True, False): "fristad-nvidia",
-    (False, True): "fristad-gaming",
-    (True, True): "fristad-nvidia-gaming",
+    (False, False, False): "fristad",
+    (True, False, False): "fristad-nvidia",
+    (False, True, False): "fristad-gaming",
+    (True, True, False): "fristad-nvidia-gaming",
+    (False, False, True): "fristad-server",
+    (True, False, True): "fristad-server-nvidia",
 }
 EXPECTED_CHANNELS = {"stable", "testing"}
 PACKAGE_RE = re.compile(r"^[a-z0-9][a-z0-9@._+-]*$")
@@ -74,6 +81,7 @@ def parse_variants(data):
                 "kernel": entry.get("kernel"),
                 "nvidia": entry.get("nvidia"),
                 "gaming": entry.get("gaming"),
+                "server": entry.get("server"),
                 "channels": channels,
             }
         )
@@ -87,9 +95,10 @@ def is_cachyos_kernel(kernel):
 def validate_variants(variants):
     """Return a list of human-readable errors; empty means valid."""
     errors = []
-    if len(variants) != 4:
+    if len(variants) != 6:
         errors.append(
-            "matrix must have exactly 4 variants (2x2), found %d" % len(variants)
+            "matrix must have exactly 6 variants "
+            "(desktop 2x2 + server pair), found %d" % len(variants)
         )
     seen_combos = {}
     seen_names = set()
@@ -99,6 +108,7 @@ def validate_variants(variants):
         label = name if isinstance(name, str) and name else "<unnamed>"
         nvidia = variant.get("nvidia")
         gaming = variant.get("gaming")
+        server = variant.get("server")
         if not isinstance(name, str) or not name:
             errors.append("%s: name must be a non-empty string" % label)
         elif name in seen_names:
@@ -117,22 +127,30 @@ def validate_variants(variants):
             errors.append("%s: duplicate image %s" % (label, image))
         else:
             seen_images.add(image)
-        if not isinstance(nvidia, bool) or not isinstance(gaming, bool):
-            errors.append("%s: nvidia and gaming must be booleans" % label)
+        if not all(isinstance(v, bool) for v in (nvidia, gaming, server)):
+            errors.append(
+                "%s: nvidia, gaming and server must be booleans" % label
+            )
             continue
-        combo = (nvidia, gaming)
+        if server and gaming:
+            errors.append(
+                "%s: server variants are never gaming variants" % label
+            )
+            continue
+        combo = (nvidia, gaming, server)
         if combo in seen_combos:
             errors.append(
-                "%s: duplicate matrix cell nvidia=%s gaming=%s (also %s)"
-                % (label, nvidia, gaming, seen_combos[combo])
+                "%s: duplicate matrix cell nvidia=%s gaming=%s server=%s "
+                "(also %s)" % (label, nvidia, gaming, server,
+                               seen_combos[combo])
             )
         else:
             seen_combos[combo] = label
         expected_name = EXPECTED_NAMES[combo]
         if name != expected_name:
             errors.append(
-                "%s: name must be %r for nvidia=%s gaming=%s"
-                % (label, expected_name, nvidia, gaming)
+                "%s: name must be %r for nvidia=%s gaming=%s server=%s"
+                % (label, expected_name, nvidia, gaming, server)
             )
         kernel = variant.get("kernel")
         if not isinstance(kernel, str) or not kernel:
@@ -162,8 +180,8 @@ def validate_variants(variants):
     for combo, expected_name in sorted(EXPECTED_NAMES.items()):
         if combo not in seen_combos:
             errors.append(
-                "matrix is missing %s (nvidia=%s gaming=%s)"
-                % (expected_name, combo[0], combo[1])
+                "matrix is missing %s (nvidia=%s gaming=%s server=%s)"
+                % (expected_name, combo[0], combo[1], combo[2])
             )
     return errors
 
@@ -210,6 +228,7 @@ def generate_ci_matrix(variants):
                     "kernel": variant.get("kernel"),
                     "nvidia": variant.get("nvidia"),
                     "gaming": variant.get("gaming"),
+                    "server": variant.get("server"),
                     "channel": channel,
                     "tag": channel,
                 }
@@ -266,7 +285,7 @@ def main(argv=None):
         print(json.dumps({"valid": True, "variants": [v["name"] for v in variants]}))
     else:
         print(
-            "OK: %s is a complete 2x2 matrix (%s)"
+            "OK: %s is a complete desktop 2x2 + server pair matrix (%s)"
             % (path, ", ".join(sorted(v["name"] for v in variants)))
         )
     return 0

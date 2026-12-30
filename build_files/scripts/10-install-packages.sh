@@ -15,13 +15,39 @@ read_list() {
 }
 
 packages=()
-while IFS= read -r pkg; do packages+=("$pkg"); done < <(read_list install/fristad-base.packages)
-while IFS= read -r pkg; do packages+=("$pkg"); done < <(read_list build_files/packages/base.packages)
+add_list() {
+  local pkg
+  while IFS= read -r pkg; do packages+=("$pkg"); done < <(read_list "$1")
+}
+
+if [[ $variant == *server* ]]; then
+  # Server variants (#84) skip the desktop package set entirely: bootc
+  # substrate plus server.packages. flatpak is desktop substrate, so it
+  # is filtered out of base.packages here rather than split into its own
+  # list for one package.
+  while IFS= read -r pkg; do
+    [[ $pkg == "flatpak" ]] || packages+=("$pkg")
+  done < <(read_list build_files/packages/base.packages)
+  add_list build_files/packages/server.packages
+else
+  add_list install/fristad-base.packages
+  add_list build_files/packages/base.packages
+fi
 if [[ $variant == *nvidia* ]]; then
-  while IFS= read -r pkg; do packages+=("$pkg"); done < <(read_list build_files/packages/nvidia.packages)
+  while IFS= read -r pkg; do
+    # 32-bit and Wayland EGL bits are desktop-only; a server GPU is for
+    # containers, which reach it through nvidia-container-toolkit.
+    if [[ $variant == *server* && ( $pkg == lib32-* || $pkg == "egl-wayland" ) ]]; then
+      continue
+    fi
+    packages+=("$pkg")
+  done < <(read_list build_files/packages/nvidia.packages)
+  if [[ $variant == *server* ]]; then
+    packages+=(nvidia-container-toolkit)
+  fi
 fi
 if [[ $variant == *gaming* ]]; then
-  while IFS= read -r pkg; do packages+=("$pkg"); done < <(read_list build_files/packages/gaming.packages)
+  add_list build_files/packages/gaming.packages
 fi
 
 pacman -Syu --noconfirm --needed "${packages[@]}"
