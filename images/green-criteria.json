@@ -1,0 +1,209 @@
+{
+    "channels": [
+        "stable",
+        "testing"
+    ],
+    "criteria": [
+        {
+            "description": "Image builds from the declared variant matrix and passes bootc container lint; no package in the declared lists was silently omitted (missing-on manifest is empty or every omission is dispositioned).",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 168,
+            "id": "build-and-lint",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        },
+        {
+            "description": "The exact digest boots in a VM (bcvk) to a graphical session with no failed units that the desktop depends on; serial log carries the boot marker.",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 168,
+            "id": "boot",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        },
+        {
+            "description": "Desktop is usable, not just startable: test/bootc/desktop-contract.sh passes at runtime (session, shell/bar, xdg-desktop-portal, secret service/keyring, file manager, gvfs) and the serial log carries FRISTAD_DESKTOP_CONTRACT_OK with no FRISTAD_DESKTOP_CONTRACT_FAIL marker.",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 168,
+            "id": "desktop-contract",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        },
+        {
+            "description": "Seven-stage e2e install stages pass for the exact digest: setup/live boot, TUI pages, bootc install to disk with LUKS, recovery-key/TPM unlock, and first-boot setup.",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 240,
+            "id": "install",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        },
+        {
+            "description": "A system installed from the previous published digest upgrades to this digest (bootc upgrade / uupd path), reboots, and reaches the desktop contract again with user data intact.",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 240,
+            "id": "upgrade",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        },
+        {
+            "description": "After upgrading to this digest, bootc rollback returns to the previous deployment, boots, and reaches the desktop contract; rolling forward again also works.",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 240,
+            "id": "rollback",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        },
+        {
+            "description": "bootc switch (rebase) between variants (at minimum fristad <-> fristad-gaming and fristad <-> fristad-nvidia where hardware allows, otherwise the VM-feasible pair) lands on this digest and reaches the desktop contract.",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 240,
+            "id": "rebase",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        },
+        {
+            "description": "Vulnerability scan of the exact digest completes and reports no fixable critical/high findings above the accepted baseline; the scan tool and database version are recorded in the run. A scan that could not run is skipped, and skipped is not green.",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 48,
+            "id": "vuln-scan",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        },
+        {
+            "description": "Image size, boot time, and update delta for the exact digest are measured and within regression thresholds versus the previous published digest (test/bootc/budgets.py).",
+            "evidence": {
+                "digest_bound": true,
+                "required_fields": [
+                    "status",
+                    "digest",
+                    "finished_at",
+                    "run_url"
+                ]
+            },
+            "freshness_sla_hours": 168,
+            "id": "budgets",
+            "required_for": [
+                "testing",
+                "stable"
+            ]
+        }
+    ],
+    "description": "What 'green' means per Fristad bootc variant. Green means the exact digest works, not that it built. Adapted from the tunaOS green-criteria pattern (see docs/bootc-testing.md).",
+    "policy": {
+        "digest_bound": true,
+        "digest_mismatch_counts_as_green": false,
+        "evidence_clock_skew_seconds": 300,
+        "failed_counts_as_green": false,
+        "missing_counts_as_green": false,
+        "promotion": {
+            "manual_override": {
+                "allowed": true,
+                "may_never_waive": [
+                    "criteria",
+                    "digest_binding",
+                    "freshness",
+                    "skipped_is_not_green"
+                ],
+                "may_waive": [
+                    "soak"
+                ],
+                "requires": [
+                    "approved_by",
+                    "reason",
+                    "workflow_run_url"
+                ]
+            },
+            "soak_days": 7,
+            "stable": "All criteria required for stable pass, fresh, on the exact digest being promoted, and that same digest has soaked for soak_days in testing. Promotion moves the tag; it never rebuilds.",
+            "testing": "All criteria required for testing pass, fresh, on the exact digest being published to the testing channel."
+        },
+        "skipped_counts_as_green": false,
+        "stale_counts_as_green": false
+    },
+    "schema_version": 1,
+    "variants": [
+        "fristad",
+        "fristad-nvidia",
+        "fristad-gaming",
+        "fristad-nvidia-gaming"
+    ]
+}

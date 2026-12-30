@@ -1,0 +1,12 @@
+# Gaming variants: CachyOS kernel is selected via variants.json, this list
+# is the gamer tooling. Steam from Arch repos, not Flatpak (settled).
+steam
+gamescope
+mangohud
+lib32-mangohud
+vkbasalt
+lib32-vkbasalt
+gamemode
+lib32-gamemode
+inputplumber
+protontricks

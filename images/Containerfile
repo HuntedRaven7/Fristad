@@ -1,0 +1,33 @@
+# Fristad Arch bootc image. One Containerfile, four variants
+# (images/variants.json is the matrix authority):
+#   fristad / fristad-nvidia / fristad-gaming / fristad-nvidia-gaming
+# Dual track: the same package lists drive the mutable Arch install.
+# Publish is gated off in CI (vars.FRISTAD_BOOTC_PUBLISH) until Edward
+# makes the first-publish call; PR builds validate only.
+FROM docker.io/library/archlinux:latest
+
+ARG VARIANT=fristad
+ARG CHANNEL=testing
+ARG KERNEL=linux
+
+LABEL org.opencontainers.image.title="Fristad" \
+      org.opencontainers.image.source="https://github.com/HuntedRaven7/Fristad" \
+      containers.bootc=1
+
+COPY install/fristad-base.packages install/fristad-base.packages
+COPY default/pacman/ default/pacman/
+COPY build_files/ build_files/
+COPY system_files/ /
+
+# Kernel first so module/dkms builds target it. Gaming variants pass
+# KERNEL=linux-cachyos (from Gems); others stock Arch linux.
+# NOTE: bootc/bootupd/uupd/linux-cachyos come from Gems; until Gems#36
+# merges and publishes, this build is expected to fail at this step in a
+# full build and CI treats the image build as validate-only.
+RUN pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware \
+ && build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL" \
+ && build_files/scripts/20-bootc-layout.sh "$KERNEL" \
+ && rm -rf build_files install default \
+ && bootc container lint
+
+CMD ["/sbin/init"]

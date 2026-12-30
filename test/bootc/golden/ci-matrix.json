@@ -1,0 +1,76 @@
+{
+  "include": [
+    {
+      "channel": "stable",
+      "gaming": false,
+      "image": "ghcr.io/example/fristad",
+      "kernel": "linux",
+      "nvidia": false,
+      "tag": "stable",
+      "variant": "fristad"
+    },
+    {
+      "channel": "testing",
+      "gaming": false,
+      "image": "ghcr.io/example/fristad",
+      "kernel": "linux",
+      "nvidia": false,
+      "tag": "testing",
+      "variant": "fristad"
+    },
+    {
+      "channel": "stable",
+      "gaming": true,
+      "image": "ghcr.io/example/fristad-gaming",
+      "kernel": "linux-cachyos",
+      "nvidia": false,
+      "tag": "stable",
+      "variant": "fristad-gaming"
+    },
+    {
+      "channel": "testing",
+      "gaming": true,
+      "image": "ghcr.io/example/fristad-gaming",
+      "kernel": "linux-cachyos",
+      "nvidia": false,
+      "tag": "testing",
+      "variant": "fristad-gaming"
+    },
+    {
+      "channel": "stable",
+      "gaming": false,
+      "image": "ghcr.io/example/fristad-nvidia",
+      "kernel": "linux",
+      "nvidia": true,
+      "tag": "stable",
+      "variant": "fristad-nvidia"
+    },
+    {
+      "channel": "testing",
+      "gaming": false,
+      "image": "ghcr.io/example/fristad-nvidia",
+      "kernel": "linux",
+      "nvidia": true,
+      "tag": "testing",
+      "variant": "fristad-nvidia"
+    },
+    {
+      "channel": "stable",
+      "gaming": true,
+      "image": "ghcr.io/example/fristad-nvidia-gaming",
+      "kernel": "linux-cachyos",
+      "nvidia": true,
+      "tag": "stable",
+      "variant": "fristad-nvidia-gaming"
+    },
+    {
+      "channel": "testing",
+      "gaming": true,
+      "image": "ghcr.io/example/fristad-nvidia-gaming",
+      "kernel": "linux-cachyos",
+      "nvidia": true,
+      "tag": "testing",
+      "variant": "fristad-nvidia-gaming"
+    }
+  ]
+}

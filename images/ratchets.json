@@ -1,0 +1,64 @@
+{
+    "description": "Warning/skip budgets that may only shrink. Fristad lint and unit tests are warn+issue, not blocking; the ratchet is the one blocking exception, and it blocks only on increase. Adapted from the tunaOS ratchet pattern (see docs/bootc-testing.md).",
+    "metrics": [
+        {
+            "budget": 0,
+            "counted_by": "check-ratchets.py --scan (skip decorator / SkipTest patterns)",
+            "description": "Skipped or expected-failure tests in test/bootc (unittest skip/xfail markers). A skipped green criterion is never green; a skipped unit test is debt with a budget.",
+            "id": "skipped_tests",
+            "scope": [
+                "test/bootc"
+            ]
+        },
+        {
+            "budget": 0,
+            "counted_by": "check-ratchets.py --scan",
+            "description": "To-do/fix-me markers in the bootc testing slice. Known gaps belong in issues and docs/bootc-testing.md, not in code comments that nobody counts.",
+            "id": "todo_fixme",
+            "scope": [
+                "test/bootc",
+                "images/green-criteria.json",
+                "images/ratchets.json",
+                "docs/bootc-testing.md"
+            ]
+        },
+        {
+            "budget": 0,
+            "counted_by": "check-ratchets.py --scan (except ...: pass patterns)",
+            "description": "Python except blocks that silently pass in test/bootc. Evidence tooling must never swallow the error it exists to report.",
+            "id": "discarded_errors",
+            "scope": [
+                "test/bootc"
+            ]
+        },
+        {
+            "budget": 0,
+            "counted_by": "check-ratchets.py --shellcheck-json FILE",
+            "description": "ShellCheck warnings in test/bootc/*.sh. Counted from ShellCheck JSON output supplied by CI; absent ShellCheck output is reported as uncounted, never as zero.",
+            "id": "shellcheck_warnings",
+            "scope": [
+                "test/bootc"
+            ]
+        },
+        {
+            "budget": 0,
+            "counted_by": "check-ratchets.py --counts FILE (CI-supplied)",
+            "description": "Warnings from the repo lint gate attributable to the bootc testing slice, supplied by CI as a count. Warn+issue still applies; the ratchet only stops the count growing.",
+            "id": "lint_warnings",
+            "scope": [
+                "test/bootc",
+                "images",
+                "docs/bootc-testing.md"
+            ]
+        }
+    ],
+    "policy": {
+        "blocking_on_decrease": false,
+        "blocking_on_increase": true,
+        "direction": "only_shrink",
+        "lower_budget_when_count_drops": true,
+        "raise_requires": "A deliberate, reviewed change naming the reason in the PR body; check-ratchets.py --baseline fails any increase, so a raise can never slip in as a side effect. Removing a metric entirely also fails against a baseline.",
+        "scope_note": "Initial budgets cover the bootc testing slice (test/bootc, images/*.json, docs/bootc-testing.md). Widening a metric's scope is a budget change and must be reviewed like one; do not widen scope and raise the budget in the same change without saying so."
+    },
+    "schema_version": 1
+}
