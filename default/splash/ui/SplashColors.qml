@@ -15,7 +15,7 @@ Scope {
     const result = {
       background: "#1a1b26",
       foreground: "#c0caf5",
-      accent: "#a8cd76",
+      accent: "#8C42FB",
       error: "#f7768e"
     }
     for (const line of file.text().split("\n")) {
