@@ -2,8 +2,14 @@ name: Acceptance VM
 
 # Scripted end-to-end acceptance test (#36): install (pre-ISO script path until
 # #8 lands), first boot, `ujust update`, Snapper rollback, and a session-up
-# assertion after every stage. Runs on a schedule and before stable promotion
-# (#7) via workflow_dispatch or workflow_call.
+# assertion after every stage. Runs nightly and before stable promotion
+# (#7) via workflow_dispatch or workflow_call (#48).
+#
+# Each run with a VM image also takes one desktop screenshot in the default
+# theme (Tokyo Night). A scheduled or manual run on main publishes it to the
+# `readme-screenshot` branch, which README.md shows. A failed scheduled run
+# opens or updates one `Nightly acceptance VM failing` issue; the next green
+# nightly closes it.
 #
 # Weekly upstream drift detection lives in
 # .github/workflows/upstream-drift.yml (#12); this workflow references it in
@@ -39,7 +45,7 @@ on:
         default: testing
         options: [testing, stable]
   schedule:
-    - cron: '17 4 * * 0'
+    - cron: '17 4 * * *'
   workflow_call:
     inputs:
       image-url:
@@ -259,6 +265,20 @@ jobs:
             { echo "::error::Snapper default is not snapshot $snap_id after reboot" >&2; exit 1; }
           echo "::endgroup::"
           assert_session_up "snapper rollback"
+
+          # One desktop screenshot per run, in the fixed default theme, for README.
+          echo "::group::Desktop screenshot"
+          ssh_run 'set -euo pipefail
+            export XDG_RUNTIME_DIR=/run/user/$(id -u)
+            display=$(find "$XDG_RUNTIME_DIR" -maxdepth 1 -name "wayland-*" ! -name "*.lock" -printf "%f\n" | head -1)
+            export WAYLAND_DISPLAY=${display:-wayland-1}
+            fristad-theme-set "Tokyo Night" >/dev/null 2>&1 || true
+            sleep 5
+            grim /tmp/fristad-desktop.png' &&
+            ssh_run 'cat /tmp/fristad-desktop.png' >"$state/desktop.png" &&
+            echo "- Desktop screenshot captured" >> "$SUMMARY" ||
+            echo "::warning::Could not capture a desktop screenshot"
+          echo "::endgroup::"
           ACCEPTANCE_EOF
 
       - name: Boot and run scripted acceptance stages
@@ -280,7 +300,79 @@ jobs:
             -v "$GITHUB_STEP_SUMMARY:$GITHUB_STEP_SUMMARY" \
             ghcr.io/archlinux/archlinux:latest bash -euo pipefail /acceptance-vm.sh
 
+      - name: Keep the desktop screenshot
+        id: shot
+        if: steps.prereq.outputs.skip != 'true' && always()
+        run: |
+          if [[ -s $RUNNER_TEMP/vm-state/desktop.png ]]; then
+            cp "$RUNNER_TEMP/vm-state/desktop.png" "$RUNNER_TEMP/desktop.png"
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.shot.outputs.present == 'true'
+        with:
+          name: desktop-screenshot
+          path: ${{ runner.temp }}/desktop.png
+
       - name: Summarise
         if: always()
         run: |
           echo "Acceptance VM result: ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+
+  publish-screenshot:
+    name: Publish README screenshot
+    needs: acceptance
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        id: download
+        continue-on-error: true
+        with:
+          name: desktop-screenshot
+          path: shot
+      - name: Commit the screenshot to the readme-screenshot branch
+        if: steps.download.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          # An orphan branch holding only the latest image: main never gets a
+          # bot commit, and the branch stays one commit deep.
+          git init -q site
+          cd site
+          cp ../shot/desktop.png desktop.png
+          printf 'Desktop screenshot from %s at %s.\n' "$RUN_URL" "$SHA" > README.md
+          git add desktop.png README.md
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Desktop screenshot for $SHA"
+          git push -q --force "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:refs/heads/readme-screenshot
+
+  nightly-issue:
+    name: Open or close the nightly failure issue
+    needs: acceptance
+    if: always() && github.event_name == 'schedule'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Report the nightly result
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.acceptance.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 .github/scripts/nightly-issue.py --workflow "Acceptance VM" \
+            --result "$RESULT" --run-url "$RUN_URL" --sha "$GITHUB_SHA"

@@ -13,6 +13,7 @@ One maintainer plus agents: core CI gates every PR, Gems builds and signs packag
 | Migration fixture harness | `.github/workflows/migration-tests.yml` | Every PR and push to `main` |
 | Release checklist: changelog draft and one release issue per CalVer version, gates read from runs on the release commit | `.github/workflows/release-checklist.yml` (`.github/scripts/release.py`) | Manual dispatch with `version` (and optional `sha`, `since`, `advisory`) |
 | Gems mirror health: both channels answer, are fresh (stable 45 days, testing 14 days) and verify; stale or broken opens one alert issue | `.github/workflows/mirror-health.yml` | Daily 05:41 UTC, plus manual dispatch |
+| Acceptance VM: install, update, rollback, desktop screenshot (published to the `readme-screenshot` branch); a failed nightly opens one issue, the next green run closes it | `.github/workflows/acceptance-vm.yml` | Nightly 04:17 UTC, manual dispatch, or `workflow_call` before stable |
 | Visual-evidence nudge | `.github/workflows/visual-evidence.yml` | PRs touching visible surfaces (advisory, not a gate) |
 
 Core CI runs the CLI and non-compositor shell suites inside a stock Arch Linux container (`ghcr.io/archlinux/archlinux:latest`) via `.github/scripts/arch-ci-run.sh`. It installs only public Arch packages from Arch's own mirror; it never pulls an upstream VM image or uses an upstream endpoint. Compositor and graphical acceptance tests need a real desktop session and belong to the local VM smoke once an x86_64 Fristad image exists (#8).
