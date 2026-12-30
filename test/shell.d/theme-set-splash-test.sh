@@ -53,7 +53,7 @@ assert_args() {
 # Tokyo Night's stock colors.toml matches the old Plymouth palette.
 cp "$ROOT/themes/tokyo-night/colors.toml" "$colors_file"
 run_set_splash
-assert_args "Tokyo Night resolves to its Plymouth splash colors" "1a1b26 c0caf5 a8cd76 f7768e"
+assert_args "Tokyo Night resolves to its Plymouth splash colors" "1a1b26 c0caf5 8c42fb f7768e"
 
 # A theme with no splash_* keys falls through to its standard palette.
 cp "$ROOT/themes/catppuccin/colors.toml" "$colors_file"
@@ -88,7 +88,7 @@ assert_args "invalid and overlong splash_* values fall through to the standard k
 printf 'mode = "dark"\n' >"$colors_file"
 run_set_splash
 helper_defaults=$(cat "$call_log")
-assert_args "omitted colors fall back to Tokyo Night splash defaults" "1a1b26 c0caf5 a8cd76 f7768e"
+assert_args "omitted colors fall back to Tokyo Night splash defaults" "1a1b26 c0caf5 8c42fb f7768e"
 
 qml_test_runner=""
 for candidate in /usr/lib/qt6/bin/qmltestrunner /usr/lib/qt6/qmltestrunner; do
@@ -158,7 +158,7 @@ fi
 
 # Matching system colors still invoke the writer when shutdown.png is missing.
 cp "$ROOT/themes/tokyo-night/colors.toml" "$colors_file"
-printf 'background=#1a1b26\nforeground=#c0caf5\naccent=#a8cd76\nerror=#f7768e\n' >"$system_copy"
+printf 'background=#1a1b26\nforeground=#c0caf5\naccent=#8c42fb\nerror=#f7768e\n' >"$system_copy"
 rm -f "$test_tmp/shutdown.png"
 : >"$call_log"
 HOME="$test_tmp/home" \
@@ -166,7 +166,7 @@ HOME="$test_tmp/home" \
   FRISTAD_SPLASH_COLORS_PATH="$system_copy" \
   TEST_CALL_LOG="$call_log" \
   "$ROOT/bin/fristad-theme-set-splash"
-assert_args "matching system colors without shutdown.png still call fristad-theme-set-splash-colors" "1a1b26 c0caf5 a8cd76 f7768e"
+assert_args "matching system colors without shutdown.png still call fristad-theme-set-splash-colors" "1a1b26 c0caf5 8c42fb f7768e"
 
 # Already-matching system copy and shutdown icon skip the privileged write.
 touch "$test_tmp/shutdown.png"
