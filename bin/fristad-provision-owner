@@ -1330,7 +1330,7 @@ run_setup() {
 
   # Finish the trace and show the solid icon, so the handoff doesn't cut in
   # mid-progress.
-  echo done >"$STATE_FILE"
+  echo "done" >"$STATE_FILE"
   render_setup_finish
   # Ahead of the pause, so the picture is ready to follow kmscon at once.
   [[ -f $FINALIZE_WARNING_FLAG ]] || record_finished_icon

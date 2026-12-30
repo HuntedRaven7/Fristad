@@ -20,6 +20,7 @@ for arg in "$@"; do
 done
 
 usage_dir="${XDG_STATE_HOME:-$HOME/.local/state}/fristad/agents/usage"
+# shellcheck disable=SC2086 # $provider is empty or one word; empty must vanish
 accounts=$(fristad-agent-account-state list $provider) || exit 1
 
 # Join each account with the limits its provider's usage record last saw. With

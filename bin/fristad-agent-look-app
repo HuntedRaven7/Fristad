@@ -175,6 +175,7 @@ own_window() {
 
 # Ends the launched program, whether or not its window ever came.
 stop() {
+  # shellcheck disable=SC2086 # either id may be empty and must then vanish
   kill $root $pid 2>/dev/null
   rm -f "$pidfile"
 }
