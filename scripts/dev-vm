@@ -88,7 +88,7 @@ cmd_up() {
     -append "$(cat "$image/cmdline")"
     -uuid "$machine_id"
     -drive "file=$state/run.qcow2,format=qcow2,if=none,id=d0,discard=unmap"
-    -device virtio-blk-pci,drive=d0
+    -device "virtio-blk-pci,drive=d0"
     -smbios "type=11,value=io.systemd.credential.binary:tmpfiles.extra=$keys"
     -device virtio-vga -device virtio-rng-pci "${display[@]}"
     -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$port-:22" -device virtio-net-pci,netdev=n0
