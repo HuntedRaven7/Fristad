@@ -26,6 +26,8 @@ Two other packages live in `fristad-pkgs` but stand alone:
 `fristad-keyring` (GPG keys for pacman) and `fristad-nvim` (the Neovim
 setup; independently seeds `/etc/skel`).
 
+The `common/Containerfile` layer packages the same trees for the bootc image track and adds `system_files/` (Brewfiles, mise toolchain list, Flatpak preinstall declarations); see [common-layer.md](common-layer.md).
+
 Some trees ship in neither package and exist only in the repo:
 `agents/skills/` (contributor task guides), `docs/`, `test/`, and `plans/`.
 
