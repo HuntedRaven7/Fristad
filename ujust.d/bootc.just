@@ -1,6 +1,6 @@
 # Show the current bootc deployment, image and rollback target
 bootc-status:
-  #!/usr/bin/env bash
+  #!/bin/bash
   set -euo pipefail
   if ! command -v bootc >/dev/null 2>&1; then
     echo "bootc is not installed: this looks like a mutable-track system." >&2
@@ -11,7 +11,7 @@ bootc-status:
 
 # Switch variant/channel, e.g. `ujust bootc-switch fristad-nvidia-gaming testing`
 bootc-switch variant="fristad" channel="stable":
-  #!/usr/bin/env bash
+  #!/bin/bash
   set -euo pipefail
   case "{{variant}}" in
     fristad|fristad-nvidia|fristad-gaming|fristad-nvidia-gaming) ;;
@@ -31,7 +31,7 @@ bootc-switch variant="fristad" channel="stable":
 
 # Update everything: uupd when present, else bootc+Flatpak, else mutable track
 update-all:
-  #!/usr/bin/env bash
+  #!/bin/bash
   set -euo pipefail
   if command -v uupd >/dev/null 2>&1; then
     exec uupd
@@ -48,7 +48,7 @@ update-all:
 
 # Menu badge check: exit 0 = newer image ready, 1 = up to date, 2 = unknown
 check-image-badge:
-  #!/usr/bin/env bash
+  #!/bin/bash
   set -uo pipefail
   # Logic: read the booted image reference + digest from `bootc status
   # --json`, fetch the published digest for the same reference with
