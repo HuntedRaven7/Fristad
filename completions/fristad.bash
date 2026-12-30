@@ -253,7 +253,7 @@ _fristad_generated_complete() {
     'icons set') words="" ;;
     'icons switcher') words="" ;;
     'icons update') words="" ;;
-    'install') words="ai and app artcraft browser camera chromium cli dev dev-env dictation docker editor font gaming hermes openclaw preinstalls service terminal" ;;
+    'install') words="ai and app artcraft browser bundle camera chromium cli dev dev-env dictation docker editor font gaming hermes openclaw preinstalls service terminal" ;;
     'install ai') words="chatgpt claude cli herdr hermes openclaw t3" ;;
     'install ai chatgpt') words="" ;;
     'install ai claude') words="" ;;
@@ -268,6 +268,7 @@ _fristad_generated_complete() {
     'install app') words="" ;;
     'install artcraft') words="--all" ;;
     'install browser') words="" ;;
+    'install bundle') words="" ;;
     'install camera') words="" ;;
     'install chromium') words="claude copy ytdlp" ;;
     'install chromium claude') words="" ;;
@@ -516,7 +517,9 @@ _fristad_generated_complete() {
     'runs browser') words="" ;;
     'screenrecord') words="--fullscreen --resolution --status --stop-recording --toggle-audio --webcam-device --webcam-size --with-desktop-audio --with-microphone-audio --with-webcam" ;;
     'screenshot') words="" ;;
-    'setup') words="factory gaming git hostname input keyboard security" ;;
+    'setup') words="brew dev factory gaming git hostname input keyboard security" ;;
+    'setup brew') words="" ;;
+    'setup dev') words="" ;;
     'setup factory') words="reset" ;;
     'setup factory reset') words="" ;;
     'setup gaming') words="--yes" ;;
@@ -593,12 +596,13 @@ _fristad_generated_complete() {
     'tui remove') words="all" ;;
     'tui remove all') words="" ;;
     'up') words="" ;;
-    'update') words="analyze aur available confirm firmware flatpaks health keyring mise orphan pkg restart system time" ;;
+    'update') words="analyze aur available brew confirm firmware flatpaks health keyring mise orphan pkg restart system time" ;;
     'update analyze') words="logs" ;;
     'update analyze logs') words="" ;;
     'update aur') words="pkgs" ;;
     'update aur pkgs') words="--pending" ;;
     'update available') words="" ;;
+    'update brew') words="" ;;
     'update confirm') words="" ;;
     'update firmware') words="" ;;
     'update flatpaks') words="" ;;
@@ -645,7 +649,7 @@ complete -F _fristad_generated_complete fristad
 _fristad_ujust_complete() {
   local cur="${COMP_WORDS[COMP_CWORD]}"
   if (( COMP_CWORD == 1 )); then
-    mapfile -t COMPREPLY < <(compgen -W "backup channel channel-set channel-stable channel-testing doctor fix-doctor first-boot setup-gaming setup-flathub install-app install-package install-aur browse-aur install-browser install-font restore create-snapshot list-snapshots boot-snapshot restore-snapshot migrate pick-theme set-theme list-themes install-theme update-themes update-health update update-check" -- "$cur")
+    mapfile -t COMPREPLY < <(compgen -W "backup channel channel-set channel-stable channel-testing doctor fix-doctor first-boot setup-gaming setup-flathub install-app install-package install-aur browse-aur install-browser install-font restore create-snapshot list-snapshots boot-snapshot restore-snapshot migrate pick-theme set-theme list-themes install-theme update-themes update-health update update-check setup-brew install-bundle setup-dev" -- "$cur")
   else
     COMPREPLY=()
   fi

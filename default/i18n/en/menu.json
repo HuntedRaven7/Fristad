@@ -684,6 +684,21 @@
   "install.development": {
     "label": "Development"
   },
+  "install.development.toolchain": {
+    "label": "Default toolchain"
+  },
+  "install.brew": {
+    "label": "Homebrew"
+  },
+  "install.brew.setup": {
+    "label": "Set up Homebrew"
+  },
+  "install.brew.cli": {
+    "label": "CLI tools"
+  },
+  "install.brew.dev": {
+    "label": "Developer helpers"
+  },
   "install.editor": {
     "label": "Editor"
   },

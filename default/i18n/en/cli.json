@@ -488,6 +488,8 @@
   "update.restartingShell": "Restarting shell",
   "update.pluginsReloaded": "All plugins have been reloaded",
   "update.mise": "Update mise tools",
+  "update.brew": "Update Homebrew packages",
+  "update.brewFailed": "Some Homebrew packages could not be updated. Review the errors above and run %1 to retry.",
   "update.aur": "Update AUR packages",
   "update.aurUnavailable": "AUR is unavailable (so skipping updates)",
   "update.aurSkippedRepo": "Skipping non-AUR foreign packages: %1",
