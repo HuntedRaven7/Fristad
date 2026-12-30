@@ -2,7 +2,7 @@
 
 This is the authoritative inventory of `omacom` repositories relevant to Fristad, with a verdict and a license-verification status for each. Its purpose is to ensure nothing is forked by inertia: Fristad forks the minimum (core, plus ISO later), adapts package recipes into Gems, consumes a handful of small upstream pieces, and skips everything else.
 
-Authoritative decisions come from issue #2 (Route A overview), issue #3 (this inventory), and issue #13 (scope cuts & settled decisions). Topical decisions live in #4 (no oma- apps), #5 (rebrand), #6 (Gems package factory), #7 (channels & repo layout), #8 (ISO deferred), #10 (themes & shell, no catalogs), #11 (no manual/site), and #12 (CI / release / drift detection).
+Authoritative decisions come from issue #2 (Route A overview), issue #3 (this inventory), and issue #13 (scope cuts & settled decisions). Topical decisions live in #4 (no oma- apps), #5 (rebrand), #6 (Gems package factory), #7 (channels & repo layout), #8 (ISO, superseded by #57), #10 (themes & shell, no catalogs), #11 (no manual/site), and #12 (CI / release / drift detection).
 
 ## License verification method and rule
 

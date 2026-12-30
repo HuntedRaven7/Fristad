@@ -1,6 +1,8 @@
 # Fristad ISO/installer — deferred plan (issue #8)
 
-Status: **deferred**. The v1 sequence does not block on an installer ISO; desktop + packages land first (#2), and the public v1 install path is documented in the README (#11). This file records the pre-ISO prep, the settled scope for the later `fristad-iso` ("Gunner" fork), and the handoff requirements for the README install path. No `fristad-iso` code is imported into this tree.
+> **Superseded by issue #57.** Fristad has no installer ISO and will not get one. Installation is a documented archinstall base plus a signed setup program started by a curl bootstrapper; see [`setup.md`](setup.md). The rest of this page is kept as history and is no longer a plan.
+
+Status: **superseded** (was deferred). The v1 sequence does not block on an installer ISO; desktop + packages land first (#2), and the public v1 install path is documented in the README (#11). This file records the pre-ISO prep, the settled scope for the later `fristad-iso` ("Gunner" fork), and the handoff requirements for the README install path. No `fristad-iso` code is imported into this tree.
 
 ## License verification (done 2026-12-29)
 
