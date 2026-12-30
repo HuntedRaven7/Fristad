@@ -1,0 +1,66 @@
+# Fristad Arch bootc image. One Containerfile, four variants
+# (images/variants.json is the matrix authority):
+#   fristad / fristad-nvidia / fristad-gaming / fristad-nvidia-gaming
+# Dual track: the same package lists drive the mutable Arch install.
+# Publish is gated off in CI (vars.FRISTAD_BOOTC_PUBLISH) until Edward
+# makes the first-publish call; PR builds validate only.
+#
+# Config layer (#58): every desktop variant consumes the common scratch
+# layer, channel-matched — a :testing image copies common:testing, a
+# :stable image copies common:stable. The common image is never run;
+# its filesystem tree (configs, defaults, skel, ujust recipes,
+# Brewfiles, units; see docs/common-layer.md) is copied into the image
+# at build time, after packages install so Fristad config wins over
+# package defaults. Server variants (#84) should consume it the same
+# way when they land; nothing here is desktop-specific.
+#
+# common:testing is published from main by common-layer.yml;
+# common:stable appears only when a CalVer tag promotes a tested
+# digest, so it may not exist yet. .github/scripts/bootc-build.sh
+# handles that honestly: it passes COMMON_IMAGE explicitly, and when
+# the channel tag is not pullable it builds common locally from
+# common/Containerfile at the same commit instead of silently using a
+# stale or mismatched layer. Manual builds can do the same:
+#   podman build -f common/Containerfile -t localhost/fristad-common:stable .
+#   podman build -f images/Containerfile \
+#     --build-arg CHANNEL=stable \
+#     --build-arg COMMON_IMAGE=localhost/fristad-common:stable .
+ARG CHANNEL=testing
+ARG COMMON_IMAGE=ghcr.io/huntedraven7/common:${CHANNEL}
+FROM ${COMMON_IMAGE} AS common
+
+FROM docker.io/library/archlinux:latest
+
+ARG VARIANT=fristad
+ARG CHANNEL=testing
+ARG KERNEL=linux
+
+LABEL org.opencontainers.image.title="Fristad" \
+      org.opencontainers.image.source="https://github.com/HuntedRaven7/Fristad" \
+      containers.bootc=1
+
+COPY install/fristad-base.packages install/fristad-base.packages
+COPY default/pacman/ default/pacman/
+COPY build_files/ build_files/
+
+# Kernel first so module/dkms builds target it. Gaming variants pass
+# KERNEL=linux-cachyos (from Gems); others stock Arch linux.
+# NOTE: bootc/bootupd/uupd/linux-cachyos come from Gems; until Gems#36
+# merges and publishes, this build is expected to fail at this step in a
+# full build and CI treats the image build as validate-only.
+RUN pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware \
+ && build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL"
+
+# The common layer, then this repo's system_files/ overlay on top of
+# it. Common already carries system_files/ from the commit it was
+# built at; copying the local tree again keeps bootc-specific overlay
+# files added since then (container policy, prepare-root, presets)
+# in the image until the next common publish includes them.
+COPY --from=common / /
+COPY system_files/ /
+
+RUN build_files/scripts/20-bootc-layout.sh "$KERNEL" \
+ && rm -rf build_files install default \
+ && bootc container lint
+
+CMD ["/sbin/init"]

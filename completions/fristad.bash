@@ -655,7 +655,7 @@ complete -F _fristad_generated_complete fristad
 _fristad_ujust_complete() {
   local cur="${COMP_WORDS[COMP_CWORD]}"
   if (( COMP_CWORD == 1 )); then
-    mapfile -t COMPREPLY < <(compgen -W "backup channel channel-set channel-stable channel-testing bug-report known-issues doctor fix-doctor first-boot setup-gaming setup-flathub install-app install-package install-aur browse-aur install-browser install-font restore create-snapshot list-snapshots boot-snapshot restore-snapshot migrate pick-theme set-theme list-themes install-theme update-themes update-health update update-check setup-brew install-bundle setup-dev" -- "$cur")
+    mapfile -t COMPREPLY < <(compgen -W "backup bootc-status bootc-switch update-all check-image-badge channel channel-set channel-stable channel-testing bug-report known-issues doctor fix-doctor first-boot setup-gaming setup-flathub install-app install-package install-aur browse-aur install-browser install-font restore create-snapshot list-snapshots boot-snapshot restore-snapshot migrate pick-theme set-theme list-themes install-theme update-themes update-health update update-check setup-brew install-bundle setup-dev" -- "$cur")
   else
     COMPREPLY=()
   fi

@@ -1,0 +1,10 @@
+# Bootc base additions on top of install/fristad-base.packages (single source
+# for the desktop package set; this list is only the bootc substrate).
+bootc
+bootupd
+uupd
+dracut
+composefs
+ostree
+skopeo
+flatpak

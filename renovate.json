@@ -1,0 +1,46 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Fristad freshness: GitHub Actions pinned by SHA with automerge on green, container bases in Containerfiles, Go modules. Plugins and other fast-moving bits are built-in/latest, not pinned, so they are deliberately not managed here.",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests"
+  ],
+  "enabledManagers": [
+    "github-actions",
+    "dockerfile",
+    "gomod"
+  ],
+  "dockerfile": {
+    "managerFilePatterns": [
+      "/(^|\\/)Containerfile$/",
+      "/(^|\\/)Containerfile\\.[^/]+$/",
+      "/(^|\\/)Dockerfile$/"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "Action SHA bumps automerge when CI is green (settled decision). internalChecksFilter=strict makes Renovate wait for all status checks before automerging; branch protection on main is the other half of this gate.",
+      "matchManagers": ["github-actions"],
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": true,
+      "internalChecksFilter": "strict"
+    },
+    {
+      "description": "Container base bumps change the shipped image; human review, no automerge.",
+      "matchManagers": ["dockerfile"],
+      "automerge": false,
+      "labels": ["dependencies", "container-base"]
+    },
+    {
+      "description": "Go module bumps: grouped weekly, human review.",
+      "matchManagers": ["gomod"],
+      "automerge": false,
+      "groupName": "go modules",
+      "schedule": ["before 6am on monday"],
+      "labels": ["dependencies", "go"]
+    }
+  ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2
+}

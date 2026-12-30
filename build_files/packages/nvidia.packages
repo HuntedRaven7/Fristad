@@ -1,0 +1,5 @@
+# NVIDIA variants (separate images, never in the base image).
+nvidia-open-dkms
+nvidia-utils
+lib32-nvidia-utils
+egl-wayland
