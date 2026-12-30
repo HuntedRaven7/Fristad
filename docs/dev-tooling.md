@@ -8,7 +8,7 @@ Commands for working on Fristad and for reporting problems with it.
 
 ## Upstream diff: `fristad dev upstream-diff`
 
-Compares Fristad files with the `upstream` remote after replaying the rebrand (`scripts/rename-omarchy-to-fristad.sh`) over the upstream copy, so the diff holds real changes and not renames.
+Compares Fristad files with the `upstream` remote after replaying the rebrand script from `scripts/` over the upstream copy (the same one the cherry-pick procedure in `CONTRIBUTING.md` uses), so the diff holds real changes and not renames.
 
 ```bash
 fristad dev upstream-diff --fetch bin/fristad-update   # diff one file
