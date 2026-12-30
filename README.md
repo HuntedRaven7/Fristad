@@ -12,6 +12,8 @@ Fristad's mark is Ewdard's original pixel-art arch over a winding river, purple 
 
 ![Fristad default theme: Tokyo Night preview with the Fristad mark](themes/tokyo-night/preview.png)
 
+The nightly acceptance VM run publishes a screenshot of the real desktop in Tokyo Night to the [`readme-screenshot`](https://github.com/HuntedRaven7/Fristad/tree/readme-screenshot) branch: [latest desktop screenshot](https://raw.githubusercontent.com/HuntedRaven7/Fristad/readme-screenshot/desktop.png). It appears once a Fristad VM image is configured for CI (#8).
+
 Fresh installs start on **Tokyo Night** (the bundled default in `default/regions/global/theme`, resolved by `fristad-theme-default`). The boot splash and greetd login screen take their background, foreground, accent and error colors from the active theme's splash palette (`/var/lib/fristad/login/colors`, with Tokyo Night's values on first boot before the first theme set), and draw Fristad's pixel F emblem and FRISTAD wordmark in that accent.
 
 ![Fristad boot and login wordmark](default/plymouth/logo.png)
