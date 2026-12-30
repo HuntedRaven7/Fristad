@@ -28,3 +28,5 @@ voxtype
 wtype
 # Firewall: nftables rules for Docker forwarding, no ufw-docker.
 nftables
+# Wallpaper daemon: awww from Arch, replacing owe.
+awww

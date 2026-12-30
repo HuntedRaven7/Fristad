@@ -46,12 +46,12 @@ else
       fristad-nvim) ;;
       # LocalSend is a Flatpak preinstall, herdr/pi/cliamp brew preinstalls; ufw-docker is replaced by
       # nftables rules; fristad-screensaver ships in system_files/.
-      localsend|ufw-docker|fristad-screensaver|herdr|pi-coding-agent|cliamp) ;;
+      localsend|ufw-docker|fristad-screensaver|herdr|pi-coding-agent|cliamp|owe) ;;
       # Not in Arch or Gems yet: AUR-only / fristad-only names that
       # need Gems recipes before they can be baked into an image
       # (paru cannot run in an image build). Filtered here so the
       # image builds; tracked in docs/bootc.md "Package gaps".
-      disktree-bin|owe|\
+      disktree-bin|\
       playwright-cli|qtengine|tzupdate|asdcontrol|\
       fantasi|flowtunes|fristad-hyprland-titlebars|fristad-local-ai|\
       hyprland-preview-share-picker|superwhisper-bin) ;;
