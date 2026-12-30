@@ -1,0 +1,169 @@
+#!/bin/bash
+
+# One-command Fristad development VM: boots a Fristad VM image in QEMU with
+# this checkout shared into the guest, so edits on the host show up in the VM
+# at once.
+#
+#   scripts/dev-vm up <image_dir>   boot (or reuse) the VM and mount the checkout
+#   scripts/dev-vm ssh [cmd...]     open a shell in the VM, or run a command
+#   scripts/dev-vm status           say whether the VM is running
+#   scripts/dev-vm stop [--reset]   power it off; --reset also drops its disk
+#
+# image_dir holds base.qcow2 with vmlinuz, initrd and cmdline beside it, the
+# same layout test/ci-vm and .github/workflows/vm-smoke.yml take. The base image
+# is never written: the VM runs on a copy-on-write overlay in
+# $XDG_STATE_HOME/fristad/dev-vm, which survives `stop` so installed packages
+# stay until `stop --reset`.
+#
+# The checkout is exported over 9p (no daemon) and mounted at /mnt/fristad in
+# the guest. Point the guest at it with `fristad dev link /mnt/fristad`.
+#
+# Env: SMP (default 4), MEM (default 8G), SSH_PORT (default 2222),
+# HEADLESS=1 for no window, SSH_USER (default fristad), DRY_RUN=1 to print the
+# QEMU command and exit.
+
+set -euo pipefail
+
+checkout=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
+state="${XDG_STATE_HOME:-$HOME/.local/state}/fristad/dev-vm"
+port=${SSH_PORT:-2222}
+user=${SSH_USER:-fristad}
+SSH_EXTRA=()
+
+usage() {
+  sed -n '3,24p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+}
+
+need() {
+  command -v "$1" >/dev/null 2>&1 || {
+    echo "dev-vm: $1 is required (Arch: pacman -S qemu-base qemu-hw-display-virtio-vga openssh)" >&2
+    exit 1
+  }
+}
+
+ssh_vm() {
+  ssh "${SSH_EXTRA[@]}" -i "$state/id_ed25519" -p "$port" -o BatchMode=yes -o IdentitiesOnly=yes \
+    -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o LogLevel=ERROR \
+    -o ConnectTimeout=3 "$user@127.0.0.1" "$@"
+}
+
+running() {
+  [[ -f $state/qemu.pid ]] && kill -0 "$(cat "$state/qemu.pid")" 2>/dev/null
+}
+
+cmd_up() {
+  local image=${1:-}
+  if [[ -z $image ]] || [[ ! -f $image/base.qcow2 || ! -f $image/vmlinuz || ! -f $image/initrd || ! -f $image/cmdline ]]; then
+    echo "dev-vm: up needs <image_dir> holding base.qcow2, vmlinuz, initrd and cmdline" >&2
+    exit 1
+  fi
+  need qemu-system-x86_64
+  need qemu-img
+  need ssh-keygen
+
+  if running; then
+    echo "dev-vm: already running (ssh port $port)"
+    return 0
+  fi
+
+  mkdir -p "$state"
+  chmod 700 "$state"
+  [[ -f $state/id_ed25519 ]] || ssh-keygen -q -t ed25519 -N '' -C fristad-dev-vm -f "$state/id_ed25519"
+  [[ -f $state/run.qcow2 ]] ||
+    qemu-img create -qf qcow2 -b "$(realpath "$image/base.qcow2")" -F qcow2 "$state/run.qcow2" >/dev/null
+
+  # The key reaches the guest as a systemd credential, so the image holds none.
+  local keys display=(-display gtk) machine_id
+  keys=$(printf 'd /home/%s/.ssh 0700 %s %s -\nf+ /home/%s/.ssh/authorized_keys 0600 %s %s - %s\n' \
+    "$user" "$user" "$user" "$user" "$user" "$user" "$(cat "$state/id_ed25519.pub")" | base64 -w0)
+  [[ ${HEADLESS:-0} != 1 ]] || display=(-display none)
+  # A fixed machine ID per dev VM keeps journals and snapshots coherent across boots.
+  [[ -f $state/uuid ]] || cat /proc/sys/kernel/random/uuid >"$state/uuid"
+  machine_id=$(cat "$state/uuid")
+
+  local -a qemu=(
+    qemu-system-x86_64 -cpu host -enable-kvm -machine "q35,accel=kvm"
+    -smp "${SMP:-4}" -m "${MEM:-8G}"
+    -kernel "$image/vmlinuz" -initrd "$image/initrd"
+    -append "$(cat "$image/cmdline")"
+    -uuid "$machine_id"
+    -drive "file=$state/run.qcow2,format=qcow2,if=none,id=d0,discard=unmap"
+    -device "virtio-blk-pci,drive=d0"
+    -smbios "type=11,value=io.systemd.credential.binary:tmpfiles.extra=$keys"
+    -device virtio-vga -device virtio-rng-pci "${display[@]}"
+    -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$port-:22" -device "virtio-net-pci,netdev=n0"
+    -virtfs "local,path=$checkout,mount_tag=fristad,security_model=none,id=fristad"
+    -pidfile "$state/qemu.pid" -daemonize
+  )
+
+  if [[ ${DRY_RUN:-0} == 1 ]]; then
+    printf '%q ' "${qemu[@]}"
+    echo
+    return 0
+  fi
+
+  "${qemu[@]}"
+  echo "dev-vm: booting, waiting for SSH on port $port"
+  local waited=0
+  until ssh_vm true 2>/dev/null; do
+    if (( waited >= 300 )); then
+      echo "dev-vm: no SSH after 300 s; the VM keeps running, try scripts/dev-vm ssh later" >&2
+      exit 1
+    fi
+    sleep 2
+    waited=$(( waited + 2 ))
+  done
+
+  ssh_vm 'sudo -n mkdir -p /mnt/fristad && { mountpoint -q /mnt/fristad || sudo -n mount -t 9p -o trans=virtio,version=9p2000.L,msize=1048576 fristad /mnt/fristad; }'
+  echo "dev-vm: ready after ${waited} s. Checkout mounted at /mnt/fristad."
+  echo "  shell:        scripts/dev-vm ssh"
+  echo "  use checkout: scripts/dev-vm ssh fristad dev link /mnt/fristad"
+}
+
+cmd_ssh() {
+  running || { echo "dev-vm: not running; start it with: scripts/dev-vm up <image_dir>" >&2; exit 1; }
+  if (( $# > 0 )); then
+    ssh_vm "$@"
+  else
+    SSH_EXTRA=(-t)
+    ssh_vm
+  fi
+}
+
+cmd_status() {
+  if running; then
+    echo "running (ssh port $port, state in $state)"
+  else
+    echo "stopped"
+    return 1
+  fi
+}
+
+cmd_stop() {
+  if running; then
+    ssh_vm 'sudo -n systemctl poweroff' 2>/dev/null || kill "$(cat "$state/qemu.pid")" 2>/dev/null || true
+    local waited=0
+    while running && (( waited < 30 )); do
+      sleep 1
+      waited=$(( waited + 1 ))
+    done
+    running && kill "$(cat "$state/qemu.pid")" 2>/dev/null || true
+  fi
+  if [[ ${1:-} == "--reset" ]]; then
+    rm -f "$state/run.qcow2" "$state/uuid" "$state/qemu.pid"
+    echo "dev-vm: disk overlay dropped"
+  fi
+}
+
+case ${1:-} in
+  up) shift; cmd_up "$@" ;;
+  ssh) shift; cmd_ssh "$@" ;;
+  status) cmd_status ;;
+  stop) shift; cmd_stop "$@" ;;
+  -h|--help|help|"") usage ;;
+  *)
+    echo "dev-vm: unknown command: $1" >&2
+    usage >&2
+    exit 1
+    ;;
+esac
