@@ -14,6 +14,7 @@ function __fristad_generated_complete
             printf '%s\n' 'boot'
             printf '%s\n' 'branding'
             printf '%s\n' 'brightness'
+            printf '%s\n' 'bug'
             printf '%s\n' 'camera'
             printf '%s\n' 'capture'
             printf '%s\n' 'channel'
@@ -43,6 +44,7 @@ function __fristad_generated_complete
             printf '%s\n' 'icons'
             printf '%s\n' 'install'
             printf '%s\n' 'kernel'
+            printf '%s\n' 'known'
             printf '%s\n' 'launch'
             printf '%s\n' 'logout'
             printf '%s\n' 'menu'
@@ -287,6 +289,12 @@ function __fristad_generated_complete
             printf '%s\n' '--no-osd'
         case brightness keyboard mute
             return
+        case bug
+            printf '%s\n' 'report'
+        case bug report
+            printf '%s\n' '--output'
+            printf '%s\n' '--print'
+            printf '%s\n' '--redact'
         case camera
             printf '%s\n' 'tuning'
             printf '%s\n' '--json'
@@ -386,6 +394,7 @@ function __fristad_generated_complete
             printf '%s\n' 'theme'
             printf '%s\n' 'ui'
             printf '%s\n' 'unlink'
+            printf '%s\n' 'upstream'
         case dev add
             printf '%s\n' 'migration'
         case dev add migration
@@ -431,6 +440,13 @@ function __fristad_generated_complete
             return
         case dev unlink
             printf '%s\n' '--no-reboot'
+        case dev upstream
+            printf '%s\n' 'diff'
+        case dev upstream diff
+            printf '%s\n' '--fetch'
+            printf '%s\n' '--ref'
+            printf '%s\n' '--rename-only'
+            printf '%s\n' '--stat'
         case device
             printf '%s\n' 'gpu'
             printf '%s\n' 'keyboard'
@@ -796,6 +812,7 @@ function __fristad_generated_complete
             printf '%s\n' 'app'
             printf '%s\n' 'artcraft'
             printf '%s\n' 'browser'
+            printf '%s\n' 'bundle'
             printf '%s\n' 'camera'
             printf '%s\n' 'chromium'
             printf '%s\n' 'cli'
@@ -845,6 +862,8 @@ function __fristad_generated_complete
         case install artcraft
             printf '%s\n' '--all'
         case install browser
+            return
+        case install bundle
             return
         case install camera
             return
@@ -993,6 +1012,13 @@ function __fristad_generated_complete
             return
         case kernel
             return
+        case known
+            printf '%s\n' 'issues'
+        case known issues
+            printf '%s\n' '--all'
+            printf '%s\n' '--file'
+            printf '%s\n' '--json'
+            printf '%s\n' '--notice'
         case launch
             printf '%s\n' '1password'
             printf '%s\n' 'about'
@@ -1543,6 +1569,8 @@ function __fristad_generated_complete
         case screenshot
             return
         case setup
+            printf '%s\n' 'brew'
+            printf '%s\n' 'dev'
             printf '%s\n' 'factory'
             printf '%s\n' 'gaming'
             printf '%s\n' 'git'
@@ -1550,6 +1578,10 @@ function __fristad_generated_complete
             printf '%s\n' 'input'
             printf '%s\n' 'keyboard'
             printf '%s\n' 'security'
+        case setup brew
+            return
+        case setup dev
+            return
         case setup factory
             printf '%s\n' 'reset'
         case setup factory reset
@@ -1751,6 +1783,7 @@ function __fristad_generated_complete
             printf '%s\n' 'analyze'
             printf '%s\n' 'aur'
             printf '%s\n' 'available'
+            printf '%s\n' 'brew'
             printf '%s\n' 'confirm'
             printf '%s\n' 'firmware'
             printf '%s\n' 'flatpaks'
@@ -1771,6 +1804,8 @@ function __fristad_generated_complete
         case update aur pkgs
             printf '%s\n' '--pending'
         case update available
+            return
+        case update brew
             return
         case update confirm
             return
@@ -1860,6 +1895,8 @@ complete -c ujust -f -n '__fish_use_subcommand' -a 'channel' -d 'Show the active
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel-set' -d 'Switch the Gems channel (stable or testing), taking a snapshot first'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel-stable' -d 'Use the stable Gems channel'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel-testing' -d 'Use the testing Gems channel'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'bug-report' -d 'Collect a redacted bug-report bundle to attach to a GitHub issue'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'known-issues' -d 'Show known issues that apply to this version and hardware'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'doctor' -d 'Check system health (pacman, Gems, Flatpak, paru, config, services, snapshots, disk)'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'fix-doctor' -d 'Apply safe fixes for issues reported by doctor'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'first-boot' -d 'Re-run the first-boot setup wizard'
@@ -1885,3 +1922,6 @@ complete -c ujust -f -n '__fish_use_subcommand' -a 'update-themes' -d 'Update ex
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update-health' -d 'Check post-update health and offer a Snapper rollback if something broke'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update' -d 'Update Fristad and system packages (the intended update path)'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update-check' -d 'Check whether Fristad or Arch updates are available'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'setup-brew' -d 'Install Homebrew for your user, with its small preinstall set'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'install-bundle' -d 'List the opt-in Homebrew bundles, or install one by name'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'setup-dev' -d 'Install the default development toolchain (Node.js, Python, Go) with mise'

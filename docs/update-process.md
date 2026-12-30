@@ -58,14 +58,14 @@ ujust update
        ├─ fristad-update-analyze-logs
        ├─ fristad-done mark first-update; clear the shell update indicator
        ├─ fristad-update-restart --services-only
-       ├─ fristad-hook post-update; fristad-update-mise
+       ├─ fristad-hook post-update; fristad-update-mise; fristad-update-brew
        ├─ fristad-restart-browser --quiet
        ├─ fristad-update-boot (platform boot verification)
        ├─ fristad-update-stay-awake stop
        └─ fristad-update-restart --reboot-only
 ```
 
-The `-y` flag (for example `ujust update -y`) skips confirmation and suppresses interactive prompts while still requiring sudo authorization. Mise and AUR failures warn and do not skip boot verification or the reboot prompt. If the platform's boot verification fails, the update exits non-zero without offering a reboot.
+The `-y` flag (for example `ujust update -y`) skips confirmation and suppresses interactive prompts while still requiring sudo authorization. Mise, Homebrew (`fristad-update-brew`, which does nothing unless the user set Homebrew up, see [user-layer.md](user-layer.md)) and AUR failures warn and do not skip boot verification or the reboot prompt. If the platform's boot verification fails, the update exits non-zero without offering a reboot.
 
 ## Raw pacman: warn only
 

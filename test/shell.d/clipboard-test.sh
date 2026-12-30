@@ -930,6 +930,12 @@ if [[ $1 == --list-types ]]; then
 fi
 if [[ ${WATCH_LOG:-} != "" && $* == *--watch* ]]; then
   printf '%s | %s\n' "$*" "${CLIPHIST_MAX_ITEMS:-}" >>"$WATCH_LOG"
+  # The watcher exits as soon as either wl-paste does and stops the other, so
+  # stay up until both have logged (or give up after 5 s).
+  for _ in {1..50}; do
+    (( $(wc -l <"$WATCH_LOG") >= 2 )) && break
+    sleep 0.1
+  done
   exit 0
 fi
 SH

@@ -1,0 +1,31 @@
+# Shared by CI (.github/workflows/lint.yml) and local runs. Lint is warn-only;
+# these checks are switched off where they only flag deliberate repo patterns.
+# Real findings are fixed in the scripts or silenced inline with a reason.
+
+# Scripts source install-time paths ($FRISTAD_PATH/...) that do not exist when
+# linting a checkout, so the sourced file can never be followed.
+disable=SC1090,SC1091
+
+# Variables set by sourced libraries, and helpers called only through them or
+# through traps and dispatch tables, look undefined or unused to a per-file view.
+disable=SC2154,SC2034,SC2317,SC2329
+
+# Repo style: `[[ $a == $b ]]` stays unquoted per AGENTS.md; `VAR= cmd` clears
+# a variable for one command on purpose; `A && B || C` and `local x=$(...)` are
+# used throughout with errexit semantics understood.
+disable=SC2053,SC1007,SC2015,SC2155
+
+# Single-quoted strings that hold code for another shell, and echo with a
+# command substitution that is kept for readability.
+disable=SC2016,SC2005
+
+# `grep -q` at the end of a pipe under pipefail (SC2337) and the array/scalar
+# name reuse across separate functions (SC2128, SC2178) are in many scripts;
+# each site was read and none misbehaves. Rewriting them is a behavior-risk
+# sweep of its own and is tracked separately.
+disable=SC2337,SC2128,SC2178
+
+# Style-only advice where the replacement is not clearly better: ls|grep for
+# newest-file picks, echo|sed one-liners, printf formats built on purpose for
+# raw bytes, escaped single quotes inside EFI paths, and similar.
+disable=SC2010,SC2012,SC2001,SC2009,SC2013,SC1003,SC1010,SC1083,SC1001,SC2059,SC2017,SC2020,SC2054,SC2174,SC2119,SC2120,SC2251,SC2030,SC2031

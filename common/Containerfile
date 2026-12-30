@@ -1,0 +1,50 @@
+# The Fristad common layer: configs, defaults, skel, profile.d, ujust recipes,
+# Brewfiles, units and Flatpak preinstall declarations as a bare filesystem tree.
+# It holds no packages and runs nothing. A bootc image consumes it with
+#   COPY --from=ghcr.io/huntedraven7/common:stable / /
+# See docs/common-layer.md. Build from the repository root:
+#   podman build -f common/Containerfile -t common .
+#
+# The source paths are the repo's own trees, so nothing here is a second copy:
+# the mapping follows "Build-time map" in docs/file-layout.md.
+FROM scratch
+
+LABEL org.opencontainers.image.title="Fristad common layer" \
+      org.opencontainers.image.description="Fristad configs and defaults as a scratch layer for bootc images" \
+      org.opencontainers.image.source="https://github.com/HuntedRaven7/Fristad" \
+      org.opencontainers.image.licenses="MIT"
+
+# Commands. FRISTAD_PATH is /usr/share/fristad, and scripts call
+# "$FRISTAD_PATH/bin/..." as well as bare names, so both paths carry them.
+COPY bin/ /usr/bin/
+COPY bin/ /usr/share/fristad/bin/
+
+# Runtime trees the fristad package ships under /usr/share/fristad.
+COPY default/ /usr/share/fristad/default/
+COPY config/ /usr/share/fristad/config/
+COPY install/ /usr/share/fristad/install/
+COPY migrations/ /usr/share/fristad/migrations/
+COPY shell/ /usr/share/fristad/shell/
+COPY themes/ /usr/share/fristad/themes/
+COPY icons/ /usr/share/fristad/icons/
+COPY applications/ /usr/share/fristad/applications/
+
+# ujust recipes: the justfile imports ujust.d/*.just next to it.
+COPY justfile /usr/share/fristad/ujust/justfile
+COPY ujust.d/ /usr/share/fristad/ujust/ujust.d/
+
+# Seed for new users: config tree, launchers and bashrc (see "Seed" in docs/file-layout.md).
+COPY config/ /etc/skel/.config/
+COPY applications/*.desktop /etc/skel/.local/share/applications/
+COPY default/bashrc /etc/skel/.bashrc
+
+# /etc drop-ins, profile.d included.
+COPY etc/ /etc/
+
+# systemd units.
+COPY default/systemd/system/ /usr/lib/systemd/system/
+COPY default/systemd/user/ /usr/lib/systemd/user/
+
+# Overlay: Brewfiles, the Homebrew installer pin, the mise toolchain list and the
+# Flatpak preinstall declarations. Last, so it wins any overlap.
+COPY system_files/ /

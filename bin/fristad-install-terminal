@@ -26,6 +26,7 @@ esac
 echo "Installing $package..."
 
 # Install package
+# shellcheck disable=SC2086 # $package may name several packages
 if fristad-pkg-add $package; then
   # Copy custom desktop entries with X-TerminalArg* keys
   if [[ $package == "alacritty" ]]; then

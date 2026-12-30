@@ -5,7 +5,7 @@ _fristad_generated_complete() {
   local path="${path_words[*]}"
   local words=""
   case "$path" in
-    "") words="agent ascii audio background backup bar battery bluetooth boot branding brightness camera capture channel clipboard cmd commands crash debug default dev device dictation disk display dns dock doctor drive file focus font games hibernation hook hw hyprland icons install kernel launch logout menu migrate models monitor network nightlight notification openclaw osd pkg plugin power powerprofiles reboot reduced refresh reinstall reminder remove restart restore rollcall runs screenrecord screenshot setup share shell show shutdown snapshot sudo system tailscale theme toggle transcode tui up update version voxtype weather webapp windows" ;;
+    "") words="agent ascii audio background backup bar battery bluetooth boot branding brightness bug camera capture channel clipboard cmd commands crash debug default dev device dictation disk display dns dock doctor drive file focus font games hibernation hook hw hyprland icons install kernel known launch logout menu migrate models monitor network nightlight notification openclaw osd pkg plugin power powerprofiles reboot reduced refresh reinstall reminder remove restart restore rollcall runs screenrecord screenshot setup share shell show shutdown snapshot sudo system tailscale theme toggle transcode tui up update version voxtype weather webapp windows" ;;
     'agent') words="account crash instructions look make prompt resume usage" ;;
     'agent account') words="add copy list remove rename threshold use" ;;
     'agent account add') words="--check --events --reauth" ;;
@@ -65,6 +65,8 @@ _fristad_generated_complete() {
     'brightness display ddc') words="" ;;
     'brightness keyboard') words="mute" ;;
     'brightness keyboard mute') words="" ;;
+    'bug') words="report" ;;
+    'bug report') words="--output --print --redact" ;;
     'camera') words="tuning" ;;
     'camera tuning') words="--force" ;;
     'capture') words="qr screenrecording screenshot text webcam" ;;
@@ -95,7 +97,7 @@ _fristad_generated_complete() {
     'default dictation') words="" ;;
     'default editor') words="" ;;
     'default terminal') words="" ;;
-    'dev') words="add benchmark font install link pkg status theme ui unlink" ;;
+    'dev') words="add benchmark font install link pkg status theme ui unlink upstream" ;;
     'dev add') words="migration" ;;
     'dev add migration') words="--no-edit" ;;
     'dev benchmark') words="cli theme theme-switcher" ;;
@@ -115,6 +117,8 @@ _fristad_generated_complete() {
     'dev ui') words="preview" ;;
     'dev ui preview') words="" ;;
     'dev unlink') words="--no-reboot" ;;
+    'dev upstream') words="diff" ;;
+    'dev upstream diff') words="--fetch --ref --rename-only --stat" ;;
     'device') words="gpu keyboard touchpad touchscreen" ;;
     'device gpu') words="hybrid" ;;
     'device gpu hybrid') words="" ;;
@@ -253,7 +257,7 @@ _fristad_generated_complete() {
     'icons set') words="" ;;
     'icons switcher') words="" ;;
     'icons update') words="" ;;
-    'install') words="ai and app artcraft browser camera chromium cli dev dev-env dictation docker editor font gaming hermes openclaw preinstalls service terminal" ;;
+    'install') words="ai and app artcraft browser bundle camera chromium cli dev dev-env dictation docker editor font gaming hermes openclaw preinstalls service terminal" ;;
     'install ai') words="chatgpt claude cli herdr hermes openclaw t3" ;;
     'install ai chatgpt') words="" ;;
     'install ai claude') words="" ;;
@@ -268,6 +272,7 @@ _fristad_generated_complete() {
     'install app') words="" ;;
     'install artcraft') words="--all" ;;
     'install browser') words="" ;;
+    'install bundle') words="" ;;
     'install camera') words="" ;;
     'install chromium') words="claude copy ytdlp" ;;
     'install chromium claude') words="" ;;
@@ -326,6 +331,8 @@ _fristad_generated_complete() {
     'install service tailscale') words="" ;;
     'install terminal') words="" ;;
     'kernel') words="" ;;
+    'known') words="issues" ;;
+    'known issues') words="--all --file --json --notice" ;;
     'launch') words="1password about battlenet browser discord editor files floating manual openclaw or screensaver signal spotify terminal tui versions webapp" ;;
     'launch 1password') words="" ;;
     'launch about') words="" ;;
@@ -516,7 +523,9 @@ _fristad_generated_complete() {
     'runs browser') words="" ;;
     'screenrecord') words="--fullscreen --resolution --status --stop-recording --toggle-audio --webcam-device --webcam-size --with-desktop-audio --with-microphone-audio --with-webcam" ;;
     'screenshot') words="" ;;
-    'setup') words="factory gaming git hostname input keyboard security" ;;
+    'setup') words="brew dev factory gaming git hostname input keyboard security" ;;
+    'setup brew') words="" ;;
+    'setup dev') words="" ;;
     'setup factory') words="reset" ;;
     'setup factory reset') words="" ;;
     'setup gaming') words="--yes" ;;
@@ -593,12 +602,13 @@ _fristad_generated_complete() {
     'tui remove') words="all" ;;
     'tui remove all') words="" ;;
     'up') words="" ;;
-    'update') words="analyze aur available confirm firmware flatpaks health keyring mise orphan pkg restart system time" ;;
+    'update') words="analyze aur available brew confirm firmware flatpaks health keyring mise orphan pkg restart system time" ;;
     'update analyze') words="logs" ;;
     'update analyze logs') words="" ;;
     'update aur') words="pkgs" ;;
     'update aur pkgs') words="--pending" ;;
     'update available') words="" ;;
+    'update brew') words="" ;;
     'update confirm') words="" ;;
     'update firmware') words="" ;;
     'update flatpaks') words="" ;;
@@ -645,7 +655,7 @@ complete -F _fristad_generated_complete fristad
 _fristad_ujust_complete() {
   local cur="${COMP_WORDS[COMP_CWORD]}"
   if (( COMP_CWORD == 1 )); then
-    mapfile -t COMPREPLY < <(compgen -W "backup channel channel-set channel-stable channel-testing doctor fix-doctor first-boot setup-gaming setup-flathub install-app install-package install-aur browse-aur install-browser install-font restore create-snapshot list-snapshots boot-snapshot restore-snapshot migrate pick-theme set-theme list-themes install-theme update-themes update-health update update-check" -- "$cur")
+    mapfile -t COMPREPLY < <(compgen -W "backup channel channel-set channel-stable channel-testing bug-report known-issues doctor fix-doctor first-boot setup-gaming setup-flathub install-app install-package install-aur browse-aur install-browser install-font restore create-snapshot list-snapshots boot-snapshot restore-snapshot migrate pick-theme set-theme list-themes install-theme update-themes update-health update update-check setup-brew install-bundle setup-dev" -- "$cur")
   else
     COMPREPLY=()
   fi

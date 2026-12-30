@@ -78,5 +78,9 @@ if [ -d /opt/rocm/bin ]; then
   esac
 fi
 
+# Homebrew, for the user who installed it: appended after everything above, so
+# pacman's tools always win (default/bash/brew-env, docs/user-layer.md).
+[ -r "$FRISTAD_PATH/default/bash/brew-env" ] && . "$FRISTAD_PATH/default/bash/brew-env"
+
 export PATH
 _FRISTAD_ENV_BOOTSTRAPPED=1

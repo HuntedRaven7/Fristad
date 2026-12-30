@@ -118,7 +118,7 @@ fristad-base.packages,luarocks,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,man-db,Arch repo,active,public Arch mirrors (core),
 fristad-base.packages,maplemono-nf-cn-basic,fristad-pkgs-only,cut-china-i18n (#13),— (excluded from Fristad),in pkgs.fristad.org (7.9-1)
 fristad-base.packages,mariadb-libs,Arch repo,active,public Arch mirrors (extra),
-fristad-base.packages,mise-bin,AUR,active,paru (AUR) or Gems prebuilt recipe (adapt from fristad-pkgs),AUR 2026.12.21-1; in pkgs.fristad.org (2026.12.20-1)
+fristad-base.packages,mise,Arch repo,active,public Arch mirrors (extra),replaces AUR mise-bin (#58)
 fristad-base.packages,monologue,fristad-pkgs-only,dropped-oma (#4),— (excluded from Fristad),in pkgs.fristad.org (0.4.1-1)
 fristad-base.packages,gnome-disk-utility,Arch repo,active,public Arch mirrors (extra),
 fristad-base.packages,nodejs,Arch repo,active,public Arch mirrors (extra),

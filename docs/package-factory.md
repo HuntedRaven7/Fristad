@@ -54,7 +54,6 @@ These 29 packages are the entire active x86_64 set that does **not** come straig
 | `facetimehd-dkms` | AUR | `paru` (AUR) or Gems prebuilt recipe (Intel T2 Macs) |
 | `localsend` | AUR | `paru` (AUR) or Gems prebuilt recipe |
 | `macbook12-spi-driver-dkms` | AUR | `paru` (AUR) or Gems prebuilt recipe (Intel Macs) |
-| `mise-bin` | AUR | `paru` (AUR) or Gems prebuilt recipe (Arch `extra/mise` is the upstream-free alternative) |
 | `nvidia-580xx-dkms` | AUR | `paru` (AUR) or Gems prebuilt recipe for legacy GSP-off GPUs; stock `linux` uses `-dkms`, never `linux-fristad-nvidia-580xx` |
 | `nvidia-580xx-utils` | AUR | paired with `nvidia-580xx-dkms` |
 | `qmk-hid` | AUR | `paru` (AUR) or Gems prebuilt recipe (Framework 16) |
