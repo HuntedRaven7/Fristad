@@ -1,5 +1,6 @@
 # Update Fristad and system packages (the intended update path)
 update *args:
+  @fristad-known-issues --notice || true
   @fristad-update {{args}}
   @fristad-update-health --post-update || true
 

@@ -79,14 +79,14 @@ check_pacman_db() {
   local count
   [[ -d $pacman_db ]] || {
     echo "Pacman's package database directory is missing ($pacman_db)"
-    return $FAIL
+    return "$FAIL"
   }
   if ! count=$(LC_ALL=C timeout 10s pacman -Q 2>/dev/null | wc -l); then
     echo "Pacman cannot read its package database; try 'sudo pacman-db-upgrade'"
-    return $FAIL
+    return "$FAIL"
   fi
   echo "Pacman database is readable ($count installed packages)"
-  return $OK
+  return "$OK"
 }
 
 lock_process_alive() {
@@ -99,19 +99,19 @@ check_pacman_locks() {
   local pid=""
   [[ -e $pacman_lock ]] || {
     echo "No pacman database lock is held"
-    return $OK
+    return "$OK"
   }
   { pid=$(<"$pacman_lock"); } 2>/dev/null || true
   if ! [[ $pid =~ ^[0-9]+$ ]]; then
     echo "Pacman's lock file has no valid PID; 'fristad doctor --fix' can remove the stale lock"
-    return $FAIL
+    return "$FAIL"
   fi
   if lock_process_alive "$pid"; then
     echo "Pacman's database is locked by running process $pid; wait for it to finish"
-    return $FAIL
+    return "$FAIL"
   fi
   echo "Pacman's lock file points at finished process $pid; 'fristad doctor --fix' can remove the stale lock"
-  return $WARN
+  return "$WARN"
 }
 
 check_gems_repo() {
@@ -119,47 +119,47 @@ check_gems_repo() {
   server=${FRISTAD_DOCTOR_GEMS_URL:-$(gems_server_from_conf)}
   if [[ -z $server ]]; then
     echo "Gems is not configured in $pacman_conf; choose a channel with 'ujust channel-stable' or 'ujust channel-testing'"
-    return $FAIL
+    return "$FAIL"
   fi
   url="${server%/}/gems.db"
   if ! LC_ALL=C timeout 8s curl -fsS -o /dev/null -- "$url" 2>/dev/null; then
     echo "Gems is unreachable ($server); Fristad package updates will fail until it returns"
-    return $FAIL
+    return "$FAIL"
   fi
   echo "Gems is reachable ($server)"
-  return $OK
+  return "$OK"
 }
 
 check_gems_key() {
   local keys
   if ! keys=$(LC_ALL=C timeout 8s sudo -n gpg --homedir /etc/pacman.d/gnupg --no-permission-warning --batch --with-colons --list-keys "$gems_key" 2>/dev/null); then
     echo "Could not inspect pacman's keyring without sudo; run 'fristad doctor' from a sudo-enabled session"
-    return $SKIP
+    return "$SKIP"
   fi
   if [[ $keys != *"pub:"* ]]; then
     echo "Gems' signing key is not trusted; 'fristad doctor --fix' can refresh the keyring"
-    return $FAIL
+    return "$FAIL"
   fi
   echo "Gems' signing key is trusted in pacman's keyring"
-  return $OK
+  return "$OK"
 }
 
 check_flatpak_remotes() {
   local remotes
   if ! command -v flatpak >/dev/null 2>&1; then
     echo "Flatpak is not installed, so Flatpak apps are unavailable"
-    return $SKIP
+    return "$SKIP"
   fi
   if ! remotes=$(LC_ALL=C timeout 8s flatpak remotes --columns=name 2>/dev/null); then
     echo "Flatpak could not list its remotes"
-    return $FAIL
+    return "$FAIL"
   fi
   if [[ $remotes != *flathub* ]]; then
     echo "Flathub is not configured; 'fristad doctor --fix' can add the remote"
-    return $WARN
+    return "$WARN"
   fi
   echo "Flathub is configured as a Flatpak remote"
-  return $OK
+  return "$OK"
 }
 
 check_paru_state() {
@@ -167,11 +167,11 @@ check_paru_state() {
   local -a locks=()
   if ! command -v paru >/dev/null 2>&1; then
     echo "paru is not installed, so AUR helpers are unavailable"
-    return $SKIP
+    return "$SKIP"
   fi
   if ! LC_ALL=C timeout 10s paru -Q >/dev/null 2>&1; then
     echo "paru cannot read the installed package database"
-    return $FAIL
+    return "$FAIL"
   fi
   if [[ -d $cache ]]; then
     while IFS= read -r -d '' lock; do
@@ -180,10 +180,10 @@ check_paru_state() {
   fi
   if (( ${#locks[@]} > 0 )); then
     echo "paru has ${#locks[@]} leftover clone lock file(s); remove them from $cache if no AUR build is running"
-    return $WARN
+    return "$WARN"
   fi
   echo "paru reads the package database cleanly"
-  return $OK
+  return "$OK"
 }
 
 broken_link_count() {
@@ -199,21 +199,21 @@ check_config_symlinks() {
   local count
   if [[ ! -d $config_dir ]]; then
     echo "No ~/.config/fristad directory exists to inspect"
-    return $SKIP
+    return "$SKIP"
   fi
   count=$(broken_link_count)
   if (( count > 0 )); then
     echo "$count broken symlink(s) in ~/.config/fristad; 'fristad doctor --fix' removes them after confirmation"
-    return $FAIL
+    return "$FAIL"
   fi
   echo "No broken symlinks in ~/.config/fristad"
-  return $OK
+  return "$OK"
 }
 
 check_config_drift() {
   if [[ -z $shipped_config || ! -d $shipped_config || ! -d $user_config ]]; then
     echo "Fristad's shipped defaults are not available to compare against"
-    return $SKIP
+    return "$SKIP"
   fi
   local file rel user_file total=0 changed=0
   while IFS= read -r -d '' file; do
@@ -225,14 +225,14 @@ check_config_drift() {
   done < <(find "$shipped_config" -type f -print0 2>/dev/null)
   if (( total == 0 )); then
     echo "No shipped config files to compare against"
-    return $SKIP
+    return "$SKIP"
   fi
   if (( changed > 0 )); then
     echo "$changed of $total config files differ from shipped defaults (custom changes are expected; 'fristad reinstall configs' resets them)"
-    return $WARN
+    return "$WARN"
   fi
   echo "All $total config files match shipped defaults"
-  return $OK
+  return "$OK"
 }
 
 check_failed_units() {
@@ -240,17 +240,17 @@ check_failed_units() {
   local -a units=()
   if ! out=$(LC_ALL=C timeout 10s systemctl --failed --no-legend --plain 2>/dev/null); then
     echo "systemctl could not list failed units"
-    return $SKIP
+    return "$SKIP"
   fi
   while read -r unit _; do
     [[ -n $unit ]] && units+=("$unit")
   done <<<"$out"
   if (( ${#units[@]} > 0 )); then
     echo "${#units[@]} failed systemd unit(s): $(printf '%s ' "${units[@]}") — inspect with 'systemctl --failed'"
-    return $FAIL
+    return "$FAIL"
   fi
   echo "No failed systemd units"
-  return $OK
+  return "$OK"
 }
 
 snapshot_count() {
@@ -265,7 +265,7 @@ check_snapshots() {
   local count limit=5 configured
   if ! command -v snapper >/dev/null 2>&1; then
     echo "Snapper is not installed, so there are no pre-update rollback points"
-    return $SKIP
+    return "$SKIP"
   fi
   count=$(snapshot_count)
   if [[ -f $snapper_conf ]]; then
@@ -274,14 +274,14 @@ check_snapshots() {
   fi
   if (( count == 0 )); then
     echo "No Snapper snapshots exist; 'fristad doctor --fix' can create a rollback point"
-    return $WARN
+    return "$WARN"
   fi
   if (( count >= limit )); then
     echo "$count Snapper snapshots (at the keep-$limit limit; oldest snapshots are pruned first)"
-    return $WARN
+    return "$WARN"
   fi
   echo "$count Snapper snapshots (keep-$limit limit)"
-  return $OK
+  return "$OK"
 }
 
 check_disk_space() {
@@ -289,19 +289,19 @@ check_disk_space() {
   avail_k=$(LC_ALL=C timeout 8s df -Pk -- "$disk_path" 2>/dev/null | awk 'NR == 2 {print $4}')
   [[ $avail_k =~ ^[0-9]+$ ]] || {
     echo "Could not read free disk space on $disk_path"
-    return $SKIP
+    return "$SKIP"
   }
   gib=$(( avail_k / 1024 / 1024 ))
   if (( avail_k < 2 * 1024 * 1024 )); then
     echo "Only ${gib} GiB free on $disk_path; updates and snapshots need at least 2 GiB"
-    return $FAIL
+    return "$FAIL"
   fi
   if (( avail_k < 10 * 1024 * 1024 )); then
     echo "${gib} GiB free on $disk_path; Fristad updates want at least 10 GiB free"
-    return $WARN
+    return "$WARN"
   fi
   echo "${gib} GiB free on $disk_path"
-  return $OK
+  return "$OK"
 }
 
 # A fix that removes user data asks first unless --yes; safe fixes run directly.

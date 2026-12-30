@@ -35,6 +35,7 @@ else
   DMESG_OUTPUT="$(sudo dmesg)"
 fi
 
+# shellcheck disable=SC2046 # the package list must split into expac arguments
 cat > "$LOG_FILE" <<EOF
 Date: $(date)
 Hostname: $(hostname)
