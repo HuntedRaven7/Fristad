@@ -10,12 +10,18 @@
 # installs that cannot reach Flathub are queued until NetworkManager reports a
 # connection. Choices are recorded in ~/.local/state/fristad/first-boot.toml
 # for backup/restore (#30); no account or telemetry is involved.
+#
+# When the setup TUI (setup/, issue #57) already collected the choices, they
+# wait in ~/.local/state/fristad/setup/choices.toml. The wizard then applies
+# them without prompting, through the same code paths as the interactive run.
 
 STATE_DIR="$HOME/.local/state/fristad"
 STATE_FILE="$STATE_DIR/first-boot.toml"
 PENDING_DIR="$STATE_DIR/first-boot"
 FLATPAK_QUEUE="$PENDING_DIR/flatpak.pending"
 DONE_MARKER="first-boot-wizard"
+PRESET_FILE="$STATE_DIR/setup/choices.toml"
+PRESET=0
 
 # Only these Flatpak IDs can ever be installed from the wizard.
 FLATPAK_APPS=(
@@ -60,12 +66,12 @@ toml_array() {
 }
 
 state_value() {
-  local key=$1
-  [[ -f $STATE_FILE ]] || return 1
+  local key=$1 file=${2:-$STATE_FILE}
+  [[ -f $file ]] || return 1
   awk -v key="$key" '
     $0 == key " = true" || $0 == key " = false" { print $3; exit }
     $0 ~ "^" key " = \"" { sub(/^[^=]*= "/, ""); sub(/"$/, ""); print; exit }
-  ' "$STATE_FILE"
+  ' "$file"
 }
 
 write_state() {
@@ -297,6 +303,10 @@ if [[ $mode == "run" ]] && fristad-done check "$DONE_MARKER"; then
   exit 0
 fi
 
+if [[ $mode == "run" || $mode == "rerun" ]] && [[ -f $PRESET_FILE ]]; then
+  PRESET=1
+fi
+
 default_theme=$(current_theme)
 default_channel=$(current_channel)
 default_editor=$(fristad-default-editor 2>/dev/null || echo nvim)
@@ -325,8 +335,10 @@ export EDITOR="${EDITOR:-fristad-launch-editor --inline}"
 
 echo "Welcome to Fristad. This sets up your defaults once; you can re-run it with 'ujust first-boot'."
 confirm_status=0
-gum confirm --affirmative "Set up Fristad" --negative "Skip" \
-  "Choose your Fristad defaults?" || confirm_status=$?
+if (( ! PRESET )); then
+  gum confirm --affirmative "Set up Fristad" --negative "Skip" \
+    "Choose your Fristad defaults?" || confirm_status=$?
+fi
 if (( confirm_status == 130 )); then
   exit 130
 elif (( confirm_status != 0 )); then
@@ -335,7 +347,11 @@ fi
 
 mapfile -t themes < <(fristad-theme-list 2>/dev/null)
 if (( ${#themes[@]} > 0 )); then
-  theme=$(gum choose --height 12 --selected "$default_theme" --header "Choose a theme" "${themes[@]}") || prompt_or_cancel
+  if (( PRESET )); then
+    theme=$(state_value theme "$PRESET_FILE" || true)
+  else
+    theme=$(gum choose --height 12 --selected "$default_theme" --header "Choose a theme" "${themes[@]}") || prompt_or_cancel
+  fi
   if ! valid_choice "$theme" "${themes[@]}"; then
     theme="$default_theme"
   fi
@@ -354,8 +370,14 @@ for option in "${FLATPAK_LABELS[@]}"; do
     default_selected+=",$option"
   fi
 done
-flatpak_selection=$(gum choose --limit=${#FLATPAK_LABELS[@]} --no-show-help --selected "$default_selected" \
-  --header "Pick Flatpak apps (space to toggle, enter to confirm)" "${FLATPAK_LABELS[@]}") || prompt_or_cancel
+if (( PRESET )); then
+  # The TUI stores the chosen app IDs space-separated; the loop below keeps the
+  # first word of each line and drops anything not on the allowlist.
+  flatpak_selection=$(state_value flatpaks "$PRESET_FILE" | tr ' ' '\n')
+else
+  flatpak_selection=$(gum choose --limit=${#FLATPAK_LABELS[@]} --no-show-help --selected "$default_selected" \
+    --header "Pick Flatpak apps (space to toggle, enter to confirm)" "${FLATPAK_LABELS[@]}") || prompt_or_cancel
+fi
 chosen_flatpaks=()
 while IFS= read -r line; do
   [[ -z $line ]] && continue
@@ -375,8 +397,15 @@ if (( ${#chosen_flatpaks[@]} > 0 )); then
   done
 fi
 
-if gum confirm --default --affirmative "Yes" --negative "No" \
+if (( PRESET )); then
+  [[ $(state_value dev_tools "$PRESET_FILE" || echo true) == "true" ]] && want_dev_tools=1 || want_dev_tools=0
+elif gum confirm --default --affirmative "Yes" --negative "No" \
   "Enable Fristad development tools (mise, git, Docker)?"; then
+  want_dev_tools=1
+else
+  want_dev_tools=0
+fi
+if (( want_dev_tools )); then
   dev_tools=true
   fristad-mise-default-tools enable </dev/null || echo "Could not enable Fristad mise tools." >&2
 else
@@ -384,8 +413,15 @@ else
   fristad-mise-default-tools disable </dev/null || echo "Could not disable Fristad mise tools." >&2
 fi
 
-if gum confirm --affirmative "Yes" --negative "No" \
+if (( PRESET )); then
+  [[ $(state_value gaming "$PRESET_FILE" || echo false) == "true" ]] && want_gaming=1 || want_gaming=0
+elif gum confirm --affirmative "Yes" --negative "No" \
   "Set up gaming (Steam, gamemode, MangoHud, 32-bit drivers)?"; then
+  want_gaming=1
+else
+  want_gaming=0
+fi
+if (( want_gaming )); then
   gaming=true
   # /dev/null skips the separate Xbox-controller prompt; setup remains a
   # one-click opt-in and reports its own undo path.
@@ -396,7 +432,11 @@ else
   gaming=false
 fi
 
-channel=$(gum choose --selected "$default_channel" --header "Fristad Gems channel" "${CHANNEL_CHOICES[@]}") || prompt_or_cancel
+if (( PRESET )); then
+  channel=$(state_value channel "$PRESET_FILE" || true)
+else
+  channel=$(gum choose --selected "$default_channel" --header "Fristad Gems channel" "${CHANNEL_CHOICES[@]}") || prompt_or_cancel
+fi
 if ! valid_choice "$channel" "${CHANNEL_CHOICES[@]}"; then
   channel="$default_channel"
 fi
@@ -413,8 +453,15 @@ if [[ $channel != "$default_channel" ]]; then
 fi
 
 browser="keep"
-if gum confirm --default --affirmative "Use Chrome" --negative "Keep current" \
+if (( PRESET )); then
+  [[ $(state_value browser "$PRESET_FILE" || echo keep) == "chrome" ]] && want_chrome=1 || want_chrome=0
+elif gum confirm --default --affirmative "Use Chrome" --negative "Keep current" \
   "Use Google Chrome as your default browser?"; then
+  want_chrome=1
+else
+  want_chrome=0
+fi
+if (( want_chrome )); then
   browser="chrome"
   if flatpak info com.google.Chrome >/dev/null 2>&1; then
     fristad-default-browser chrome </dev/null || echo "Could not set Chrome as default browser." >&2
@@ -423,7 +470,11 @@ if gum confirm --default --affirmative "Use Chrome" --negative "Keep current" \
   fi
 fi
 
-editor=$(gum choose --height 10 --selected "$default_editor" --header "Choose your default editor" "${EDITOR_CHOICES[@]}") || prompt_or_cancel
+if (( PRESET )); then
+  editor=$(state_value editor "$PRESET_FILE" || true)
+else
+  editor=$(gum choose --height 10 --selected "$default_editor" --header "Choose your default editor" "${EDITOR_CHOICES[@]}") || prompt_or_cancel
+fi
 if ! valid_choice "$editor" "${EDITOR_CHOICES[@]}"; then
   editor="$default_editor"
 fi
@@ -438,5 +489,9 @@ fristad-default-editor "$editor" </dev/null || echo "Could not set the default e
 write_state "completed" "$theme" "$dev_tools" "$gaming" "$default_channel" "$channel_pending" \
   "$browser" "$editor" "${chosen_flatpaks[@]}"
 fristad-done mark "$DONE_MARKER"
+if (( PRESET )); then
+  # Consumed: a later --rerun prompts interactively again.
+  mv -f "$PRESET_FILE" "$PRESET_FILE.applied"
+fi
 start_flatpak_drainer
 echo "Fristad setup complete. Choices saved in $STATE_FILE."

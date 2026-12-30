@@ -61,43 +61,23 @@ Fristad supports x86_64 machines. Detection reads DMI identifiers and PCI/batter
 | `nvidia-desktop` | NVIDIA desktop and non-hybrid GPUs — NVIDIA display controller | best-effort | 2 |
 <!-- END SUPPORTED HARDWARE -->
 
-## Install (pre-ISO)
+## Install
 
-An official Fristad installer ISO does not exist yet; it comes in a later phase. Until then, the supported v1 install path is a manual install on top of a fresh Arch Linux base:
+Fristad installs on top of a base made with `archinstall`; there is no installer ISO. The base is btrfs with Snapper, LUKS recommended, systemd-boot with unified kernel images, NetworkManager, and no desktop environment. [`docs/setup.md`](docs/setup.md) lists every archinstall choice.
 
-1. Boot a current Arch Linux live medium and install a minimal Arch base on a btrfs root with an EFI system partition. Set up LUKS encryption if you want it, create your non-root owner user (with `sudo` access), and boot into the installed system with network access. Configure `/etc/pacman.d/mirrorlist` from the [public Arch mirrors](https://archlinux.org/mirrors/). Fristad does not operate its own Arch mirror.
-2. Import the published Gems signing key (fingerprint `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`) so pacman trusts the signed `gems.db` database:
+After rebooting into that base, log in as your owner user and run:
 
-   ```bash
-   curl -fsSL https://edward.tarxz.zip/gems/repo.gpg.asc -o /tmp/gems-key.asc
-   sudo pacman-key --add /tmp/gems-key.asc
-   sudo pacman-key --lsign-key 652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7
-   ```
+```bash
+curl -fsSL https://raw.githubusercontent.com/HuntedRaven7/Fristad/main/setup/bootstrap.sh | bash
+```
 
-3. Add the Gems `stable` repository above `[core]` in `/etc/pacman.conf` (`sudoedit /etc/pacman.conf`), then install the Fristad core packages from Gems stable:
+The script is the only shell that runs. It downloads the setup program, refuses unless its checksum and its signature from the Gems signing key (fingerprint `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`) both verify, and then starts it. Setup checks the machine, asks for your theme, editor, channel and optional extras, installs Fristad with the existing `fristad-*` commands, and offers a reboot. It is interactive only.
 
-   ```ini
-   [gems]
-   SigLevel = Required DatabaseOptional
-   Server = https://edward.tarxz.zip/gems/arch/stable
-   ```
+If setup fails, it says what happened and where the log is; run the same command again and it resumes where it stopped. A rerun on a finished system changes nothing.
 
-   ```bash
-   sudo pacman -Sy
-   sudo pacman -S fristad-keyring fristad-settings fristad
-   ```
+After the reboot, greetd shows the login screen. On first login a short wizard applies your choices (re-run it any time with `ujust first-boot`). Run `ujust update` to take a Snapper snapshot and bring the system up to date.
 
-   `fristad-keyring` keeps the Gems signing key trusted on future updates, and `fristad` provides the desktop tree under `/usr/share/fristad` and sets `FRISTAD_PATH`.
-4. Run the root system setup for your owner user (replace `<your-user>` with the non-root user you created):
-
-   ```bash
-   sudo fristad apply system --install-user <your-user> --first-install
-   ```
-
-   This applies system configuration, hardware fixups (including NVIDIA when detected), greetd autologin, Snapper snapshots, and the default package set including the Chrome, Gradia, and Discord Flatpaks.
-5. Reboot and log in to the Hyprland desktop, then run `ujust update` to take a Snapper snapshot and bring the system up to date.
-
-On first login, the skippable first-boot wizard sets up your theme, Flatpak apps, development tools, gaming, Gems channel, and default browser/editor; re-run it any time with `ujust first-boot`.
+Prefer to do it by hand? The steps the setup program performs are listed in [`docs/setup.md`](docs/setup.md#what-the-install-does).
 
 ## Updating
 
