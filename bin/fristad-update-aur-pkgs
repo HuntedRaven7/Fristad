@@ -36,7 +36,7 @@ is_repo_origin() {
 
   # Also exclude distro-built packages installed locally without a signature.
   case "${packager,,}" in
-    "fristad "*|"fristad<"*|*@edward.tarxz.zip\>|"fristad "*|"fristad<"*|*@fristad.org\>|"arch linux"*|*@archlinux.org\>|*@archlinuxarm.org\>)
+    "fristad "*|"fristad<"*|*@edward.tarxz.zip\>|*@fristad.org\>|"arch linux"*|*@archlinux.org\>|*@archlinuxarm.org\>)
       return 0
       ;;
   esac

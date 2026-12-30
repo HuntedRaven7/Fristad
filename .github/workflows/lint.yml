@@ -71,6 +71,11 @@ jobs:
             xargs -0 -r grep -l '^#!/bin/bash' | sort)
           if (( ${#scripts[@]} > 0 )); then
             shellcheck -f gcc "${scripts[@]}" >"$out/shellcheck.txt" 2>/dev/null || true
+            # install/ scripts are sourced and carry no shebang.
+            mapfile -t sourced < <(find install -type f -name '*.sh' | sort)
+            if (( ${#sourced[@]} > 0 )); then
+              shellcheck -s bash -f gcc "${sourced[@]}" >>"$out/shellcheck.txt" 2>/dev/null || true
+            fi
             shfmt -i 2 -ci -d "${scripts[@]}" >"$out/shfmt.diff" 2>/dev/null || true
           fi
 
@@ -87,32 +92,8 @@ jobs:
             mapfile -t qml_files < <(find /src/shell -name '*.qml' -type f | sort)
             "$qml_bin" --json "$out/qmllint.json" -I "$import_root" -I /usr/lib/qt6/qml \
               "${qml_files[@]}" >"$out/qmllint.stderr" 2>&1 || true
-            python3 - "$out/qmllint.json" "$out/qmllint.txt" "$import_root/qs" <<'PY'
-          import json, os, sys
-
-          report, dst, shell_link = sys.argv[1], sys.argv[2], sys.argv[3]
-          if not os.path.isfile(report) or os.path.getsize(report) == 0:
-              print("lint: qmllint produced no JSON report; skipping QML findings", file=sys.stderr)
-              sys.exit(0)
-          root = os.path.dirname(os.path.realpath(shell_link))
-          # Same Qt/Quickshell qmltypes metadata false positives filtered by
-          # test/shell.d/qmllint-test.sh; they cannot be suppressed inline.
-          known = {
-            ("shell/shell.qml", "import", "PostReloadHook was not found. Did you add all imports and dependencies?"),
-            ("shell/plugins/bar/widgets/Tray.qml", "import", "SectionArea was not found. Did you add all imports and dependencies?"),
-          }
-          lines = []
-          for entry in json.load(open(report, encoding="utf-8")).get("files", []):
-              rel = os.path.relpath(os.path.realpath(entry["filename"]), root)
-              for warning in entry.get("warnings", []):
-                  wid = warning.get("id", "")
-                  msg = warning.get("message", "")
-                  if (rel, wid, msg) in known:
-                      continue
-                  lines.append(f"{rel}:{warning.get('line', 0)}:{warning.get('column', 0)}: [{wid}] {msg}")
-          with open(dst, "a", encoding="utf-8") as fh:
-              fh.write("\n".join(lines) + ("\n" if lines else ""))
-          PY
+            python3 /src/.github/scripts/qmllint-filter.py \
+              "$out/qmllint.json" "$out/qmllint.txt" "$import_root/qs"
           else
             echo "lint: qmllint or Quickshell qmltypes unavailable; skipping QML lint" >&2
           fi

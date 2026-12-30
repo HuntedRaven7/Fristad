@@ -28,14 +28,32 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Install image and shell tools
+      - name: Install shell tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends imagemagick fontconfig fonts-liberation zsh fish
-      - name: Regenerate theme previews
-        run: python3 scripts/generate-theme-wallpapers.py --preview-only
-      - name: Fail on preview drift
+          sudo apt-get install -y --no-install-recommends zsh fish
+      # Previews are rendered in a stock Arch container: the committed PNGs come
+      # from Arch's ImageMagick and Liberation Sans (`fc-match sans-serif`), and
+      # Ubuntu's renderer and default font produce different pixels for every
+      # theme.
+      - name: Regenerate theme previews and fail on drift
         run: |
+          cat > "$RUNNER_TEMP/preview-run.sh" <<'PREVIEW_EOF'
+          #!/bin/bash
+          set -euo pipefail
+          if ! grep -qw landlock /sys/kernel/security/lsm 2>/dev/null; then
+            printf '#!/bin/sh\nexec /usr/bin/pacman --disable-sandbox "$@"\n' >/usr/local/bin/pacman
+            chmod 0755 /usr/local/bin/pacman
+          fi
+          printf 'Server = https://geo.mirror.pkgbuild.com/$repo/os/$arch\n' >/etc/pacman.d/mirrorlist
+          for attempt in 1 2 3; do
+            pacman -Syu --noconfirm --needed imagemagick ttf-liberation fontconfig python git && break
+            (( attempt < 3 )) || exit 1
+            sleep 10
+          done
+          git config --global --add safe.directory /src
+          cd /src
+          python3 scripts/generate-theme-wallpapers.py --preview-only
           python3 - <<'PY'
           import hashlib
           import subprocess
@@ -62,10 +80,13 @@ jobs:
                   print(f"::error::missing committed preview: themes/{rel}")
               for rel in drifted:
                   print(f"::error::stale preview: themes/{rel}")
-              print("Run: python3 scripts/generate-theme-wallpapers.py --preview-only")
+              print("Run: python3 scripts/generate-theme-wallpapers.py --preview-only (on Arch, with ttf-liberation)")
               sys.exit(1)
           print("All theme previews match their committed pixel data.")
           PY
+          PREVIEW_EOF
+          docker run --rm -v "$PWD:/src" -v "$RUNNER_TEMP/preview-run.sh:/preview-run.sh:ro" \
+            ghcr.io/archlinux/archlinux:latest bash /preview-run.sh
       - name: Check generated completions
         run: |
           python3 scripts/generate-completions.py --check

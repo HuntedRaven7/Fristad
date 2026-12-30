@@ -1212,6 +1212,7 @@ EOF
     fi
   done
 
+  # shellcheck disable=SC2086 # the option list is space separated on purpose
   SELECTED_RAM=$(echo $RAM_OPTIONS | tr ' ' '\n' | gum choose --selected="4G" --header="$(fristad-i18n windowsVm.ramHeader)")
 
   # Check if user cancelled
@@ -1260,6 +1261,7 @@ EOF
     DEFAULT_DISK="32G"
   fi
 
+  # shellcheck disable=SC2086 # the option list is space separated on purpose
   SELECTED_DISK=$(echo $DISK_OPTIONS | tr ' ' '\n' | gum choose --selected="$DEFAULT_DISK" --header="$(fristad-i18n windowsVm.diskHeader)")
 
   # Check if user cancelled

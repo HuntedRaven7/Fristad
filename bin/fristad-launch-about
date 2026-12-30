@@ -379,7 +379,7 @@ content_changed() {
 # A tick either times out, which is the delay, or a key arrives and About closes.
 # Anything else on stdin is a terminal that went away, which closes it too.
 tick() {
-  read -t "$1" -n 1 -s && exit
+  read -r -t "$1" -n 1 -s && exit
   (( $? > 128 )) || exit
 }
 
