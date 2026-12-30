@@ -50,7 +50,7 @@ COPY build_files/ build_files/
 # merges and publishes, this build is expected to fail at this step in a
 # full build and CI treats the image build as validate-only.
 RUN pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware \
- && build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL"
+ && bash build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL"
 
 # The common layer, then this repo's system_files/ overlay on top of
 # it. Common already carries system_files/ from the commit it was
@@ -69,7 +69,7 @@ RUN case "$VARIANT" in \
       *server*) cp -a /usr/share/fristad/server/overlay/. / ;; \
     esac
 
-RUN build_files/scripts/20-bootc-layout.sh "$KERNEL" \
+RUN bash build_files/scripts/20-bootc-layout.sh "$KERNEL" \
  && rm -rf build_files install default \
  && bootc container lint
 

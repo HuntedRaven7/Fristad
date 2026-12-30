@@ -36,6 +36,7 @@ else
     [[ $pkg == "google-chrome" || $pkg == "yay" ]] || packages+=("$pkg")
   done < <(read_list install/fristad-base.packages)
   add_list build_files/packages/base.packages
+  add_list build_files/packages/desktop.packages
 fi
 if [[ $variant == *nvidia* ]]; then
   while IFS= read -r pkg; do
@@ -60,5 +61,6 @@ if [[ $variant == *gaming* ]]; then
   add_list build_files/packages/gaming.packages
 fi
 
+mapfile -t packages < <(printf "%s\n" "${packages[@]}" | sort -u)
 pacman -Syu --noconfirm --needed "${packages[@]}"
 pacman -Scc --noconfirm
