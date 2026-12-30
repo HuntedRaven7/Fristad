@@ -4,3 +4,5 @@
 brew "yq", args: ["force-bottle"]
 brew "hyperfine", args: ["force-bottle"]
 brew "herdr", args: ["force-bottle"]
+brew "pi-coding-agent", args: ["force-bottle"]
+brew "cliamp", args: ["force-bottle"]
