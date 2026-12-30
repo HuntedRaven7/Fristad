@@ -272,3 +272,28 @@ grep -qxF 'fristad-first-boot-wizard' "$LAUNCH_LOG" ||
 grep -qF 'fristad-menu-keybindings' "$NOTIFY_LOG" ||
   fail "welcome keeps the keybindings invitation" "$(cat "$NOTIFY_LOG")"
 pass "first-login hook launches the wizard once"
+
+# 5. Choices collected by the setup TUI are applied without prompting.
+setup_fixture preset
+mkdir -p "$HOME/.local/state/fristad/setup"
+cat >"$HOME/.local/state/fristad/setup/choices.toml" <<'CHOICES'
+version = 1
+theme = "Nord"
+flatpaks = "com.google.Chrome com.discordapp.Discord not.Allowed"
+dev_tools = false
+gaming = true
+channel = "testing"
+browser = "chrome"
+editor = "helix"
+CHOICES
+"$ROOT/bin/fristad-first-boot-wizard" >"$FIXTURE/output" 2>&1 ||
+  fail "wizard applies setup choices" "$(cat "$FIXTURE/output")"
+[[ $(<"$GUM_COUNTER") == "1" ]] || fail "preset run never prompts" "$(cat "$GUM_LOG")"
+grep -qxF 'fristad-theme-set Nord' "$CALLS" || fail "preset applies the theme" "$(cat "$CALLS")"
+grep -qxF 'fristad-mise-default-tools disable' "$CALLS" || fail "preset honors dev tools off" "$(cat "$CALLS")"
+grep -qxF 'fristad-setup-gaming' "$CALLS" || fail "preset runs gaming setup" "$(cat "$CALLS")"
+grep -qxF 'fristad-channel-set testing' "$CALLS" || fail "preset switches channel" "$(cat "$CALLS")"
+state_has 'flatpaks = ["com.google.Chrome", "com.discordapp.Discord"]'
+state_has 'editor = "helix"'
+[[ ! -e $HOME/.local/state/fristad/setup/choices.toml ]] || fail "preset is consumed"
+pass "setup TUI choices apply without prompting"
