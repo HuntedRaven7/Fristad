@@ -1,6 +1,6 @@
 #!/bin/bash
 
-# fristad:summary=Update Fristad's Flatpak preinstalls (Chrome, Gradia, Discord, ArtCraft)
+# fristad:summary=Update Fristad's Flatpak preinstalls (Chrome, Gradia, Discord, LocalSend, ArtCraft)
 
 # Fristad ships its browser, screenshot tool and chat app as Flathub Flatpaks,
 # and the ArtCraft Launcher (plus any suite apps the user installed) from
@@ -14,6 +14,7 @@ apps=(
   com.google.Chrome
   be.alexandervanhee.gradia
   com.discordapp.Discord
+  org.localsend.localsend_app
   ai.storyteller.artcraft-launcher
 )
 
