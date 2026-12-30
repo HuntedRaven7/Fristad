@@ -1890,11 +1890,11 @@ function __fristad_generated_complete
 end
 complete -c fristad -f -a '(__fristad_generated_complete (commandline -opc))'
 
+complete -c ujust -f -n '__fish_use_subcommand' -a 'backup' -d 'Back up Fristad config, theme and installed packages for a reinstall'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'bootc-status' -d 'Show the current bootc deployment, image and rollback target'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'bootc-switch' -d 'Switch variant/channel, e.g. `ujust bootc-switch fristad-nvidia-gaming testing`'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update-all' -d 'Update everything: uupd when present, else bootc+Flatpak, else mutable track'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'check-image-badge' -d 'Menu badge check: exit 0 = newer image ready, 1 = up to date, 2 = unknown'
-complete -c ujust -f -n '__fish_use_subcommand' -a 'backup' -d 'Back up Fristad config, theme and installed packages for a reinstall'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel' -d 'Show the active Gems channel'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel-set' -d 'Switch the Gems channel (stable or testing), taking a snapshot first'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'channel-stable' -d 'Use the stable Gems channel'
