@@ -13,7 +13,8 @@
 # interactive import prompt that cannot be answered in a build.
 set -euo pipefail
 
-channel=${1:?usage: 00-setup.sh <channel>}
+channel=${1:?usage: 00-setup.sh <channel> [variant]}
+variant=${2:-}
 
 gems_key_fpr=652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7
 gems_key_url=https://edward.tarxz.zip/gems/repo.gpg.asc
@@ -59,3 +60,18 @@ if [[ $key_fpr != "$gems_key_fpr" ]]; then
 fi
 pacman-key --add "$tmp_key"
 pacman-key --lsign-key "$gems_key_fpr"
+
+# Gaming variants use the CachyOS kernel (settled), which is in
+# neither Arch nor Gems. Add the upstream [cachyos] repository for
+# gaming builds only, after the Arch repositories so it can only
+# supply packages Arch/Gems do not have (linux-cachyos and its
+# headers) and never replaces stock packages with optimized builds.
+if [[ $variant == *gaming* ]]; then
+  pacman-key --recv-keys F3B607488DB35A47 --keyserver keyserver.ubuntu.com
+  pacman-key --lsign-key F3B607488DB35A47
+  cat >>/etc/pacman.conf <<'EOF'
+
+[cachyos]
+Server = https://mirror.cachyos.org/repo/$arch/$repo
+EOF
+fi

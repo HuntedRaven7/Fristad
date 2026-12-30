@@ -52,10 +52,12 @@ COPY system_files/etc/vconsole.conf /etc/vconsole.conf
 # incl. the pinned Gems key) must precede the first Gems sync or it
 # fails on the unknown signing key; 10 packages; 20 bootc layout.
 # Kernel installs right after setup so module/dkms builds target it.
-# Gaming variants pass KERNEL=linux-cachyos (from Gems); others stock
-# Arch linux. bootc/bootupd/uupd/linux-cachyos come from Gems.
-RUN bash build_files/scripts/00-setup.sh "$CHANNEL" \
- && pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware \
+# Gaming variants pass KERNEL=linux-cachyos (upstream CachyOS repo,
+# added by stage 00 for gaming only); others stock Arch linux.
+# bootc/bootupd/uupd come from Gems. terminus-font installs with the
+# kernel so the sd-vconsole hook finds FONT=ter-v22n.
+RUN bash build_files/scripts/00-setup.sh "$CHANNEL" "$VARIANT" \
+ && pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware terminus-font \
  && bash build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL"
 
 # The common layer, then this repo's system_files/ overlay on top of

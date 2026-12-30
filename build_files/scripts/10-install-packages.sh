@@ -34,7 +34,26 @@ else
   # Mutable list is shared, but bootc filters: Chrome is Flatpak-only
   # (settled) and yay is superseded by paru in base.packages.
   while IFS= read -r pkg; do
-    [[ $pkg == "google-chrome" || $pkg == "yay" ]] || packages+=("$pkg")
+    case $pkg in
+      # Chrome is Flatpak-only and yay is superseded by paru (settled).
+      google-chrome|yay) ;;
+      # Arch renames: the mutable list names are AUR/fork variants;
+      # bootc takes the stock Arch packages (x86_64 image track).
+      noto-fonts-cjk-vf) packages+=(noto-fonts-cjk) ;;
+      ttf-jetbrains-mono-nerd-basic) packages+=(ttf-jetbrains-mono-nerd) ;;
+      fristad-power-profiles-daemon) packages+=(power-profiles-daemon) ;;
+      # neovim (already listed) provides nvim; no separate package.
+      fristad-nvim) ;;
+      # Not in Arch or Gems yet: AUR-only / fristad-only names that
+      # need Gems recipes before they can be baked into an image
+      # (paru cannot run in an image build). Filtered here so the
+      # image builds; tracked in docs/bootc.md "Package gaps".
+      cliamp|disktree-bin|herdr|localsend|owe|pi-coding-agent|\
+      playwright-cli|qtengine|tzupdate|ufw-docker|asdcontrol|\
+      fantasi|flowtunes|fristad-hyprland-titlebars|fristad-local-ai|\
+      fristad-screensaver|hyprland-preview-share-picker|superwhisper-bin) ;;
+      *) packages+=("$pkg") ;;
+    esac
   done < <(read_list install/fristad-base.packages)
   add_list build_files/packages/base.packages
   add_list build_files/packages/desktop.packages
