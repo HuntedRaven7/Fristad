@@ -52,6 +52,30 @@ jobs:
       - name: Run non-compositor shell tests
         run: bash .github/scripts/arch-ci-run.sh ./test/shell --group=noncomp --shard=${{ matrix.shard }}
 
+  setup:
+    name: setup TUI (Go)
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: setup
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: setup/go.mod
+          cache-dependency-path: setup/go.sum
+      - name: Check formatting
+        run: test -z "$(gofmt -l .)"
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test -race ./...
+      - name: Build
+        run: CGO_ENABLED=0 go build -trimpath -o /tmp/fristad-setup_linux_amd64 .
+
   grep-gates:
     name: Source-tree gates
     runs-on: ubuntu-26.04
