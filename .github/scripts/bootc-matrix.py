@@ -36,7 +36,9 @@ from pathlib import Path
 
 DEFAULT_VARIANTS = ["fristad", "fristad-nvidia", "fristad-gaming",
                     "fristad-nvidia-gaming"]
-DEFAULT_CHANNELS = ["stable", "testing"]
+# CI builds testing only (PR and main): stable is never built, it is
+# the promoted testing digest retagged by bootc-promote.yml.
+DEFAULT_CHANNELS = ["testing"]
 
 
 def image_name(variant, explicit=None):
@@ -129,10 +131,14 @@ def main():
             print(f"{entry['variant']}\t{entry['image']}")
         return
 
+    # Stable comes from promotion, not a build: even if variants.json
+    # declares both channels, the build matrix is testing-only unless
+    # a caller explicitly asks for another channel.
+    channel_filter = args.channel or "testing"
     include = []
     for entry in entries:
         for channel in entry["channels"]:
-            if args.channel and channel != args.channel:
+            if channel != channel_filter:
                 continue
             include.append(
                 {
