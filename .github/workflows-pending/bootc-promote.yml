@@ -1,0 +1,87 @@
+name: bootc promote
+
+# Testing -> stable promotion (TUNAOS-DECISIONS.md #4): stable is
+# gated on green criteria + a 7-day soak of the testing digest, with
+# a manual release override. Promotion retags the SAME digest
+# (:stable == soaked :testing), never a rebuild, so what soaked is
+# exactly what ships and the cosign signature stays valid.
+#
+# The daily scheduled run is the soak check; it is a quiet no-op
+# until publishing is switched on (vars.FRISTAD_BOOTC_PUBLISH == '1')
+# and testing images exist. Manual dispatch is the override: it
+# waives the soak only (never green criteria, per
+# images/green-criteria.json policy) and requires a reason, recorded
+# in the audit issue the promotion files.
+
+on:
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: Variant to promote
+        type: choice
+        required: true
+        default: all
+        options: [all, fristad, fristad-nvidia, fristad-gaming, fristad-nvidia-gaming]
+      reason:
+        description: Why promote now (required; recorded in the audit issue)
+        type: string
+        required: true
+      dry_run:
+        description: Report the plan without retagging
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bootc-promote
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    name: Promote testing to stable
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+      issues: write
+      actions: read # green-criteria check reads bootc-build runs
+    env:
+      MODE: ${{ github.event_name == 'workflow_dispatch' && 'manual' || 'soak' }}
+      VARIANT: ${{ inputs.variant || 'all' }}
+      REASON: ${{ inputs.reason }}
+      DRY_RUN: ${{ inputs.dry_run || false }}
+      PUBLISH: ${{ vars.FRISTAD_BOOTC_PUBLISH == '1' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install skopeo
+        if: env.PUBLISH == 'true'
+        run: |
+          set -euo pipefail
+          if ! command -v skopeo >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq skopeo
+          fi
+          skopeo --version
+
+      - name: Log in to GHCR
+        if: ${{ env.PUBLISH == 'true' && env.DRY_RUN != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "$GH_TOKEN" | skopeo login ghcr.io \
+            --username "$GITHUB_ACTOR" --password-stdin
+
+      - name: Soak check / manual promotion
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IMAGE_OWNER: ${{ github.repository_owner }}
+        run: bash .github/scripts/bootc-promote.sh

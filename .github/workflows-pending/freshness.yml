@@ -1,0 +1,65 @@
+name: Weekly freshness drift
+
+# Full drift sweep (FRESHNESS-DECISIONS.md #1, #5): Omarchy,
+# Hyprland, Quickshell, Arch news and the CachyOS kernel, ranked with
+# security-relevant items first, plus a docs-drift warning. One
+# deduplicated issue is created/updated via gh; nothing auto-syncs.
+#
+# This is the wide/shallow companion to upstream-drift.yml, which
+# does the deep Omarchy commit/PR cherry-pick triage. Source repos
+# are vars-overridable so an upstream rename is a settings change.
+
+on:
+  schedule:
+    # Mondays, offset from upstream-drift (06:23) so the two reports
+    # do not land in the same minute.
+    - cron: '47 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print the report without creating or updating the issue
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: freshness
+  cancel-in-progress: false
+
+jobs:
+  report:
+    name: Freshness sweep
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FRESHNESS_OMARCHY_REPO: ${{ vars.FRESHNESS_OMARCHY_REPO }}
+      FRESHNESS_HYPRLAND_REPO: ${{ vars.FRESHNESS_HYPRLAND_REPO }}
+      FRESHNESS_QUICKSHELL_REPO: ${{ vars.FRESHNESS_QUICKSHELL_REPO }}
+      FRESHNESS_CACHYOS_REPO: ${{ vars.FRESHNESS_CACHYOS_REPO }}
+      FRESHNESS_ARCH_NEWS_URL: ${{ vars.FRESHNESS_ARCH_NEWS_URL }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # docs-drift check reads per-file git history
+      - name: Collect drift and update the freshness issue
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          # Empty vars fall back to the script's defaults.
+          for var in FRESHNESS_OMARCHY_REPO FRESHNESS_HYPRLAND_REPO \
+                     FRESHNESS_QUICKSHELL_REPO FRESHNESS_CACHYOS_REPO \
+                     FRESHNESS_ARCH_NEWS_URL; do
+            if [[ -z ${!var:-} ]]; then unset "$var"; fi
+          done
+          args=()
+          if [[ ${DRY_RUN:-} == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          python3 .github/scripts/bootc-freshness.py "${args[@]}"
