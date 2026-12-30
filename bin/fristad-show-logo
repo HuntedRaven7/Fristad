@@ -4,6 +4,6 @@
 
 clear
 echo -e "\033[32m"
-cat <$FRISTAD_PATH/logo.txt
+cat <"$FRISTAD_PATH/logo.txt"
 echo -e "\033[0m"
 echo

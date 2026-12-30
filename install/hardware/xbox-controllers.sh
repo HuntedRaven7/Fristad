@@ -6,6 +6,7 @@ fristad-pkg-present xpadneo-dkms && return 0
 
 # A kernel pinned with IgnorePkg would leave the module package unable to update; case matches as pacman's fnmatch does.
 while read -r pattern; do
+  # shellcheck disable=SC2254,SC2194 # pacman IgnorePkg entries are globs
   case linux-fristad in $pattern) return 0 ;; esac
 done < <(LC_ALL=C pacman-conf IgnorePkg 2>/dev/null || true)
 

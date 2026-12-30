@@ -1,0 +1,169 @@
+#!/bin/bash
+
+# fristad:summary=Diff Fristad files against the rebranded upstream copy
+# fristad:group=dev
+# fristad:args=[--ref <ref>] [--fetch] [--rename-only] [--stat] <path>...
+# fristad:examples=fristad dev upstream-diff bin/fristad-update | fristad dev upstream-diff --stat default/themed | fristad dev upstream-diff --fetch --ref upstream/quattro shell/Ui
+
+set -euo pipefail
+
+usage() {
+  cat <<'USAGE'
+Usage: fristad dev upstream-diff [--ref <ref>] [--fetch] [--rename-only] [--stat] <path>...
+
+Shows how each Fristad file differs from the same file in the `upstream` git
+remote, after replaying the Fristad rebrand over the upstream copy
+(scripts/rename-omarchy-to-fristad.sh). Use it to decide what to cherry-pick
+and to review a cherry-pick before committing.
+
+A <path> is a file or a directory in the Fristad checkout, relative to its top
+level. A directory also reports files that exist on only one side.
+
+  --ref <ref>     upstream ref to compare with (default: upstream/quattro)
+  --fetch         run `git fetch upstream` first
+  --rename-only   skip the endpoint sweep, apply only the omarchy -> fristad rename
+  --stat          print one status line per file instead of the diff:
+                  same, differs, upstream-only or fristad-only
+
+Run it from the Fristad checkout, or let $FRISTAD_PATH point at it. Nothing in
+the checkout is modified.
+USAGE
+}
+
+ref="upstream/quattro"
+fetch=0
+rename_flag=()
+stat_only=0
+paths=()
+
+while (( $# > 0 )); do
+  case "$1" in
+    --ref)
+      (( $# >= 2 )) || { echo "fristad-dev-upstream-diff: --ref needs a value" >&2; exit 1; }
+      ref=$2
+      shift 2
+      ;;
+    --fetch) fetch=1; shift ;;
+    --rename-only) rename_flag=(--rename-only); shift ;;
+    --stat) stat_only=1; shift ;;
+    -h|--help) usage; exit 0 ;;
+    --) shift; paths+=("$@"); break ;;
+    -*)
+      echo "fristad-dev-upstream-diff: unknown option: $1" >&2
+      exit 1
+      ;;
+    *) paths+=("$1"); shift ;;
+  esac
+done
+
+if (( ${#paths[@]} == 0 )); then
+  usage >&2
+  exit 1
+fi
+
+if repo=$(git rev-parse --show-toplevel 2>/dev/null) && [[ -f $repo/scripts/rename-omarchy-to-fristad.sh ]]; then
+  :
+elif repo=$(git -C "$FRISTAD_PATH" rev-parse --show-toplevel 2>/dev/null) && [[ -f $repo/scripts/rename-omarchy-to-fristad.sh ]]; then
+  :
+else
+  echo "fristad-dev-upstream-diff: not in a Fristad checkout (no scripts/rename-omarchy-to-fristad.sh)" >&2
+  exit 1
+fi
+
+if ! git -C "$repo" remote get-url upstream >/dev/null 2>&1; then
+  echo "fristad-dev-upstream-diff: no 'upstream' git remote. Add it: git remote add upstream https://github.com/omacom/omarchy" >&2
+  exit 1
+fi
+
+if (( fetch )); then
+  git -C "$repo" fetch --no-tags upstream
+fi
+
+if ! git -C "$repo" rev-parse --verify --quiet "$ref^{commit}" >/dev/null; then
+  echo "fristad-dev-upstream-diff: ref $ref not found. Run with --fetch, or pass --ref <ref>." >&2
+  exit 1
+fi
+
+# Case-preserving fristad -> omarchy on each path component: the inverse of the
+# rename script's path rename.
+to_upstream_path() {
+  local p=$1
+  p=${p//fristad/omarchy}
+  p=${p//Fristad/Omarchy}
+  p=${p//FRISTAD/OMARCHY}
+  printf '%s' "$p"
+}
+
+stage=$(mktemp -d)
+trap 'rm -rf "$stage"' EXIT
+
+# Fristad-side files, and the upstream-side files that exist for them.
+declare -A ours=()    # fristad path -> 1
+declare -A theirs=()  # fristad path (as renamed by the script) -> upstream path
+
+for path in "${paths[@]}"; do
+  path=${path#./}
+  path=${path%/}
+  mapfile -t found < <(git -C "$repo" ls-files -- "$path")
+  for file in "${found[@]}"; do
+    ours[$file]=1
+  done
+
+  upath=$(to_upstream_path "$path")
+  mapfile -t upfiles < <(git -C "$repo" ls-tree -r --name-only "$ref" -- "$upath")
+  for upfile in "${upfiles[@]}"; do
+    mkdir -p "$stage/$(dirname -- "$upfile")"
+    git -C "$repo" show "$ref:$upfile" >"$stage/$upfile"
+    theirs[$upfile]=1
+  done
+done
+
+# Replay the rebrand over the staged upstream files.
+if (( ${#theirs[@]} > 0 )); then
+  "$repo/scripts/rename-omarchy-to-fristad.sh" "${rename_flag[@]}" "$stage" >/dev/null
+fi
+
+declare -A seen=()
+status_lines=()
+diff_out=""
+
+report() {
+  local file=$1 left=$2 right=$3
+  if [[ ! -e $left ]]; then
+    status_lines+=("upstream-only  $file")
+  elif [[ ! -e $right ]]; then
+    status_lines+=("fristad-only   $file")
+  elif cmp -s "$left" "$right"; then
+    status_lines+=("same           $file")
+  else
+    status_lines+=("differs        $file")
+    if (( ! stat_only )); then
+      diff_out+=$(diff -u --label "a/$file (fristad)" --label "b/$file (upstream, rebranded)" "$left" "$right" || true)
+      diff_out+=$'\n'
+    fi
+  fi
+}
+
+# The staged tree now holds renamed paths, i.e. Fristad paths.
+while IFS= read -r -d '' staged; do
+  file=${staged#"$stage"/}
+  seen[$file]=1
+  report "$file" "$repo/$file" "$staged"
+done < <(find "$stage" -type f -print0 | sort -z)
+
+for file in "${!ours[@]}"; do
+  [[ -z ${seen[$file]:-} ]] || continue
+  report "$file" "$repo/$file" "$stage/$file"
+done
+
+if (( ${#status_lines[@]} == 0 )); then
+  echo "fristad-dev-upstream-diff: nothing found for: ${paths[*]}" >&2
+  exit 1
+fi
+
+if (( stat_only )); then
+  printf '%s\n' "${status_lines[@]}" | sort -k2
+else
+  printf '%s' "$diff_out"
+  printf '%s\n' "${status_lines[@]}" | sort -k2 | grep -v '^same ' | grep -v '^differs ' || true
+fi
