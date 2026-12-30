@@ -1,2 +1,15 @@
 enable uupd.timer
 enable bootc-fetch-apply-updates.timer
+enable greetd.service
+enable NetworkManager.service
+enable systemd-resolved.service
+enable bluetooth.service
+enable cups.socket
+enable cups.path
+enable avahi-daemon.service
+enable docker.socket
+enable power-profiles-daemon.service
+enable systemd-oomd.service
+enable snapper-timeline.timer
+enable snapper-cleanup.timer
+disable NetworkManager-wait-online.service

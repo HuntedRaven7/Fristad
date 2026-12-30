@@ -1,14 +1,4 @@
 #!/bin/bash
-# fristad:summary=Evidence and launcher helpers behind ujust recipes
-# fristad:args=<launcher|timeline|scoreboard|receipt> [args...]
+# fristad:summary=Stub pending deletion after merge
 # fristad:hidden=true
-set -euo pipefail
-root=${FRISTAD_PATH:-$(cd "$(dirname "$0")/.." && pwd)}
-cmd=${1:-}; shift || true
-case $cmd in
-  launcher) exec python3 "$root/scripts/launcher-index.py" "$@" ;;
-  timeline) exec python3 "$root/scripts/timeline.py" "$@" ;;
-  scoreboard) exec python3 "$root/scripts/scoreboard.py" "$@" ;;
-  receipt) exec python3 "$root/scripts/receipt.py" "$@" ;;
-  *) echo "Usage: fristad-evidence <launcher|timeline|scoreboard|receipt> [args...]" >&2; exit 2 ;;
-esac
+exit 2

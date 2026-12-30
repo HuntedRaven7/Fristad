@@ -30,7 +30,11 @@ if [[ $variant == *server* ]]; then
   done < <(read_list build_files/packages/base.packages)
   add_list build_files/packages/server.packages
 else
-  add_list install/fristad-base.packages
+  # Mutable list is shared, but bootc filters: Chrome is Flatpak-only
+  # (settled) and yay is superseded by paru in base.packages.
+  while IFS= read -r pkg; do
+    [[ $pkg == "google-chrome" || $pkg == "yay" ]] || packages+=("$pkg")
+  done < <(read_list install/fristad-base.packages)
   add_list build_files/packages/base.packages
 fi
 if [[ $variant == *nvidia* ]]; then
@@ -44,6 +48,12 @@ if [[ $variant == *nvidia* ]]; then
   done < <(read_list build_files/packages/nvidia.packages)
   if [[ $variant == *server* ]]; then
     packages+=(nvidia-container-toolkit)
+  fi
+  # DKMS modules build at image-build time and need matching headers.
+  if [[ $variant == *gaming* ]]; then
+    packages+=(linux-cachyos-headers)
+  else
+    packages+=(linux-headers)
   fi
 fi
 if [[ $variant == *gaming* ]]; then

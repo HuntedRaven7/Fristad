@@ -21,3 +21,6 @@ jq
 chrony
 smartmontools
 nftables
+sudo
+curl
+qemu-guest-agent
