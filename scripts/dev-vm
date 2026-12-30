@@ -82,7 +82,7 @@ cmd_up() {
   machine_id=$(cat "$state/uuid")
 
   local -a qemu=(
-    qemu-system-x86_64 -cpu host -enable-kvm -machine q35,accel=kvm
+    qemu-system-x86_64 -cpu host -enable-kvm -machine "q35,accel=kvm"
     -smp "${SMP:-4}" -m "${MEM:-8G}"
     -kernel "$image/vmlinuz" -initrd "$image/initrd"
     -append "$(cat "$image/cmdline")"
@@ -91,7 +91,7 @@ cmd_up() {
     -device "virtio-blk-pci,drive=d0"
     -smbios "type=11,value=io.systemd.credential.binary:tmpfiles.extra=$keys"
     -device virtio-vga -device virtio-rng-pci "${display[@]}"
-    -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$port-:22" -device virtio-net-pci,netdev=n0
+    -netdev "user,id=n0,hostfwd=tcp:127.0.0.1:$port-:22" -device "virtio-net-pci,netdev=n0"
     -virtfs "local,path=$checkout,mount_tag=fristad,security_model=none,id=fristad"
     -pidfile "$state/qemu.pid" -daemonize
   )
