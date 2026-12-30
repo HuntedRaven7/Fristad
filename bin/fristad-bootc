@@ -1,7 +1,0 @@
-#!/bin/bash
-
-# fristad:summary=Bootc image track status, switch, update and badge checks
-# fristad:group=boot
-# fristad:hidden=true
-
-exec "$(dirname -- "$0")/fristad-boot-track" "$@"
