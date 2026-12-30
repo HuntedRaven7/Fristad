@@ -1,7 +1,6 @@
 #!/bin/bash
 
 # fristad:summary=Bootc image track status, switch, update and badge checks
-# fristad:args=<status|switch|update-all|badge> [variant] [channel]
 # fristad:group=boot
 # fristad:hidden=true
 
