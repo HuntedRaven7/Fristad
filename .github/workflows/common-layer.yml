@@ -1,0 +1,105 @@
+name: Common layer
+
+# Builds common/Containerfile (a scratch layer, docs/common-layer.md) and
+# publishes it to ghcr.io/huntedraven7/common:
+#   :testing  every push to main, continuous
+#   :stable   a CalVer release tag (YYYY.MM): the already tested :testing image
+#             of that commit is re-tagged, never rebuilt
+# Pull requests build only. Images are signed with cosign (key handling below).
+#
+# Secrets (repository settings, never in the repo):
+#   COSIGN_PRIVATE_KEY  output of `cosign generate-key-pair`, the cosign.key file
+#   COSIGN_PASSWORD     its passphrase
+# common/cosign.pub is the matching public key, committed by the owner.
+# Without the secrets, :testing is published unsigned with a warning. :stable
+# verifies the tested image against cosign.pub first and fails if it cannot:
+# nothing unsigned is ever promoted.
+
+on:
+  pull_request:
+    paths-ignore:
+      - 'docs/**'
+      - 'plans/**'
+      - 'test/**'
+  push:
+    branches: [main]
+    tags: ['[0-9][0-9][0-9][0-9].[0-9][0-9]*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: common-layer-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/huntedraven7/common
+
+jobs:
+  build:
+    name: Build and publish
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    env:
+      COSIGN_PRIVATE_KEY: ${{ secrets.COSIGN_PRIVATE_KEY }}
+      COSIGN_PASSWORD: ${{ secrets.COSIGN_PASSWORD }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Build the layer
+        run: podman build -f common/Containerfile --label "org.opencontainers.image.revision=$GITHUB_SHA" -t common:build .
+
+      - name: Log in to ghcr.io
+        if: github.event_name != 'pull_request'
+        env:
+          REGISTRY_TOKEN: ${{ github.token }}
+        run: podman login ghcr.io -u "$GITHUB_ACTOR" --password-stdin <<<"$REGISTRY_TOKEN"
+
+      - name: Publish :testing
+        if: github.event_name != 'pull_request' && github.ref_type == 'branch' && github.ref_name == 'main'
+        run: |
+          set -euo pipefail
+          for tag in testing "sha-$GITHUB_SHA"; do
+            podman push common:build "docker://$IMAGE:$tag" --digestfile /tmp/digest
+          done
+          echo "TESTING_DIGEST=$(cat /tmp/digest)" >>"$GITHUB_ENV"
+
+      - name: Promote :stable from the tested image
+        if: github.ref_type == 'tag'
+        run: |
+          set -euo pipefail
+          if [[ ! -f common/cosign.pub ]]; then
+            echo "::error::common/cosign.pub is missing; refusing to promote an image that cannot be verified"
+            exit 1
+          fi
+          # The tag must point at a commit that went through :testing; that image
+          # is verified and re-tagged by digest, so stable is byte for byte what was tested.
+          digest=$(skopeo inspect --format '{{.Digest}}' "docker://$IMAGE:sha-$GITHUB_SHA") || {
+            echo "::error::no :testing image for $GITHUB_SHA; tag a commit that is on main and built"
+            exit 1
+          }
+          cosign verify --key common/cosign.pub "$IMAGE@$digest" >/dev/null
+          for tag in stable "$GITHUB_REF_NAME"; do
+            skopeo copy --all "docker://$IMAGE@$digest" "docker://$IMAGE:$tag"
+          done
+          echo "STABLE_DIGEST=$digest" >>"$GITHUB_ENV"
+
+      - name: Sign the published image
+        if: github.event_name != 'pull_request' && github.ref_type == 'branch'
+        run: |
+          set -euo pipefail
+          if [[ -z $COSIGN_PRIVATE_KEY ]]; then
+            echo "::warning::COSIGN_PRIVATE_KEY is not set; $IMAGE:testing is published unsigned"
+            exit 0
+          fi
+          printf '%s' "$COSIGN_PRIVATE_KEY" >/tmp/cosign.key
+          trap 'rm -f /tmp/cosign.key' EXIT
+          cosign sign --yes --key /tmp/cosign.key "$IMAGE@$TESTING_DIGEST"

@@ -812,6 +812,7 @@ function __fristad_generated_complete
             printf '%s\n' 'app'
             printf '%s\n' 'artcraft'
             printf '%s\n' 'browser'
+            printf '%s\n' 'bundle'
             printf '%s\n' 'camera'
             printf '%s\n' 'chromium'
             printf '%s\n' 'cli'
@@ -861,6 +862,8 @@ function __fristad_generated_complete
         case install artcraft
             printf '%s\n' '--all'
         case install browser
+            return
+        case install bundle
             return
         case install camera
             return
@@ -1566,6 +1569,8 @@ function __fristad_generated_complete
         case screenshot
             return
         case setup
+            printf '%s\n' 'brew'
+            printf '%s\n' 'dev'
             printf '%s\n' 'factory'
             printf '%s\n' 'gaming'
             printf '%s\n' 'git'
@@ -1573,6 +1578,10 @@ function __fristad_generated_complete
             printf '%s\n' 'input'
             printf '%s\n' 'keyboard'
             printf '%s\n' 'security'
+        case setup brew
+            return
+        case setup dev
+            return
         case setup factory
             printf '%s\n' 'reset'
         case setup factory reset
@@ -1774,6 +1783,7 @@ function __fristad_generated_complete
             printf '%s\n' 'analyze'
             printf '%s\n' 'aur'
             printf '%s\n' 'available'
+            printf '%s\n' 'brew'
             printf '%s\n' 'confirm'
             printf '%s\n' 'firmware'
             printf '%s\n' 'flatpaks'
@@ -1794,6 +1804,8 @@ function __fristad_generated_complete
         case update aur pkgs
             printf '%s\n' '--pending'
         case update available
+            return
+        case update brew
             return
         case update confirm
             return
@@ -1910,3 +1922,6 @@ complete -c ujust -f -n '__fish_use_subcommand' -a 'update-themes' -d 'Update ex
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update-health' -d 'Check post-update health and offer a Snapper rollback if something broke'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update' -d 'Update Fristad and system packages (the intended update path)'
 complete -c ujust -f -n '__fish_use_subcommand' -a 'update-check' -d 'Check whether Fristad or Arch updates are available'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'setup-brew' -d 'Install Homebrew for your user, with its small preinstall set'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'install-bundle' -d 'List the opt-in Homebrew bundles, or install one by name'
+complete -c ujust -f -n '__fish_use_subcommand' -a 'setup-dev' -d 'Install the default development toolchain (Node.js, Python, Go) with mise'

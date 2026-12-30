@@ -200,6 +200,10 @@ if [[ ${1:-} == "-y" ]] || fristad-update-confirm; then
   # prompt after system packages have already been upgraded.
   mise_updated=1
   fristad-update-mise || mise_updated=0
+  # Homebrew is the user's own layer and just as optional: its absence or a
+  # failed upgrade must not skip boot verification either.
+  brew_updated=1
+  fristad-update-brew || brew_updated=0
 
   # A hidden browser would otherwise run the version it started with until logout.
   # Optional too: a browser slow to close must not skip boot verification.
@@ -225,6 +229,10 @@ if [[ ${1:-} == "-y" ]] || fristad-update-confirm; then
 
   if (( mise_updated == 0 )); then
     echo -e "\e[33m\n$(fristad-i18n update.miseFailed "'ujust update'")\e[0m" >&2
+  fi
+
+  if (( brew_updated == 0 )); then
+    echo -e "\e[33m\n$(fristad-i18n update.brewFailed "'ujust update'")\e[0m" >&2
   fi
 
   if (( aur_updated == 0 )); then

@@ -129,7 +129,7 @@ case "$step" in
 esac
 STUB
 chmod +x "$SUDO_TEST_ROOT/bin/test-step"
-for step in fristad-update-lock fristad-update-requires-free-space fristad-update-confirm fristad-update-pkg-prune fristad-snapshot fristad-update-stay-awake fristad-update-boot fristad-update-keyring fristad-update-system-pkgs fristad-update-flatpaks fristad-migrate fristad-hook fristad-update-aur-pkgs fristad-restart-browser fristad-update-mise fristad-update-orphan-pkgs fristad-update-analyze-logs fristad-shell fristad-update-restart fristad-pkg-aur-accessible fristad-notification-dismiss fristad-restart-shell pacman systemd-run cp paru; do
+for step in fristad-update-lock fristad-update-requires-free-space fristad-update-confirm fristad-update-pkg-prune fristad-snapshot fristad-update-stay-awake fristad-update-boot fristad-update-keyring fristad-update-system-pkgs fristad-update-flatpaks fristad-migrate fristad-hook fristad-update-aur-pkgs fristad-restart-browser fristad-update-mise fristad-update-brew fristad-update-orphan-pkgs fristad-update-analyze-logs fristad-shell fristad-update-restart fristad-pkg-aur-accessible fristad-notification-dismiss fristad-restart-shell pacman systemd-run cp paru; do
   ln -s test-step "$SUDO_TEST_ROOT/bin/$step"
 done
 ln -s ../bin/test-step "$SUDO_TEST_ROOT/mock/pacman"
