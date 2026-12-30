@@ -1,0 +1,103 @@
+name: Release checklist
+
+# Promotion checklist for testing -> stable (#49, cadence and CalVer from #42).
+# Run it on the frozen release commit. It writes the changelog draft, reads
+# the GitHub Actions results for that exact commit, and keeps one release
+# issue per version up to date. Re-run it after gates finish; manual ticks in
+# the issue are kept.
+#
+# Lanes:
+#   monthly   YYYY.MM    every automated gate, including the acceptance VM
+#   security  YYYY.MM.N  fast lane: skips the monthly freeze and the long
+#                         gates, keeps core CI and the VM boot smoke
+#
+# This workflow never tags, signs or promotes. Promotion copies the tested
+# Gems artifacts and is done in the Gems repository (#6).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: CalVer version (YYYY.MM monthly, YYYY.MM.N security patch)
+        required: true
+      sha:
+        description: Release commit, default is the commit this run is on
+        required: false
+      since:
+        description: Previous release ref for the changelog, default is the latest CalVer tag
+        required: false
+      advisory:
+        description: "Security lane only, the ASA/CVE/GHSA reference"
+        required: false
+      run-vm-boot:
+        description: Also start the VM boot smoke on this commit (needs vars.FRISTAD_VM_IMAGE_URL)
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+concurrency:
+  group: release-checklist-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  checklist:
+    name: Changelog and promotion checklist
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ inputs.version }}
+      SHA_INPUT: ${{ inputs.sha }}
+      SINCE: ${{ inputs.since }}
+      ADVISORY: ${{ inputs.advisory }}
+      RUN_VM_BOOT: ${{ inputs.run-vm-boot }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Validate version and resolve the release commit
+        id: resolve
+        run: |
+          set -euo pipefail
+          lane=$(python3 .github/scripts/release.py validate "$VERSION" | awk '{ print $2 }')
+          sha=$(git rev-parse --verify "${SHA_INPUT:-HEAD}^{commit}")
+          echo "lane=$lane" >>"$GITHUB_OUTPUT"
+          echo "sha=$sha" >>"$GITHUB_OUTPUT"
+          echo "Fristad $VERSION ($lane) at $sha" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Start the VM boot smoke on the release commit
+        if: env.RUN_VM_BOOT == 'true'
+        run: gh workflow run vm-smoke.yml --ref "$GITHUB_REF_NAME"
+
+      - name: Generate the changelog
+        env:
+          LANE: ${{ steps.resolve.outputs.lane }}
+          SHA: ${{ steps.resolve.outputs.sha }}
+        run: |
+          set -euo pipefail
+          args=(--version "$VERSION" --until "$SHA" --lane "$LANE" --output "$RUNNER_TEMP/CHANGELOG.md")
+          [[ -z ${SINCE:-} ]] || args+=(--since "$SINCE")
+          [[ -z ${ADVISORY:-} ]] || args+=(--advisory "$ADVISORY")
+          python3 .github/scripts/release.py changelog "${args[@]}"
+          cat "$RUNNER_TEMP/CHANGELOG.md" >>"$GITHUB_STEP_SUMMARY"
+
+      - name: Update the release issue
+        env:
+          LANE: ${{ steps.resolve.outputs.lane }}
+          SHA: ${{ steps.resolve.outputs.sha }}
+        run: |
+          python3 .github/scripts/release.py checklist \
+            --version "$VERSION" --sha "$SHA" --lane "$LANE" \
+            --changelog "$RUNNER_TEMP/CHANGELOG.md"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: changelog-${{ inputs.version }}
+          path: ${{ runner.temp }}/CHANGELOG.md
