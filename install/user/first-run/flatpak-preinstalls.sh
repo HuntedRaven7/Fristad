@@ -10,7 +10,7 @@ set -euo pipefail
 
 fristad-flatpak-ensure-flatpark
 
-for app in com.google.Chrome be.alexandervanhee.gradia com.discordapp.Discord; do
+for app in com.google.Chrome be.alexandervanhee.gradia com.discordapp.Discord org.localsend.localsend_app; do
   if ! flatpak info "$app" >/dev/null 2>&1; then
     flatpak install --user -y --noninteractive flathub "$app"
   fi

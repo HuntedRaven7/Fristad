@@ -1,0 +1,13 @@
+# Docker forwarding guard, nftables replacement for ufw-docker:
+# published container ports must not bypass the host firewall.
+# New inbound forwarded traffic to Docker bridge networks is dropped;
+# established/related and container-initiated traffic still flows.
+# Explicitly published ports are allowed by Docker's own chains at a
+# lower priority; remove this file to restore Docker defaults.
+table inet fristad {
+  chain forward {
+    type filter hook forward priority -5; policy accept;
+    ct state established,related accept
+    ip daddr 172.16.0.0/12 ct state new drop
+  }
+}

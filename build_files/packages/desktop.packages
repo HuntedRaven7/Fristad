@@ -26,3 +26,5 @@ plymouth
 # User-level fetchers (AppImage/script, e.g. T3 Code) stay allowed.
 voxtype
 wtype
+# Firewall: nftables rules for Docker forwarding, no ufw-docker.
+nftables

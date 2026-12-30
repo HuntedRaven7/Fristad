@@ -75,6 +75,8 @@ COPY system_files/ /
 # preset). See docs/server.md.
 RUN case "$VARIANT" in \
       *server*) cp -a /usr/share/fristad/server/overlay/. / ;; \
+      *gaming*) cp /usr/share/fristad/gaming/fristad-gaming.preinstall \
+          /usr/share/flatpak/preinstall.d/fristad-gaming.preinstall ;; \
     esac
 
 RUN bash build_files/scripts/20-bootc-layout.sh "$KERNEL" \

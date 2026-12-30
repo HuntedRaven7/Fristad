@@ -44,14 +44,17 @@ else
       fristad-power-profiles-daemon) packages+=(power-profiles-daemon) ;;
       # neovim (already listed) provides nvim; no separate package.
       fristad-nvim) ;;
+      # LocalSend is a Flatpak preinstall; ufw-docker is replaced by
+      # nftables rules; fristad-screensaver ships in system_files/.
+      localsend|ufw-docker|fristad-screensaver) ;;
       # Not in Arch or Gems yet: AUR-only / fristad-only names that
       # need Gems recipes before they can be baked into an image
       # (paru cannot run in an image build). Filtered here so the
       # image builds; tracked in docs/bootc.md "Package gaps".
-      cliamp|disktree-bin|herdr|localsend|owe|pi-coding-agent|\
-      playwright-cli|qtengine|tzupdate|ufw-docker|asdcontrol|\
+      cliamp|disktree-bin|herdr|owe|pi-coding-agent|\
+      playwright-cli|qtengine|tzupdate|asdcontrol|\
       fantasi|flowtunes|fristad-hyprland-titlebars|fristad-local-ai|\
-      fristad-screensaver|hyprland-preview-share-picker|superwhisper-bin) ;;
+      hyprland-preview-share-picker|superwhisper-bin) ;;
       *) packages+=("$pkg") ;;
     esac
   done < <(read_list install/fristad-base.packages)

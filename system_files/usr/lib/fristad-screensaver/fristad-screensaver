@@ -1,0 +1,19 @@
+#!/bin/bash
+# Fristad screensaver, Omarchy-style: fullscreen terminal drawing the
+# Fristad branding text with Terminal Effects when available.
+# Rebranded clean implementation; branding file is user-editable via
+# `fristad branding screensaver text|image|reset`.
+set -euo pipefail
+
+branding=${FRISTAD_SCREENSAVER_BRANDING:-$HOME/.config/fristad/branding/screensaver.txt}
+[[ -f $branding ]] || branding=${FRISTAD_PATH:-/usr/share/fristad}/logo.txt
+[[ -f $branding ]] || branding=/dev/null
+
+# Already running: do nothing (idle service calls this on timeout).
+pgrep -f '[/]usr/lib/fristad-screensaver/fristad-screensaver' >/dev/null && [[ ${1:-} != force ]] && exit 0
+
+draw='cat "$1"; sleep infinity'
+command -v tte >/dev/null && draw='tte --input-file "$1" --frame-rate 60 beams; sleep infinity'
+
+exec ghostty --fullscreen --title=fristad-screensaver \
+  -e bash -c "$draw" _ "$branding"

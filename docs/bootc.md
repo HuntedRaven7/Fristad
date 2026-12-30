@@ -116,11 +116,14 @@ kernel comes from the upstream `[cachyos]` repository (added by
 stage 00 for gaming variants only, after the Arch repositories so
 it only supplies `linux-cachyos` and headers). AUR-only and
 fristad-only names in the mutable base list (cliamp, disktree-bin,
-herdr, localsend, owe, pi-coding-agent, playwright-cli, qtengine,
-tzupdate, ufw-docker, asdcontrol, fantasi, flowtunes,
-fristad-hyprland-titlebars, fristad-local-ai, fristad-screensaver,
-hyprland-preview-share-picker, superwhisper-bin, plus gaming's
-vkbasalt/lib32-vkbasalt) need Gems recipes to be baked in; until
+herdr, owe, pi-coding-agent, playwright-cli, qtengine,
+tzupdate, asdcontrol, fantasi, flowtunes,
+fristad-hyprland-titlebars, fristad-local-ai, hyprland-preview-share-picker, superwhisper-bin, plus gaming's
+vkbasalt/lib32-vkbasalt) need Gems recipes. LocalSend and Heroic
+(gaming) are Flatpak preinstalls instead; ufw-docker is replaced by
+nftables rules (`/etc/nftables.d/fristad-docker.nft`); the
+Omarchy-style screensaver ships in `system_files/` as
+`fristad-screensaver` to be baked in; until
 then `10-install-packages.sh` filters them out of bootc builds so
 the image builds without them, and several conflict with earlier
 drop decisions in `docs/package-factory.md`, so re-adding them is
