@@ -3,3 +3,4 @@
 # (force-bottle), nothing already in the pacman base list, no gcc or glibc.
 brew "yq", args: ["force-bottle"]
 brew "hyperfine", args: ["force-bottle"]
+brew "herdr", args: ["force-bottle"]
