@@ -14,6 +14,7 @@ bluez-utils
 bolt
 brightnessctl
 btop
+cliamp
 cliphist
 cmake
 crun
@@ -64,6 +65,7 @@ gvfs-mtp
 gvfs-nfs
 gvfs-smb
 ghostty
+herdr
 hyprland
 hyprland-guiutils
 hyprland-preview-share-picker
@@ -116,6 +118,7 @@ owe
 pacman-contrib
 pamixer
 papers
+pi-coding-agent
 pinta
 playwright-cli
 plocate
