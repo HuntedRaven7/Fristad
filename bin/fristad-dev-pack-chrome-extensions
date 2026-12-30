@@ -62,7 +62,7 @@ for source in "$extensions_dir"/*/; do
   fi
 
   # The icons are symlinks into the repository; a CRX carries the files.
-  cp -rL "$source" "$stage"
+  cp -RL "$source" "$stage"
   jq 'del(.key)' "$source/manifest.json" >"$stage/manifest.json"
   version=$(jq -r .version "$stage/manifest.json")
 

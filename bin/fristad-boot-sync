@@ -1555,7 +1555,7 @@ cmd_restore_commit() {
   # confirm commits it again. Published once more after, without the restore's
   # own entries.
   cmd_sync >&2
-  kv_set "$journal" STATE done
+  kv_set "$journal" STATE "done"
   mv -f "$journal" "$STORE/restore/done-$tx"
 
   # The root before the previous restore. Never the one just replaced.

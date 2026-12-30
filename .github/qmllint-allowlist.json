@@ -1,0 +1,13 @@
+{
+  "_comment": "qmllint warnings that CI ignores. Arch's packaged Quickshell ships empty .qmltypes for several modules (Quickshell.Hyprland, Quickshell.Bluetooth, Quickshell.Services.Polkit, parts of core), so qmllint cannot resolve types the shell uses correctly. Each entry is a regex matched against the whole message of one warning id. Remove an entry once a Quickshell build describes the types.",
+  "entries": [
+    {"id": "import", "message": "Failed to import Quickshell\\.Hyprland\\. .*", "reason": "empty qmltypes for Quickshell.Hyprland in Arch's quickshell package"},
+    {"id": "import", "message": "Warnings occurred while importing module \"Quickshell\\.Hyprland\":", "reason": "same as above"},
+    {"id": "import", "message": "(HyprlandFocusGrab|GlobalShortcut) was not found\\. .*", "reason": "types live in the empty Quickshell.Hyprland qmltypes"},
+    {"id": "import", "message": "PostReloadHook was not found\\. .*", "reason": "Quickshell ShellRoot qmltypes references a type it does not export"},
+    {"id": "import", "message": "SectionArea was not found\\. .*", "reason": "inline component inside a Loader (Tray.qml); not suppressible inline"},
+    {"id": "unresolved-type", "message": "Type \"AuthFlow\" of property \"flow\" not found\\. .*", "reason": "empty qmltypes for Quickshell.Services.Polkit"},
+    {"id": "unresolved-type", "message": "Type \"BluetoothAdapter\" of property \"defaultAdapter\" not found\\. .*", "reason": "empty qmltypes for Quickshell.Bluetooth"},
+    {"id": "unresolved-type", "message": "Type rect is used but it is not resolved", "reason": "PopupAnchor.rect from Quickshell core qmltypes that qmllint cannot see"}
+  ]
+}
