@@ -49,7 +49,8 @@ COPY build_files/ build_files/
 # NOTE: bootc/bootupd/uupd/linux-cachyos come from Gems; until Gems#36
 # merges and publishes, this build is expected to fail at this step in a
 # full build and CI treats the image build as validate-only.
-RUN pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware \
+RUN sed -i "/^\[options\]/a DisableSandbox" /etc/pacman.conf \
+ && pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware \
  && bash build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL"
 
 # The common layer, then this repo's system_files/ overlay on top of

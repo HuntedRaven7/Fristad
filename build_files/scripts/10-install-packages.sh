@@ -9,6 +9,8 @@ channel=${2:?usage: 10-install-packages.sh <variant> <channel>}
 # Gems channel pacman config. The domain rename to edward.tarxz.zip is a
 # pending PR; keep the URL that default/pacman/ currently ships.
 install -Dm644 "default/pacman/pacman-${channel}.conf" /etc/pacman.conf
+# Container builds cannot use pacman Landlock sandbox (alpm sync fails).
+sed -i "/^\[options\]/a DisableSandbox" /etc/pacman.conf
 
 read_list() {
   grep -Ev '^\s*(#|$)' "$1"
