@@ -22,3 +22,7 @@ avahi
 docker
 ufw
 plymouth
+# Out-of-the-box: anything the user cannot pacman -S on bootc is baked in.
+# User-level fetchers (AppImage/script, e.g. T3 Code) stay allowed.
+voxtype-bin
+wtype
