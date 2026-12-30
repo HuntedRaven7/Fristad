@@ -1,0 +1,50 @@
+name: Gems mirror health
+
+# Checks the Gems package channels Fristad installs from (#49). Both channel
+# databases and their detached signatures must answer, the databases must be
+# fresher than the limits below, and each signature must verify against the
+# Gems signing key shipped in fristad-keyring. A problem opens or updates one
+# alert issue; the next clean run closes it.
+#
+# Limits: stable is promoted monthly, so 45 days allows one missed release
+# before alerting; testing rebuilds on every green Gems change, so 14 days of
+# silence means the build or sync stopped.
+
+on:
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Report only, do not touch issues
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: mirror-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Gems channels answer, are fresh and verify
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      DRY_RUN: ${{ inputs.dry_run }}
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Gems stable and testing
+        run: |
+          set -euo pipefail
+          args=(--verify-signature --max-age-stable 45 --max-age-testing 14)
+          [[ ${DRY_RUN:-} != "true" ]] || args+=(--dry-run)
+          python3 .github/scripts/release.py mirror-health "${args[@]}"

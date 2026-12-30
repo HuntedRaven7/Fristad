@@ -11,6 +11,8 @@ One maintainer plus agents: core CI gates every PR, Gems builds and signs packag
 | Weekly upstream drift digest | `.github/workflows/upstream-drift.yml` | Mondays 06:23 UTC, plus manual dispatch |
 | Theme preview drift check and completion sync | `.github/workflows/preview-check.yml` | Every PR and push to `main` |
 | Migration fixture harness | `.github/workflows/migration-tests.yml` | Every PR and push to `main` |
+| Release checklist: changelog draft and one release issue per CalVer version, gates read from runs on the release commit | `.github/workflows/release-checklist.yml` (`.github/scripts/release.py`) | Manual dispatch with `version` (and optional `sha`, `since`, `advisory`) |
+| Gems mirror health: both channels answer, are fresh (stable 45 days, testing 14 days) and verify; stale or broken opens one alert issue | `.github/workflows/mirror-health.yml` | Daily 05:41 UTC, plus manual dispatch |
 | Visual-evidence nudge | `.github/workflows/visual-evidence.yml` | PRs touching visible surfaces (advisory, not a gate) |
 
 Core CI runs the CLI and non-compositor shell suites inside a stock Arch Linux container (`ghcr.io/archlinux/archlinux:latest`) via `.github/scripts/arch-ci-run.sh`. It installs only public Arch packages from Arch's own mirror; it never pulls an upstream VM image or uses an upstream endpoint. Compositor and graphical acceptance tests need a real desktop session and belong to the local VM smoke once an x86_64 Fristad image exists (#8).
@@ -55,6 +57,15 @@ On a disposable x86_64 VM with LUKS + btrfs + Snapper, starting from the previou
 - Attach the commands and output to the release issue. If no Fristad VM image exists yet, run the equivalent bare-metal or local-image proof and note the gap.
 - Once an image is available, run `.github/workflows/vm-smoke.yml` with its URL and checksum to confirm boot, SSH, and CLI metadata in the published image.
 
+### Automation
+
+`release-checklist.yml` does the bookkeeping for sections 1 to 4; people still do the judgement calls and the Gems promotion.
+
+- Dispatch it with the CalVer version on the frozen commit. `python3 .github/scripts/release.py validate` rejects anything that is not `YYYY.MM` or `YYYY.MM.N`, and the shape picks the lane.
+- The changelog has two parts. **Highlights** are for users: `Release-note: <sentence>` trailers in commit messages are used verbatim; without any, `feat`/`add` commits stand in, and Security items are always listed. **All changes** is the full non-merge commit list grouped Security / Added / Changed / Fixed, followed by new migrations, upstream cherry-picks (commits naming an upstream SHA or `drift #N`) and contributors.
+- The release issue (one per version, found by a hidden marker) lists each required workflow with its result on that exact commit. A newer green run clears an older red one. Manual rows keep their ticks when the workflow re-runs. The verdict says "ready" only when every required automated gate is green.
+- Monthly lane gates: `test.yml`, `lint.yml`, `preview-check.yml`, `migration-tests.yml`, `vm-smoke.yml`, `acceptance-vm.yml`.
+
 ## 4. Promote stable and publish notes
 
 - Promote the exact tested artifacts from Gems `testing` to `stable` (copy/sign the repository database, no rebuild); verify the published checksums match the tested files byte for byte.
@@ -67,6 +78,7 @@ Arch security advisories bypass the monthly freeze. Arch ships rolling security 
 
 - **Monitoring**: watch Arch security advisories (ASA) for packages in the default install list and for Fristad packages built in Gems (#6), plus private vulnerability reports under [`.github/SECURITY.md`](SECURITY.md). The weekly drift digest is not the security channel — advisories are triaged as they arrive.
 - **Threshold proposal (open question in #42)**: any Arch security advisory affecting a shipped package triggers an expedited assessment; critical advisories (remote code execution, privilege escalation, or active exploitation) and confirmed Fristad vulnerabilities trigger an immediate fast-lane release. Lower-severity advisories ride the next monthly release unless they need a Fristad-side config or package change to take effect.
+- **Automation**: dispatch `release-checklist.yml` with a `YYYY.MM.N` version and the `advisory` input. The security lane requires only core CI (`test.yml`) and the VM boot smoke (`vm-smoke.yml`); the monthly checklist, freeze and acceptance run are skipped, and the changelog opens with a security banner and the advisory reference.
 - **Process**: build the fix once into Gems `testing`, run core CI, the relevant acceptance checks, and a minimal VM update + rollback proof, then promote those exact tested artifacts to `stable` and tag an out-of-band `YYYY.MM.N` CalVer patch release (for example `2027.01.1`) from the fast-lane commit. Do not wait for the monthly freeze window or bundle unrelated changes into the fast lane.
 - **User notification**: the update path (#9) surfaces the security release through `ujust update` and the `fristad-update-available` check; the release notes mark it `Security` with the ASA/CVE reference, affected packages, and the fixed version. Publish a GitHub Security Advisory for confirmed Fristad vulnerabilities with credit to the reporter where consented.
 - **Rollback**: keep the pre-update Snapper snapshot from the fast-lane update; if the fix regresses, roll back the snapshot and ship the corrected package through the same fast lane.
