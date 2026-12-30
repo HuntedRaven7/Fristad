@@ -19,6 +19,20 @@ as the contract, not as downloadable releases.
 | `ghcr.io/huntedraven7/fristad-gaming` | CachyOS | Steam/gamescope stack, GameMode kept |
 | `ghcr.io/huntedraven7/fristad-nvidia-gaming` | CachyOS | gaming + NVIDIA |
 
+Every variant consumes the common layer
+([common-layer.md](common-layer.md), #58): the image build copies
+`ghcr.io/huntedraven7/common:<channel>` — channel-matched, `:testing`
+images from `common:testing`, `:stable` images from `common:stable` —
+into the image after packages install, so configs, defaults, skel,
+ujust recipes and Brewfiles come from the same tree the mutable track
+ships. Common is a scratch layer copied at build time; it never runs
+on a user machine. `common:testing` is published from `main`;
+`common:stable` is promoted by CalVer tag from a tested digest and
+may not exist yet, in which case CI builds common locally from
+`common/Containerfile` at the same commit rather than substituting
+the other channel's layer. The planned server variants (#84) consume
+common the same way.
+
 Images use composefs from the start
 ([ADR-0002](adr/0002-composefs-from-start.md)), are signed with cosign
 keyless and ship SBOM + provenance
@@ -76,7 +90,9 @@ the others pass.
 
 - **First GHCR publish + cosign identity**: needs the deliberate publish
   decision; until then no image above is pullable and soak/promotion
-  cannot start.
+  cannot start. (`common:testing` is already published from `main`;
+  `common:stable` still awaits its first CalVer promotion, so stable
+  image builds currently consume a locally built common — see above.)
 - **Trivy vulnerability gate**: pending an empirical Trivy-on-Arch test;
   Arch security tracker is the fallback.
 - **TPM2 unlock on Arch bootc**: gap to verify end-to-end before it is

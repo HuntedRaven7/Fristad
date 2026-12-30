@@ -3,8 +3,10 @@
 # Called by .github/workflows/bootc-build.yml per matrix entry.
 #
 # Env: VARIANT, CHANNEL, IMAGE (GHCR basename), CONTAINERFILE (may be
-# empty), BUILD_ARGS (JSON object string), IMAGE_OWNER (GHCR owner).
-# Outputs ($GITHUB_OUTPUT): built, local_image, remote_image.
+# empty), BUILD_ARGS (JSON object string), IMAGE_OWNER (GHCR owner),
+# COMMON_IMAGE (optional override for the common layer ref).
+# Outputs ($GITHUB_OUTPUT): built, local_image, remote_image,
+# common_image.
 #
 # If no Containerfile exists yet (slice 1 not landed), warn and exit 0
 # with built=false so downstream publish/scan steps skip instead of the
@@ -61,7 +63,34 @@ for k, v in sorted(json.loads(os.environ.get("BUILD_ARGS") or "{}").items()):
     print(f"{k}={v}")
 ')
 
-echo "Building ${local_image} from ${containerfile} (context ${context})"
+# Common layer (#58): the desktop Containerfile copies
+# ghcr.io/<owner>/common:<channel> in as its config tree, channel
+# matched. common:testing is published from main; common:stable only
+# exists after a CalVer tag promotes a tested digest
+# (docs/common-layer.md), so the stable tag may not be pullable yet.
+# Fallback, loudly: build common locally from common/Containerfile at
+# this commit and consume that. Never silently substitute the other
+# channel's layer — a stable image must not ship testing config.
+common_image=${COMMON_IMAGE:-"ghcr.io/${IMAGE_OWNER,,}/common:${CHANNEL}"}
+if podman pull "$common_image"; then
+  echo "Consuming published common layer ${common_image}"
+elif [[ -f common/Containerfile ]]; then
+  echo "::warning title=Common layer not published::${common_image} is not pullable (common:${CHANNEL} may not be promoted yet); building common locally from common/Containerfile at this commit instead."
+  common_image="localhost/fristad-common:${CHANNEL}"
+  podman build \
+    --file common/Containerfile \
+    --tag "$common_image" \
+    --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY:-HuntedRaven7/Fristad}" \
+    .
+else
+  echo "::error title=Common layer unavailable::${common_image} is not pullable and common/Containerfile does not exist to build it locally."
+  emit built false
+  exit 1
+fi
+emit common_image "$common_image"
+build_args+=(--build-arg "COMMON_IMAGE=${common_image}")
+
+echo "Building ${local_image} from ${containerfile} (context ${context}, common ${common_image})"
 podman build \
   --file "$containerfile" \
   --tag "$local_image" \
