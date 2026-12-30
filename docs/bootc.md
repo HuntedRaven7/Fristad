@@ -44,6 +44,21 @@ keyless and ship SBOM + provenance
 with a manual override for urgent fixes
 ([ADR-0005](adr/0005-green-soak-manual-promotion.md)).
 
+## Build method
+
+The image build follows [tartaria-dev/tartaria](https://github.com/tartaria-dev/tartaria)
+as the primary Arch bootc example — numbered build stages
+(`build_files/scripts/00-setup.sh` pacman config, sysimage
+relocation and keyring; `10-install-packages.sh` package lists as
+config; `20-bootc-layout.sh` composefs rootfs), a `system_files/`
+overlay, Flatpak preinstalls and uupd — cleanly reimplemented for
+Fristad, since Tartaria is GPL-3.0. Differences: packages come from
+Gems (signed, Renovate-managed) instead of AUR builds in-image, the
+config tree arrives via the common layer, and there is no sealed /
+Secure Boot flavor yet. Stage 00 imports and locally signs the
+pinned Gems key before the first sync; without it the signed
+`gems.db` cannot be verified in a fresh base image.
+
 ## Installing
 
 Two offered paths, neither forced:

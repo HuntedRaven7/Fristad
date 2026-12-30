@@ -6,11 +6,10 @@ set -euo pipefail
 variant=${1:?usage: 10-install-packages.sh <variant> <channel>}
 channel=${2:?usage: 10-install-packages.sh <variant> <channel>}
 
-# Gems channel pacman config. The domain rename to edward.tarxz.zip is a
-# pending PR; keep the URL that default/pacman/ currently ships.
-install -Dm644 "default/pacman/pacman-${channel}.conf" /etc/pacman.conf
-# Container builds cannot use pacman Landlock sandbox (alpm sync fails).
-sed -i "/^\[options\]/a DisableSandbox" /etc/pacman.conf
+# Pacman config, mirrorlist, sysimage paths and the trusted Gems key
+# are stage 00 (00-setup.sh, run by the Containerfile before the
+# kernel install); this stage only resolves and installs packages.
+: "$channel"
 
 read_list() {
   grep -Ev '^\s*(#|$)' "$1"

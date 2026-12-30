@@ -8,8 +8,11 @@ kernel=${1:?usage: 20-bootc-layout.sh <kernel-package>}
 # Pacman state must live in the image, not /var: relocate the local DB so
 # the sysroot can be readonly under composefs.
 mkdir -p /usr/lib/sysimage
-if [[ -d /var/lib/pacman ]]; then
-  mv /var/lib/pacman /usr/lib/sysimage/pacman
+# Stage 00 already relocated the DB and symlinked /var/lib/pacman to
+# it; only move a real directory (never the symlink itself).
+if [[ -d /var/lib/pacman && ! -L /var/lib/pacman ]]; then
+  cp -a /var/lib/pacman/. /usr/lib/sysimage/pacman/
+  rm -rf /var/lib/pacman
 fi
 ln -sfn /usr/lib/sysimage/pacman /var/lib/pacman
 

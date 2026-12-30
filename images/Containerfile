@@ -43,13 +43,18 @@ LABEL org.opencontainers.image.title="Fristad" \
 COPY install/fristad-base.packages install/fristad-base.packages
 COPY default/pacman/ default/pacman/
 COPY build_files/ build_files/
+# Early, so mkinitcpio hooks during the kernel install do not warn
+# about a missing vconsole.conf; the full overlay lands later.
+COPY system_files/etc/vconsole.conf /etc/vconsole.conf
 
-# Kernel first so module/dkms builds target it. Gaming variants pass
-# KERNEL=linux-cachyos (from Gems); others stock Arch linux.
-# NOTE: bootc/bootupd/uupd/linux-cachyos come from Gems; until Gems#36
-# merges and publishes, this build is expected to fail at this step in a
-# full build and CI treats the image build as validate-only.
-RUN sed -i "/^\[options\]/a DisableSandbox" /etc/pacman.conf \
+# Numbered stages, tartaria-style (clean reimplementation; Tartaria
+# is GPL-3.0): 00 setup (pacman config, sysimage relocation, keyring
+# incl. the pinned Gems key) must precede the first Gems sync or it
+# fails on the unknown signing key; 10 packages; 20 bootc layout.
+# Kernel installs right after setup so module/dkms builds target it.
+# Gaming variants pass KERNEL=linux-cachyos (from Gems); others stock
+# Arch linux. bootc/bootupd/uupd/linux-cachyos come from Gems.
+RUN bash build_files/scripts/00-setup.sh "$CHANNEL" \
  && pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware \
  && bash build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL"
 
