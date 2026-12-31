@@ -1,11 +1,20 @@
 # Pending workflows
 
-These three workflows belong in `.github/workflows/`, but the Muse GitHub App does not have the `workflows` permission, so they could not be pushed there directly (403 on tree creation). Move them to activate:
+`bootc-build.yml` here is a replacement for the active
+`.github/workflows/bootc-build.yml`. It removes the build step's
+`continue-on-error` masking so a bootc image that does not build
+fails the job (red) instead of reporting green; the
+`FRISTAD_BOOTC_PUBLISH` gate still controls only push/sign. The Muse
+GitHub App does not have the `workflows` permission, so it cannot
+write `.github/workflows/` directly (403). Activate by moving it
+over the active workflow:
 
 ```bash
-git mv .github/workflows-pending/bootc-build.yml .github/workflows/
-git mv .github/workflows-pending/bootc-promote.yml .github/workflows/
-git mv .github/workflows-pending/freshness.yml .github/workflows/
+git mv -f .github/workflows-pending/bootc-build.yml .github/workflows/bootc-build.yml
+git commit -m "ci(bootc): failed image builds go red"
+git push
 ```
 
-Publishing stays gated off (`FRISTAD_BOOTC_PUBLISH`) after the move; see `docs/bootc.md`.
+Until that move lands, the active workflow still masks build
+failures. Publishing stays gated off (`FRISTAD_BOOTC_PUBLISH`);
+see `docs/bootc.md`.

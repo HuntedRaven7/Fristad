@@ -8,9 +8,8 @@
 # Outputs ($GITHUB_OUTPUT): built, local_image, remote_image,
 # common_image.
 #
-# If no Containerfile exists yet (slice 1 not landed), warn and exit 0
-# with built=false so downstream publish/scan steps skip instead of the
-# whole workflow going red on a missing file.
+# A missing Containerfile is a failed build, not a skip: exit
+# non-zero so the job goes red instead of green-with-nothing-built.
 set -euo pipefail
 
 : "${VARIANT:?}" "${CHANNEL:?}" "${IMAGE:?}"
@@ -41,9 +40,9 @@ if [[ -z $containerfile ]]; then
   done
 fi
 if [[ -z $containerfile || ! -f $containerfile ]]; then
-  echo "::warning title=No Containerfile::No Containerfile for variant '${VARIANT}' yet (looked in images/${VARIANT}/, images/, repo root); skipping build until slice 1 lands."
+  echo "::error title=No Containerfile::No Containerfile for variant '${VARIANT}' (looked in images/${VARIANT}/, images/, repo root); nothing was built."
   emit built false
-  exit 0
+  exit 1
 fi
 
 # Build context: the Containerfile's directory's parent when it lives in

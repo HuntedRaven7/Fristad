@@ -59,6 +59,10 @@ Secure Boot flavor yet. Stage 00 imports and locally signs the
 pinned Gems key before the first sync; without it the signed
 `gems.db` cannot be verified in a fresh base image.
 
+## CI gate
+
+The `bootc build` workflow builds every variant on the testing channel (stable comes from promotion, never from a CI build) and the build plus `bootc container lint` step is always blocking: a variant that does not build fails its job, whether or not publishing is switched on. `FRISTAD_BOOTC_PUBLISH` gates only the push/sign steps. The Trivy scan step remains non-blocking until Trivy-on-Arch coverage is proven. A workflow change removing the old `continue-on-error` build masking is staged in `.github/workflows-pending/` until it is moved over `.github/workflows/bootc-build.yml` by someone with workflows permission; until then the active workflow can still report green on a failed build.
+
 ## Installing
 
 Two offered paths, neither forced:
