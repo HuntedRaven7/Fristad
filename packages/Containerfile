@@ -1,0 +1,16 @@
+# Fristad packages layer: every Arch recipe in packages/ built once
+# into a scratch image carrying only /repo (pacman db + packages).
+# Consumed by images/Containerfile via COPY --from=packages, and
+# published as ghcr.io/huntedraven7/fristad-packages:<channel> by
+# .github/workflows-pending/packages-layer.yml (staged; workflows
+# permission). Bluefin pattern: one packages image/layer for CI to
+# consume, no hosted pacman repository.
+FROM docker.io/library/archlinux:latest AS build
+COPY packages/ /src/packages/
+RUN bash /src/packages/build-packages.sh /src/packages /repo
+
+FROM scratch
+LABEL org.opencontainers.image.title="Fristad packages" \
+      org.opencontainers.image.source="https://github.com/HuntedRaven7/Fristad" \
+      zip.tarxz.edward.fristad.layer="packages"
+COPY --from=build /repo /repo
