@@ -62,11 +62,14 @@ class PackagesLayerTest(unittest.TestCase):
 
 
     def test_setup_tui_is_bootc_only(self):
+        # ADR-0009: proper live-ISO installer, offline embedded image.
         plan = read("setup/internal/steps/plan.go")
-        assert "bootc" in plan and "switch" in plan
+        assert "bootc" in plan and "to-filesystem" in plan
+        assert "--skip-fetch-check" in plan
         assert "pacman -Syu" not in plan
         assert "InsertGemsRepo" not in plan
-        assert "mutable Arch install track was removed" in plan
+        assert "whole disk" in plan
+        assert "live ISO" in read("docs/installer.md")
 
 
     def test_docs_say_bootc_only(self):

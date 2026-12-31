@@ -15,7 +15,9 @@ func repoFile(t *testing.T, rel ...string) string {
 }
 
 func TestDefaultIsValid(t *testing.T) {
-	if err := Default().Validate(); err != nil {
+	c := Default()
+	c.Disk = "/dev/nvme0n1"
+	if err := c.Validate(); err != nil {
 		t.Fatal(err)
 	}
 }
@@ -27,8 +29,14 @@ func TestValidateRejectsUnknowns(t *testing.T) {
 		"channel": func(c *Choices) { c.Channel = "nightly" },
 		"flatpak": func(c *Choices) { c.Flatpaks = []string{"evil.App"} },
 		"agent":   func(c *Choices) { c.AIAgents = []string{"rm"} },
+		"variant": func(c *Choices) { c.Variant = "fristad-ultra" },
+		"disk":    func(c *Choices) { c.Disk = "nvme0n1" },
+		"user":    func(c *Choices) { c.Username = "Root User" },
+		"host":    func(c *Choices) { c.Hostname = "-bad-" },
+		"tpm":     func(c *Choices) { c.LUKS, c.TPM2 = false, true },
 	} {
 		c := Default()
+		c.Disk = "/dev/sda"
 		mutate(&c)
 		if c.Validate() == nil {
 			t.Errorf("%s: expected an error", name)

@@ -69,7 +69,7 @@ Fristad is bootc-only ([`docs/adr/0008-bootc-only-packages-layer.md`](docs/adr/0
 bootc switch ghcr.io/huntedraven7/fristad:stable
 ```
 
-Variants (`-nvidia`, `-gaming`, `-nvidia-gaming`, `-server`, `-server-nvidia`) and channels are in [`docs/bootc.md`](docs/bootc.md). The setup TUI is a bootc installer/switcher only: it switches an existing bootc system to the chosen Fristad image and hands choices to the first-login wizard, and refuses on a non-bootc system rather than pacman-installing anything.
+Variants (`-nvidia`, `-gaming`, `-nvidia-gaming`, `-server`, `-server-nvidia`) and channels are in [`docs/bootc.md`](docs/bootc.md). Installation is a live ISO with a Go Bubble Tea installer and the bootc image embedded offline: whole disk, LUKS by default, variant/channel picker, user/locale/timezone/keyboard in the TUI ([`docs/installer.md`](docs/installer.md)). Existing bootc systems rebase with `bootc switch` instead.
 
 ## Updating
 

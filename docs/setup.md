@@ -1,15 +1,8 @@
-# Installing Fristad: bootc only
+# Installing Fristad: live ISO installer
 
-Fristad is bootc-only (ADR-0008); the mutable Arch install track
-(archinstall base + setup TUI pacman install) was removed. The setup
-TUI is now a bootc installer/switcher: on an existing bootc system it
-switches to the chosen Fristad image variant/channel
-(`bootc switch ghcr.io/huntedraven7/fristad[-gaming]:<channel>`) and
-hands your choices to the first-login wizard; on a non-bootc system it
-refuses and points at bootc install media / rebase instead of
-installing packages. See [bootc.md](bootc.md) for variants, rebase
-and rollback. The historical mutable instructions below are kept only
-until they are deleted in a real git commit; do not follow them.
+Fristad installs from a live ISO/USB with a proper Go Bubble Tea installer and the bootc image embedded offline: whole disk only in v1, LUKS default on with optional TPM2/recovery key, variant/channel picker limited to embedded images, and user/locale/timezone/keyboard collected in the TUI. See [`installer.md`](installer.md) for how it works, how the ISO is built, and what is not yet proven. Existing bootc systems rebase with `bootc switch` (see [`bootc.md`](bootc.md)) instead of reinstalling.
+
+The historical curl setup instructions below are kept only until they are deleted in a real git commit; do not follow them.
 
 ---
 

@@ -17,3 +17,4 @@ history when a decision changes.
 
 User-facing overview of the bootc track: [../bootc.md](../bootc.md).
 Privacy statement: [../privacy.md](../privacy.md).
+- [0009-live-iso-offline-installer.md](0009-live-iso-offline-installer.md) — live ISO, offline embedded image, whole disk, LUKS default

@@ -2,7 +2,8 @@ package steps
 
 import (
 	"context"
-	"errors"
+	"crypto/sha256"
+	"encoding/hex"
 	"io"
 	"os"
 	"path/filepath"
@@ -10,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/HuntedRaven7/Fristad/setup/internal/choices"
+	"github.com/HuntedRaven7/Fristad/setup/internal/images"
 )
 
 func TestParseFingerprintsIgnoresSubkeys(t *testing.T) {
@@ -21,108 +23,150 @@ func TestParseFingerprintsIgnoresSubkeys(t *testing.T) {
 }
 
 type fakeRunner struct {
-	calls     []string
-	statusOut string
-	statusErr error
+	calls  []string
+	stdins []string
 }
 
 func (f *fakeRunner) Run(_ context.Context, _ io.Writer, name string, args ...string) error {
-	call := name + " " + strings.Join(args, " ")
-	f.calls = append(f.calls, call)
-	if call == "bootc status" {
-		return f.statusErr
-	}
+	f.calls = append(f.calls, name+" "+strings.Join(args, " "))
+	return nil
+}
+
+func (f *fakeRunner) RunInput(_ context.Context, _ io.Writer, stdin string, name string, args ...string) error {
+	f.calls = append(f.calls, name+" "+strings.Join(args, " "))
+	f.stdins = append(f.stdins, stdin)
 	return nil
 }
 
 func (f *fakeRunner) Output(_ context.Context, name string, args ...string) ([]byte, error) {
-	f.calls = append(f.calls, name+" "+strings.Join(args, " "))
-	return []byte(f.statusOut), f.statusErr
+	call := name + " " + strings.Join(args, " ")
+	f.calls = append(f.calls, call)
+	switch {
+	case strings.HasPrefix(call, "blkid"):
+		return []byte("11111111-2222-3333-4444-555555555555\n"), nil
+	case strings.Contains(call, "--recovery-key"):
+		return []byte("Recovery key:\nABCD1234-EFGH5678-IJKL9012-MNOP3456-QRST7890-UVWX1234-YZAB5678-CDEF9012\n"), nil
+	}
+	return nil, nil
 }
 
-type fakeFetcher struct{ err error }
+func (f *fakeRunner) OutputInput(ctx context.Context, stdin string, name string, args ...string) ([]byte, error) {
+	f.stdins = append(f.stdins, stdin)
+	return f.Output(ctx, name, args...)
+}
 
-func (f fakeFetcher) Fetch(context.Context, string) ([]byte, error) { return []byte("KEY"), f.err }
+func testChoices() choices.Choices {
+	c := choices.Default()
+	c.Disk = "/dev/nvme0n1"
+	c.Variant, c.Channel = "fristad-gaming", "testing"
+	c.TPM2, c.RecoveryKey = true, true
+	return c
+}
 
 func testEnv(t *testing.T, r *fakeRunner) Env {
+	t.Helper()
 	dir := t.TempDir()
-	return Env{User: "ed", StateDir: filepath.Join(dir, "setup"),
-		Runner: r, Fetcher: fakeFetcher{}, TempDir: dir}
+	img := filepath.Join(dir, "fristad-gaming_testing.oci")
+	if err := os.WriteFile(img, []byte("fake-oci"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256([]byte("fake-oci"))
+	return Env{
+		Runner: r, ImagesDir: dir, TargetRoot: filepath.Join(dir, "target"),
+		Embedded: []images.Embedded{{Variant: "fristad-gaming", Channel: "testing",
+			File: "fristad-gaming_testing.oci", SHA256: hex.EncodeToString(sum[:])}},
+		Secrets: Secrets{UserPassword: "user-password", LUKSPassphrase: "luks-passphrase"},
+	}
 }
 
-func find(plan []Step, id string) Step {
+func TestPlanIsWholeDiskOfflineLUKS(t *testing.T) {
+	plan := Plan(testEnv(t, &fakeRunner{}), testChoices())
+	var ids []string
 	for _, s := range plan {
-		if s.ID == id {
-			return s
-		}
+		ids = append(ids, s.ID)
 	}
-	return Step{}
-}
-
-func TestPlanIsBootcOnly(t *testing.T) {
-	c := choices.Default()
-	ids := func() string {
-		var out []string
-		for _, s := range Plan(testEnv(t, &fakeRunner{}), c) {
-			out = append(out, s.ID)
-		}
-		return strings.Join(out, ",")
+	want := "verify-embedded,partition,encrypt,format-mount,bootc-install,configure,tpm2,recovery-key,finish"
+	if strings.Join(ids, ",") != want {
+		t.Fatalf("got %s", strings.Join(ids, ","))
 	}
-	if got := ids(); got != "bootc-switch,handoff" {
-		t.Fatalf("got %s", got)
+	c := testChoices()
+	c.LUKS, c.TPM2, c.RecoveryKey = false, false, false
+	ids = ids[:0]
+	for _, s := range Plan(testEnv(t, &fakeRunner{}), c) {
+		ids = append(ids, s.ID)
 	}
-	c.ArtCraft, c.AIAgents = true, []string{"claude"}
-	if got := ids(); got != "bootc-switch,artcraft,ai-claude,handoff" {
-		t.Fatalf("got %s", got)
+	if strings.Join(ids, ",") != "verify-embedded,partition,format-mount,bootc-install,configure,finish" {
+		t.Fatalf("no-LUKS got %s", strings.Join(ids, ","))
 	}
 }
 
-func TestBootcSwitchRefusesNonBootcSystem(t *testing.T) {
-	r := &fakeRunner{statusErr: errors.New("not booted via bootc")}
-	step := find(Plan(testEnv(t, r), choices.Default()), "bootc-switch")
-	err := step.Run(context.Background(), io.Discard)
-	if err == nil || !strings.Contains(err.Error(), "mutable Arch install track was removed") {
+func TestInstallCommandsAndSecrets(t *testing.T) {
+	r := &fakeRunner{}
+	env := testEnv(t, r)
+	recovery := ""
+	env.RecoveryKey = &recovery
+	for _, s := range Plan(env, testChoices()) {
+		if err := s.Run(context.Background(), io.Discard); err != nil {
+			t.Fatalf("%s: %v", s.ID, err)
+		}
+	}
+	joined := strings.Join(r.calls, "\n")
+	for _, want := range []string{
+		"sgdisk --zap-all /dev/nvme0n1",
+		"mkfs.vfat -F 32 -n ESP /dev/nvme0n1p1",
+		"cryptsetup luksFormat --type luks2 --batch-mode /dev/nvme0n1p2",
+		"mkfs.btrfs -f -L fristad /dev/mapper/fristad-root",
+		"podman load -i " + filepath.Join(env.ImagesDir, "fristad-gaming_testing.oci"),
+		"ghcr.io/huntedraven7/fristad-gaming:testing bootc install to-filesystem",
+		"--skip-fetch-check",
+		"rd.luks.name=11111111-2222-3333-4444-555555555555=fristad-root",
+		"useradd --root " + env.TargetRoot + " -m -G wheel -s /bin/bash fristad",
+		"systemd-cryptenroll",
+		"--tpm2-device=auto",
+		"umount -R " + env.TargetRoot,
+		"cryptsetup close fristad-root",
+	} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("missing command %q in:\n%s", want, joined)
+		}
+	}
+	for _, banned := range []string{"pacman", "bootc switch", "podman pull", "user-password", "luks-passphrase"} {
+		if strings.Contains(joined, banned) {
+			t.Errorf("command log contains banned %q", banned)
+		}
+	}
+	// Secrets reached stdin only.
+	stdins := strings.Join(r.stdins, "|")
+	if !strings.Contains(stdins, "luks-passphrase") || !strings.Contains(stdins, "fristad:user-password") {
+		t.Errorf("secrets not delivered via stdin: %q", stdins)
+	}
+	if !strings.HasPrefix(recovery, "ABCD1234-") {
+		t.Errorf("recovery key not captured: %q", recovery)
+	}
+	// Configure wrote identity + handoff without secrets.
+	hostname, _ := os.ReadFile(filepath.Join(env.TargetRoot, "etc", "hostname"))
+	if string(hostname) != "fristad\n" {
+		t.Errorf("hostname %q", hostname)
+	}
+	handoff, err := os.ReadFile(filepath.Join(env.TargetRoot, "var", "home", "fristad",
+		".local", "state", "fristad", "setup", "choices.toml"))
+	if err != nil || !strings.Contains(string(handoff), `variant = "fristad-gaming"`) {
+		t.Errorf("handoff %v %s", err, handoff)
+	}
+	if strings.Contains(string(handoff), "password") {
+		t.Error("handoff contains a secret")
+	}
+}
+
+func TestVerifyEmbeddedRefusesMissingImage(t *testing.T) {
+	env := testEnv(t, &fakeRunner{})
+	env.Embedded = nil
+	err := Plan(env, testChoices())[0].Run(context.Background(), io.Discard)
+	if err == nil || !strings.Contains(err.Error(), "offline") {
 		t.Fatalf("got %v", err)
 	}
-	for _, call := range r.calls {
-		if strings.Contains(call, "pacman") {
-			t.Fatalf("mutable path reached pacman: %s", call)
-		}
-	}
 }
 
-func TestBootcSwitchUsesChosenImage(t *testing.T) {
-	r := &fakeRunner{}
-	c := choices.Default()
-	c.Gaming, c.Channel = true, "testing"
-	step := find(Plan(testEnv(t, r), c), "bootc-switch")
-	if err := step.Run(context.Background(), io.Discard); err != nil {
-		t.Fatal(err)
-	}
-	want := "sudo -n bootc switch ghcr.io/huntedraven7/fristad-gaming:testing"
-	if r.calls[len(r.calls)-1] != want {
-		t.Fatalf("got %v, want last %q", r.calls, want)
-	}
-	r.statusOut = "image: ghcr.io/huntedraven7/fristad-gaming:testing"
-	if !step.Verify(context.Background()) {
-		t.Fatal("does not verify on the chosen image")
-	}
-}
-
-func TestHandoffWritesChoicesAndVerifies(t *testing.T) {
-	env := testEnv(t, &fakeRunner{})
-	step := find(Plan(env, choices.Default()), "handoff")
-	if step.Verify(context.Background()) {
-		t.Fatal("verifies before running")
-	}
-	if err := step.Run(context.Background(), io.Discard); err != nil {
-		t.Fatal(err)
-	}
-	if !step.Verify(context.Background()) {
-		t.Fatal("does not verify after running")
-	}
-	b, _ := os.ReadFile(filepath.Join(env.StateDir, "choices.toml"))
-	if !strings.Contains(string(b), `theme = "Tokyo Night"`) {
-		t.Fatalf("got %s", b)
-	}
+func writeFile(path, content string) error {
+	return os.WriteFile(path, []byte(content), 0o600)
 }

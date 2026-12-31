@@ -10,6 +10,7 @@ import (
 	"io"
 	"net/http"
 	"os/exec"
+	"strings"
 	"time"
 )
 
@@ -17,8 +18,14 @@ import (
 type Runner interface {
 	// Run streams the command's combined output to log.
 	Run(ctx context.Context, log io.Writer, name string, args ...string) error
+	// RunInput is Run with stdin. Secrets go through stdin only, never
+	// argv (visible in ps) and never the log.
+	RunInput(ctx context.Context, log io.Writer, stdin string, name string, args ...string) error
 	// Output returns the command's stdout; a failure carries its stderr.
 	Output(ctx context.Context, name string, args ...string) ([]byte, error)
+	// OutputInput is Output with stdin, for commands whose stdout is
+	// itself secret (systemd-cryptenroll --recovery-key).
+	OutputInput(ctx context.Context, stdin string, name string, args ...string) ([]byte, error)
 }
 
 // ExecRunner runs real commands. Stdin is closed, so a command that wants to
@@ -26,16 +33,30 @@ type Runner interface {
 type ExecRunner struct{}
 
 func (ExecRunner) Run(ctx context.Context, log io.Writer, name string, args ...string) error {
+	return ExecRunner{}.RunInput(ctx, log, "", name, args...)
+}
+
+func (ExecRunner) RunInput(ctx context.Context, log io.Writer, stdin string, name string, args ...string) error {
 	fmt.Fprintf(log, "$ %s %v\n", name, args)
 	cmd := exec.CommandContext(ctx, name, args...)
+	if stdin != "" {
+		cmd.Stdin = strings.NewReader(stdin)
+	}
 	cmd.Stdout = log
 	cmd.Stderr = log
 	return cmd.Run()
 }
 
 func (ExecRunner) Output(ctx context.Context, name string, args ...string) ([]byte, error) {
+	return ExecRunner{}.OutputInput(ctx, "", name, args...)
+}
+
+func (ExecRunner) OutputInput(ctx context.Context, stdin string, name string, args ...string) ([]byte, error) {
 	var stderr bytes.Buffer
 	cmd := exec.CommandContext(ctx, name, args...)
+	if stdin != "" {
+		cmd.Stdin = strings.NewReader(stdin)
+	}
 	cmd.Stderr = &stderr
 	out, err := cmd.Output()
 	if err != nil {
