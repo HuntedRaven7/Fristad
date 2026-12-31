@@ -1,73 +1,159 @@
-# Fristad Arch bootc image. One Containerfile, six variants
+# Fristad Arch bootc images. One Containerfile, two build targets
 # (images/variants.json is the matrix authority):
-#   fristad / fristad-nvidia / fristad-gaming / fristad-nvidia-gaming
-#   fristad-server / fristad-server-nvidia  (#84, docs/server.md)
+#
+#   --target base   fristad-base / fristad-base-gaming: the shared
+#                   substrate (Arch + stage 00 pacman config + kernel/
+#                   firmware + bootc/bootupd/uupd). CI builds it once
+#                   per kernel and every final variant builds FROM it,
+#                   instead of six variants each redoing setup+kernel.
+#   --target final  the six shipped variants (default, last stage):
+#                   fristad / fristad-nvidia / fristad-gaming /
+#                   fristad-nvidia-gaming / fristad-server /
+#                   fristad-server-nvidia (#84, docs/server.md)
+#
+# DAG: builder -> packages -> base[/base-gaming] -> final variants.
 # Bootc-only (ADR-0008): there is no mutable install track.
 # Publish is gated off in CI (vars.FRISTAD_BOOTC_PUBLISH) until Edward
 # makes the first-publish call; PR builds validate only.
 #
-# Config layer (#58): every variant consumes the common scratch
-# layer, channel-matched — a :testing image copies common:testing, a
-# :stable image copies common:stable. The common image is never run;
-# its filesystem tree (configs, defaults, skel, ujust recipes,
-# Brewfiles, units; see docs/common-layer.md) is copied into the image
-# at build time, after packages install so Fristad config wins over
-# package defaults. Server variants (#84) should consume it the same
-# way; nothing here is desktop-specific.
+# Packages layer (packages/README.md): one scratch image carrying
+# /repo, a pacman repository of every Fristad-built Arch package,
+# channel-matched like common. It is BIND-MOUNTED into the RUN steps
+# that install from it, never COPYed: a COPY layer would stay in the
+# image manifest (pulled by every client, embedded in the ISO) even
+# after a later `rm` whiteout — the exact failure Utah hit with its
+# package repo (utah#128/#130). The packages stage must never be
+# copied into a layer in this file.
 #
-# common:testing is published from main by common-layer.yml;
-# common:stable appears only when a CalVer tag promotes a tested
-# digest, so it may not exist yet. .github/scripts/bootc-build.sh
-# handles that honestly: it passes COMMON_IMAGE explicitly, and when
-# the channel tag is not pullable it builds common locally from
-# common/Containerfile at the same commit instead of silently using a
-# stale or mismatched layer. Manual builds can do the same:
-#   podman build -f common/Containerfile -t localhost/fristad-common:stable .
+# Cache stamp: a bind mount's contents are not a layer, so
+# PACKAGES_IMAGE_REF (the packages image ref/digest this build
+# consumes) is referenced inside each installing RUN and written to
+# /usr/lib/fristad/packages-pin. Changing the packages digest busts
+# the build cache for those steps and leaves an in-image record of
+# exactly which package set was installed. BASE_IMAGE_REF does the
+# same for the base a final image was built from.
+#
+# Config layer (#58): every final variant consumes the common
+# scratch layer, channel-matched — a :testing image copies
+# common:testing, a :stable image copies common:stable. The common
+# image is never run; its filesystem tree is copied into the image
+# after packages install so Fristad config wins over package
+# defaults.
+#
+# common:testing / fristad-packages:testing / fristad-base:testing
+# are published from main; :stable appears only when a CalVer tag
+# promotes a tested digest, so it may not exist yet.
+# .github/scripts/bootc-build.sh handles that honestly: it passes
+# COMMON_IMAGE / PACKAGES_IMAGE / BASE_IMAGE explicitly (digest refs
+# from upstream jobs in the same run when available), and when a
+# channel tag is not pullable it builds that layer locally at the
+# same commit instead of silently using a stale or mismatched one.
+# Manual builds can do the same, e.g.:
+#   podman build -f images/Containerfile --target base \
+#     -t localhost/fristad-base:testing .
 #   podman build -f images/Containerfile \
-#     --build-arg CHANNEL=stable \
-#     --build-arg COMMON_IMAGE=localhost/fristad-common:stable .
+#     --build-arg BASE_IMAGE=localhost/fristad-base:testing .
 ARG CHANNEL=testing
 ARG COMMON_IMAGE=ghcr.io/huntedraven7/common:${CHANNEL}
 ARG PACKAGES_IMAGE=ghcr.io/huntedraven7/fristad-packages:${CHANNEL}
+ARG PACKAGES_IMAGE_REF=${PACKAGES_IMAGE}
+ARG BASE_IMAGE=ghcr.io/huntedraven7/fristad-base:${CHANNEL}
+ARG BASE_IMAGE_REF=${BASE_IMAGE}
+ARG ARCH_IMAGE=docker.io/library/archlinux:latest
 FROM ${COMMON_IMAGE} AS common
-# Packages layer (ADR-0008, packages/README.md): one scratch image
-# carrying /repo, a pacman repository of every Fristad-built Arch
-# package, channel-matched like common. Stage 00 registers it as a
-# local file repo for this build only; no Gems repository, no
-# signing-key bootstrap. bootc-build.sh builds it locally at the
-# same commit when the channel tag is not pullable yet.
 FROM ${PACKAGES_IMAGE} AS packages
 
-FROM docker.io/library/archlinux:latest
+# ------------------------------------------------------------------
+# base: shared substrate. NOT a shipped OS image: it still carries
+# build_files/, install/, default/ (kept so the final stage, which
+# builds FROM this image, reuses them without another COPY) and a
+# pacman.conf with the build-only [fristad] file repo registered.
+# The final stage strips [fristad] and removes the build trees
+# before lint; nothing end-user-facing may be published from base
+# as-is.
+# ------------------------------------------------------------------
+FROM ${ARCH_IMAGE} AS base
 
-ARG VARIANT=fristad
 ARG CHANNEL=testing
 ARG KERNEL=linux
+# fristad-base or fristad-base-gaming. Stage 00 adds the upstream
+# [cachyos] repo iff the variant name matches *gaming*, so the
+# gaming base must pass a *gaming* name here (and KERNEL=
+# linux-cachyos); the plain base must not.
+ARG BASE_VARIANT=fristad-base
+ARG PACKAGES_IMAGE_REF
 
-LABEL org.opencontainers.image.title="Fristad" \
+LABEL org.opencontainers.image.title="Fristad base" \
       org.opencontainers.image.source="https://github.com/HuntedRaven7/Fristad" \
       containers.bootc=1
 
 COPY install/fristad-base.packages install/fristad-base.packages
-COPY --from=packages /repo /tmp/fristad-repo
 COPY default/pacman/ default/pacman/
 COPY build_files/ build_files/
 # Early, so mkinitcpio hooks during the kernel install do not warn
-# about a missing vconsole.conf; the full overlay lands later.
+# about a missing vconsole.conf; the full overlay lands in final.
 COPY system_files/etc/vconsole.conf /etc/vconsole.conf
 
 # Numbered stages, tartaria-style (clean reimplementation; Tartaria
 # is GPL-3.0): 00 setup (pacman config, sysimage relocation, keyring
 # incl. the local packages-layer repo) must precede the first sync;
-# 10 packages; 20 bootc layout.
-# Kernel installs right after setup so module/dkms builds target it.
-# Gaming variants pass KERNEL=linux-cachyos (upstream CachyOS repo,
-# added by stage 00 for gaming only); others stock Arch linux.
-# bootc/bootupd/uupd come from the packages layer. terminus-font installs with the
-# kernel so the sd-vconsole hook finds FONT=ter-v22n.
-RUN bash build_files/scripts/00-setup.sh "$CHANNEL" "$VARIANT" \
- && pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware terminus-font \
- && bash build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL"
+# 10 packages (final); 20 bootc layout (final).
+# Kernel installs right after setup so module/dkms builds in final
+# target it. terminus-font installs with the kernel so the
+# sd-vconsole hook finds FONT=ter-v22n. bootc/bootupd/uupd come from
+# the bind-mounted packages layer (also listed in
+# build_files/packages/base.packages; final's --needed install then
+# no-ops them). The packages-pin stamp doubles as the cache key for
+# the bind mount (see header).
+RUN --mount=type=bind,from=packages,source=/repo,target=/tmp/fristad-repo,ro \
+    bash build_files/scripts/00-setup.sh "$CHANNEL" "$BASE_VARIANT" \
+ && pacman -Syu --noconfirm --needed \
+      "$KERNEL" linux-firmware terminus-font bootc bootupd uupd \
+ && mkdir -p /usr/lib/fristad \
+ && printf '%s\n' "$PACKAGES_IMAGE_REF" > /usr/lib/fristad/packages-pin \
+ && pacman -Scc --noconfirm
+
+# ------------------------------------------------------------------
+# final: one shipped variant, FROM the matching base
+# (fristad-base, or fristad-base-gaming for gaming variants — see
+# "base" per variant in images/variants.json).
+#
+# No stage 00 here: pacman.conf, mirrorlist, sysimage paths, keyring
+# and the [fristad] file-repo registration are inherited from base,
+# and the bind mount below re-provides /tmp/fristad-repo at the path
+# that registration points at. build_files/, install/ and default/
+# are likewise inherited from the base layer and removed at the end.
+# ------------------------------------------------------------------
+FROM ${BASE_IMAGE} AS final
+
+ARG VARIANT=fristad
+ARG CHANNEL=testing
+ARG KERNEL=linux
+ARG PACKAGES_IMAGE_REF
+ARG BASE_IMAGE_REF
+
+LABEL org.opencontainers.image.title="Fristad" \
+      org.opencontainers.image.source="https://github.com/HuntedRaven7/Fristad" \
+      containers.bootc=1
+
+# Variant package install (stage 10) from the bind-mounted packages
+# layer. Guard the base/variant pairing first: a gaming variant on
+# the plain base has no [cachyos] repo (and the wrong kernel), a
+# non-gaming variant on the gaming base would ship the CachyOS repo
+# and kernel — fail loudly instead of building the wrong image.
+# Stamps record the exact packages/base refs consumed and bust the
+# cache when either digest moves.
+RUN --mount=type=bind,from=packages,source=/repo,target=/tmp/fristad-repo,ro \
+    case "$VARIANT" in \
+      *gaming*) grep -q '^\[cachyos\]' /etc/pacman.conf || { \
+          echo "error: gaming variant $VARIANT needs fristad-base-gaming (no [cachyos] repo in base pacman.conf)" >&2; exit 1; } ;; \
+      *) ! grep -q '^\[cachyos\]' /etc/pacman.conf || { \
+          echo "error: non-gaming variant $VARIANT built on gaming base ([cachyos] repo present)" >&2; exit 1; } ;; \
+    esac \
+ && bash build_files/scripts/10-install-packages.sh "$VARIANT" "$CHANNEL" \
+ && mkdir -p /usr/lib/fristad \
+ && printf '%s\n' "$PACKAGES_IMAGE_REF" > /usr/lib/fristad/packages-pin \
+ && printf '%s\n' "$BASE_IMAGE_REF" > /usr/lib/fristad/base-pin
 
 # The common layer, then this repo's system_files/ overlay on top of
 # it. Common already carries system_files/ from the commit it was
@@ -88,8 +174,20 @@ RUN case "$VARIANT" in \
           /usr/share/flatpak/preinstall.d/fristad-gaming.preinstall ;; \
     esac
 
+# Bootc layout, then strip everything build-only before lint:
+# the build trees inherited from base, and the [fristad] file-repo
+# section stage 00 registered in pacman.conf (it points at
+# /tmp/fristad-repo, which exists only as a build-time bind mount —
+# the shipped config must not reference it; fristad-settings
+# regenerates the shipped pacman.conf, this is belt-and-braces for
+# whatever config is actually in the image). Stage 00 inserts the
+# section followed by a blank line, so delete through that blank
+# line; a regenerated config without the section is a no-op. The
+# grep afterwards makes a surviving [fristad] a build failure.
 RUN bash build_files/scripts/20-bootc-layout.sh "$KERNEL" \
- && rm -rf build_files install default /tmp/fristad-repo \
+ && rm -rf build_files install default \
+ && sed -i -e '/^\[fristad\]$/,/^$/d' /etc/pacman.conf \
+ && ! grep -q '^\[fristad\]' /etc/pacman.conf \
  && bootc container lint
 
 CMD ["/sbin/init"]

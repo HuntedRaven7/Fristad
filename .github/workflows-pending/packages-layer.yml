@@ -1,79 +1,16 @@
-name: packages layer
-
-# Bootc-only pivot (ADR-0008): build every packages/ recipe once into
-# the single scratch layer ghcr.io/<owner>/fristad-packages:<channel>
-# (/repo = pacman db + .pkg.tar.zst files) that images/Containerfile
-# consumes via COPY --from. Bluefin pattern: one packages image for
-# CI, no hosted pacman repository (Gems is out of the image build).
+# SUPERSEDED — do not activate.
 #
-# Staged in workflows-pending/: the GitHub App lacks workflows
-# permission, so Edward/their agent moves this to
-# .github/workflows/packages-layer.yml. Until then bootc-build.sh
-# builds the layer locally at the same commit when the channel tag is
-# not pullable.
+# This standalone packages-layer workflow is replaced by the single
+# DAG workflow in .github/workflows-pending/bootc-build.yml
+# (matrix -> builder -> packages -> base -> finals, ADR-0008): the
+# packages stage now lives there as the `packages` job, consuming
+# the builder image by digest and handing its own digest to the
+# base/finals jobs. A separate workflow would rebuild the same
+# recipes outside that digest chain and could move
+# fristad-packages:testing independently of the images built from it.
 #
-# PRs validate-build only. Publishing needs main + the same explicit
-# gate as the bootc images (vars.FRISTAD_BOOTC_PUBLISH == '1'); only
-# :testing is pushed here, :stable comes from promotion.
-
-on:
-  pull_request:
-    paths: ['packages/**', '.github/workflows-pending/packages-layer.yml']
-  push:
-    branches: [main]
-    paths: ['packages/**']
-  workflow_dispatch:
-
-permissions:
-  contents: read
-
-concurrency:
-  group: packages-layer-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
-jobs:
-  build:
-    name: fristad-packages (testing)
-    runs-on: ubuntu-26.04
-    timeout-minutes: 120
-    permissions:
-      contents: read
-      packages: write
-      id-token: write
-    env:
-      PUBLISH: ${{ vars.FRISTAD_BOOTC_PUBLISH == '1' && github.event_name != 'pull_request' }}
-      IMAGE: ghcr.io/${{ github.repository_owner }}/fristad-packages
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      # Blocking: a recipe that does not build is red, publish gate
-      # or not (Edward, 2026-12-30: green must mean built).
-      - name: Build packages layer
-        run: |
-          set -euo pipefail
-          podman build --file packages/Containerfile \
-            --tag localhost/fristad-packages:testing \
-            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
-            .
-          # The layer is scratch + /repo; prove the db and packages
-          # are in it rather than trusting the build log.
-          podman create --name fristad-packages-check localhost/fristad-packages:testing /bin/true
-          podman cp fristad-packages-check:/repo /tmp/fristad-repo-check
-          test -f /tmp/fristad-repo-check/fristad.db.tar.gz
-          ls /tmp/fristad-repo-check/*.pkg.tar.zst
-
-      - name: Push to GHCR (publish only)
-        if: env.PUBLISH == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -euo pipefail
-          echo "$GH_TOKEN" | podman login ghcr.io \
-            --username "$GITHUB_ACTOR" --password-stdin
-          podman tag localhost/fristad-packages:testing "${IMAGE}:testing"
-          podman tag localhost/fristad-packages:testing "${IMAGE}:testing-$(date -u +%Y.%m.%d)"
-          podman push --digestfile "$RUNNER_TEMP/digest" "${IMAGE}:testing"
-          podman push "${IMAGE}:testing-$(date -u +%Y.%m.%d)"
-          echo "Pushed ${IMAGE}:testing @ $(cat "$RUNNER_TEMP/digest")" >>"$GITHUB_STEP_SUMMARY"
+# Kept as a stub only because snapshot pushes cannot delete files.
+# Whoever activates the DAG (see README.md in this directory) should
+# delete this file in the same commit if their push path allows it.
+# It intentionally defines no triggers and no jobs, so even if it is
+# moved into .github/workflows/ by mistake it does nothing.

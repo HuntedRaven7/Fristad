@@ -164,9 +164,6 @@ package() {
         find "$_dest" -type f -exec chmod 644 {} +
     done
 
-    bash scripts/stage-omarchy-plugin.sh omarchy-plugin \
-        "$pkgdir/usr/share/voxtype/omarchy-plugin"
-
     install -Dm755 packaging/scripts/voxtype-configure-launcher \
         "$pkgdir/usr/bin/voxtype-configure-launcher"
     install -Dm755 packaging/scripts/meeting-speaker-host \

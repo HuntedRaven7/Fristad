@@ -37,7 +37,13 @@ class PackagesLayerTest(unittest.TestCase):
     def test_image_consumes_packages_layer_not_gems(self):
         containerfile = read("images/Containerfile")
         assert "fristad-packages" in containerfile
-        assert "COPY --from=packages /repo /tmp/fristad-repo" in containerfile
+        # Utah pattern: bind-mount the repo, never COPY it (a COPY
+        # layer ships in every image even after rm — whiteout bloat).
+        assert "--mount=type=bind,from=packages,source=/repo,target=/tmp/fristad-repo,ro" in containerfile
+        assert "COPY --from=packages" not in containerfile
+        # base -> server/fristad matrix: base target + final FROM base.
+        assert "AS base" in containerfile and "AS final" in containerfile
+        assert "FROM ${BASE_IMAGE}" in containerfile
         setup = read("build_files/scripts/00-setup.sh")
         assert "file:///tmp/fristad-repo" in setup
         assert "edward.tarxz.zip/gems" not in setup
@@ -56,9 +62,26 @@ class PackagesLayerTest(unittest.TestCase):
 
 
     def test_packages_workflow_staged(self):
-        workflow = read(".github/workflows-pending/packages-layer.yml")
-        assert "fristad-packages" in workflow
-        assert "packages/Containerfile" in workflow
+        # One DAG workflow: builder -> packages -> base -> finals.
+        workflow = read(".github/workflows-pending/bootc-build.yml")
+        for needle in ("builder/Containerfile", "packages/Containerfile",
+                       "fristad-packages", "fristad-builder", "fristad-base"):
+            assert needle in workflow, needle
+        # Old standalone packages workflow is a superseded stub.
+        assert "superseded" in read(
+            ".github/workflows-pending/packages-layer.yml").lower()
+
+    def test_builder_and_two_layer_packages(self):
+        builder = read("builder/Containerfile")
+        assert "base-devel" in builder and "builder" in builder
+        assert "fristad-builder" in read("builder/image-pin")
+        pkg = read("packages/Containerfile")
+        assert "BUILDER_IMAGE" in pkg
+        # Metadata layer (db+manifest) before full repo layer.
+        assert pkg.index("fristad.db.tar.gz") < pkg.index("COPY --from=build /repo /repo")
+        assert "manifest.json" in read("packages/build-packages.sh")
+        # No plugin system: voxtype must not stage an omarchy plugin.
+        assert "omarchy-plugin" not in read("packages/voxtype/PKGBUILD")
 
 
     def test_setup_tui_is_bootc_only(self):

@@ -27,6 +27,12 @@ layer channel-matched via `COPY --from=packages` and register it as a
 local file repo for the build only; the layer never ships and no
 signing-key bootstrap is needed.
 
+## Amendment (2026-12-31): one builder -> packages -> base -> finals DAG
+
+The packages layer is no longer built by a standalone workflow. Following the projectbluefin Utah packages-consumption pattern, CI is a single DAG in the staged `.github/workflows-pending/bootc-build.yml`: `matrix` (from `images/variants.json`) -> `builder` (`builder/Containerfile`, the pinned Arch build environment, pushed as `ghcr.io/huntedraven7/fristad-builder`) -> `packages` (built in that builder via `BUILDER_IMAGE`, consumer-gated on the pacman db, `manifest.json`, and `bootc`/`bootupd`/`uupd`/`voxtype` being present in `/repo`) -> `base` (matrix: `fristad-base`/`linux` and `fristad-base-gaming`/`linux-cachyos` from `images/Containerfile --target base`) -> the final variant images (`fristad`, `fristad-nvidia`, the gaming pair, and the server pair), each consuming `PACKAGES_IMAGE_REF` and its kind's `BASE_IMAGE_REF`. Downstream jobs consume upstream images by digest from job outputs (per-kind digest artifacts for the base matrix), never by mutable tag; the standalone `packages-layer.yml` is a superseded stub.
+
+Publishing remains off by default: pushes require `FRISTAD_BOOTC_PUBLISH=1` on `main` and write only `:testing` plus a dated tag, with `:stable` still promotion-only. PRs build the whole DAG and publish nothing; since separate runners cannot share unpublished local images, downstream jobs rebuild unpublished upstream stages locally in-job at the same commit instead of consuming a stale tag. Every build step is blocking — green means built.
+
 ## Consequences
 
 One delivery mechanism to test; updates and rollback are image

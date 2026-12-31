@@ -1,0 +1,7 @@
+# Fristad builder image pin (one line; CI/local builds read this).
+# Pin by digest after first publish: replace the tag below with
+# ghcr.io/huntedraven7/fristad-builder:testing@sha256:<digest>, and let
+# the weekly snapshot-refresh PR move that digest. Until the first
+# publish exists this is the mutable :testing tag only — not a trust
+# anchor.
+ghcr.io/huntedraven7/fristad-builder:testing

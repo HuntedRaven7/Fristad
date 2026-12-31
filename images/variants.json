@@ -1,15 +1,21 @@
 {
   "schema": 1,
-  "comment": "Single config authority for the bootc variant matrix (desktop Dakota-style 2x2 plus the #84 server pair). CI, promotion, freshness and the website status data all derive from this file; do not duplicate the matrix elsewhere.",
+  "comment": "Single config authority for the bootc image matrix: builder -> packages -> base[/base-gaming] -> final variants (desktop Dakota-style 2x2 plus the #84 server pair), beside common. Each final variant names the base image it builds FROM in \"base\". CI, promotion, freshness and the website status data all derive from this file; do not duplicate the matrix elsewhere.",
   "registry": "ghcr.io/huntedraven7",
   "channels": ["stable", "testing"],
+  "builder": {"name": "fristad-builder", "image": "ghcr.io/huntedraven7/fristad-builder", "channels": ["stable", "testing"]},
+  "packages": {"name": "fristad-packages", "image": "ghcr.io/huntedraven7/fristad-packages", "channels": ["stable", "testing"]},
+  "base_images": [
+    {"name": "fristad-base", "image": "ghcr.io/huntedraven7/fristad-base", "kernel": "linux", "gaming": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-base-gaming", "image": "ghcr.io/huntedraven7/fristad-base-gaming", "kernel": "linux-cachyos", "gaming": true, "channels": ["stable", "testing"]}
+  ],
   "variants": [
-    {"name": "fristad", "image": "ghcr.io/huntedraven7/fristad", "kernel": "linux", "nvidia": false, "gaming": false, "server": false, "channels": ["stable", "testing"]},
-    {"name": "fristad-nvidia", "image": "ghcr.io/huntedraven7/fristad-nvidia", "kernel": "linux", "nvidia": true, "gaming": false, "server": false, "channels": ["stable", "testing"]},
-    {"name": "fristad-gaming", "image": "ghcr.io/huntedraven7/fristad-gaming", "kernel": "linux-cachyos", "nvidia": false, "gaming": true, "server": false, "channels": ["stable", "testing"]},
-    {"name": "fristad-nvidia-gaming", "image": "ghcr.io/huntedraven7/fristad-nvidia-gaming", "kernel": "linux-cachyos", "nvidia": true, "gaming": true, "server": false, "channels": ["stable", "testing"]},
-    {"name": "fristad-server", "image": "ghcr.io/huntedraven7/fristad-server", "kernel": "linux", "nvidia": false, "gaming": false, "server": true, "channels": ["stable", "testing"]},
-    {"name": "fristad-server-nvidia", "image": "ghcr.io/huntedraven7/fristad-server-nvidia", "kernel": "linux", "nvidia": true, "gaming": false, "server": true, "channels": ["stable", "testing"]}
+    {"name": "fristad", "image": "ghcr.io/huntedraven7/fristad", "base": "fristad-base", "kernel": "linux", "nvidia": false, "gaming": false, "server": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-nvidia", "image": "ghcr.io/huntedraven7/fristad-nvidia", "base": "fristad-base", "kernel": "linux", "nvidia": true, "gaming": false, "server": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-gaming", "image": "ghcr.io/huntedraven7/fristad-gaming", "base": "fristad-base-gaming", "kernel": "linux-cachyos", "nvidia": false, "gaming": true, "server": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-nvidia-gaming", "image": "ghcr.io/huntedraven7/fristad-nvidia-gaming", "base": "fristad-base-gaming", "kernel": "linux-cachyos", "nvidia": true, "gaming": true, "server": false, "channels": ["stable", "testing"]},
+    {"name": "fristad-server", "image": "ghcr.io/huntedraven7/fristad-server", "base": "fristad-base", "kernel": "linux", "nvidia": false, "gaming": false, "server": true, "channels": ["stable", "testing"]},
+    {"name": "fristad-server-nvidia", "image": "ghcr.io/huntedraven7/fristad-server-nvidia", "base": "fristad-base", "kernel": "linux", "nvidia": true, "gaming": false, "server": true, "channels": ["stable", "testing"]}
   ],
   "common": {"name": "common", "image": "ghcr.io/huntedraven7/common", "channels": ["stable", "testing"]}
 }
