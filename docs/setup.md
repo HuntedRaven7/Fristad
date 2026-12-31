@@ -1,3 +1,11 @@
+# Installing Fristad: live ISO installer
+
+Fristad installs from a live ISO/USB with a proper Go Bubble Tea installer and the bootc image embedded offline: whole disk only in v1, LUKS default on with optional TPM2/recovery key, variant/channel picker limited to embedded images, and user/locale/timezone/keyboard collected in the TUI. See [`installer.md`](installer.md) for how it works, how the ISO is built, and what is not yet proven. Existing bootc systems rebase with `bootc switch` (see [`bootc.md`](bootc.md)) instead of reinstalling.
+
+The historical curl setup instructions below are kept only until they are deleted in a real git commit; do not follow them.
+
+---
+
 # Installing Fristad: archinstall base and the setup TUI
 
 Fristad installs in two steps: a documented `archinstall` base, then one command that downloads a signed setup program (Go and Bubble Tea) and turns that base into Fristad. There is no installer ISO; issue #57 replaced it, and [`fristad-iso-deferred.md`](fristad-iso-deferred.md) is kept only as history.

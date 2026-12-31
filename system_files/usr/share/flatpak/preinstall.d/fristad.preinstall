@@ -1,4 +1,4 @@
-# Flatpaks Fristad preinstalls from Flathub: Chrome, Gradia and Discord.
+# Flatpaks Fristad preinstalls from Flathub: Chrome, Gradia, Discord and LocalSend.
 # Mutable Arch installs them in install/user/first-run/flatpak-preinstalls.sh and
 # updates them in bin/fristad-update-flatpaks; a bootc image lets Flatpak read this
 # file. test/shell.d/common-layer-test.sh keeps the three in step.
@@ -11,4 +11,7 @@ Branch=stable
 Branch=stable
 
 [Flatpak Preinstall com.discordapp.Discord]
+Branch=stable
+
+[Flatpak Preinstall org.localsend.localsend_app]
 Branch=stable

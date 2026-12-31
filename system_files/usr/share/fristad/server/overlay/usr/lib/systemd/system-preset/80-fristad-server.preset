@@ -1,0 +1,8 @@
+# Fristad server variants only (#84): copied into place at image build
+# time for fristad-server / fristad-server-nvidia. tailscaled is
+# deliberately absent: Tailscale is opt-in (`ujust enable-tailscale`),
+# nothing joins a tailnet on first boot.
+enable sshd.service
+enable docker.service
+enable fail2ban.service
+enable chronyd.service

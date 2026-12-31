@@ -26,6 +26,29 @@ class ValidateVariantsTest(unittest.TestCase):
         errors = vv.validate_variants(vv.parse_variants({"variants": raw}))
         self.assertTrue(any("fristad-nvidia-gaming" in e for e in errors), errors)
 
+    def test_missing_server_cell_fails_and_names_it(self):
+        raw = canonical_variants()[:-1]
+        errors = vv.validate_variants(vv.parse_variants({"variants": raw}))
+        self.assertTrue(
+            any("fristad-server-nvidia" in e for e in errors), errors
+        )
+
+    def test_server_variant_must_not_be_gaming_or_cachyos(self):
+        raw = canonical_variants()
+        raw[4]["gaming"] = True
+        errors = vv.validate_variants(vv.parse_variants({"variants": raw}))
+        self.assertTrue(any("never gaming" in e for e in errors), errors)
+        raw = canonical_variants()
+        raw[5]["kernel"] = "linux-cachyos"
+        errors = vv.validate_variants(vv.parse_variants({"variants": raw}))
+        self.assertTrue(any("stock Arch" in e for e in errors), errors)
+
+    def test_server_flag_must_be_boolean(self):
+        raw = canonical_variants()
+        del raw[4]["server"]
+        errors = vv.validate_variants(vv.parse_variants({"variants": raw}))
+        self.assertTrue(any("booleans" in e for e in errors), errors)
+
     def test_gaming_variant_must_use_cachyos_kernel(self):
         raw = canonical_variants()
         raw[2]["kernel"] = "linux"
@@ -104,7 +127,7 @@ class ValidateVariantsTest(unittest.TestCase):
             )
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
             matrix = json.loads(result.stdout)
-            self.assertEqual(len(matrix["include"]), 8)
+            self.assertEqual(len(matrix["include"]), 12)
 
 
 if __name__ == "__main__":

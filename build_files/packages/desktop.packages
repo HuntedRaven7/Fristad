@@ -1,0 +1,31 @@
+# Explicit desktop stack for bootc images (finpilot-style full image:
+# the image is the OS, nothing is installed after boot). These also appear
+# in install/fristad-base.packages (kept path); the install script dedupes, and listing them here makes the bootc image definition
+# self-evident rather than transitive.
+hyprland
+quickshell
+greetd
+nautilus
+ghostty
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+qt6-wayland
+hyprpicker
+hyprsunset
+networkmanager
+bluez
+bluez-utils
+power-profiles-daemon
+cups
+avahi
+docker
+ufw
+plymouth
+# Out-of-the-box: anything the user cannot pacman -S on bootc is baked in.
+# User-level fetchers (AppImage/script, e.g. T3 Code) stay allowed.
+voxtype
+wtype
+# Firewall: nftables rules for Docker forwarding, no ufw-docker.
+nftables
+# Wallpaper daemon: awww from Arch, replacing owe.
+awww

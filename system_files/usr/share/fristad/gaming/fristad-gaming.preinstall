@@ -1,0 +1,6 @@
+# Gaming variants only: Containerfile copies this into
+# /usr/share/flatpak/preinstall.d/ for gaming images (Edward:
+# Heroic is a Flatpak preinstall, not a pacman package).
+
+[Flatpak Preinstall com.heroicgameslauncher.hgl]
+Branch=stable

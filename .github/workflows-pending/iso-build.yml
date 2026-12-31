@@ -1,0 +1,46 @@
+name: ISO build (installer)
+
+# Staged: the Muse GitHub App lacks workflows permission. Edward/agent:
+# git mv .github/workflows-pending/iso-build.yml .github/workflows/
+# Builds the live installer ISO with fristad:testing embedded (stable
+# comes from promotion, CI never builds/publishes stable directly).
+
+on:
+  workflow_dispatch:
+    inputs:
+      variants:
+        description: "Space-separated variant:channel specs to embed"
+        default: "fristad:testing"
+  pull_request:
+    paths:
+      - "iso/**"
+      - "setup/**"
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  iso:
+    name: installer ISO
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    container:
+      image: archlinux:latest
+      options: --privileged
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf
+          pacman -Syu --noconfirm --needed archiso podman go git
+      - name: Build ISO
+        run: bash iso/build-iso.sh ${{ inputs.variants || 'fristad:testing' }}
+      - name: Upload ISO
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: fristad-installer-iso
+          path: iso/out/*.iso
+          if-no-files-found: error

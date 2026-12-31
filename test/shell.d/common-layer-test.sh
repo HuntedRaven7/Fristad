@@ -42,9 +42,22 @@ for file in "$homebrew_dir"/*.Brewfile; do
     [[ $line =~ ^brew\ \"([a-z0-9@._+-]+)\",\ args:\ \[\"force-bottle\"\]$ ]] ||
       fail "$name line is a core formula with force-bottle: $line"
     [[ ${BASH_REMATCH[1]} != gcc && ${BASH_REMATCH[1]} != glibc ]] || fail "$name has no gcc or glibc"
-    if grep -qxF "${BASH_REMATCH[1]}" "$ROOT/install/fristad-base.packages"; then
-      fail "$name duplicates a pacman base package: ${BASH_REMATCH[1]}"
-    fi
+    # Dual-track delivery: herdr/pi/cliamp are pacman packages on the
+    # mutable track and brew preinstalls in the bootc image, where
+    # build_files/scripts/10-install-packages.sh filters them out of the
+    # pacman set. Any other Brewfile entry duplicating the base list is
+    # still a policy violation.
+    case ${BASH_REMATCH[1]} in
+      herdr|pi-coding-agent|cliamp)
+        grep -q "${BASH_REMATCH[1]}" "$ROOT/build_files/scripts/10-install-packages.sh" ||
+          fail "$name dual-track package is filtered from bootc pacman set: ${BASH_REMATCH[1]}"
+        ;;
+      *)
+        if grep -qxF "${BASH_REMATCH[1]}" "$ROOT/install/fristad-base.packages"; then
+          fail "$name duplicates a pacman base package: ${BASH_REMATCH[1]}"
+        fi
+        ;;
+    esac
   done <"$file"
   [[ $name == preinstall.Brewfile ]] || grep -q "\"install.brew.${name%.Brewfile}\"" "$ROOT/default/fristad/fristad-menu.jsonc" ||
     fail "$name has an Install > Homebrew menu row"

@@ -31,7 +31,7 @@ class GoldenTest(unittest.TestCase):
         )
         cells = [(c["variant"], c["channel"]) for c in golden["include"]]
         self.assertEqual(len(cells), len(set(cells)))
-        self.assertEqual(len(cells), 8)
+        self.assertEqual(len(cells), 12)
 
 
 if __name__ == "__main__":

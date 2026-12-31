@@ -1,0 +1,37 @@
+# Fristad packages layer: every Arch recipe in packages/ built once,
+# in the pinned builder image, into a scratch image carrying only
+# /repo (pacman db + packages + manifest.json).
+#
+# Build order: builder -> packages -> base -> server/fristad matrix.
+# The builder pin lives in builder/image-pin; CI passes that exact
+# ref (by digest once published) as BUILDER_IMAGE, and downstream jobs
+# consume this image by the digest the packages job outputs — the
+# :testing tag on ghcr.io/huntedraven7/fristad-packages is only a
+# mutable pointer, never the trust anchor.
+#
+# Consumption is a bind mount, never a copy of the packages stage:
+# copying /repo into an image and rm-ing it later only adds a
+# whiteout, so the whole repo layer still ships in every image and
+# ISO (utah#128/#130).
+ARG BUILDER_IMAGE=ghcr.io/huntedraven7/fristad-builder:testing
+FROM ${BUILDER_IMAGE} AS build
+COPY packages/ /src/packages/
+RUN bash /src/packages/build-packages.sh /src/packages /repo
+
+FROM scratch
+ARG BUILDER_IMAGE
+ARG REVISION=unknown
+LABEL org.opencontainers.image.title="Fristad packages" \
+      org.opencontainers.image.description="Pacman repository of Fristad Arch packages; bind-mount /repo at image build time, do not copy it in" \
+      org.opencontainers.image.source="https://github.com/HuntedRaven7/Fristad" \
+      org.opencontainers.image.revision="${REVISION}" \
+      zip.tarxz.edward.fristad.layer="packages" \
+      zip.tarxz.edward.fristad.builder="${BUILDER_IMAGE}"
+# Layer 0 is metadata only (pacman db + manifest), so a checker can
+# fetch just this layer and list/verify the package set without
+# pulling the payload. Layer 1 is the full /repo; the db and manifest
+# are duplicated there because COPY --exclude is not worth depending
+# on. This order is a contract — keep db+manifest first.
+COPY --from=build /repo/fristad.db.tar.gz /repo/fristad.db.tar.gz
+COPY --from=build /repo/manifest.json /repo/manifest.json
+COPY --from=build /repo /repo

@@ -1,44 +1,79 @@
 package ui
 
 import (
-	tea "github.com/charmbracelet/bubbletea"
 	"testing"
 
+	tea "github.com/charmbracelet/bubbletea"
+
 	"github.com/HuntedRaven7/Fristad/setup/internal/choices"
+	"github.com/HuntedRaven7/Fristad/setup/internal/disks"
+	"github.com/HuntedRaven7/Fristad/setup/internal/images"
 )
 
-func TestFormRoundTripsDefaults(t *testing.T) {
-	d := choices.Default()
-	got := newForm(d).choices()
-	if err := got.Validate(); err != nil {
-		t.Fatal(err)
+func testForm() *form {
+	embedded := []images.Embedded{
+		{Variant: "fristad", Channel: "stable", File: "fristad_stable.oci"},
+		{Variant: "fristad-gaming", Channel: "testing", File: "fristad-gaming_testing.oci"},
 	}
-	if got.Theme != d.Theme || got.Editor != d.Editor || got.Channel != d.Channel ||
-		!got.DevTools || got.Gaming || len(got.Flatpaks) != len(d.Flatpaks) {
-		t.Fatalf("got %+v", got)
-	}
+	candidates := []disks.Disk{{Path: "/dev/nvme0n1", SizeBytes: 512 << 30, Model: "SSD"}}
+	return newForm(choices.Default(), embedded, candidates)
 }
 
-func TestFormEdits(t *testing.T) {
-	f := newForm(choices.Default())
-	f.cursor = 2 // channel
-	f.cycle(1)
-	f.cursor = 3 // first Flatpak off
-	f.toggle()
-	for f.rows[f.cursor].group != "gaming" {
-		f.move(1)
-	}
-	f.toggle()
-	for f.rows[f.cursor].group != "agent" {
-		f.move(1)
-	}
-	f.toggle()
+func TestFormDefaultsToEmbeddedAndDisk(t *testing.T) {
+	f := testForm()
 	c := f.choices()
-	if c.Channel != "testing" || !c.Gaming || len(c.Flatpaks) != 2 || len(c.AIAgents) != 1 {
+	if c.Disk != "/dev/nvme0n1" || !c.LUKS {
 		t.Fatalf("got %+v", c)
 	}
 	if err := c.Validate(); err != nil {
 		t.Fatal(err)
+	}
+	// Variant picker only offers embedded variants.
+	for _, r := range f.rows {
+		if r.label == "Variant" && len(r.options) != 2 {
+			t.Fatalf("variant options %+v", r.options)
+		}
+	}
+}
+
+func TestFormEditsAndSecrets(t *testing.T) {
+	f := testForm()
+	// Variant -> gaming, channel stays stable (not embedded for gaming;
+	// validation of embedded pairing happens in verify-embedded).
+	f.cursor = 0
+	f.cycle(1)
+	for i, r := range f.rows {
+		switch r.group {
+		case "hostname":
+			f.cursor = i
+			for range r.value {
+				f.typeRune("backspace")
+			}
+			for _, ch := range "box" {
+				f.typeRune(string(ch))
+			}
+		case "userpass", "userpass2":
+			f.cursor = i
+			for _, ch := range "user-password" {
+				f.typeRune(string(ch))
+			}
+		case "lukspass", "lukspass2":
+			f.cursor = i
+			for _, ch := range "luks-passphrase" {
+				f.typeRune(string(ch))
+			}
+		case "tpm2", "recovery":
+			f.cursor = i
+			f.toggle()
+		}
+	}
+	c := f.choices()
+	if c.Variant != "fristad-gaming" || !c.Gaming || c.Hostname != "box" || !c.TPM2 || !c.RecoveryKey {
+		t.Fatalf("got %+v", c)
+	}
+	s, err := f.secrets(c)
+	if err != nil || s.UserPassword != "user-password" || s.LUKSPassphrase != "luks-passphrase" {
+		t.Fatalf("%+v %v", s, err)
 	}
 	f.cursor = 0
 	f.move(-1)
@@ -51,7 +86,7 @@ func TestLineSinkSplitsAndNeverBlocks(t *testing.T) {
 	ch := make(chan tea.Msg, 2)
 	s := &lineSink{out: ch}
 	s.Write([]byte("one\ntw"))
-	s.Write([]byte("o\nthree\nfour\n")) // channel holds two; the rest are dropped, not blocked on
+	s.Write([]byte("o\nthree\nfour\n"))
 	if a, b := <-ch, <-ch; a != lineMsg("one") || b != lineMsg("two") {
 		t.Fatalf("got %v %v", a, b)
 	}

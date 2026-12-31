@@ -1,5 +1,6 @@
-# Bootc base additions on top of install/fristad-base.packages (single source
-# for the desktop package set; this list is only the bootc substrate).
+# Bootc base additions on top of install/fristad-base.packages (desktop
+# package set, kept path; this list is only the bootc substrate).
+# Fristad-built names resolve from the fristad-packages layer (packages/).
 bootc
 bootupd
 uupd
@@ -8,3 +9,27 @@ composefs
 ostree
 skopeo
 flatpak
+base
+sudo
+just
+paru
+btrfs-progs
+snapper
+efibootmgr
+curl
+pipewire
+wireplumber
+polkit
+fristad
+fristad-settings
+fristad-keyring
+mesa
+lib32-mesa
+vulkan-icd-loader
+lib32-vulkan-icd-loader
+vulkan-intel
+vulkan-radeon
+lib32-vulkan-intel
+lib32-vulkan-radeon
+intel-media-driver
+sof-firmware

@@ -1,0 +1,17 @@
+base
+linux
+linux-firmware
+mkinitcpio
+mkinitcpio-archiso
+systemd
+efibootmgr
+podman
+gptfdisk
+cryptsetup
+btrfs-progs
+dosfstools
+util-linux
+shadow
+tpm2-tools
+terminus-font
+kbd

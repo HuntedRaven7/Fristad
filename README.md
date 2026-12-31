@@ -2,7 +2,7 @@
 
 ![Fristad](assets/fristad-logo.png)
 
-Fristad is an independent Arch Linux desktop distribution: a curated Hyprland and Quickshell desktop on top of mutable Arch Linux with pacman, signed Fristad packages, Snapper snapshots, and system migrations. It is a hardfork of [Omarchy](https://github.com/omacom/omarchy) v4.6.3 (`quattro`), imported as an independent baseline with no shared git history.
+Fristad is an independent Arch Linux desktop distribution: a curated Hyprland and Quickshell desktop shipped as atomic bootc images (bootc-only, ADR-0008): no mutable install track, updates and rollback are image rebases. It is a hardfork of [Omarchy](https://github.com/omacom/omarchy) v4.6.3 (`quattro`), imported as an independent baseline with no shared git history.
 
 Fristad is a personal project made public. It is not affiliated with, endorsed by, or supported by Omacom or the Omarchy project.
 
@@ -22,7 +22,7 @@ Fresh installs start on **Tokyo Night** (the bundled default in `default/regions
 
 - **x86_64 only**, UEFI boot, and the stock Arch `linux` kernel (no custom kernel builds).
 - **Hyprland + Quickshell desktop** with bundled themes, bar features built into the shell, and an English-only interface. There is no plugin system, no theme or plugin catalog, and no first-party Omarchy utility apps.
-- **Mutable Arch Linux + pacman**, with Fristad's own signed packages from Gems, `just`/`ujust` recipes, Snapper pre-update snapshots, and rollback.
+- **Bootc-only Arch images** (`ghcr.io/huntedraven7/fristad` + variants, `:stable`/`:testing`), with Fristad-built Arch packages from the single `fristad-packages` layer built from `packages/` in this repo, `just`/`ujust` recipes, and deployment rollback.
 - **NVIDIA supported day one** through Arch's NVIDIA driver packages and x86_64 hardware fixups, enabled during system setup when a compatible GPU is detected.
 - **Flatpak defaults**: Google Chrome (default browser), Gradia (screenshots), and Discord (chat), with the Flathub remote configured. `paru` is the AUR helper.
 - **No manual and no website.** README-level documentation lives here; `docs/` and `agents/skills/` are contributor and architecture references, not end-user guides.
@@ -36,7 +36,7 @@ The imported Omarchy code is MIT-licensed; see `LICENSE` (copyright David Heinem
 - x86_64 UEFI machine with an internet connection.
 - Secure Boot must be disabled: Fristad v1 ships unsigned boot components, and Secure Boot support is deferred past v1.
 - Fresh install only. There is no in-place conversion of an existing Omarchy installation; reinstall Fristad instead.
-- A current Arch Linux base installed on a btrfs root filesystem, with an EFI system partition and a non-root owner user.
+- An existing bootc system to rebase from, or bootc install media; there is no mutable Arch install.
 
 ## Supported hardware
 
@@ -63,32 +63,22 @@ Fristad supports x86_64 machines. Detection reads DMI identifiers and PCI/batter
 
 ## Install
 
-Fristad installs on top of a base made with `archinstall`; there is no installer ISO. The base is btrfs with Snapper, LUKS recommended, systemd-boot with unified kernel images, NetworkManager, and no desktop environment. [`docs/setup.md`](docs/setup.md) lists every archinstall choice.
-
-After rebooting into that base, log in as your owner user and run:
+Fristad is bootc-only ([`docs/adr/0008-bootc-only-packages-layer.md`](docs/adr/0008-bootc-only-packages-layer.md)); the mutable archinstall + pacman track was removed. Install from bootc media, or rebase an existing bootc system:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/HuntedRaven7/Fristad/main/setup/bootstrap.sh | bash
+bootc switch ghcr.io/huntedraven7/fristad:stable
 ```
 
-The script is the only shell that runs. It downloads the setup program, refuses unless its checksum and its signature from the Gems signing key (fingerprint `652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7`) both verify, and then starts it. Setup checks the machine, asks for your theme, editor, channel and optional extras, installs Fristad with the existing `fristad-*` commands, and offers a reboot. It is interactive only.
-
-If setup fails, it says what happened and where the log is; run the same command again and it resumes where it stopped. A rerun on a finished system changes nothing.
-
-After the reboot, greetd shows the login screen. On first login a short wizard applies your choices (re-run it any time with `ujust first-boot`). Run `ujust update` to take a Snapper snapshot and bring the system up to date.
-
-Prefer to do it by hand? The steps the setup program performs are listed in [`docs/setup.md`](docs/setup.md#what-the-install-does).
+Variants (`-nvidia`, `-gaming`, `-nvidia-gaming`, `-server`, `-server-nvidia`) and channels are in [`docs/bootc.md`](docs/bootc.md). Installation is a live ISO with a Go Bubble Tea installer and the bootc image embedded offline: whole disk, LUKS by default, variant/channel picker, user/locale/timezone/keyboard in the TUI ([`docs/installer.md`](docs/installer.md)). Existing bootc systems rebase with `bootc switch` instead.
 
 ## Updating
 
-`ujust update` is the intended update path. It creates a Snapper snapshot, updates Arch packages from the public mirrors and Fristad packages from Gems, updates Flatpaks and AUR packages via `paru`, runs pending migrations, and prompts for a reboot when needed.
-
-Raw `pacman` prints a warning pointing at `ujust update` but is never blocked. If an update breaks the system, boot a previous Snapper snapshot from the boot menu and roll back.
+`ujust update` is the intended update path: it upgrades the bootc image (via uupd/`bootc upgrade`), Flatpaks and brew. Rollback is `bootc rollback` or the previous deployment at the boot menu; the system image is never pacman-updated in place.
 
 ## Packages and channels
 
-- **Arch packages** come from public Arch mirrors and follow rolling Arch Linux. Fristad does not freeze or mirror Arch packages, so Arch-side breakage is possible; Snapper snapshots and rollback are the safety net.
-- **Fristad packages** come from Gems, signed with the Gems key: `stable` is the default channel, and `testing` is opt-in for dogfooding new builds before they are promoted unchanged to stable. You can switch channels with the `ujust` channel recipe. If Gems is unavailable, Fristad package updates fail while Arch package updates continue to work; retry when the repository is back.
+- **Arch packages** are baked into the image at build time from public Arch mirrors; Fristad does not freeze or mirror Arch.
+- **Fristad-built packages** are recipes in [`packages/`](packages/README.md), built once by CI into the single `ghcr.io/huntedraven7/fristad-packages:<channel>` layer that image builds consume. There is no hosted Fristad pacman repository and no `[gems]` section in the shipped `pacman.conf`; `stable`/`testing` are image/layer tags, switched by rebasing.
 - **AUR and Flatpak**: `paru` handles AUR packages; Flatpak is a first-class default with Chrome, Gradia, and Discord preinstalled.
 
 ## Security

@@ -3,12 +3,16 @@
 Every desktop variant must consume ghcr.io/huntedraven7/common,
 channel-matched, as a build-time scratch layer. These tests pin the
 wiring so a Containerfile refactor cannot silently drop the config
-tree (or pin every channel to one common tag) while CI stays green:
-the image build itself is warn-only until publishing is switched on,
-so this static contract is the blocking gate.
+tree (or pin every channel to one common tag) while CI stays green.
+The image build itself is blocking (a failed build is a red job,
+publish gate or not); this static contract pins the wiring the
+build consumes.
 """
 
 import json
+import os
+import subprocess
+import tempfile
 import unittest
 
 from bootc_test_utils import REPO_ROOT
@@ -47,6 +51,20 @@ class CommonLayerTest(unittest.TestCase):
         self.assertLess(install, copy_common)
         self.assertLess(copy_common, layout)
 
+    def test_setup_stage_registers_packages_layer_before_first_sync(self):
+        # Bootc-only (ADR-0008): stage 00 must register the local
+        # packages-layer repo before the first sync, with no Gems
+        # repository or signing-key bootstrap.
+        containerfile = read("images/Containerfile")
+        self.assertLess(
+            containerfile.index("00-setup.sh"),
+            containerfile.index("pacman -Syu"),
+        )
+        setup = read("build_files/scripts/00-setup.sh")
+        self.assertIn("file:///tmp/fristad-repo", setup)
+        self.assertNotIn("edward.tarxz.zip/gems", setup)
+        self.assertIn("/usr/lib/sysimage/pacman", setup)
+
     def test_build_script_fallback_is_same_commit_not_other_channel(self):
         script = "\n".join(
             line
@@ -59,6 +77,47 @@ class CommonLayerTest(unittest.TestCase):
         # The fallback must never pull the opposite channel's layer.
         self.assertNotIn("common:testing", script)
         self.assertNotIn("common:stable", script)
+
+    def test_build_step_is_not_masked(self):
+        # Regression: continue-on-error on the build step reported
+        # green for images that never built. The staged replacement
+        # workflow wins while it exists; after it is moved into
+        # .github/workflows/, the active file is checked instead.
+        pending = REPO_ROOT / ".github/workflows-pending/bootc-build.yml"
+        active = REPO_ROOT / ".github/workflows/bootc-build.yml"
+        workflow = (pending if pending.exists() else active).read_text(
+            encoding="utf-8"
+        )
+        build_step = workflow.split(
+            "- name: Build image and bootc container lint", 1
+        )[1].split("\n      - name:", 1)[0]
+        build_step = "\n".join(
+            line
+            for line in build_step.splitlines()
+            if not line.lstrip().startswith("#")
+        )
+        self.assertNotIn("continue-on-error", build_step)
+
+    def test_missing_containerfile_fails_the_build(self):
+        # Nothing built must be a failure, not a green skip.
+        with tempfile.TemporaryDirectory() as tmp:
+            result = subprocess.run(
+                ["bash", str(REPO_ROOT / ".github/scripts/bootc-build.sh")],
+                cwd=tmp,
+                env={
+                    **os.environ,
+                    "VARIANT": "fristad",
+                    "CHANNEL": "testing",
+                    "IMAGE": "fristad",
+                    "CONTAINERFILE": "no-such-Containerfile",
+                    "GITHUB_OUTPUT": "",
+                },
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("built=false", result.stdout)
 
 
 if __name__ == "__main__":

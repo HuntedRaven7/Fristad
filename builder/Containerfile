@@ -1,0 +1,43 @@
+# Fristad builder image: the pinned Arch snapshot every packages/ recipe
+# is built against, plus the build tooling, so a packages build does not
+# reinstall (or silently upgrade past) its toolchain on every run.
+# Published as ghcr.io/huntedraven7/fristad-builder (see
+# builder/image-pin for the pin consumers use).
+#
+# Snapshot/pin policy (utah-buildroot pattern): Arch is rolling and
+# docker.io/library/archlinux:latest moves under us, so CI mirrors the
+# current Arch image to GHCR weekly under a dated tag
+# (fristad-builder:YYYYMMDD-<digest-prefix>) and a weekly PR moves the
+# pin in builder/image-pin to that image by digest
+# (…@sha256:<digest>). Merging that PR is the week's one deliberate
+# snapshot bump; between bumps every packages/base build resolves the
+# same Arch. For a fully dated pacman snapshot the mirrorlist can
+# additionally point at the Arch archive
+# (https://archive.archlinux.org/repos/YYYY/MM/DD/$repo/os/$arch);
+# builder and base must always use the same snapshot, or packages end
+# up linked against sonames the image does not ship.
+# ARCH_IMAGE is the seam: CI passes the mirrored snapshot by digest,
+# local builds get plain upstream Arch.
+ARG ARCH_IMAGE=docker.io/library/archlinux:latest
+FROM ${ARCH_IMAGE}
+
+LABEL org.opencontainers.image.title="Fristad builder" \
+      org.opencontainers.image.description="Pinned Arch snapshot with base-devel and repo tooling for building packages/ recipes" \
+      org.opencontainers.image.source="https://github.com/HuntedRaven7/Fristad" \
+      zip.tarxz.edward.fristad.layer="builder"
+
+# multilib for lib32-* recipes; DisableSandbox + no DownloadUser because
+# pacman's sandbox/download user does not work in the build container.
+RUN sed -i '/^#\[multilib\]/,/^#Include/ s/^#//' /etc/pacman.conf \
+ && { grep -q '^DisableSandbox' /etc/pacman.conf \
+      || sed -i '/^\[options\]/a DisableSandbox' /etc/pacman.conf; } \
+ && sed -i '/^DownloadUser/d' /etc/pacman.conf \
+ && pacman -Syu --noconfirm --needed \
+      base-devel git sudo pacman-contrib \
+ && pacman -Scc --noconfirm
+
+# makepkg refuses to run as root; recipes build as builder, which needs
+# passwordless sudo for makepkg --syncdeps.
+RUN id builder >/dev/null 2>&1 || useradd -m builder \
+ && echo 'builder ALL=(ALL) NOPASSWD: ALL' >/etc/sudoers.d/builder \
+ && chmod 0440 /etc/sudoers.d/builder

@@ -120,7 +120,6 @@ pamixer
 papers
 pi-coding-agent
 pinta
-playwright-cli
 plocate
 # Draws the shutdown splash, and the unlock prompt in a systemd initramfs (Apple
 # Silicon's); fristad-splash draws it in the busybox one.

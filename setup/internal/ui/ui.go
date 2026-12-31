@@ -1,5 +1,6 @@
-// Package ui is the Bubble Tea front end: checks, choices, install, done. It
-// holds no install logic; it shows the checks and drives steps.Engine.
+// Package ui is the Bubble Tea installer front end: checks, choices,
+// erase confirmation, install, done. It holds no install logic; it
+// shows the checks and drives steps.Engine.
 package ui
 
 import (
@@ -13,6 +14,8 @@ import (
 
 	"github.com/HuntedRaven7/Fristad/setup/internal/checks"
 	"github.com/HuntedRaven7/Fristad/setup/internal/choices"
+	"github.com/HuntedRaven7/Fristad/setup/internal/disks"
+	"github.com/HuntedRaven7/Fristad/setup/internal/images"
 	"github.com/HuntedRaven7/Fristad/setup/internal/state"
 	"github.com/HuntedRaven7/Fristad/setup/internal/steps"
 )
@@ -22,6 +25,7 @@ type page int
 const (
 	pageChecks page = iota
 	pageChoices
+	pageConfirm
 	pageInstall
 	pageDone
 )
@@ -34,6 +38,8 @@ type Deps struct {
 	Checks    func(context.Context) []checks.Result
 	State     *state.State
 	StepsEnv  steps.Env
+	Embedded  []images.Embedded
+	Disks     []disks.Disk
 	LogWriter io.Writer // the log file
 	LogPath   string
 	Version   string
@@ -57,7 +63,11 @@ type model struct {
 	page     page
 	results  []checks.Result
 	form     *form
-	reused   bool // choices came from an earlier run
+	pending  choices.Choices
+	secrets  steps.Secrets
+	confirm  string // typed ERASE confirmation
+	recovery string
+	reused   bool
 	plan     []steps.Step
 	status   map[string]string
 	tail     []string
@@ -133,29 +143,47 @@ func (m *model) key(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 		case s == "q":
 			return m, tea.Quit
 		case s == "enter" && m.results != nil && !checks.Blocked(m.results):
-			if m.d.State.Choices != nil {
-				m.reused = true
-				return m.startInstall(*m.d.State.Choices)
-			}
-			m.form = newForm(choices.Default())
+			m.form = newForm(choices.Default(), m.d.Embedded, m.d.Disks)
 			m.page = pageChoices
 		}
 	case pageChoices:
 		switch s {
-		case "up", "k":
+		case "up":
 			m.form.move(-1)
-		case "down", "j":
+		case "down", "tab":
 			m.form.move(1)
-		case "left", "h":
+		case "left":
 			m.form.cycle(-1)
-		case "right", "l":
+		case "right":
 			m.form.cycle(1)
 		case " ":
-			m.form.toggle()
-		case "q":
-			return m, tea.Quit
+			if !m.form.typeRune(s) {
+				m.form.toggle()
+			}
 		case "enter":
-			return m.startInstall(m.form.choices())
+			return m.toConfirm()
+		case "esc":
+			return m, tea.Quit
+		default:
+			m.form.typeRune(s)
+		}
+	case pageConfirm:
+		switch s {
+		case "esc":
+			m.page = pageChoices
+			m.confirm = ""
+		case "backspace":
+			if len(m.confirm) > 0 {
+				m.confirm = m.confirm[:len(m.confirm)-1]
+			}
+		case "enter":
+			if m.confirm == "ERASE" {
+				return m.startInstall(m.pending)
+			}
+		default:
+			if len(s) == 1 {
+				m.confirm += s
+			}
 		}
 	case pageInstall:
 		// Nothing to press; ctrl+c cancels.
@@ -173,18 +201,34 @@ func (m *model) key(k tea.KeyMsg) (tea.Model, tea.Cmd) {
 	return m, nil
 }
 
-func (m *model) startInstall(c choices.Choices) (tea.Model, tea.Cmd) {
+func (m *model) toConfirm() (tea.Model, tea.Cmd) {
+	c := m.form.choices()
 	if err := c.Validate(); err != nil {
 		m.err = err
 		m.page = pageDone
 		return m, nil
 	}
+	secrets, err := m.form.secrets(c)
+	if err != nil {
+		m.err = err
+		m.page = pageDone
+		return m, nil
+	}
+	m.pending, m.secrets, m.confirm = c, secrets, ""
+	m.page = pageConfirm
+	return m, nil
+}
+
+func (m *model) startInstall(c choices.Choices) (tea.Model, tea.Cmd) {
+	// Choices are recorded without secrets; passwords never persist.
 	m.d.State.Choices = &c
 	if err := m.d.State.Save(); err != nil {
 		m.err = fmt.Errorf("could not save choices: %w", err)
 		m.page = pageDone
 		return m, nil
 	}
+	m.d.StepsEnv.Secrets = m.secrets
+	m.d.StepsEnv.RecoveryKey = &m.recovery
 	m.plan = steps.Plan(m.d.StepsEnv, c)
 	m.page = pageInstall
 	for _, s := range m.plan {
@@ -250,12 +294,14 @@ func (l *lineSink) Write(p []byte) (int, error) {
 
 func (m *model) View() string {
 	var b strings.Builder
-	b.WriteString(titleStyle.Render("Fristad setup") + dimStyle.Render("  "+m.d.Version) + "\n\n")
+	b.WriteString(titleStyle.Render("Fristad installer") + dimStyle.Render("  "+m.d.Version) + "\n\n")
 	switch m.page {
 	case pageChecks:
 		m.viewChecks(&b)
 	case pageChoices:
 		m.viewChoices(&b)
+	case pageConfirm:
+		m.viewConfirm(&b)
 	case pageInstall:
 		m.viewInstall(&b)
 	case pageDone:
@@ -285,16 +331,14 @@ func (m *model) viewChecks(b *strings.Builder) {
 	}
 	switch {
 	case checks.Blocked(m.results):
-		b.WriteString("\n" + failStyle.Render("Setup cannot continue.") + " Fix the failed checks (see the links), then run the setup command again. Nothing was changed.\n\n[q] quit\n")
-	case m.d.State.Choices != nil:
-		b.WriteString("\nResuming an earlier run with its saved choices.\n\n[enter] continue  [q] quit\n")
+		b.WriteString("\n" + failStyle.Render("Installer cannot continue.") + " Fix the failed checks, then reboot the ISO. Nothing was changed.\n\n[q] quit\n")
 	default:
 		b.WriteString("\n[enter] continue  [q] quit\n")
 	}
 }
 
 func (m *model) viewChoices(b *strings.Builder) {
-	b.WriteString("Choose your defaults. They are applied at first login by the Fristad wizard.\n\n")
+	b.WriteString("Install Fristad from this ISO. Everything is offline; the whole chosen disk is erased.\n\n")
 	for i, r := range m.form.rows {
 		cur := "  "
 		if i == m.form.cursor {
@@ -302,16 +346,34 @@ func (m *model) viewChoices(b *strings.Builder) {
 		}
 		switch r.kind {
 		case rowSingle:
-			fmt.Fprintf(b, "%s%-8s < %s >\n", cur, r.label, r.options[r.index].Label)
+			label := "(none)"
+			if len(r.options) > 0 {
+				label = r.options[r.index].Label
+			}
+			fmt.Fprintf(b, "%s%-24s < %s >\n", cur, r.label, label)
 		case rowToggle:
 			box := "[ ]"
 			if r.on {
 				box = "[x]"
 			}
 			fmt.Fprintf(b, "%s%s %s\n", cur, box, r.label)
+		case rowText:
+			fmt.Fprintf(b, "%s%-24s %s\n", cur, r.label, r.value)
+		case rowPassword:
+			fmt.Fprintf(b, "%s%-24s %s\n", cur, r.label, strings.Repeat("*", len(r.value)))
 		}
 	}
-	b.WriteString(dimStyle.Render("\n↑/↓ move  ←/→ change  space toggle  enter install  q quit") + "\n")
+	b.WriteString(dimStyle.Render("\nup/down move  left/right change  space toggle  type to edit text/passwords  enter review  esc quit") + "\n")
+}
+
+func (m *model) viewConfirm(b *strings.Builder) {
+	c := m.pending
+	b.WriteString(failStyle.Render("Erase "+c.Disk+" and install Fristad?") + "\n\n")
+	fmt.Fprintf(b, "Image:    %s (embedded, offline)\n", steps.ImageRef(c))
+	fmt.Fprintf(b, "Disk:     %s (whole disk, all data lost)\n", c.Disk)
+	fmt.Fprintf(b, "LUKS:     %v  TPM2: %v  recovery key: %v\n", c.LUKS, c.TPM2, c.RecoveryKey)
+	fmt.Fprintf(b, "User:     %s@%s  %s  %s  keyboard %s\n\n", c.Username, c.Hostname, c.Locale, c.Timezone, c.Keymap)
+	fmt.Fprintf(b, "Type ERASE to install: %s\n\n[enter] install  [esc] back\n", m.confirm)
 }
 
 func (m *model) viewInstall(b *strings.Builder) {
@@ -327,13 +389,15 @@ func (m *model) viewInstall(b *strings.Builder) {
 
 func (m *model) viewDone(b *strings.Builder) {
 	if m.err != nil {
-		b.WriteString(failStyle.Render("Setup stopped.") + "\n\n" + m.err.Error() + "\n\nRun the setup command again to resume.\n\n[q] quit\n")
+		b.WriteString(failStyle.Render("Install stopped.") + "\n\n" + m.err.Error() + "\n\nNothing was rolled back. Reboot the ISO to try again; the disk may be partially written.\n\n[q] quit\n")
 		return
 	}
 	b.WriteString(okStyle.Render("Fristad is installed.") + "\n\n")
-	b.WriteString("After a reboot, greetd shows the login screen. Log in to the Hyprland desktop; the first-login wizard\n")
-	b.WriteString("applies your choices (theme, apps, editor, channel). Run it again any time with `ujust first-boot`.\n")
-	b.WriteString("Run `ujust update` for a snapshot and the latest packages.\n\n[r] reboot now  [q] quit\n")
+	if m.recovery != "" {
+		b.WriteString(warnStyle.Render("LUKS recovery key — write it down now, it is not stored anywhere:") + "\n\n  " + m.recovery + "\n\n")
+	}
+	b.WriteString("Remove the ISO/USB and reboot. greetd shows the login screen; log in as " + m.pending.Username + ".\n")
+	b.WriteString("The first-login wizard applies your theme/editor/app choices. Updates follow " + steps.ImageRef(m.pending) + ".\n\n[r] reboot now  [q] quit\n")
 }
 
 func truncate(s string, n int) string {

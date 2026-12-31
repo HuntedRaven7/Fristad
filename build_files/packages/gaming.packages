@@ -10,3 +10,13 @@ gamemode
 lib32-gamemode
 inputplumber
 protontricks
+retroarch
+lutris
+# Heroic is a Flatpak preinstall on gaming images, not pacman.
+# vkbasalt/lib32-vkbasalt, xpadneo-dkms: AUR-only, need Gems
+# recipes (docs/bootc.md "Package gaps"); xpadneo resolves from
+# [cachyos] on gaming builds meanwhile.
+xpadneo-dkms
+# Keep the CachyOS repo usable on the shipped gaming image.
+cachyos-keyring
+cachyos-mirrorlist
