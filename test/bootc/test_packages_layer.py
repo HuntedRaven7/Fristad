@@ -59,6 +59,13 @@ class PackagesLayerTest(unittest.TestCase):
         assert "fristad-packages" in script
         assert "packages/Containerfile" in script
         assert "PACKAGES_IMAGE" in script
+        # Staged in-run: a local packages build must build the
+        # builder locally first and pass it explicitly, never pull
+        # the unpublished fristad-builder GHCR tag (first-publish
+        # 403, 2026-12-31).
+        assert "builder/Containerfile" in script
+        assert "localhost/fristad-builder" in script
+        assert 'BUILDER_IMAGE=${builder_image}' in script
 
 
     def test_packages_workflow_staged(self):

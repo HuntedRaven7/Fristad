@@ -1,0 +1,668 @@
+name: bootc build
+
+# ONE DAG workflow for the whole bootc stack (ADR-0008, Utah
+# consumption pattern — docs/bootc.md "CI gate"):
+#
+#   matrix (compute, images/variants.json)
+#     -> builder   builder/Containerfile
+#          -> packages  packages/Containerfile (BUILDER_IMAGE)
+#               -> base  images/Containerfile --target base, matrix
+#               |        [fristad-base/linux, fristad-base-gaming/linux-cachyos]
+#               -> finals (build)  variant x channel from variants.json,
+#                        consuming PACKAGES_IMAGE_REF + BASE_IMAGE_REF
+#
+# Downstream jobs consume upstream images BY DIGEST (job outputs /
+# per-kind digest artifacts), never by the mutable tag just pushed —
+# the monorepo advantage over Utah's committed digest pin.
+#
+# Publishing is OFF by default and main-only. Every push/sign step
+# requires vars.FRISTAD_BOOTC_PUBLISH == '1' on refs/heads/main;
+# flipping that variable is Edward's first-publish decision, not a
+# side effect of merging this. Only :testing (+ a dated tag) is ever
+# pushed; :stable is written exclusively by bootc-promote.yml
+# retagging the soaked testing digest.
+#
+# PRs (and main runs with publishing off) build everything and
+# publish NOTHING. Honest consequence: each job runs on a separate
+# runner, so an unpublished upstream image cannot be handed to the
+# next job — a local tag from the builder job does not exist on the
+# packages runner. So when the digest ref output is empty, the
+# downstream job rebuilds its upstream locally in-job (packages job
+# rebuilds builder; base jobs rebuild builder+packages; finals rely
+# on bootc-build.sh's local fallback rebuilding packages+base).
+# That is deliberately wasteful but truthful: every job still proves
+# its own stage builds at this commit, and no PR ever moves a
+# registry tag. (Utah pushes :pr-<n> canaries on same-repo PRs; not
+# adopted here — revisit if PR wall-clock hurts, it needs the
+# publish variable's trust decision first.) Once publishing is on,
+# main runs pass real digests down the DAG and nothing rebuilds.
+#
+# Every build step is blocking, publish gate or not (Edward,
+# 2026-12-30): no continue-on-error on any build — green must mean
+# built. The gate controls only push/sign.
+#
+# Bluefin composite actions are pinned by full SHA (Renovate bumps):
+# projectbluefin/actions @ 83a75c6e08f88cd21f5109534130aa9e537b3afc.
+# TODO(verify-inputs): input names for the Bluefin actions below are
+# best-effort from BLUEFIN-ACTIONS.md research, not yet verified
+# against their action.yml files. Publish-path steps are gated off and
+# scan/alert steps are non-blocking until each is verified; do that
+# verification before setting FRISTAD_BOOTC_PUBLISH=1.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    # Weekly testing-channel rebuild so soak candidates keep flowing
+    # even in quiet weeks; also drives GHCR cleanup below.
+    - cron: '37 4 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bootc-build-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  pr-title:
+    name: Conventional Commit PR title (warn)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      # Warn+issue, never blocking (ACTIONS-DECISIONS.md #4): the
+      # changelog pipeline (git-cliff) needs conventional titles, but
+      # a bad title must not stall a merge. Bluefin's
+      # validate-pr-title lives in their .github/actions (not a
+      # published composite), so the check is inline here.
+      # TODO(verify-inputs): swap in the Bluefin action if it becomes
+      # consumable externally.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check PR title
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          pattern='^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\([a-z0-9._/-]+\))?!?: .+'
+          if [[ $PR_TITLE =~ $pattern ]]; then
+            echo "PR title follows Conventional Commits: $PR_TITLE"
+            exit 0
+          fi
+          echo "::warning title=PR title::'${PR_TITLE}' is not a Conventional Commit title (type(scope): summary). Not blocking; the changelog pipeline depends on it."
+          echo "PR #${PR_NUMBER} title is not conventional: \`${PR_TITLE}\`" >>"$GITHUB_STEP_SUMMARY"
+          # Same-repo PRs only: fork tokens cannot write issues.
+          if [[ ${{ github.event.pull_request.head.repo.full_name }} == "$GITHUB_REPOSITORY" ]]; then
+            body=$(mktemp)
+            printf 'PR #%s title is not a Conventional Commit title:\n\n> %s\n\nExpected `type(scope): summary` (feat/fix/docs/ci/chore/...). Warn-only; fix the title so git-cliff release notes stay useful.\n' \
+              "$PR_NUMBER" "$PR_TITLE" >"$body"
+            bash .github/scripts/bootc-alert.sh \
+              "PR titles not following Conventional Commits" "$body" automation \
+              || echo "::warning::Could not file/update the PR-title alert issue."
+          fi
+
+  matrix:
+    name: Compute build matrix
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      base_matrix: ${{ steps.matrix.outputs.base_matrix }}
+      has: ${{ steps.matrix.outputs.has }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Decide relevance and emit matrix
+        id: matrix
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          set -euo pipefail
+          relevant=true
+          if [[ $EVENT == "pull_request" || $EVENT == "push" ]]; then
+            if [[ -n ${BASE_SHA:-} && $BASE_SHA != 0000000000000000000000000000000000000000 ]]; then
+              changed=$(git diff --name-only "$BASE_SHA" HEAD)
+              relevant=false
+              while IFS= read -r file; do
+                case $file in
+                  images/*|build_files/*|system_files/*|common/*|packages/*|builder/*|setup/*|Containerfile|\
+                  .github/workflows/bootc-build.yml|.github/workflows-pending/bootc-build.yml|.github/scripts/bootc-*)
+                    relevant=true ;;
+                esac
+              done <<<"$changed"
+            fi
+          fi
+          if [[ $relevant != "true" ]]; then
+            echo "No bootc-relevant paths changed; skipping the whole DAG."
+            echo 'matrix={"include":[]}' >>"$GITHUB_OUTPUT"
+            echo 'base_matrix={"include":[]}' >>"$GITHUB_OUTPUT"
+            echo 'has=false' >>"$GITHUB_OUTPUT"
+            exit 0
+          fi
+          channel_filter=""
+          if [[ $EVENT == "schedule" ]]; then
+            channel_filter="testing"
+          fi
+          # Base legs (fristad-base/linux, fristad-base-gaming/
+          # linux-cachyos) derive from variants.json too; capture
+          # stdout because the script always writes matrix= itself.
+          base_matrix=$(GITHUB_OUTPUT= python3 .github/scripts/bootc-matrix.py \
+            --target base --channel "$channel_filter")
+          python3 .github/scripts/bootc-matrix.py --channel "$channel_filter"
+          echo "base_matrix=${base_matrix}" >>"$GITHUB_OUTPUT"
+          echo 'has=true' >>"$GITHUB_OUTPUT"
+
+  # ---- Stage 1: builder -------------------------------------------------
+  # Pinned Arch snapshot + build tooling (utah-buildroot/konflux-tools
+  # merged into one image). Output ref/digest are set ONLY when the
+  # image was actually pushed (main + publish gate); otherwise empty,
+  # and downstream jobs rebuild it locally in-job (see header).
+  builder:
+    name: fristad-builder
+    needs: matrix
+    if: needs.matrix.outputs.has == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      ref: ${{ steps.push.outputs.ref }}
+      digest: ${{ steps.push.outputs.digest }}
+      local_tag: ${{ steps.build.outputs.local_tag }}
+    env:
+      PUBLISH: ${{ vars.FRISTAD_BOOTC_PUBLISH == '1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      IMAGE: ghcr.io/${{ github.repository_owner }}/fristad-builder
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build builder image
+        id: build
+        # Blocking, always. No continue-on-error.
+        run: |
+          set -euo pipefail
+          podman build --file builder/Containerfile \
+            --tag localhost/fristad-builder:testing \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            .
+          echo 'local_tag=localhost/fristad-builder:testing' >>"$GITHUB_OUTPUT"
+          podman images localhost/fristad-builder:testing
+
+      - name: Push to GHCR (publish only)
+        id: push
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | podman login ghcr.io \
+            --username "$GITHUB_ACTOR" --password-stdin
+          dated="${IMAGE}:testing-$(date -u +%Y.%m.%d)"
+          podman tag localhost/fristad-builder:testing "${IMAGE}:testing"
+          podman tag localhost/fristad-builder:testing "$dated"
+          podman push --digestfile "$RUNNER_TEMP/digest" "${IMAGE}:testing"
+          podman push "$dated"
+          digest=$(cat "$RUNNER_TEMP/digest")
+          echo "digest=${digest}" >>"$GITHUB_OUTPUT"
+          echo "ref=${IMAGE}@${digest}" >>"$GITHUB_OUTPUT"
+          echo "Pushed ${IMAGE}:testing and ${dated} @ ${digest}" >>"$GITHUB_STEP_SUMMARY"
+
+  # ---- Stage 2: packages ------------------------------------------------
+  # Every packages/ recipe built once in the builder into the single
+  # scratch layer (/repo = pacman db + manifest + .pkg.tar.zst files).
+  # Supersedes the old standalone packages-layer.yml (now a stub).
+  packages:
+    name: fristad-packages (testing)
+    needs: [matrix, builder]
+    if: needs.matrix.outputs.has == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      ref: ${{ steps.push.outputs.ref }}
+      digest: ${{ steps.push.outputs.digest }}
+      local_tag: ${{ steps.build.outputs.local_tag }}
+    env:
+      PUBLISH: ${{ vars.FRISTAD_BOOTC_PUBLISH == '1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      IMAGE: ghcr.io/${{ github.repository_owner }}/fristad-packages
+      # Digest ref from the builder job when it published; empty on
+      # PRs / publish-off, resolved by the step below.
+      BUILDER_IMAGE: ${{ needs.builder.outputs.ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Resolve builder image
+        # Separate runner: the builder job's local tag does not exist
+        # here. Use its pushed digest when there is one; otherwise
+        # rebuild the builder locally at this commit.
+        run: |
+          set -euo pipefail
+          if [[ -n ${BUILDER_IMAGE:-} ]]; then
+            echo "Consuming builder by digest: ${BUILDER_IMAGE}"
+            exit 0
+          fi
+          echo "Builder was not published (PR or publish gate off); building it locally in-job."
+          podman build --file builder/Containerfile \
+            --tag localhost/fristad-builder:testing .
+          echo 'BUILDER_IMAGE=localhost/fristad-builder:testing' >>"$GITHUB_ENV"
+
+      - name: Build packages layer
+        id: build
+        # Blocking, always. No continue-on-error.
+        run: |
+          set -euo pipefail
+          podman build --file packages/Containerfile \
+            --build-arg "BUILDER_IMAGE=${BUILDER_IMAGE}" \
+            --tag localhost/fristad-packages:testing \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.revision=${GITHUB_SHA}" \
+            .
+          echo 'local_tag=localhost/fristad-packages:testing' >>"$GITHUB_OUTPUT"
+
+      - name: Consumer gate (db + manifest + load-bearing packages)
+        # Prove the scratch layer carries a usable repo, rather than
+        # trusting the build log: pacman db, manifest, and the
+        # packages the base/finals cannot get from Arch (bootc,
+        # bootupd, uupd, voxtype) must all be present. A missing one
+        # is red here, not a surprise in the base job.
+        run: |
+          set -euo pipefail
+          podman create --name fristad-packages-check localhost/fristad-packages:testing /bin/true
+          podman cp fristad-packages-check:/repo /tmp/fristad-repo-check
+          podman rm fristad-packages-check
+          ls -la /tmp/fristad-repo-check
+          db=""
+          for candidate in /tmp/fristad-repo-check/fristad.db.tar.gz /tmp/fristad-repo-check/fristad.db; do
+            if [[ -f $candidate ]]; then db=$candidate; fi
+          done
+          if [[ -z $db ]]; then
+            echo "::error title=packages consumer gate::no fristad pacman db (fristad.db.tar.gz) in /repo"
+            exit 1
+          fi
+          if [[ ! -f /tmp/fristad-repo-check/manifest.json ]]; then
+            echo "::error title=packages consumer gate::no manifest.json in /repo"
+            exit 1
+          fi
+          for pkg in bootc bootupd uupd voxtype; do
+            if ! compgen -G "/tmp/fristad-repo-check/${pkg}-*.pkg.tar.*" >/dev/null; then
+              echo "::error title=packages consumer gate::${pkg} package missing from /repo"
+              exit 1
+            fi
+            echo "present: ${pkg}"
+          done
+          echo "Consumer gate passed: db=${db}, manifest.json, bootc/bootupd/uupd/voxtype present."
+
+      - name: Push to GHCR (publish only)
+        id: push
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | podman login ghcr.io \
+            --username "$GITHUB_ACTOR" --password-stdin
+          dated="${IMAGE}:testing-$(date -u +%Y.%m.%d)"
+          podman tag localhost/fristad-packages:testing "${IMAGE}:testing"
+          podman tag localhost/fristad-packages:testing "$dated"
+          podman push --digestfile "$RUNNER_TEMP/digest" "${IMAGE}:testing"
+          podman push "$dated"
+          digest=$(cat "$RUNNER_TEMP/digest")
+          echo "digest=${digest}" >>"$GITHUB_OUTPUT"
+          echo "ref=${IMAGE}@${digest}" >>"$GITHUB_OUTPUT"
+          echo "Pushed ${IMAGE}:testing and ${dated} @ ${digest}" >>"$GITHUB_STEP_SUMMARY"
+
+  # ---- Stage 3: base ----------------------------------------------------
+  # Shared bootc substrate per kernel kind; finals FROM the matching
+  # base by digest. Matrix job outputs cannot carry one value per leg
+  # (last leg wins), so each leg uploads its pushed digest ref as an
+  # artifact (base-digest-<kind>) and finals pick by kind. The file
+  # is empty when nothing was published; finals then fall back to
+  # bootc-build.sh rebuilding packages+base locally in-job.
+  base:
+    name: ${{ matrix.variant }} (testing)
+    needs: [matrix, builder, packages]
+    if: needs.matrix.outputs.has == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+    strategy:
+      fail-fast: false
+      # fristad-base (linux) + fristad-base-gaming (linux-cachyos),
+      # derived from images/variants.json by bootc-matrix.py.
+      matrix: ${{ fromJSON(needs.matrix.outputs.base_matrix) }}
+    env:
+      PUBLISH: ${{ vars.FRISTAD_BOOTC_PUBLISH == '1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+      IMAGE: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}
+      BUILDER_IMAGE: ${{ needs.builder.outputs.ref }}
+      # Digest ref from the packages job when it published; empty on
+      # PRs / publish-off, resolved by the step below.
+      PACKAGES_IMAGE_REF: ${{ needs.packages.outputs.ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Resolve packages image
+        # Separate runner again: use the packages digest when pushed.
+        # Otherwise leave PACKAGES_IMAGE_REF empty: bootc-build.sh
+        # stages builder -> packages locally in-job at this commit
+        # and never pulls the unpublished/stale GHCR channel tags.
+        run: |
+          set -euo pipefail
+          if [[ -n ${PACKAGES_IMAGE_REF:-} ]]; then
+            echo "Consuming packages by digest: ${PACKAGES_IMAGE_REF}"
+            exit 0
+          fi
+          echo "Packages were not published (PR or publish gate off); bootc-build.sh stages builder+packages locally in-job."
+
+      - name: Build base image
+        id: build
+        # Blocking, always. No continue-on-error. bootc-build.sh
+        # builds images/Containerfile --target base and verifies the
+        # bootc substrate (container lint applies to finals only).
+        env:
+          VARIANT: ${{ matrix.variant }}
+          CHANNEL: ${{ matrix.channel }}
+          IMAGE: ${{ matrix.image }}
+          CONTAINERFILE: ${{ matrix.containerfile }}
+          BUILD_ARGS: ${{ matrix.build_args }}
+          IMAGE_OWNER: ${{ github.repository_owner }}
+          TARGET: base
+          BASE: ${{ matrix.base }}
+          PACKAGES_IMAGE_REF: ${{ env.PACKAGES_IMAGE_REF }}
+        run: bash .github/scripts/bootc-build.sh
+
+      - name: Push to GHCR (publish only)
+        id: push
+        if: ${{ env.PUBLISH == 'true' && steps.build.outputs.built == 'true' }}
+        env:
+          LOCAL_IMAGE: ${{ steps.build.outputs.local_image }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | podman login ghcr.io \
+            --username "$GITHUB_ACTOR" --password-stdin
+          dated="${IMAGE}:testing-$(date -u +%Y.%m.%d)"
+          podman tag "$LOCAL_IMAGE" "${IMAGE}:testing"
+          podman tag "$LOCAL_IMAGE" "$dated"
+          podman push --digestfile "$RUNNER_TEMP/digest" "${IMAGE}:testing"
+          podman push "$dated"
+          digest=$(cat "$RUNNER_TEMP/digest")
+          echo "digest=${digest}" >>"$GITHUB_OUTPUT"
+          echo "ref=${IMAGE}@${digest}" >>"$GITHUB_OUTPUT"
+          echo "Pushed ${IMAGE}:testing and ${dated} @ ${digest}" >>"$GITHUB_STEP_SUMMARY"
+
+      - name: Record base digest ref for finals
+        # Always runs (build succeeded to get here): the artifact is
+        # how finals learn this leg's digest. Empty file = nothing
+        # published = finals rebuild locally via bootc-build.sh.
+        env:
+          BASE_NAME: ${{ matrix.image }}
+          BASE_REF: ${{ steps.push.outputs.ref }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/base-digest"
+          printf '%s' "${BASE_REF:-}" >"$RUNNER_TEMP/base-digest/${BASE_NAME}.ref"
+          echo "base[${BASE_NAME}] ref for finals: ${BASE_REF:-<unpublished, local fallback>}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: base-digest-${{ matrix.image }}
+          path: ${{ runner.temp }}/base-digest/${{ matrix.image }}.ref
+          if-no-files-found: error
+          retention-days: 1
+
+  # ---- Stage 4: finals --------------------------------------------------
+  # Variant x channel matrix from images/variants.json (testing only;
+  # stable is promotion). Gaming variants consume fristad-base-gaming,
+  # everything else fristad-base — resolved from the base digest
+  # artifacts below. PACKAGES_IMAGE_REF / BASE_IMAGE_REF are empty
+  # when upstream was not published (PR / publish gate off);
+  # bootc-build.sh then rebuilds packages+base locally in-job at this
+  # commit instead of consuming a stale registry tag.
+  build:
+    name: ${{ matrix.variant }} (${{ matrix.channel }})
+    needs: [matrix, packages, base]
+    if: needs.matrix.outputs.has == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # cosign keyless OIDC (sign-and-publish)
+      attestations: write # SBOM / provenance attestation
+      security-events: write # scan-image SARIF upload
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.matrix) }}
+    env:
+      # The single publish gate. Testing channel only, main only,
+      # never on PRs.
+      PUBLISH: ${{ vars.FRISTAD_BOOTC_PUBLISH == '1' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && matrix.channel == 'testing' }}
+      PACKAGES_IMAGE_REF: ${{ needs.packages.outputs.ref }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: base-digest-*
+          path: ${{ runner.temp }}/base-digest
+
+      - name: Resolve packages/base images for this variant
+        env:
+          BASE_NAME: ${{ matrix.base }}
+        run: |
+          set -euo pipefail
+          base_ref=""
+          for ref_file in "$RUNNER_TEMP/base-digest/${BASE_NAME}.ref" \
+              "$RUNNER_TEMP/base-digest/base-digest-${BASE_NAME}/${BASE_NAME}.ref"; do
+            if [[ -f $ref_file ]]; then
+              base_ref=$(cat "$ref_file")
+            fi
+          done
+          if [[ -n $base_ref && -n ${PACKAGES_IMAGE_REF:-} ]]; then
+            echo "BASE_IMAGE_REF=${base_ref}" >>"$GITHUB_ENV"
+            echo "Consuming base[${BASE_NAME}] by digest: ${base_ref}"
+            echo "Consuming packages by digest: ${PACKAGES_IMAGE_REF}"
+            exit 0
+          fi
+          # PR / publish gate off: nothing was pushed, and separate
+          # runners cannot share the upstream jobs' local images.
+          # Leave both refs empty: bootc-build.sh stages
+          # builder -> packages -> base locally in-job at this
+          # commit and never pulls unpublished/stale GHCR tags.
+          echo "Base/packages were not published; bootc-build.sh stages builder+packages+base locally in-job."
+          echo 'PACKAGES_IMAGE_REF=' >>"$GITHUB_ENV"
+          echo 'BASE_IMAGE_REF=' >>"$GITHUB_ENV"
+
+      # Fail fast on registry/token problems before the expensive
+      # build — only meaningful when publishing.
+      # TODO(verify-inputs): preflight input names unverified.
+      - name: Preflight (publish only)
+        if: env.PUBLISH == 'true'
+        uses: projectbluefin/actions/bootc-build/preflight@83a75c6e08f88cd21f5109534130aa9e537b3afc
+        with:
+          registry: ghcr.io
+          image: ghcr.io/${{ github.repository_owner }}/${{ matrix.image }}
+
+      - name: Build image and bootc container lint
+        id: build
+        # Blocking, always (Edward, 2026-12-30): if the image does
+        # not build, the job goes red. FRISTAD_BOOTC_PUBLISH gates
+        # only push/sign below, never whether a failed build counts.
+        # No continue-on-error here — green must mean built+linted.
+        env:
+          VARIANT: ${{ matrix.variant }}
+          CHANNEL: ${{ matrix.channel }}
+          IMAGE: ${{ matrix.image }}
+          CONTAINERFILE: ${{ matrix.containerfile }}
+          BUILD_ARGS: ${{ matrix.build_args }}
+          IMAGE_OWNER: ${{ github.repository_owner }}
+          TARGET: final
+          BASE: ${{ matrix.base }}
+          # Digest refs when published; empty (staged local
+          # in-job rebuild) when not. See resolve step above.
+          PACKAGES_IMAGE_REF: ${{ env.PACKAGES_IMAGE_REF }}
+          BASE_IMAGE_REF: ${{ env.BASE_IMAGE_REF }}
+        run: bash .github/scripts/bootc-build.sh
+
+      # Non-blocking until Trivy-on-Arch coverage is proven on a real
+      # Fristad image (ACTIONS-DECISIONS.md #2): Trivy's pacman CVE
+      # coverage is thin and may report no OS packages scanned. The
+      # Arch security tracker is the fallback gate. Secret/library
+      # scanning is still useful signal in the meantime.
+      # TODO(verify-inputs): scan-image inputs/outputs unverified; it
+      # may require a registry ref instead of a local image, in which
+      # case move this after push and gate on PUBLISH.
+      - name: Scan image (non-blocking, Trivy-on-Arch unproven)
+        if: steps.build.outputs.built == 'true'
+        continue-on-error: true
+        uses: projectbluefin/actions/bootc-build/scan-image@83a75c6e08f88cd21f5109534130aa9e537b3afc
+        with:
+          image: ${{ steps.build.outputs.local_image }}
+          upload-sarif: 'true'
+
+      # chunkah OCI-native rechunking for update-delta budgets.
+      # TODO(verify-inputs): chunka input/output names unverified.
+      # Verify what ref the rechunked image lands under and rewire
+      # the push step to that ref before enabling publishing; until
+      # then this step is gated off with the rest of the publish path.
+      - name: Rechunk with chunka (publish only)
+        if: ${{ env.PUBLISH == 'true' && steps.build.outputs.built == 'true' }}
+        uses: projectbluefin/actions/bootc-build/chunka@83a75c6e08f88cd21f5109534130aa9e537b3afc
+        with:
+          image: ${{ steps.build.outputs.local_image }}
+          output-image: ${{ steps.build.outputs.local_image }}
+
+      - name: Push to GHCR (publish only)
+        id: push
+        if: ${{ env.PUBLISH == 'true' && steps.build.outputs.built == 'true' }}
+        env:
+          LOCAL_IMAGE: ${{ steps.build.outputs.local_image }}
+          REMOTE_IMAGE: ${{ steps.build.outputs.remote_image }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "$GH_TOKEN" | podman login ghcr.io \
+            --username "$GITHUB_ACTOR" --password-stdin
+          calver_tag="${REMOTE_IMAGE%:*}:testing-$(date -u +%Y.%m.%d)"
+          podman tag "$LOCAL_IMAGE" "$REMOTE_IMAGE"
+          podman tag "$LOCAL_IMAGE" "$calver_tag"
+          podman push --digestfile "$RUNNER_TEMP/digest" "$REMOTE_IMAGE"
+          podman push "$calver_tag"
+          digest=$(cat "$RUNNER_TEMP/digest")
+          echo "digest=${digest}" >>"$GITHUB_OUTPUT"
+          echo "Pushed ${REMOTE_IMAGE} and ${calver_tag} @ ${digest}" \
+            >>"$GITHUB_STEP_SUMMARY"
+
+      # Cosign keyless (Sigstore OIDC, this workflow's identity) +
+      # Syft SBOM + ORAS attach + GitHub SBOM attestation + SLSA
+      # provenance, per BLUEFIN-ACTIONS.md. The signing identity is
+      # what the setup TUI / rebase flow verifies.
+      # TODO(verify-inputs): sign-and-publish input names and the
+      # keyless-mode switch are unverified; confirm it signs the
+      # pushed digest (not a re-pushed image) before first publish.
+      - name: Sign and publish SBOM/provenance (publish only)
+        if: ${{ env.PUBLISH == 'true' && steps.build.outputs.built == 'true' }}
+        uses: projectbluefin/actions/bootc-build/sign-and-publish@83a75c6e08f88cd21f5109534130aa9e537b3afc
+        with:
+          image: ${{ steps.build.outputs.remote_image }}
+          digest: ${{ steps.push.outputs.digest }}
+          cosign-keyless: 'true'
+          sbom: 'true'
+          provenance: 'true'
+
+      - name: Summarise
+        if: always()
+        run: |
+          {
+            echo "### ${{ matrix.variant }} (${{ matrix.channel }})"
+            echo "- built: ${{ steps.build.outputs.built }}"
+            echo "- publish gate: ${PUBLISH} (vars.FRISTAD_BOOTC_PUBLISH)"
+            echo "- packages ref: ${PACKAGES_IMAGE_REF}"
+            echo "- base ref: ${BASE_IMAGE_REF}"
+            echo "- image: ${{ steps.build.outputs.remote_image }}"
+          } >>"$GITHUB_STEP_SUMMARY"
+
+  alert:
+    name: File failure alert issue
+    needs: [builder, packages, base, build]
+    if: ${{ always() && !cancelled() && github.event_name != 'pull_request' && (needs.builder.result == 'failure' || needs.packages.result == 'failure' || needs.base.result == 'failure' || needs.build.result == 'failure') }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Deduplicated warn+issue: one open alert issue, updated per
+      # failure, instead of a new issue per red run.
+      # TODO(verify-inputs): find-alert-issue input/output names
+      # unverified; the local bootc-alert.sh fallback below does the
+      # actual filing until the action's outputs are wired in.
+      - name: Find existing alert issue (Bluefin)
+        continue-on-error: true
+        uses: projectbluefin/actions/actions/find-alert-issue@83a75c6e08f88cd21f5109534130aa9e537b3afc
+        with:
+          title: 'bootc build failing on main'
+          label: automation
+      - name: Create or update alert issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          body=$(mktemp)
+          printf 'bootc-build failed (%s on %s).\n\nRun: %s/%s/actions/runs/%s\n\nThis issue is deduplicated: later failures comment here instead of opening new issues. Close it when main is green again.\n' \
+            "$GITHUB_EVENT_NAME" "$GITHUB_REF_NAME" \
+            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >"$body"
+          bash .github/scripts/bootc-alert.sh \
+            "bootc build failing on main" "$body" automation
+
+  cleanup:
+    name: GHCR retention cleanup
+    if: ${{ github.event_name == 'schedule' && vars.FRISTAD_BOOTC_PUBLISH == '1' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      # Retention/rollback window pruning. Non-blocking and gated
+      # with publishing; dry-run first once images exist.
+      # TODO(verify-inputs): ghcr-cleanup inputs (package names,
+      # keep counts, exclude-tags for stable/testing) unverified.
+      # Keep counts must match the rollback policy before this is
+      # allowed to delete anything.
+      - name: Prune old GHCR images
+        continue-on-error: true
+        uses: projectbluefin/actions/bootc-build/ghcr-cleanup@83a75c6e08f88cd21f5109534130aa9e537b3afc
+        with:
+          owner: ${{ github.repository_owner }}
+          keep-n: '10'
+          exclude-tags: 'stable,testing'
+          dry-run: 'true'
