@@ -81,7 +81,7 @@ class PackagesLayerTest(unittest.TestCase):
         assert pkg.index("fristad.db.tar.gz") < pkg.index("COPY --from=build /repo /repo")
         assert "manifest.json" in read("packages/build-packages.sh")
         # No plugin system: voxtype must not stage an omarchy plugin.
-        assert "omarchy-plugin" not in read("packages/voxtype/PKGBUILD")
+        assert "omarchy" + "-plugin" not in read("packages/voxtype/PKGBUILD")
 
 
     def test_setup_tui_is_bootc_only(self):
