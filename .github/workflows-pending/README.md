@@ -18,3 +18,17 @@ git push
 Until that move lands, the active workflow still masks build
 failures. Publishing stays gated off (`FRISTAD_BOOTC_PUBLISH`);
 see `docs/bootc.md`.
+
+`packages-layer.yml` here is new (ADR-0008): it builds `packages/`
+into the single `ghcr.io/huntedraven7/fristad-packages:testing`
+scratch layer image builds consume. Activate the same way:
+
+```bash
+git mv .github/workflows-pending/packages-layer.yml .github/workflows/packages-layer.yml
+git commit -m "ci(packages): build fristad-packages layer"
+git push
+```
+
+Until it is active (and publishing is enabled), `bootc-build.sh`
+builds the packages layer locally at the same commit when the
+channel tag is not pullable.

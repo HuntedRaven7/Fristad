@@ -4,7 +4,7 @@
 #
 # Env: VARIANT, CHANNEL, IMAGE (GHCR basename), CONTAINERFILE (may be
 # empty), BUILD_ARGS (JSON object string), IMAGE_OWNER (GHCR owner),
-# COMMON_IMAGE (optional override for the common layer ref).
+# COMMON_IMAGE / PACKAGES_IMAGE (optional layer ref overrides).
 # Outputs ($GITHUB_OUTPUT): built, local_image, remote_image,
 # common_image.
 #
@@ -88,6 +88,29 @@ else
 fi
 emit common_image "$common_image"
 build_args+=(--build-arg "COMMON_IMAGE=${common_image}")
+
+# Packages layer (ADR-0008): ghcr.io/<owner>/fristad-packages:<channel>,
+# channel-matched like common. Same honest fallback: build locally
+# from packages/Containerfile at this commit when not pullable (PRs,
+# before first publish), never substitute the other channel.
+packages_image=${PACKAGES_IMAGE:-"ghcr.io/${IMAGE_OWNER,,}/fristad-packages:${CHANNEL}"}
+if podman pull "$packages_image"; then
+  echo "Consuming published packages layer ${packages_image}"
+elif [[ -f packages/Containerfile ]]; then
+  echo "::warning title=Packages layer not published::${packages_image} is not pullable; building it locally from packages/Containerfile at this commit instead."
+  packages_image="localhost/fristad-packages:${CHANNEL}"
+  podman build \
+    --file packages/Containerfile \
+    --tag "$packages_image" \
+    --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY:-HuntedRaven7/Fristad}" \
+    .
+else
+  echo "::error title=Packages layer unavailable::${packages_image} is not pullable and packages/Containerfile does not exist to build it locally."
+  emit built false
+  exit 1
+fi
+emit packages_image "$packages_image"
+build_args+=(--build-arg "PACKAGES_IMAGE=${packages_image}")
 
 echo "Building ${local_image} from ${containerfile} (context ${context}, common ${common_image})"
 podman build \

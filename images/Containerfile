@@ -2,7 +2,7 @@
 # (images/variants.json is the matrix authority):
 #   fristad / fristad-nvidia / fristad-gaming / fristad-nvidia-gaming
 #   fristad-server / fristad-server-nvidia  (#84, docs/server.md)
-# Dual track: the same package lists drive the mutable Arch install.
+# Bootc-only (ADR-0008): there is no mutable install track.
 # Publish is gated off in CI (vars.FRISTAD_BOOTC_PUBLISH) until Edward
 # makes the first-publish call; PR builds validate only.
 #
@@ -28,7 +28,15 @@
 #     --build-arg COMMON_IMAGE=localhost/fristad-common:stable .
 ARG CHANNEL=testing
 ARG COMMON_IMAGE=ghcr.io/huntedraven7/common:${CHANNEL}
+ARG PACKAGES_IMAGE=ghcr.io/huntedraven7/fristad-packages:${CHANNEL}
 FROM ${COMMON_IMAGE} AS common
+# Packages layer (ADR-0008, packages/README.md): one scratch image
+# carrying /repo, a pacman repository of every Fristad-built Arch
+# package, channel-matched like common. Stage 00 registers it as a
+# local file repo for this build only; no Gems repository, no
+# signing-key bootstrap. bootc-build.sh builds it locally at the
+# same commit when the channel tag is not pullable yet.
+FROM ${PACKAGES_IMAGE} AS packages
 
 FROM docker.io/library/archlinux:latest
 
@@ -41,6 +49,7 @@ LABEL org.opencontainers.image.title="Fristad" \
       containers.bootc=1
 
 COPY install/fristad-base.packages install/fristad-base.packages
+COPY --from=packages /repo /tmp/fristad-repo
 COPY default/pacman/ default/pacman/
 COPY build_files/ build_files/
 # Early, so mkinitcpio hooks during the kernel install do not warn
@@ -49,12 +58,12 @@ COPY system_files/etc/vconsole.conf /etc/vconsole.conf
 
 # Numbered stages, tartaria-style (clean reimplementation; Tartaria
 # is GPL-3.0): 00 setup (pacman config, sysimage relocation, keyring
-# incl. the pinned Gems key) must precede the first Gems sync or it
-# fails on the unknown signing key; 10 packages; 20 bootc layout.
+# incl. the local packages-layer repo) must precede the first sync;
+# 10 packages; 20 bootc layout.
 # Kernel installs right after setup so module/dkms builds target it.
 # Gaming variants pass KERNEL=linux-cachyos (upstream CachyOS repo,
 # added by stage 00 for gaming only); others stock Arch linux.
-# bootc/bootupd/uupd come from Gems. terminus-font installs with the
+# bootc/bootupd/uupd come from the packages layer. terminus-font installs with the
 # kernel so the sd-vconsole hook finds FONT=ter-v22n.
 RUN bash build_files/scripts/00-setup.sh "$CHANNEL" "$VARIANT" \
  && pacman -Syu --noconfirm --needed "$KERNEL" linux-firmware terminus-font \
@@ -80,7 +89,7 @@ RUN case "$VARIANT" in \
     esac
 
 RUN bash build_files/scripts/20-bootc-layout.sh "$KERNEL" \
- && rm -rf build_files install default \
+ && rm -rf build_files install default /tmp/fristad-repo \
  && bootc container lint
 
 CMD ["/sbin/init"]

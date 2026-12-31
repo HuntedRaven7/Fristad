@@ -1,6 +1,6 @@
 # ADR-0001: Dual track: mutable Arch v1 + bootc images from the same sources
 
-- Status: accepted
+- Status: superseded by ADR-0008 (bootc-only, 2026-12-31)
 - Date: 2026-12-29
 
 ## Context

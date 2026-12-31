@@ -7,20 +7,20 @@
 # as config, system_files/ overlay, pacman state relocated into the
 # image, keyring populated before the first signed sync.
 #
-# This must run before any pacman sync against the Gems channel:
-# gems.db is signed, and a fresh archlinux base has never seen the
-# Gems key, so syncing first fails with "key ... is unknown" and an
-# interactive import prompt that cannot be answered in a build.
+# Bootc-only (ADR-0008): Fristad-built packages come from the
+# packages layer (ghcr.io/huntedraven7/fristad-packages:<channel>,
+# copied to /tmp/fristad-repo by images/Containerfile), registered
+# here as a local file repository for this build only. No Gems
+# repository and no signing-key bootstrap: layer integrity is the
+# image digest/signature, and the local repo never ships.
 set -euo pipefail
 
 channel=${1:?usage: 00-setup.sh <channel> [variant]}
 variant=${2:-}
 
-gems_key_fpr=652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7
-gems_key_url=https://edward.tarxz.zip/gems/repo.gpg.asc
 
-# Channel pacman config (Gems first, then public Arch mirrors) and
-# the mirrorlist it includes.
+# Channel pacman config (public Arch mirrors; channels differ only
+# in which packages/common layer the build consumes) and mirrorlist.
 install -Dm644 "default/pacman/pacman-${channel}.conf" /etc/pacman.conf
 install -Dm644 default/pacman/mirrorlist /etc/pacman.d/mirrorlist
 
@@ -42,29 +42,28 @@ fi
 ln -sfn /usr/lib/sysimage/pacman /var/lib/pacman
 sed -i "/^\\[options\\]/a DBPath = /usr/lib/sysimage/pacman/\\nCacheDir = /usr/lib/sysimage/cache/\\nLogFile = /usr/lib/sysimage/log/pacman.log" /etc/pacman.conf
 
-# Keyring: Arch keys from the base image, then the Gems signing key,
-# fetched from Fristad's own site and trusted only if its
-# fingerprint is the pinned one (same bootstrap as setup/bootstrap.sh
-# and docs/package-factory.md). fristad-keyring ships this key for
-# installed systems, but it cannot be installed before the database
-# that lists it is trusted — hence the bootstrap import here.
+# Keyring: Arch keys from the base image. Fristad packages need no
+# key: they install from the local packages-layer file repo below
+# (SigLevel = Never is safe there — the layer arrived as a signed OCI
+# image, and /tmp/fristad-repo is deleted before the image ships).
 pacman-key --init
 pacman-key --populate archlinux
-tmp_key=$(mktemp)
-trap 'rm -f "$tmp_key"' EXIT
-curl -fsSL "$gems_key_url" -o "$tmp_key"
-key_fpr=$(gpg --show-keys --with-colons "$tmp_key" | awk -F: '/^fpr:/ {print $10; exit}')
-if [[ $key_fpr != "$gems_key_fpr" ]]; then
-  echo "Gems key fingerprint mismatch: got ${key_fpr:-none}, want $gems_key_fpr" >&2
-  exit 1
-fi
-pacman-key --add "$tmp_key"
-pacman-key --lsign-key "$gems_key_fpr"
+
+# Local packages-layer repository, above [core] so Fristad-built
+# packages win over any same-named Arch package.
+cat >/tmp/fristad-repo.conf <<'EOF'
+[fristad]
+SigLevel = Never
+Server = file:///tmp/fristad-repo
+
+EOF
+sed -i '/^\[core\]/e cat /tmp/fristad-repo.conf' /etc/pacman.conf
+rm /tmp/fristad-repo.conf
 
 # Gaming variants use the CachyOS kernel (settled), which is in
-# neither Arch nor Gems. Add the upstream [cachyos] repository for
+# neither Arch nor the packages layer. Add the upstream [cachyos] repo for
 # gaming builds only, after the Arch repositories so it can only
-# supply packages Arch/Gems do not have (linux-cachyos and its
+# supply packages Arch/Fristad do not have (linux-cachyos and its
 # headers) and never replaces stock packages with optimized builds.
 if [[ $variant == *gaming* ]]; then
   pacman-key --recv-keys F3B607488DB35A47 --keyserver keyserver.ubuntu.com

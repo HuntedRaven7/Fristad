@@ -1,13 +1,14 @@
 #!/bin/bash
 # Install the package set for one bootc variant. Runs inside the image
-# build; package lists are the single source shared with the mutable track.
+# build (bootc-only, ADR-0008); Fristad-built packages resolve from
+# the local packages-layer repo registered by stage 00.
 set -euo pipefail
 
 variant=${1:?usage: 10-install-packages.sh <variant> <channel>}
 channel=${2:?usage: 10-install-packages.sh <variant> <channel>}
 
-# Pacman config, mirrorlist, sysimage paths and the trusted Gems key
-# are stage 00 (00-setup.sh, run by the Containerfile before the
+# Pacman config, mirrorlist, sysimage paths and the local
+# packages-layer repo are stage 00 (00-setup.sh, run by the Containerfile before the
 # kernel install); this stage only resolves and installs packages.
 : "$channel"
 
@@ -31,13 +32,13 @@ if [[ $variant == *server* ]]; then
   done < <(read_list build_files/packages/base.packages)
   add_list build_files/packages/server.packages
 else
-  # Mutable list is shared, but bootc filters: Chrome is Flatpak-only
+  # Desktop list (install/fristad-base.packages, kept path), bootc filters: Chrome is Flatpak-only
   # (settled) and yay is superseded by paru in base.packages.
   while IFS= read -r pkg; do
     case $pkg in
       # Chrome is Flatpak-only and yay is superseded by paru (settled).
       google-chrome|yay) ;;
-      # Arch renames: the mutable list names are AUR/fork variants;
+      # Arch renames: the list names are AUR/fork variants;
       # bootc takes the stock Arch packages (x86_64 image track).
       noto-fonts-cjk-vf) packages+=(noto-fonts-cjk) ;;
       ttf-jetbrains-mono-nerd-basic) packages+=(ttf-jetbrains-mono-nerd) ;;
@@ -47,8 +48,8 @@ else
       # LocalSend is a Flatpak preinstall, herdr/pi/cliamp/playwright-cli brew preinstalls; ufw-docker is replaced by
       # nftables rules; fristad-screensaver ships in system_files/.
       localsend|ufw-docker|fristad-screensaver|herdr|pi-coding-agent|cliamp|playwright-cli|owe) ;;
-      # Not in Arch or Gems yet: AUR-only / fristad-only names that
-      # need Gems recipes before they can be baked into an image
+      # Not in Arch or packages/ yet: AUR-only / fristad-only names that
+      # need packages/ recipes before they can be baked into an image
       # (paru cannot run in an image build). Filtered here so the
       # image builds; tracked in docs/bootc.md "Package gaps".
       disktree-bin|\

@@ -1,5 +1,6 @@
-# Bootc base additions on top of install/fristad-base.packages (single source
-# for the desktop package set; this list is only the bootc substrate).
+# Bootc base additions on top of install/fristad-base.packages (desktop
+# package set, kept path; this list is only the bootc substrate).
+# Fristad-built names resolve from the fristad-packages layer (packages/).
 bootc
 bootupd
 uupd

@@ -51,21 +51,18 @@ class CommonLayerTest(unittest.TestCase):
         self.assertLess(install, copy_common)
         self.assertLess(copy_common, layout)
 
-    def test_setup_stage_trusts_gems_key_before_first_sync(self):
-        # Regression: syncing the signed Gems database before importing
-        # its key fails the build with "key ... is unknown" plus an
-        # unanswerable import prompt. Stage 00 must run first and pin
-        # the fingerprint it trusts.
+    def test_setup_stage_registers_packages_layer_before_first_sync(self):
+        # Bootc-only (ADR-0008): stage 00 must register the local
+        # packages-layer repo before the first sync, with no Gems
+        # repository or signing-key bootstrap.
         containerfile = read("images/Containerfile")
         self.assertLess(
             containerfile.index("00-setup.sh"),
             containerfile.index("pacman -Syu"),
         )
         setup = read("build_files/scripts/00-setup.sh")
-        self.assertIn(
-            "652ACCB51DC2BF37158B7E350ECBDB17AEE9F8E7", setup
-        )
-        self.assertIn("pacman-key --lsign-key", setup)
+        self.assertIn("file:///tmp/fristad-repo", setup)
+        self.assertNotIn("edward.tarxz.zip/gems", setup)
         self.assertIn("/usr/lib/sysimage/pacman", setup)
 
     def test_build_script_fallback_is_same_commit_not_other_channel(self):

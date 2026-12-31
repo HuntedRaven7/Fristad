@@ -1,9 +1,8 @@
 # Fristad bootc images
 
-Fristad ships two tracks from the same sources
-([ADR-0001](adr/0001-dual-track-mutable-and-bootc.md)): the mutable Arch
-install, and atomic bootc images. This page is the user-facing overview
-of the image track. Status note: the image pipeline is being built in
+Fristad is bootc-only ([ADR-0008](adr/0008-bootc-only-packages-layer.md),
+superseding the dual-track ADR-0001): atomic bootc images are the only
+install track. This page is the user-facing overview. Status note: the image pipeline is being built in
 the open; until the first publish is announced, treat image names below
 as the contract, not as downloadable releases.
 
@@ -27,8 +26,7 @@ Every variant consumes the common layer
 `ghcr.io/huntedraven7/common:<channel>` — channel-matched, `:testing`
 images from `common:testing`, `:stable` images from `common:stable` —
 into the image after packages install, so configs, defaults, skel,
-ujust recipes and Brewfiles come from the same tree the mutable track
-ships. Common is a scratch layer copied at build time; it never runs
+ujust recipes and Brewfiles come from this monorepo tree. Common is a scratch layer copied at build time; it never runs
 on a user machine. `common:testing` is published from `main`;
 `common:stable` is promoted by CalVer tag from a tested digest and
 may not exist yet, in which case CI builds common locally from
@@ -52,12 +50,13 @@ as the primary Arch bootc example — numbered build stages
 relocation and keyring; `10-install-packages.sh` package lists as
 config; `20-bootc-layout.sh` composefs rootfs), a `system_files/`
 overlay, Flatpak preinstalls and uupd — cleanly reimplemented for
-Fristad, since Tartaria is GPL-3.0. Differences: packages come from
-Gems (signed, Renovate-managed) instead of AUR builds in-image, the
-config tree arrives via the common layer, and there is no sealed /
-Secure Boot flavor yet. Stage 00 imports and locally signs the
-pinned Gems key before the first sync; without it the signed
-`gems.db` cannot be verified in a fresh base image.
+Fristad, since Tartaria is GPL-3.0. Differences: Fristad-built packages come from the single
+`fristad-packages` layer (`packages/`, ADR-0008) instead of AUR builds
+in-image or a hosted pacman repo, the config tree arrives via the
+common layer, and there is no sealed / Secure Boot flavor yet. Stage
+00 registers the copied packages layer as a local file repo for the
+build only; no signing-key bootstrap, and the shipped pacman.conf has
+no Fristad repository.
 
 ## CI gate
 
@@ -88,8 +87,7 @@ lands, bootc install/rebase needs network access to GHCR.
 
 - `ujust update-all` — updates everything via
   [uupd](https://github.com/ublue-os/uupd) when present (system image,
-  Flatpaks, brew, …); falls back to `bootc upgrade` + Flatpak on image
-  systems, and to the mutable-track `fristad-update` otherwise.
+  Flatpaks, brew, …); falls back to `bootc upgrade` + Flatpak.
 - `ujust bootc-status` — current deployment, image, and rollback target.
 - `ujust check-image-badge` — whether a newer image is published for
   your variant/channel. The menu shows a badge when one is ready
@@ -104,8 +102,7 @@ There is no settings app ([ADR-0006](adr/0006-no-settings-app-ujust-menu.md)):
 Planned coverage, verified per variant before `:stable` promotion:
 generic x86_64 UEFI (base), NVIDIA discrete GPUs (`-nvidia` variants),
 gaming handhelds/desktops (`-gaming`, CachyOS kernel). arm64 and
-Apple Silicon stay on the mutable track until the image stack is proven
-on x86_64. A variant that fails its boot test does not promote, even if
+Apple Silicon are unsupported until the image stack is proven on x86_64. A variant that fails its boot test does not promote, even if
 the others pass.
 
 ## Package gaps
@@ -119,7 +116,7 @@ that is a Gems-side publish step, not a list change. The gaming
 kernel comes from the upstream `[cachyos]` repository (added by
 stage 00 for gaming variants only, after the Arch repositories so
 it only supplies `linux-cachyos` and headers). AUR-only and
-fristad-only names in the mutable base list (disktree-bin, qtengine,
+fristad-only names in the desktop base list (disktree-bin, qtengine,
 tzupdate, asdcontrol, fantasi, flowtunes,
 fristad-hyprland-titlebars, fristad-local-ai, hyprland-preview-share-picker, superwhisper-bin, plus gaming's
 vkbasalt/lib32-vkbasalt) need Gems recipes. LocalSend and Heroic

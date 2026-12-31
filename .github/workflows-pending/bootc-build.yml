@@ -112,7 +112,7 @@ jobs:
               relevant=false
               while IFS= read -r file; do
                 case $file in
-                  images/*|build_files/*|system_files/*|common/*|Containerfile|\
+                  images/*|build_files/*|system_files/*|common/*|packages/*|setup/*|Containerfile|\
                   .github/workflows/bootc-build.yml|.github/workflows-pending/bootc-build.yml|.github/scripts/bootc-*)
                     relevant=true ;;
                 esac

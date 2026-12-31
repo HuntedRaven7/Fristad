@@ -1,7 +1,6 @@
 # Explicit desktop stack for bootc images (finpilot-style full image:
 # the image is the OS, nothing is installed after boot). These also appear
-# in install/fristad-base.packages for the mutable track; the install
-# script dedupes, and listing them here makes the bootc image definition
+# in install/fristad-base.packages (kept path); the install script dedupes, and listing them here makes the bootc image definition
 # self-evident rather than transitive.
 hyprland
 quickshell
